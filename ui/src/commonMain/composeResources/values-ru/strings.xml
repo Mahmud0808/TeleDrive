@@ -179,6 +179,8 @@
     <string name="session_broken_action">Войти снова</string>
     <string name="session_broken_message">Устройство не может прочитать сохраненную сессию Telegram. Это происходит при переносе данных или смене блокировки экрана. Ваши файлы в безопасности. Войдите заново.</string>
     <string name="session_broken_title">Сессия недоступна</string>
+    <string name="session_revoked_message">Telegram завершил этот сеанс, например через раздел «Устройства» в другом приложении Telegram. Ваши файлы в безопасности в канале. Войдите снова, чтобы открыть их.</string>
+    <string name="session_revoked_title">Выполнен выход из Telegram</string>
 
     <!-- Onboarding flow -->
     <string name="onboarding_action_continue">Продолжить</string>

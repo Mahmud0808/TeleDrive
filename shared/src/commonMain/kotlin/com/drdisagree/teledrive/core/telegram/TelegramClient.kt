@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.StateFlow
 interface TelegramClient {
 
     val authState: StateFlow<TelegramAuthState>
+
+    val sessionRevoked: Flow<Unit>
     val connectionState: StateFlow<TelegramConnectionState>
 
     /** Safe to call repeatedly. */

@@ -13,6 +13,8 @@ interface TelegramAuthRepository {
 
     val authState: StateFlow<TelegramAuthState>
 
+    val sessionRevoked: Flow<Unit>
+
     val connectionState: StateFlow<TelegramConnectionState>
 
     fun hasCredentials(): Flow<Boolean>

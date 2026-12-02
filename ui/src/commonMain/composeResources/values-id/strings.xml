@@ -140,6 +140,8 @@
     <string name="session_broken_action">Masuk kembali</string>
     <string name="session_broken_message">Perangkat ini tidak dapat lagi membaca sesi Telegram yang disimpan. Ini biasanya terjadi setelah memulihkan cadangan ke perangkat lain atau mengubah kunci layar. File Anda aman di channel. Masuk kembali untuk mengaksesnya.</string>
     <string name="session_broken_title">Sesi tidak terbaca</string>
+    <string name="session_revoked_message">Telegram mengakhiri sesi ini, misalnya dari Perangkat di aplikasi Telegram lain. File Anda tetap aman di channel. Masuk lagi untuk mengaksesnya.</string>
+    <string name="session_revoked_title">Keluar dari Telegram</string>
 
     <!-- Onboarding flow -->
     <string name="onboarding_action_continue">Lanjutkan</string>

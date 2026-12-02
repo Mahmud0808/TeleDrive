@@ -137,6 +137,8 @@
     <string name="session_broken_action">重新登录</string>
     <string name="session_broken_message">此设备已无法读取保存的 Telegram 会话。通常在把备份恢复到其他设备或更改了屏幕锁之后会出现这种情况。你的文件在频道中是安全的，重新登录即可访问。</string>
     <string name="session_broken_title">会话无法读取</string>
+    <string name="session_revoked_message">Telegram 已结束此会话，例如在其他 Telegram 应用的“设备”中结束。你的文件仍安全保存在频道中。重新登录即可访问。</string>
+    <string name="session_revoked_title">已退出 Telegram</string>
 
     <!-- Onboarding flow -->
     <string name="onboarding_action_continue">继续</string>

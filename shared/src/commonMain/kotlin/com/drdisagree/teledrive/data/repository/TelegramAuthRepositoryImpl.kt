@@ -9,12 +9,12 @@ import com.drdisagree.teledrive.core.telegram.TelegramCredentials
 import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.telegram.TelegramUser
 import com.drdisagree.teledrive.domain.model.CountryList
+import com.drdisagree.teledrive.domain.repository.ProxyRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.TelegramAuthRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flow
-import com.drdisagree.teledrive.domain.repository.ProxyRepository
 
 class TelegramAuthRepositoryImpl(
     private val telegramClient: TelegramClient,
@@ -23,6 +23,8 @@ class TelegramAuthRepositoryImpl(
 ) : TelegramAuthRepository {
 
     override val authState: StateFlow<TelegramAuthState> = telegramClient.authState
+
+    override val sessionRevoked: Flow<Unit> get() = telegramClient.sessionRevoked
 
     override val connectionState: StateFlow<TelegramConnectionState> =
         telegramClient.connectionState

@@ -151,6 +151,8 @@
     <string name="session_broken_action">Accedi di nuovo</string>
     <string name="session_broken_message">Questo dispositivo non è più in grado di leggere la sessione di Telegram salvata. Di solito accade dopo aver ripristinato un backup su un altro dispositivo o aver modificato il blocco schermo. I tuoi file sono al sicuro nel canale. Accedi nuovamente per accedervi.</string>
     <string name="session_broken_title">Sessione illeggibile</string>
+    <string name="session_revoked_message">Telegram ha chiuso questa sessione, ad esempio da Dispositivi in un\'altra app di Telegram. I tuoi file sono al sicuro nel canale. Accedi di nuovo per raggiungerli.</string>
+    <string name="session_revoked_title">Disconnesso da Telegram</string>
 
     <!-- Onboarding flow -->
     <string name="onboarding_action_continue">Continua</string>

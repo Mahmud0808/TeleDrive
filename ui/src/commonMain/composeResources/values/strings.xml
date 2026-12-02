@@ -151,6 +151,8 @@
     <string name="session_broken_action">Sign in again</string>
     <string name="session_broken_message">This device can no longer read its saved Telegram session. It usually happens after restoring a backup onto another device or changing the screen lock. Your files are safe in the channel. Sign in again to reach them.</string>
     <string name="session_broken_title">Session unreadable</string>
+    <string name="session_revoked_message">Telegram ended this session, for example from Devices in another Telegram app. Your files are safe in the channel. Sign in again to reach them.</string>
+    <string name="session_revoked_title">Signed out of Telegram</string>
 
     <!-- Onboarding flow -->
     <string name="onboarding_action_continue">Continue</string>

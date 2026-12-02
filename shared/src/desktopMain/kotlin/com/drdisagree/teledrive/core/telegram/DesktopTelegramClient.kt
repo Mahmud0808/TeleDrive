@@ -8,8 +8,15 @@ import com.drdisagree.teledrive.domain.model.LinkMetadata
 import it.tdlight.ClientFactory
 import it.tdlight.ExceptionHandler
 import it.tdlight.Init
+import it.tdlight.TelegramClient as TdNativeClient
 import it.tdlight.UpdatesHandler
 import it.tdlight.jni.TdApi
+import java.io.File
+import java.util.Locale
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
+import kotlin.io.encoding.Base64
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -21,10 +28,10 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.callbackFlow
@@ -32,19 +39,13 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.onSubscription
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
-import java.io.File
-import java.util.Locale
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
-import kotlin.io.encoding.Base64
-import kotlin.time.Duration.Companion.milliseconds
-import it.tdlight.TelegramClient as TdNativeClient
 
 /** Twin of the Android TdLibTelegramClient; a behavior change made to one belongs in the other. */
 class DesktopTelegramClient(
@@ -77,6 +78,12 @@ class DesktopTelegramClient(
 
     private val _authState = MutableStateFlow<TelegramAuthState>(TelegramAuthState.Uninitialized)
     override val authState: StateFlow<TelegramAuthState> = _authState.asStateFlow()
+
+    private val _sessionRevoked = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    override val sessionRevoked: Flow<Unit> = _sessionRevoked.asSharedFlow()
+
+    @Volatile
+    private var signingOut = false
 
     private val _connectionState = MutableStateFlow(TelegramConnectionState.CONNECTING)
     override val connectionState: StateFlow<TelegramConnectionState> =
@@ -190,11 +197,15 @@ class DesktopTelegramClient(
             is TdApi.AuthorizationStateWaitRegistration ->
                 _authState.value = TelegramAuthState.RegistrationRequired
 
-            is TdApi.AuthorizationStateReady ->
+            is TdApi.AuthorizationStateReady -> {
+                signingOut = false
                 _authState.value = TelegramAuthState.Ready
+            }
 
-            is TdApi.AuthorizationStateLoggingOut ->
+            is TdApi.AuthorizationStateLoggingOut -> {
+                if (!signingOut) _sessionRevoked.tryEmit(Unit)
                 _authState.value = TelegramAuthState.LoggingOut
+            }
 
             is TdApi.AuthorizationStateClosing ->
                 _authState.value = TelegramAuthState.Initializing
@@ -359,6 +370,7 @@ class DesktopTelegramClient(
      * account stuck.
      */
     override suspend fun logout() {
+        signingOut = true
         runCatching { send(TdApi.LogOut()) }
             .onFailure { SafeLog.w(TAG, "Remote sign out failed, dropping session locally") }
         runCatching { send(TdApi.Close()) }
