@@ -678,8 +678,11 @@ class DesktopTelegramClient(
             runCatchingCancellable {
                 val chat = send<TdApi.Chat>(TdApi.GetChat(chatId))
                 val type = chat.type as? TdApi.ChatTypeSupergroup ?: return@runCatchingCancellable null
-                if (!type.isChannel || !isDriveTitle(chat.title)) return@runCatchingCancellable null
+                if (!type.isChannel) return@runCatchingCancellable null
                 if (!isOwnPrivateChannel(type.supergroupId)) return@runCatchingCancellable null
+                if (!isDriveTitle(chat.title) && !hasStorageMarker(type.supergroupId)) {
+                    return@runCatchingCancellable null
+                }
                 StorageChannel(
                     chatId = chatId,
                     title = chat.title,
