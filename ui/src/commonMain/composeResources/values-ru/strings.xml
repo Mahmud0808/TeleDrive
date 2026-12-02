@@ -1024,4 +1024,9 @@
     <string name="settings_uploads_new_files_soon">Загружает новые и изменённые файлы сразу после появления</string>
     <string name="settings_start_with_computer">Запускать вместе с компьютером</string>
     <string name="settings_start_with_computer_summary">Открывается в трее, чтобы резервное копирование продолжалось</string>
+    <string name="channels_change_picture">Изменить изображение</string>
+    <string name="channels_choose_from_device">Выбрать на устройстве</string>
+    <string name="channels_remove_picture">Удалить изображение</string>
+    <string name="channels_updating_picture">Обновление изображения…</string>
+    <string name="error_image_unreadable">Не удалось прочитать изображение</string>
 </resources>

@@ -3,12 +3,14 @@ package com.drdisagree.teledrive.presentation.common
 import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.error_authentication_failed
+import com.drdisagree.teledrive.resources.error_backup_folders_unreadable
 import com.drdisagree.teledrive.resources.error_backup_running
 import com.drdisagree.teledrive.resources.error_channel_limit
 import com.drdisagree.teledrive.resources.error_encryption_failed
 import com.drdisagree.teledrive.resources.error_file_too_large
 import com.drdisagree.teledrive.resources.error_folder_exists
 import com.drdisagree.teledrive.resources.error_folder_into_itself
+import com.drdisagree.teledrive.resources.error_image_unreadable
 import com.drdisagree.teledrive.resources.error_incorrect_code
 import com.drdisagree.teledrive.resources.error_incorrect_password
 import com.drdisagree.teledrive.resources.error_insufficient_storage
@@ -21,7 +23,6 @@ import com.drdisagree.teledrive.resources.error_no_local_copy
 import com.drdisagree.teledrive.resources.error_no_remote_copy
 import com.drdisagree.teledrive.resources.error_not_found
 import com.drdisagree.teledrive.resources.error_not_supported
-import com.drdisagree.teledrive.resources.error_backup_folders_unreadable
 import com.drdisagree.teledrive.resources.error_permission_denied
 import com.drdisagree.teledrive.resources.error_rate_limited
 import com.drdisagree.teledrive.resources.error_sign_in_required
@@ -56,6 +57,7 @@ fun AppError.toUiText(): UiText = when (this) {
     is AppError.BackupFoldersUnreadable ->
         UiText.Resource(Res.string.error_backup_folders_unreadable)
     is AppError.NotFound -> UiText.Resource(Res.string.error_not_found)
+    is AppError.ImageUnreadable -> UiText.Resource(Res.string.error_image_unreadable)
     is AppError.FolderNameTaken -> UiText.Resource(Res.string.error_folder_exists)
     is AppError.FolderInsideItself -> UiText.Resource(Res.string.error_folder_into_itself)
     is AppError.BackupAlreadyRunning -> UiText.Resource(Res.string.error_backup_running)

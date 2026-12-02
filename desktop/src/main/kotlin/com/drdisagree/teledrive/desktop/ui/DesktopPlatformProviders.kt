@@ -13,6 +13,7 @@ import com.drdisagree.teledrive.presentation.platform.DeviceOwnerGate
 import com.drdisagree.teledrive.presentation.platform.FilePicker
 import com.drdisagree.teledrive.presentation.platform.FileSharer
 import com.drdisagree.teledrive.presentation.platform.FolderPicker
+import com.drdisagree.teledrive.presentation.platform.ImagePicker
 import com.drdisagree.teledrive.presentation.platform.LocalAppIcon
 import com.drdisagree.teledrive.presentation.platform.LocalAppVersion
 import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
@@ -22,6 +23,7 @@ import com.drdisagree.teledrive.presentation.platform.LocalFilePicker
 import com.drdisagree.teledrive.presentation.platform.LocalFileRevealer
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
 import com.drdisagree.teledrive.presentation.platform.LocalFolderPicker
+import com.drdisagree.teledrive.presentation.platform.LocalImagePicker
 import com.drdisagree.teledrive.presentation.platform.LocalMultiFilePicker
 import com.drdisagree.teledrive.presentation.platform.LocalPermissionRequester
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
@@ -104,6 +106,25 @@ fun ProvideDesktopPlatformActions(content: @Composable () -> Unit) {
             }
         }
     }
+    val imagePicker = remember {
+        ImagePicker { onPicked ->
+            thread {
+                val dialog = FileDialog(null as Frame?, "", FileDialog.LOAD)
+                dialog.file = IMAGE_EXTENSIONS.joinToString(";") { "*.$it" }
+                dialog.setFilenameFilter { _, name ->
+                    name.substringAfterLast('.', "").lowercase() in IMAGE_EXTENSIONS
+                }
+                dialog.isVisible = true
+                val file = dialog.file
+                val result = if (file == null) {
+                    PickResult.Canceled
+                } else {
+                    PickResult.Picked(File(dialog.directory, file).absolutePath)
+                }
+                onPicked(result)
+            }
+        }
+    }
     val multiFilePicker = remember {
         MultiFilePicker { onPicked ->
             thread {
@@ -157,6 +178,7 @@ fun ProvideDesktopPlatformActions(content: @Composable () -> Unit) {
         LocalTelegramLinkOpener provides telegramLinkOpener,
         LocalFolderPicker provides folderPicker,
         LocalFilePicker provides filePicker,
+        LocalImagePicker provides imagePicker,
         LocalMultiFilePicker provides multiFilePicker,
         LocalFileSharer provides fileSharer,
         LocalDeleteConsentLauncher provides deleteConsentLauncher,
@@ -171,3 +193,5 @@ fun ProvideDesktopPlatformActions(content: @Composable () -> Unit) {
         content = content
     )
 }
+
+private val IMAGE_EXTENSIONS = listOf("jpg", "jpeg", "png", "gif", "bmp")

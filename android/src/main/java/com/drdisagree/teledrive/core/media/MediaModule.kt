@@ -23,6 +23,7 @@ val mediaModule = module {
             .build()
     }
     singleOf(::AndroidThumbnailStore) bind ThumbnailStore::class
+    singleOf(::AndroidChannelPhotoPreparer) bind ChannelPhotoPreparer::class
     singleOf(::AndroidMediaMetadataExtractor) bind MediaMetadataExtractor::class
     factoryOf(::TelegramDataSourceFactory)
     single<ThumbnailMemoryCache> { CoilThumbnailMemoryCache(get()) }

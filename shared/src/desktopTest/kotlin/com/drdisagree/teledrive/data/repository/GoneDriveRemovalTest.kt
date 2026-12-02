@@ -1,6 +1,8 @@
 package com.drdisagree.teledrive.data.repository
 
 import com.drdisagree.teledrive.core.common.AppResult
+import com.drdisagree.teledrive.core.files.AppStoragePaths
+import com.drdisagree.teledrive.core.media.ChannelPhotoPreparer
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.data.local.entity.StorageChannelEntity
@@ -61,6 +63,8 @@ class GoneDriveRemovalTest {
             harness.database.folderDao(),
             harness.database.exclusionDao()
         ),
-        exclusionRepository = unused<ExclusionRepository>()
+        exclusionRepository = unused<ExclusionRepository>(),
+        photoPreparer = unused<ChannelPhotoPreparer>(),
+        storagePaths = unused<AppStoragePaths>()
     )
 }

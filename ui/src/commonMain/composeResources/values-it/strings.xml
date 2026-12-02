@@ -999,5 +999,10 @@
     <string name="settings_uploads_new_files_soon">Carica i file nuovi e modificati appena compaiono</string>
     <string name="settings_start_with_computer">Avvia con il computer</string>
     <string name="settings_start_with_computer_summary">Si apre nell\'area di notifica così il backup continua</string>
+    <string name="channels_change_picture">Cambia immagine</string>
+    <string name="channels_choose_from_device">Scegli dal dispositivo</string>
+    <string name="channels_remove_picture">Rimuovi immagine</string>
+    <string name="channels_updating_picture">Aggiornamento immagine…</string>
+    <string name="error_image_unreadable">Impossibile leggere l\'immagine</string>
 </resources>
 	

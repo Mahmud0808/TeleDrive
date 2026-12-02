@@ -982,4 +982,9 @@
     <string name="settings_uploads_new_files_soon">新文件或改动的文件出现后立即上传</string>
     <string name="settings_start_with_computer">开机时启动</string>
     <string name="settings_start_with_computer_summary">在托盘中启动，备份持续运行</string>
+    <string name="channels_change_picture">更换图片</string>
+    <string name="channels_choose_from_device">从设备中选择</string>
+    <string name="channels_remove_picture">移除图片</string>
+    <string name="channels_updating_picture">正在更新图片…</string>
+    <string name="error_image_unreadable">无法读取该图片</string>
 </resources>

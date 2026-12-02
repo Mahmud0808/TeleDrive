@@ -2,6 +2,11 @@ package com.drdisagree.teledrive.presentation.channels
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.drdisagree.teledrive.core.common.AppResult
+import com.drdisagree.teledrive.domain.model.DriveChannel
+import com.drdisagree.teledrive.domain.repository.ChannelRepository
+import com.drdisagree.teledrive.presentation.common.UiText
+import com.drdisagree.teledrive.presentation.common.toUiText
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.app_drive_recreated
 import com.drdisagree.teledrive.resources.channels_creating_drive
@@ -10,12 +15,8 @@ import com.drdisagree.teledrive.resources.channels_looking_for_drives
 import com.drdisagree.teledrive.resources.channels_opening_drive
 import com.drdisagree.teledrive.resources.channels_removed_missing
 import com.drdisagree.teledrive.resources.channels_renaming
+import com.drdisagree.teledrive.resources.channels_updating_picture
 import com.drdisagree.teledrive.resources.message_created_drive
-import com.drdisagree.teledrive.core.common.AppResult
-import com.drdisagree.teledrive.domain.model.DriveChannel
-import com.drdisagree.teledrive.domain.repository.ChannelRepository
-import com.drdisagree.teledrive.presentation.common.UiText
-import com.drdisagree.teledrive.presentation.common.toUiText
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -81,6 +82,24 @@ class ChannelsViewModel(
 
     fun rename(chatId: Long, label: String) = run(UiText.Resource(Res.string.channels_renaming)) {
         channelRepository.rename(chatId, label)
+    }
+
+    fun setPicture(chatId: Long, imagePath: String) =
+        run(UiText.Resource(Res.string.channels_updating_picture)) {
+            channelRepository.setPhoto(chatId, imagePath)
+        }
+
+    fun setPresetPicture(chatId: Long, pixels: IntArray, size: Int) =
+        run(UiText.Resource(Res.string.channels_updating_picture)) {
+            channelRepository.setGeneratedPhoto(chatId, pixels, size)
+        }
+
+    fun removePicture(chatId: Long) = run(UiText.Resource(Res.string.channels_updating_picture)) {
+        channelRepository.setPhoto(chatId, null)
+    }
+
+    fun notify(message: UiText) {
+        _messages.tryEmit(message)
     }
 
     fun deleteRemotely(chatId: Long) = run(UiText.Resource(Res.string.channels_deleting)) {

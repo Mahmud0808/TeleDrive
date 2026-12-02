@@ -3,6 +3,8 @@ package com.drdisagree.teledrive.data.repository
 import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.common.SafeLog
+import com.drdisagree.teledrive.core.files.AppStoragePaths
+import com.drdisagree.teledrive.core.media.ChannelPhotoPreparer
 import com.drdisagree.teledrive.core.telegram.StorageChannel
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramException
@@ -13,13 +15,15 @@ import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.ExclusionRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.SyncRepository
+import java.io.File
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
-import java.io.File
-import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /** Switching only points the app at another chat id; nothing is deleted or downloaded again. */
@@ -29,7 +33,9 @@ class ChannelRepositoryImpl(
     private val settingsRepository: SettingsRepository,
     private val syncRepository: SyncRepository,
     private val channelOwnership: ChannelOwnership,
-    private val exclusionRepository: ExclusionRepository
+    private val exclusionRepository: ExclusionRepository,
+    private val photoPreparer: ChannelPhotoPreparer,
+    private val storagePaths: AppStoragePaths
 ) : ChannelRepository {
 
     override fun observeChannels(): Flow<List<DriveChannel>> = combine(
@@ -186,6 +192,39 @@ class ChannelRepositoryImpl(
         AppResult.Success(Unit)
     }
 
+    override suspend fun setPhoto(chatId: Long, imagePath: String?): AppResult<Unit> {
+        if (imagePath == null) return uploadPhoto(chatId, null)
+        val prepared = photoFile(chatId)
+        val ready = withContext(Dispatchers.IO) { photoPreparer.prepare(File(imagePath), prepared) }
+        if (!ready) return AppResult.Failure(AppError.ImageUnreadable)
+        return uploadPhoto(chatId, prepared)
+    }
+
+    override suspend fun setGeneratedPhoto(
+        chatId: Long,
+        pixels: IntArray,
+        size: Int
+    ): AppResult<Unit> {
+        val prepared = photoFile(chatId)
+        val ready = withContext(Dispatchers.IO) {
+            photoPreparer.encode(pixels, size, size, prepared)
+        }
+        if (!ready) return AppResult.Failure(AppError.ImageUnreadable)
+        return uploadPhoto(chatId, prepared)
+    }
+
+    private fun photoFile(chatId: Long): File =
+        File(storagePaths.cacheDir, "$PHOTO_DIR/$chatId-${System.currentTimeMillis()}.jpg")
+
+    private suspend fun uploadPhoto(chatId: Long, prepared: File?): AppResult<Unit> = runTelegram {
+        val path = telegramClient.setChannelPhoto(chatId, prepared?.absolutePath)
+        if (prepared == null || path != null) {
+            channelDao.setPhotoPath(chatId, path)
+            prepared?.delete()
+        }
+        AppResult.Success(Unit)
+    }
+
     override suspend fun deleteRemotely(chatId: Long): AppResult<Unit> {
         if (channelDao.all().size <= 1) {
             return AppResult.Failure(AppError.LastDriveRemaining)
@@ -289,6 +328,7 @@ class ChannelRepositoryImpl(
 
     private companion object {
         const val TAG = "ChannelRepository"
+        const val PHOTO_DIR = "drive-photos"
         const val DISCOVERY_BUDGET_MS = 60_000L
         const val DISCOVERY_TIMEOUT_CODE = 408
         const val DISCOVERY_ATTEMPTS = 4

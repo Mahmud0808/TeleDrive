@@ -29,6 +29,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AddAPhoto
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CloudQueue
 import androidx.compose.material.icons.filled.Delete
@@ -72,6 +73,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drdisagree.teledrive.domain.model.DriveChannel
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.common.Formatters
+import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.common.resolve
 import com.drdisagree.teledrive.presentation.components.BlockingProgressDialog
@@ -83,9 +85,11 @@ import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
 import com.drdisagree.teledrive.presentation.components.rememberKeyboardCollection
 import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
+import com.drdisagree.teledrive.presentation.platform.LocalImagePicker
+import com.drdisagree.teledrive.presentation.platform.PickResult
 import com.drdisagree.teledrive.resources.Res
+import com.drdisagree.teledrive.resources.channels_change_picture
 import com.drdisagree.teledrive.resources.channels_channel_container
-import com.drdisagree.teledrive.resources.channels_encrypted_files
 import com.drdisagree.teledrive.resources.channels_create_one_teledrive_store
 import com.drdisagree.teledrive.resources.channels_creates_private_channel_account
 import com.drdisagree.teledrive.resources.channels_delete_confirm_hint
@@ -94,6 +98,7 @@ import com.drdisagree.teledrive.resources.channels_delete_telegram
 import com.drdisagree.teledrive.resources.channels_delete_title
 import com.drdisagree.teledrive.resources.channels_drive_actions
 import com.drdisagree.teledrive.resources.channels_drive_name
+import com.drdisagree.teledrive.resources.channels_encrypted_files
 import com.drdisagree.teledrive.resources.channels_look_drives
 import com.drdisagree.teledrive.resources.channels_new_drive
 import com.drdisagree.teledrive.resources.channels_no_drives_yet
@@ -106,6 +111,7 @@ import com.drdisagree.teledrive.resources.common_create
 import com.drdisagree.teledrive.resources.common_delete_forever
 import com.drdisagree.teledrive.resources.common_rename
 import com.drdisagree.teledrive.resources.common_storage_channels
+import com.drdisagree.teledrive.resources.error_image_unreadable
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -123,6 +129,8 @@ fun ChannelsScreen(
     var showCreate by remember { mutableStateOf(false) }
     var renameTarget by remember { mutableStateOf<DriveChannel?>(null) }
     var deleteTarget by remember { mutableStateOf<DriveChannel?>(null) }
+    var pictureTarget by remember { mutableStateOf<DriveChannel?>(null) }
+    val imagePicker = LocalImagePicker.current
 
     CollectSnackbarMessages(viewModel.messages, snackbarHostState)
 
@@ -152,6 +160,33 @@ fun ChannelsScreen(
                 viewModel.rename(channel.chatId, label)
             },
             onDismiss = { renameTarget = null }
+        )
+    }
+
+    pictureTarget?.let { channel ->
+        DrivePictureDialog(
+            hasPicture = channel.photoPath != null,
+            onPreset = { pixels, size ->
+                pictureTarget = null
+                viewModel.setPresetPicture(channel.chatId, pixels, size)
+            },
+            onChooseImage = {
+                pictureTarget = null
+                imagePicker.pick { result ->
+                    when (result) {
+                        is PickResult.Picked -> viewModel.setPicture(channel.chatId, result.path)
+                        is PickResult.Unreadable -> viewModel.notify(
+                            UiText.Resource(Res.string.error_image_unreadable)
+                        )
+                        is PickResult.Canceled -> Unit
+                    }
+                }
+            },
+            onRemove = {
+                pictureTarget = null
+                viewModel.removePicture(channel.chatId)
+            },
+            onDismiss = { pictureTarget = null }
         )
     }
 
@@ -237,6 +272,7 @@ fun ChannelsScreen(
                     channel = channel,
                     onOpen = { viewModel.switchTo(channel.chatId) },
                     onRename = { renameTarget = channel },
+                    onChangePicture = { pictureTarget = channel },
                     onDelete = { deleteTarget = channel },
                     canDelete = channels.size > 1,
                     actionsFocusable = keyboard.current == index,
@@ -261,6 +297,7 @@ private fun ChannelRow(
     channel: DriveChannel,
     onOpen: () -> Unit,
     onRename: () -> Unit,
+    onChangePicture: () -> Unit,
     onDelete: () -> Unit,
     canDelete: Boolean,
     actionsFocusable: Boolean,
@@ -344,6 +381,14 @@ private fun ChannelRow(
                     onClick = {
                         showMenu = false
                         onRename()
+                    }
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(Res.string.channels_change_picture)) },
+                    leadingIcon = { Icon(Icons.Filled.AddAPhoto, contentDescription = null) },
+                    onClick = {
+                        showMenu = false
+                        onChangePicture()
                     }
                 )
                 DropdownMenuItem(

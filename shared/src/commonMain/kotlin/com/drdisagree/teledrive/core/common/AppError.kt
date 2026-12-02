@@ -41,6 +41,8 @@ sealed interface AppError {
 
     data object LastDriveRemaining : AppError
 
+    data object ImageUnreadable : AppError
+
     data object ChannelLimitReached : AppError
 
     data object InvalidApiCredentials : AppError

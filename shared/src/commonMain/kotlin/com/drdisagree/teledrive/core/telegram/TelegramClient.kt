@@ -46,6 +46,8 @@ interface TelegramClient {
      */
     suspend fun fetchChannelPhoto(chatId: Long): String?
 
+    suspend fun setChannelPhoto(chatId: Long, path: String?): String?
+
     suspend fun countries(): List<Country>
 
     suspend fun detectedCountryCode(): String?

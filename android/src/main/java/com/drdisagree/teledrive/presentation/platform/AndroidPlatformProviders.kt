@@ -5,6 +5,7 @@ import android.os.Environment
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
@@ -36,10 +37,11 @@ import com.drdisagree.teledrive.presentation.components.FileSystemFolderPickerDi
 import com.drdisagree.teledrive.presentation.components.FolderListResult
 import com.drdisagree.teledrive.presentation.components.LocalFolderItem
 import com.drdisagree.teledrive.presentation.theme.TeleDriveTheme
+import java.io.File
+import kotlin.concurrent.thread
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
-import java.io.File
 
 @Composable
 fun ProvidePlatformActions(content: @Composable () -> Unit) {
@@ -96,6 +98,36 @@ fun ProvidePlatformActions(content: @Composable () -> Unit) {
         FilePicker { onPicked ->
             fileCallback.arm(onPicked)
             fileLauncher.launch(arrayOf("*/*"))
+        }
+    }
+
+    val imageCallback = remember { CallbackHolder<PickResult>() }
+    val imageLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri == null) {
+            imageCallback.fire(PickResult.Canceled)
+        } else {
+            thread {
+                val copy = File(context.cacheDir, "$PICKED_IMAGES_DIR/${System.currentTimeMillis()}")
+                val copied = runCatching {
+                    copy.parentFile?.mkdirs()
+                    context.contentResolver.openInputStream(uri)?.use { input ->
+                        copy.outputStream().use { output -> input.copyTo(output) }
+                    } != null
+                }.getOrDefault(false)
+                imageCallback.fire(
+                    if (copied) PickResult.Picked(copy.absolutePath) else PickResult.Unreadable
+                )
+            }
+        }
+    }
+    val imagePicker = remember {
+        ImagePicker { onPicked ->
+            imageCallback.arm(onPicked)
+            imageLauncher.launch(
+                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+            )
         }
     }
 
@@ -187,6 +219,7 @@ fun ProvidePlatformActions(content: @Composable () -> Unit) {
         LocalTelegramLinkOpener provides telegramLinkOpener,
         LocalFolderPicker provides folderPicker,
         LocalFilePicker provides filePicker,
+        LocalImagePicker provides imagePicker,
         LocalMultiFilePicker provides multiFilePicker,
         LocalFileSharer provides fileSharer,
         LocalDeleteConsentLauncher provides deleteConsentLauncher,
@@ -241,3 +274,5 @@ fun ProvidePlatformActions(content: @Composable () -> Unit) {
         }
     }
 }
+
+private const val PICKED_IMAGES_DIR = "picked-images"

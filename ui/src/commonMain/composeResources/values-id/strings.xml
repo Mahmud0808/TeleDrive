@@ -994,4 +994,9 @@
     <string name="settings_uploads_new_files_soon">Mengunggah file baru dan yang berubah segera setelah muncul</string>
     <string name="settings_start_with_computer">Mulai bersama komputer</string>
     <string name="settings_start_with_computer_summary">Terbuka di tray agar pencadangan terus berjalan</string>
+    <string name="channels_change_picture">Ubah gambar</string>
+    <string name="channels_choose_from_device">Pilih dari perangkat</string>
+    <string name="channels_remove_picture">Hapus gambar</string>
+    <string name="channels_updating_picture">Memperbarui gambar…</string>
+    <string name="error_image_unreadable">Tidak dapat membaca gambar itu</string>
 </resources>

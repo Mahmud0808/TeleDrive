@@ -590,6 +590,21 @@ class DesktopTelegramClient(
         return title
     }
 
+    override suspend fun setChannelPhoto(chatId: Long, path: String?): String? {
+        awaitAuthorized()
+        val before = send<TdApi.Chat>(TdApi.GetChat(chatId)).photo?.small?.id
+        val photo = path?.let { TdApi.InputChatPhotoStatic(TdApi.InputFileLocal(it)) }
+        send<TdApi.Ok>(TdApi.SetChatPhoto(chatId, photo))
+        if (path == null) return null
+        val changed = withTimeoutOrNull(PHOTO_UPDATE_WAIT_MS.milliseconds) {
+            while (send<TdApi.Chat>(TdApi.GetChat(chatId)).photo?.small?.id == before) {
+                delay(PHOTO_UPDATE_POLL_MS.milliseconds)
+            }
+            true
+        } ?: false
+        return if (changed) fetchChannelPhoto(chatId) else null
+    }
+
     override suspend fun fetchChannelPhoto(chatId: Long): String? {
         awaitAuthorized()
         val chat = send<TdApi.Chat>(TdApi.GetChat(chatId))
@@ -1386,6 +1401,8 @@ class DesktopTelegramClient(
         private const val HISTORY_RETRIES = 3
         private const val HISTORY_RETRY_MS = 400L
         private const val PHOTO_PRIORITY = 16
+        private const val PHOTO_UPDATE_WAIT_MS = 15_000L
+        private const val PHOTO_UPDATE_POLL_MS = 500L
         private const val MAX_LABEL_LENGTH = 48
         private const val STORAGE_CHAT_TITLE = "TeleDrive"
         private const val WRONG_DATABASE_KEY_CODE = 401

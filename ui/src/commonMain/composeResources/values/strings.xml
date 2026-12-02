@@ -999,4 +999,9 @@
     <string name="settings_uploads_new_files_soon">Uploads new and changed files as soon as they appear</string>
     <string name="settings_start_with_computer">Start with computer</string>
     <string name="settings_start_with_computer_summary">Opens in the tray so backups keep running</string>
+    <string name="channels_change_picture">Change picture</string>
+    <string name="channels_choose_from_device">Choose from device</string>
+    <string name="channels_remove_picture">Remove picture</string>
+    <string name="channels_updating_picture">Updating picture…</string>
+    <string name="error_image_unreadable">Couldn\'t read that image</string>
 </resources>
