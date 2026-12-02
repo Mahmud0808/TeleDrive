@@ -64,6 +64,7 @@ import androidx.media3.common.Player
 import androidx.media3.common.Tracks
 import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.mediacodec.MediaCodecDecoderException
@@ -128,7 +129,11 @@ fun MediaPlayer(
                     .getDecoderInfos(mimeType, requiresSecureDecoder, requiresTunnelingDecoder)
                     .filterNot { it.name in failedDecoders }
             }
-        holder.value = ExoPlayer.Builder(context, renderers).build().apply {
+        val loadControl = DefaultLoadControl.Builder()
+            .setTargetBufferBytes(MAX_BUFFER_BYTES)
+            .build()
+        val builder = ExoPlayer.Builder(context, renderers).setLoadControl(loadControl)
+        holder.value = builder.build().apply {
             trackSelectionParameters = trackSelectionParameters.buildUpon()
                 .setPreferredAudioLanguage(audioLanguage.ifEmpty { null })
                 .setPreferredTextLanguage(subtitleLanguage.ifEmpty { null })
@@ -215,7 +220,7 @@ fun MediaPlayer(
 
             override fun onTracksChanged(tracks: Tracks) {
                 if (tracks.containsType(C.TRACK_TYPE_VIDEO) &&
-                    !tracks.isTypeSupported(C.TRACK_TYPE_VIDEO)
+                    !tracks.isTypeSupported(C.TRACK_TYPE_VIDEO, true)
                 ) {
                     player.pause()
                     decoderFailed = true
@@ -541,6 +546,7 @@ private fun VideoSize.toRational(): Rational? =
     if (width > 0 && height > 0) Rational(width, height) else null
 
 private const val CONTROLLER_TIMEOUT_MS = 3_000L
+private const val MAX_BUFFER_BYTES = 32 * 1024 * 1024
 private const val LOCK_ALPHA = 0.7f
 private const val LIGHT_LUMINANCE = 0.5f
 
