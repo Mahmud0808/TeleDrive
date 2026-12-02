@@ -42,12 +42,12 @@ TeleDrive 把你的文件存放在你自己账号下的私有 Telegram 频道里
 
 ## 功能
 
-- **自动备份**：Android 上的照片和所选文件夹会自动上传，支持定时计划、Wi-Fi 和充电规则，以及排除规则
+- **自动备份**：所选文件夹会自动上传，支持定时计划和排除规则，Android 上还支持 Wi-Fi 和充电规则
 - **无文件大小限制**：20 GB 的视频在应用里就是一个文件，不受 Telegram 单条消息上限的影响
 - **加密**：可选的 AES-256-GCM，用于文件内容、文件名、说明文字和文件夹树
 - **文件管理**：文件夹、收藏、隐藏和已归档项目、回收站以及批量操作
 - **流式播放**：视频和音频直接从 Telegram 播放，支持拖动进度，加密文件也不例外
-- **预览**：图片、PDF、文本和 ZIP 内容可直接在应用内打开
+- **预览**：图片、文本和 ZIP 内容可直接在应用内打开，Android 上 PDF 也可以
 - **多个云盘**：在同一账号下为个人、工作或照片使用各自独立的频道
 - **分享**：文件可从 Android 分享菜单传入，内容相同的文件不会重复上传
 - **传输**：并行队列，支持暂停和继续，重启后依然有效
@@ -83,6 +83,8 @@ sudo apt install ./teledrive_<version>_amd64.deb
 ```
 
 然后从应用程序菜单打开 TeleDrive。
+
+你的会话和设置保存在 `~/.local/share/TeleDrive`。
 
 ### macOS (Apple Silicon)
 
@@ -128,7 +130,7 @@ API ID 和 hash 在运行时输入，并加密保存在设备上。它们不会�
 git clone https://github.com/Mahmud0808/TeleDrive.git
 cd TeleDrive
 ./gradlew :android:installDebug  # Android
-./gradlew :desktop:run           # Windows/Linux desktop
+./gradlew :desktop:run           # Windows, Linux and macOS desktop
 ```
 
 然后在应用中：
@@ -177,13 +179,13 @@ Kotlin Multiplatform，采用 Clean Architecture 和 MVVM。依赖规则是 `pre
 shared/               # KMP: storage engine, crypto, sync, transfers
 ├── commonMain/           # core, data, domain
 ├── jvmCommonMain/        # JVM pieces both apps use
-├── androidMain/          # Keystore, MediaStore, WorkManager glue
-└── desktopMain/          # tdlight client, platform ciphers, desktop schedulers
+├── androidMain/          # Android logging, MIME types and APK icons
+└── desktopMain/          # tdlight client
 ui/                   # KMP: every screen, theme and string resource
 ├── commonMain/           # compose resources
 └── jvmCommonMain/        # the entire presentation layer
-android/              # Android shell: workers, notifications, media3 player
-desktop/              # Windows/Linux shell: window, packaging, streaming bridge
+android/              # Android shell: Keystore, MediaStore, workers, media3 player
+desktop/              # Desktop shell: window, tray, ciphers, schedulers, packaging
 ```
 
 技术栈：Kotlin Multiplatform、Coroutines、Compose Multiplatform、Material 3 Expressive、Koin、Room KMP、DataStore、WorkManager、Paging 3、Media3、Coil、TDLib 和 tdlight。
@@ -192,7 +194,7 @@ desktop/              # Windows/Linux shell: window, packaging, streaming bridge
 
 | 层级 | 保护内容 |
 | --- | --- |
-| 设备上 | Room 和 TDLib 数据库用随机密钥封存，该密钥由平台封装（Android Keystore、Windows DPAPI，或 Linux 上的本地文件密钥）。缩略图和缓存默认使用 AES-GCM 加密。 |
+| 设备上 | Room 和 TDLib 数据库用随机密钥封存，该密钥由平台封装（Android Keystore、Windows DPAPI，或 Linux 和 macOS 上的本地文件密钥）。缩略图和缓存默认使用 AES-GCM 加密。 |
 | Telegram 中 | 开启加密后，频道里只有封存的字节、随机文件名、加密的说明文字和加密的文件夹树。 |
 | 密钥保管 | 内容密钥是随机生成的，由平台主密钥封装，不会以未封装的形式离开设备。 |
 | 恢复 | 内容密钥备份在你的频道中，用你的口令封存（PBKDF2，31 万次迭代）。在新设备上恢复它即可解锁一切。 |
@@ -209,10 +211,11 @@ desktop/              # Windows/Linux shell: window, packaging, streaming bridge
 ## 测试
 
 ```bash
-./gradlew testDebugUnitTest          # Unit tests covering crypto, key backup,
-                                     # query building, backup decisions, naming
-./gradlew connectedDebugAndroidTest  # Room DAO behaviour on a device
-./gradlew :desktop:test              # Desktop DI graph and platform seams
+./gradlew :shared:desktopTest :ui:desktopTest  # Crypto, key backup, sync, backup
+                                               # decisions, naming, view models
+./gradlew testDebugUnitTest                    # Android query building and DI graph
+./gradlew connectedDebugAndroidTest            # Room DAO behaviour on a device
+./gradlew :desktop:test                        # Desktop DI graph and platform seams
 ```
 
 ## 参与贡献

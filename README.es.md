@@ -47,12 +47,12 @@ exploran la misma unidad.
 
 ## Funciones
 
-- **Respaldo automático**: las fotos y las carpetas elegidas se suben solas en Android, con programación, reglas de Wi-Fi y de carga, y patrones de exclusión
+- **Respaldo automático**: las carpetas elegidas se suben solas, con programación y patrones de exclusión, además de reglas de Wi-Fi y de carga en Android
 - **Sin límite de tamaño de archivo**: un video de 20 GB es un solo archivo en la app, sin importar el límite por mensaje de Telegram
 - **Cifrado**: AES-256-GCM opcional para el contenido de los archivos, sus nombres, los pies de foto y el árbol de carpetas
 - **Gestión de archivos**: carpetas, favoritos, elementos ocultos y archivados, papelera y acciones masivas
 - **Streaming**: el video y el audio se reproducen directo desde Telegram, con búsqueda por posición, incluidos los archivos cifrados
-- **Vistas previas**: imágenes, PDFs, texto y contenido de ZIP se abren integrados
+- **Vistas previas**: imágenes, texto y contenido de ZIP se abren integrados, y los PDFs también en Android
 - **Múltiples unidades**: canales separados para lo personal, el trabajo o las fotos en una misma cuenta
 - **Compartir**: los archivos llegan desde la hoja de compartir de Android, y los bytes idénticos nunca se suben dos veces
 - **Transferencias**: cola en paralelo con pausa y reanudación que sobrevive a reinicios
@@ -94,6 +94,8 @@ sudo apt install ./teledrive_<version>_amd64.deb
 ```
 
 Luego abre TeleDrive desde el menú de aplicaciones.
+
+Tu sesión y tus ajustes viven en `~/.local/share/TeleDrive`.
 
 ### macOS (Apple Silicon)
 
@@ -161,7 +163,7 @@ no puede afectarte.
 git clone https://github.com/Mahmud0808/TeleDrive.git
 cd TeleDrive
 ./gradlew :android:installDebug  # Android
-./gradlew :desktop:run           # Escritorio de Windows/Linux
+./gradlew :desktop:run           # Escritorio de Windows, Linux y macOS
 ```
 
 Luego, dentro de la app:
@@ -255,13 +257,13 @@ de la app.
 shared/               # KMP: motor de almacenamiento, crypto, sync, transferencias
 ├── commonMain/           # core, data, domain
 ├── jvmCommonMain/        # piezas JVM que las dos apps usan
-├── androidMain/          # Keystore, MediaStore, pegamento de WorkManager
-└── desktopMain/          # cliente tdlight, cifras de plataforma, schedulers de escritorio
+├── androidMain/          # registro, tipos MIME e iconos de APK de Android
+└── desktopMain/          # cliente tdlight
 ui/                   # KMP: todas las pantallas, el tema y los recursos de texto
 ├── commonMain/           # compose resources
 └── jvmCommonMain/        # toda la capa de presentación
-android/              # shell de Android: workers, notificaciones, reproductor media3
-desktop/              # shell de Windows/Linux: ventana, empaquetado, puente de streaming
+android/              # shell de Android: Keystore, MediaStore, workers, reproductor media3
+desktop/              # shell de escritorio: ventana, bandeja, cifrado, schedulers, empaquetado
 ```
 
 Stack: Kotlin Multiplatform, Coroutines, Compose Multiplatform, Material 3
@@ -272,7 +274,7 @@ TDLib y tdlight.
 
 | Capa | Qué queda protegido |
 | --- | --- |
-| En el dispositivo | Las bases de datos de Room y TDLib selladas con una clave aleatoria envuelta por la plataforma (Android Keystore, Windows DPAPI o una clave de archivo local en Linux). Miniaturas y cachés cifradas con AES-GCM por defecto. |
+| En el dispositivo | Las bases de datos de Room y TDLib selladas con una clave aleatoria envuelta por la plataforma (Android Keystore, Windows DPAPI o una clave de archivo local en Linux y macOS). Miniaturas y cachés cifradas con AES-GCM por defecto. |
 | En Telegram | Con el cifrado activado, el canal guarda solo bytes sellados, nombres de archivo aleatorios, pies de foto cifrados y un árbol de carpetas cifrado. |
 | Custodia de claves | Las claves de contenido son aleatorias, quedan envueltas por la clave maestra de la plataforma y nunca salen del dispositivo descifradas. |
 | Recuperación | La clave de contenido se respalda en tu canal, sellada con tu frase de contraseña (PBKDF2, 310k iteraciones). Restaurarla en un dispositivo nuevo lo desbloquea todo. |
@@ -300,10 +302,11 @@ incluyas la frase dentro de la pista.
 ## Pruebas
 
 ```bash
-./gradlew testDebugUnitTest          # tests unitarios de crypto, respaldo de claves,
-                                     # armado de consultas, decisiones de respaldo, nombres
-./gradlew connectedDebugAndroidTest  # comportamiento del DAO de Room en un dispositivo
-./gradlew :desktop:test              # grafo de DI de escritorio y costuras de plataforma
+./gradlew :shared:desktopTest :ui:desktopTest  # crypto, respaldo de claves, sincronización,
+                                               # decisiones de respaldo, nombres, view models
+./gradlew testDebugUnitTest                    # armado de consultas y grafo de DI de Android
+./gradlew connectedDebugAndroidTest            # comportamiento del DAO de Room en un dispositivo
+./gradlew :desktop:test                        # grafo de DI de escritorio y costuras de plataforma
 ```
 
 ## Contribuir

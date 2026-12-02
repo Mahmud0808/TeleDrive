@@ -48,12 +48,12 @@ stesso drive.
 
 ## Funzionalità
 
-- **Backup automatico**: foto e cartelle scelte vengono caricate da sole su Android, con pianificazioni, regole per Wi-Fi e ricarica e pattern di esclusione
+- **Backup automatico**: le cartelle scelte vengono caricate da sole, con pianificazioni e pattern di esclusione, più regole per Wi-Fi e ricarica su Android
 - **Nessun limite alla dimensione dei file**: un video da 20 GB è un solo file nell'app, qualunque sia il limite di Telegram per un messaggio
 - **Crittografia**: AES-256-GCM opzionale per il contenuto dei file, i nomi, le didascalie e l'albero delle cartelle
 - **Gestione dei file**: cartelle, preferiti, elementi nascosti e archiviati, cestino e azioni di gruppo
 - **Streaming**: video e audio si riproducono direttamente da Telegram con ricerca nel brano, inclusi i file crittografati
-- **Anteprime**: immagini, PDF, testo e contenuto degli ZIP si aprono direttamente nell'app
+- **Anteprime**: immagini, testo e contenuto degli ZIP si aprono direttamente nell'app, e su Android anche i PDF
 - **Più drive**: canali separati per personale, lavoro o foto su un solo account
 - **Condivisione**: i file arrivano dal menu di condivisione di Android, e byte identici non vengono mai caricati due volte
 - **Trasferimenti**: coda parallela con pausa e ripresa che sopravvive ai riavvii
@@ -95,6 +95,8 @@ sudo apt install ./teledrive_<version>_amd64.deb
 ```
 
 Poi apri TeleDrive dal menu delle applicazioni.
+
+La tua sessione e le impostazioni si trovano in `~/.local/share/TeleDrive`.
 
 ### macOS (Apple Silicon)
 
@@ -163,7 +165,7 @@ qualcun altro non può riguardarti.
 git clone https://github.com/Mahmud0808/TeleDrive.git
 cd TeleDrive
 ./gradlew :android:installDebug  # Android
-./gradlew :desktop:run           # Windows/Linux desktop
+./gradlew :desktop:run           # Windows, Linux and macOS desktop
 ```
 
 Poi nell'app:
@@ -258,13 +260,13 @@ shell delle app.
 shared/               # KMP: storage engine, crypto, sync, transfers
 ├── commonMain/           # core, data, domain
 ├── jvmCommonMain/        # JVM pieces both apps use
-├── androidMain/          # Keystore, MediaStore, WorkManager glue
-└── desktopMain/          # tdlight client, platform ciphers, desktop schedulers
+├── androidMain/          # Android logging, MIME types and APK icons
+└── desktopMain/          # tdlight client
 ui/                   # KMP: every screen, theme and string resource
 ├── commonMain/           # compose resources
 └── jvmCommonMain/        # the entire presentation layer
-android/              # Android shell: workers, notifications, media3 player
-desktop/              # Windows/Linux shell: window, packaging, streaming bridge
+android/              # Android shell: Keystore, MediaStore, workers, media3 player
+desktop/              # Desktop shell: window, tray, ciphers, schedulers, packaging
 ```
 
 Stack: Kotlin Multiplatform, Coroutines, Compose Multiplatform, Material 3
@@ -275,7 +277,7 @@ TDLib e tdlight.
 
 | Livello | Cosa è protetto |
 | --- | --- |
-| Sul dispositivo | Database Room e TDLib sigillati con una chiave casuale, incapsulata dalla piattaforma (Android Keystore, Windows DPAPI o una chiave su file locale su Linux). Miniature e cache crittografate con AES-GCM per impostazione predefinita. |
+| Sul dispositivo | Database Room e TDLib sigillati con una chiave casuale, incapsulata dalla piattaforma (Android Keystore, Windows DPAPI o una chiave su file locale su Linux e macOS). Miniature e cache crittografate con AES-GCM per impostazione predefinita. |
 | In Telegram | Con la crittografia attiva, il canale contiene solo byte sigillati, nomi di file casuali, didascalie crittografate e un albero delle cartelle crittografato. |
 | Custodia delle chiavi | Le chiavi dei contenuti sono casuali, incapsulate dalla chiave master della piattaforma e non lasciano mai il dispositivo in chiaro. |
 | Ripristino | La chiave dei contenuti ha un backup nel tuo canale, sigillata con la tua passphrase (PBKDF2, 310k iterazioni). Ripristinarla su un nuovo dispositivo sblocca tutto. |
@@ -303,10 +305,11 @@ non scrivere la passphrase nel suggerimento.
 ## Test
 
 ```bash
-./gradlew testDebugUnitTest          # Unit tests covering crypto, key backup,
-                                     # query building, backup decisions, naming
-./gradlew connectedDebugAndroidTest  # Room DAO behaviour on a device
-./gradlew :desktop:test              # Desktop DI graph and platform seams
+./gradlew :shared:desktopTest :ui:desktopTest  # Crypto, key backup, sync, backup
+                                               # decisions, naming, view models
+./gradlew testDebugUnitTest                    # Android query building and DI graph
+./gradlew connectedDebugAndroidTest            # Room DAO behaviour on a device
+./gradlew :desktop:test                        # Desktop DI graph and platform seams
 ```
 
 ## Contribuire

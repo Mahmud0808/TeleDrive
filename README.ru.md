@@ -48,12 +48,12 @@ TeleDrive хранит ваши файлы в приватном канале Te
 
 ## Возможности
 
-- **Автоматический бэкап**: фото и выбранные папки загружаются сами на Android, с расписанием, правилами для Wi-Fi и зарядки и шаблонами исключений
+- **Автоматический бэкап**: выбранные папки загружаются сами, с расписанием и шаблонами исключений, а на Android ещё и с правилами для Wi-Fi и зарядки
 - **Без ограничения размера файла**: видео на 20 ГБ в приложении это один файл, каким бы ни был лимит Telegram на сообщение
 - **Шифрование**: необязательный AES-256-GCM для содержимого файлов, имён, подписей и дерева папок
 - **Управление файлами**: папки, избранное, скрытые и архивные элементы, корзина и массовые действия
 - **Стриминг**: видео и аудио воспроизводятся прямо из Telegram с перемоткой, в том числе зашифрованные файлы
-- **Предпросмотр**: изображения, PDF, текст и содержимое ZIP открываются внутри приложения
+- **Предпросмотр**: изображения, текст и содержимое ZIP открываются внутри приложения, а на Android ещё и PDF
 - **Несколько дисков**: отдельные каналы для личного, рабочего или фото в одном аккаунте
 - **Отправка в приложение**: файлы приходят из меню «Поделиться» на Android, а одинаковые данные никогда не загружаются дважды
 - **Передачи**: параллельная очередь с паузой и возобновлением, которая переживает перезагрузки
@@ -95,6 +95,8 @@ sudo apt install ./teledrive_<version>_amd64.deb
 ```
 
 Затем откройте TeleDrive из меню приложений.
+
+Ваша сессия и настройки хранятся в `~/.local/share/TeleDrive`.
 
 ### macOS (Apple Silicon)
 
@@ -162,7 +164,7 @@ API ID и hash вводятся во время работы и хранятся
 git clone https://github.com/Mahmud0808/TeleDrive.git
 cd TeleDrive
 ./gradlew :android:installDebug  # Android
-./gradlew :desktop:run           # Windows/Linux desktop
+./gradlew :desktop:run           # Windows, Linux and macOS desktop
 ```
 
 Затем в приложении:
@@ -253,13 +255,13 @@ TDLib не выходит за пределы `core/telegram`. Почти всё
 shared/               # KMP: storage engine, crypto, sync, transfers
 ├── commonMain/           # core, data, domain
 ├── jvmCommonMain/        # JVM pieces both apps use
-├── androidMain/          # Keystore, MediaStore, WorkManager glue
-└── desktopMain/          # tdlight client, platform ciphers, desktop schedulers
+├── androidMain/          # Android logging, MIME types and APK icons
+└── desktopMain/          # tdlight client
 ui/                   # KMP: every screen, theme and string resource
 ├── commonMain/           # compose resources
 └── jvmCommonMain/        # the entire presentation layer
-android/              # Android shell: workers, notifications, media3 player
-desktop/              # Windows/Linux shell: window, packaging, streaming bridge
+android/              # Android shell: Keystore, MediaStore, workers, media3 player
+desktop/              # Desktop shell: window, tray, ciphers, schedulers, packaging
 ```
 
 Стек: Kotlin Multiplatform, Coroutines, Compose Multiplatform, Material 3
@@ -270,7 +272,7 @@ TDLib и tdlight.
 
 | Уровень | Что защищено |
 | --- | --- |
-| На устройстве | Базы Room и TDLib запечатаны случайным ключом, обёрнутым средствами платформы (Android Keystore, Windows DPAPI или локальный файловый ключ в Linux). Миниатюры и кэши по умолчанию зашифрованы AES-GCM. |
+| На устройстве | Базы Room и TDLib запечатаны случайным ключом, обёрнутым средствами платформы (Android Keystore, Windows DPAPI или локальный файловый ключ в Linux и macOS). Миниатюры и кэши по умолчанию зашифрованы AES-GCM. |
 | В Telegram | При включённом шифровании канал содержит только запечатанные байты, случайные имена файлов, зашифрованные подписи и зашифрованное дерево папок. |
 | Хранение ключей | Ключи содержимого случайны, обёрнуты мастер-ключом платформы и никогда не покидают устройство в открытом виде. |
 | Восстановление | Ключ содержимого сохраняется в ваш канал, запечатанный вашей кодовой фразой (PBKDF2, 310 тыс. итераций). Восстановление ключа на новом устройстве открывает всё. |
@@ -298,10 +300,11 @@ TDLib и tdlight.
 ## Тестирование
 
 ```bash
-./gradlew testDebugUnitTest          # Unit tests covering crypto, key backup,
-                                     # query building, backup decisions, naming
-./gradlew connectedDebugAndroidTest  # Room DAO behaviour on a device
-./gradlew :desktop:test              # Desktop DI graph and platform seams
+./gradlew :shared:desktopTest :ui:desktopTest  # Crypto, key backup, sync, backup
+                                               # decisions, naming, view models
+./gradlew testDebugUnitTest                    # Android query building and DI graph
+./gradlew connectedDebugAndroidTest            # Room DAO behaviour on a device
+./gradlew :desktop:test                        # Desktop DI graph and platform seams
 ```
 
 ## Участие в разработке
