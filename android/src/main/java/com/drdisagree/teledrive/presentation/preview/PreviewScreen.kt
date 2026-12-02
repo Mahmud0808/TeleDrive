@@ -2,10 +2,13 @@ package com.drdisagree.teledrive.presentation.preview
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
+import android.net.Uri
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.IntentSenderRequest
@@ -76,6 +79,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -98,6 +102,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.media.PipController
+import com.drdisagree.teledrive.core.media.StreamingService
 import com.drdisagree.teledrive.core.media.TelegramDataSourceFactory
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.FileCategory
@@ -145,18 +150,22 @@ import com.drdisagree.teledrive.resources.preview_download_view
 import com.drdisagree.teledrive.resources.preview_extraction_supported_yet_download
 import com.drdisagree.teledrive.resources.preview_file_info
 import com.drdisagree.teledrive.resources.preview_move_to_trash
+import com.drdisagree.teledrive.resources.preview_no_player_app
 import com.drdisagree.teledrive.resources.preview_no_preview
+import com.drdisagree.teledrive.resources.preview_play_in_another_app
 import com.drdisagree.teledrive.resources.preview_preparing
 import com.drdisagree.teledrive.resources.preview_progress_bytes
 import com.drdisagree.teledrive.resources.preview_remove_favorites
 import com.drdisagree.teledrive.resources.preview_requires_download
 import com.drdisagree.teledrive.resources.preview_share_chooser_title
 import com.drdisagree.teledrive.resources.preview_share_copy
+import com.drdisagree.teledrive.resources.preview_stream_failed
 import com.drdisagree.teledrive.resources.preview_truncated_download_view
 import com.drdisagree.teledrive.resources.preview_unarchive
 import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -180,6 +189,9 @@ fun PreviewScreen(
     val storedTextScale by viewModel.textScale.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
+    val playScope = rememberCoroutineScope()
+    val noPlayerMessage = stringResource(Res.string.preview_no_player_app)
+    val streamFailedMessage = stringResource(Res.string.preview_stream_failed)
     val shareChooserTitle = stringResource(Res.string.preview_share_chooser_title)
     val dataSourceFactory = koinInject<TelegramDataSourceFactory>()
 
@@ -365,6 +377,35 @@ fun PreviewScreen(
                                         )
                                     }
                                 )
+                                if (currentFile.category == FileCategory.VIDEO ||
+                                    currentFile.category == FileCategory.AUDIO
+                                ) {
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(stringResource(Res.string.preview_play_in_another_app))
+                                        },
+                                        onClick = {
+                                            showOverflow = false
+                                            val target = currentFile
+                                            playScope.launch {
+                                                val failure = playInAnotherApp(
+                                                    context,
+                                                    target,
+                                                    viewModel
+                                                )
+                                                when (failure) {
+                                                    PlayFailure.NO_APP -> noPlayerMessage
+                                                    PlayFailure.NO_STREAM -> streamFailedMessage
+                                                    null -> null
+                                                }?.let { message ->
+                                                    Toast
+                                                        .makeText(context, message, Toast.LENGTH_SHORT)
+                                                        .show()
+                                                }
+                                            }
+                                        }
+                                    )
+                                }
                                 if (currentFile.hasLocalCopy) {
                                     DropdownMenuItem(
                                         text = { Text(stringResource(Res.string.preview_share_copy)) },
@@ -964,6 +1005,30 @@ private const val SEPARATOR = "/"
 private const val ROW_FADE_MS = 180
 private const val CHEVRON_ROTATE_MS = 220
 private val INDENT_STEP = 16.dp
+
+private suspend fun playInAnotherApp(
+    context: Context,
+    file: DriveFile,
+    viewModel: PreviewViewModel
+): PlayFailure? {
+    val local = file.localPath?.let(::File)?.takeIf { it.isFile }
+    val uri = if (local != null) {
+        FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", local)
+    } else {
+        val url = viewModel.externalStreamUrl(file) ?: return PlayFailure.NO_STREAM
+        StreamingService.start(context, file.name)
+        Uri.parse(url)
+    }
+    val intent = Intent(Intent.ACTION_VIEW)
+        .setDataAndType(uri, file.mimeType.ifBlank { "video/*" })
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    return try {
+        context.startActivity(intent)
+        null
+    } catch (_: ActivityNotFoundException) {
+        PlayFailure.NO_APP
+    }
+}
 
 private fun shareFile(context: Context, file: DriveFile, chooserTitle: String) {
     val localPath = file.localPath ?: return

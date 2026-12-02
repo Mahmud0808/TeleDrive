@@ -523,6 +523,9 @@
     <string name="player_volume">Громкость</string>
     <string name="player_track_unsupported">Не поддерживается на этом устройстве</string>
     <string name="player_codec_unsupported">Устройство не может декодировать это видео. Скачайте его и откройте в другом плеере.</string>
+    <string name="preview_play_in_another_app">Воспроизвести в другом приложении</string>
+    <string name="preview_no_player_app">На этом устройстве нет приложения для воспроизведения</string>
+    <string name="preview_stream_failed">Не удалось запустить трансляцию</string>
     <string name="player_exit_full_screen">Выйти из полноэкранного режима</string>
     <string name="player_fewer_controls">Меньше элементов управления</string>
     <string name="player_full_screen">Полный экран</string>

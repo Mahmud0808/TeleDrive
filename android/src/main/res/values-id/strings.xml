@@ -59,6 +59,10 @@
     <string name="notification_update_title">Pembaruan tersedia</string>
     <string name="notification_upload_failed">Unggahan gagal</string>
     <string name="notification_upload_damaged">Unggahan rusak</string>
+    <string name="notification_streaming_title">Streaming %1$s</string>
+    <string name="notification_streaming_stop">Hentikan</string>
+    <string name="notification_channel_streaming">Streaming</string>
+    <string name="notification_channel_streaming_desc">Muncul saat video diputar di aplikasi lain</string>
     <string name="notification_uploading_many">Mengunggah %1$d dari %2$d file</string>
     <string name="notification_uploading_one">Mengunggah satu file</string>
 </resources>

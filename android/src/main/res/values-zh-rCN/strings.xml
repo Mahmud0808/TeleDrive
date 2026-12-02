@@ -59,6 +59,10 @@
     <string name="notification_update_title">有新版本</string>
     <string name="notification_upload_failed">上传失败</string>
     <string name="notification_upload_damaged">上传已损坏</string>
+    <string name="notification_streaming_title">正在串流 %1$s</string>
+    <string name="notification_streaming_stop">停止</string>
+    <string name="notification_channel_streaming">串流</string>
+    <string name="notification_channel_streaming_desc">在其他应用中播放视频时显示</string>
     <string name="notification_uploading_many">正在上传第 %1$d 个文件，共 %2$d 个</string>
     <string name="notification_uploading_one">正在上传文件</string>
 </resources>

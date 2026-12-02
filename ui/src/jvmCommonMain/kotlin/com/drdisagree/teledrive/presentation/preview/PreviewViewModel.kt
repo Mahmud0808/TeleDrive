@@ -4,6 +4,23 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+import com.drdisagree.teledrive.core.common.AppResult
+import com.drdisagree.teledrive.core.files.DeleteConsentRequest
+import com.drdisagree.teledrive.core.media.LocalStreamServer
+import com.drdisagree.teledrive.core.media.MediaSourceFactory
+import com.drdisagree.teledrive.domain.model.DriveFile
+import com.drdisagree.teledrive.domain.model.FileCategory
+import com.drdisagree.teledrive.domain.model.FileQuerySpec
+import com.drdisagree.teledrive.domain.model.FileSortField
+import com.drdisagree.teledrive.domain.model.LinkMetadata
+import com.drdisagree.teledrive.domain.model.SortDirection
+import com.drdisagree.teledrive.domain.repository.FileRepository
+import com.drdisagree.teledrive.domain.repository.SettingsRepository
+import com.drdisagree.teledrive.domain.repository.TransferRepository
+import com.drdisagree.teledrive.domain.repository.TrashRepository
+import com.drdisagree.teledrive.presentation.common.UiText
+import com.drdisagree.teledrive.presentation.common.toUiText
+import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.message_download_queued
 import com.drdisagree.teledrive.resources.message_moved_to_trash
@@ -17,21 +34,6 @@ import com.drdisagree.teledrive.resources.preview_nothing_to_remove
 import com.drdisagree.teledrive.resources.preview_removed_favorites
 import com.drdisagree.teledrive.resources.preview_unarchived
 import com.drdisagree.teledrive.resources.preview_unhidden
-import com.drdisagree.teledrive.core.files.DeleteConsentRequest
-import com.drdisagree.teledrive.core.common.AppResult
-import com.drdisagree.teledrive.domain.model.FileQuerySpec
-import com.drdisagree.teledrive.domain.model.DriveFile
-import com.drdisagree.teledrive.domain.model.FileCategory
-import com.drdisagree.teledrive.domain.model.FileSortField
-import com.drdisagree.teledrive.domain.model.LinkMetadata
-import com.drdisagree.teledrive.domain.model.SortDirection
-import com.drdisagree.teledrive.domain.repository.FileRepository
-import com.drdisagree.teledrive.domain.repository.SettingsRepository
-import com.drdisagree.teledrive.domain.repository.TransferRepository
-import com.drdisagree.teledrive.domain.repository.TrashRepository
-import com.drdisagree.teledrive.presentation.common.UiText
-import com.drdisagree.teledrive.presentation.common.toUiText
-import com.drdisagree.teledrive.presentation.navigation.Route
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -59,7 +61,9 @@ class PreviewViewModel(
     private val trashRepository: TrashRepository,
     private val transferRepository: TransferRepository,
     private val settingsRepository: SettingsRepository,
-    private val contentResolver: PreviewContentResolver
+    private val contentResolver: PreviewContentResolver,
+    private val mediaSourceFactory: MediaSourceFactory,
+    private val localStreamServer: LocalStreamServer
 ) : ViewModel() {
 
     private val route: Route.Preview = savedStateHandle.toRoute()
@@ -195,6 +199,11 @@ class PreviewViewModel(
                     PreviewContent.Loading
                 )
         }
+
+    suspend fun externalStreamUrl(file: DriveFile): String? {
+        val source = mediaSourceFactory.sourceFor(file) ?: return null
+        return localStreamServer.serve(file.name, file.mimeType, source)
+    }
 
     fun observeFile(fileId: String): Flow<DriveFile?> = flow {
         fileRepository.reconcileLocalCopies(listOf(fileId))

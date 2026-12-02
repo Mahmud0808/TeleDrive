@@ -59,6 +59,10 @@
     <string name="notification_update_title">Aggiornamento disponibile</string>
     <string name="notification_upload_failed">Caricamento non riuscito</string>
     <string name="notification_upload_damaged">Caricamento danneggiato</string>
+    <string name="notification_streaming_title">Streaming di %1$s</string>
+    <string name="notification_streaming_stop">Interrompi</string>
+    <string name="notification_channel_streaming">Streaming</string>
+    <string name="notification_channel_streaming_desc">Visibile mentre un video viene riprodotto in un\'altra app</string>
     <string name="notification_uploading_many">Caricamento di %1$d file su %2$d in corso</string>
     <string name="notification_uploading_one">Caricamento di un file in corso</string>
 </resources>

@@ -481,6 +481,9 @@
     <string name="player_volume">音量</string>
     <string name="player_track_unsupported">此设备不支持</string>
     <string name="player_codec_unsupported">此设备无法解码该视频，请下载后用其他应用播放。</string>
+    <string name="preview_play_in_another_app">在其他应用中播放</string>
+    <string name="preview_no_player_app">此设备上没有可播放此文件的应用</string>
+    <string name="preview_stream_failed">无法开始串流</string>
     <string name="player_exit_full_screen">退出全屏</string>
     <string name="player_fewer_controls">收起控制栏</string>
     <string name="player_full_screen">全屏</string>

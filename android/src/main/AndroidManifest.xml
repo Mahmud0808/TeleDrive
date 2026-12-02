@@ -104,6 +104,10 @@
                 tools:node="remove" />
         </provider>
         <service
+            android:name=".core.media.StreamingService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <service
             android:name=".core.transfer.MediaTriggerService"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />

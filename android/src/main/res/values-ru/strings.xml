@@ -59,6 +59,10 @@
     <string name="notification_update_title">Доступно обновление</string>
     <string name="notification_upload_failed">Ошибка загрузки</string>
     <string name="notification_upload_damaged">Загрузка повреждена</string>
+    <string name="notification_streaming_title">Трансляция: %1$s</string>
+    <string name="notification_streaming_stop">Остановить</string>
+    <string name="notification_channel_streaming">Трансляция</string>
+    <string name="notification_channel_streaming_desc">Показывается, пока видео воспроизводится в другом приложении</string>
     <string name="notification_uploading_many">Отправка файлов: %1$d из %2$d</string>
     <string name="notification_uploading_one">Отправка файла</string>
 </resources>

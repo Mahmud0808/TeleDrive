@@ -495,6 +495,9 @@
     <string name="player_volume">Volume</string>
     <string name="player_track_unsupported">Non supportato su questo dispositivo</string>
     <string name="player_codec_unsupported">Questo dispositivo non è in grado di decodificare il video. Scaricalo e riproducilo con un\'altra app.</string>
+    <string name="preview_play_in_another_app">Riproduci in un\'altra app</string>
+    <string name="preview_no_player_app">Nessuna app su questo dispositivo può riprodurlo</string>
+    <string name="preview_stream_failed">Impossibile avviare lo streaming</string>
     <string name="player_exit_full_screen">Esci da schermo intero</string>
     <string name="player_fewer_controls">Meno controlli</string>
     <string name="player_full_screen">Schermo intero</string>

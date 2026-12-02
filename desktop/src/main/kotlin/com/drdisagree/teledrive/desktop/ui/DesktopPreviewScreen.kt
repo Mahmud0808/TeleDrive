@@ -58,6 +58,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -96,6 +97,7 @@ import com.drdisagree.teledrive.desktop.resources.preview_open_externally
 import com.drdisagree.teledrive.desktop.resources.preview_open_failed
 import com.drdisagree.teledrive.desktop.resources.preview_stream
 import com.drdisagree.teledrive.domain.model.DriveFile
+import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.LinkedText
 import com.drdisagree.teledrive.presentation.common.MarkdownText
@@ -130,17 +132,21 @@ import com.drdisagree.teledrive.resources.preview_file_info
 import com.drdisagree.teledrive.resources.preview_image_undecodable
 import com.drdisagree.teledrive.resources.preview_move_to_trash
 import com.drdisagree.teledrive.resources.preview_next
+import com.drdisagree.teledrive.resources.preview_no_player_app
 import com.drdisagree.teledrive.resources.preview_no_preview
+import com.drdisagree.teledrive.resources.preview_play_in_another_app
 import com.drdisagree.teledrive.resources.preview_preparing
 import com.drdisagree.teledrive.resources.preview_previous
 import com.drdisagree.teledrive.resources.preview_progress_bytes
 import com.drdisagree.teledrive.resources.preview_remove_favorites
 import com.drdisagree.teledrive.resources.preview_requires_download
+import com.drdisagree.teledrive.resources.preview_stream_failed
 import com.drdisagree.teledrive.resources.preview_truncated_download_view
 import com.drdisagree.teledrive.resources.preview_unarchive
 import java.awt.Desktop
 import java.io.File
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import me.saket.telephoto.zoomable.ZoomSpec
 import me.saket.telephoto.zoomable.ZoomableContentLocation
 import me.saket.telephoto.zoomable.rememberZoomableState
@@ -180,6 +186,27 @@ fun DesktopPreviewScreen(
     LaunchedEffect(file?.id) { playerChromeVisible = true }
 
     val snackbarHostState = remember { SnackbarHostState() }
+    val playScope = rememberCoroutineScope()
+    val externalPlayer = koinInject<ExternalMediaPlayer>()
+    val streamFailedMessage = stringResource(Res.string.preview_stream_failed)
+    val noPlayerMessage = stringResource(Res.string.preview_no_player_app)
+    val playInAnotherApp: (DriveFile) -> Unit = { target ->
+        playScope.launch {
+            val local = target.localPath?.takeIf { File(it).isFile }
+            val message = when {
+                local != null -> noPlayerMessage.takeUnless { openExternally(local) }
+                else -> {
+                    val url = viewModel.externalStreamUrl(target)
+                    when {
+                        url == null -> streamFailedMessage
+                        !externalPlayer.play(url) -> noPlayerMessage
+                        else -> null
+                    }
+                }
+            }
+            message?.let { snackbarHostState.showSnackbar(it) }
+        }
+    }
     LaunchedEffect(Unit) {
         viewModel.messages.collect { snackbarHostState.showSnackbar(it.load()) }
     }
@@ -228,7 +255,8 @@ fun DesktopPreviewScreen(
                                 viewModel = viewModel,
                                 onDismiss = { showOverflow = false },
                                 onRename = { renameTarget = it },
-                                onTrash = { trashTarget = it }
+                                onTrash = { trashTarget = it },
+                                onPlayInAnotherApp = playInAnotherApp
                             )
                         }
                     }
@@ -359,7 +387,8 @@ private fun PreviewOverflowMenu(
     viewModel: PreviewViewModel,
     onDismiss: () -> Unit,
     onRename: (DriveFile) -> Unit,
-    onTrash: (DriveFile) -> Unit
+    onTrash: (DriveFile) -> Unit,
+    onPlayInAnotherApp: (DriveFile) -> Unit
 ) {
     val fileRevealer = LocalFileRevealer.current
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
@@ -375,6 +404,15 @@ private fun PreviewOverflowMenu(
                 viewModel.setFavorite(file, !file.isFavorite)
             }
         )
+        if (file.category == FileCategory.VIDEO || file.category == FileCategory.AUDIO) {
+            DropdownMenuItem(
+                text = { Text(stringResource(Res.string.preview_play_in_another_app)) },
+                onClick = {
+                    onDismiss()
+                    onPlayInAnotherApp(file)
+                }
+            )
+        }
         val localPath = file.localPath
         if (fileRevealer != null && localPath != null) {
             DropdownMenuItem(

@@ -59,6 +59,10 @@
     <string name="notification_update_title">Update available</string>
     <string name="notification_upload_failed">Upload failed</string>
     <string name="notification_upload_damaged">Upload damaged</string>
+    <string name="notification_streaming_title">Streaming %1$s</string>
+    <string name="notification_streaming_stop">Stop</string>
+    <string name="notification_channel_streaming">Streaming</string>
+    <string name="notification_channel_streaming_desc">Shows while a video plays in another app</string>
     <string name="notification_uploading_many">Uploading %1$d of %2$d files</string>
     <string name="notification_uploading_one">Uploading a file</string>
 </resources>

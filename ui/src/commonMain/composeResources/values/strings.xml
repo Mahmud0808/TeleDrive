@@ -495,6 +495,9 @@
     <string name="player_volume">Volume</string>
     <string name="player_track_unsupported">Not supported on this device</string>
     <string name="player_codec_unsupported">This device cannot decode this video. Download it and play it in another app.</string>
+    <string name="preview_play_in_another_app">Play in another app</string>
+    <string name="preview_no_player_app">No app on this device can play this</string>
+    <string name="preview_stream_failed">Couldn\'t start the stream</string>
     <string name="player_exit_full_screen">Exit full screen</string>
     <string name="player_fewer_controls">Fewer controls</string>
     <string name="player_full_screen">Full screen</string>

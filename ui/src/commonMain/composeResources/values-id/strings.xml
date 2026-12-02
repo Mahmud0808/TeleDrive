@@ -484,6 +484,9 @@
     <string name="player_volume">Volume</string>
     <string name="player_track_unsupported">Tidak didukung pada perangkat ini</string>
     <string name="player_codec_unsupported">Perangkat ini tidak dapat memecahkan kode video ini. Unduh dan putar di aplikasi lain.</string>
+    <string name="preview_play_in_another_app">Putar di aplikasi lain</string>
+    <string name="preview_no_player_app">Tidak ada aplikasi di perangkat ini yang bisa memutarnya</string>
+    <string name="preview_stream_failed">Tidak dapat memulai streaming</string>
     <string name="player_exit_full_screen">Keluar dari layar penuh</string>
     <string name="player_fewer_controls">Sedikit kontrol</string>
     <string name="player_full_screen">Layar penuh</string>

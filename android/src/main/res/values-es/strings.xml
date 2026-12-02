@@ -59,6 +59,10 @@
     <string name="notification_update_title">Actualización disponible</string>
     <string name="notification_upload_failed">Falló la subida</string>
     <string name="notification_upload_damaged">Subida dañada</string>
+    <string name="notification_streaming_title">Transmitiendo %1$s</string>
+    <string name="notification_streaming_stop">Detener</string>
+    <string name="notification_channel_streaming">Transmisión</string>
+    <string name="notification_channel_streaming_desc">Se muestra mientras un vídeo se reproduce en otra app</string>
     <string name="notification_uploading_many">Subiendo %1$d de %2$d archivos</string>
     <string name="notification_uploading_one">Subiendo un archivo</string>
 </resources>
