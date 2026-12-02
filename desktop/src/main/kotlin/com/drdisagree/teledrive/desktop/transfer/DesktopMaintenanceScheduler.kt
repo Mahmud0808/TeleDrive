@@ -84,7 +84,7 @@ class DesktopMaintenanceScheduler(
         .distinctUntilChanged()
         .flatMapLatest { chatId ->
             channelRepository.observeChannels().map { channels ->
-                channels.firstOrNull { it.chatId == chatId }?.backupFolders.orEmpty()
+                channels.firstOrNull { it.chatId == chatId }?.activeBackupFolders.orEmpty()
             }
         }
         .distinctUntilChanged()

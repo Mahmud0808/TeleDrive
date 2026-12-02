@@ -418,13 +418,14 @@ private fun channelSubtitle(channel: DriveChannel, encrypted: String?): String =
             append(" · opens on first use")
         }
     }
-    if (channel.backupFolders.isNotEmpty()) {
+    val activeFolders = channel.activeBackupFolders.size
+    if (activeFolders > 0) {
         append(" · ")
         append(
-            if (channel.backupFolders.size == 1) {
+            if (activeFolders == 1) {
                 "1 backup folder"
             } else {
-                "${channel.backupFolders.size} backup folders"
+                "$activeFolders backup folders"
             }
         )
     }

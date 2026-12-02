@@ -7,6 +7,7 @@ data class DriveChannel(
     val remoteFileCount: Int,
     val storedBytes: Long,
     val backupFolders: Set<String>,
+    val pausedBackupFolders: Set<String> = emptySet(),
     val photoPath: String?,
     val isActive: Boolean,
     val isIndexed: Boolean,
@@ -17,6 +18,9 @@ data class DriveChannel(
     /** The part the user chose, empty for a drive that was never named. */
     val label: String
         get() = title.removePrefix(DRIVE_PREFIX).trim()
+
+    val activeBackupFolders: Set<String>
+        get() = backupFolders - pausedBackupFolders
 
     val displayName: String
         get() = label.ifEmpty { DRIVE_PREFIX }

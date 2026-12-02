@@ -78,7 +78,7 @@ class BackupRepositoryImpl(
         val prefs = settingsRepository.preferences.first()
         val activeChatId = prefs.storageChatId
         val folders = if (activeChatId != null) {
-            channelRepository.backupFolders(activeChatId)
+            channelRepository.activeBackupFolders(activeChatId)
         } else {
             emptySet()
         }
@@ -360,7 +360,7 @@ class BackupRepositoryImpl(
     override suspend fun syncActiveSessionWithSelection() {
         val session = backupDao.activeSession() ?: return
         val folders = settingsRepository.preferences.first().storageChatId
-            ?.let { channelRepository.backupFolders(it) }
+            ?.let { channelRepository.activeBackupFolders(it) }
             .orEmpty()
         var dropped = 0
         for (transfer in transferDao.bySession(session.id)) {

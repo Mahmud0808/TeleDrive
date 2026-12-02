@@ -183,7 +183,7 @@ class HomeViewModel(
             favoriteFolders = favorites,
             activeBackup = session,
             missingPermissions = missing,
-            backupFoldersSelected = drive?.backupFolders?.isNotEmpty() == true,
+            backupFoldersSelected = drive?.activeBackupFolders?.isNotEmpty() == true,
             activeChannel = drive,
             storage = storage,
             autoBackupEnabled = misc.autoBackupEnabled,

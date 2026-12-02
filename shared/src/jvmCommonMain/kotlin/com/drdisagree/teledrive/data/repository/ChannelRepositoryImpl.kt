@@ -261,7 +261,27 @@ class ChannelRepositoryImpl(
 
     override suspend fun setBackupFolders(chatId: Long, folders: Set<String>) {
         channelDao.setBackupFolders(chatId, folders.joinToString(FOLDER_SEPARATOR))
+        val paused = pausedBackupFolders(chatId)
+        if (paused.any { it !in folders }) {
+            channelDao.setPausedBackupFolders(
+                chatId,
+                paused.intersect(folders).joinToString(FOLDER_SEPARATOR)
+            )
+        }
     }
+
+    override suspend fun activeBackupFolders(chatId: Long): Set<String> =
+        backupFolders(chatId) - pausedBackupFolders(chatId)
+
+    override suspend fun setBackupFolderPaused(chatId: Long, folder: String, paused: Boolean) {
+        val current = pausedBackupFolders(chatId)
+        val updated = if (paused) current + folder else current - folder
+        if (updated == current) return
+        channelDao.setPausedBackupFolders(chatId, updated.joinToString(FOLDER_SEPARATOR))
+    }
+
+    private suspend fun pausedBackupFolders(chatId: Long): Set<String> =
+        channelDao.byId(chatId)?.pausedBackupFolders?.toFolderSet().orEmpty()
 
     /**
      * Fetched on every refresh so a changed picture propagates; a failed fetch keeps the last one.
@@ -302,6 +322,7 @@ class ChannelRepositoryImpl(
         remoteFileCount = remoteFileCount,
         storedBytes = channelDao.storedBytes(chatId),
         backupFolders = backupFolders.toFolderSet(),
+        pausedBackupFolders = pausedBackupFolders.toFolderSet(),
         photoPath = photoPath?.takeIf { File(it).exists() },
         isActive = chatId == activeId,
         isIndexed = lastOpenedAt > 0 || channelDao.fileCount(chatId) > 0,
