@@ -24,6 +24,8 @@ data class OnboardingUiState(
     val selectedChatId: Long? = null,
     val channelCreated: Boolean = false,
     val backupDcim: Boolean = true,
+    val cameraFolderAvailable: Boolean = true,
+    val backupConditionsAvailable: Boolean = true,
     val backupPictures: Boolean = true,
     val backupMovies: Boolean = false,
     val autoBackupEnabled: Boolean = true,

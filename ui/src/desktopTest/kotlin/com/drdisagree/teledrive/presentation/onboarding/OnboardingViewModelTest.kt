@@ -85,6 +85,8 @@ class OnboardingViewModelTest {
 
     private object FakeCapabilities : PlatformCapabilities {
         override val supportsAutoBackup = false
+        override val supportsBackupConditions = false
+        override val supportsStartWithComputer = false
         override val requiresPermissions = false
         override val supportsPullToRefresh = false
         override val supportsAppLock = false

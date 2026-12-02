@@ -990,4 +990,8 @@
         <item>Bahasa Indonesia</item>
         <item>Italiano</item>
     </string-array>
+    <string name="settings_back_new_files_instantly">Cadangkan file baru seketika</string>
+    <string name="settings_uploads_new_files_soon">Mengunggah file baru dan yang berubah segera setelah muncul</string>
+    <string name="settings_start_with_computer">Mulai bersama komputer</string>
+    <string name="settings_start_with_computer_summary">Terbuka di tray agar pencadangan terus berjalan</string>
 </resources>

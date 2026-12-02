@@ -15,6 +15,7 @@ object PreferenceKeys {
 
     val AUTO_BACKUP_ENABLED = booleanPreferencesKey("auto_backup_enabled")
     val INSTANT_BACKUP_ENABLED = booleanPreferencesKey("instant_backup_enabled")
+    val START_WITH_COMPUTER = booleanPreferencesKey("start_with_computer")
     val BACKUP_FOLDERS = stringSetPreferencesKey("backup_folders")
     val BACKUP_WIFI_ONLY = booleanPreferencesKey("backup_wifi_only")
     val DOWNLOAD_DIRECTORY = stringPreferencesKey("download_directory")

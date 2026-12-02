@@ -1020,4 +1020,8 @@
         <item>Bahasa Indonesia</item>
         <item>Italiano</item>
     </string-array>
+    <string name="settings_back_new_files_instantly">Сразу сохранять новые файлы</string>
+    <string name="settings_uploads_new_files_soon">Загружает новые и изменённые файлы сразу после появления</string>
+    <string name="settings_start_with_computer">Запускать вместе с компьютером</string>
+    <string name="settings_start_with_computer_summary">Открывается в трее, чтобы резервное копирование продолжалось</string>
 </resources>

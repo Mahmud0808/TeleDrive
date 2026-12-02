@@ -6,6 +6,10 @@ interface PlatformCapabilities {
 
     val supportsAutoBackup: Boolean
 
+    val supportsBackupConditions: Boolean
+
+    val supportsStartWithComputer: Boolean
+
     val requiresPermissions: Boolean
 
     val supportsPullToRefresh: Boolean

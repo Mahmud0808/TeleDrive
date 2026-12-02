@@ -992,4 +992,8 @@
         <item>Bahasa Indonesia</item>
         <item>Italiano</item>
     </string-array>
+    <string name="settings_back_new_files_instantly">Fazer backup de novos arquivos na hora</string>
+    <string name="settings_uploads_new_files_soon">Envia arquivos novos e alterados assim que aparecem</string>
+    <string name="settings_start_with_computer">Iniciar com o computador</string>
+    <string name="settings_start_with_computer_summary">Abre na bandeja para o backup continuar</string>
 </resources>

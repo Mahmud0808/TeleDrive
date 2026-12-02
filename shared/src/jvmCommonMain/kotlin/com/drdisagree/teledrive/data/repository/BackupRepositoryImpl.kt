@@ -5,6 +5,7 @@ import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.AppStoragePaths
+import com.drdisagree.teledrive.core.files.DriveFolderMapper
 import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.media.MediaMetadataExtractor
@@ -263,20 +264,11 @@ class BackupRepositoryImpl(
         }
     }
 
-    private fun relativeToStorageRoot(absolutePath: String): String {
-        val normalized = absolutePath.trimEnd('/')
-        val primary = storagePaths.externalStorageRoot?.absolutePath?.trimEnd('/')
-        if (primary != null) {
-            if (normalized == primary) return ""
-            if (normalized.startsWith("$primary/")) return normalized.removePrefix("$primary/")
-        }
-        if (normalized.startsWith(VOLUME_MOUNT_ROOT)) {
-            val rest = normalized.removePrefix(VOLUME_MOUNT_ROOT)
-            val separator = rest.indexOf('/')
-            return if (separator >= 0) rest.substring(separator + 1) else ""
-        }
-        return normalized.trimStart('/')
-    }
+    private fun relativeToStorageRoot(absolutePath: String): String =
+        DriveFolderMapper.relativeFolder(
+            absolutePath,
+            storagePaths.externalStorageRoot?.absolutePath
+        )
 
     /**
      * Refreshes size, timestamp and hash first, or the backup record is stale and every later scan
@@ -390,10 +382,8 @@ class BackupRepositoryImpl(
         transfer.fileId?.let { fileDao.setBackupStateIfLocalOnly(it, BackupState.NONE) }
     }
 
-    private fun isInsideFolder(path: String, folder: String): Boolean {
-        val root = folder.trimEnd('/')
-        return path == root || path.startsWith("$root/")
-    }
+    private fun isInsideFolder(path: String, folder: String): Boolean =
+        DriveFolderMapper.isInside(path, folder)
 
     override suspend fun refreshActiveSession() {
         backupDao.activeSession()?.let { backupSessionTracker.refresh(it.id) }
@@ -421,6 +411,5 @@ class BackupRepositoryImpl(
     companion object {
         private const val TAG = "BackupRepository"
         private const val ENQUEUE_BATCH = 500
-        private const val VOLUME_MOUNT_ROOT = "/storage/"
     }
 }

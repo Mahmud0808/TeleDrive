@@ -1,6 +1,5 @@
 package com.drdisagree.teledrive.presentation.settings
 
-import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -36,27 +35,30 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import org.jetbrains.compose.resources.StringArrayResource
-import org.jetbrains.compose.resources.stringArrayResource
-import org.jetbrains.compose.resources.pluralStringResource
-import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.unit.dp
-import org.koin.compose.viewmodel.koinViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.drdisagree.teledrive.core.telegram.TelegramConnectionState
 import com.drdisagree.teledrive.domain.model.AppLanguage
-import com.drdisagree.teledrive.resources.settings_delete_after_upload
-import com.drdisagree.teledrive.resources.settings_delete_after_upload_summary
+import com.drdisagree.teledrive.domain.model.AppTheme
+import com.drdisagree.teledrive.domain.model.LayoutDensity
+import com.drdisagree.teledrive.domain.model.ViewMode
+import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
+import com.drdisagree.teledrive.presentation.common.Formatters
+import com.drdisagree.teledrive.presentation.common.UiText
+import com.drdisagree.teledrive.presentation.components.ChoiceDialog
+import com.drdisagree.teledrive.presentation.components.ConfirmDialog
+import com.drdisagree.teledrive.presentation.components.LoadingState
+import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
+import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
+import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
+import com.drdisagree.teledrive.presentation.platform.LocalDeviceOwnerGate
+import com.drdisagree.teledrive.presentation.platform.LocalDownloadLocationConfigurable
+import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
+import com.drdisagree.teledrive.presentation.platform.LocalFolderPicker
+import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
+import com.drdisagree.teledrive.presentation.platform.LocalStandardFolders
+import com.drdisagree.teledrive.presentation.platform.PickResult
 import com.drdisagree.teledrive.resources.Res
-import com.drdisagree.teledrive.resources.language_english
-import com.drdisagree.teledrive.resources.language_indonesian
-import com.drdisagree.teledrive.resources.language_italian
-import com.drdisagree.teledrive.resources.language_labels
-import com.drdisagree.teledrive.resources.language_chinese
-import com.drdisagree.teledrive.resources.language_spanish
-import com.drdisagree.teledrive.resources.language_portuguese_br
-import com.drdisagree.teledrive.resources.language_russian
-import com.drdisagree.teledrive.resources.language_system
-import com.drdisagree.teledrive.resources.settings_language
 import com.drdisagree.teledrive.resources.backup_folder_remove_message
 import com.drdisagree.teledrive.resources.backup_folder_subtitle
 import com.drdisagree.teledrive.resources.backup_interval_labels
@@ -66,6 +68,15 @@ import com.drdisagree.teledrive.resources.common_back
 import com.drdisagree.teledrive.resources.common_clear
 import com.drdisagree.teledrive.resources.common_free_space
 import com.drdisagree.teledrive.resources.common_storage_channels
+import com.drdisagree.teledrive.resources.language_chinese
+import com.drdisagree.teledrive.resources.language_english
+import com.drdisagree.teledrive.resources.language_indonesian
+import com.drdisagree.teledrive.resources.language_italian
+import com.drdisagree.teledrive.resources.language_labels
+import com.drdisagree.teledrive.resources.language_portuguese_br
+import com.drdisagree.teledrive.resources.language_russian
+import com.drdisagree.teledrive.resources.language_spanish
+import com.drdisagree.teledrive.resources.language_system
 import com.drdisagree.teledrive.resources.lock_timeout_labels
 import com.drdisagree.teledrive.resources.rebuild_indexed_files
 import com.drdisagree.teledrive.resources.settings_add_another_folder
@@ -74,12 +85,14 @@ import com.drdisagree.teledrive.resources.settings_archived_shortcut
 import com.drdisagree.teledrive.resources.settings_auto_clear_trash
 import com.drdisagree.teledrive.resources.settings_auto_lock
 import com.drdisagree.teledrive.resources.settings_automatic_backup
+import com.drdisagree.teledrive.resources.settings_back_new_files_instantly
 import com.drdisagree.teledrive.resources.settings_back_new_media_instantly
 import com.drdisagree.teledrive.resources.settings_background_playback
 import com.drdisagree.teledrive.resources.settings_backup_folders_title
 import com.drdisagree.teledrive.resources.settings_backup_interval
 import com.drdisagree.teledrive.resources.settings_backup_results
 import com.drdisagree.teledrive.resources.settings_block_screenshots
+import com.drdisagree.teledrive.resources.settings_block_screenshots_app_lock
 import com.drdisagree.teledrive.resources.settings_cache_current_size
 import com.drdisagree.teledrive.resources.settings_cache_limit
 import com.drdisagree.teledrive.resources.settings_cached_previews_thumbnails_temporary
@@ -92,6 +105,11 @@ import com.drdisagree.teledrive.resources.settings_clear_thumbnails_title
 import com.drdisagree.teledrive.resources.settings_compact_layout
 import com.drdisagree.teledrive.resources.settings_confirm_removing_lock
 import com.drdisagree.teledrive.resources.settings_debug_logging
+import com.drdisagree.teledrive.resources.settings_delete_after_upload
+import com.drdisagree.teledrive.resources.settings_delete_after_upload_summary
+import com.drdisagree.teledrive.resources.settings_download_location
+import com.drdisagree.teledrive.resources.settings_download_location_default
+import com.drdisagree.teledrive.resources.settings_download_location_reset
 import com.drdisagree.teledrive.resources.settings_dynamic_color
 import com.drdisagree.teledrive.resources.settings_encrypt_thumbnails
 import com.drdisagree.teledrive.resources.settings_encrypt_uploads
@@ -102,15 +120,18 @@ import com.drdisagree.teledrive.resources.settings_files_folders_skipped_backup
 import com.drdisagree.teledrive.resources.settings_files_sealed_leaving_device
 import com.drdisagree.teledrive.resources.settings_files_stay_telegram_channel
 import com.drdisagree.teledrive.resources.settings_folder_unreadable
+import com.drdisagree.teledrive.resources.settings_free_up_none
 import com.drdisagree.teledrive.resources.settings_free_up_space_title
-import com.drdisagree.teledrive.resources.settings_gallery_previews_regenerated_browse
+import com.drdisagree.teledrive.resources.settings_free_up_subtitle
 import com.drdisagree.teledrive.resources.settings_gallery_grid_columns
 import com.drdisagree.teledrive.resources.settings_gallery_grid_view
+import com.drdisagree.teledrive.resources.settings_gallery_previews_regenerated_browse
 import com.drdisagree.teledrive.resources.settings_grid_columns
 import com.drdisagree.teledrive.resources.settings_grid_view
 import com.drdisagree.teledrive.resources.settings_hidden_shortcut
 import com.drdisagree.teledrive.resources.settings_hides_app_screenshots_screen
 import com.drdisagree.teledrive.resources.settings_key_backup_stored
+import com.drdisagree.teledrive.resources.settings_language
 import com.drdisagree.teledrive.resources.settings_link_previews
 import com.drdisagree.teledrive.resources.settings_link_previews_subtitle
 import com.drdisagree.teledrive.resources.settings_local_copies_files_already
@@ -144,6 +165,8 @@ import com.drdisagree.teledrive.resources.settings_shown_channels_private_owned
 import com.drdisagree.teledrive.resources.settings_shows_archived_collection_home
 import com.drdisagree.teledrive.resources.settings_shows_hidden_collection_home
 import com.drdisagree.teledrive.resources.settings_skip_files_larger_than
+import com.drdisagree.teledrive.resources.settings_start_with_computer
+import com.drdisagree.teledrive.resources.settings_start_with_computer_summary
 import com.drdisagree.teledrive.resources.settings_state_connected
 import com.drdisagree.teledrive.resources.settings_state_connecting
 import com.drdisagree.teledrive.resources.settings_state_syncing
@@ -157,6 +180,7 @@ import com.drdisagree.teledrive.resources.settings_transfers_wi_fi_only
 import com.drdisagree.teledrive.resources.settings_transfers_wi_fi_only_summary
 import com.drdisagree.teledrive.resources.settings_turn_off_app_lock
 import com.drdisagree.teledrive.resources.settings_unlock_files_encrypted_earlier
+import com.drdisagree.teledrive.resources.settings_uploads_new_files_soon
 import com.drdisagree.teledrive.resources.settings_uploads_photos_videos_soon
 import com.drdisagree.teledrive.resources.settings_uploads_stay_unencrypted_set
 import com.drdisagree.teledrive.resources.settings_use_wallpaper_colors_available
@@ -167,32 +191,12 @@ import com.drdisagree.teledrive.resources.theme_labels
 import com.drdisagree.teledrive.resources.theme_light
 import com.drdisagree.teledrive.resources.theme_system
 import com.drdisagree.teledrive.resources.trash_clear_labels
-import com.drdisagree.teledrive.core.telegram.TelegramConnectionState
-import com.drdisagree.teledrive.domain.model.AppTheme
-import com.drdisagree.teledrive.domain.model.LayoutDensity
-import com.drdisagree.teledrive.domain.model.ViewMode
-import com.drdisagree.teledrive.presentation.platform.LocalDownloadLocationConfigurable
-import com.drdisagree.teledrive.resources.settings_download_location
-import com.drdisagree.teledrive.resources.settings_download_location_default
-import com.drdisagree.teledrive.resources.settings_download_location_reset
-import com.drdisagree.teledrive.resources.settings_free_up_none
-import com.drdisagree.teledrive.resources.settings_free_up_subtitle
-import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
-import com.drdisagree.teledrive.presentation.platform.LocalStandardFolders
-import com.drdisagree.teledrive.presentation.platform.LocalDeviceOwnerGate
-import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
-import com.drdisagree.teledrive.presentation.platform.LocalFolderPicker
-import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
-import com.drdisagree.teledrive.presentation.platform.PickResult
-import com.drdisagree.teledrive.presentation.common.UiText
-import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
-import com.drdisagree.teledrive.presentation.common.Formatters
-import com.drdisagree.teledrive.presentation.components.ChoiceDialog
-import com.drdisagree.teledrive.presentation.components.ConfirmDialog
-import com.drdisagree.teledrive.presentation.components.LoadingState
-import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
-import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
-import com.drdisagree.teledrive.resources.settings_block_screenshots_app_lock
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringArrayResource
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringArrayResource
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.viewmodel.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -400,6 +404,7 @@ private fun BackupSection(
     onOpenExclusions: () -> Unit
 ) {
     val prefs = state.preferences
+    val capabilities = LocalPlatformCapabilities.current
     var folderToRemove by remember { mutableStateOf<String?>(null) }
     val folderUnreadableMessage = UiText.Resource(Res.string.settings_folder_unreadable)
     val folderPicker = LocalFolderPicker.current
@@ -466,11 +471,33 @@ private fun BackupSection(
         }
         add(visible = prefs.autoBackupEnabled) {
             SettingsSwitchRow(
-                title = stringResource(Res.string.settings_back_new_media_instantly),
-                subtitle = stringResource(Res.string.settings_uploads_photos_videos_soon),
+                title = stringResource(
+                    if (capabilities.supportsBackupConditions) {
+                        Res.string.settings_back_new_media_instantly
+                    } else {
+                        Res.string.settings_back_new_files_instantly
+                    }
+                ),
+                subtitle = stringResource(
+                    if (capabilities.supportsBackupConditions) {
+                        Res.string.settings_uploads_photos_videos_soon
+                    } else {
+                        Res.string.settings_uploads_new_files_soon
+                    }
+                ),
                 checked = prefs.instantBackupEnabled,
                 onChange = { value ->
                     viewModel.update { it.copy(instantBackupEnabled = value) }
+                }
+            )
+        }
+        add(visible = prefs.autoBackupEnabled && capabilities.supportsStartWithComputer) {
+            SettingsSwitchRow(
+                title = stringResource(Res.string.settings_start_with_computer),
+                subtitle = stringResource(Res.string.settings_start_with_computer_summary),
+                checked = prefs.startWithComputer,
+                onChange = { value ->
+                    viewModel.update { it.copy(startWithComputer = value) }
                 }
             )
         }
@@ -488,7 +515,7 @@ private fun BackupSection(
                 onClick = { showIntervalDialog = true }
             )
         }
-        add {
+        add(visible = capabilities.supportsBackupConditions) {
             SettingsSwitchRow(
                 title = stringResource(Res.string.settings_wi_fi_only),
                 subtitle = stringResource(Res.string.settings_wi_fi_only_summary),
@@ -496,7 +523,7 @@ private fun BackupSection(
                 onChange = { value -> viewModel.update { it.copy(backupWifiOnly = value) } }
             )
         }
-        add {
+        add(visible = capabilities.supportsBackupConditions) {
             SettingsSwitchRow(
                 title = stringResource(Res.string.settings_only_charging),
                 checked = prefs.backupChargingOnly,
@@ -566,7 +593,9 @@ private fun BackupSection(
         customFolders.forEach { folder ->
             add {
                 SettingsClickRow(
-                    title = folder.substringAfterLast('/'),
+                    title = folder.trimEnd('/', '\\')
+                        .substringAfterLast('/')
+                        .substringAfterLast('\\'),
                     subtitle = stringResource(Res.string.backup_folder_subtitle, folder),
                     onClick = { folderToRemove = folder }
                 )

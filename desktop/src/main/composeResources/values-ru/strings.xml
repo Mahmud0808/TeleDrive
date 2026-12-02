@@ -75,4 +75,9 @@
     <string name="transfer_error_verify_failed">Скачанный файл не совпадает с оригиналом. Попробуйте скачать его снова.</string>
     <string name="transfer_error_destination_full">Недостаточно свободного места в папке загрузок. Нужно %1$s.</string>
     <string name="transfer_error_cache_full">Недостаточно свободного места для временных файлов TeleDrive. Нужно %1$s.</string>
+    <string name="tray_open">Открыть TeleDrive</string>
+    <string name="tray_back_up_now">Создать резервную копию</string>
+    <string name="tray_quit">Выйти</string>
+    <string name="tray_running_title">TeleDrive продолжает работать</string>
+    <string name="tray_running_message">Резервное копирование и передачи продолжаются в фоне. Откройте или закройте приложение через значок в трее.</string>
 </resources>

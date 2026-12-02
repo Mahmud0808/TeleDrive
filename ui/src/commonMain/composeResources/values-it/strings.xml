@@ -995,5 +995,9 @@
         <item>Bahasa Indonesia</item>
 		<item>Italiano</item>
     </string-array>
+    <string name="settings_back_new_files_instantly">Esegui subito il backup dei nuovi file</string>
+    <string name="settings_uploads_new_files_soon">Carica i file nuovi e modificati appena compaiono</string>
+    <string name="settings_start_with_computer">Avvia con il computer</string>
+    <string name="settings_start_with_computer_summary">Si apre nell\'area di notifica così il backup continua</string>
 </resources>
 	

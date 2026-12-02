@@ -75,4 +75,9 @@
     <string name="transfer_error_verify_failed">File yang diunduh tidak cocok dengan aslinya. Coba unduh lagi.</string>
     <string name="transfer_error_destination_full">Tidak ada cukup ruang kosong di lokasi penyimpanan unduhan. Membutuhkan %1$s.</string>
     <string name="transfer_error_cache_full">Tidak ada cukup ruang kosong untuk file sementara TeleDrive. Membutuhkan %1$s.</string>
+    <string name="tray_open">Buka TeleDrive</string>
+    <string name="tray_back_up_now">Cadangkan sekarang</string>
+    <string name="tray_quit">Keluar</string>
+    <string name="tray_running_title">TeleDrive masih berjalan</string>
+    <string name="tray_running_message">Pencadangan dan transfer tetap berjalan di latar belakang. Gunakan ikon tray untuk membuka atau keluar.</string>
 </resources>

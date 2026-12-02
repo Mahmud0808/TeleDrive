@@ -85,11 +85,14 @@ import com.drdisagree.teledrive.desktop.network.DesktopNetworkMonitor
 import com.drdisagree.teledrive.desktop.permissions.DesktopPermissionChecker
 import com.drdisagree.teledrive.desktop.power.DesktopPowerMonitor
 import com.drdisagree.teledrive.desktop.publish.DesktopPublishScheduler
+import com.drdisagree.teledrive.desktop.startup.DesktopAutoStart
 import com.drdisagree.teledrive.desktop.transfer.DesktopBackupResumeScheduler
 import com.drdisagree.teledrive.desktop.transfer.DesktopDamagedUploadNotifier
+import com.drdisagree.teledrive.desktop.transfer.DesktopFolderWatcher
 import com.drdisagree.teledrive.desktop.transfer.DesktopMaintenanceScheduler
 import com.drdisagree.teledrive.desktop.transfer.DesktopTransferErrorMessages
 import com.drdisagree.teledrive.desktop.transfer.DesktopTransferScheduler
+import com.drdisagree.teledrive.desktop.tray.DesktopBackgroundPolicy
 import com.drdisagree.teledrive.domain.usecase.useCaseModule
 import com.drdisagree.teledrive.presentation.di.sharedUiModule
 import com.drdisagree.teledrive.presentation.platform.PlatformCapabilities
@@ -149,6 +152,9 @@ val desktopModule = module {
     singleOf(::DesktopTransferScheduler) bind TransferScheduler::class
     singleOf(::DesktopBackupResumeScheduler) bind BackupResumeScheduler::class
     singleOf(::DesktopMaintenanceScheduler) bind MaintenanceScheduler::class
+    singleOf(::DesktopFolderWatcher)
+    singleOf(::DesktopAutoStart)
+    singleOf(::DesktopBackgroundPolicy)
     singleOf(::DesktopLocalDataWiper) bind LocalDataWiper::class
     singleOf(::DesktopPublishScheduler) bind PublishScheduler::class
     single<TelegramClient> {

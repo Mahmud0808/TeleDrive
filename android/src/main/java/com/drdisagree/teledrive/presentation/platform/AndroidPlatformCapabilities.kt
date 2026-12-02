@@ -6,6 +6,10 @@ class AndroidPlatformCapabilities : PlatformCapabilities {
 
     override val supportsAutoBackup: Boolean = true
 
+    override val supportsBackupConditions: Boolean = true
+
+    override val supportsStartWithComputer: Boolean = false
+
     override val requiresPermissions: Boolean = true
 
     override val supportsPullToRefresh: Boolean = true

@@ -75,4 +75,9 @@
     <string name="transfer_error_verify_failed">The downloaded file doesn't match the original. Try downloading it again.</string>
     <string name="transfer_error_destination_full">Not enough free space where downloads are saved. Needs %1$s.</string>
     <string name="transfer_error_cache_full">Not enough free space for TeleDrive's temporary files. Needs %1$s.</string>
+    <string name="tray_open">Open TeleDrive</string>
+    <string name="tray_back_up_now">Back up now</string>
+    <string name="tray_quit">Quit</string>
+    <string name="tray_running_title">TeleDrive is still running</string>
+    <string name="tray_running_message">Backups and transfers keep going in the background. Use the tray icon to open or quit.</string>
 </resources>

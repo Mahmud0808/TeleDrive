@@ -43,7 +43,11 @@ class OnboardingViewModel(
     private val platformCapabilities: PlatformCapabilities
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(OnboardingUiState())
+    private val _uiState = MutableStateFlow(
+        OnboardingUiState(
+            backupConditionsAvailable = platformCapabilities.supportsBackupConditions
+        )
+    )
     val uiState: StateFlow<OnboardingUiState> = _uiState.asStateFlow()
 
     init {
@@ -337,7 +341,12 @@ class OnboardingViewModel(
 
     private fun advancePastChannel() {
         if (platformCapabilities.supportsAutoBackup) {
-            _uiState.update { it.copy(step = OnboardingStep.BACKUP_SETUP) }
+            _uiState.update {
+                it.copy(
+                    step = OnboardingStep.BACKUP_SETUP,
+                    cameraFolderAvailable = standardFolderPaths.camera != null
+                )
+            }
         } else {
             _uiState.update { it.copy(autoBackupEnabled = false) }
             finishSetup()

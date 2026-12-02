@@ -75,6 +75,8 @@ class SettingsRepositoryImpl(
                 ?: defaults.autoBackupEnabled,
             instantBackupEnabled = this[PreferenceKeys.INSTANT_BACKUP_ENABLED]
                 ?: defaults.instantBackupEnabled,
+            startWithComputer = this[PreferenceKeys.START_WITH_COMPUTER]
+                ?: defaults.startWithComputer,
             backupFolders = this[PreferenceKeys.BACKUP_FOLDERS] ?: defaults.backupFolders,
             backupWifiOnly = this[PreferenceKeys.BACKUP_WIFI_ONLY] ?: defaults.backupWifiOnly,
             downloadDirectory = this[PreferenceKeys.DOWNLOAD_DIRECTORY],
@@ -176,6 +178,7 @@ class SettingsRepositoryImpl(
             ?: remove(PreferenceKeys.STORAGE_CHAT_ID)
         this[PreferenceKeys.AUTO_BACKUP_ENABLED] = prefs.autoBackupEnabled
         this[PreferenceKeys.INSTANT_BACKUP_ENABLED] = prefs.instantBackupEnabled
+        this[PreferenceKeys.START_WITH_COMPUTER] = prefs.startWithComputer
         this[PreferenceKeys.BACKUP_FOLDERS] = prefs.backupFolders
         this[PreferenceKeys.BACKUP_WIFI_ONLY] = prefs.backupWifiOnly
         prefs.downloadDirectory?.let { this[PreferenceKeys.DOWNLOAD_DIRECTORY] = it }

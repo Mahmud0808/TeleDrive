@@ -75,4 +75,9 @@
     <string name="transfer_error_verify_failed">O arquivo baixado não corresponde ao original. Tente baixá-lo novamente.</string>
     <string name="transfer_error_destination_full">Não há espaço livre suficiente onde os downloads são salvos. São necessários %1$s.</string>
     <string name="transfer_error_cache_full">Não há espaço livre suficiente para os arquivos temporários do TeleDrive. São necessários %1$s.</string>
+    <string name="tray_open">Abrir o TeleDrive</string>
+    <string name="tray_back_up_now">Fazer backup agora</string>
+    <string name="tray_quit">Sair</string>
+    <string name="tray_running_title">O TeleDrive continua em execução</string>
+    <string name="tray_running_message">Backups e transferências continuam em segundo plano. Use o ícone na bandeja para abrir ou sair.</string>
 </resources>

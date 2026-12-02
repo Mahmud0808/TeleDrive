@@ -75,4 +75,9 @@
     <string name="transfer_error_verify_failed">下载的文件与原文件不一致，请重新下载。</string>
     <string name="transfer_error_destination_full">下载保存位置的可用空间不足，还需要 %1$s。</string>
     <string name="transfer_error_cache_full">TeleDrive 临时文件的可用空间不足，需要 %1$s。</string>
+    <string name="tray_open">打开 TeleDrive</string>
+    <string name="tray_back_up_now">立即备份</string>
+    <string name="tray_quit">退出</string>
+    <string name="tray_running_title">TeleDrive 仍在运行</string>
+    <string name="tray_running_message">备份和传输会在后台继续。使用托盘图标打开或退出。</string>
 </resources>
