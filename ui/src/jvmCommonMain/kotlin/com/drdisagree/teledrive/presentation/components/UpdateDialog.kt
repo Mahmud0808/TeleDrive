@@ -35,33 +35,39 @@ fun UpdateDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.about_update_title, release.version)) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                Text(
-                    text = stringResource(
-                        Res.string.about_update_from,
-                        currentVersion,
-                        release.version
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                if (release.notes.isNotBlank()) {
-                    Spacer(Modifier.height(12.dp))
-                    MarkdownText(
-                        text = release.notes,
-                        onOpenUrl = onOpenUrl
+            FocusRingHost {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    Text(
+                        text = stringResource(
+                            Res.string.about_update_from,
+                            currentVersion,
+                            release.version
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    if (release.notes.isNotBlank()) {
+                        Spacer(Modifier.height(12.dp))
+                        MarkdownText(
+                            text = release.notes,
+                            onOpenUrl = onOpenUrl
+                        )
+                    }
                 }
             }
         },
         confirmButton = {
-            Button(onClick = onDownload, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(Res.string.about_update_download))
+            FocusRingHost {
+                Button(onClick = onDownload, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(Res.string.about_update_download))
+                }
             }
         },
         dismissButton = {
-            OutlinedButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(Res.string.about_update_later))
+            FocusRingHost {
+                OutlinedButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(Res.string.about_update_later))
+                }
             }
         }
     )

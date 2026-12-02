@@ -7,6 +7,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.home_encrypted_later
 import com.drdisagree.teledrive.resources.home_encrypted_message
@@ -25,15 +26,19 @@ fun EncryptedFilesDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.home_encrypted_title)) },
-        text = { Text(pluralStringResource(Res.plurals.home_encrypted_message, count, count)) },
+        text = { FocusRingHost { Text(pluralStringResource(Res.plurals.home_encrypted_message, count, count)) } },
         confirmButton = {
-            Button(onClick = onOpenSettings, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(Res.string.home_encrypted_open_settings))
+            FocusRingHost {
+                Button(onClick = onOpenSettings, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(Res.string.home_encrypted_open_settings))
+                }
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(Res.string.home_encrypted_later))
+            FocusRingHost {
+                TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(Res.string.home_encrypted_later))
+                }
             }
         }
     )

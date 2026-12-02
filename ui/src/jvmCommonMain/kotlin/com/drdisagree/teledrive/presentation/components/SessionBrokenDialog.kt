@@ -35,19 +35,23 @@ fun SessionBrokenDialog(revoked: Boolean, onSignInAgain: () -> Unit) {
             )
         },
         text = {
-            Text(
-                stringResource(
-                    if (revoked) {
-                        Res.string.session_revoked_message
-                    } else {
-                        Res.string.session_broken_message
-                    }
+            FocusRingHost {
+                Text(
+                    stringResource(
+                        if (revoked) {
+                            Res.string.session_revoked_message
+                        } else {
+                            Res.string.session_broken_message
+                        }
+                    )
                 )
-            )
+            }
         },
         confirmButton = {
-            Button(onClick = onSignInAgain, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(Res.string.session_broken_action))
+            FocusRingHost {
+                Button(onClick = onSignInAgain, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(Res.string.session_broken_action))
+                }
             }
         }
     )

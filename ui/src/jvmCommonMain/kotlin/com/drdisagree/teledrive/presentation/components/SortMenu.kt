@@ -35,53 +35,55 @@ internal fun SortMenu(
     fields: List<FileSortField> = FILE_SORT_FIELDS
 ) {
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
-        fields.forEach { field ->
-            val selected = field == current
-            val ascending = direction == SortDirection.ASCENDING
-            DropdownMenuItem(
-                text = {
-                    Text(
-                        stringResource(
-                            when (field) {
-                                FileSortField.NAME -> Res.string.files_sort_name
-                                FileSortField.SIZE -> Res.string.files_sort_size
-                                FileSortField.DATE_MODIFIED -> Res.string.files_sort_date_modified
-                                FileSortField.DATE_TAKEN -> Res.string.files_sort_date_taken
-                                FileSortField.DATE_ADDED -> Res.string.files_sort_date_added
-                                FileSortField.TYPE -> Res.string.files_sort_type
-                                FileSortField.BACKUP_STATUS -> Res.string.files_sort_backup_status
-                            }
-                        )
-                    )
-                },
-                trailingIcon = if (selected) {
-                    {
-                        Icon(
-                            imageVector = if (ascending) {
-                                Icons.Filled.ArrowUpward
-                            } else {
-                                Icons.Filled.ArrowDownward
-                            },
-                            contentDescription = stringResource(
-                                if (ascending) {
-                                    Res.string.files_sort_ascending
-                                } else {
-                                    Res.string.files_sort_descending
+        FocusRingHost {
+            fields.forEach { field ->
+                val selected = field == current
+                val ascending = direction == SortDirection.ASCENDING
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            stringResource(
+                                when (field) {
+                                    FileSortField.NAME -> Res.string.files_sort_name
+                                    FileSortField.SIZE -> Res.string.files_sort_size
+                                    FileSortField.DATE_MODIFIED -> Res.string.files_sort_date_modified
+                                    FileSortField.DATE_TAKEN -> Res.string.files_sort_date_taken
+                                    FileSortField.DATE_ADDED -> Res.string.files_sort_date_added
+                                    FileSortField.TYPE -> Res.string.files_sort_type
+                                    FileSortField.BACKUP_STATUS -> Res.string.files_sort_backup_status
                                 }
-                            ),
-                            modifier = Modifier.size(SORT_ICON_SIZE)
+                            )
                         )
+                    },
+                    trailingIcon = if (selected) {
+                        {
+                            Icon(
+                                imageVector = if (ascending) {
+                                    Icons.Filled.ArrowUpward
+                                } else {
+                                    Icons.Filled.ArrowDownward
+                                },
+                                contentDescription = stringResource(
+                                    if (ascending) {
+                                        Res.string.files_sort_ascending
+                                    } else {
+                                        Res.string.files_sort_descending
+                                    }
+                                ),
+                                modifier = Modifier.size(SORT_ICON_SIZE)
+                            )
+                        }
+                    } else null,
+                    onClick = {
+                        val newDirection = if (selected && ascending) {
+                            SortDirection.DESCENDING
+                        } else {
+                            SortDirection.ASCENDING
+                        }
+                        onSelect(field, newDirection)
                     }
-                } else null,
-                onClick = {
-                    val newDirection = if (selected && ascending) {
-                        SortDirection.DESCENDING
-                    } else {
-                        SortDirection.ASCENDING
-                    }
-                    onSelect(field, newDirection)
-                }
-            )
+                )
+            }
         }
     }
 }

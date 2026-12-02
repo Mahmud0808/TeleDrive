@@ -61,6 +61,8 @@ import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
+import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.dpadExit
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
@@ -248,112 +250,118 @@ private fun AddExclusionDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.settings_add_exclusion)) },
         text = {
-            Column {
-                Row(
-                    modifier = Modifier.horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    listOf(
-                        ExclusionType.FOLDER_PATH,
-                        ExclusionType.FILE_PATH,
-                        ExclusionType.HIDDEN,
-                        ExclusionType.EXTENSION,
-                        ExclusionType.MIME_TYPE,
-                        ExclusionType.PATH_PATTERN,
-                        ExclusionType.MAX_SIZE
-                    ).forEach { option ->
-                        FilterChip(
-                            selected = type == option,
-                            onClick = {
-                                if (type != option) {
-                                    value = ""
-                                    pickerError = false
-                                }
-                                type = option
-                            },
-                            label = { Text(labelFor(option)) }
-                        )
-                    }
-                }
-                if (type == ExclusionType.HIDDEN) {
-                    Text(
-                        text = stringResource(Res.string.settings_skips_every_file_folder),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 12.dp)
-                    )
-                } else if (type == ExclusionType.FILE_PATH || type == ExclusionType.FOLDER_PATH) {
-                    val isFile = type == ExclusionType.FILE_PATH
-                    FilledTonalButton(
-                        onClick = {
-                            pickerError = false
-                            if (isFile) {
-                                filePicker.pick(onPick)
-                            } else {
-                                folderPicker.pick(onPick)
-                            }
-                        },
-                        shapes = ButtonDefaults.shapes(),
-                        modifier = Modifier.padding(top = 12.dp)
+            FocusRingHost {
+                Column {
+                    Row(
+                        modifier = Modifier.horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Icon(
-                            if (isFile) Icons.AutoMirrored.Filled.InsertDriveFile else Icons.Filled.Folder,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            when {
-                                value.isNotEmpty() && isFile -> stringResource(Res.string.exclusions_change_file)
-                                value.isNotEmpty() -> stringResource(Res.string.exclusions_change_folder)
-                                isFile -> stringResource(Res.string.exclusions_choose_file)
-                                else -> stringResource(Res.string.exclusions_choose_folder)
-                            }
-                        )
+                        listOf(
+                            ExclusionType.FOLDER_PATH,
+                            ExclusionType.FILE_PATH,
+                            ExclusionType.HIDDEN,
+                            ExclusionType.EXTENSION,
+                            ExclusionType.MIME_TYPE,
+                            ExclusionType.PATH_PATTERN,
+                            ExclusionType.MAX_SIZE
+                        ).forEach { option ->
+                            FilterChip(
+                                selected = type == option,
+                                onClick = {
+                                    if (type != option) {
+                                        value = ""
+                                        pickerError = false
+                                    }
+                                    type = option
+                                },
+                                label = { Text(labelFor(option)) }
+                            )
+                        }
                     }
-                    if (value.isNotEmpty()) {
+                    if (type == ExclusionType.HIDDEN) {
                         Text(
-                            text = value,
-                            style = MaterialTheme.typography.bodySmall,
+                            text = stringResource(Res.string.settings_skips_every_file_folder),
+                            style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 8.dp)
+                            modifier = Modifier.padding(top = 12.dp)
+                        )
+                    } else if (type == ExclusionType.FILE_PATH || type == ExclusionType.FOLDER_PATH) {
+                        val isFile = type == ExclusionType.FILE_PATH
+                        FilledTonalButton(
+                            onClick = {
+                                pickerError = false
+                                if (isFile) {
+                                    filePicker.pick(onPick)
+                                } else {
+                                    folderPicker.pick(onPick)
+                                }
+                            },
+                            shapes = ButtonDefaults.shapes(),
+                            modifier = Modifier.padding(top = 12.dp)
+                        ) {
+                            Icon(
+                                if (isFile) Icons.AutoMirrored.Filled.InsertDriveFile else Icons.Filled.Folder,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                when {
+                                    value.isNotEmpty() && isFile -> stringResource(Res.string.exclusions_change_file)
+                                    value.isNotEmpty() -> stringResource(Res.string.exclusions_change_folder)
+                                    isFile -> stringResource(Res.string.exclusions_choose_file)
+                                    else -> stringResource(Res.string.exclusions_choose_folder)
+                                }
+                            )
+                        }
+                        if (value.isNotEmpty()) {
+                            Text(
+                                text = value,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 8.dp)
+                            )
+                        }
+                        if (pickerError) {
+                            Text(
+                                text = stringResource(Res.string.settings_item_lives_app_cloud),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.padding(top = 8.dp)
+                            )
+                        }
+                    } else {
+                        OutlinedTextField(
+                            value = value,
+                            onValueChange = { value = it },
+                            label = { Text(hintFor(type)) },
+                            singleLine = true,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 12.dp).dpadExit()
                         )
                     }
-                    if (pickerError) {
-                        Text(
-                            text = stringResource(Res.string.settings_item_lives_app_cloud),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.padding(top = 8.dp)
-                        )
-                    }
-                } else {
-                    OutlinedTextField(
-                        value = value,
-                        onValueChange = { value = it },
-                        label = { Text(hintFor(type)) },
-                        singleLine = true,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 12.dp)
-                    )
                 }
             }
         },
         confirmButton = {
-            Button(
-                onClick = {
-                    onAdd(type, if (type == ExclusionType.HIDDEN) "." else value.trim())
-                },
-                shapes = ButtonDefaults.shapes(),
-                enabled = type == ExclusionType.HIDDEN || value.isNotBlank()
-            ) { Text(stringResource(Res.string.settings_add)) }
+            FocusRingHost {
+                Button(
+                    onClick = {
+                        onAdd(type, if (type == ExclusionType.HIDDEN) "." else value.trim())
+                    },
+                    shapes = ButtonDefaults.shapes(),
+                    enabled = type == ExclusionType.HIDDEN || value.isNotBlank()
+                ) { Text(stringResource(Res.string.settings_add)) }
+            }
         },
         dismissButton = {
-            OutlinedButton(
-                onClick = onDismiss,
-                shapes = ButtonDefaults.shapes()
-            ) { Text(stringResource(Res.string.common_cancel)) }
+            FocusRingHost {
+                OutlinedButton(
+                    onClick = onDismiss,
+                    shapes = ButtonDefaults.shapes()
+                ) { Text(stringResource(Res.string.common_cancel)) }
+            }
         }
     )
 }

@@ -113,7 +113,9 @@ import com.drdisagree.teledrive.domain.model.DriveChannel
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.resolve
 import com.drdisagree.teledrive.presentation.components.ChannelAvatar
+import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.QrCode
+import com.drdisagree.teledrive.presentation.components.dpadExit
 import com.drdisagree.teledrive.presentation.platform.LocalPermissionRequester
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.LocalSystemScreens
@@ -558,7 +560,7 @@ private fun StepTitle(title: String, description: String) {
     Column(
         modifier = Modifier
             .semantics(mergeDescendants = true) { heading() }
-            .focusable()
+            .focusable(enabled = !LocalPlatformCapabilities.current.usesRemoteControl)
     ) {
         Text(
             text = title,
@@ -707,47 +709,51 @@ private fun ApiGuideDialog(onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.onboarding_get_api_keys)) },
         text = {
-            Column {
-                InstructionCard(number = 1) {
-                    Column {
-                        Text(
-                            stringResource(Res.string.onboarding_open_dev_page),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        Spacer(Modifier.height(10.dp))
-                        FilledTonalButton(
-                            onClick = { uriHandler.openUri("https://my.telegram.org") },
-                            shapes = ButtonDefaults.shapes()
-                        ) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.OpenInNew,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
+            FocusRingHost {
+                Column {
+                    InstructionCard(number = 1) {
+                        Column {
+                            Text(
+                                stringResource(Res.string.onboarding_open_dev_page),
+                                style = MaterialTheme.typography.bodyMedium
                             )
-                            Spacer(Modifier.size(8.dp))
-                            Text(stringResource(Res.string.onboarding_my_telegram_org))
+                            Spacer(Modifier.height(10.dp))
+                            FilledTonalButton(
+                                onClick = { uriHandler.openUri("https://my.telegram.org") },
+                                shapes = ButtonDefaults.shapes()
+                            ) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.OpenInNew,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(Modifier.size(8.dp))
+                                Text(stringResource(Res.string.onboarding_my_telegram_org))
+                            }
                         }
                     }
-                }
-                InstructionCard(number = 2) {
-                    Text(
-                        stringResource(Res.string.onboarding_choose_api_dev_tools),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-                InstructionCard(number = 3) {
-                    Text(
-                        stringResource(Res.string.onboarding_copy_api_keys),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+                    InstructionCard(number = 2) {
+                        Text(
+                            stringResource(Res.string.onboarding_choose_api_dev_tools),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                    InstructionCard(number = 3) {
+                        Text(
+                            stringResource(Res.string.onboarding_copy_api_keys),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
                 }
             }
         },
         confirmButton = {
-            Button(
-                onClick = onDismiss,
-                shapes = ButtonDefaults.shapes()
-            ) { Text(stringResource(Res.string.onboarding_got)) }
+            FocusRingHost {
+                Button(
+                    onClick = onDismiss,
+                    shapes = ButtonDefaults.shapes()
+                ) { Text(stringResource(Res.string.onboarding_got)) }
+            }
         }
     )
 }
@@ -762,7 +768,7 @@ private fun InstructionCard(number: Int, content: @Composable () -> Unit) {
             .fillMaxWidth()
             .padding(vertical = 5.dp)
             .semantics(mergeDescendants = true) {}
-            .focusable()
+            .focusable(enabled = !LocalPlatformCapabilities.current.usesRemoteControl)
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -1055,7 +1061,7 @@ private fun CountryField(
             modifier = Modifier
                 .fillMaxWidth()
                 .focusProperties { canFocus = false }
-                .clearAndSetSemantics {}
+                .clearAndSetSemantics {}.dpadExit()
         )
         Box(
             modifier = Modifier
@@ -1089,51 +1095,53 @@ private fun CountryPickerSheet(
     }
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(modifier = Modifier.padding(horizontal = 20.dp)) {
-            Text(
-                text = stringResource(Res.string.onboarding_choose_country),
-                style = MaterialTheme.typography.titleLarge
-            )
-            Spacer(Modifier.height(12.dp))
-            OnboardingField(
-                value = query,
-                onChange = { query = it },
-                label = stringResource(Res.string.onboarding_search_country)
-            )
-            Spacer(Modifier.height(12.dp))
-            if (matches.isEmpty()) {
+        FocusRingHost {
+            Column(modifier = Modifier.padding(horizontal = 20.dp)) {
                 Text(
-                    text = stringResource(Res.string.onboarding_no_country_match),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(vertical = 24.dp)
+                    text = stringResource(Res.string.onboarding_choose_country),
+                    style = MaterialTheme.typography.titleLarge
                 )
-            }
-            LazyColumn(modifier = Modifier.fillMaxWidth()) {
-                items(matches, key = { "${it.isoCode}_${it.callingCode}" }) { country ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(MaterialTheme.shapes.large)
-                            .clickable(role = Role.Button) { onSelect(country) }
-                            .padding(horizontal = 8.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(text = country.flag, style = MaterialTheme.typography.titleMedium)
-                        Spacer(Modifier.width(14.dp))
-                        Text(
-                            text = country.name,
-                            style = MaterialTheme.typography.bodyLarge,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Spacer(Modifier.width(12.dp))
-                        Text(
-                            text = "+${country.callingCode}",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                Spacer(Modifier.height(12.dp))
+                OnboardingField(
+                    value = query,
+                    onChange = { query = it },
+                    label = stringResource(Res.string.onboarding_search_country)
+                )
+                Spacer(Modifier.height(12.dp))
+                if (matches.isEmpty()) {
+                    Text(
+                        text = stringResource(Res.string.onboarding_no_country_match),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(vertical = 24.dp)
+                    )
+                }
+                LazyColumn(modifier = Modifier.fillMaxWidth()) {
+                    items(matches, key = { "${it.isoCode}_${it.callingCode}" }) { country ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(MaterialTheme.shapes.large)
+                                .clickable(role = Role.Button) { onSelect(country) }
+                                .padding(horizontal = 8.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(text = country.flag, style = MaterialTheme.typography.titleMedium)
+                            Spacer(Modifier.width(14.dp))
+                            Text(
+                                text = country.name,
+                                style = MaterialTheme.typography.bodyLarge,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Spacer(Modifier.width(12.dp))
+                            Text(
+                                text = "+${country.callingCode}",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
             }
@@ -1507,7 +1515,7 @@ private fun OnboardingField(
         } else {
             VisualTransformation.None
         },
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth().dpadExit()
     )
 }
 

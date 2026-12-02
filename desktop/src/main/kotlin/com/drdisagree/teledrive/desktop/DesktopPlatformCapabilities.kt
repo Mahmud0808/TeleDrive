@@ -20,5 +20,7 @@ class DesktopPlatformCapabilities : PlatformCapabilities {
 
     override val supportsDynamicColor: Boolean = false
 
+    override val usesRemoteControl: Boolean = false
+
     override val usesPointerSelection: Boolean = true
 }

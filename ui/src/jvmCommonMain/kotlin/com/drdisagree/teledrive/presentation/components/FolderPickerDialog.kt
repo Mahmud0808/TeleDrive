@@ -92,61 +92,63 @@ fun FolderPickerDialog(
             }
         },
         text = {
-            Column {
-                Row(
-                    modifier = Modifier.padding(bottom = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.Home,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = currentId?.let(nameOf) ?: stringResource(Res.string.common_drive_root),
-                        style = MaterialTheme.typography.titleSmall,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                if (children.isEmpty()) {
-                    Text(
-                        text = stringResource(Res.string.common_no_subfolders),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                } else {
-                    val listState = remember(currentId) { LazyListState() }
-                    val keyboard = rememberKeyboardCollection(listState)
-                    LazyColumn(
-                        state = listState,
-                        modifier = Modifier
-                            .heightIn(max = 280.dp)
-                            .keyboardCollection(keyboard, children.size)
+            FocusRingHost {
+                Column {
+                    Row(
+                        modifier = Modifier.padding(bottom = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        itemsIndexed(children, key = { _, it -> it.id }) { index, folder ->
-                            Row(
-                                modifier = Modifier
-                                    .keyboardCollectionItem(keyboard, index)
-                                    .fillMaxWidth()
-                                    .clickable(role = Role.Button) { currentId = folder.id }
-                                    .padding(vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.Folder,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
-                                Spacer(Modifier.width(12.dp))
-                                Text(
-                                    text = folder.name,
-                                    style = MaterialTheme.typography.bodyLarge,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                        Icon(
+                            imageVector = Icons.Filled.Home,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = currentId?.let(nameOf) ?: stringResource(Res.string.common_drive_root),
+                            style = MaterialTheme.typography.titleSmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    if (children.isEmpty()) {
+                        Text(
+                            text = stringResource(Res.string.common_no_subfolders),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    } else {
+                        val listState = remember(currentId) { LazyListState() }
+                        val keyboard = rememberKeyboardCollection(listState)
+                        LazyColumn(
+                            state = listState,
+                            modifier = Modifier
+                                .heightIn(max = 280.dp)
+                                .keyboardCollection(keyboard, children.size)
+                        ) {
+                            itemsIndexed(children, key = { _, it -> it.id }) { index, folder ->
+                                Row(
+                                    modifier = Modifier
+                                        .keyboardCollectionItem(keyboard, index)
+                                        .fillMaxWidth()
+                                        .clickable(role = Role.Button) { currentId = folder.id }
+                                        .padding(vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Folder,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
+                                    Spacer(Modifier.width(12.dp))
+                                    Text(
+                                        text = folder.name,
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                             }
                         }
                     }
@@ -154,16 +156,20 @@ fun FolderPickerDialog(
             }
         },
         confirmButton = {
-            Button(
-                onClick = { onConfirm(currentId) },
-                shapes = ButtonDefaults.shapes()
-            ) { Text(confirmLabel) }
+            FocusRingHost {
+                Button(
+                    onClick = { onConfirm(currentId) },
+                    shapes = ButtonDefaults.shapes()
+                ) { Text(confirmLabel) }
+            }
         },
         dismissButton = {
-            OutlinedButton(
-                onClick = onDismiss,
-                shapes = ButtonDefaults.shapes()
-            ) { Text(stringResource(Res.string.common_cancel)) }
+            FocusRingHost {
+                OutlinedButton(
+                    onClick = onDismiss,
+                    shapes = ButtonDefaults.shapes()
+                ) { Text(stringResource(Res.string.common_cancel)) }
+            }
         }
     )
 
@@ -173,29 +179,35 @@ fun FolderPickerDialog(
             onDismissRequest = { naming = false },
             title = { Text(stringResource(Res.string.files_new_folder)) },
             text = {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text(stringResource(Res.string.common_folder_name)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
-                )
+                FocusRingHost {
+                    OutlinedTextField(
+                        value = name,
+                        onValueChange = { name = it },
+                        label = { Text(stringResource(Res.string.common_folder_name)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().dpadExit()
+                    )
+                }
             },
             confirmButton = {
-                Button(
-                    onClick = {
-                        onCreateFolder(currentId, name.trim())
-                        naming = false
-                    },
-                    enabled = name.isNotBlank(),
-                    shapes = ButtonDefaults.shapes()
-                ) { Text(stringResource(Res.string.common_create)) }
+                FocusRingHost {
+                    Button(
+                        onClick = {
+                            onCreateFolder(currentId, name.trim())
+                            naming = false
+                        },
+                        enabled = name.isNotBlank(),
+                        shapes = ButtonDefaults.shapes()
+                    ) { Text(stringResource(Res.string.common_create)) }
+                }
             },
             dismissButton = {
-                OutlinedButton(
-                    onClick = { naming = false },
-                    shapes = ButtonDefaults.shapes()
-                ) { Text(stringResource(Res.string.common_cancel)) }
+                FocusRingHost {
+                    OutlinedButton(
+                        onClick = { naming = false },
+                        shapes = ButtonDefaults.shapes()
+                    ) { Text(stringResource(Res.string.common_cancel)) }
+                }
             }
         )
     }

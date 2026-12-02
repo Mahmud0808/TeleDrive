@@ -61,6 +61,7 @@ import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
+import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
@@ -185,24 +186,26 @@ fun TransfersScreen(
                         expanded = showMenu,
                         onDismissRequest = { showMenu = false }
                     ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.transfers_cancel)) },
-                            enabled = state.active.isNotEmpty() ||
-                                    state.paused.isNotEmpty() ||
-                                    state.failed.isNotEmpty(),
-                            onClick = {
-                                showMenu = false
-                                confirmCancelAll = true
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.transfers_clear_finished)) },
-                            enabled = state.completed.isNotEmpty(),
-                            onClick = {
-                                showMenu = false
-                                confirmClearFinished = true
-                            }
-                        )
+                        FocusRingHost {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.transfers_cancel)) },
+                                enabled = state.active.isNotEmpty() ||
+                                        state.paused.isNotEmpty() ||
+                                        state.failed.isNotEmpty(),
+                                onClick = {
+                                    showMenu = false
+                                    confirmCancelAll = true
+                                }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.transfers_clear_finished)) },
+                                enabled = state.completed.isNotEmpty(),
+                                onClick = {
+                                    showMenu = false
+                                    confirmClearFinished = true
+                                }
+                            )
+                        }
                     }
                 }
             )

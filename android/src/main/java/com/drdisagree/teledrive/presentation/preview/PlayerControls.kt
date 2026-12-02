@@ -67,10 +67,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLayoutDirection
+import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.LayoutDirection
@@ -123,6 +126,7 @@ fun PlayerControls(
     onEnterPip: (() -> Unit)? = null,
     onPreferredAudioLanguage: (String) -> Unit = {},
     onPreferredSubtitleLanguage: (String) -> Unit = {},
+    playFocusRequester: FocusRequester? = null,
     modifier: Modifier = Modifier
 ) {
     var playing by remember(player) { mutableStateOf(player.isPlaying) }
@@ -397,6 +401,7 @@ fun PlayerControls(
                     ended = ended,
                     waiting = waitingForData,
                     onInteraction = onInteraction,
+                    playFocusRequester = playFocusRequester,
                     modifier = Modifier.align(Alignment.Center)
                 )
             }
@@ -423,6 +428,7 @@ fun PlayerControls(
                         ended = ended,
                         waiting = waitingForData,
                         onInteraction = onInteraction,
+                        playFocusRequester = playFocusRequester,
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
                             .padding(bottom = 8.dp)
@@ -483,40 +489,42 @@ fun PlayerControls(
 
     if (showSpeeds) {
         ModalBottomSheet(onDismissRequest = { showSpeeds = false }) {
-            Text(
-                text = stringResource(Res.string.preview_playback_speed),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp)
-            )
-            SPEEDS.forEach { option ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .selectable(
-                            selected = speed == option,
-                            role = Role.RadioButton,
-                            onClick = {
-                                speed = option
-                                player.setPlaybackSpeed(option)
-                                onInteraction()
-                            }
+            FocusRingHost {
+                Text(
+                    text = stringResource(Res.string.preview_playback_speed),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp)
+                )
+                SPEEDS.forEach { option ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .selectable(
+                                selected = speed == option,
+                                role = Role.RadioButton,
+                                onClick = {
+                                    speed = option
+                                    player.setPlaybackSpeed(option)
+                                    onInteraction()
+                                }
+                            )
+                            .padding(horizontal = 24.dp, vertical = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(selected = speed == option, onClick = null)
+                        Text(
+                            text = speedLabel(option),
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(start = 16.dp)
                         )
-                        .padding(horizontal = 24.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    RadioButton(selected = speed == option, onClick = null)
-                    Text(
-                        text = speedLabel(option),
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.padding(start = 16.dp)
-                    )
+                    }
                 }
+                Box(
+                    modifier = Modifier
+                        .navigationBarsPadding()
+                        .height(8.dp)
+                )
             }
-            Box(
-                modifier = Modifier
-                    .navigationBarsPadding()
-                    .height(8.dp)
-            )
         }
     }
 
@@ -591,6 +599,7 @@ private fun TransportRow(
     ended: Boolean,
     waiting: Boolean,
     onInteraction: () -> Unit,
+    playFocusRequester: FocusRequester?,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -630,7 +639,15 @@ private fun TransportRow(
                 containerColor = playerSurfaceColor().copy(alpha = TRANSPORT_ALPHA),
                 contentColor = playerContentColor()
             ),
-            modifier = Modifier.size(PLAY_BUTTON_SIZE)
+            modifier = Modifier
+                .size(PLAY_BUTTON_SIZE)
+                .then(
+                    if (playFocusRequester != null) {
+                        Modifier.focusRequester(playFocusRequester)
+                    } else {
+                        Modifier
+                    }
+                )
         ) {
             if (waiting) {
                 LoadingIndicator(

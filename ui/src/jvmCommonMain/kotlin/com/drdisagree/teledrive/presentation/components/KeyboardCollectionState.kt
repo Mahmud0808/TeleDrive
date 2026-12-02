@@ -51,6 +51,7 @@ class KeyboardCollectionState internal constructor(
 
     internal var columns by mutableIntStateOf(1)
     internal var horizontal = false
+    internal var exitAtEdges = false
     internal var isItem: (Int) -> Boolean = { true }
     private val requesters = HashMap<Int, FocusRequester>()
     private var restorePending = false
@@ -77,10 +78,16 @@ class KeyboardCollectionState internal constructor(
     }
 
     internal fun onFocusChanged(index: Int, focused: Boolean, hasFocus: Boolean) {
-        focusOnItem = focused
-        focusInItem = hasFocus
-        if (hasFocus) focusedIndex = index else if (focusedIndex == index) focusedIndex = -1
-        if (hasFocus) current = index
+        if (hasFocus) {
+            focusedIndex = index
+            current = index
+            focusOnItem = focused
+            focusInItem = true
+        } else if (focusedIndex == index || focusedIndex == -1) {
+            focusedIndex = -1
+            focusOnItem = false
+            focusInItem = false
+        }
     }
 
     internal fun onContainerFocusChanged(focused: Boolean, hasFocus: Boolean) {
@@ -109,10 +116,11 @@ class KeyboardCollectionState internal constructor(
             }
 
             alt && event.key == Key.DirectionLeft -> back(shortcuts)
-            vertical && event.key == Key.DirectionDown -> moveRows(1).let { true }
-            vertical && event.key == Key.DirectionUp -> moveRows(-1).let { true }
-            across && event.key == Key.DirectionRight -> step(1).let { true }
-            across && event.key == Key.DirectionLeft -> step(-1).let { true }
+            vertical && event.key == Key.DirectionDown -> verticalMove(1)
+            vertical && event.key == Key.DirectionUp -> verticalMove(-1)
+            across && event.key == Key.DirectionRight -> acrossMove(1)
+            across && event.key == Key.DirectionLeft -> acrossMove(-1)
+            exitAtEdges && horizontal && event.key.isVerticalArrow() -> false
             plain && horizontal && event.key == Key.DirectionDown -> step(1)
             plain && horizontal && event.key == Key.DirectionUp -> step(-1)
             onItem && event.key == Key.DirectionRight -> shortcuts.onExpand.fire(index)
@@ -207,6 +215,33 @@ class KeyboardCollectionState internal constructor(
         focusIndex(target)
         return true
     }
+
+    private fun verticalMove(direction: Int): Boolean {
+        if (exitAtEdges && atVerticalEdge(direction)) return false
+        moveRows(direction)
+        return true
+    }
+
+    private fun acrossMove(direction: Int): Boolean {
+        if (!exitAtEdges) return step(direction).let { true }
+        val here = cells().firstOrNull { it.index == current } ?: return step(direction)
+        val next = cells().firstOrNull { it.index == current + direction }
+        val rowEnds = next == null || next.row != here.row || !isItem(next.index)
+        if (!horizontal && rowEnds && cells().any { it.index == current + direction }) {
+            return direction > 0
+        }
+        return step(direction)
+    }
+
+    private fun atVerticalEdge(direction: Int): Boolean {
+        if (direction > 0) return false
+        val here = cells().firstOrNull { it.index == current } ?: return false
+        if (rowNeighbour(here, direction) != null) return false
+        return cells().minOfOrNull { it.index } == 0
+    }
+
+    private fun Key.isVerticalArrow(): Boolean =
+        this == Key.DirectionUp || this == Key.DirectionDown
 
     private fun moveRows(direction: Int) {
         scope.launch {
@@ -303,6 +338,7 @@ fun rememberKeyboardCollection(
     }.also {
         it.columns = columns
         it.isItem = { index -> currentIsItem(index) }
+        it.exitAtEdges = LocalFocusRing.current
         RestoreFocusOnChange(it) { state.layoutInfo.totalItemsCount }
     }
 }
@@ -340,6 +376,7 @@ fun rememberKeyboardCollection(
         it.columns = 1
         it.horizontal = horizontal
         it.isItem = { index -> currentIsItem(index) }
+        it.exitAtEdges = LocalFocusRing.current
         RestoreFocusOnChange(it) { state.layoutInfo.totalItemsCount }
     }
 }

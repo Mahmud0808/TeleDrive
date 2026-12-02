@@ -22,6 +22,7 @@ import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.Tracks
+import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.player_track_unsupported
 import org.jetbrains.compose.resources.stringResource
@@ -104,32 +105,34 @@ fun TrackPickerSheet(
     val unsupported = stringResource(Res.string.player_track_unsupported)
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp)
-        )
-        if (offLabel != null) {
-            TrackRow(
-                label = offLabel,
-                detail = null,
-                selected = offSelected,
-                onClick = onSelectOff
+        FocusRingHost {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp)
+            )
+            if (offLabel != null) {
+                TrackRow(
+                    label = offLabel,
+                    detail = null,
+                    selected = offSelected,
+                    onClick = onSelectOff
+                )
+            }
+            tracks.forEach { track ->
+                TrackRow(
+                    label = track.label,
+                    detail = if (track.supported) null else unsupported,
+                    selected = track.selected,
+                    onClick = { onSelect(track) }
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .navigationBarsPadding()
+                    .height(8.dp)
             )
         }
-        tracks.forEach { track ->
-            TrackRow(
-                label = track.label,
-                detail = if (track.supported) null else unsupported,
-                selected = track.selected,
-                onClick = { onSelect(track) }
-            )
-        }
-        Box(
-            modifier = Modifier
-                .navigationBarsPadding()
-                .height(8.dp)
-        )
     }
 }
 

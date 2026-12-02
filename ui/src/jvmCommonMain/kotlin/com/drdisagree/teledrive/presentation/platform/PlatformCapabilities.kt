@@ -21,6 +21,8 @@ interface PlatformCapabilities {
     val supportsDynamicColor: Boolean
 
     val usesPointerSelection: Boolean
+
+    val usesRemoteControl: Boolean
 }
 
 val LocalPlatformCapabilities = staticCompositionLocalOf<PlatformCapabilities> {

@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_cancel
@@ -31,25 +32,32 @@ fun RenameDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
-            OutlinedTextField(
-                value = value,
-                onValueChange = { value = it },
-                singleLine = true,
-                label = { Text(stringResource(Res.string.common_name)) }
-            )
+            FocusRingHost {
+                OutlinedTextField(
+                    value = value,
+                    onValueChange = { value = it },
+                    singleLine = true,
+                    label = { Text(stringResource(Res.string.common_name)) },
+                    modifier = Modifier.dpadExit()
+                )
+            }
         },
         confirmButton = {
-            Button(
-                onClick = { onConfirm(value.trim()) },
-                shapes = ButtonDefaults.shapes(),
-                enabled = value.isNotBlank() && value.trim() != initialValue
-            ) { Text(confirmLabel) }
+            FocusRingHost {
+                Button(
+                    onClick = { onConfirm(value.trim()) },
+                    shapes = ButtonDefaults.shapes(),
+                    enabled = value.isNotBlank() && value.trim() != initialValue
+                ) { Text(confirmLabel) }
+            }
         },
         dismissButton = {
-            OutlinedButton(
-                onClick = onDismiss,
-                shapes = ButtonDefaults.shapes()
-            ) { Text(stringResource(Res.string.common_cancel)) }
+            FocusRingHost {
+                OutlinedButton(
+                    onClick = onDismiss,
+                    shapes = ButtonDefaults.shapes()
+                ) { Text(stringResource(Res.string.common_cancel)) }
+            }
         }
     )
 }

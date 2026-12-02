@@ -25,6 +25,7 @@ import com.drdisagree.teledrive.core.files.PendingShare
 import com.drdisagree.teledrive.core.media.PipController
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.presentation.platform.ProvidePlatformActions
+import com.drdisagree.teledrive.presentation.platform.ProvideTvFocus
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -141,12 +142,14 @@ class MainActivity : FragmentActivity() {
         observeScreenshotProtection()
         handleIntent(intent)
         setContent {
-            ProvidePlatformActions {
-                TeleDriveApp(
-                    pendingShare = pendingShare,
-                    notificationDestination = destination.collectAsStateWithLifecycle().value,
-                    onDestinationHandled = { destination.value = null }
-                )
+            ProvideTvFocus {
+                ProvidePlatformActions {
+                    TeleDriveApp(
+                        pendingShare = pendingShare,
+                        notificationDestination = destination.collectAsStateWithLifecycle().value,
+                        onDestinationHandled = { destination.value = null }
+                    )
+                }
             }
         }
     }

@@ -8,6 +8,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -442,7 +443,12 @@ fun HomeScreen(
                     Column(Modifier.animateItem()) {
                         SectionHeader(stringResource(Res.string.home_section_storage))
                         Spacer(Modifier.height(8.dp))
-                        StorageCard(slices = state.storage)
+                        StorageCard(
+                            slices = state.storage,
+                            modifier = Modifier.focusable(
+                                enabled = LocalPlatformCapabilities.current.usesRemoteControl
+                            )
+                        )
                     }
                 }
             }

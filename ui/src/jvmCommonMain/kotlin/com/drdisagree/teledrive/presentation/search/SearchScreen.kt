@@ -56,6 +56,7 @@ import com.drdisagree.teledrive.presentation.components.FolderRow
 import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
 import com.drdisagree.teledrive.presentation.components.MenuAction
 import com.drdisagree.teledrive.presentation.components.PointerMenu
+import com.drdisagree.teledrive.presentation.components.dpadExit
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.label
@@ -210,7 +211,7 @@ fun SearchScreen(
                                 onValueChange = viewModel::setQuery,
                                 placeholder = { Text(stringResource(Res.string.app_search_files)) },
                                 singleLine = true,
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier.fillMaxWidth().dpadExit(),
                                 trailingIcon = {
                                     if (state.query.isNotEmpty()) {
                                         IconButton(onClick = { viewModel.setQuery("") }) {

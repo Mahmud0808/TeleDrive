@@ -80,6 +80,8 @@ import com.drdisagree.teledrive.presentation.components.BlockingProgressDialog
 import com.drdisagree.teledrive.presentation.components.ChannelAvatar
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.EmptyState
+import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.dpadExit
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
@@ -373,33 +375,35 @@ private fun ChannelRow(
                 )
             }
             DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                DropdownMenuItem(
-                    text = { Text(stringResource(Res.string.common_rename)) },
-                    leadingIcon = {
-                        Icon(Icons.Filled.DriveFileRenameOutline, contentDescription = null)
-                    },
-                    onClick = {
-                        showMenu = false
-                        onRename()
-                    }
-                )
-                DropdownMenuItem(
-                    text = { Text(stringResource(Res.string.channels_change_picture)) },
-                    leadingIcon = { Icon(Icons.Filled.AddAPhoto, contentDescription = null) },
-                    onClick = {
-                        showMenu = false
-                        onChangePicture()
-                    }
-                )
-                DropdownMenuItem(
-                    text = { Text(stringResource(Res.string.channels_delete_telegram)) },
-                    leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },
-                    enabled = canDelete,
-                    onClick = {
-                        showMenu = false
-                        onDelete()
-                    }
-                )
+                FocusRingHost {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(Res.string.common_rename)) },
+                        leadingIcon = {
+                            Icon(Icons.Filled.DriveFileRenameOutline, contentDescription = null)
+                        },
+                        onClick = {
+                            showMenu = false
+                            onRename()
+                        }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(Res.string.channels_change_picture)) },
+                        leadingIcon = { Icon(Icons.Filled.AddAPhoto, contentDescription = null) },
+                        onClick = {
+                            showMenu = false
+                            onChangePicture()
+                        }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(Res.string.channels_delete_telegram)) },
+                        leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },
+                        enabled = canDelete,
+                        onClick = {
+                            showMenu = false
+                            onDelete()
+                        }
+                    )
+                }
             }
         }
     }
@@ -449,50 +453,56 @@ private fun DeleteChannelDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.channels_delete_title, channel.displayName)) },
         text = {
-            Column {
-                Text(
-                    text = stringResource(
-                        Res.string.channels_delete_message,
-                        channel.fileCount,
-                        Formatters.bytes(channel.storedBytes)
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(16.dp))
-                OutlinedTextField(
-                    value = typed,
-                    onValueChange = { typed = it },
-                    label = {
-                        Text(
-                            stringResource(
-                                Res.string.channels_delete_confirm_hint,
-                                channel.displayName
+            FocusRingHost {
+                Column {
+                    Text(
+                        text = stringResource(
+                            Res.string.channels_delete_message,
+                            channel.fileCount,
+                            Formatters.bytes(channel.storedBytes)
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    OutlinedTextField(
+                        value = typed,
+                        onValueChange = { typed = it },
+                        label = {
+                            Text(
+                                stringResource(
+                                    Res.string.channels_delete_confirm_hint,
+                                    channel.displayName
+                                )
                             )
-                        )
-                    },
-                    singleLine = true,
-                    isError = typed.isNotEmpty() && !matches,
-                    modifier = Modifier.fillMaxWidth()
-                )
+                        },
+                        singleLine = true,
+                        isError = typed.isNotEmpty() && !matches,
+                        modifier = Modifier.fillMaxWidth().dpadExit()
+                    )
+                }
             }
         },
         confirmButton = {
-            Button(
-                onClick = onConfirm,
-                shapes = ButtonDefaults.shapes(),
-                enabled = matches,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError
-                )
-            ) { Text(stringResource(Res.string.common_delete_forever)) }
+            FocusRingHost {
+                Button(
+                    onClick = onConfirm,
+                    shapes = ButtonDefaults.shapes(),
+                    enabled = matches,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.error,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    )
+                ) { Text(stringResource(Res.string.common_delete_forever)) }
+            }
         },
         dismissButton = {
-            OutlinedButton(
-                onClick = onDismiss,
-                shapes = ButtonDefaults.shapes()
-            ) { Text(stringResource(Res.string.common_cancel)) }
+            FocusRingHost {
+                OutlinedButton(
+                    onClick = onDismiss,
+                    shapes = ButtonDefaults.shapes()
+                ) { Text(stringResource(Res.string.common_cancel)) }
+            }
         }
     )
 }
@@ -513,35 +523,41 @@ private fun ChannelNameDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
-            Column {
-                Text(
-                    text = description,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(16.dp))
-                OutlinedTextField(
-                    value = label,
-                    onValueChange = { label = it },
-                    label = { Text(stringResource(Res.string.channels_drive_name)) },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(),
-                    modifier = Modifier.fillMaxWidth()
-                )
+            FocusRingHost {
+                Column {
+                    Text(
+                        text = description,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    OutlinedTextField(
+                        value = label,
+                        onValueChange = { label = it },
+                        label = { Text(stringResource(Res.string.channels_drive_name)) },
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(),
+                        modifier = Modifier.fillMaxWidth().dpadExit()
+                    )
+                }
             }
         },
         confirmButton = {
-            Button(
-                onClick = { onConfirm(label.trim()) },
-                shapes = ButtonDefaults.shapes(),
-                enabled = label.isNotBlank()
-            ) { Text(confirmLabel) }
+            FocusRingHost {
+                Button(
+                    onClick = { onConfirm(label.trim()) },
+                    shapes = ButtonDefaults.shapes(),
+                    enabled = label.isNotBlank()
+                ) { Text(confirmLabel) }
+            }
         },
         dismissButton = {
-            OutlinedButton(
-                onClick = onDismiss,
-                shapes = ButtonDefaults.shapes()
-            ) { Text(stringResource(Res.string.common_cancel)) }
+            FocusRingHost {
+                OutlinedButton(
+                    onClick = onDismiss,
+                    shapes = ButtonDefaults.shapes()
+                ) { Text(stringResource(Res.string.common_cancel)) }
+            }
         }
     )
 }

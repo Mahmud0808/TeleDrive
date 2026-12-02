@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.core.media.ChannelPhotoPreparer
+import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.channels_change_picture
 import com.drdisagree.teledrive.resources.channels_choose_from_device
@@ -62,108 +63,114 @@ internal fun DrivePictureDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.channels_change_picture)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Box(
-                    contentAlignment = Alignment.Center,
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .size(PREVIEW_SIZE.dp)
-                        .clip(CircleShape)
-                        .background(color)
-                ) {
-                    Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size((PREVIEW_SIZE / 2).dp)
-                    )
-                }
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    DrivePicturePresets.icons.forEachIndexed { index, option ->
-                        FilledTonalIconToggleButton(
-                            checked = index == iconIndex,
-                            onCheckedChange = { iconIndex = index }
-                        ) {
-                            Icon(option, contentDescription = null)
-                        }
+            FocusRingHost {
+                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .align(Alignment.CenterHorizontally)
+                            .size(PREVIEW_SIZE.dp)
+                            .clip(CircleShape)
+                            .background(color)
+                    ) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size((PREVIEW_SIZE / 2).dp)
+                        )
                     }
-                }
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    DrivePicturePresets.colors.forEachIndexed { index, option ->
-                        val selected = index == colorIndex
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier
-                                .size(SWATCH_SIZE.dp)
-                                .clip(CircleShape)
-                                .background(option)
-                                .border(
-                                    width = 2.dp,
-                                    color = if (selected) {
-                                        MaterialTheme.colorScheme.onSurface
-                                    } else {
-                                        Color.Transparent
-                                    },
-                                    shape = CircleShape
-                                )
-                                .selectable(
-                                    selected = selected,
-                                    role = Role.RadioButton,
-                                    onClick = { colorIndex = index }
-                                )
-                        ) {
-                            if (selected) {
-                                Icon(
-                                    Icons.Filled.Check,
-                                    contentDescription = null,
-                                    tint = Color.White,
-                                    modifier = Modifier.size((SWATCH_SIZE / 2).dp)
-                                )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        DrivePicturePresets.icons.forEachIndexed { index, option ->
+                            FilledTonalIconToggleButton(
+                                checked = index == iconIndex,
+                                onCheckedChange = { iconIndex = index }
+                            ) {
+                                Icon(option, contentDescription = null)
                             }
                         }
                     }
-                }
-                Column {
-                    TextButton(onClick = onChooseImage) {
-                        Icon(Icons.Filled.Image, contentDescription = null)
-                        Text(
-                            stringResource(Res.string.channels_choose_from_device),
-                            modifier = Modifier.padding(start = 8.dp)
-                        )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        DrivePicturePresets.colors.forEachIndexed { index, option ->
+                            val selected = index == colorIndex
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier
+                                    .size(SWATCH_SIZE.dp)
+                                    .clip(CircleShape)
+                                    .background(option)
+                                    .border(
+                                        width = 2.dp,
+                                        color = if (selected) {
+                                            MaterialTheme.colorScheme.onSurface
+                                        } else {
+                                            Color.Transparent
+                                        },
+                                        shape = CircleShape
+                                    )
+                                    .selectable(
+                                        selected = selected,
+                                        role = Role.RadioButton,
+                                        onClick = { colorIndex = index }
+                                    )
+                            ) {
+                                if (selected) {
+                                    Icon(
+                                        Icons.Filled.Check,
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier.size((SWATCH_SIZE / 2).dp)
+                                    )
+                                }
+                            }
+                        }
                     }
-                    if (hasPicture) {
-                        TextButton(onClick = onRemove) {
-                            Icon(Icons.Filled.Delete, contentDescription = null)
+                    Column {
+                        TextButton(onClick = onChooseImage) {
+                            Icon(Icons.Filled.Image, contentDescription = null)
                             Text(
-                                stringResource(Res.string.channels_remove_picture),
+                                stringResource(Res.string.channels_choose_from_device),
                                 modifier = Modifier.padding(start = 8.dp)
                             )
+                        }
+                        if (hasPicture) {
+                            TextButton(onClick = onRemove) {
+                                Icon(Icons.Filled.Delete, contentDescription = null)
+                                Text(
+                                    stringResource(Res.string.channels_remove_picture),
+                                    modifier = Modifier.padding(start = 8.dp)
+                                )
+                            }
                         }
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(
-                onClick = {
-                    val size = ChannelPhotoPreparer.SIZE
-                    onPreset(DrivePictureRenderer.render(painter, color, size), size)
+            FocusRingHost {
+                TextButton(
+                    onClick = {
+                        val size = ChannelPhotoPreparer.SIZE
+                        onPreset(DrivePictureRenderer.render(painter, color, size), size)
+                    }
+                ) {
+                    Text(stringResource(Res.string.common_save))
                 }
-            ) {
-                Text(stringResource(Res.string.common_save))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(Res.string.common_cancel))
+            FocusRingHost {
+                TextButton(onClick = onDismiss) {
+                    Text(stringResource(Res.string.common_cancel))
+                }
             }
         }
     )

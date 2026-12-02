@@ -90,6 +90,7 @@ class OnboardingViewModelTest {
         override val requiresPermissions = false
         override val supportsPullToRefresh = false
         override val supportsAppLock = false
+        override val usesRemoteControl = false
         override val supportsScreenCaptureBlocking = false
         override val supportsDynamicColor = false
         override val usesPointerSelection = false

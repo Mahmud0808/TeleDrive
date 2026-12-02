@@ -21,6 +21,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.dpadExit
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -60,70 +62,76 @@ fun KeyBackupDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.settings_back_encryption_key)) },
         text = {
-            Column {
-                Text(
-                    text = stringResource(Res.string.settings_required_encryption_key_wrapped),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(16.dp))
-                OutlinedTextField(
-                    value = passphrase,
-                    onValueChange = { passphrase = it },
-                    label = { Text(stringResource(Res.string.settings_passphrase)) },
-                    singleLine = true,
-                    isError = tooShort,
-                    supportingText = if (tooShort) {
-                        {
-                            Text(
-                                stringResource(
-                                    Res.string.settings_passphrase_min_length,
-                                    MIN_LENGTH
+            FocusRingHost {
+                Column {
+                    Text(
+                        text = stringResource(Res.string.settings_required_encryption_key_wrapped),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    OutlinedTextField(
+                        value = passphrase,
+                        onValueChange = { passphrase = it },
+                        label = { Text(stringResource(Res.string.settings_passphrase)) },
+                        singleLine = true,
+                        isError = tooShort,
+                        supportingText = if (tooShort) {
+                            {
+                                Text(
+                                    stringResource(
+                                        Res.string.settings_passphrase_min_length,
+                                        MIN_LENGTH
+                                    )
                                 )
-                            )
-                        }
-                    } else null,
-                    visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Spacer(Modifier.height(8.dp))
-                OutlinedTextField(
-                    value = repeated,
-                    onValueChange = { repeated = it },
-                    label = { Text(stringResource(Res.string.settings_repeat_passphrase)) },
-                    singleLine = true,
-                    isError = mismatch,
-                    supportingText = if (mismatch) {
-                        { Text(stringResource(Res.string.settings_passphrases_do_not_match)) }
-                    } else null,
-                    visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Spacer(Modifier.height(8.dp))
-                OutlinedTextField(
-                    value = hint,
-                    onValueChange = { hint = it },
-                    label = { Text(stringResource(Res.string.settings_hint_optional)) },
-                    singleLine = true,
-                    supportingText = { Text(stringResource(Res.string.settings_stored_unencrypted_never_put)) },
-                    modifier = Modifier.fillMaxWidth()
-                )
+                            }
+                        } else null,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        modifier = Modifier.fillMaxWidth().dpadExit()
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = repeated,
+                        onValueChange = { repeated = it },
+                        label = { Text(stringResource(Res.string.settings_repeat_passphrase)) },
+                        singleLine = true,
+                        isError = mismatch,
+                        supportingText = if (mismatch) {
+                            { Text(stringResource(Res.string.settings_passphrases_do_not_match)) }
+                        } else null,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        modifier = Modifier.fillMaxWidth().dpadExit()
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = hint,
+                        onValueChange = { hint = it },
+                        label = { Text(stringResource(Res.string.settings_hint_optional)) },
+                        singleLine = true,
+                        supportingText = { Text(stringResource(Res.string.settings_stored_unencrypted_never_put)) },
+                        modifier = Modifier.fillMaxWidth().dpadExit()
+                    )
+                }
             }
         },
         confirmButton = {
-            Button(
-                onClick = { onConfirm(passphrase, hint.trim()) },
-                shapes = ButtonDefaults.shapes(),
-                enabled = !working && passphrase.length >= MIN_LENGTH && passphrase == repeated
-            ) { Text(stringResource(Res.string.settings_save_backup)) }
+            FocusRingHost {
+                Button(
+                    onClick = { onConfirm(passphrase, hint.trim()) },
+                    shapes = ButtonDefaults.shapes(),
+                    enabled = !working && passphrase.length >= MIN_LENGTH && passphrase == repeated
+                ) { Text(stringResource(Res.string.settings_save_backup)) }
+            }
         },
         dismissButton = {
-            OutlinedButton(
-                onClick = onDismiss,
-                shapes = ButtonDefaults.shapes()
-            ) { Text(stringResource(Res.string.common_cancel)) }
+            FocusRingHost {
+                OutlinedButton(
+                    onClick = onDismiss,
+                    shapes = ButtonDefaults.shapes()
+                ) { Text(stringResource(Res.string.common_cancel)) }
+            }
         }
     )
 }
@@ -142,62 +150,68 @@ fun KeyRestoreDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.settings_restore_encryption_key)) },
         text = {
-            Column {
-                Text(
-                    text = stringResource(Res.string.settings_enter_passphrase_used_backing),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(8.dp))
-                when (hint) {
-                    is KeyHint.Unknown -> TextButton(
-                        onClick = onShowHint,
-                        contentPadding = PaddingValues(0.dp)
-                    ) { Text(stringResource(Res.string.settings_forgot_show_hint)) }
-
-                    is KeyHint.Loading -> Text(
-                        text = stringResource(Res.string.settings_reading_hint),
+            FocusRingHost {
+                Column {
+                    Text(
+                        text = stringResource(Res.string.settings_enter_passphrase_used_backing),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    Spacer(Modifier.height(8.dp))
+                    when (hint) {
+                        is KeyHint.Unknown -> TextButton(
+                            onClick = onShowHint,
+                            contentPadding = PaddingValues(0.dp)
+                        ) { Text(stringResource(Res.string.settings_forgot_show_hint)) }
 
-                    is KeyHint.Missing -> Text(
-                        text = stringResource(Res.string.settings_no_key_backup_found),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.error
-                    )
+                        is KeyHint.Loading -> Text(
+                            text = stringResource(Res.string.settings_reading_hint),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
 
-                    is KeyHint.Loaded -> Text(
-                        text = hint.text?.let { saved -> "Hint: $saved" }
-                            ?: "No hint was saved with this backup.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface
+                        is KeyHint.Missing -> Text(
+                            text = stringResource(Res.string.settings_no_key_backup_found),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.error
+                        )
+
+                        is KeyHint.Loaded -> Text(
+                            text = hint.text?.let { saved -> "Hint: $saved" }
+                                ?: "No hint was saved with this backup.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    Spacer(Modifier.height(16.dp))
+                    OutlinedTextField(
+                        value = passphrase,
+                        onValueChange = { passphrase = it },
+                        label = { Text(stringResource(Res.string.settings_passphrase)) },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                        modifier = Modifier.fillMaxWidth().dpadExit()
                     )
                 }
-                Spacer(Modifier.height(16.dp))
-                OutlinedTextField(
-                    value = passphrase,
-                    onValueChange = { passphrase = it },
-                    label = { Text(stringResource(Res.string.settings_passphrase)) },
-                    singleLine = true,
-                    visualTransformation = PasswordVisualTransformation(),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                    modifier = Modifier.fillMaxWidth()
-                )
             }
         },
         confirmButton = {
-            Button(
-                onClick = { onConfirm(passphrase) },
-                shapes = ButtonDefaults.shapes(),
-                enabled = passphrase.isNotEmpty() && !working
-            ) { Text(stringResource(Res.string.common_restore)) }
+            FocusRingHost {
+                Button(
+                    onClick = { onConfirm(passphrase) },
+                    shapes = ButtonDefaults.shapes(),
+                    enabled = passphrase.isNotEmpty() && !working
+                ) { Text(stringResource(Res.string.common_restore)) }
+            }
         },
         dismissButton = {
-            OutlinedButton(
-                onClick = onDismiss,
-                shapes = ButtonDefaults.shapes()
-            ) { Text(stringResource(Res.string.common_cancel)) }
+            FocusRingHost {
+                OutlinedButton(
+                    onClick = onDismiss,
+                    shapes = ButtonDefaults.shapes()
+                ) { Text(stringResource(Res.string.common_cancel)) }
+            }
         }
     )
 }

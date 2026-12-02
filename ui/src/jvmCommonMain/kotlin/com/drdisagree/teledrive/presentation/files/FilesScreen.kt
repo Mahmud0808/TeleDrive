@@ -131,6 +131,7 @@ import com.drdisagree.teledrive.presentation.components.FastScrollerGutter
 import com.drdisagree.teledrive.presentation.components.FileGridItem
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FileListItem
+import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.FolderGridItem
 import com.drdisagree.teledrive.presentation.components.FolderInfoSheet
 import com.drdisagree.teledrive.presentation.components.FolderPickerDialog
@@ -836,33 +837,39 @@ fun FilesScreen(
                 )
             },
             text = {
-                Text(
-                    if (single != null) {
-                        stringResource(
-                            Res.string.files_folder_exists_message,
-                            conflict.renamed.getValue(single)
-                        )
-                    } else {
-                        stringResource(Res.string.files_folders_exist_message)
-                    }
-                )
+                FocusRingHost {
+                    Text(
+                        if (single != null) {
+                            stringResource(
+                                Res.string.files_folder_exists_message,
+                                conflict.renamed.getValue(single)
+                            )
+                        } else {
+                            stringResource(Res.string.files_folders_exist_message)
+                        }
+                    )
+                }
             },
             confirmButton = {
-                Button(
-                    onClick = viewModel::mergeIntoExistingFolders,
-                    shapes = ButtonDefaults.shapes()
-                ) { Text(stringResource(Res.string.files_folder_merge)) }
+                FocusRingHost {
+                    Button(
+                        onClick = viewModel::mergeIntoExistingFolders,
+                        shapes = ButtonDefaults.shapes()
+                    ) { Text(stringResource(Res.string.files_folder_merge)) }
+                }
             },
             dismissButton = {
-                Row {
-                    TextButton(
-                        onClick = viewModel::cancelFolderImport,
-                        shapes = ButtonDefaults.shapes()
-                    ) { Text(stringResource(Res.string.common_cancel)) }
-                    TextButton(
-                        onClick = viewModel::keepBothFolders,
-                        shapes = ButtonDefaults.shapes()
-                    ) { Text(stringResource(Res.string.files_folder_keep_both)) }
+                FocusRingHost {
+                    Row {
+                        TextButton(
+                            onClick = viewModel::cancelFolderImport,
+                            shapes = ButtonDefaults.shapes()
+                        ) { Text(stringResource(Res.string.common_cancel)) }
+                        TextButton(
+                            onClick = viewModel::keepBothFolders,
+                            shapes = ButtonDefaults.shapes()
+                        ) { Text(stringResource(Res.string.files_folder_keep_both)) }
+                    }
                 }
             }
         )
@@ -883,32 +890,38 @@ fun FilesScreen(
                 )
             },
             text = {
-                Text(
-                    stringResource(
-                        if (single != null) {
-                            Res.string.files_file_exists_message
-                        } else {
-                            Res.string.files_files_exist_message
-                        }
+                FocusRingHost {
+                    Text(
+                        stringResource(
+                            if (single != null) {
+                                Res.string.files_file_exists_message
+                            } else {
+                                Res.string.files_files_exist_message
+                            }
+                        )
                     )
-                )
+                }
             },
             confirmButton = {
-                Button(
-                    onClick = viewModel::replaceExistingFiles,
-                    shapes = ButtonDefaults.shapes()
-                ) { Text(stringResource(Res.string.files_file_replace)) }
+                FocusRingHost {
+                    Button(
+                        onClick = viewModel::replaceExistingFiles,
+                        shapes = ButtonDefaults.shapes()
+                    ) { Text(stringResource(Res.string.files_file_replace)) }
+                }
             },
             dismissButton = {
-                Row {
-                    TextButton(
-                        onClick = viewModel::cancelFileImport,
-                        shapes = ButtonDefaults.shapes()
-                    ) { Text(stringResource(Res.string.common_cancel)) }
-                    TextButton(
-                        onClick = viewModel::keepBothFiles,
-                        shapes = ButtonDefaults.shapes()
-                    ) { Text(stringResource(Res.string.files_file_keep_both)) }
+                FocusRingHost {
+                    Row {
+                        TextButton(
+                            onClick = viewModel::cancelFileImport,
+                            shapes = ButtonDefaults.shapes()
+                        ) { Text(stringResource(Res.string.common_cancel)) }
+                        TextButton(
+                            onClick = viewModel::keepBothFiles,
+                            shapes = ButtonDefaults.shapes()
+                        ) { Text(stringResource(Res.string.files_file_keep_both)) }
+                    }
                 }
             }
         )
@@ -1053,14 +1066,16 @@ private fun Breadcrumbs(
                     expanded = showCollapsed,
                     onDismissRequest = { showCollapsed = false }
                 ) {
-                    collapsed.forEach { crumb ->
-                        DropdownMenuItem(
-                            text = { Text(crumb.name.resolve()) },
-                            onClick = {
-                                showCollapsed = false
-                                onOpen(crumb.id)
-                            }
-                        )
+                    FocusRingHost {
+                        collapsed.forEach { crumb ->
+                            DropdownMenuItem(
+                                text = { Text(crumb.name.resolve()) },
+                                onClick = {
+                                    showCollapsed = false
+                                    onOpen(crumb.id)
+                                }
+                            )
+                        }
                     }
                 }
             }

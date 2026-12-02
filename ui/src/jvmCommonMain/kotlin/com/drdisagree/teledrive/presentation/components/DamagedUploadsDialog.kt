@@ -23,21 +23,25 @@ fun DamagedUploadsDialog(fileNames: List<String>, onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.upload_damaged_title)) },
         text = {
-            if (single != null) {
-                Text(stringResource(Res.string.upload_damaged_message_one, single))
-            } else {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(Res.string.upload_damaged_message_many))
-                    Text(
-                        fileNames.distinct().joinToString("\n"),
-                        style = MaterialTheme.typography.bodySmall
-                    )
+            FocusRingHost {
+                if (single != null) {
+                    Text(stringResource(Res.string.upload_damaged_message_one, single))
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(stringResource(Res.string.upload_damaged_message_many))
+                        Text(
+                            fileNames.distinct().joinToString("\n"),
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
                 }
             }
         },
         confirmButton = {
-            Button(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(Res.string.common_dismiss))
+            FocusRingHost {
+                Button(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
+                    Text(stringResource(Res.string.common_dismiss))
+                }
             }
         }
     )
