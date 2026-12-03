@@ -5,6 +5,7 @@ import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.crypto.KeyBackupCodec
 import com.drdisagree.teledrive.core.files.MimeTypes
+import com.drdisagree.teledrive.core.files.NoteStore
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.telegram.TelegramClient
@@ -14,6 +15,7 @@ import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.FilePartDao
 import com.drdisagree.teledrive.data.local.dao.FolderDao
 import com.drdisagree.teledrive.data.local.dao.PendingDeleteDao
+import com.drdisagree.teledrive.data.local.dao.TransferDao
 import com.drdisagree.teledrive.data.local.database.TeleDriveDatabase
 import com.drdisagree.teledrive.data.local.database.inImmediateTransaction
 import com.drdisagree.teledrive.data.local.entity.FileEntity
@@ -28,6 +30,7 @@ import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.SyncRepository
 import com.drdisagree.teledrive.domain.repository.SyncStats
+import java.io.File
 import java.util.UUID
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.NonCancellable
@@ -61,6 +64,8 @@ class SyncRepositoryImpl(
     private val indexSnapshot: IndexSnapshot,
     private val publishScheduler: PublishScheduler,
     private val settingsRepository: SettingsRepository,
+    private val noteStore: NoteStore,
+    private val transferDao: TransferDao,
     private val database: TeleDriveDatabase
 ) : SyncRepository {
 
@@ -511,6 +516,12 @@ class SyncRepositoryImpl(
             MimeTypes.fromFileName(name)
         }
 
+        val staleNote = existing?.localPath?.takeIf { path ->
+            !laterPart && manifest?.contentHash != null &&
+                    manifest.contentHash != existing.contentHash &&
+                    noteStore.holds(path) && !transferDao.hasPendingUpload(existing.id)
+        }
+
         val now = System.currentTimeMillis()
         val trashedAt = when {
             local != null && choice.keepsLocal { it.trashedAt } -> local.trashedAt
@@ -526,7 +537,7 @@ class SyncRepositoryImpl(
             sizeBytes = manifest?.sizeBytes ?: document.sizeBytes,
             mimeType = mime,
             category = FileCategory.fromMimeType(mime),
-            localPath = existing?.localPath,
+            localPath = existing?.localPath?.takeIf { staleNote == null },
             contentHash = manifest?.contentHash ?: existing?.contentHash,
             chatId = document.chatId,
             messageId = document.messageId,
@@ -581,6 +592,7 @@ class SyncRepositoryImpl(
             return ReconcileResult.INSERTED
         }
 
+        staleNote?.let { File(it).delete() }
         return when {
             existing == null -> {
                 fileDao.upsert(entity)

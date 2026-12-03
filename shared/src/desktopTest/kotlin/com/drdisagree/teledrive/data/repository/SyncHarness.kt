@@ -4,6 +4,7 @@ import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
+import com.drdisagree.teledrive.core.files.NoteStore
 import com.drdisagree.teledrive.data.local.database.TeleDriveDatabase
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
@@ -52,6 +53,7 @@ internal class SyncHarness : AutoCloseable {
         folderMerger
     )
     val indexSnapshot = IndexSnapshot(storagePaths, telegram, folderState)
+    val noteStore = NoteStore(storagePaths)
 
     fun newSync() = SyncRepositoryImpl(
         telegramClient = telegram,
@@ -72,6 +74,8 @@ internal class SyncHarness : AutoCloseable {
         indexSnapshot = indexSnapshot,
         publishScheduler = scheduler,
         settingsRepository = settings,
+        noteStore = noteStore,
+        transferDao = database.transferDao(),
         database = database
     )
 
@@ -82,5 +86,6 @@ internal class SyncHarness : AutoCloseable {
         dbFile.delete()
         telegram.cleanUp()
         storagePaths.cacheDir.deleteRecursively()
+        storagePaths.filesDir.deleteRecursively()
     }
 }

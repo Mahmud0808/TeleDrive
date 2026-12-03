@@ -211,11 +211,13 @@ class PreviewContentResolver(
         onProgress: suspend (Long, Long) -> Unit
     ): File? {
         val previewDir = File(storagePaths.cacheDir, "previews").apply { mkdirs() }
-        val target = File(previewDir, "${file.id}-${file.name}")
+        val version = file.remoteUniqueId ?: file.messageId?.toString()
+        val target = File(previewDir, "${file.id}-$version-${file.name}")
         if (target.exists() && target.length() > 0) {
             cacheDao.touch(target.absolutePath, System.currentTimeMillis())
             return target
         }
+        dropOlderPreviews(file.id, target)
 
         var tdlibPath: String? = null
         telegramClient.downloadDocument(file.remoteFileId ?: return null)
@@ -261,6 +263,15 @@ class PreviewContentResolver(
             )
         )
         return target
+    }
+
+    private suspend fun dropOlderPreviews(fileId: String, current: File) {
+        cacheDao.byFileId(fileId)
+            .filter { it.type == CacheEntryType.PREVIEW && it.path != current.absolutePath }
+            .forEach { entry ->
+                File(entry.path).delete()
+                cacheDao.delete(entry.path)
+            }
     }
 
     companion object {

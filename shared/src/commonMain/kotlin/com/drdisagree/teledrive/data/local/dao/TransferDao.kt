@@ -27,6 +27,12 @@ interface TransferDao {
     suspend fun unfinishedFileIds(fileIds: List<String>): List<String>
 
     @Query(
+        """SELECT EXISTS(SELECT 1 FROM transfers WHERE fileId = :fileId AND type = 'UPLOAD'
+           AND state IN ('QUEUED', 'RUNNING', 'PAUSED', 'FAILED'))"""
+    )
+    suspend fun hasPendingUpload(fileId: String): Boolean
+
+    @Query(
         """UPDATE transfers SET backupSessionId = :sessionId
            WHERE fileId IN (:fileIds) AND state IN ('QUEUED', 'RUNNING')"""
     )
