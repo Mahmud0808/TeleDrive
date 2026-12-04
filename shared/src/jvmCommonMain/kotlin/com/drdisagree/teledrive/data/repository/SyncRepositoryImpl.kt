@@ -512,9 +512,7 @@ class SyncRepositoryImpl(
         val name = local?.name?.takeIf { choice.keepsLocal { it.name } }
             ?: manifest?.name ?: existing?.name
             ?: document.fileName.ifBlank { "file-${document.messageId}" }
-        val mime = manifest?.mimeType ?: document.mimeType.ifBlank {
-            MimeTypes.fromFileName(name)
-        }
+        val mime = MimeTypes.effective(manifest?.mimeType ?: document.mimeType, name)
 
         val staleNote = existing?.localPath?.takeIf { path ->
             !laterPart && manifest?.contentHash != null &&

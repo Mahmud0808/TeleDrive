@@ -3,6 +3,22 @@ package com.drdisagree.teledrive.data.local.database
 import androidx.room.migration.Migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
+import com.drdisagree.teledrive.core.files.MimeTypes
+import com.drdisagree.teledrive.domain.model.FileCategory
+
+val MIGRATION_18_19 = object : Migration(18, 19) {
+    override fun migrate(connection: SQLiteConnection) {
+        MimeTypes.byExtension.forEach { (extension, mimeType) ->
+            connection.execSQL(
+                "UPDATE `files` SET `mimeType` = '$mimeType', " +
+                        "`category` = '${FileCategory.fromMimeType(mimeType).name}' " +
+                        "WHERE `mimeType` IN ('${MimeTypes.GENERIC}', " +
+                        "'application/x-troff-msvideo') " +
+                        "AND LOWER(`name`) LIKE '%.$extension'"
+            )
+        }
+    }
+}
 
 val MIGRATION_17_18 = object : Migration(17, 18) {
     override fun migrate(connection: SQLiteConnection) {
