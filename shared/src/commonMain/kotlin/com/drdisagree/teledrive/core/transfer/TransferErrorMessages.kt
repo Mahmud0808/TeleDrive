@@ -32,6 +32,8 @@ interface TransferErrorMessages {
 
     val verifyFailed: String
 
+    val unexpected: String
+
     fun destinationFull(neededBytes: Long): String
 
     fun cacheFull(neededBytes: Long): String

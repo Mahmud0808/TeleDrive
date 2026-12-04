@@ -28,6 +28,7 @@
     <string name="transfer_error_no_remote_copy">El archivo no tiene copia remota</string>
     <string name="transfer_error_save_failed">No se pudo guardar la descarga</string>
     <string name="transfer_error_verify_failed">El archivo descargado no coincide con el original. Intenta descargarlo de nuevo.</string>
+    <string name="transfer_error_unexpected">La transferencia se detuvo por un error inesperado. Inténtalo de nuevo.</string>
     <string name="transfer_error_destination_full">No hay espacio libre suficiente donde se guardan las descargas. Se necesitan %1$s.</string>
     <string name="transfer_error_cache_full">No hay espacio libre suficiente para los archivos temporales de TeleDrive. Se necesitan %1$s.</string>
     <string name="transfer_error_upload_ended">La subida terminó de forma inesperada</string>

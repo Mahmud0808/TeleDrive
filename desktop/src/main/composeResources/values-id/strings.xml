@@ -73,6 +73,7 @@
     <string name="transfer_error_decryption_failed">Gagal mendekripsi</string>
     <string name="transfer_error_save_failed">Gagal menyimpan unduhan</string>
     <string name="transfer_error_verify_failed">File yang diunduh tidak cocok dengan aslinya. Coba unduh lagi.</string>
+    <string name="transfer_error_unexpected">Transfer berhenti karena kesalahan tak terduga. Coba lagi.</string>
     <string name="transfer_error_destination_full">Tidak ada cukup ruang kosong di lokasi penyimpanan unduhan. Membutuhkan %1$s.</string>
     <string name="transfer_error_cache_full">Tidak ada cukup ruang kosong untuk file sementara TeleDrive. Membutuhkan %1$s.</string>
     <string name="tray_open">Buka TeleDrive</string>

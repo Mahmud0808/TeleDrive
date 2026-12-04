@@ -16,6 +16,7 @@ import com.drdisagree.teledrive.desktop.resources.transfer_error_no_file_referen
 import com.drdisagree.teledrive.desktop.resources.transfer_error_no_local_copy
 import com.drdisagree.teledrive.desktop.resources.transfer_error_no_remote_copy
 import com.drdisagree.teledrive.desktop.resources.transfer_error_save_failed
+import com.drdisagree.teledrive.desktop.resources.transfer_error_unexpected
 import com.drdisagree.teledrive.desktop.resources.transfer_error_upload_damaged
 import com.drdisagree.teledrive.desktop.resources.transfer_error_upload_ended
 import com.drdisagree.teledrive.desktop.resources.transfer_error_upload_stalled
@@ -55,6 +56,8 @@ class DesktopTransferErrorMessages : TransferErrorMessages {
     override val saveFailed by resource(Res.string.transfer_error_save_failed)
 
     override val verifyFailed by resource(Res.string.transfer_error_verify_failed)
+
+    override val unexpected by resource(Res.string.transfer_error_unexpected)
 
     override fun destinationFull(neededBytes: Long): String = runBlocking {
         getString(Res.string.transfer_error_destination_full, Formatters.bytes(neededBytes))

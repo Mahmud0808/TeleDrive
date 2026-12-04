@@ -79,6 +79,19 @@ class LargeDownloadTest {
     }
 
     @Test
+    fun `a part the device never indexed fails the transfer instead of the queue`() = runBlocking {
+        prepare(hash = null)
+        database.filePartDao().upsert(
+            database.filePartDao().partsOf("f1").first { it.partIndex == 1 }
+                .copy(remoteFileId = null)
+        )
+
+        val outcome = executor().execute(transfer())
+
+        assertEquals(TransferOutcome.Failed("getUnexpected"), outcome)
+    }
+
+    @Test
     fun `a download that does not match the original is thrown away`() = runBlocking {
         prepare(hash = "0".repeat(64))
 

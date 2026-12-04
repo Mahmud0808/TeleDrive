@@ -53,6 +53,9 @@ class ResourceTransferErrorMessages(
     override val verifyFailed: String
         get() = context.getString(R.string.transfer_error_verify_failed)
 
+    override val unexpected: String
+        get() = context.getString(R.string.transfer_error_unexpected)
+
     override fun destinationFull(neededBytes: Long): String = context.getString(
         R.string.transfer_error_destination_full,
         Formatter.formatFileSize(context, neededBytes)
