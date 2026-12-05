@@ -169,5 +169,6 @@ class AppNotifications(
         const val NOTIFICATION_ID_UPDATE = 1004
         const val NOTIFICATION_ID_PUBLISH = 1005
         const val NOTIFICATION_ID_STREAM = 1006
+        const val NOTIFICATION_ID_FREE_UP_SPACE = 1007
     }
 }

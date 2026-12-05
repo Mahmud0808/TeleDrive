@@ -356,6 +356,9 @@ interface FileDao {
     @Query("UPDATE files SET localPath = :localPath WHERE id = :id")
     suspend fun setLocalPath(id: String, localPath: String?)
 
+    @Query("UPDATE files SET localPath = NULL WHERE id IN (:ids)")
+    suspend fun clearLocalPaths(ids: List<String>)
+
     @Query(
         """UPDATE files SET trashedAt = :trashedAt, preTrashFolderId = folderId, folderId = NULL
            WHERE id IN (:ids)"""

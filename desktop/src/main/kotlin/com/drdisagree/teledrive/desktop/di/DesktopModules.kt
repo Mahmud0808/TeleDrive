@@ -20,6 +20,7 @@ import com.drdisagree.teledrive.core.files.DownloadWriter
 import com.drdisagree.teledrive.core.files.FileImporter
 import com.drdisagree.teledrive.core.files.LocalCopyDeleter
 import com.drdisagree.teledrive.core.files.PendingShare
+import com.drdisagree.teledrive.core.files.SpaceCleanupScheduler
 import com.drdisagree.teledrive.core.files.sharedFilesModule
 import com.drdisagree.teledrive.core.logging.debugLogModule
 import com.drdisagree.teledrive.core.media.ChannelPhotoPreparer
@@ -77,6 +78,7 @@ import com.drdisagree.teledrive.desktop.files.DesktopDownloadWriter
 import com.drdisagree.teledrive.desktop.files.DesktopFileImporter
 import com.drdisagree.teledrive.desktop.files.DesktopLocalCopyDeleter
 import com.drdisagree.teledrive.desktop.files.DesktopPendingShare
+import com.drdisagree.teledrive.desktop.files.DesktopSpaceCleanupScheduler
 import com.drdisagree.teledrive.desktop.files.DesktopStandardFolderPaths
 import com.drdisagree.teledrive.desktop.files.DesktopStoragePaths
 import com.drdisagree.teledrive.desktop.media.DesktopChannelPhotoPreparer
@@ -149,6 +151,7 @@ val desktopModule = module {
     singleOf(::DesktopFileImporter) bind FileImporter::class
     singleOf(::DesktopPendingShare) bind PendingShare::class
     singleOf(::DesktopLocalCopyDeleter) bind LocalCopyDeleter::class
+    singleOf(::DesktopSpaceCleanupScheduler) bind SpaceCleanupScheduler::class
     singleOf(::DesktopMediaMetadataExtractor) bind MediaMetadataExtractor::class
     singleOf(::DesktopThumbnailStore) bind ThumbnailStore::class
     singleOf(::DesktopChannelPhotoPreparer) bind ChannelPhotoPreparer::class

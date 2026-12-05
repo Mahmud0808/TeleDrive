@@ -479,6 +479,8 @@ class FileRepositoryImpl(
     override suspend fun freeUpSpace(): AppResult<LocalCleanup> =
         deleteLocalCopy(fileDao.reclaimableFileIds(activeChannel.id()))
 
+    override fun needsLocalCopyConsent(): Boolean = localCopyDeleter.needsUserConsent()
+
     private suspend fun ancestorsOf(folderId: String?): List<String> {
         val chain = mutableListOf<String>()
         var cursor = folderId
@@ -746,12 +748,14 @@ class FileRepositoryImpl(
     }
 
     override suspend fun deleteLocalCopy(ids: List<String>): AppResult<LocalCleanup> {
-        val kept = fileDao.keptOfflineIds(ids).toSet()
-        val candidates = fileDao.byIds(ids - kept).filter { entity ->
-            entity.localPath != null &&
-                    entity.messageId != null &&
-                    entity.backupState == BackupState.BACKED_UP
-        }
+        val kept = ids.chunked(SQL_BATCH).flatMapTo(mutableSetOf()) { fileDao.keptOfflineIds(it) }
+        val candidates = (ids - kept).chunked(SQL_BATCH)
+            .flatMap { fileDao.byIds(it) }
+            .filter { entity ->
+                entity.localPath != null &&
+                        entity.messageId != null &&
+                        entity.backupState == BackupState.BACKED_UP
+            }
         if (candidates.isEmpty()) {
             return AppResult.Success(LocalCleanup(0, keptOffline = kept.size))
         }
@@ -759,15 +763,11 @@ class FileRepositoryImpl(
         val cleanup = localCopyDeleter.delete(candidates.mapNotNull { it.localPath })
         if (cleanup.consentRequest != null) return AppResult.Success(cleanup)
 
-        var cleared = 0
-        for (entity in candidates) {
-            val path = entity.localPath ?: continue
-            if (localCopyDeleter.isGone(path)) {
-                fileDao.setLocalPath(entity.id, null)
-                cleared++
-            }
+        val gone = candidates.filter { entity ->
+            entity.localPath?.let(localCopyDeleter::isGone) == true
         }
-        return AppResult.Success(LocalCleanup(cleared, keptOffline = kept.size))
+        gone.chunked(SQL_BATCH).forEach { batch -> fileDao.clearLocalPaths(batch.map { it.id }) }
+        return AppResult.Success(LocalCleanup(gone.size, keptOffline = kept.size))
     }
 
     companion object {

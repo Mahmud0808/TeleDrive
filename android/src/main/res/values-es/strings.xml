@@ -51,6 +51,8 @@
     <string name="notification_downloading_one">Descargando un archivo</string>
     <string name="notification_publish_progress">%1$d de %2$d archivos actualizados</string>
     <string name="notification_publish_waiting">En pausa por el límite de Telegram · continúa en %1$s</string>
+    <string name="notification_free_up_space_title">Liberando espacio</string>
+    <string name="notification_free_up_space_running">Quitando copias locales de archivos respaldados</string>
     <string name="notification_publish_title">Guardando cambios en Telegram</string>
     <string name="notification_transfer_and_more">%1$s y %2$d más</string>
     <string name="notification_transferring_many">Transfiriendo %1$d de %2$d archivos</string>

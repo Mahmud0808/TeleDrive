@@ -678,6 +678,7 @@
     <string name="settings_free_up_none">No backed-up files are taking local space</string>
     <string name="settings_clear_thumbnails_action">Clear thumbnails</string>
     <string name="settings_clear_thumbnails_title">Clear thumbnails?</string>
+    <string name="settings_free_up_space_started">Freeing up space in the background</string>
     <string name="settings_free_up_space_title">Free up %1$s?</string>
     <string name="settings_delete_after_upload">Delete local copy after backup</string>
     <string name="settings_delete_after_upload_summary">Removes the file from this device once it is stored in the channel and its hash still matches. Files available offline are never removed.</string>

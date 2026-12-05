@@ -51,6 +51,8 @@
     <string name="notification_downloading_one">正在下载文件</string>
     <string name="notification_publish_progress">已更新 %1$d 个文件，共 %2$d 个</string>
     <string name="notification_publish_waiting">因 Telegram 限制暂停 · %1$s 后继续</string>
+    <string name="notification_free_up_space_title">正在释放空间</string>
+    <string name="notification_free_up_space_running">正在移除已备份文件的本地副本</string>
     <string name="notification_publish_title">正在将更改保存到 Telegram</string>
     <string name="notification_transfer_and_more">%1$s 及另外 %2$d 个</string>
     <string name="notification_transferring_many">正在传输第 %1$d 个文件，共 %2$d 个</string>

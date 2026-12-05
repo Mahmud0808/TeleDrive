@@ -5,5 +5,7 @@ interface LocalCopyDeleter {
 
     fun delete(paths: List<String>): LocalCleanup
 
+    fun needsUserConsent(): Boolean
+
     fun isGone(path: String): Boolean
 }

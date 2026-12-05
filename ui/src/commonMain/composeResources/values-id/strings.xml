@@ -673,6 +673,7 @@
     <string name="settings_free_up_none">Tidak ada file cadangan yang menghabiskan ruang lokal</string>
     <string name="settings_clear_thumbnails_action">Hapus Thumbnail</string>
     <string name="settings_clear_thumbnails_title">Hapus thumbnail?</string>
+    <string name="settings_free_up_space_started">Mengosongkan ruang di latar belakang</string>
     <string name="settings_free_up_space_title">Kosongkan %1$s?</string>
     <string name="settings_delete_after_upload">Hapus salinan lokal setelah dicadangkan</string>
     <string name="settings_delete_after_upload_summary">Hapus file dari perangkat setelah tersimpan di channel dan jika hash-nya masih cocok. File yang dijadikan offline tidak akan pernah dihapus.</string>

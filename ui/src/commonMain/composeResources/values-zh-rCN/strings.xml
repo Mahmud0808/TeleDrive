@@ -664,6 +664,7 @@
     <string name="settings_free_up_none">没有已备份的文件占用本机空间</string>
     <string name="settings_clear_thumbnails_action">清除缩略图</string>
     <string name="settings_clear_thumbnails_title">清除缩略图？</string>
+    <string name="settings_free_up_space_started">正在后台释放空间</string>
     <string name="settings_free_up_space_title">释放 %1$s？</string>
     <string name="settings_delete_after_upload">备份后删除本地副本</string>
     <string name="settings_delete_after_upload_summary">文件存入频道且哈希仍匹配后，将从本设备移除。离线可用的文件不会被移除。</string>

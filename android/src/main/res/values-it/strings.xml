@@ -51,6 +51,8 @@
     <string name="notification_downloading_one">Download di un file in corso</string>
     <string name="notification_publish_progress">%1$d file su %2$d aggiornati</string>
     <string name="notification_publish_waiting">Messo in pausa a causa del limite di Telegram · riprenderà tra %1$s</string>
+    <string name="notification_free_up_space_title">Liberazione di spazio</string>
+    <string name="notification_free_up_space_running">Rimozione delle copie locali dei file di cui è stato eseguito il backup</string>
     <string name="notification_publish_title">Salvataggio delle modifiche su Telegram</string>
     <string name="notification_transfer_and_more">%1$s e altri %2$d</string>
     <string name="notification_transferring_many">Trasferimento di %1$d file su %2$d in corso</string>

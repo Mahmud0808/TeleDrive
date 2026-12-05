@@ -15,5 +15,7 @@ class DesktopLocalCopyDeleter : LocalCopyDeleter {
         return LocalCleanup(deletedCount = deleted)
     }
 
+    override fun needsUserConsent(): Boolean = false
+
     override fun isGone(path: String): Boolean = !File(path).exists()
 }

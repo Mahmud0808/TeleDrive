@@ -149,4 +149,6 @@ interface FileRepository {
     fun observeReclaimableBytes(): Flow<Long>
 
     suspend fun freeUpSpace(): AppResult<LocalCleanup>
+
+    fun needsLocalCopyConsent(): Boolean
 }

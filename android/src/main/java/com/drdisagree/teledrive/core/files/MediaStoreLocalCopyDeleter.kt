@@ -23,7 +23,10 @@ class MediaStoreLocalCopyDeleter(
         val mediaUris = paths.mapNotNull { mediaUriFor(it) }
         if (needsUserConsent() && mediaUris.isNotEmpty()) {
             val request = runCatching {
-                MediaStore.createDeleteRequest(context.contentResolver, mediaUris)
+                MediaStore.createDeleteRequest(
+                    context.contentResolver,
+                    mediaUris.take(CONSENT_BATCH)
+                )
             }.getOrNull()
             if (request != null) return LocalCleanup(0, request.intentSender)
         }
@@ -76,11 +79,12 @@ class MediaStoreLocalCopyDeleter(
             LEGACY_EXTERNAL_VOLUME
         }
 
-    private fun needsUserConsent(): Boolean =
+    override fun needsUserConsent(): Boolean =
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !Environment.isExternalStorageManager()
 
     private companion object {
         const val TAG = "LocalCopyDeleter"
+        const val CONSENT_BATCH = 500
         const val LEGACY_EXTERNAL_VOLUME = "external"
     }
 }

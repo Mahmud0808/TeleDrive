@@ -678,6 +678,7 @@
     <string name="settings_free_up_none">Ningún archivo respaldado ocupa espacio local</string>
     <string name="settings_clear_thumbnails_action">Borrar miniaturas</string>
     <string name="settings_clear_thumbnails_title">¿Borrar las miniaturas?</string>
+    <string name="settings_free_up_space_started">Liberando espacio en segundo plano</string>
     <string name="settings_free_up_space_title">¿Liberar %1$s?</string>
     <string name="settings_delete_after_upload">Eliminar la copia local después del respaldo</string>
     <string name="settings_delete_after_upload_summary">Quita el archivo de este dispositivo una vez guardado en el canal y si su hash sigue coincidiendo. Los archivos disponibles sin conexión nunca se quitan.</string>
