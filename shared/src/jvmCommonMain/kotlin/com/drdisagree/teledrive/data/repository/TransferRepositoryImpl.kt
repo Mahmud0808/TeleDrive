@@ -82,7 +82,7 @@ class TransferRepositoryImpl(
         val requeue = mutableListOf<String>()
         if (orphaned.isNotEmpty()) {
             val phantoms = mutableListOf<String>()
-            fileDao.byIds(orphaned).forEach { entity ->
+            orphaned.chunked(SQL_BATCH).flatMap { fileDao.byIds(it) }.forEach { entity ->
                 val exists = entity.localPath?.let { File(it).exists() } == true
                 when {
                     exists -> requeue.add(entity.id)
@@ -90,12 +90,10 @@ class TransferRepositoryImpl(
                     else -> fileDao.setBackupState(entity.id, BackupState.NONE)
                 }
             }
-            if (requeue.isNotEmpty()) {
-                fileDao.setBackupStates(requeue, BackupState.NONE)
-            }
+            requeue.chunked(SQL_BATCH).forEach { fileDao.setBackupStates(it, BackupState.NONE) }
             if (phantoms.isNotEmpty()) {
                 SafeLog.w(TAG, "Dropping ${phantoms.size} queued records with no bytes left")
-                fileDao.deleteByIds(phantoms)
+                phantoms.chunked(SQL_BATCH).forEach { fileDao.deleteByIds(it) }
             }
         }
         return AppResult.Success(

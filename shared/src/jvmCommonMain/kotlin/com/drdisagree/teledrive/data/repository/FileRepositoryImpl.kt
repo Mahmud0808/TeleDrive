@@ -53,8 +53,10 @@ import java.time.ZoneId
 import java.util.UUID
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -173,7 +175,7 @@ class FileRepositoryImpl(
     override suspend fun getFile(id: String): DriveFile? = fileDao.byId(id)?.toDomain()
 
     override suspend fun getFiles(ids: List<String>): List<DriveFile> =
-        fileDao.byIds(ids).map { it.toDomain() }
+        rowsByIds(ids).map { it.toDomain() }
 
     override fun observeRecent(limit: Int): Flow<List<DriveFile>> =
         activeChannel.observe().flatMapLatest { chatId ->
@@ -344,7 +346,8 @@ class FileRepositoryImpl(
         if (targetFolderId != null && folderDao.byId(targetFolderId) == null) {
             return AppResult.Failure(AppError.NotFound)
         }
-        fileDao.move(ids, targetFolderId, System.currentTimeMillis())
+        val now = System.currentTimeMillis()
+        ids.chunked(SQL_BATCH).forEach { fileDao.move(it, targetFolderId, now) }
         markFilesDirty(ids)
         return AppResult.Success(Unit)
     }
@@ -360,7 +363,7 @@ class FileRepositoryImpl(
         var copied = 0
         var lastError: AppError? = null
 
-        for (source in fileDao.byIds(ids)) {
+        for (source in rowsByIds(ids)) {
             val name = FileNameUtils.uniqueName(source.name) { candidate ->
                 existingNames.any { it.equals(candidate, ignoreCase = true) }
             }
@@ -500,7 +503,7 @@ class FileRepositoryImpl(
         var frontier = listOf(folderId)
         var guard = 0
         while (frontier.isNotEmpty() && guard++ < MAX_FOLDER_DEPTH) {
-            fileDao.markPendingPublishInFolders(frontier)
+            frontier.chunked(SQL_BATCH).forEach { fileDao.markPendingPublishInFolders(it) }
             frontier = frontier.flatMap { parent ->
                 folderDao.childrenOf(parent, activeChannel.id()).map { it.id }
             }
@@ -520,7 +523,7 @@ class FileRepositoryImpl(
     }
 
     override suspend fun setFilesAvailableOffline(ids: List<String>, available: Boolean) {
-        fileDao.setAvailableOffline(ids, available)
+        ids.chunked(SQL_BATCH).forEach { fileDao.setAvailableOffline(it, available) }
     }
 
     override suspend fun setFolderAvailableOffline(id: String, available: Boolean) {
@@ -528,17 +531,17 @@ class FileRepositoryImpl(
     }
 
     override suspend fun setFilesFavorite(ids: List<String>, favorite: Boolean) {
-        fileDao.setFavorite(ids, favorite)
+        ids.chunked(SQL_BATCH).forEach { fileDao.setFavorite(it, favorite) }
         markFilesDirty(ids)
     }
 
     override suspend fun setFilesHidden(ids: List<String>, hidden: Boolean) {
-        fileDao.setHidden(ids, hidden)
+        ids.chunked(SQL_BATCH).forEach { fileDao.setHidden(it, hidden) }
         markFilesDirty(ids)
     }
 
     override suspend fun setFilesArchived(ids: List<String>, archived: Boolean) {
-        fileDao.setArchived(ids, archived)
+        ids.chunked(SQL_BATCH).forEach { fileDao.setArchived(it, archived) }
         markFilesDirty(ids)
     }
 
@@ -598,14 +601,21 @@ class FileRepositoryImpl(
         return AppResult.Success(entity.toDomain())
     }
 
-    override fun observeFilesByIds(ids: List<String>): Flow<List<DriveFile>> =
-        fileDao.observeByIds(ids).map { rows -> rows.map { it.toDomain() } }
+    override fun observeFilesByIds(ids: List<String>): Flow<List<DriveFile>> {
+        if (ids.isEmpty()) return flowOf(emptyList())
+        return combine(ids.chunked(SQL_BATCH).map { fileDao.observeByIds(it) }) { batches ->
+            batches.flatMap { rows -> rows.map { it.toDomain() } }
+        }
+    }
 
     override suspend fun filesByIds(ids: List<String>): List<DriveFile> =
-        fileDao.byIds(ids).map { it.toDomain() }
+        rowsByIds(ids).map { it.toDomain() }
+
+    private suspend fun rowsByIds(ids: List<String>): List<FileEntity> =
+        ids.chunked(SQL_BATCH).flatMap { fileDao.byIds(it) }
 
     override suspend fun reconcileLocalCopies(ids: List<String>) {
-        fileDao.byIds(ids)
+        rowsByIds(ids)
             .filter { entity -> entity.localPath?.let { !File(it).exists() } == true }
             .forEach { entity -> fileDao.setLocalPath(entity.id, null) }
     }
@@ -749,13 +759,11 @@ class FileRepositoryImpl(
 
     override suspend fun deleteLocalCopy(ids: List<String>): AppResult<LocalCleanup> {
         val kept = ids.chunked(SQL_BATCH).flatMapTo(mutableSetOf()) { fileDao.keptOfflineIds(it) }
-        val candidates = (ids - kept).chunked(SQL_BATCH)
-            .flatMap { fileDao.byIds(it) }
-            .filter { entity ->
-                entity.localPath != null &&
-                        entity.messageId != null &&
-                        entity.backupState == BackupState.BACKED_UP
-            }
+        val candidates = rowsByIds(ids - kept).filter { entity ->
+            entity.localPath != null &&
+                    entity.messageId != null &&
+                    entity.backupState == BackupState.BACKED_UP
+        }
         if (candidates.isEmpty()) {
             return AppResult.Success(LocalCleanup(0, keptOffline = kept.size))
         }

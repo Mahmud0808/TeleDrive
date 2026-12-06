@@ -295,9 +295,7 @@ class SyncRepositoryImpl(
         if (stale.isEmpty()) return 0
         database.inImmediateTransaction {
             val (orphaned, localOnly) = stale.partition { it.localPath == null }
-            if (orphaned.isNotEmpty()) {
-                fileDao.deleteByIds(orphaned.map { it.id })
-            }
+            orphaned.map { it.id }.chunked(SQL_BATCH).forEach { fileDao.deleteByIds(it) }
             localOnly.forEach { entity -> fileDao.detachRemote(entity.id) }
         }
         return stale.size
@@ -642,6 +640,7 @@ class SyncRepositoryImpl(
         private const val ICON_MARKER = "#teledrive-icon"
         private const val PAGE_SIZE = 100
         private const val MAX_PAGES = 2000
+        private const val SQL_BATCH = 500
         private const val CATCH_UP_INTERVAL_MS = 60_000L
         private const val LIVE_BATCH_MS = 2_000L
     }

@@ -213,7 +213,10 @@ class FolderStateSynchronizer(
             changed++
         }
 
-        tombstoneDao.deleteExcept(chatId, state.deleted.map { it.id })
+        val keep = state.deleted.mapTo(mutableSetOf()) { it.id }
+        tombstoneDao.inChat(chatId).map { it.id }.filterNot { it in keep }
+            .chunked(SQL_BATCH)
+            .forEach { tombstoneDao.delete(chatId, it) }
         tombstoneDao.upsert(
             state.deleted.map { FolderTombstoneEntity(it.id, chatId, it.deletedAt) }
         )
@@ -318,6 +321,7 @@ class FolderStateSynchronizer(
         private const val TAG = "FolderStateSync"
         private val MAGIC = byteArrayOf(0x54, 0x44, 0x46, 0x53) // "TDFS"
         private const val PAGE_SIZE = 100
+        private const val SQL_BATCH = 500
         private const val MAX_PAGES = 200
         private const val MAX_DEPTH = 64
         private const val EXTRA_PAGES = 1
