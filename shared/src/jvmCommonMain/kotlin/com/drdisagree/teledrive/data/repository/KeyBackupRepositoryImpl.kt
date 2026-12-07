@@ -59,7 +59,9 @@ class KeyBackupRepositoryImpl(
         } finally {
             staging.delete()
         }
-        check(uploaded) { "Key backup upload did not complete" }
+        if (!uploaded) return@runTelegram AppResult.Failure(
+            AppError.UnsupportedOperation("Key backup upload did not complete")
+        )
         previous?.let { runCatching { telegramClient.deleteMessages(chatId, listOf(it.messageId)) } }
         AppResult.Success(Unit)
     }

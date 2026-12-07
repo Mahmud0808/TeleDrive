@@ -56,6 +56,25 @@ jobs:
           fi
           exit $code
 
+      - name: Verify architecture and signing certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=$(find android/build/outputs/apk/release -name '*arm64-v8a-release.apk' -print -quit)
+          test -n "$apk"
+          libs=$(unzip -Z1 "$apk" | grep '^lib/.*\.so$')
+          test -n "$libs"
+          if echo "$libs" | grep -v '^lib/arm64-v8a/'; then
+            echo "Unexpected native architecture in APK" >&2
+            exit 1
+          fi
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          test -x "$signer"
+          "$signer" verify --verbose --print-certs "$apk"
+          old_cert=$("$signer" verify --print-certs apk/TeleDrive-arm64-v8a.apk | grep 'Signer #1 certificate SHA-256 digest:')
+          new_cert=$("$signer" verify --print-certs "$apk" | grep 'Signer #1 certificate SHA-256 digest:')
+          test "$old_cert" = "$new_cert"
+
       - uses: actions/upload-artifact@v4
         with:
           name: TeleDrive-arm64-v8a-release
@@ -73,6 +92,10 @@ jobs:
           git config user.email "41898237+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3; do
             git fetch -q --depth=20 origin "${GITHUB_REF_NAME}" || { report "fetch failed"; sleep 5; continue; }
+            if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
+              report "Branch changed since this build started; refusing to publish a stale APK"
+              exit 1
+            fi
             git reset -q --hard FETCH_HEAD
             mkdir -p apk
             cp /tmp/TeleDrive-arm64-v8a.apk apk/TeleDrive-arm64-v8a.apk
