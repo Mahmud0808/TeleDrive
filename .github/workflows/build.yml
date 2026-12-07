@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: personal-apk-${{ github.ref }}
+  group: personal-apk-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
