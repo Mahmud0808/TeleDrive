@@ -59,21 +59,24 @@ jobs:
       - name: Verify architecture and signing certificate
         shell: bash
         run: |
-          set -euo pipefail
+          set -Eeuo pipefail
+          trap 'echo "::error::APK verification failed at line $LINENO: $BASH_COMMAND"' ERR
           apk=$(find android/build/outputs/apk/release -name '*arm64-v8a-release.apk' -print -quit)
-          test -n "$apk"
+          if [ -z "$apk" ]; then echo "::error::No arm64 release APK found"; find android/build/outputs -type f; exit 1; fi
+          echo "APK found: $apk"
           libs=$(unzip -Z1 "$apk" | grep '^lib/.*\.so$')
-          test -n "$libs"
+          if [ -z "$libs" ]; then echo "::error::APK has no native libraries"; exit 1; fi
           if echo "$libs" | grep -v '^lib/arm64-v8a/'; then
             echo "Unexpected native architecture in APK" >&2
             exit 1
           fi
           signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
-          test -x "$signer"
+          if [ ! -x "$signer" ]; then echo "::error::Android apksigner not found"; exit 1; fi
+          echo "Using $signer"
           "$signer" verify --verbose --print-certs "$apk"
           old_cert=$("$signer" verify --print-certs apk/TeleDrive-arm64-v8a.apk | grep 'Signer #1 certificate SHA-256 digest:')
           new_cert=$("$signer" verify --print-certs "$apk" | grep 'Signer #1 certificate SHA-256 digest:')
-          test "$old_cert" = "$new_cert"
+          if [ "$old_cert" != "$new_cert" ]; then echo "::error::APK signing certificate does not match the existing personal APK"; exit 1; fi
 
       - uses: actions/upload-artifact@v4
         with:
