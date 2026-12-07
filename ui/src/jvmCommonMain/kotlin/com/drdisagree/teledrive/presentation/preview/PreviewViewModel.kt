@@ -99,6 +99,7 @@ class PreviewViewModel(
                     filterByFolder = route.filterByFolder,
                     categories = categories,
                     nameQuery = route.nameQuery,
+                    extension = route.extension,
                     favoritesOnly = route.favoritesOnly,
                     availableOfflineOnly = route.availableOfflineOnly,
                     hiddenOnly = route.hiddenOnly,

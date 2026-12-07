@@ -53,7 +53,7 @@ internal class SyncHarness : AutoCloseable {
         unused<WrappedKeyRepository>(),
         folderMerger
     )
-    val indexSnapshot = IndexSnapshot(storagePaths, telegram, folderState)
+    val indexSnapshot = IndexSnapshot(storagePaths, telegram, folderState, settings, StreamCrypto(), unused())
     val noteStore = NoteStore(storagePaths)
 
     fun newSync() = SyncRepositoryImpl(

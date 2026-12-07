@@ -88,6 +88,7 @@ class CollectionViewModel(
             CollectionType.VIDEOS -> listOf(FileCategory.VIDEO)
             else -> emptyList()
         },
+        extension = if (type == CollectionType.APKS) "apk" else null,
         favoritesOnly = type == CollectionType.FAVORITES,
         availableOfflineOnly = type == CollectionType.AVAILABLE_OFFLINE,
         hiddenOnly = type == CollectionType.HIDDEN,

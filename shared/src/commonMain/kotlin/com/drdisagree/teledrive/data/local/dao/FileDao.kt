@@ -271,7 +271,8 @@ interface FileDao {
                   COALESCE(SUM(CASE WHEN backupState = 'FAILED' THEN 1 END), 0) AS failed,
                   COALESCE(SUM(
                       CASE WHEN localPath IS NOT NULL AND messageId IS NULL
-                                AND backupState IN ('NONE', 'FAILED') THEN 1 END
+                                AND backupState IN ('NONE', 'FAILED')
+                                AND NOT """ + IGNORED_LOCAL_ONLY + """ THEN 1 END
                   ), 0) AS localOnly,
                   COALESCE(SUM(
                       CASE WHEN localPath IS NOT NULL
@@ -595,7 +596,8 @@ interface FileDao {
              AND localPath IS NOT NULL
              AND messageId IS NULL
              AND backupState IN ('NONE', 'FAILED')
-             AND chatId IS :chatId"""
+             AND chatId IS :chatId
+             AND NOT """ + IGNORED_LOCAL_ONLY
     )
     suspend fun localOnlyFileIds(chatId: Long?): List<String>
 

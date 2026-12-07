@@ -197,7 +197,11 @@ class AndroidThumbnailStore(
         val entity = fileDao.byId(fileId) ?: return
         if (!MimeTypes.isImage(entity.mimeType)) return
         generationSemaphore.withPermit {
-            val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return@withPermit
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+            val sample = maxOf(1, maxOf(bounds.outWidth, bounds.outHeight) / MAX_DIMENSION)
+            val options = BitmapFactory.Options().apply { inSampleSize = sample }
+            val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options) ?: return@withPermit
             save(fileId, toJpeg(scaledToFit(bitmap)))
         }
     }
@@ -412,7 +416,7 @@ class AndroidThumbnailStore(
         val messageId = entity.messageId ?: return null
         val prefs = settingsRepository.preferences.first()
         if (MimeTypes.isText(entity.mimeType) &&
-            (!prefs.linkPreviews || (prefs.encryptFiles && prefs.keyBackupCreated))
+            (entity.isEncrypted || !prefs.linkPreviews || (prefs.encryptFiles && prefs.keyBackupCreated))
         ) return null
         return runCatching { telegramClient.fetchThumbnail(chatId, messageId) }.getOrNull()
     }

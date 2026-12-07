@@ -71,6 +71,7 @@ class LargeIdListTest {
 
     private fun repository() = FileRepositoryImpl(
         fileDao = database.fileDao(),
+        filePartDao = database.filePartDao(),
         folderDao = database.folderDao(),
         publishScheduler = harness.scheduler,
         localCopyDeleter = unused(),

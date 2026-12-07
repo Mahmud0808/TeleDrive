@@ -43,10 +43,7 @@ class KeyBackupRepositoryImpl(
         val contentKey = wrappedKeyRepository.getOrCreate(CryptoKeys.CONTENT)
         val blob = keyBackupCodec.encode(contentKey, passphrase, hint)
 
-        previous?.let {
-            telegramClient.deleteMessages(chatId, listOf(it.messageId))
-        }
-
+        var uploaded = false
         val staging = File(storagePaths.cacheDir, KeyBackupCodec.BACKUP_FILE_NAME)
         staging.writeBytes(blob)
         try {
@@ -57,11 +54,13 @@ class KeyBackupRepositoryImpl(
                 mimeType = "application/octet-stream",
                 caption = BACKUP_MARKER
             ).collect { event ->
-                if (event is TelegramUploadEvent.Completed) Unit
+                if (event is TelegramUploadEvent.Completed) uploaded = true
             }
         } finally {
             staging.delete()
         }
+        check(uploaded) { "Key backup upload did not complete" }
+        previous?.let { runCatching { telegramClient.deleteMessages(chatId, listOf(it.messageId)) } }
         AppResult.Success(Unit)
     }
 

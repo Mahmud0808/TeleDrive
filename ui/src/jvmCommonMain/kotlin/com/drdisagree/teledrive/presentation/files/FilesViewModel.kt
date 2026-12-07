@@ -473,7 +473,7 @@ class FilesViewModel(
             it.backupState != BackupState.BACKED_UP && it.hasLocalCopy
         }
         if (pending.isEmpty()) {
-            _messages.tryEmit(UiText.Resource(Res.string.message_nothing_to_download))
+            _messages.tryEmit(UiText.Resource(Res.string.files_queued_for_upload, 0))
             return@launchMessage
         }
         var failures = 0
