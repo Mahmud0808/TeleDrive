@@ -16,7 +16,6 @@ import com.drdisagree.teledrive.core.security.securityModule
 import com.drdisagree.teledrive.core.telegram.telegramModule
 import com.drdisagree.teledrive.core.transfer.transferEngineModule
 import com.drdisagree.teledrive.core.transfer.transferModule
-import com.drdisagree.teledrive.core.update.updateModule
 import com.drdisagree.teledrive.data.local.database.daosModule
 import com.drdisagree.teledrive.data.local.database.databaseModule
 import com.drdisagree.teledrive.data.local.preferences.preferencesModule
@@ -39,7 +38,6 @@ val appModules = listOf(
     securityModule,
     telegramModule,
     transferModule,
-    updateModule,
     databaseModule,
     daosModule,
     preferencesModule,

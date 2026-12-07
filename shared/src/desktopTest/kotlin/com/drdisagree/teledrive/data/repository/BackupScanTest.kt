@@ -19,7 +19,9 @@ import com.drdisagree.teledrive.domain.model.Exclusion
 import com.drdisagree.teledrive.domain.model.ExclusionType
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.ExclusionRepository
+import com.drdisagree.teledrive.domain.model.IgnoredFile
 import com.drdisagree.teledrive.domain.repository.FileRepository
+import com.drdisagree.teledrive.domain.repository.IgnoreRepository
 import com.drdisagree.teledrive.domain.usecase.DecideBackupActionUseCase
 import com.drdisagree.teledrive.domain.usecase.EvaluateExclusionsUseCase
 import com.drdisagree.teledrive.domain.usecase.ValidateUploadUseCase
@@ -171,7 +173,11 @@ class BackupScanTest {
         backupSessionTracker = CountingBackupSessionTracker(
             database.transferDao(),
             database.backupDao()
-        )
+        ),
+        ignoreRepository = object : IgnoreRepository by unused() {
+            override suspend fun snapshot() = emptyList<IgnoredFile>()
+            override suspend fun isIgnored(path: String?, name: String, sizeBytes: Long) = false
+        }
     )
 
     private val paths = object : AppStoragePaths by unused() {
@@ -192,6 +198,10 @@ class BackupScanTest {
             override suspend fun getEnabled() = listOfNotNull(
                 exclude?.let { Exclusion("x", ExclusionType.FOLDER_PATH, it, true, 1) }
             )
+        },
+        ignoreRepository = object : IgnoreRepository by unused() {
+            override suspend fun snapshot() = emptyList<IgnoredFile>()
+            override suspend fun refreshFromCloud() = Unit
         },
         settingsRepository = harness.settings,
         decideBackupAction = DecideBackupActionUseCase(EvaluateExclusionsUseCase()),

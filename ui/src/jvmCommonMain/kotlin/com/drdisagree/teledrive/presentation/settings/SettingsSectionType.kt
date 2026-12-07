@@ -4,7 +4,6 @@ import org.jetbrains.compose.resources.StringResource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.CloudUpload
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Palette
@@ -14,8 +13,6 @@ import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.drdisagree.teledrive.resources.Res
-import com.drdisagree.teledrive.resources.settings_section_about_subtitle
-import com.drdisagree.teledrive.resources.settings_section_about_title
 import com.drdisagree.teledrive.resources.settings_section_account_subtitle
 import com.drdisagree.teledrive.resources.settings_section_account_title
 import com.drdisagree.teledrive.resources.settings_section_advanced_subtitle
@@ -84,10 +81,5 @@ enum class SettingsSectionType(
         Res.string.settings_section_advanced_title,
         Res.string.settings_section_advanced_subtitle,
         Icons.Filled.Tune
-    ),
-    ABOUT(
-        Res.string.settings_section_about_title,
-        Res.string.settings_section_about_subtitle,
-        Icons.Filled.Info
     )
 }

@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.CloudUpload
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Lock
@@ -178,6 +179,7 @@ fun HomeScreen(
     onOpenTrash: () -> Unit,
     onOpenChannels: () -> Unit,
     onOpenCollection: (CollectionType) -> Unit,
+    onOpenDuplicates: () -> Unit,
     onOpenBackupSettings: () -> Unit,
     onOpenSecuritySettings: () -> Unit,
     viewModel: HomeViewModel = koinViewModel()
@@ -460,6 +462,7 @@ fun HomeScreen(
                         activeTransferCount = state.activeTransferCount,
                         offlineBytes = state.offlineBytes,
                         onOpenCollection = onOpenCollection,
+                        onOpenDuplicates = onOpenDuplicates,
                         onOpenTransfers = onOpenTransfers,
                         onOpenTrash = onOpenTrash
                     )
@@ -476,11 +479,24 @@ private fun CollectionLinks(
     activeTransferCount: Int,
     offlineBytes: Long,
     onOpenCollection: (CollectionType) -> Unit,
+    onOpenDuplicates: () -> Unit,
     onOpenTransfers: () -> Unit,
     onOpenTrash: () -> Unit
 ) {
+    val classic = listOf(
+        CollectionType.FAVORITES,
+        CollectionType.AVAILABLE_OFFLINE,
+        CollectionType.ARCHIVED,
+        CollectionType.HIDDEN
+    )
+    val sections = listOf(
+        CollectionType.DOCUMENTS,
+        CollectionType.APKS,
+        CollectionType.PHOTOS,
+        CollectionType.VIDEOS
+    )
     GroupedList(horizontalPadding = 0.dp) {
-        CollectionType.entries.forEach { collection ->
+        classic.forEach { collection ->
             val visible = when (collection) {
                 CollectionType.ARCHIVED -> showArchived
                 CollectionType.HIDDEN -> showHidden
@@ -489,7 +505,7 @@ private fun CollectionLinks(
             add(visible = visible) {
                 CollectionRow(
                     icon = collection.icon,
-                    title = stringResource(collection.titleRes),
+                    title = collection.plainTitle ?: stringResource(collection.titleRes!!),
                     subtitle = if (
                         collection == CollectionType.AVAILABLE_OFFLINE && offlineBytes > 0
                     ) {
@@ -498,11 +514,29 @@ private fun CollectionLinks(
                             Formatters.bytes(offlineBytes)
                         )
                     } else {
-                        stringResource(collection.subtitleRes)
+                        collection.plainSubtitle ?: stringResource(collection.subtitleRes!!)
                     },
                     onClick = { onOpenCollection(collection) }
                 )
             }
+        }
+        sections.forEach { collection ->
+            add {
+                CollectionRow(
+                    icon = collection.icon,
+                    title = collection.plainTitle ?: stringResource(collection.titleRes!!),
+                    subtitle = collection.plainSubtitle ?: stringResource(collection.subtitleRes!!),
+                    onClick = { onOpenCollection(collection) }
+                )
+            }
+        }
+        add {
+            CollectionRow(
+                icon = Icons.Filled.ContentCopy,
+                title = "Duplicates",
+                subtitle = "Find and clean up copies of the same file",
+                onClick = onOpenDuplicates
+            )
         }
         add {
             CollectionRow(

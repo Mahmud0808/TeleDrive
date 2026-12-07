@@ -47,7 +47,10 @@ fun FileGridItem(
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
     compact: Boolean = false,
-    checked: Boolean = selected
+    onUploadClick: (() -> Unit)? = null,
+    checked: Boolean = selected,
+    /** Ignored files keep their tile and show a yellow marker instead of green or red. */
+    ignored: Boolean = false
 ) {
     Column(
         modifier = modifier
@@ -82,15 +85,15 @@ fun FileGridItem(
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
-            if (file.backupState != BackupState.BACKED_UP) {
-                BackupStateBadge(
-                    file = file,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(6.dp)
-                        .alpha(BADGE_ALPHA)
-                )
-            }
+            BackupStateBadge(
+                file = file,
+                onUploadClick = onUploadClick,
+                ignored = ignored,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(6.dp)
+                    .alpha(if (file.effectiveBackupState == BackupState.BACKED_UP) BADGE_ALPHA else 1f)
+            )
         }
         if (!compact) {
             Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {

@@ -13,6 +13,7 @@ import com.drdisagree.teledrive.resources.preview_only_zip
 import com.drdisagree.teledrive.resources.preview_read_failed
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.files.AppStoragePaths
+import com.drdisagree.teledrive.core.files.FileNameUtils
 import com.drdisagree.teledrive.core.crypto.CryptoKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
@@ -132,11 +133,10 @@ class PreviewContentResolver(
         }
         if (cached == null) {
             emit(PreviewContent.Failed(Res.string.preview_fetch_failed))
+        } else if (cached.encrypted) {
+            emit(fromEncryptedCache(file, cached.file))
         } else {
-            emit(fromLocal(file, cached.absolutePath))
-            if (file.isEncrypted && MimeTypes.isImage(file.mimeType)) {
-                runCatching { thumbnailStore.storeFromDecrypted(file.id, cached) }
-            }
+            emit(fromLocal(file, cached.file.absolutePath))
         }
     }
         .catch { failure ->
@@ -206,16 +206,39 @@ class PreviewContentResolver(
         }.getOrElse { PreviewContent.Failed(Res.string.preview_archive_failed) }
     }
 
+    private data class CachedPreview(val file: File, val encrypted: Boolean)
+
+    private fun fromEncryptedCache(file: DriveFile, cached: File): PreviewContent = runCatching {
+        val key = wrappedKeyRepository.get(CryptoKeys.CACHE) ?: error("Cache key missing")
+        val bytes = java.io.ByteArrayOutputStream().also { output ->
+            cached.inputStream().buffered().use { streamCrypto.decryptStream(key, it, output) }
+        }.toByteArray()
+        when {
+            MimeTypes.isImage(file.mimeType) -> PreviewContent.Image(bytes)
+            MimeTypes.isText(file.mimeType) -> PreviewContent.PlainText(
+                String(bytes.copyOf(minOf(bytes.size, TEXT_LIMIT)), Charsets.UTF_8), bytes.size > TEXT_LIMIT
+            )
+            MimeTypes.isApk(file.mimeType, file.name) -> {
+                val temp = File.createTempFile("apk-preview-", ".apk", storagePaths.cacheDir)
+                try { temp.writeBytes(bytes); readApk(temp.absolutePath) } finally { temp.delete() }
+            }
+            else -> PreviewContent.Unsupported(Res.string.preview_no_preview_for_type)
+        }
+    }.getOrElse { PreviewContent.Failed(Res.string.preview_read_failed) }
+
     private suspend fun fetchToCache(
         file: DriveFile,
         onProgress: suspend (Long, Long) -> Unit
-    ): File? {
+    ): CachedPreview? {
         val previewDir = File(storagePaths.cacheDir, "previews").apply { mkdirs() }
         val version = file.remoteUniqueId ?: file.messageId?.toString()
-        val target = File(previewDir, "${file.id}-$version-${file.name}")
+        val safeName = FileNameUtils.sanitize(file.name)
+        val sealCache = file.isEncrypted
+        val targetName = if (sealCache) "${file.id}-$version-$safeName.cache" else "${file.id}-$version-$safeName"
+        val target = File(previewDir, targetName)
         if (target.exists() && target.length() > 0) {
             cacheDao.touch(target.absolutePath, System.currentTimeMillis())
-            return target
+            return CachedPreview(target, sealCache)
         }
         dropOlderPreviews(file.id, target)
 
@@ -229,15 +252,26 @@ class PreviewContentResolver(
                     is TelegramDownloadEvent.Completed -> tdlibPath = event.localPath
                 }
             }
-        val source = tdlibPath?.let(::File)?.takeIf { it.exists() } ?: return null
+        val source = tdlibPath?.let(::File)?.takeIf { it.exists() }
+        if (source == null) {
+            runCatching { telegramClient.deleteLocalCopy(file.remoteFileId ?: return@runCatching) }
+            return null
+        }
 
         val success = runCatching {
             if (file.isEncrypted) {
-                val key = wrappedKeyRepository.get(CryptoKeys.CONTENT)
+                val contentKey = wrappedKeyRepository.get(CryptoKeys.CONTENT)
                     ?: error("Encryption key missing")
+                val cacheKey = wrappedKeyRepository.getOrCreate(CryptoKeys.CACHE)
+                val plainBuffer = java.io.ByteArrayOutputStream()
                 source.inputStream().buffered().use { input ->
-                    target.outputStream().buffered().use { output ->
-                        streamCrypto.decryptStream(key, input, output)
+                    streamCrypto.decryptStream(contentKey, input, plainBuffer)
+                }
+                val plainBytes = plainBuffer.toByteArray()
+                runCatching { thumbnailStore.storeFromDecryptedBytes(file.id, plainBytes) }
+                java.io.ByteArrayInputStream(plainBytes).use { plainIn ->
+                    target.outputStream().buffered().use { out ->
+                        streamCrypto.encryptStream(cacheKey, plainIn, out)
                     }
                 }
             } else {
@@ -245,11 +279,11 @@ class PreviewContentResolver(
             }
         }.isSuccess
 
+        runCatching { telegramClient.deleteLocalCopy(file.remoteFileId ?: return@runCatching) }
         if (!success) {
             target.delete()
             return null
         }
-        runCatching { telegramClient.deleteLocalCopy(file.remoteFileId ?: return@runCatching) }
         val now = System.currentTimeMillis()
         cacheDao.upsert(
             CacheEntryEntity(
@@ -257,12 +291,12 @@ class PreviewContentResolver(
                 fileId = file.id,
                 type = CacheEntryType.PREVIEW,
                 sizeBytes = target.length(),
-                encrypted = false,
+                encrypted = sealCache,
                 createdAt = now,
                 lastAccessAt = now
             )
         )
-        return target
+        return CachedPreview(target, sealCache)
     }
 
     private suspend fun dropOlderPreviews(fileId: String, current: File) {

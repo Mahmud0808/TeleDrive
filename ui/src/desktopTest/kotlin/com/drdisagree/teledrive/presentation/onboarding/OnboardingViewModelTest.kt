@@ -53,7 +53,8 @@ class OnboardingViewModelTest {
             maintenanceScheduler = unused(),
             channelRepository = channels,
             standardFolderPaths = unused(),
-            platformCapabilities = FakeCapabilities
+            platformCapabilities = FakeCapabilities,
+            keyBackupRepository = unused()
         )
 
         auth.state.value = TelegramAuthState.Ready

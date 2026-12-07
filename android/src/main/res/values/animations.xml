@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Soft fade + scale for activity enter/leave, used when the app is opened from a share
+         sheet or notification and when it closes. -->
+    <style name="TeleDriveWindowAnimations" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/td_activity_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/td_activity_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/td_activity_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/td_activity_close_exit</item>
+    </style>
+</resources>

@@ -5,6 +5,7 @@ import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.files.LocalCleanup
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.domain.model.DuplicateGroup
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.GalleryDay
@@ -116,6 +117,14 @@ interface FileRepository {
     fun observeFilesByIds(ids: List<String>): Flow<List<DriveFile>>
 
     suspend fun filesByIds(ids: List<String>): List<DriveFile>
+
+    /** Copies of the same content, biggest wasted space first. */
+    suspend fun duplicateGroups(limit: Int = DUPLICATE_GROUP_LIMIT): List<DuplicateGroup>
+
+    companion object {
+        /** Duplicate groups are capped so one huge photo library cannot flood the screen. */
+        const val DUPLICATE_GROUP_LIMIT = 200
+    }
 
     /** So a copy deleted outside the app stops looking downloaded. */
     suspend fun reconcileLocalCopies(ids: List<String>)

@@ -1,0 +1,2 @@
+# Keep the prebuilt APK out of GitHub's "Download ZIP" / source archives.
+apk/** export-ignore

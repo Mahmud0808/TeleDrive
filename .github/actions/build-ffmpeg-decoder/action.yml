@@ -71,6 +71,10 @@ runs:
         git clone --depth 1 --branch "${{ inputs.ffmpeg-version }}" \
           https://git.ffmpeg.org/ffmpeg.git "$MODULE_PATH/jni/ffmpeg"
         cd "$MODULE_PATH/jni"
+        # The upstream script builds four ABIs. Retain only its arm64 configure block.
+        python3 -c 'from pathlib import Path; p=Path("build_ffmpeg.sh"); s=p.read_text(); start=s.index("./configure \\\n    --libdir=android-libs/armeabi-v7a"); arm=s.index("./configure \\\n    --libdir=android-libs/arm64-v8a", start); end=s.index("./configure \\\n    --libdir=android-libs/x86", arm); p.write_text(s[:start] + s[arm:end])'
+        # Build the media3 JNI wrapper for that same ABI only.
+        sed -i '/namespace = "androidx.media3.decoder.ffmpeg"/a\  defaultConfig { ndk { abiFilters += "arm64-v8a" } }' "$GITHUB_WORKSPACE/media3/libraries/decoder_ffmpeg/build.gradle.kts"
         ./build_ffmpeg.sh "$MODULE_PATH" "$ANDROID_NDK_HOME" linux-x86_64 \
           "${{ inputs.min-sdk }}" ${{ inputs.decoders }}
       shell: bash

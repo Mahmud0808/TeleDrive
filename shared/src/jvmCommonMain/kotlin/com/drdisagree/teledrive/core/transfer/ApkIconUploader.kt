@@ -27,9 +27,25 @@ class ApkIconUploader(
         chatId: Long,
         encrypt: Boolean
     ): String? {
-        if (!MimeTypes.isApk(entity.mimeType, entity.name)) return null
+        val isApk = MimeTypes.isApk(entity.mimeType, entity.name)
+        // An encrypted upload carries no Telegram thumbnail, so other devices (or this one after
+        // a reinstall) would have to fetch the whole file to draw one. A sealed copy of the small
+        // local thumbnail travels with it instead, exactly like an APK icon.
+        val sealedPreview = encrypt && (
+                MimeTypes.isImage(entity.mimeType) ||
+                        MimeTypes.isVideo(entity.mimeType) ||
+                        MimeTypes.isPdf(entity.mimeType)
+                )
+        if (!isApk && !sealedPreview) return null
 
-        val rawIconPath = thumbnailStore.uploadThumbnailFile(entity.id)?.absolutePath ?: return null
+        // A missing thumbnail must never fail the upload itself.
+        val rawIconPath = try {
+            thumbnailStore.uploadThumbnailFile(entity.id)?.absolutePath
+        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+            throw cancelled
+        } catch (_: Throwable) {
+            null
+        } ?: return null
 
         val iconUploadPath: String
         val iconFileName: String

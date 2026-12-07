@@ -10,5 +10,7 @@ interface ThumbnailStore {
 
     suspend fun storeFromDecrypted(fileId: String, plain: File)
 
+    suspend fun storeFromDecryptedBytes(fileId: String, bytes: ByteArray) {}
+
     suspend fun storeFromStream(fileId: String, parts: List<MediaPart>, encrypted: Boolean)
 }

@@ -5,7 +5,7 @@ import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 
-/** Falls through without a secure lock, or there would be no way to recover. */
+/** Never approve a protected action when device authentication is unavailable. */
 fun requireDeviceOwner(
     activity: FragmentActivity?,
     title: String,
@@ -14,7 +14,7 @@ fun requireDeviceOwner(
     onConfirmed: () -> Unit
 ) {
     val host = activity ?: run {
-        onConfirmed()
+        onDenied("Set up a device screen lock to continue.")
         return
     }
     val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or
@@ -22,7 +22,7 @@ fun requireDeviceOwner(
     if (BiometricManager.from(host).canAuthenticate(authenticators) !=
         BiometricManager.BIOMETRIC_SUCCESS
     ) {
-        onConfirmed()
+        onDenied("Set up a device screen lock to continue.")
         return
     }
 

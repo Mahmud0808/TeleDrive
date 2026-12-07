@@ -41,7 +41,8 @@ fun FileThumbnail(
     val supportsThumbnail = file.category == FileCategory.IMAGE ||
             file.category == FileCategory.VIDEO ||
             MimeTypes.isText(file.mimeType) ||
-            MimeTypes.isApk(file.mimeType, file.name)
+            MimeTypes.isApk(file.mimeType, file.name) ||
+            MimeTypes.isPdf(file.mimeType)
     var failed by remember(file.id) { mutableStateOf(false) }
 
     BoxWithConstraints(
@@ -52,7 +53,8 @@ fun FileThumbnail(
         val badgeSize = (shortestSide * BADGE_RATIO).coerceIn(18.dp, 44.dp)
         val showDuration = shortestSide >= DURATION_MIN_SIDE
 
-        if (supportsThumbnail && (file.hasLocalCopy || file.hasRemoteCopy) && !failed) {
+        val showsImage = supportsThumbnail && (file.hasLocalCopy || file.hasRemoteCopy) && !failed
+        if (showsImage) {
             AsyncImage(
                 model = ThumbnailModel(file.id),
                 contentDescription = contentDescription,
@@ -60,6 +62,18 @@ fun FileThumbnail(
                 contentScale = contentScale,
                 onError = { failed = true }
             )
+            if (MimeTypes.isPdf(file.mimeType) && showDuration) {
+                Text(
+                    text = "PDF",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White,
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .padding(4.dp)
+                        .background(color = PDF_RED, shape = RoundedCornerShape(4.dp))
+                        .padding(horizontal = 4.dp, vertical = 1.dp)
+                )
+            }
         } else {
             Icon(
                 imageVector = iconFor(file.category),
@@ -100,5 +114,6 @@ fun FileThumbnail(
 }
 
 private val SCRIM = Color.Black.copy(alpha = 0.45f)
+private val PDF_RED = Color(0xFFD93025)
 private const val BADGE_RATIO = 0.34f
 private val DURATION_MIN_SIDE = 72.dp

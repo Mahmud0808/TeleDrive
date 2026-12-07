@@ -254,6 +254,52 @@ val MIGRATION_5_6 = object : Migration(5, 6) {
     }
 }
 
+/**
+ * The ignore list becomes a synced, mergeable index: each entry keeps its storage-relative path so
+ * another phone matches it, removals stay as tombstones so a stale copy elsewhere cannot bring them
+ * back, and a pending flag tells the publisher the cloud copy is behind. Existing entries are
+ * marked pending so the first launch after the update pushes them to Telegram.
+ */
+val MIGRATION_20_21 = object : Migration(20, 21) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE `ignored_files` ADD COLUMN `relativePath` TEXT")
+        connection.execSQL(
+            "ALTER TABLE `ignored_files` ADD COLUMN `updatedAt` INTEGER NOT NULL DEFAULT 0"
+        )
+        connection.execSQL("ALTER TABLE `ignored_files` ADD COLUMN `removedAt` INTEGER")
+        connection.execSQL(
+            "ALTER TABLE `ignored_files` ADD COLUMN `pendingPublish` INTEGER NOT NULL DEFAULT 0"
+        )
+        connection.execSQL(
+            "UPDATE `ignored_files` SET `updatedAt` = `createdAt`, `pendingPublish` = 1"
+        )
+    }
+}
+
+val MIGRATION_19_20 = object : Migration(19, 20) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            """CREATE TABLE IF NOT EXISTS ignored_files (
+                   id TEXT NOT NULL PRIMARY KEY,
+                   chatId INTEGER,
+                   path TEXT,
+                   name TEXT NOT NULL,
+                   sizeBytes INTEGER NOT NULL,
+                   contentHash TEXT,
+                   createdAt INTEGER NOT NULL
+               )"""
+        )
+        connection.execSQL(
+            "CREATE INDEX IF NOT EXISTS index_ignored_files_chatId " +
+                    "ON ignored_files(chatId)"
+        )
+        connection.execSQL(
+            "CREATE INDEX IF NOT EXISTS index_ignored_files_name_sizeBytes " +
+                    "ON ignored_files(name, sizeBytes)"
+        )
+    }
+}
+
 /** Rows start clean: the captions and folder document already describe what is in Telegram. */
 val MIGRATION_4_5 = object : Migration(4, 5) {
     override fun migrate(connection: SQLiteConnection) {

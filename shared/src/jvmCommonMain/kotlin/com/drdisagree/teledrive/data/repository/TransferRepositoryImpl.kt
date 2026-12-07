@@ -19,6 +19,7 @@ import com.drdisagree.teledrive.domain.model.TransferSection
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferTask
 import com.drdisagree.teledrive.domain.model.TransferType
+import com.drdisagree.teledrive.domain.repository.IgnoreRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.usecase.ValidateUploadUseCase
@@ -38,7 +39,8 @@ class TransferRepositoryImpl(
     private val settingsRepository: SettingsRepository,
     private val validateUpload: ValidateUploadUseCase,
     private val storageInspector: StorageInspector,
-    private val backupSessionTracker: BackupSessionTracker
+    private val backupSessionTracker: BackupSessionTracker,
+    private val ignoreRepository: IgnoreRepository
 ) : TransferRepository {
 
     private val enqueueLock = Mutex()
@@ -150,6 +152,8 @@ class TransferRepositoryImpl(
         val limits = currentLimits()
         val prefs = settingsRepository.preferences.first()
         val availableBytes = storageInspector.availableBytes()
+        // Ignored files never enter the queue, whichever button or scan asked for them.
+        val ignored = ignoreRepository.snapshot()
         var queued = 0
         var waiting = 0
 
@@ -164,7 +168,8 @@ class TransferRepositoryImpl(
             for (fileId in chunk) {
                 if (fileId in alreadyQueued) continue
                 val entity = fileDao.byId(fileId) ?: continue
-                if (entity.localPath == null) continue
+                val entityPath = entity.localPath ?: continue
+                if (ignored.any { it.matches(entityPath, entity.name, entity.sizeBytes) }) continue
                 val scratch = if (prefs.encryptFiles) {
                     minOf(entity.sizeBytes, FileParts.PART_SIZE)
                 } else {
@@ -214,6 +219,9 @@ class TransferRepositoryImpl(
         val entity = fileDao.byId(fileId) ?: return AppResult.Failure(AppError.NotFound)
         if (entity.localPath == null) {
             return AppResult.Failure(AppError.NoLocalCopy)
+        }
+        if (ignoreRepository.isIgnored(entity.localPath, entity.name, entity.sizeBytes)) {
+            return AppResult.Failure(AppError.UnsupportedOperation(IGNORED_MESSAGE))
         }
         transferDao.unfinishedIdsForFiles(listOf(fileId)).firstOrNull()
             ?.let { return AppResult.Success(it) }
@@ -383,5 +391,7 @@ class TransferRepositoryImpl(
         private const val TAG = "TransferRepository"
         private const val STORAGE_MARGIN = 100L * 1024 * 1024
         private const val SQL_BATCH = 500
+        const val IGNORED_MESSAGE =
+            "This file is on the ignore list. Remove it from the ignore list to upload it."
     }
 }

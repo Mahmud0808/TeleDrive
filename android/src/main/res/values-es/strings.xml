@@ -44,8 +44,6 @@
     <string name="notification_channel_failures_desc">Transferencias y respaldos fallidos</string>
     <string name="notification_channel_transfers">Transferencias</string>
     <string name="notification_channel_transfers_desc">Progreso de subidas y descargas</string>
-    <string name="notification_channel_updates">Actualizaciones de la app</string>
-    <string name="notification_channel_updates_desc">Te avisa cuando hay una nueva versión</string>
     <string name="notification_download_failed">Falló la descarga</string>
     <string name="notification_downloading_many">Descargando %1$d de %2$d archivos</string>
     <string name="notification_downloading_one">Descargando un archivo</string>
@@ -57,9 +55,6 @@
     <string name="notification_transfer_and_more">%1$s y %2$d más</string>
     <string name="notification_transferring_many">Transfiriendo %1$d de %2$d archivos</string>
     <string name="notification_transfers_active">Transferencias en curso</string>
-    <string name="notification_update_message">%1$s %2$s está listo para descargar</string>
-    <string name="notification_update_skip">Omitir esta versión</string>
-    <string name="notification_update_title">Actualización disponible</string>
     <string name="notification_upload_failed">Falló la subida</string>
     <string name="notification_upload_damaged">Subida dañada</string>
     <string name="notification_streaming_title">Transmitiendo %1$s</string>

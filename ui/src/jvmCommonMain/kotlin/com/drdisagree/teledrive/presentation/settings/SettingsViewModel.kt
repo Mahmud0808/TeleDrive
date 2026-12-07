@@ -12,7 +12,6 @@ import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramUser
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
-import com.drdisagree.teledrive.core.update.UpdateChecker
 import com.drdisagree.teledrive.data.repository.LocalDataWiper
 import com.drdisagree.teledrive.domain.model.BackupTrigger
 import com.drdisagree.teledrive.domain.model.UserPreferences
@@ -28,7 +27,6 @@ import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.toUiText
 import com.drdisagree.teledrive.presentation.files.ShareRequest
 import com.drdisagree.teledrive.resources.Res
-import com.drdisagree.teledrive.resources.about_no_update
 import com.drdisagree.teledrive.resources.files_removed_local_copies
 import com.drdisagree.teledrive.resources.message_backing_up_new_folder
 import com.drdisagree.teledrive.resources.message_cache_cleared
@@ -76,15 +74,11 @@ class SettingsViewModel(
     private val maintenanceScheduler: MaintenanceScheduler,
     private val transferScheduler: TransferScheduler,
     val permissionChecker: PermissionChecker,
-    private val updateChecker: UpdateChecker,
     private val debugLogRecorder: DebugLogRecorder,
     private val spaceCleanupScheduler: SpaceCleanupScheduler
 ) : ViewModel() {
 
     private val user = MutableStateFlow<TelegramUser?>(null)
-
-    private val _updateState = MutableStateFlow<UpdateState>(UpdateState.Idle)
-    val updateState: StateFlow<UpdateState> = _updateState.asStateFlow()
 
     private val _messages = MutableSharedFlow<UiText>(extraBufferCapacity = 8)
     val messages = _messages.asSharedFlow()
@@ -136,9 +130,6 @@ class SettingsViewModel(
             ) {
                 transferScheduler.rekick(current.allowMeteredTransfers)
             }
-            if (current.updateCheckEnabled != previous.updateCheckEnabled) {
-                maintenanceScheduler.scheduleUpdateCheck(current.updateCheckEnabled)
-            }
             backupRepository.syncActiveSessionWithSelection()
             rescheduleWork()
         }
@@ -161,8 +152,7 @@ class SettingsViewModel(
             backupIntervalHours = prefs.backupIntervalHours,
             wifiOnly = prefs.backupWifiOnly,
             chargingOnly = prefs.backupChargingOnly,
-            instantBackup = prefs.instantBackupEnabled,
-            updateChecks = prefs.updateCheckEnabled
+            instantBackup = prefs.instantBackupEnabled
         )
     }
 
@@ -235,7 +225,8 @@ class SettingsViewModel(
                     settingsRepository.update {
                         it.copy(
                             keyBackupCreated = true,
-                            encryptFiles = if (enableEncryption) true else it.encryptFiles
+                            encryptFiles = if (enableEncryption) true else it.encryptFiles,
+                            encryptThumbnails = if (enableEncryption) true else it.encryptThumbnails
                         )
                     }
                     _messages.tryEmit(UiText.Resource(Res.string.message_key_backup_saved))
@@ -248,7 +239,7 @@ class SettingsViewModel(
 
     /** Only callable once a key backup exists. */
     fun enableEncryption() {
-        update { it.copy(encryptFiles = true) }
+        update { it.copy(encryptFiles = true, encryptThumbnails = true) }
     }
 
     fun disableEncryption() {
@@ -276,7 +267,13 @@ class SettingsViewModel(
             when (result) {
                 is AppResult.Success -> {
                     if (result.value) {
-                        settingsRepository.update { it.copy(keyBackupCreated = true) }
+                        settingsRepository.update {
+                            it.copy(
+                                keyBackupCreated = true,
+                                encryptFiles = true,
+                                encryptThumbnails = true
+                            )
+                        }
                         _messages.tryEmit(UiText.Resource(Res.string.message_key_restored))
                         syncRepository.fullResync()
                     } else {
@@ -345,26 +342,6 @@ class SettingsViewModel(
             cacheRepository.clearThumbnails()
             _messages.tryEmit(UiText.Resource(Res.string.message_thumbnails_cleared))
         }
-    }
-
-    fun checkForUpdates() {
-        if (_updateState.value is UpdateState.Checking) return
-        viewModelScope.launch {
-            _updateState.value = UpdateState.Checking
-            val release = updateChecker.newerRelease()
-            settingsRepository.update { it.copy(notifiedUpdateVersion = release?.version ?: "") }
-            settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }
-            _updateState.value = if (release == null) {
-                _messages.tryEmit(UiText.Resource(Res.string.about_no_update))
-                UpdateState.Idle
-            } else {
-                UpdateState.Available(release)
-            }
-        }
-    }
-
-    fun dismissUpdate() {
-        _updateState.value = UpdateState.Idle
     }
 
     fun shareDebugLog() {

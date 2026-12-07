@@ -66,6 +66,9 @@ sealed interface Route {
     data class Collection(val type: String) : Route
 
     @Serializable
+    data object Duplicates : Route
+
+    @Serializable
     data object Settings : Route
 
     @Serializable

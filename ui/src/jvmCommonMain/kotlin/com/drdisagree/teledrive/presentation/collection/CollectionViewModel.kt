@@ -8,6 +8,7 @@ import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.SortDirection
@@ -53,6 +54,8 @@ class CollectionViewModel(
         CollectionType.AVAILABLE_OFFLINE -> fileRepository.observeAvailableOfflineFolders()
         CollectionType.ARCHIVED -> fileRepository.observeArchivedFolders()
         CollectionType.HIDDEN -> fileRepository.observeHiddenFolders()
+
+        else -> flowOf(emptyList())
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private val _allSelected = MutableStateFlow(false)
@@ -61,6 +64,13 @@ class CollectionViewModel(
     private var rangeBase: Pair<Set<String>, Set<String>>? = null
 
     private val spec = FileQuerySpec(
+        categories = when (type) {
+            CollectionType.DOCUMENTS -> listOf(FileCategory.DOCUMENT)
+            CollectionType.PHOTOS -> listOf(FileCategory.IMAGE)
+            CollectionType.VIDEOS -> listOf(FileCategory.VIDEO)
+            else -> emptyList()
+        },
+        extension = if (type == CollectionType.APKS) "apk" else null,
         favoritesOnly = type == CollectionType.FAVORITES,
         availableOfflineOnly = type == CollectionType.AVAILABLE_OFFLINE,
         hiddenOnly = type == CollectionType.HIDDEN,
@@ -72,6 +82,12 @@ class CollectionViewModel(
     )
 
     val previewSequence = PreviewSequence(
+        categories = when (type) {
+            CollectionType.DOCUMENTS -> listOf(FileCategory.DOCUMENT)
+            CollectionType.PHOTOS -> listOf(FileCategory.IMAGE)
+            CollectionType.VIDEOS -> listOf(FileCategory.VIDEO)
+            else -> emptyList()
+        },
         favoritesOnly = type == CollectionType.FAVORITES,
         availableOfflineOnly = type == CollectionType.AVAILABLE_OFFLINE,
         hiddenOnly = type == CollectionType.HIDDEN,
@@ -151,6 +167,7 @@ class CollectionViewModel(
     }
 
     fun removeFromCollection() {
+        if (!type.canRemoveFrom) return
         val ids = _selection.value.toList()
         val folderIds = _folderSelection.value.toList()
         clearSelection()
@@ -173,8 +190,15 @@ class CollectionViewModel(
                     if (ids.isNotEmpty()) fileRepository.setFilesHidden(ids, false)
                     folderIds.forEach { fileRepository.setFolderHidden(it, false) }
                 }
+
+                else -> Unit
             }
         }
+    }
+
+    /** Uploads one file on demand, straight from its red corner marker. */
+    fun uploadNow(fileId: String) {
+        viewModelScope.launch { transferRepository.enqueueUpload(fileId) }
     }
 
     fun trashSelected() {

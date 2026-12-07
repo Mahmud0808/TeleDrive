@@ -25,6 +25,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.drdisagree.teledrive.domain.repository.IgnoreRepository
 
 class BackupHoldDrainTest {
 
@@ -161,7 +162,10 @@ class BackupHoldDrainTest {
             ),
             apkIconUploader = ApkIconUploader(unused(), unused(), StreamCrypto(), unused(), unused()),
             localCopyDeleter = unused(),
-            uploadVerifier = UploadVerifier(unused(), StreamCrypto(), unused())
+            uploadVerifier = UploadVerifier(unused(), StreamCrypto(), unused()),
+            ignoreRepository = object : IgnoreRepository by unused() {
+                override suspend fun isIgnored(path: String?, name: String, sizeBytes: Long) = false
+            }
         )
         return TransferQueueDrainer(
             transferDao = transfers,

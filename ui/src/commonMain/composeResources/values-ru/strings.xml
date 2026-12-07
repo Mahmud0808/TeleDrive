@@ -639,8 +639,6 @@
 
     <!-- Settings home -->
     <string name="settings">Настройки</string>
-    <string name="settings_section_about_subtitle">Версия, ссылки и обновления</string>
-    <string name="settings_section_about_title">О приложении</string>
     <string name="settings_section_account_subtitle">Сессия Telegram, синхронизация, выход</string>
     <string name="settings_section_account_title">Аккаунт</string>
     <string name="settings_section_advanced_subtitle">Передачи, повторы, прокси, логгирование</string>
@@ -903,27 +901,6 @@
     <string name="picker_use_saf">Использовать системный SAF</string>
 
     <!-- About -->
-    <string name="about_auto_check">Автопроверка</string>
-    <string name="about_auto_check_summary">Проверяет наличие новой версии раз в день</string>
-    <string name="about_check_updates">Проверить обновления</string>
-    <string name="about_check_updates_summary">Сравнивает эту сборку с последним релизом</string>
-    <string name="about_checking">Проверка…</string>
-    <string name="about_donate">Угостить разработчика кофе</string>
-    <string name="about_donate_summary">Поддержать разработку приложения</string>
-    <string name="about_no_update">У вас установлена последняя версия</string>
-    <string name="about_section_project">Проект</string>
-    <string name="about_section_updates">Обновления</string>
-    <string name="about_source_code">Исходный код</string>
-    <string name="about_source_code_summary">Посмотреть проект на GitHub</string>
-    <string name="about_tagline">Ваше собственное облако, сохраненное в приватном канале Telegram.</string>
-    <string name="about_telegram">Telegram канал</string>
-    <string name="about_telegram_summary">Анонсы релизов и обсуждение</string>
-    <string name="about_update_download">Скачать</string>
-    <string name="about_update_from">Установлена %1$s, доступна %2$s</string>
-    <string name="about_update_later">Позже</string>
-    <string name="about_update_ready">Версия %1$s готова к скачиванию</string>
-    <string name="about_update_title">Обновление до %1$s</string>
-    <string name="about_version">Версия %1$s</string>
 
     <!-- Snackbar messages -->
     <string name="message_backing_up_new_folder">Бэкап новой папки</string>

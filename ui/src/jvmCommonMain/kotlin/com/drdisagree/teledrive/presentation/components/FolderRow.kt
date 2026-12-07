@@ -44,6 +44,7 @@ fun FolderRow(
     showFavorite: Boolean = true,
     showAvailableOffline: Boolean = true,
     onLongClick: () -> Unit = {},
+    onUploadClick: (() -> Unit)? = null,
     checked: Boolean = selected
 ) {
     val compact = LocalCompactLayout.current
@@ -121,6 +122,10 @@ fun FolderRow(
                 modifier = Modifier.size(14.dp),
                 tint = MaterialTheme.colorScheme.secondary
             )
+        }
+        if (folder.subtreeFileCount > 0 || folder.fileCount > 0 || folder.notBackedUpCount > 0) {
+            Spacer(Modifier.width(8.dp))
+            FolderBackupIndicator(folder = folder, onUploadClick = onUploadClick)
         }
     }
 }

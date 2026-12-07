@@ -9,14 +9,37 @@ import androidx.room.RawQuery
 import androidx.room.RoomRawQuery
 import androidx.room.Update
 import com.drdisagree.teledrive.data.local.entity.AlbumSummary
+import com.drdisagree.teledrive.data.local.entity.DuplicateGroupRow
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.FolderEntity
+import com.drdisagree.teledrive.data.local.entity.FolderBackupCount
+import com.drdisagree.teledrive.data.local.entity.FolderPendingCount
 import com.drdisagree.teledrive.data.local.entity.GalleryDayRow
 import com.drdisagree.teledrive.data.local.entity.GalleryRowEntity
 import com.drdisagree.teledrive.data.local.entity.HomeAggregates
 import com.drdisagree.teledrive.data.local.entity.LocalCopyRef
 import com.drdisagree.teledrive.domain.model.BackupState
 import kotlinx.coroutines.flow.Flow
+
+/**
+ * True for a local-only `files` row that is on the active ignore list. Mirrors
+ * [com.drdisagree.teledrive.domain.model.IgnoredFile.matches]: exact path, the same
+ * storage-relative location, or name and size (never for path-only entries). Such a file never
+ * uploads, so backup counts treat it as done.
+ */
+internal const val IGNORED_LOCAL_ONLY = """(files.localPath IS NOT NULL AND files.messageId IS NULL
+    AND EXISTS (
+        SELECT 1 FROM ignored_files ig
+         WHERE ig.removedAt IS NULL AND ig.chatId IS files.chatId
+           AND (
+               (ig.path IS NOT NULL AND ig.path = files.localPath)
+               OR (ig.relativePath LIKE '%/%'
+                   AND substr(files.localPath, -(length(ig.relativePath) + 1))
+                       = '/' || ig.relativePath)
+               OR (ig.sizeBytes >= 0 AND ig.name = files.name
+                   AND ig.sizeBytes = files.sizeBytes)
+           )
+    ))"""
 
 @Dao
 interface FileDao {
@@ -71,6 +94,71 @@ interface FileDao {
 
     @Query("SELECT * FROM files WHERE pendingPublish = 1 LIMIT :limit")
     suspend fun pendingPublish(limit: Int): List<FileEntity>
+
+    /** Groups of files sharing one content hash, newest wasted space first. */
+    @Query(
+        """SELECT contentHash AS groupKey, MAX(sizeBytes) AS sizeBytes,
+                  COUNT(*) AS count, SUM(sizeBytes) AS totalBytes
+             FROM files
+            WHERE chatId IS :chatId AND trashedAt IS NULL AND contentHash IS NOT NULL
+            GROUP BY contentHash HAVING COUNT(*) > 1
+            ORDER BY totalBytes DESC
+            LIMIT :limit"""
+    )
+    suspend fun duplicateHashGroups(chatId: Long?, limit: Int): List<DuplicateGroupRow>
+
+    /** Same name and size but no hash yet, e.g. freshly indexed copies. */
+    @Query(
+        """SELECT name AS groupKey, MAX(sizeBytes) AS sizeBytes,
+                  COUNT(*) AS count, SUM(sizeBytes) AS totalBytes
+             FROM files
+            WHERE chatId IS :chatId AND trashedAt IS NULL AND contentHash IS NULL
+            GROUP BY name, sizeBytes HAVING COUNT(*) > 1
+            ORDER BY totalBytes DESC
+            LIMIT :limit"""
+    )
+    suspend fun duplicateNameSizeGroups(chatId: Long?, limit: Int): List<DuplicateGroupRow>
+
+    @Query(
+        """SELECT * FROM files
+            WHERE chatId IS :chatId AND trashedAt IS NULL AND contentHash = :hash
+            ORDER BY addedAt ASC"""
+    )
+    suspend fun byContentHash(hash: String, chatId: Long?): List<FileEntity>
+
+    @Query(
+        """SELECT * FROM files
+            WHERE chatId IS :chatId AND trashedAt IS NULL AND contentHash IS NULL
+              AND name = :name AND sizeBytes = :sizeBytes
+            ORDER BY addedAt ASC"""
+    )
+    suspend fun byNameAndSize(name: String, sizeBytes: Long, chatId: Long?): List<FileEntity>
+
+    /** Direct (not subtree) count of files waiting for upload, per folder. */
+    @Query(
+        """SELECT folderId AS folderId, COUNT(*) AS count FROM files
+            WHERE chatId IS :chatId AND trashedAt IS NULL
+              AND backupState != 'BACKED_UP' AND folderId IS NOT NULL
+            GROUP BY folderId"""
+    )
+    fun observePendingByFolder(chatId: Long?): Flow<List<FolderPendingCount>>
+
+    /**
+     * Direct (not subtree) totals per folder. A file counts as uploaded when its state says so
+     * or when its message already exists in the channel, matching [setBackupStateIfLocalOnly]
+     * which never downgrades a row that has a channel copy.
+     */
+    @Query(
+        """SELECT folderId AS folderId,
+                  COUNT(*) AS total,
+                  COALESCE(SUM(CASE WHEN backupState != 'BACKED_UP' AND messageId IS NULL
+                                         AND NOT """ + IGNORED_LOCAL_ONLY + """
+                                    THEN 1 ELSE 0 END), 0) AS pending
+             FROM files
+            WHERE chatId IS :chatId AND trashedAt IS NULL AND folderId IS NOT NULL
+            GROUP BY folderId"""
+    )
+    fun observeBackupCountsByFolder(chatId: Long?): Flow<List<FolderBackupCount>>
 
     @Query("SELECT * FROM files WHERE id = :id")
     suspend fun byId(id: String): FileEntity?
@@ -320,8 +408,26 @@ interface FileDao {
              AND id NOT IN (
                  SELECT fileId FROM transfers
                   WHERE fileId IS NOT NULL AND state != 'CANCELLED'
+             )
+             AND NOT EXISTS (
+                 SELECT 1 FROM ignored_files ig
+                  WHERE ig.removedAt IS NULL
+                    AND (ig.chatId IS NULL OR ig.chatId = files.chatId)
+                    AND (
+                        (ig.path IS NOT NULL AND ig.path = files.localPath)
+                        OR (ig.relativePath LIKE '%/%' AND files.localPath IS NOT NULL
+                            AND substr(files.localPath, -(length(ig.relativePath) + 1))
+                                = '/' || ig.relativePath)
+                        OR (ig.sizeBytes >= 0 AND ig.name = files.name
+                            AND ig.sizeBytes = files.sizeBytes)
+                    )
              )"""
     )
+    /**
+     * Drops local-only rows whose backup upload was cancelled, so a cancelled scan leaves no
+     * clutter. Ignored files are kept: ignoring cancels their queued upload, and they must stay
+     * visible in their folder with the yellow "ignored" marker.
+     */
     suspend fun deleteCancelledBackupEntries(): Int
 
     @Query(

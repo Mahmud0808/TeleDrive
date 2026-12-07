@@ -7,39 +7,18 @@ import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import java.util.concurrent.TimeUnit
-import com.drdisagree.teledrive.core.update.UpdateCheckWorker
 
 class WorkMaintenanceScheduler(
     private val context: Context,
     private val mediaTriggerScheduler: MediaTriggerScheduler
 ) : MaintenanceScheduler {
 
-    override fun scheduleUpdateCheck(enabled: Boolean) {
-        val workManager = WorkManager.getInstance(context)
-        if (!enabled) {
-            workManager.cancelUniqueWork(UpdateCheckWorker.UNIQUE_NAME)
-            return
-        }
-        workManager.enqueueUniquePeriodicWork(
-            UpdateCheckWorker.UNIQUE_NAME,
-            ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<UpdateCheckWorker>(1, TimeUnit.DAYS)
-                .setConstraints(
-                    Constraints.Builder()
-                        .setRequiredNetworkType(NetworkType.CONNECTED)
-                        .build()
-                )
-                .build()
-        )
-    }
-
     override fun scheduleAll(
         backupEnabled: Boolean,
         backupIntervalHours: Int,
         wifiOnly: Boolean,
         chargingOnly: Boolean,
-        instantBackup: Boolean,
-        updateChecks: Boolean
+        instantBackup: Boolean
     ) {
         val workManager = WorkManager.getInstance(context)
 
@@ -82,7 +61,6 @@ class WorkMaintenanceScheduler(
             workManager.cancelUniqueWork(ScheduledBackupWorker.UNIQUE_NAME)
         }
 
-        scheduleUpdateCheck(updateChecks)
 
         workManager.enqueueUniquePeriodicWork(
             TrashCleanupWorker.UNIQUE_NAME,

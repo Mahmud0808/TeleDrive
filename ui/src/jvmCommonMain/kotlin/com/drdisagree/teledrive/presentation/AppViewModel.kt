@@ -6,8 +6,6 @@ import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.security.AppLockManager
 import com.drdisagree.teledrive.core.telegram.TelegramAuthState
 import com.drdisagree.teledrive.core.transfer.DamagedUploads
-import com.drdisagree.teledrive.core.update.AppRelease
-import com.drdisagree.teledrive.core.update.UpdateChecker
 import com.drdisagree.teledrive.data.repository.LocalDataWiper
 import com.drdisagree.teledrive.domain.model.BackupTrigger
 import com.drdisagree.teledrive.domain.model.LayoutDensity
@@ -43,7 +41,6 @@ class AppViewModel(
     private val channelRepository: ChannelRepository,
     private val appLockManager: AppLockManager,
     private val localDataWiper: LocalDataWiper,
-    private val updateChecker: UpdateChecker,
     private val damagedUploads: DamagedUploads
 ) : ViewModel() {
 
@@ -57,9 +54,6 @@ class AppViewModel(
 
     private val _driveMissing = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val driveMissing = _driveMissing.asSharedFlow()
-
-    private val _pendingUpdate = MutableStateFlow<AppRelease?>(null)
-    val pendingUpdate: StateFlow<AppRelease?> = _pendingUpdate.asStateFlow()
 
     @Volatile
     private var driveReady = false
@@ -87,7 +81,6 @@ class AppViewModel(
             val started = telegramAuthRepository.startFromStoredCredentials()
             if (started is AppResult.Failure) _sessionBroken.value = true
         }
-        checkForUpdate()
         telegramAuthRepository.sessionRevoked
             .onEach { if (uiState.value.onboardingComplete) _sessionRevoked.value = true }
             .launchIn(viewModelScope)
@@ -117,6 +110,7 @@ class AppViewModel(
                 }
                 driveReady = true
                 syncRepository.syncOnStart()
+                backupRepository.restoreIgnoredFiles()
                 catchUpBackup()
                 viewModelScope.launch { syncRepository.catchUpWithRemote() }
                 startFollowing()
@@ -154,24 +148,6 @@ class AppViewModel(
         following = null
     }
 
-    /**
-     * Runs at most once a day whatever the notification setting says;
-     * [force] is for the notification tap, which asks for the answer now.
-     */
-    fun checkForUpdate(force: Boolean = false) {
-        viewModelScope.launch {
-            val prefs = settingsRepository.preferences.first()
-            if (!prefs.onboardingComplete) return@launch
-            val elapsed = System.currentTimeMillis() - prefs.lastUpdateCheckAt
-            if (!force && elapsed < UPDATE_CHECK_INTERVAL_MS) return@launch
-
-            settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }
-            val release = updateChecker.newerRelease()
-            if (!force && release?.version == prefs.skippedUpdateVersion) return@launch
-            _pendingUpdate.value = release
-        }
-    }
-
     fun resetSession() {
         viewModelScope.launch {
             withContext(NonCancellable) {
@@ -191,15 +167,9 @@ class AppViewModel(
         }
     }
 
-    fun dismissUpdate() {
-        _pendingUpdate.value = null
-    }
-
     fun dismissDamagedUploads() = damagedUploads.dismiss()
 
     fun unlock() = appLockManager.unlock()
 
-    private companion object {
-        const val UPDATE_CHECK_INTERVAL_MS = 24L * 60 * 60 * 1000
-    }
+    private companion object
 }

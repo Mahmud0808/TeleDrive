@@ -606,8 +606,6 @@
 
     <!-- Settings home -->
     <string name="settings">Pengaturan</string>
-    <string name="settings_section_about_subtitle">Versi, tautan, dan pembaruan</string>
-    <string name="settings_section_about_title">Tentang</string>
     <string name="settings_section_account_subtitle">Sesi Telegram, sinkronisasi, keluar</string>
     <string name="settings_section_account_title">Akun</string>
     <string name="settings_section_advanced_subtitle">Transfer, percobaan ulang, proxy, log</string>
@@ -873,27 +871,6 @@
     <string name="picker_use_saf">Gunakan pemilih folder bawaan sistem (SAF)</string>
 
     <!-- About -->
-    <string name="about_auto_check">Periksa otomatis</string>
-    <string name="about_auto_check_summary">Memeriksa versi baru setiap hari sekali</string>
-    <string name="about_check_updates">Periksa Pembaruan</string>
-    <string name="about_check_updates_summary">Mencari ketersediaan versi terbaru secara manual</string>
-    <string name="about_checking">Memeriksa...</string>
-    <string name="about_donate">Traktir saya Kopi</string>
-    <string name="about_donate_summary">Dukung pengembangan aplikasi ini</string>
-    <string name="about_no_update">Aplikasi Anda sudah dalam versi terbaru</string>
-    <string name="about_section_project">Proyek</string>
-    <string name="about_section_updates">Pembaruan</string>
-    <string name="about_source_code">Kode Sumber (Source Code)</string>
-    <string name="about_source_code_summary">Jelajahi proyek ini di repositori GitHub</string>
-    <string name="about_tagline">Cloud drive pribadimu, tersimpan aman di channel private Telegram.</string>
-    <string name="about_telegram">Channel Telegram</string>
-    <string name="about_telegram_summary">Info perilisan versi baru dan diskusi</string>
-    <string name="about_update_download">Unduh</string>
-    <string name="about_update_from">Terpasang %1$s, versi baru %2$s</string>
-    <string name="about_update_later">Nanti saja</string>
-    <string name="about_update_ready">Versi %1$s siap diunduh</string>
-    <string name="about_update_title">Perbarui ke %1$s</string>
-    <string name="about_version">Versi %1$s</string>
 
     <!-- Snackbar messages -->
     <string name="message_backing_up_new_folder">Mencadangkan folder baru</string>

@@ -1,5 +1,7 @@
 package com.drdisagree.teledrive.presentation.transfers
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -19,6 +21,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Cancel
+import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
@@ -70,6 +73,7 @@ import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_actions
 import com.drdisagree.teledrive.resources.common_back
+import com.drdisagree.teledrive.resources.common_move_trash
 import com.drdisagree.teledrive.resources.common_cancel
 import com.drdisagree.teledrive.resources.common_clear
 import com.drdisagree.teledrive.resources.common_dismiss
@@ -269,6 +273,7 @@ fun TransfersScreen(
                     primaryLabel = stringResource(Res.string.common_pause),
                     onPrimary = { viewModel.pause(transfer.id) },
                     onCancel = { viewModel.cancel(transfer.id) },
+                    onTrashFile = transfer.fileId?.let { { viewModel.deleteTaskFile(transfer) } },
                     actionsFocusable = actionsFocusable(transfer),
                     modifier = itemModifier(transfer)
                 )
@@ -280,6 +285,7 @@ fun TransfersScreen(
                     primaryLabel = stringResource(Res.string.common_resume),
                     onPrimary = { viewModel.resume(transfer.id) },
                     onCancel = { viewModel.cancel(transfer.id) },
+                    onTrashFile = transfer.fileId?.let { { viewModel.deleteTaskFile(transfer) } },
                     actionsFocusable = actionsFocusable(transfer),
                     modifier = itemModifier(transfer)
                 )
@@ -291,12 +297,19 @@ fun TransfersScreen(
                     primaryLabel = stringResource(Res.string.common_retry),
                     onPrimary = { viewModel.retry(transfer.id) },
                     onCancel = { viewModel.cancel(transfer.id) },
+                    onTrashFile = transfer.fileId?.let { { viewModel.deleteTaskFile(transfer) } },
                     actionsFocusable = actionsFocusable(transfer),
                     modifier = itemModifier(transfer)
                 )
             }
             section("finished", finishedTitle, state.completed, state.completedTotal) { transfer ->
-                TransferRow(transfer = transfer, modifier = itemModifier(transfer))
+                TransferRow(
+                    transfer = transfer,
+                    onCancel = { viewModel.cancel(transfer.id) },
+                    onTrashFile = transfer.fileId?.let { { viewModel.deleteTaskFile(transfer) } },
+                    actionsFocusable = actionsFocusable(transfer),
+                    modifier = itemModifier(transfer)
+                )
             }
         }
     }
@@ -369,6 +382,7 @@ private fun transferRate(transfer: TransferTask): String {
     return "$speed · $eta"
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun TransferRow(
     transfer: TransferTask,
@@ -376,19 +390,68 @@ private fun TransferRow(
     primaryLabel: String? = null,
     onPrimary: (() -> Unit)? = null,
     onCancel: (() -> Unit)? = null,
+    onTrashFile: (() -> Unit)? = null,
     actionsFocusable: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val actions = Modifier.focusProperties { canFocus = actionsFocusable }
+    var menuOpen by remember { mutableStateOf(false) }
     Card(
         shape = MaterialTheme.shapes.large,
         modifier = modifier
             .semantics(mergeDescendants = true) {}
             .clip(MaterialTheme.shapes.large)
-            .indication(interactionSource, ripple())
+            .combinedClickable(
+                onClick = {},
+                onLongClick = { menuOpen = true },
+                interactionSource = interactionSource,
+                indication = ripple()
+            )
             .focusable(interactionSource = interactionSource)
     ) {
+        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            if (primaryIcon != null && primaryLabel != null && onPrimary != null) {
+                DropdownMenuItem(
+                    text = { Text(primaryLabel) },
+                    leadingIcon = { Icon(primaryIcon, null) },
+                    onClick = {
+                        menuOpen = false
+                        onPrimary()
+                    }
+                )
+            }
+            if (onCancel != null) {
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            stringResource(
+                                if (transfer.state.isTerminal) {
+                                    Res.string.common_dismiss
+                                } else {
+                                    Res.string.common_cancel
+                                }
+                            )
+                        )
+                    },
+                    leadingIcon = { Icon(Icons.Filled.Cancel, null) },
+                    onClick = {
+                        menuOpen = false
+                        onCancel()
+                    }
+                )
+            }
+            if (onTrashFile != null) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(Res.string.common_move_trash)) },
+                    leadingIcon = { Icon(Icons.Filled.DeleteOutline, null) },
+                    onClick = {
+                        menuOpen = false
+                        onTrashFile()
+                    }
+                )
+            }
+        }
         Column(modifier = Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TransferThumbnail(transfer = transfer)
@@ -425,6 +488,12 @@ private fun TransferRow(
                         },
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
+                    )
+                }
+                IconButton(onClick = { menuOpen = true }, modifier = actions) {
+                    Icon(
+                        imageVector = Icons.Filled.MoreVert,
+                        contentDescription = stringResource(Res.string.common_actions)
                     )
                 }
                 if (primaryIcon != null && onPrimary != null) {

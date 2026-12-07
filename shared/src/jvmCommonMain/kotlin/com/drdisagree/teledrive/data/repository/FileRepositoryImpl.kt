@@ -25,15 +25,19 @@ import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.data.local.FileQueryBuilder
 import com.drdisagree.teledrive.data.local.OffsetRefreshPagingSource
 import com.drdisagree.teledrive.data.local.dao.FileDao
+import com.drdisagree.teledrive.data.local.dao.FilePartDao
 import com.drdisagree.teledrive.data.local.dao.FolderDao
+import com.drdisagree.teledrive.data.local.dao.FolderWithCount
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.FolderEntity
+import com.drdisagree.teledrive.data.local.entity.FolderBackupCount
 import com.drdisagree.teledrive.data.mapper.toDomain
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.domain.model.DuplicateGroup
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
@@ -46,6 +50,7 @@ import com.drdisagree.teledrive.domain.model.StorageSlice
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.usecase.FolderCycleCheck
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.net.URI
 import java.time.LocalDate
@@ -54,6 +59,7 @@ import java.util.UUID
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
@@ -62,6 +68,7 @@ import kotlinx.coroutines.flow.map
 @OptIn(ExperimentalCoroutinesApi::class)
 class FileRepositoryImpl(
     private val fileDao: FileDao,
+    private val filePartDao: FilePartDao,
     private val folderDao: FolderDao,
     private val publishScheduler: PublishScheduler,
     private val localCopyDeleter: LocalCopyDeleter,
@@ -201,8 +208,69 @@ class FileRepositoryImpl(
     ): Flow<List<DriveFolder>> =
         activeChannel.observe().flatMapLatest { chatId ->
             folderDao.observeChildrenWithCountsScoped(parentId, chatId, showHidden, showArchived)
-                .map { list -> list.map { it.toDomain() }.sortedBy(sortField, sortDirection) }
+                .withBackupCounts(chatId)
+                .map { it.sortedBy(sortField, sortDirection) }
+                .distinctUntilChanged()
         }
+
+    /**
+     * Attaches subtree backup totals to every folder in the list, so the folder marker shows
+     * red with the number of files its "upload folder alone" tap would queue, or green once
+     * every file underneath (subfolders included) has a copy in the channel.
+     */
+    private fun Flow<List<FolderWithCount>>.withBackupCounts(
+        chatId: Long?
+    ): Flow<List<DriveFolder>> =
+        combine(
+            this,
+            fileDao.observeBackupCountsByFolder(chatId),
+            folderDao.observeAllFolders(chatId)
+        ) { folders, counts, all ->
+            val subtree = backupSubtreeCounts(folders.map { it.folder.id }, counts, all)
+            folders.map { row ->
+                val totals = subtree[row.folder.id]
+                row.toDomain().copy(
+                    notBackedUpCount = totals?.pending ?: 0,
+                    subtreeFileCount = totals?.total ?: row.fileCount
+                )
+            }
+        }
+
+    private data class SubtreeTotals(val total: Int, val pending: Int)
+
+    /**
+     * Sums direct totals over every descendant folder. Children are indexed once so the walk is
+     * linear in the number of folders instead of quadratic.
+     */
+    private fun backupSubtreeCounts(
+        visibleIds: List<String>,
+        counts: List<FolderBackupCount>,
+        all: List<FolderEntity>
+    ): Map<String, SubtreeTotals> {
+        val direct = counts.associateBy { it.folderId }
+        val childrenOf = HashMap<String, MutableList<String>>()
+        for (folder in all) {
+            val parent = folder.parentId ?: continue
+            childrenOf.getOrPut(parent) { mutableListOf() }.add(folder.id)
+        }
+        val memo = HashMap<String, SubtreeTotals>()
+        fun subtreeOf(folderId: String, depth: Int, visiting: MutableSet<String>): SubtreeTotals {
+            memo[folderId]?.let { return it }
+            if (depth > FOLDER_DEPTH_GUARD || !visiting.add(folderId)) return SubtreeTotals(0, 0)
+            val own = direct[folderId]
+            var total = own?.total ?: 0
+            var pending = own?.pending ?: 0
+            childrenOf[folderId]?.forEach { childId ->
+                val child = subtreeOf(childId, depth + 1, visiting)
+                total += child.total
+                pending += child.pending
+            }
+            visiting.remove(folderId)
+            return SubtreeTotals(total, pending).also { memo[folderId] = it }
+        }
+        return visibleIds.associateWith { subtreeOf(it, 0, HashSet()) }
+    }
+
 
     /**
      * Folders carry no size, type or backup state, so those fields fall back to
@@ -233,7 +301,7 @@ class FileRepositoryImpl(
                 showHidden = showHidden,
                 showArchived = showArchived,
                 limit = FOLDER_SEARCH_LIMIT
-            ).map { list -> list.map { it.toDomain() } }
+            ).withBackupCounts(chatId).distinctUntilChanged()
         }
 
     override fun observeStorageByCategory(): Flow<List<StorageSlice>> =
@@ -250,12 +318,13 @@ class FileRepositoryImpl(
 
     override fun observeFavoriteFolders(): Flow<List<DriveFolder>> =
         activeChannel.observe().flatMapLatest { chatId ->
-            folderDao.observeFavorites(chatId).map { list -> list.map { it.toDomain() } }
+            folderDao.observeFavorites(chatId).withBackupCounts(chatId).distinctUntilChanged()
         }
 
     override fun observeAvailableOfflineFolders(): Flow<List<DriveFolder>> =
         activeChannel.observe().flatMapLatest { chatId ->
-            folderDao.observeAvailableOffline(chatId).map { list -> list.map { it.toDomain() } }
+            folderDao.observeAvailableOffline(chatId).withBackupCounts(chatId)
+                .distinctUntilChanged()
         }
 
     override fun observeAvailableOfflineMissingIds(): Flow<List<String>> =
@@ -265,12 +334,12 @@ class FileRepositoryImpl(
 
     override fun observeArchivedFolders(): Flow<List<DriveFolder>> =
         activeChannel.observe().flatMapLatest { chatId ->
-            folderDao.observeArchived(chatId).map { list -> list.map { it.toDomain() } }
+            folderDao.observeArchived(chatId).withBackupCounts(chatId).distinctUntilChanged()
         }
 
     override fun observeHiddenFolders(): Flow<List<DriveFolder>> =
         activeChannel.observe().flatMapLatest { chatId ->
-            folderDao.observeHidden(chatId).map { list -> list.map { it.toDomain() } }
+            folderDao.observeHidden(chatId).withBackupCounts(chatId).distinctUntilChanged()
         }
 
     override suspend fun folderNamesIn(parentId: String?): List<String> =
@@ -638,16 +707,30 @@ class FileRepositoryImpl(
             }
         }
 
+        val partMessages = filePartDao.partsOf(existing.id)
+            .mapNotNull { part ->
+                val pChat = part.chatId
+                val pMsg = part.messageId
+                if (pChat != null && pMsg != null) pChat to pMsg else null
+            }
         val chatId = existing.chatId
         val messageId = existing.messageId
-        if (chatId != null && messageId != null) {
-            runCatching { telegramClient.deleteMessages(chatId, listOf(messageId)) }
+        val remoteByChat = (
+            listOfNotNull(if (chatId != null && messageId != null) chatId to messageId else null) +
+                partMessages
+            )
+            .distinct()
+            .groupBy({ it.first }, { it.second })
+        for ((targetChatId, messageIds) in remoteByChat) {
+            runCatching { telegramClient.deleteMessages(targetChatId, messageIds) }
         }
+        filePartDao.deleteFor(listOf(existing.id))
         fileDao.upsert(
             existing.copy(
                 name = name,
                 localPath = file.absolutePath,
                 sizeBytes = file.length(),
+                partCount = 1,
                 contentHash = null,
                 messageId = null,
                 remoteFileId = null,
@@ -660,7 +743,8 @@ class FileRepositoryImpl(
     }
 
     override suspend fun linkPreview(url: String): LinkMetadata? {
-        if (!settingsRepository.preferences.first().linkPreviews) return null
+        val prefs = settingsRepository.preferences.first()
+        if (!prefs.linkPreviews || (prefs.encryptFiles && prefs.keyBackupCreated)) return null
         return telegramClient.linkPreview(url, withImage = true)
     }
 
@@ -677,23 +761,25 @@ class FileRepositoryImpl(
         telegramClient.downloadDocument(remoteFileId).collect { event ->
             if (event is TelegramDownloadEvent.Completed) downloaded = event.localPath
         }
-        val source = downloaded?.let(::File)?.takeIf { it.exists() } ?: return null
+        val source = downloaded?.let(::File)?.takeIf { it.exists() }
+        if (source == null) {
+            runCatching { telegramClient.deleteLocalCopy(remoteFileId) }
+            return null
+        }
 
-        val target = File(source.parentFile, "note-${entity.id}.tmp")
         val body = runCatching {
             if (entity.isEncrypted) {
-                val key = wrappedKeyRepository.get(CryptoKeys.CONTENT) ?: return null
+                val key = wrappedKeyRepository.get(CryptoKeys.CONTENT) ?: return@runCatching null
+                val buffer = ByteArrayOutputStream()
                 source.inputStream().buffered().use { input ->
-                    target.outputStream().buffered().use { output ->
-                        streamCrypto.decryptStream(key, input, output)
-                    }
+                    streamCrypto.decryptStream(key, input, buffer)
                 }
-                target.readText()
+                buffer.toByteArray().toString(Charsets.UTF_8)
             } else {
                 source.readText()
             }
         }.getOrNull()
-        target.delete()
+        runCatching { telegramClient.deleteLocalCopy(remoteFileId) }
         return body
     }
 
@@ -778,10 +864,41 @@ class FileRepositoryImpl(
         return AppResult.Success(LocalCleanup(gone.size, keptOffline = kept.size))
     }
 
+    override suspend fun duplicateGroups(limit: Int): List<DuplicateGroup> {
+        val chatId = activeChannel.observe().first()
+        val hashGroups = fileDao.duplicateHashGroups(chatId, limit).mapNotNull { row ->
+            val files = fileDao.byContentHash(row.groupKey, chatId).map { it.toDomain() }
+            if (files.size < 2) return@mapNotNull null
+            DuplicateGroup(
+                key = "hash:${row.groupKey}",
+                name = files.first().name,
+                sizeBytes = row.sizeBytes,
+                files = files,
+                wastedBytes = row.totalBytes - row.sizeBytes
+            )
+        }
+        val nameSizeGroups = fileDao.duplicateNameSizeGroups(chatId, limit).mapNotNull { row ->
+            val files = fileDao.byNameAndSize(row.groupKey, row.sizeBytes, chatId).map { it.toDomain() }
+            if (files.size < 2) return@mapNotNull null
+            DuplicateGroup(
+                key = "name:${row.groupKey}:${row.sizeBytes}",
+                name = row.groupKey,
+                sizeBytes = row.sizeBytes,
+                files = files,
+                wastedBytes = row.totalBytes - row.sizeBytes
+            )
+        }
+        return (hashGroups + nameSizeGroups)
+            .sortedByDescending { it.wastedBytes }
+            .take(limit)
+    }
+
     companion object {
         private const val MAX_FOLDER_DEPTH = 64
         private const val SQL_BATCH = 500
         private const val FOLDER_SEARCH_LIMIT = 200
+
+        private const val FOLDER_DEPTH_GUARD = 32
         private const val NOTE_TITLE_LIMIT = 60
     }
 

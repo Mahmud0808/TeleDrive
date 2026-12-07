@@ -1,0 +1,85 @@
+name: Personal arm64 APK
+
+# Builds the size-optimised arm64-v8a release APK for sideloading onto a personal phone and
+# commits it to apk/ on the same branch, so it can be downloaded with a direct link.
+
+on:
+  push:
+    branches: ["arena/**"]
+    paths-ignore:
+      - "apk/**"
+      - "**.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: personal-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: arm64-v8a release APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build FFmpeg audio decoder
+        uses: ./.github/actions/build-ffmpeg-decoder
+
+      # arm64-v8a only, compressed natives and the personal signing key are the defaults
+      # (gradle.properties and android/personal-signing/signing.properties).
+      - name: Assemble arm64-v8a release APK
+        run: |
+          set +e
+          ./gradlew :android:assembleRelease -PwithFfmpegDecoder > gradle.log 2>&1
+          code=$?
+          grep -E "^e: |error: |FAILURE:|OutOfMemory|What went wrong" -A3 gradle.log | head -n 80 > errors.txt
+          if [ $code -ne 0 ]; then
+            if [ -s errors.txt ]; then
+              split -b 3800 errors.txt chunk_
+              for c in chunk_*; do echo "::error::$(cat "$c")"; done
+            else
+              echo "::error::$(tail -n 40 gradle.log)"
+            fi
+            tail -n 120 gradle.log
+          fi
+          exit $code
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TeleDrive-arm64-v8a-release
+          path: android/build/outputs/apk/release/*arm64-v8a-release.apk
+          if-no-files-found: error
+
+      - name: Commit APK to the branch
+        run: |
+          set +e
+          report() { echo "::error::$1"; }
+          trap 'report "line $LINENO failed: $BASH_COMMAND"' ERR
+          cp android/build/outputs/apk/release/*arm64-v8a-release.apk /tmp/TeleDrive-arm64-v8a.apk
+          rm -f gradle.log errors.txt chunk_*
+          git config user.name "github-actions[bot]"
+          git config user.email "41898237+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q --depth=20 origin "${GITHUB_REF_NAME}" || { report "fetch failed"; sleep 5; continue; }
+            git reset -q --hard FETCH_HEAD
+            mkdir -p apk
+            cp /tmp/TeleDrive-arm64-v8a.apk apk/TeleDrive-arm64-v8a.apk
+            git add apk/TeleDrive-arm64-v8a.apk || { report "add failed"; exit 1; }
+            git commit -q -m "Build optimised arm64-v8a release APK (${GITHUB_SHA::7})" || { report "commit failed: $(git status --short | head -5)"; exit 1; }
+            if out=$(git push origin "HEAD:${GITHUB_REF_NAME}" 2>&1); then exit 0; fi
+            report "push failed: $(echo "$out" | tail -n 5 | tr '\n' ' ')"
+            sleep 5
+          done
+          exit 1

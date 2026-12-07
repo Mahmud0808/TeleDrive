@@ -26,6 +26,9 @@ class AndroidLocalDataWiper(
         for (name in APP_DIRECTORIES) {
             runCatching { File(context.filesDir, name).deleteRecursively() }
         }
+        for (name in CACHE_DIRECTORIES) {
+            runCatching { File(context.cacheDir, name).deleteRecursively() }
+        }
         SafeLog.d(TAG, "Local drive data cleared")
     }
 
@@ -33,6 +36,7 @@ class AndroidLocalDataWiper(
         const val TAG = "LocalDataWiper"
 
         /** Import staging and generated previews; the key store is left alone. */
-        val APP_DIRECTORIES = listOf("imports", "previews")
+        val APP_DIRECTORIES = listOf("imports", "previews", "notes", "logs", "drive-photos")
+        val CACHE_DIRECTORIES = listOf("upload-thumbs", "thumbnail-sources", "teledrive-log.txt")
     }
 }

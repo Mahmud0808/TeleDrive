@@ -1,5 +1,8 @@
 package com.drdisagree.teledrive.data.repository
 
+import com.drdisagree.teledrive.core.crypto.CryptoKeys
+import com.drdisagree.teledrive.core.crypto.StreamCrypto
+import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.telegram.TelegramClient
@@ -7,16 +10,23 @@ import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.core.telegram.TelegramUploadEvent
 import com.drdisagree.teledrive.data.remote.telegram.IndexSnapshotEntry
 import com.drdisagree.teledrive.data.remote.telegram.IndexSnapshotFile
+import com.drdisagree.teledrive.domain.repository.SettingsRepository
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
 import java.io.File
 import java.security.MessageDigest
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.Json
 
 class IndexSnapshot(
     private val storagePaths: AppStoragePaths,
     private val telegramClient: TelegramClient,
-    private val folderStateSynchronizer: FolderStateSynchronizer
+    private val folderStateSynchronizer: FolderStateSynchronizer,
+    private val settingsRepository: SettingsRepository,
+    private val streamCrypto: StreamCrypto,
+    private val wrappedKeyRepository: WrappedKeyRepository
 ) {
 
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
@@ -34,9 +44,12 @@ class IndexSnapshot(
         telegramClient.downloadDocument(document.remoteFileId).collect { event ->
             if (event is TelegramDownloadEvent.Completed) localPath = event.localPath
         }
-        val file = localPath?.let(::File)?.takeIf { it.exists() } ?: return emptyList()
+        val blob = localPath?.let(::File)?.takeIf { it.exists() }?.readBytes()
+        runCatching { telegramClient.deleteLocalCopy(document.remoteFileId) }
+        if (blob == null) return emptyList()
+        val gzipped = unseal(blob) ?: return emptyList()
         val snapshot = runCatching {
-            GZIPInputStream(file.inputStream()).use { input ->
+            GZIPInputStream(ByteArrayInputStream(gzipped)).use { input ->
                 json.decodeFromString(
                     IndexSnapshotFile.serializer(),
                     input.readBytes().toString(Charsets.UTF_8)
@@ -63,6 +76,7 @@ class IndexSnapshot(
             folderStateSynchronizer.indexMessageId == newest.messageId
         ) return
 
+        val prefs = settingsRepository.preferences.first()
         val staging = File(storagePaths.cacheDir, IndexSnapshotFile.FILE_NAME)
         try {
             val payload = json.encodeToString(
@@ -72,7 +86,13 @@ class IndexSnapshot(
                     entries = documents.sortedBy { it.messageId }.map(IndexSnapshotEntry::of)
                 )
             )
-            GZIPOutputStream(staging.outputStream()).use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+            val gzipped = ByteArrayOutputStream().use { buffer ->
+                GZIPOutputStream(buffer).use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+                buffer.toByteArray()
+            }
+            staging.writeBytes(
+                if (prefs.encryptFiles && prefs.keyBackupCreated) seal(gzipped) else gzipped
+            )
             var uploaded: RemoteDocument? = null
             telegramClient.uploadDocument(
                 chatId = chatId,
@@ -93,6 +113,21 @@ class IndexSnapshot(
         }
     }
 
+    private fun seal(gzipped: ByteArray): ByteArray {
+        val key = wrappedKeyRepository.get(CryptoKeys.CONTENT) ?: error("Encryption key missing")
+        return MAGIC + streamCrypto.encryptBytes(key, gzipped)
+    }
+
+    private fun unseal(blob: ByteArray): ByteArray? {
+        if (!blob.copyOfRange(0, minOf(MAGIC.size, blob.size)).contentEquals(MAGIC)) {
+            return blob
+        }
+        val key = wrappedKeyRepository.get(CryptoKeys.CONTENT) ?: return null
+        return runCatching {
+            streamCrypto.decryptBytes(key, blob.copyOfRange(MAGIC.size, blob.size))
+        }.getOrNull()
+    }
+
     private fun fingerprintOf(documents: List<RemoteDocument>): String {
         val digest = MessageDigest.getInstance("SHA-256")
         documents.sortedBy { it.messageId }.forEach { document ->
@@ -105,6 +140,7 @@ class IndexSnapshot(
     }
 
     private companion object {
+        val MAGIC = "TDIX".toByteArray(Charsets.US_ASCII)
         const val MIN_ENTRIES = 100
         const val REFRESH_SECONDS = 24L * 60 * 60
         const val FINGERPRINT_BYTES = 8

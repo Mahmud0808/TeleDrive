@@ -87,7 +87,9 @@ class KeyBackupRepositoryImpl(
         telegramClient.downloadDocument(document.remoteFileId).collect { event ->
             if (event is TelegramDownloadEvent.Completed) localPath = event.localPath
         }
-        return localPath?.let(::File)?.takeIf { it.exists() }?.readBytes()
+        val bytes = localPath?.let(::File)?.takeIf { it.exists() }?.readBytes()
+        runCatching { telegramClient.deleteLocalCopy(document.remoteFileId) }
+        return bytes
     }
 
     private suspend fun existingBackup(chatId: Long): RemoteDocument? {

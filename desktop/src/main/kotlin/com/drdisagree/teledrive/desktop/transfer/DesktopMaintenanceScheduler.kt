@@ -40,17 +40,13 @@ class DesktopMaintenanceScheduler(
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.io)
     private val jobs = mutableListOf<Job>()
 
-    override fun scheduleUpdateCheck(enabled: Boolean) {
-    }
-
     @Synchronized
     override fun scheduleAll(
         backupEnabled: Boolean,
         backupIntervalHours: Int,
         wifiOnly: Boolean,
         chargingOnly: Boolean,
-        instantBackup: Boolean,
-        updateChecks: Boolean
+        instantBackup: Boolean
     ) {
         jobs.forEach { it.cancel() }
         jobs.clear()

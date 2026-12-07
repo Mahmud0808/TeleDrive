@@ -14,7 +14,6 @@ import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -82,15 +81,12 @@ import com.drdisagree.teledrive.presentation.applock.LockScreen
 import com.drdisagree.teledrive.presentation.components.LocalCompactLayout
 import com.drdisagree.teledrive.presentation.components.SessionBrokenDialog
 import com.drdisagree.teledrive.presentation.components.DamagedUploadsDialog
-import com.drdisagree.teledrive.presentation.components.UpdateDialog
 import com.drdisagree.teledrive.presentation.components.enterFromSideOnly
 import com.drdisagree.teledrive.presentation.navigation.AppNavHost
 import com.drdisagree.teledrive.presentation.navigation.BottomBarHeight
 import com.drdisagree.teledrive.presentation.navigation.LocalBottomBarHeight
 import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.presentation.navigation.TopLevelDestination
-import com.drdisagree.teledrive.presentation.platform.LocalAppVersion
-import com.drdisagree.teledrive.presentation.platform.LocalUrlOpener
 import com.drdisagree.teledrive.presentation.theme.TeleDriveTheme
 import com.drdisagree.teledrive.presentation.theme.systemDarkTheme
 import kotlin.time.Duration.Companion.milliseconds
@@ -130,11 +126,9 @@ fun TeleDriveApp(
         AppTheme.SYSTEM -> systemDarkTheme()
     }
 
-    val pendingUpdate by viewModel.pendingUpdate.collectAsStateWithLifecycle()
     val sessionBroken by viewModel.sessionBroken.collectAsStateWithLifecycle()
     val sessionRevoked by viewModel.sessionRevoked.collectAsStateWithLifecycle()
     val damagedUploadNames by viewModel.damagedUploadNames.collectAsStateWithLifecycle()
-    val urlOpener = LocalUrlOpener.current
 
     val systemLocaleList = LocalLocaleList.current
     val targetLocaleList = remember(state.language, systemLocaleList) {
@@ -185,7 +179,6 @@ fun TeleDriveApp(
                     onboardingComplete = state.onboardingComplete,
                     notificationDestination = notificationDestination,
                     onDestinationHandled = onDestinationHandled,
-                    onUpdateRequested = { viewModel.checkForUpdate(force = true) },
                     driveMissing = viewModel.driveMissing
                 )
             }
@@ -201,18 +194,6 @@ fun TeleDriveApp(
                     onDismiss = viewModel::dismissDamagedUploads
                 )
             }
-            pendingUpdate?.takeIf { !state.loading && !state.locked }?.let { release ->
-                UpdateDialog(
-                    currentVersion = LocalAppVersion.current,
-                    onOpenUrl = urlOpener::open,
-                    release = release,
-                    onDownload = {
-                        viewModel.dismissUpdate()
-                        urlOpener.open(release.pageUrl)
-                    },
-                    onDismiss = viewModel::dismissUpdate
-                )
-            }
         }
     }
 }
@@ -223,7 +204,6 @@ private fun MainScaffold(
     onboardingComplete: Boolean,
     notificationDestination: String?,
     onDestinationHandled: () -> Unit,
-    onUpdateRequested: () -> Unit,
     driveMissing: Flow<Unit>
 ) {
     val navController = rememberNavController()
@@ -279,8 +259,6 @@ private fun MainScaffold(
             NotificationDestinations.NOTE -> navController.navigate(
                 Route.NoteEditor(sharedText = pendingShare.text.value)
             )
-
-            NotificationDestinations.UPDATE -> onUpdateRequested()
 
             else -> Unit
         }

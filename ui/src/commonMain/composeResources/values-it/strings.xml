@@ -611,8 +611,6 @@
 
     <!-- Settings home -->
     <string name="settings">Impostazioni</string>
-    <string name="settings_section_about_subtitle">Versione, link e aggiornamenti</string>
-    <string name="settings_section_about_title">Informazioni</string>
     <string name="settings_section_account_subtitle">Sessione Telegram, sincronizzazione, disconnessione</string>
     <string name="settings_section_account_title">Account</string>
     <string name="settings_section_advanced_subtitle">Trasferimenti, tentativi, proxy, log</string>
@@ -878,27 +876,6 @@
     <string name="picker_use_saf">Usa Il Selettore Di Sistema (SAF)</string>
 
     <!-- About -->
-    <string name="about_auto_check">Controllo automatico</string>
-    <string name="about_auto_check_summary">Cerca una nuova versione una volta al giorno</string>
-    <string name="about_check_updates">Controlla aggiornamenti</string>
-    <string name="about_check_updates_summary">Confronta questa versione con l\'ultima disponibile</string>
-    <string name="about_checking">Controllo in corso…</string>
-    <string name="about_donate">Offrimi un caffè</string>
-    <string name="about_donate_summary">Sostieni il lavoro dietro l\'app</string>
-    <string name="about_no_update">Stai utilizzando l\'ultima versione</string>
-    <string name="about_section_project">Progetto</string>
-    <string name="about_section_updates">Aggiornamenti</string>
-    <string name="about_source_code">Codice sorgente</string>
-    <string name="about_source_code_summary">Esplora il progetto su GitHub</string>
-    <string name="about_tagline">Il tuo cloud personale, archiviato in un canale Telegram privato.</string>
-    <string name="about_telegram">Canale Telegram</string>
-    <string name="about_telegram_summary">Annunci sulle nuove versioni e discussioni</string>
-    <string name="about_update_download">Download</string>
-    <string name="about_update_from">Installata: %1$s , disponibile: %2$s</string>
-    <string name="about_update_later">Più tardi</string>
-    <string name="about_update_ready">La versione %1$s è pronta per il download</string>
-    <string name="about_update_title">Aggiorna alla versione %1$s</string>
-    <string name="about_version">Versione %1$s</string>
 
     <!-- Snackbar messages -->
     <string name="message_backing_up_new_folder">Backup di una nuova cartella in corso</string>

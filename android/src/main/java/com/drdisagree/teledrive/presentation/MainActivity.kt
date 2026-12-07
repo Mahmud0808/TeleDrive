@@ -7,11 +7,25 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
+import androidx.activity.BackEventCompat
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.IntentCompat
 import androidx.core.graphics.drawable.toDrawable
@@ -26,6 +40,7 @@ import com.drdisagree.teledrive.core.media.PipController
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.presentation.platform.ProvidePlatformActions
 import com.drdisagree.teledrive.presentation.platform.ProvideTvFocus
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -37,6 +52,82 @@ class MainActivity : FragmentActivity() {
 
     private val settingsRepository: SettingsRepository by inject()
     private val pipController: PipController by inject()
+
+    /** Drives the open/exit animation of the whole app surface. */
+    private val contentVisible = mutableStateOf(false)
+
+    /** Predictive back progress (0..1) while the user drags the back gesture at the root. */
+    private val backProgress = mutableFloatStateOf(0f)
+    private var exiting = false
+
+    /**
+     * Registered before any Compose or navigation handler, so it only runs when nothing inside
+     * the app wants the back press, which is exactly when the app would leave. It plays a short
+     * fade/scale out (following the predictive back gesture when there is one) and then hands
+     * the press to the system so the usual leave behaviour is unchanged.
+     */
+    private val exitAnimationCallback = object : OnBackPressedCallback(true) {
+        override fun handleOnBackProgressed(backEvent: BackEventCompat) {
+            if (!exiting) backProgress.floatValue = backEvent.progress
+        }
+
+        override fun handleOnBackCancelled() {
+            backProgress.floatValue = 0f
+        }
+
+        override fun handleOnBackPressed() {
+            playExitThenLeave()
+        }
+    }
+
+    private fun playExitThenLeave() {
+        if (exiting) return
+        exiting = true
+        contentVisible.value = false
+        lifecycleScope.launch {
+            delay(EXIT_ANIMATION_MS.toLong())
+            exitAnimationCallback.isEnabled = false
+            onBackPressedDispatcher.onBackPressed()
+            exitAnimationCallback.isEnabled = true
+            exiting = false
+            backProgress.floatValue = 0f
+        }
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        // Coming back after leaving with back: replay the opening animation.
+        if (!contentVisible.value) contentVisible.value = true
+        backProgress.floatValue = 0f
+    }
+
+    @Composable
+    private fun AnimatedAppSurface(content: @Composable () -> Unit) {
+        val visible by contentVisible
+        val progress by backProgress
+        val reveal by animateFloatAsState(
+            targetValue = if (visible) 1f else 0f,
+            animationSpec = if (visible) {
+                tween(OPEN_ANIMATION_MS, easing = EmphasizedDecelerate)
+            } else {
+                tween(EXIT_ANIMATION_MS, easing = EmphasizedAccelerate)
+            },
+            label = "appReveal"
+        )
+        LaunchedEffect(Unit) { contentVisible.value = true }
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    val scale = (0.94f + 0.06f * reveal) * (1f - 0.08f * progress)
+                    scaleX = scale
+                    scaleY = scale
+                    alpha = reveal
+                }
+        ) {
+            content()
+        }
+    }
 
 
     /**
@@ -108,7 +199,7 @@ class MainActivity : FragmentActivity() {
         }
     }
 
-    private fun sharedUris(intent: Intent?): List<Uri> = when (intent?.action) {
+    private fun sharedUris(intent: Intent?): List<Uri> = (when (intent?.action) {
         Intent.ACTION_SEND ->
             listOfNotNull(
                 IntentCompat.getParcelableExtra(
@@ -126,7 +217,7 @@ class MainActivity : FragmentActivity() {
             ).orEmpty()
 
         else -> emptyList()
-    }
+    }).filterNot { it.authority == "${packageName}.fileprovider" }
 
     private fun destinationOf(intent: Intent?): String? = intent
         ?.takeIf { it.action == AppNotifications.ACTION_OPEN_DESTINATION }
@@ -141,16 +232,27 @@ class MainActivity : FragmentActivity() {
         applyWindowBackground()
         observeScreenshotProtection()
         handleIntent(intent)
+        onBackPressedDispatcher.addCallback(this, exitAnimationCallback)
         setContent {
-            ProvideTvFocus {
-                ProvidePlatformActions {
-                    TeleDriveApp(
-                        pendingShare = pendingShare,
-                        notificationDestination = destination.collectAsStateWithLifecycle().value,
-                        onDestinationHandled = { destination.value = null }
-                    )
+            AnimatedAppSurface {
+                ProvideTvFocus {
+                    ProvidePlatformActions {
+                        TeleDriveApp(
+                            pendingShare = pendingShare,
+                            notificationDestination =
+                                destination.collectAsStateWithLifecycle().value,
+                            onDestinationHandled = { destination.value = null }
+                        )
+                    }
                 }
             }
         }
+    }
+
+    private companion object {
+        const val OPEN_ANIMATION_MS = 420
+        const val EXIT_ANIMATION_MS = 200
+        val EmphasizedDecelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+        val EmphasizedAccelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
     }
 }

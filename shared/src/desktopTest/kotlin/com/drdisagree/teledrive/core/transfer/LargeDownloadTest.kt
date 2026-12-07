@@ -36,6 +36,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.drdisagree.teledrive.domain.repository.IgnoreRepository
 
 class LargeDownloadTest {
 
@@ -234,7 +235,10 @@ class LargeDownloadTest {
             ),
             apkIconUploader = ApkIconUploader(unused(), unused(), StreamCrypto(), unused(), unused()),
             localCopyDeleter = unused(),
-            uploadVerifier = UploadVerifier(telegram, StreamCrypto(), unused())
+            uploadVerifier = UploadVerifier(telegram, StreamCrypto(), unused()),
+            ignoreRepository = object : IgnoreRepository by unused() {
+                override suspend fun isIgnored(path: String?, name: String, sizeBytes: Long) = false
+            }
         )
     }
 }

@@ -48,7 +48,10 @@ fun FileListItem(
     showFavorite: Boolean = true,
     showAvailableOffline: Boolean = true,
     status: (@Composable () -> Unit)? = null,
-    checked: Boolean = selected
+    onUploadClick: (() -> Unit)? = null,
+    checked: Boolean = selected,
+    /** Ignored files keep their row and show a yellow marker instead of green or red. */
+    ignored: Boolean = false
 ) {
     val compact = LocalCompactLayout.current
     val background = if (selected) {
@@ -139,6 +142,6 @@ fun FileListItem(
             status()
         }
         Spacer(Modifier.width(8.dp))
-        BackupStateBadge(file = file)
+        BackupStateBadge(file = file, onUploadClick = onUploadClick, ignored = ignored)
     }
 }

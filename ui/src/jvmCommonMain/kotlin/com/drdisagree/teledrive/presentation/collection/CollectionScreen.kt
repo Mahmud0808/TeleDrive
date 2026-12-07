@@ -114,7 +114,7 @@ fun CollectionScreen(
                         text = if (selectionMode) {
                             stringResource(Res.string.common_selection_count, selectionCount)
                         } else {
-                            stringResource(viewModel.type.titleRes)
+                            viewModel.type.plainTitle ?: stringResource(viewModel.type.titleRes!!)
                         },
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -170,14 +170,16 @@ fun CollectionScreen(
                                 }
                             )
                         }
-                        IconButton(onClick = viewModel::removeFromCollection) {
-                            Icon(
-                                Icons.Filled.RemoveCircleOutline,
-                                contentDescription = stringResource(
-                                    Res.string.collection_remove_from,
-                                    stringResource(viewModel.type.titleRes)
+                        if (viewModel.type.canRemoveFrom) {
+                            IconButton(onClick = viewModel::removeFromCollection) {
+                                Icon(
+                                    Icons.Filled.RemoveCircleOutline,
+                                    contentDescription = stringResource(
+                                        Res.string.collection_remove_from,
+                                        viewModel.type.plainTitle ?: stringResource(viewModel.type.titleRes!!)
+                                    )
                                 )
-                            )
+                            }
                         }
                         IconButton(onClick = { confirmTrash = true }) {
                             Icon(
@@ -207,9 +209,9 @@ fun CollectionScreen(
                 icon = viewModel.type.icon,
                 title = stringResource(
                     Res.string.collection_empty_title,
-                    stringResource(viewModel.type.titleRes).lowercase()
+                    viewModel.type.plainTitle ?: stringResource(viewModel.type.titleRes!!).lowercase()
                 ),
-                description = stringResource(viewModel.type.emptyMessageRes),
+                description = viewModel.type.plainEmptyMessage ?: stringResource(viewModel.type.emptyMessageRes!!),
                 modifier = Modifier.padding(padding)
             )
             return@Scaffold
@@ -296,6 +298,7 @@ fun CollectionScreen(
                         else onOpenFile(file.id, viewModel.previewSequence)
                     },
                     onLongClick = { viewModel.toggleSelection(file.id) },
+                    onUploadClick = { viewModel.uploadNow(file.id) },
                     showFavorite = viewModel.type != CollectionType.FAVORITES,
                     showAvailableOffline = !offline,
                     status = if (offline) {

@@ -10,6 +10,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramCredentials
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
 import com.drdisagree.teledrive.domain.model.Country
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
+import com.drdisagree.teledrive.domain.repository.KeyBackupRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.SyncRepository
 import com.drdisagree.teledrive.domain.repository.TelegramAuthRepository
@@ -40,7 +41,8 @@ class OnboardingViewModel(
     private val maintenanceScheduler: MaintenanceScheduler,
     private val channelRepository: ChannelRepository,
     private val standardFolderPaths: StandardFolderPaths,
-    private val platformCapabilities: PlatformCapabilities
+    private val platformCapabilities: PlatformCapabilities,
+    private val keyBackupRepository: KeyBackupRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -261,6 +263,7 @@ class OnboardingViewModel(
      * gets one.
      */
     fun onPermissionsResolved() {
+        if (_uiState.value.working) return
         _uiState.update { it.copy(working = true, error = null) }
         viewModelScope.launch { loadOrCreateDrive() }
     }
@@ -326,7 +329,12 @@ class OnboardingViewModel(
 
     fun selectChannel(chatId: Long) = _uiState.update { it.copy(selectedChatId = chatId) }
 
+    /**
+     * Tapping a drive opens the security step, so the key backup can be restored (or encryption
+     * set up) before anything is indexed or backed up.
+     */
     fun confirmChannel() {
+        if (_uiState.value.working) return
         val chatId = _uiState.value.selectedChatId ?: run {
             advancePastChannel()
             return
@@ -334,10 +342,45 @@ class OnboardingViewModel(
         _uiState.update { it.copy(working = true) }
         viewModelScope.launch {
             channelRepository.switchTo(chatId, index = false)
-            _uiState.update { it.copy(working = false) }
-            advancePastChannel()
+            _uiState.update { it.copy(working = false, step = OnboardingStep.SECURITY) }
         }
     }
+
+    /** Opens the highlighted drive without the security step: uploads stay unencrypted. */
+    fun skipChannel() {
+        if (_uiState.value.working) return
+        val chatId = _uiState.value.selectedChatId
+        _uiState.update { it.copy(working = true) }
+        viewModelScope.launch {
+            if (chatId != null) channelRepository.switchTo(chatId, index = false)
+            // A drive that already holds a key backup has encrypted files; skipping leaves them
+            // locked, so ask first.
+            val hasKeyBackup = chatId != null && withTimeoutOrNull(KEY_BACKUP_CHECK_MS.milliseconds) {
+                keyBackupRepository.backupHint()
+            } is AppResult.Success
+            if (hasKeyBackup) {
+                _uiState.update { it.copy(working = false, confirmSkipEncrypted = true) }
+            } else {
+                proceedUnencrypted()
+            }
+        }
+    }
+
+    fun confirmSkip() {
+        _uiState.update { it.copy(confirmSkipEncrypted = false, working = true) }
+        viewModelScope.launch { proceedUnencrypted() }
+    }
+
+    fun cancelSkip() = _uiState.update { it.copy(confirmSkipEncrypted = false) }
+
+    private suspend fun proceedUnencrypted() {
+        settingsRepository.update { it.copy(encryptFiles = false) }
+        _uiState.update { it.copy(working = false) }
+        advancePastChannel()
+    }
+
+    /** Leaves the security step; whatever was set there is already saved. */
+    fun finishSecurity() = advancePastChannel()
 
     private fun advancePastChannel() {
         if (platformCapabilities.supportsAutoBackup) {
@@ -409,6 +452,7 @@ class OnboardingViewModel(
 
     private companion object {
         const val COUNTRY_LOAD_TIMEOUT_MS = 8_000L
+        const val KEY_BACKUP_CHECK_MS = 20_000L
         const val DEFAULT_DRIVE_LABEL = ""
     }
 }

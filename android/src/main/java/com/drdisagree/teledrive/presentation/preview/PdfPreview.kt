@@ -232,7 +232,11 @@ private fun PdfPage(
                         height = maxHeight * (link.bottom - link.top)
                     )
                     .clickable(role = Role.Button) {
-                        link.uri?.let { uriHandler.openUri(it) }
+                        link.uri?.let { uri ->
+                            if (uri.substringBefore(':').lowercase() in setOf("http", "https")) {
+                                runCatching { uriHandler.openUri(uri) }
+                            }
+                        }
                             ?: link.targetPage?.let(onJumpToPage)
                     }
                     .semantics { linkLabel?.let { contentDescription = it } }

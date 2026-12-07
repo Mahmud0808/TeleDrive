@@ -597,8 +597,6 @@
 
     <!-- Settings home -->
     <string name="settings">设置</string>
-    <string name="settings_section_about_subtitle">版本、链接与更新</string>
-    <string name="settings_section_about_title">关于</string>
     <string name="settings_section_account_subtitle">Telegram 会话、同步、退出登录</string>
     <string name="settings_section_account_title">账号</string>
     <string name="settings_section_advanced_subtitle">传输、重试、代理、日志</string>
@@ -861,27 +859,6 @@
     <string name="picker_use_saf">使用系统 SAF 选择器</string>
 
     <!-- About -->
-    <string name="about_auto_check">自动检查</string>
-    <string name="about_auto_check_summary">每天检查一次新版本</string>
-    <string name="about_check_updates">检查更新</string>
-    <string name="about_check_updates_summary">将当前版本与最新版本对比</string>
-    <string name="about_checking">正在检查…</string>
-    <string name="about_donate">请我喝杯咖啡</string>
-    <string name="about_donate_summary">支持这款应用背后的开发工作</string>
-    <string name="about_no_update">你使用的已是最新版本</string>
-    <string name="about_section_project">项目</string>
-    <string name="about_section_updates">更新</string>
-    <string name="about_source_code">源代码</string>
-    <string name="about_source_code_summary">在 GitHub 上浏览项目</string>
-    <string name="about_tagline">属于你自己的云盘，存放在 Telegram 私密频道中。</string>
-    <string name="about_telegram">Telegram 频道</string>
-    <string name="about_telegram_summary">发布公告与讨论</string>
-    <string name="about_update_download">下载</string>
-    <string name="about_update_from">已安装 %1$s，可更新到 %2$s</string>
-    <string name="about_update_later">稍后</string>
-    <string name="about_update_ready">版本 %1$s 可供下载</string>
-    <string name="about_update_title">更新到 %1$s</string>
-    <string name="about_version">版本 %1$s</string>
 
     <!-- Snackbar messages -->
     <string name="message_backing_up_new_folder">正在备份新文件夹</string>

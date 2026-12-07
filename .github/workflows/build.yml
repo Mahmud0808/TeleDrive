@@ -18,6 +18,9 @@ on:
       - website/**
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
@@ -37,8 +40,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
 
       - name: Unit tests
-        run: ./gradlew testDebugUnitTest
-
+        run: |
+          set +e
+          ./gradlew testDebugUnitTest > gradle.log 2>&1
+          code=$?
+          emit() { echo "::error::$1"; }
+          grep -E "^e: |error: |Compilation error|> Task.*FAILED|FAILURE:" gradle.log | head -n 60 > errors.txt
+          if [ -s errors.txt ]; then
+            split -b 3800 errors.txt chunk_
+            for c in chunk_*; do emit "$(cat "$c")"; done
+          else
+            emit "$(tail -n 30 gradle.log)"
+          fi
+          exit $code
       - name: Build FFmpeg audio decoder
         uses: ./.github/actions/build-ffmpeg-decoder
 
@@ -48,11 +62,26 @@ jobs:
 
       - name: Assemble debug APKs
         env:
-          KEYSTORE_FILE: ${{ github.event_name != 'pull_request' && format('{0}/keystore.jks', runner.temp) || '' }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew :android:assembleDebug -PwithFfmpegDecoder -PsplitAbis=false
+        run: |
+          set +e
+          if [ -s "$RUNNER_TEMP/keystore.jks" ]; then
+            export KEYSTORE_FILE="$RUNNER_TEMP/keystore.jks"
+          else
+            echo "No usable keystore: falling back to the debug signature."
+          fi
+          ./gradlew :android:assembleDebug -PwithFfmpegDecoder > gradle.log 2>&1
+          code=$?
+          grep -E "^e: |error: |FAILURE:|OutOfMemory" gradle.log | head -n 60 > errors.txt
+          if [ -s errors.txt ]; then
+            split -b 3800 errors.txt chunk_
+            for c in chunk_*; do echo "::error::$(cat "$c")"; done
+          else
+            echo "::error::$(tail -n 40 gradle.log)"
+          fi
+          exit $code
 
       - uses: actions/upload-artifact@v7
         with:
@@ -74,7 +103,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
 
       - name: Desktop tests
-        run: ./gradlew :desktop:test
+        run: |
+          set +e
+          ./gradlew :desktop:test > gradle.log 2>&1
+          code=$?
+          emit() { echo "::error::$1"; }
+          grep -E "^e: |error: |Compilation error|> Task.*FAILED|FAILURE:" gradle.log | head -n 60 > errors.txt
+          if [ -s errors.txt ]; then
+            split -b 3800 errors.txt chunk_
+            for c in chunk_*; do emit "$(cat "$c")"; done
+          else
+            emit "$(tail -n 30 gradle.log)"
+          fi
+          exit $code
 
       - name: Cache VLC natives
         uses: actions/cache@v6
@@ -105,7 +146,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
 
       - name: Desktop tests
-        run: ./gradlew :desktop:test
+        run: |
+          set +e
+          ./gradlew :desktop:test > gradle.log 2>&1
+          code=$?
+          emit() { echo "::error::$1"; }
+          grep -E "^e: |error: |Compilation error|> Task.*FAILED|FAILURE:" gradle.log | head -n 60 > errors.txt
+          if [ -s errors.txt ]; then
+            split -b 3800 errors.txt chunk_
+            for c in chunk_*; do emit "$(cat "$c")"; done
+          else
+            emit "$(tail -n 30 gradle.log)"
+          fi
+          exit $code
 
       - name: Package .deb
         run: ./gradlew :desktop:packageDebUser
@@ -183,7 +236,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
 
       - name: Desktop tests
-        run: ./gradlew :desktop:test
+        run: |
+          set +e
+          ./gradlew :desktop:test > gradle.log 2>&1
+          code=$?
+          emit() { echo "::error::$1"; }
+          grep -E "^e: |error: |Compilation error|> Task.*FAILED|FAILURE:" gradle.log | head -n 60 > errors.txt
+          if [ -s errors.txt ]; then
+            split -b 3800 errors.txt chunk_
+            for c in chunk_*; do emit "$(cat "$c")"; done
+          else
+            emit "$(tail -n 30 gradle.log)"
+          fi
+          exit $code
 
       - name: Package .dmg
         run: ./gradlew :desktop:packageDmg

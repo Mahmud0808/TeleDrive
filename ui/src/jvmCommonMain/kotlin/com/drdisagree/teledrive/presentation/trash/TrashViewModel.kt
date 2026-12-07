@@ -15,6 +15,8 @@ import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.domain.model.TrashItem
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
+import com.drdisagree.teledrive.domain.repository.FileRepository
+import com.drdisagree.teledrive.domain.repository.IgnoreRepository
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.toUiText
 import kotlinx.coroutines.NonCancellable
@@ -32,7 +34,9 @@ import kotlinx.coroutines.withContext
 
 class TrashViewModel(
     private val trashRepository: TrashRepository,
-    private val settingsRepository: SettingsRepository
+    private val settingsRepository: SettingsRepository,
+    private val fileRepository: FileRepository,
+    private val ignoreRepository: IgnoreRepository
 ) : ViewModel() {
 
     private val selection = MutableStateFlow<Set<String>>(emptySet())
@@ -175,10 +179,19 @@ class TrashViewModel(
             working.value = UiText.PluralResource(Res.plurals.trash_restoring_items, total, total)
             var failed = 0
             withContext(NonCancellable) {
+                // Copies removed by the duplicate cleanup were ignored by exact path; restoring
+                // one means the user wants it back, so it backs up again.
+                val restoredPaths = if (fileIds.isEmpty()) emptyList() else runCatching {
+                    fileRepository.getFiles(fileIds).mapNotNull { it.localPath }
+                }.getOrDefault(emptyList())
                 if (fileIds.isNotEmpty() &&
                     trashRepository.restoreFiles(fileIds) is AppResult.Failure
                 ) {
                     failed += fileIds.size
+                } else {
+                    restoredPaths.forEach { path ->
+                        runCatching { ignoreRepository.removePathOnly(path) }
+                    }
                 }
                 folderIds.forEach { folderId ->
                     if (trashRepository.restoreFolder(folderId) is AppResult.Failure) failed++

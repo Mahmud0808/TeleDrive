@@ -253,8 +253,9 @@ class TrashRepositoryImpl(
 
     /** Only staging copies the app made are removed; the user's own files are never touched. */
     private fun deleteStagedCopy(file: File) {
-        val staging = File(storagePaths.filesDir, IMPORT_DIR)
-        if (!file.absolutePath.startsWith(staging.absolutePath + File.separator)) return
+        val roots = listOf(File(storagePaths.filesDir, IMPORT_DIR), File(storagePaths.filesDir, "notes"))
+        val candidate = file.canonicalFile
+        if (roots.none { candidate.path.startsWith(it.canonicalPath + File.separator) }) return
         secureFileDeleter.delete(file)
     }
 

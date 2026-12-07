@@ -1,7 +1,6 @@
 package com.drdisagree.teledrive.presentation.files
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
@@ -33,6 +32,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Archive
+import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
@@ -92,7 +92,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -111,8 +110,6 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
-import com.drdisagree.teledrive.domain.model.FileSortField
-import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.model.ViewMode
 import com.drdisagree.teledrive.presentation.common.AppBackHandler
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
@@ -432,6 +429,20 @@ fun FilesScreen(
                     children = organize
                 )
             )
+            if (filesOnly) {
+                add(
+                    MenuAction(
+                        label = if (state.allSelectedIgnored) "Remove ignore" else "Mark as ignore",
+                        icon = Icons.Filled.Block
+                    ) {
+                        if (state.allSelectedIgnored) {
+                            viewModel.unignoreSelected()
+                        } else {
+                            viewModel.ignoreSelected()
+                        }
+                    }
+                )
+            }
             if (editableNote) {
                 add(
                     MenuAction(
@@ -1149,6 +1160,7 @@ private fun FilesContent(
 ) {
     val columns = if (state.viewMode == ViewMode.GRID) state.gridSize else 1
     val keyboard = rememberKeyboardCollection(gridState, columns)
+    val ignoredEntries by viewModel.ignoredEntries.collectAsStateWithLifecycle()
     val itemCount = state.folders.size + files.itemCount
     val toggleAt: (Int) -> Unit = { index ->
         if (index < state.folders.size) {
@@ -1307,6 +1319,7 @@ private fun FilesContent(
                         folder = folder,
                         selected = folderSelected,
                         checked = folderSelected && ticks,
+                        onUploadClick = { viewModel.uploadFolderNow(folder.id) },
                         onClick = {
                             if (state.selectionMode && !pointer) {
                                 viewModel.toggleFolderSelection(folder.id)
@@ -1325,6 +1338,7 @@ private fun FilesContent(
                         folder = folder,
                         selected = folderSelected,
                         checked = folderSelected && ticks,
+                        onUploadClick = { viewModel.uploadFolderNow(folder.id) },
                         onClick = {
                             if (state.selectionMode && !pointer) {
                                 viewModel.toggleFolderSelection(folder.id)
@@ -1356,11 +1370,19 @@ private fun FilesContent(
                 }
                 val selected = file.id in state.selection
                 val highlighted = file.id == highlightedFileId
+                // Ignored files stay in the index but never offer an upload button.
+                val ignored = file.hasLocalCopy && !file.hasRemoteCopy && ignoredEntries.any {
+                    it.matches(file.localPath.orEmpty(), file.name, file.sizeBytes)
+                }
+                val uploadClick: (() -> Unit)? =
+                    if (ignored) null else ({ viewModel.uploadNow(file.id) })
                 if (state.viewMode == ViewMode.GRID) {
                     FileGridItem(
                         file = file,
                         selected = selected,
                         checked = selected && ticks,
+                        onUploadClick = uploadClick,
+                        ignored = ignored,
                         onClick = {
                             if (state.selectionMode && !pointer) viewModel.toggleSelection(file.id)
                             else onOpenFile(
@@ -1386,6 +1408,9 @@ private fun FilesContent(
                         selected = selected,
                         checked = selected && ticks,
                         selectionMode = state.selectionMode,
+                        onUploadClick = uploadClick,
+                        ignored = ignored,
+                        status = if (ignored) IgnoredStatus else null,
                         onClick = {
                             if (state.selectionMode && !pointer) viewModel.toggleSelection(file.id)
                             else onOpenFile(
@@ -1512,3 +1537,19 @@ private const val FOCUS_TINT_ALPHA = 0.9f
 private const val FOCUS_FILL_SCALE = 0.25f
 private val FOCUS_OUTLINE_WIDTH = 3.dp
 private val FOCUS_TINT_RADIUS = 18.dp
+
+private val IgnoredStatus: @Composable () -> Unit = { IgnoredChip() }
+
+/** Marks a file kept in the index but excluded from every backup until un-ignored. */
+@Composable
+private fun IgnoredChip() {
+    Text(
+        text = "Ignored",
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier
+            .clip(MaterialTheme.shapes.small)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(horizontal = 6.dp, vertical = 2.dp)
+    )
+}

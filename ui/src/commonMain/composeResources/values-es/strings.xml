@@ -611,8 +611,6 @@
 
     <!-- Settings home -->
     <string name="settings">Ajustes</string>
-    <string name="settings_section_about_subtitle">Versión, enlaces y actualizaciones</string>
-    <string name="settings_section_about_title">Acerca de</string>
     <string name="settings_section_account_subtitle">Sesión de Telegram, sincronización, cerrar sesión</string>
     <string name="settings_section_account_title">Cuenta</string>
     <string name="settings_section_advanced_subtitle">Transferencias, reintentos, proxy, registros</string>
@@ -878,27 +876,6 @@
     <string name="picker_use_saf">Usar el selector SAF del sistema</string>
 
     <!-- About -->
-    <string name="about_auto_check">Buscar automáticamente</string>
-    <string name="about_auto_check_summary">Busca una nueva versión una vez al día</string>
-    <string name="about_check_updates">Buscar actualizaciones</string>
-    <string name="about_check_updates_summary">Compara esta compilación con la última versión</string>
-    <string name="about_checking">Comprobando…</string>
-    <string name="about_donate">Invítame un café</string>
-    <string name="about_donate_summary">Apoya el trabajo detrás de la app</string>
-    <string name="about_no_update">Tienes la última versión</string>
-    <string name="about_section_project">Proyecto</string>
-    <string name="about_section_updates">Actualizaciones</string>
-    <string name="about_source_code">Código fuente</string>
-    <string name="about_source_code_summary">Explora el proyecto en GitHub</string>
-    <string name="about_tagline">Tu propia unidad en la nube, guardada en un canal privado de Telegram.</string>
-    <string name="about_telegram">Canal de Telegram</string>
-    <string name="about_telegram_summary">Anuncios de versiones y conversación</string>
-    <string name="about_update_download">Descargar</string>
-    <string name="about_update_from">Instalada %1$s, disponible %2$s</string>
-    <string name="about_update_later">Más tarde</string>
-    <string name="about_update_ready">La versión %1$s está lista para descargar</string>
-    <string name="about_update_title">Actualizar a %1$s</string>
-    <string name="about_version">Versión %1$s</string>
 
     <!-- Snackbar messages -->
     <string name="message_backing_up_new_folder">Respaldando la carpeta nueva</string>

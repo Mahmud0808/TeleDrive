@@ -23,3 +23,7 @@
 -keepclasseswithmembers class com.drdisagree.teledrive.data.remote.telegram.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
+
+# Serializers used by navigation routes and the persisted file index.
+-keep class com.drdisagree.teledrive.presentation.navigation.Route** { *; }
+-keep class com.drdisagree.teledrive.data.repository.FileBase** { *; }

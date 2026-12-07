@@ -125,14 +125,6 @@ class SettingsRepositoryImpl(
                 ?: defaults.showArchivedFiles,
             showRecentFiles = this[PreferenceKeys.SHOW_RECENT_FILES] ?: defaults.showRecentFiles,
             linkPreviews = this[PreferenceKeys.LINK_PREVIEWS] ?: defaults.linkPreviews,
-            updateCheckEnabled = this[PreferenceKeys.UPDATE_CHECK_ENABLED]
-                ?: defaults.updateCheckEnabled,
-            lastUpdateCheckAt = this[PreferenceKeys.LAST_UPDATE_CHECK_AT]
-                ?: defaults.lastUpdateCheckAt,
-            notifiedUpdateVersion = this[PreferenceKeys.NOTIFIED_UPDATE_VERSION]
-                ?: defaults.notifiedUpdateVersion,
-            skippedUpdateVersion = this[PreferenceKeys.SKIPPED_UPDATE_VERSION]
-                ?: defaults.skippedUpdateVersion,
             proxyEnabled = this[PreferenceKeys.PROXY_ENABLED] ?: defaults.proxyEnabled,
             activeProxyId = this[PreferenceKeys.ACTIVE_PROXY_ID] ?: defaults.activeProxyId,
             textPreviewScale = this[PreferenceKeys.TEXT_PREVIEW_SCALE]
@@ -209,10 +201,6 @@ class SettingsRepositoryImpl(
         this[PreferenceKeys.SHOW_ARCHIVED_FILES] = prefs.showArchivedFiles
         this[PreferenceKeys.SHOW_RECENT_FILES] = prefs.showRecentFiles
         this[PreferenceKeys.LINK_PREVIEWS] = prefs.linkPreviews
-        this[PreferenceKeys.UPDATE_CHECK_ENABLED] = prefs.updateCheckEnabled
-        this[PreferenceKeys.LAST_UPDATE_CHECK_AT] = prefs.lastUpdateCheckAt
-        this[PreferenceKeys.NOTIFIED_UPDATE_VERSION] = prefs.notifiedUpdateVersion
-        this[PreferenceKeys.SKIPPED_UPDATE_VERSION] = prefs.skippedUpdateVersion
         this[PreferenceKeys.PROXY_ENABLED] = prefs.proxyEnabled
         this[PreferenceKeys.ACTIVE_PROXY_ID] = prefs.activeProxyId
         this[PreferenceKeys.TEXT_PREVIEW_SCALE] = prefs.textPreviewScale

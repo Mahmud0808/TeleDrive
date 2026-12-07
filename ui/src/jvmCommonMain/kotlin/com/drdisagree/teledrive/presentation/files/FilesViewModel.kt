@@ -13,6 +13,7 @@ import com.drdisagree.teledrive.core.files.ImportSource
 import com.drdisagree.teledrive.core.files.ImportedFile
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.files.PendingShare
+import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
@@ -20,6 +21,8 @@ import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.model.UserPreferences
 import com.drdisagree.teledrive.domain.repository.FileRepository
+import com.drdisagree.teledrive.domain.model.IgnoredFile
+import com.drdisagree.teledrive.domain.repository.IgnoreRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.SyncRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
@@ -92,6 +95,7 @@ import kotlin.time.Duration.Companion.milliseconds
 class FilesViewModel(
     savedStateHandle: SavedStateHandle,
     private val fileRepository: FileRepository,
+    private val ignoreRepository: IgnoreRepository,
     private val trashRepository: TrashRepository,
     private val transferRepository: TransferRepository,
     private val settingsRepository: SettingsRepository,
@@ -180,24 +184,43 @@ class FilesViewModel(
             )
         }.distinctUntilChanged()
 
+    /** Lets rows show "Ignored" and hide their upload button. */
+    val ignoredEntries: StateFlow<List<IgnoredFile>> = ignoreRepository.observeAll()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
     val pagedFiles: Flow<PagingData<DriveFile>> = querySpec
         .flatMapLatest { fileRepository.pagedFiles(it) }
         .cachedIn(viewModelScope)
 
-    /**
-     * Follows the selected rows, so an action taken from the menu updates the menu that is still
-     * open.
-     */
-    private val selectionCapabilities: Flow<Pair<Set<String>, SelectionCapabilities>> = selection
+    private data class SelectionState(
+        val ids: Set<String>,
+        val capabilities: SelectionCapabilities,
+        val ignored: Boolean
+    )
+
+    /** Follows the selected rows, so an action taken from the menu updates the menu still open. */
+    private val selectionState: Flow<SelectionState> = selection
         .flatMapLatest { ids ->
             if (ids.isEmpty()) {
-                flowOf(ids to SelectionCapabilities.of(emptyList()))
+                flowOf(SelectionState(ids, SelectionCapabilities.of(emptyList()), ignored = false))
             } else {
                 flow {
                     fileRepository.reconcileLocalCopies(ids.toList())
                     emitAll(
-                        fileRepository.observeFilesByIds(ids.toList())
-                            .map { files -> ids to SelectionCapabilities.of(files) }
+                        combine(
+                            fileRepository.observeFilesByIds(ids.toList()),
+                            ignoreRepository.observeAll()
+                        ) { files, ignored ->
+                            SelectionState(
+                                ids = ids,
+                                capabilities = SelectionCapabilities.of(files),
+                                ignored = files.isNotEmpty() && files.all { file ->
+                                    ignored.any {
+                                        it.matches(file.localPath.orEmpty(), file.name, file.sizeBytes)
+                                    }
+                                }
+                            )
+                        }
                     )
                 }
             }
@@ -205,7 +228,7 @@ class FilesViewModel(
 
     val uiState: StateFlow<FilesUiState> = combine(
         settingsRepository.preferences,
-        selectionCapabilities,
+        selectionState,
         folderSelection,
         currentFolder,
         combine(settingsRepository.preferences, currentFolder) { prefs, folder ->
@@ -219,15 +242,15 @@ class FilesViewModel(
                 sortDirection = prefs.sortDirection
             )
         }
-    ) { prefs: UserPreferences, selectionState, selectedFolders, folder, folders ->
-        val (selected, capabilities) = selectionState
+    ) { prefs: UserPreferences, selection, selectedFolders, folder, folders ->
         FilesUiState(
+            allSelectedIgnored = selection.ignored,
             folderId = folderId,
             folderName = folder?.name?.let(UiText::Plain)
                 ?: UiText.Resource(Res.string.files_root_name),
             breadcrumbs = breadcrumbsFor(folder),
             folders = folders,
-            selection = selected,
+            selection = selection.ids,
             folderSelection = selectedFolders,
             viewMode = prefs.viewMode,
             gridSize = prefs.gridSize,
@@ -235,7 +258,7 @@ class FilesViewModel(
             sortDirection = prefs.sortDirection,
             showHidden = prefs.showHiddenFiles,
             loaded = true,
-            capabilities = capabilities
+            capabilities = selection.capabilities
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FilesUiState())
 
@@ -430,6 +453,77 @@ class FilesViewModel(
                 }
             )
         }
+    }
+
+    /** Uploads one file on demand, straight from its red corner marker. */
+    fun uploadNow(fileId: String) = launchMessage {
+        val result = transferRepository.enqueueUpload(fileId)
+        if (result is AppResult.Failure) {
+            _messages.tryEmit(result.error.toUiText())
+        } else {
+            _messages.tryEmit(UiText.Resource(Res.string.files_queued_for_upload, 1))
+        }
+    }
+
+    /** Uploads every pending file under this folder, and only this folder. */
+    fun uploadFolderNow(folderId: String) = launchMessage {
+        val ids = fileRepository.fileIdsInTree(folderId)
+        val files = fileRepository.getFiles(ids)
+        val pending = files.filter {
+            it.backupState != BackupState.BACKED_UP && it.hasLocalCopy
+        }
+        if (pending.isEmpty()) {
+            _messages.tryEmit(UiText.Resource(Res.string.message_nothing_to_download))
+            return@launchMessage
+        }
+        var failures = 0
+        pending.forEach { file ->
+            if (transferRepository.enqueueUpload(file.id) is AppResult.Failure) failures++
+        }
+        _messages.tryEmit(
+            if (failures == 0) {
+                UiText.Resource(Res.string.files_queued_for_upload, pending.size)
+            } else {
+                UiText.Resource(Res.string.files_queued_partial, pending.size - failures, failures)
+            }
+        )
+    }
+
+    fun ignoreSelected() {
+        val ids = selection.value.toList()
+        clearSelection()
+        viewModelScope.launch {
+            val files = fileRepository.getFiles(ids)
+            files.forEach { file ->
+                ignoreRepository.add(file.localPath, file.name, file.sizeBytes, file.contentHash)
+            }
+            // Uploads already waiting in the queue stop too; files with a cloud copy are left
+            // alone, since anything queued for them may be a download.
+            runCatching {
+                transferRepository.cancelForFiles(files.filter { !it.hasRemoteCopy }.map { it.id })
+            }
+            if (files.isNotEmpty()) {
+                _messages.tryEmit(UiText.Plain(files.size.toString() + " will not upload again"))
+            }
+        }
+    }
+
+    fun unignoreSelected() {
+        val ids = selection.value.toList()
+        clearSelection()
+        viewModelScope.launch {
+            val files = fileRepository.getFiles(ids)
+            files.forEach { file ->
+                ignoreRepository.removeMatching(file.localPath, file.name, file.sizeBytes)
+            }
+            if (files.isNotEmpty()) {
+                _messages.tryEmit(UiText.Plain(files.size.toString() + " will upload again"))
+            }
+        }
+    }
+
+    private fun launchMessage(block: suspend () -> Unit) {
+        viewModelScope.launch { block() }
     }
 
     fun downloadSelected() {

@@ -72,7 +72,8 @@ class PartUploader(
                 }
                 if (encrypt) emit(PartUploadEvent.PartDone(index, partCount))
 
-                val iconFileId = if (index == 0) {
+                // The caller usually uploaded the icon already; only send one when it did not.
+                val iconFileId = if (index == 0 && manifest.iconFileId == null) {
                     apkIconUploader.uploadIconIfApk(entity, chatId, encrypt)
                 } else null
 
@@ -98,7 +99,7 @@ class PartUploader(
                     fileName = partName,
                     mimeType = if (encrypt) OCTET_STREAM else entity.mimeType,
                     caption = manifestCodec.encode(partManifest, encrypt),
-                    thumbnailPath = if (index == 0) thumbnailPath else null
+                    thumbnailPath = if (index == 0 && !encrypt) thumbnailPath else null
                 ).collect { event ->
                     when (event) {
                         is TelegramUploadEvent.Started -> Unit

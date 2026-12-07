@@ -1402,7 +1402,8 @@ class TdLibTelegramClient(
         private const val MAX_CHAT_LIST_PAGES = 50
         private val INTERNAL_DOCUMENT_NAMES = listOf(
             "teledrive.folders.json",
-            "teledrive.keybackup"
+            "teledrive.keybackup",
+            "teledrive.index.json.gz"
         )
         private const val HISTORY_RETRIES = 3
         private const val HISTORY_RETRY_MS = 400L

@@ -44,8 +44,6 @@
     <string name="notification_channel_failures_desc">Transfer dan pencadangan gagal</string>
     <string name="notification_channel_transfers">Transfer</string>
     <string name="notification_channel_transfers_desc">Kemajuan unggahan dan unduhan</string>
-    <string name="notification_channel_updates">Pembaruan aplikasi</string>
-    <string name="notification_channel_updates_desc">Memberi tahu Anda saat ada versi baru</string>
     <string name="notification_download_failed">Unduhan gagal</string>
     <string name="notification_downloading_many">Mengunduh %1$d dari %2$d file</string>
     <string name="notification_downloading_one">Mengunduh satu file</string>
@@ -57,9 +55,6 @@
     <string name="notification_transfer_and_more">%1$s dan %2$d lainnya</string>
     <string name="notification_transferring_many">Mentransfer %1$d dari %2$d file</string>
     <string name="notification_transfers_active">Transfer aktif</string>
-    <string name="notification_update_message">%1$s %2$s siap diunduh</string>
-    <string name="notification_update_skip">Lewati versi ini</string>
-    <string name="notification_update_title">Pembaruan tersedia</string>
     <string name="notification_upload_failed">Unggahan gagal</string>
     <string name="notification_upload_damaged">Unggahan rusak</string>
     <string name="notification_streaming_title">Streaming %1$s</string>

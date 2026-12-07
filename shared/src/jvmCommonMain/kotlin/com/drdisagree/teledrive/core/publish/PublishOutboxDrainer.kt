@@ -76,7 +76,9 @@ class PublishOutboxDrainer(
         }
 
         repeat(MAX_FOLDER_PUSHES) {
-            if (folderDao.pendingPublishCount() == 0) return true
+            // Ignore-list changes travel in the same document as the folders.
+            val ignorePending = folderStateSynchronizer.hasPendingIgnoreChanges()
+            if (folderDao.pendingPublishCount() == 0 && !ignorePending) return true
             val before = folderSnapshot()
             val pushed = runCatching { folderStateSynchronizer.push() }
                 .onFailure { SafeLog.w(TAG, "Folder state push failed", it) }
@@ -86,7 +88,8 @@ class PublishOutboxDrainer(
                 if (folderSnapshot() == before) folderDao.clearPendingPublish()
             }
         }
-        return folderDao.pendingPublishCount() == 0
+        return folderDao.pendingPublishCount() == 0 &&
+                !folderStateSynchronizer.hasPendingIgnoreChanges()
     }
 
     private suspend fun waitOut(

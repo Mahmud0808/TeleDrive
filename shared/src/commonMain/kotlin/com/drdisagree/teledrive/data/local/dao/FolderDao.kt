@@ -44,6 +44,9 @@ interface FolderDao {
     @Query("SELECT * FROM folders WHERE id = :id")
     fun observeById(id: String): Flow<FolderEntity?>
 
+    @Query("SELECT * FROM folders WHERE chatId IS :chatId AND trashedAt IS NULL")
+    fun observeAllFolders(chatId: Long?): Flow<List<FolderEntity>>
+
     @Query(
         """SELECT folders.*,
                   (SELECT COUNT(*) FROM files

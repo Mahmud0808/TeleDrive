@@ -44,6 +44,7 @@ fun FolderGridItem(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onUploadClick: (() -> Unit)? = null,
     checked: Boolean = selected
 ) {
     Column(
@@ -83,6 +84,13 @@ fun FolderGridItem(
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
+            FolderBackupIndicator(
+                folder = folder,
+                onUploadClick = onUploadClick,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(6.dp)
+            )
         }
         Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

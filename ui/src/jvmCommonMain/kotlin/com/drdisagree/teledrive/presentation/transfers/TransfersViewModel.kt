@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.drdisagree.teledrive.domain.model.TransferSection
 import com.drdisagree.teledrive.domain.model.TransferTask
 import com.drdisagree.teledrive.domain.repository.TransferRepository
+import com.drdisagree.teledrive.domain.repository.TrashRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -12,7 +13,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class TransfersViewModel(
-    private val transferRepository: TransferRepository
+    private val transferRepository: TransferRepository,
+    private val trashRepository: TrashRepository
 ) : ViewModel() {
 
     private val rows = combine(
@@ -69,6 +71,13 @@ class TransfersViewModel(
     fun cancelAll() = launch { transferRepository.cancelAll() }
 
     fun clearFinished() = launch { transferRepository.clearFinished() }
+
+    /** Long-press delete: the file goes to trash, its transfer row is dropped. */
+    fun deleteTaskFile(task: TransferTask) = launch {
+        val fileId = task.fileId ?: return@launch
+        transferRepository.cancel(task.id)
+        trashRepository.moveFilesToTrash(listOf(fileId))
+    }
 
     private fun launch(block: suspend () -> Unit) {
         viewModelScope.launch { block() }

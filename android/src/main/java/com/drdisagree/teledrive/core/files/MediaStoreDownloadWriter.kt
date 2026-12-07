@@ -28,12 +28,14 @@ class MediaStoreDownloadWriter(
         mimeType: String,
         folderPath: String?,
         body: (OutputStream) -> Unit
-    ): String? =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            writeThroughMediaStore(fileName, mimeType, folderPath, body)
+    ): String? {
+        val safeName = FileNameUtils.sanitize(fileName)
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            writeThroughMediaStore(safeName, mimeType, folderPath, body)
         } else {
-            writeDirectly(fileName, folderPath, body)
+            writeDirectly(safeName, folderPath, body)
         }
+    }
 
     override fun openPartial(
         fileName: String,
@@ -41,16 +43,17 @@ class MediaStoreDownloadWriter(
         folderPath: String?,
         token: String?
     ): PartialDownload? = runCatching {
+        val safeName = FileNameUtils.sanitize(fileName)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             MediaStorePartialDownload.open(
                 context.contentResolver,
-                fileName,
+                safeName,
                 mimeType,
                 relativePath(folderPath),
                 token
             )
         } else {
-            FilePartialDownload.open(directoryFor(folderPath), fileName, token)
+            FilePartialDownload.open(directoryFor(folderPath), safeName, token)
         }
     }.onFailure { SafeLog.w(TAG, "Could not open a partial download", it) }.getOrNull()
 
