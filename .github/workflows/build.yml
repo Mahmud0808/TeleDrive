@@ -1,260 +1,85 @@
-name: Build
+name: Personal arm64 APK
+
+# Builds the size-optimised arm64-v8a release APK for sideloading onto a personal phone and
+# commits it to apk/ on the same branch, so it can be downloaded with a direct link.
 
 on:
   push:
-    branches: [master]
+    branches: ["arena/**"]
     paths-ignore:
+      - "apk/**"
       - "**.md"
-      - "**.yml"
-      - LICENSE
-      - .github/screenshots/**
-      - website/**
-  pull_request:
-    paths-ignore:
-      - "**.md"
-      - "**.yml"
-      - LICENSE
-      - .github/screenshots/**
-      - website/**
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: build-${{ github.ref }}
+  group: personal-apk-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  android:
-    name: Android
+  apk:
+    name: arm64-v8a release APK
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
 
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v4
 
-      - name: Unit tests
-        run: |
-          set +e
-          ./gradlew testDebugUnitTest > gradle.log 2>&1
-          code=$?
-          emit() { echo "::error::$1"; }
-          grep -E "^e: |error: |Compilation error|> Task.*FAILED|FAILURE:" gradle.log | head -n 60 > errors.txt
-          if [ -s errors.txt ]; then
-            split -b 3800 errors.txt chunk_
-            for c in chunk_*; do emit "$(cat "$c")"; done
-          else
-            emit "$(tail -n 30 gradle.log)"
-          fi
-          exit $code
       - name: Build FFmpeg audio decoder
         uses: ./.github/actions/build-ffmpeg-decoder
 
-      - name: Decode keystore
-        if: ${{ github.event_name != 'pull_request' }}
-        run: echo "${{ secrets.KEYSTORE }}" | base64 -d > "$RUNNER_TEMP/keystore.jks"
-
-      - name: Assemble debug APKs
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      # arm64-v8a only, compressed natives and the personal signing key are the defaults
+      # (gradle.properties and android/personal-signing/signing.properties).
+      - name: Assemble arm64-v8a release APK
         run: |
           set +e
-          if [ -s "$RUNNER_TEMP/keystore.jks" ]; then
-            export KEYSTORE_FILE="$RUNNER_TEMP/keystore.jks"
-          else
-            echo "No usable keystore: falling back to the debug signature."
-          fi
-          ./gradlew :android:assembleDebug -PwithFfmpegDecoder > gradle.log 2>&1
+          ./gradlew :android:assembleRelease -PwithFfmpegDecoder > gradle.log 2>&1
           code=$?
-          grep -E "^e: |error: |FAILURE:|OutOfMemory" gradle.log | head -n 60 > errors.txt
-          if [ -s errors.txt ]; then
-            split -b 3800 errors.txt chunk_
-            for c in chunk_*; do echo "::error::$(cat "$c")"; done
-          else
-            echo "::error::$(tail -n 40 gradle.log)"
+          grep -E "^e: |error: |FAILURE:|OutOfMemory|What went wrong" -A3 gradle.log | head -n 80 > errors.txt
+          if [ $code -ne 0 ]; then
+            if [ -s errors.txt ]; then
+              split -b 3800 errors.txt chunk_
+              for c in chunk_*; do echo "::error::$(cat "$c")"; done
+            else
+              echo "::error::$(tail -n 40 gradle.log)"
+            fi
+            tail -n 120 gradle.log
           fi
           exit $code
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v4
         with:
-          name: TeleDrive-android
-          path: android/build/outputs/apk/debug/*-universal-debug.apk
+          name: TeleDrive-arm64-v8a-release
+          path: android/build/outputs/apk/release/*arm64-v8a-release.apk
           if-no-files-found: error
 
-  windows:
-    name: Windows
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - uses: gradle/actions/setup-gradle@v5
-
-      - name: Desktop tests
+      - name: Commit APK to the branch
         run: |
           set +e
-          ./gradlew :desktop:test > gradle.log 2>&1
-          code=$?
-          emit() { echo "::error::$1"; }
-          grep -E "^e: |error: |Compilation error|> Task.*FAILED|FAILURE:" gradle.log | head -n 60 > errors.txt
-          if [ -s errors.txt ]; then
-            split -b 3800 errors.txt chunk_
-            for c in chunk_*; do emit "$(cat "$c")"; done
-          else
-            emit "$(tail -n 30 gradle.log)"
-          fi
-          exit $code
-
-      - name: Cache VLC natives
-        uses: actions/cache@v6
-        with:
-          path: desktop/build/vlc
-          key: vlc-natives-${{ hashFiles('desktop/build.gradle.kts') }}
-
-      - name: Package installer
-        run: ./gradlew :desktop:packageMsi -PciBuild
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: TeleDrive-windows
-          path: desktop/build/compose/binaries/main/msi/*.msi
-          if-no-files-found: error
-
-  linux:
-    name: Linux
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - uses: gradle/actions/setup-gradle@v5
-
-      - name: Desktop tests
-        run: |
-          set +e
-          ./gradlew :desktop:test > gradle.log 2>&1
-          code=$?
-          emit() { echo "::error::$1"; }
-          grep -E "^e: |error: |Compilation error|> Task.*FAILED|FAILURE:" gradle.log | head -n 60 > errors.txt
-          if [ -s errors.txt ]; then
-            split -b 3800 errors.txt chunk_
-            for c in chunk_*; do emit "$(cat "$c")"; done
-          else
-            emit "$(tail -n 30 gradle.log)"
-          fi
-          exit $code
-
-      - name: Package .deb
-        run: ./gradlew :desktop:packageDebUser
-
-      - name: Verify the declared dependencies resolve
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ./desktop/build/deb/*.deb
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: TeleDrive-linux
-          path: desktop/build/deb/*.deb
-          if-no-files-found: error
-
-  appimage:
-    name: Linux AppImage
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - uses: gradle/actions/setup-gradle@v5
-
-      - name: Install packaging tools and libVLC
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y desktop-file-utils patchelf \
-            libvlc5 libvlccore9 vlc-plugin-base vlc-plugin-video-output
-          curl -fsSL -o "$RUNNER_TEMP/appimagetool" \
-            https://github.com/AppImage/appimagetool/releases/download/1.9.0/appimagetool-x86_64.AppImage
-          curl -fsSL -o "$RUNNER_TEMP/linuxdeploy" \
-            https://github.com/linuxdeploy/linuxdeploy/releases/download/1-alpha-20251107-1/linuxdeploy-x86_64.AppImage
-          chmod +x "$RUNNER_TEMP/appimagetool" "$RUNNER_TEMP/linuxdeploy"
-
-      - name: Package AppImage
-        env:
-          APPIMAGE_EXTRACT_AND_RUN: 1
-        run: >-
-          ./gradlew :desktop:packageAppImage
-          -Pappimagetool="$RUNNER_TEMP/appimagetool"
-          -Plinuxdeploy="$RUNNER_TEMP/linuxdeploy"
-
-      - name: Verify the AppImage carries its launcher and libVLC
-        run: |
-          cd "$RUNNER_TEMP"
-          "$GITHUB_WORKSPACE"/desktop/build/appimage/*.AppImage --appimage-extract > /dev/null
-          test -x squashfs-root/AppRun
-          test -x squashfs-root/bin/TeleDrive
-          test -f squashfs-root/lib/app/TeleDrive.cfg
-          test -f squashfs-root/usr/lib/libvlc.so.5
-          test -f squashfs-root/usr/lib/vlc/plugins/video_output/libvmem_plugin.so
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: TeleDrive-linux-appimage
-          path: desktop/build/appimage/*.AppImage
-          if-no-files-found: error
-
-  macos:
-    name: macOS
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - uses: gradle/actions/setup-gradle@v5
-
-      - name: Desktop tests
-        run: |
-          set +e
-          ./gradlew :desktop:test > gradle.log 2>&1
-          code=$?
-          emit() { echo "::error::$1"; }
-          grep -E "^e: |error: |Compilation error|> Task.*FAILED|FAILURE:" gradle.log | head -n 60 > errors.txt
-          if [ -s errors.txt ]; then
-            split -b 3800 errors.txt chunk_
-            for c in chunk_*; do emit "$(cat "$c")"; done
-          else
-            emit "$(tail -n 30 gradle.log)"
-          fi
-          exit $code
-
-      - name: Package .dmg
-        run: ./gradlew :desktop:packageDmg
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: TeleDrive-macos
-          path: desktop/build/compose/binaries/main/dmg/*.dmg
-          if-no-files-found: error
+          report() { echo "::error::$1"; }
+          trap 'report "line $LINENO failed: $BASH_COMMAND"' ERR
+          cp android/build/outputs/apk/release/*arm64-v8a-release.apk /tmp/TeleDrive-arm64-v8a.apk
+          rm -f gradle.log errors.txt chunk_*
+          git config user.name "github-actions[bot]"
+          git config user.email "41898237+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q --depth=20 origin "${GITHUB_REF_NAME}" || { report "fetch failed"; sleep 5; continue; }
+            git reset -q --hard FETCH_HEAD
+            mkdir -p apk
+            cp /tmp/TeleDrive-arm64-v8a.apk apk/TeleDrive-arm64-v8a.apk
+            git add apk/TeleDrive-arm64-v8a.apk || { report "add failed"; exit 1; }
+            git commit -q -m "Build optimised arm64-v8a release APK (${GITHUB_SHA::7})" || { report "commit failed: $(git status --short | head -5)"; exit 1; }
+            if out=$(git push origin "HEAD:${GITHUB_REF_NAME}" 2>&1); then exit 0; fi
+            report "push failed: $(echo "$out" | tail -n 5 | tr '\n' ' ')"
+            sleep 5
+          done
+          exit 1
