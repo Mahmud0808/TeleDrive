@@ -1229,6 +1229,7 @@ private fun FilesContent(
     val pointer = LocalPlatformCapabilities.current.usesPointerSelection
     val openAt: (Int) -> Unit = { index ->
         if (index < state.folders.size) {
+            viewModel.clearSelection()
             onOpenFolder(state.folders[index].id)
         } else {
             files.peek(index - state.folders.size)?.let { file ->
@@ -1379,6 +1380,7 @@ private fun FilesContent(
                             if (state.selectionMode && !pointer) {
                                 viewModel.toggleFolderSelection(folder.id)
                             } else {
+                                viewModel.clearSelection()
                                 onOpenFolder(folder.id)
                             }
                         },
@@ -1397,6 +1399,7 @@ private fun FilesContent(
                             if (state.selectionMode && !pointer) {
                                 viewModel.toggleFolderSelection(folder.id)
                             } else {
+                                viewModel.clearSelection()
                                 onOpenFolder(folder.id)
                             }
                         },
