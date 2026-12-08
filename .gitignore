@@ -9,3 +9,6 @@ build/
 .cxx
 local.properties
 .kotlin
+
+# Local deliverable archives
+TeleDrive-*.zip
