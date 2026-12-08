@@ -64,9 +64,11 @@ import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderRow
+import com.drdisagree.teledrive.presentation.components.HorizontalScrollbar
 import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
 import com.drdisagree.teledrive.presentation.components.MenuAction
 import com.drdisagree.teledrive.presentation.components.PointerMenu
+import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.dpadExit
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -292,88 +294,91 @@ fun SearchScreen(
                         modifier = Modifier.padding(top = topPadding)
                     )
 
-                    else -> LazyColumn(
-                        state = listState,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .keyboardCollection(
-                                keyboard,
-                                state.folders.size + state.results.size,
-                                shortcuts
+                    else -> Box {
+                        LazyColumn(
+                            state = listState,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .keyboardCollection(
+                                    keyboard,
+                                    state.folders.size + state.results.size,
+                                    shortcuts
+                                )
+                                .then(locator.modifier)
+                            .pointerBackground(
+                                    enabled = pointer,
+                                    onClick = viewModel::clearSelection,
+                                    onContextMenu = {},
+                                    onBack = onBack
+                                ),
+                            contentPadding = PaddingValues(
+                                start = 12.dp,
+                                end = 12.dp,
+                                top = 12.dp + topPadding,
+                                bottom = 12.dp + padding.calculateBottomPadding()
                             )
-                            .then(locator.modifier)
-                        .pointerBackground(
-                                enabled = pointer,
-                                onClick = viewModel::clearSelection,
-                                onContextMenu = {},
-                                onBack = onBack
-                            ),
-                        contentPadding = PaddingValues(
-                            start = 12.dp,
-                            end = 12.dp,
-                            top = 12.dp + topPadding,
-                            bottom = 12.dp + padding.calculateBottomPadding()
-                        )
-                    ) {
-                        if (state.folders.isNotEmpty()) {
-                            item(key = "folders_header") {
-                                SearchSectionHeader(
-                                    title = stringResource(Res.string.search_section_folders),
-                                    modifier = Modifier.animateItem()
-                                )
-                            }
-                            itemsIndexed(state.folders, key = { _, it -> "folder_${it.id}" }) { index, folder ->
-                                FolderRow(
-                                    folder = folder,
-                                    onClick = { onOpenFolder(folder.id, null) },
-                                    modifier = Modifier
-                                        .keyboardCollectionItem(keyboard, folderStart + index, index)
-                                        .animateItem()
-                                )
-                            }
-                            if (state.results.isNotEmpty()) {
-                                item(key = "files_header") {
+                        ) {
+                            if (state.folders.isNotEmpty()) {
+                                item(key = "folders_header") {
                                     SearchSectionHeader(
-                                        title = stringResource(Res.string.search_section_files),
+                                        title = stringResource(Res.string.search_section_folders),
                                         modifier = Modifier.animateItem()
                                     )
                                 }
-                            }
-                        }
-                        itemsIndexed(state.results, key = { _, it -> it.id }) { index, file ->
-                            FileListItem(
-                                file = file,
-                                selected = file.id in state.selection,
-                                checked = file.id in state.selection && ticks,
-                                selectionMode = state.selectionMode,
-                                onClick = {
-                                    if (state.selectionMode && !pointer) {
-                                        viewModel.toggleSelection(file.id)
-                                    } else {
-                                        onOpenFile(
-                                            file.id,
-                                            PreviewSequence(
-                                                nameQuery = state.query.takeIf { it.isNotBlank() },
-                                                categories = state.filters.category
-                                                    ?.let { category -> listOf(category) }
-                                                    .orEmpty(),
-                                                sortField = state.filters.sortField,
-                                                sortDirection = state.filters.sortDirection
-                                            )
+                                itemsIndexed(state.folders, key = { _, it -> "folder_${it.id}" }) { index, folder ->
+                                    FolderRow(
+                                        folder = folder,
+                                        onClick = { onOpenFolder(folder.id, null) },
+                                        modifier = Modifier
+                                            .keyboardCollectionItem(keyboard, folderStart + index, index)
+                                            .animateItem()
+                                    )
+                                }
+                                if (state.results.isNotEmpty()) {
+                                    item(key = "files_header") {
+                                        SearchSectionHeader(
+                                            title = stringResource(Res.string.search_section_files),
+                                            modifier = Modifier.animateItem()
                                         )
                                     }
-                                },
-                                onLongClick = { viewModel.toggleSelection(file.id) },
-                                modifier = Modifier
-                                    .then(pointerItem(index))
-                                    .keyboardCollectionItem(
-                                        keyboard,
-                                        fileStart + index,
-                                        state.folders.size + index
-                                    )
-                                    .animateItem()
-                            )
+                                }
+                            }
+                            itemsIndexed(state.results, key = { _, it -> it.id }) { index, file ->
+                                FileListItem(
+                                    file = file,
+                                    selected = file.id in state.selection,
+                                    checked = file.id in state.selection && ticks,
+                                    selectionMode = state.selectionMode,
+                                    onClick = {
+                                        if (state.selectionMode && !pointer) {
+                                            viewModel.toggleSelection(file.id)
+                                        } else {
+                                            onOpenFile(
+                                                file.id,
+                                                PreviewSequence(
+                                                    nameQuery = state.query.takeIf { it.isNotBlank() },
+                                                    categories = state.filters.category
+                                                        ?.let { category -> listOf(category) }
+                                                        .orEmpty(),
+                                                    sortField = state.filters.sortField,
+                                                    sortDirection = state.filters.sortDirection
+                                                )
+                                            )
+                                        }
+                                    },
+                                    onLongClick = { viewModel.toggleSelection(file.id) },
+                                    modifier = Modifier
+                                        .then(pointerItem(index))
+                                        .keyboardCollectionItem(
+                                            keyboard,
+                                            fileStart + index,
+                                            state.folders.size + index
+                                        )
+                                        .animateItem()
+                                )
+                            }
                         }
+                        VerticalScrollbar(listState, PaddingValues(top = topPadding, bottom = padding.calculateBottomPadding()))
                     }
                 }
             }
@@ -384,35 +389,42 @@ fun SearchScreen(
 @Composable
 private fun SearchFilters(state: SearchUiState, viewModel: SearchViewModel) {
     val glass = LocalGlassBackdrop.current != null
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(if (glass) Color.Transparent else MaterialTheme.colorScheme.background)
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 12.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    Column(
+        modifier = Modifier.background(
+            if (glass) Color.Transparent else MaterialTheme.colorScheme.background
+        )
     ) {
-        SearchFilterChip(
-            selected = state.filters.backedUpOnly,
-            onClick = { viewModel.setBackedUpOnly(!state.filters.backedUpOnly) },
-            label = stringResource(Res.string.app_backed_up)
-        )
-        SearchFilterChip(
-            selected = state.filters.notBackedUpOnly,
-            onClick = { viewModel.setNotBackedUpOnly(!state.filters.notBackedUpOnly) },
-            label = stringResource(Res.string.app_not_backed_up)
-        )
-        FileCategory.entries.filter { it != FileCategory.OTHER }.forEach { category ->
+        val filterScroll = rememberScrollState()
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(filterScroll)
+                .padding(horizontal = 12.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             SearchFilterChip(
-                selected = state.filters.category == category,
-                onClick = {
-                    viewModel.setCategory(
-                        if (state.filters.category == category) null else category
-                    )
-                },
-                label = category.label()
+                selected = state.filters.backedUpOnly,
+                onClick = { viewModel.setBackedUpOnly(!state.filters.backedUpOnly) },
+                label = stringResource(Res.string.app_backed_up)
             )
+            SearchFilterChip(
+                selected = state.filters.notBackedUpOnly,
+                onClick = { viewModel.setNotBackedUpOnly(!state.filters.notBackedUpOnly) },
+                label = stringResource(Res.string.app_not_backed_up)
+            )
+            FileCategory.entries.filter { it != FileCategory.OTHER }.forEach { category ->
+                SearchFilterChip(
+                    selected = state.filters.category == category,
+                    onClick = {
+                        viewModel.setCategory(
+                            if (state.filters.category == category) null else category
+                        )
+                    },
+                    label = category.label()
+                )
+            }
         }
+        HorizontalScrollbar(filterScroll)
     }
 }
 

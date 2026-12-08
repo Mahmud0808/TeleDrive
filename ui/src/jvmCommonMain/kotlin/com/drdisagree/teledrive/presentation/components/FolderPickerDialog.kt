@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.presentation.components
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -121,35 +122,38 @@ fun FolderPickerDialog(
                     } else {
                         val listState = remember(currentId) { LazyListState() }
                         val keyboard = rememberKeyboardCollection(listState)
-                        LazyColumn(
-                            state = listState,
-                            modifier = Modifier
-                                .heightIn(max = 280.dp)
-                                .keyboardCollection(keyboard, children.size)
-                        ) {
-                            itemsIndexed(children, key = { _, it -> it.id }) { index, folder ->
-                                Row(
-                                    modifier = Modifier
-                                        .keyboardCollectionItem(keyboard, index)
-                                        .fillMaxWidth()
-                                        .clickable(role = Role.Button) { currentId = folder.id }
-                                        .padding(vertical = 10.dp),
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Filled.Folder,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                    Spacer(Modifier.width(12.dp))
-                                    Text(
-                                        text = folder.name,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
+                        Box {
+                            LazyColumn(
+                                state = listState,
+                                modifier = Modifier
+                                    .heightIn(max = 280.dp)
+                                    .keyboardCollection(keyboard, children.size)
+                            ) {
+                                itemsIndexed(children, key = { _, it -> it.id }) { index, folder ->
+                                    Row(
+                                        modifier = Modifier
+                                            .keyboardCollectionItem(keyboard, index)
+                                            .fillMaxWidth()
+                                            .clickable(role = Role.Button) { currentId = folder.id }
+                                            .padding(vertical = 10.dp),
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.Folder,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.primary
+                                        )
+                                        Spacer(Modifier.width(12.dp))
+                                        Text(
+                                            text = folder.name,
+                                            style = MaterialTheme.typography.bodyLarge,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
                                 }
                             }
+                            VerticalScrollbar(listState)
                         }
                     }
                 }

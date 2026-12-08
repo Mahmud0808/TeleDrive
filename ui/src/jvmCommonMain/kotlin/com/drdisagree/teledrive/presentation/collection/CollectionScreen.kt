@@ -5,6 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -44,6 +45,7 @@ import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderRow
+import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
@@ -266,67 +268,70 @@ fun CollectionScreen(
             onBack = onBack,
             onClear = if (selectionMode) viewModel::clearSelection else null
         )
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .keyboardCollection(keyboard, folders.size + files.itemCount, shortcuts)
-                .then(dragSelect),
-            contentPadding = PaddingValues(
-                start = 8.dp,
-                end = 8.dp,
-                top = 8.dp + padding.calculateTopPadding(),
-                bottom = 8.dp + padding.calculateBottomPadding()
-            )
-        ) {
-            itemsIndexed(folders, key = { _, it -> "folder-${it.id}" }) { index, folder ->
-                FolderRow(
-                    folder = folder,
-                    selected = folder.id in folderSelection,
-                    showFavorite = viewModel.type != CollectionType.FAVORITES,
-                    showAvailableOffline = !offline,
-                    onClick = {
-                        if (selectionMode) viewModel.toggleFolderSelection(folder.id)
-                        else onOpenFolder(folder.id)
-                    },
-                    onLongClick = { viewModel.toggleFolderSelection(folder.id) },
-                    modifier = Modifier
-                        .keyboardCollectionItem(keyboard, index)
-                        .animateItem()
+        Box {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .keyboardCollection(keyboard, folders.size + files.itemCount, shortcuts)
+                    .then(dragSelect),
+                contentPadding = PaddingValues(
+                    start = 8.dp,
+                    end = 8.dp,
+                    top = 8.dp + padding.calculateTopPadding(),
+                    bottom = 8.dp + padding.calculateBottomPadding()
                 )
+            ) {
+                itemsIndexed(folders, key = { _, it -> "folder-${it.id}" }) { index, folder ->
+                    FolderRow(
+                        folder = folder,
+                        selected = folder.id in folderSelection,
+                        showFavorite = viewModel.type != CollectionType.FAVORITES,
+                        showAvailableOffline = !offline,
+                        onClick = {
+                            if (selectionMode) viewModel.toggleFolderSelection(folder.id)
+                            else onOpenFolder(folder.id)
+                        },
+                        onLongClick = { viewModel.toggleFolderSelection(folder.id) },
+                        modifier = Modifier
+                            .keyboardCollectionItem(keyboard, index)
+                            .animateItem()
+                    )
+                }
+                items(
+                    count = files.itemCount,
+                    key = files.itemKey { it.id }
+                ) { index ->
+                    val file = files[index] ?: return@items
+                    FileListItem(
+                        file = file,
+                        selected = file.id in selection,
+                        selectionMode = selectionMode,
+                        onClick = {
+                            if (selectionMode) viewModel.toggleSelection(file.id)
+                            else onOpenFile(file.id, viewModel.previewSequence)
+                        },
+                        onLongClick = { viewModel.toggleSelection(file.id) },
+                        showFavorite = viewModel.type != CollectionType.FAVORITES,
+                        showAvailableOffline = !offline,
+                        status = if (offline) {
+                            {
+                                OfflineFileStatus(
+                                    onDevice = file.hasLocalCopy,
+                                    downloading = file.id in downloads,
+                                    progress = downloads[file.id]
+                                )
+                            }
+                        } else {
+                            null
+                        },
+                        modifier = Modifier
+                            .keyboardCollectionItem(keyboard, folders.size + index)
+                            .animateItem()
+                    )
+                }
             }
-            items(
-                count = files.itemCount,
-                key = files.itemKey { it.id }
-            ) { index ->
-                val file = files[index] ?: return@items
-                FileListItem(
-                    file = file,
-                    selected = file.id in selection,
-                    selectionMode = selectionMode,
-                    onClick = {
-                        if (selectionMode) viewModel.toggleSelection(file.id)
-                        else onOpenFile(file.id, viewModel.previewSequence)
-                    },
-                    onLongClick = { viewModel.toggleSelection(file.id) },
-                    showFavorite = viewModel.type != CollectionType.FAVORITES,
-                    showAvailableOffline = !offline,
-                    status = if (offline) {
-                        {
-                            OfflineFileStatus(
-                                onDevice = file.hasLocalCopy,
-                                downloading = file.id in downloads,
-                                progress = downloads[file.id]
-                            )
-                        }
-                    } else {
-                        null
-                    },
-                    modifier = Modifier
-                        .keyboardCollectionItem(keyboard, folders.size + index)
-                        .animateItem()
-                )
-            }
+            VerticalScrollbar(listState, PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()))
         }
     }
 }

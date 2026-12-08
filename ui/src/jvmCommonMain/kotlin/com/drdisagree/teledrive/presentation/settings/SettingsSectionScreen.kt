@@ -1,6 +1,8 @@
 package com.drdisagree.teledrive.presentation.settings
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -49,6 +51,7 @@ import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.components.ChoiceDialog
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.LoadingState
+import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
@@ -286,47 +289,50 @@ fun SettingsSectionScreen(
             LoadingState(modifier = Modifier.padding(padding))
             return@GlassScaffold
         }
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(scrollState)
-        ) {
-            Spacer(Modifier.height(padding.calculateTopPadding() + 8.dp))
-            when (section) {
-                SettingsSectionType.ACCOUNT -> AccountSection(
-                    onPickChannel = onOpenChannels,
-                    state = state,
-                    viewModel = viewModel,
-                    onLogout = { confirmLogout = true }
-                )
+        Box {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(scrollState)
+            ) {
+                Spacer(Modifier.height(padding.calculateTopPadding() + 8.dp))
+                when (section) {
+                    SettingsSectionType.ACCOUNT -> AccountSection(
+                        onPickChannel = onOpenChannels,
+                        state = state,
+                        viewModel = viewModel,
+                        onLogout = { confirmLogout = true }
+                    )
 
-                SettingsSectionType.BACKUP -> BackupSection(
-                    state = state,
-                    viewModel = viewModel,
-                    onOpenExclusions = onOpenExclusions
-                )
+                    SettingsSectionType.BACKUP -> BackupSection(
+                        state = state,
+                        viewModel = viewModel,
+                        onOpenExclusions = onOpenExclusions
+                    )
 
-                SettingsSectionType.STORAGE -> StorageSection(
-                    state = state,
-                    viewModel = viewModel,
-                    onClearCache = { confirmClearCache = true }
-                )
+                    SettingsSectionType.STORAGE -> StorageSection(
+                        state = state,
+                        viewModel = viewModel,
+                        onClearCache = { confirmClearCache = true }
+                    )
 
-                SettingsSectionType.PERMISSIONS ->
-                    PermissionsSection(viewModel.permissionChecker)
+                    SettingsSectionType.PERMISSIONS ->
+                        PermissionsSection(viewModel.permissionChecker)
 
-                SettingsSectionType.SECURITY -> SecuritySection(state, viewModel)
-                SettingsSectionType.APPEARANCE -> AppearanceSection(state, viewModel)
-                SettingsSectionType.PLAYBACK -> PlaybackSection(state, viewModel)
-                SettingsSectionType.NOTIFICATIONS -> NotificationsSection(state, viewModel)
-                SettingsSectionType.ADVANCED -> AdvancedSection(
-                    state = state,
-                    viewModel = viewModel,
-                    onOpenProxy = onOpenProxy
-                )
-                SettingsSectionType.ABOUT -> AboutSection(state, viewModel)
+                    SettingsSectionType.SECURITY -> SecuritySection(state, viewModel)
+                    SettingsSectionType.APPEARANCE -> AppearanceSection(state, viewModel)
+                    SettingsSectionType.PLAYBACK -> PlaybackSection(state, viewModel)
+                    SettingsSectionType.NOTIFICATIONS -> NotificationsSection(state, viewModel)
+                    SettingsSectionType.ADVANCED -> AdvancedSection(
+                        state = state,
+                        viewModel = viewModel,
+                        onOpenProxy = onOpenProxy
+                    )
+                    SettingsSectionType.ABOUT -> AboutSection(state, viewModel)
+                }
+                Spacer(Modifier.height(24.dp + padding.calculateBottomPadding()))
             }
-            Spacer(Modifier.height(24.dp + padding.calculateBottomPadding()))
+            VerticalScrollbar(scrollState, PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()))
         }
     }
 

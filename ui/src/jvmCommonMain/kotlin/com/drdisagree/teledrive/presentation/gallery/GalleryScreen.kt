@@ -117,6 +117,7 @@ import com.drdisagree.teledrive.presentation.components.RefreshAction
 import com.drdisagree.teledrive.presentation.components.RefreshableContent
 import com.drdisagree.teledrive.presentation.components.RenameDialog
 import com.drdisagree.teledrive.presentation.components.SortMenu
+import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassBackdrop
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassStyles
@@ -334,57 +335,60 @@ private fun AlbumGrid(
     val keyboard = rememberKeyboardCollection(gridState, columns)
     val pointer = LocalPlatformCapabilities.current.usesPointerSelection
     var highlighted by remember { mutableStateOf<String?>(null) }
-    LazyVerticalGrid(
-        state = gridState,
-        columns = GridCells.Fixed(columns),
-        modifier = Modifier
-            .fillMaxSize()
-            .keyboardCollection(keyboard, albums.size)
-            .pinchZoom(onZoomIn = onZoomIn, onZoomOut = onZoomOut)
-            .pointerBackground(
-                enabled = pointer,
-                onClick = { highlighted = null },
-                onContextMenu = {},
-                onBack = null
+    Box {
+        LazyVerticalGrid(
+            state = gridState,
+            columns = GridCells.Fixed(columns),
+            modifier = Modifier
+                .fillMaxSize()
+                .keyboardCollection(keyboard, albums.size)
+                .pinchZoom(onZoomIn = onZoomIn, onZoomOut = onZoomOut)
+                .pointerBackground(
+                    enabled = pointer,
+                    onClick = { highlighted = null },
+                    onContextMenu = {},
+                    onBack = null
+                ),
+            contentPadding = PaddingValues(
+                start = 12.dp,
+                end = 12.dp,
+                top = 12.dp + topPadding,
+                bottom = 12.dp + bottomPadding
             ),
-        contentPadding = PaddingValues(
-            start = 12.dp,
-            end = 12.dp,
-            top = 12.dp + topPadding,
-            bottom = 12.dp + bottomPadding
-        ),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        itemsIndexed(
-            albums,
-            key = { _, album -> album.folderId ?: UNFILED_ALBUM_KEY }
-        ) { index, album ->
-            val key = album.folderId ?: UNFILED_ALBUM_KEY
-            AlbumCard(
-                album = album,
-                onClick = { onOpenAlbum(album) },
-                selected = pointer && highlighted == key,
-                modifier = Modifier
-                    .pointerSelection(
-                        enabled = pointer,
-                        onClick = { highlighted = key },
-                        onOpen = {
-                            highlighted = null
-                            onOpenAlbum(album)
-                        },
-                        onDrag = {},
-                        onContextMenu = { at ->
-                            if (album.folderId != null) {
-                                highlighted = key
-                                onAlbumMenu(album, at)
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            itemsIndexed(
+                albums,
+                key = { _, album -> album.folderId ?: UNFILED_ALBUM_KEY }
+            ) { index, album ->
+                val key = album.folderId ?: UNFILED_ALBUM_KEY
+                AlbumCard(
+                    album = album,
+                    onClick = { onOpenAlbum(album) },
+                    selected = pointer && highlighted == key,
+                    modifier = Modifier
+                        .pointerSelection(
+                            enabled = pointer,
+                            onClick = { highlighted = key },
+                            onOpen = {
+                                highlighted = null
+                                onOpenAlbum(album)
+                            },
+                            onDrag = {},
+                            onContextMenu = { at ->
+                                if (album.folderId != null) {
+                                    highlighted = key
+                                    onAlbumMenu(album, at)
+                                }
                             }
-                        }
-                    )
-                    .keyboardCollectionItem(keyboard, index)
-                    .animateItem()
-            )
+                        )
+                        .keyboardCollectionItem(keyboard, index)
+                        .animateItem()
+                )
+            }
         }
+        VerticalScrollbar(gridState, PaddingValues(top = topPadding, bottom = bottomPadding))
     }
 }
 

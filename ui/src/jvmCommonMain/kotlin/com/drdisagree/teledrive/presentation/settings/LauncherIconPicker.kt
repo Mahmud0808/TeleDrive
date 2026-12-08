@@ -30,6 +30,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.domain.model.LauncherIcon
+import com.drdisagree.teledrive.presentation.components.HorizontalScrollbar
 import com.drdisagree.teledrive.presentation.components.horizontalFadingEdges
 import com.drdisagree.teledrive.presentation.components.wheelToHorizontalScroll
 import com.drdisagree.teledrive.presentation.platform.LauncherIconOptions
@@ -53,24 +54,27 @@ fun LauncherIconPicker(
             modifier = Modifier.padding(horizontal = 16.dp)
         )
         Spacer(Modifier.height(8.dp))
-        LazyRow(
-            state = listState,
-            contentPadding = PaddingValues(horizontal = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalFadingEdges(listState)
-                .wheelToHorizontalScroll(listState)
-        ) {
-            items(options.icons, key = { it.name }) { icon ->
-                LauncherIconTile(
-                    options = options,
-                    icon = icon,
-                    label = labels[icon].orEmpty(),
-                    selected = icon == selected,
-                    onClick = { onSelect(icon) }
-                )
+        Column {
+            LazyRow(
+                state = listState,
+                contentPadding = PaddingValues(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalFadingEdges(listState)
+                    .wheelToHorizontalScroll(listState)
+            ) {
+                items(options.icons, key = { it.name }) { icon ->
+                    LauncherIconTile(
+                        options = options,
+                        icon = icon,
+                        label = labels[icon].orEmpty(),
+                        selected = icon == selected,
+                        onClick = { onSelect(icon) }
+                    )
+                }
             }
+            HorizontalScrollbar(listState)
         }
     }
 }

@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
@@ -73,33 +75,36 @@ fun SettingsScreen(
             )
         }
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(scrollState)
-        ) {
-            Spacer(Modifier.height(padding.calculateTopPadding() + 8.dp))
-            val capabilities = LocalPlatformCapabilities.current
-            val hiddenSections = buildSet {
-                if (!capabilities.supportsAutoBackup) add(SettingsSectionType.BACKUP)
-                if (!capabilities.requiresPermissions) add(SettingsSectionType.PERMISSIONS)
-            }
-            SECTION_GROUPS
-                .map { group -> group.filterNot { it in hiddenSections } }
-                .filter { it.isNotEmpty() }
-                .forEachIndexed { index, group ->
-                    if (index > 0) Spacer(Modifier.height(GROUP_GAP))
-                    SettingsGroup {
-                        group.forEach { section ->
-                            add { SectionRow(section = section, onClick = { onOpenSection(section) }) }
+        Box {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(scrollState)
+            ) {
+                Spacer(Modifier.height(padding.calculateTopPadding() + 8.dp))
+                val capabilities = LocalPlatformCapabilities.current
+                val hiddenSections = buildSet {
+                    if (!capabilities.supportsAutoBackup) add(SettingsSectionType.BACKUP)
+                    if (!capabilities.requiresPermissions) add(SettingsSectionType.PERMISSIONS)
+                }
+                SECTION_GROUPS
+                    .map { group -> group.filterNot { it in hiddenSections } }
+                    .filter { it.isNotEmpty() }
+                    .forEachIndexed { index, group ->
+                        if (index > 0) Spacer(Modifier.height(GROUP_GAP))
+                        SettingsGroup {
+                            group.forEach { section ->
+                                add { SectionRow(section = section, onClick = { onOpenSection(section) }) }
+                            }
                         }
                     }
-                }
-            Spacer(
-                Modifier.height(
-                    24.dp + padding.calculateBottomPadding() + LocalBottomBarInset.current
+                Spacer(
+                    Modifier.height(
+                        24.dp + padding.calculateBottomPadding() + LocalBottomBarInset.current
+                    )
                 )
-            )
+            }
+            VerticalScrollbar(scrollState, PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()))
         }
     }
 }

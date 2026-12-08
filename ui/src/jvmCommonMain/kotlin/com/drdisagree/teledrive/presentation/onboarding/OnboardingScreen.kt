@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
@@ -115,6 +116,7 @@ import com.drdisagree.teledrive.presentation.common.resolve
 import com.drdisagree.teledrive.presentation.components.ChannelAvatar
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.QrCode
+import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.dpadExit
 import com.drdisagree.teledrive.presentation.platform.LocalPermissionRequester
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
@@ -246,123 +248,127 @@ fun OnboardingScreen(
             )
             BoxWithConstraints(modifier = Modifier.weight(1f)) {
                 val availableHeight = maxHeight
-                Column(
-                    modifier = Modifier
-                        .verticalScroll(rememberScrollState())
-                        .heightIn(min = availableHeight),
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    AnimatedContent(
-                        modifier = Modifier.fillMaxWidth(),
-                        contentAlignment = Alignment.Center,
-                        targetState = state.step,
-                        transitionSpec = {
-                            val forward = targetState.ordinal >= initialState.ordinal
-                            val spec = tween<IntOffset>(
-                                durationMillis = STEP_SLIDE_MS,
-                                easing = EmphasizedEasing
-                            )
-                            slideInHorizontally(spec) { width ->
-                                if (forward) width else -width
-                            }.togetherWith(
-                                slideOutHorizontally(spec) { width ->
-                                    if (forward) -width else width
-                                }
-                            ).using(SizeTransform(clip = true) { _, _ -> snap() })
-                        },
-                        label = stringResource(Res.string.onboarding_step)
-                    ) { step ->
-                        when (step) {
-                            OnboardingStep.WELCOME -> WelcomeStep(onContinue = viewModel::start)
-                            OnboardingStep.API_CREDENTIALS -> CredentialsStep(
-                                working = state.working,
-                                error = state.error,
-                                onSubmit = viewModel::submitCredentials
-                            )
-
-                            OnboardingStep.EMAIL_ADDRESS -> EmailAddressStep(
-                                working = state.working,
-                                error = state.error,
-                                onSubmit = viewModel::submitEmailAddress
-                            )
-
-                            OnboardingStep.EMAIL_CODE -> EmailCodeStep(
-                                working = state.working,
-                                error = state.error,
-                                emailPattern = state.codePhoneNumber,
-                                codeLength = state.codeLength,
-                                onSubmit = viewModel::submitEmailCode
-                            )
-
-                            OnboardingStep.PHONE -> if (state.qrMode) {
-                                QrStep(
+                Box {
+                    val pageScroll = rememberScrollState()
+                    Column(
+                        modifier = Modifier
+                            .verticalScroll(pageScroll)
+                            .heightIn(min = availableHeight),
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        AnimatedContent(
+                            modifier = Modifier.fillMaxWidth(),
+                            contentAlignment = Alignment.Center,
+                            targetState = state.step,
+                            transitionSpec = {
+                                val forward = targetState.ordinal >= initialState.ordinal
+                                val spec = tween<IntOffset>(
+                                    durationMillis = STEP_SLIDE_MS,
+                                    easing = EmphasizedEasing
+                                )
+                                slideInHorizontally(spec) { width ->
+                                    if (forward) width else -width
+                                }.togetherWith(
+                                    slideOutHorizontally(spec) { width ->
+                                        if (forward) -width else width
+                                    }
+                                ).using(SizeTransform(clip = true) { _, _ -> snap() })
+                            },
+                            label = stringResource(Res.string.onboarding_step)
+                        ) { step ->
+                            when (step) {
+                                OnboardingStep.WELCOME -> WelcomeStep(onContinue = viewModel::start)
+                                OnboardingStep.API_CREDENTIALS -> CredentialsStep(
                                     working = state.working,
                                     error = state.error,
-                                    link = state.qrLink,
-                                    onCancel = viewModel::cancelQrLogin
+                                    onSubmit = viewModel::submitCredentials
                                 )
-                            } else PhoneStep(
-                                countries = state.countries,
-                                selectedCountry = state.selectedCountry,
-                                countryLoadState = state.countryLoadState,
-                                onLoadCountries = viewModel::loadCountries,
-                                onSelectCountry = viewModel::selectCountry,
-                                onUseQrCode = viewModel::startQrLogin,
-                                onOpenProxy = onOpenProxy,
-                                working = state.working,
-                                error = state.error,
-                                registrationRequired = state.registrationRequired,
-                                onSubmit = viewModel::submitPhone
-                            )
 
-                            OnboardingStep.CODE -> CodeStep(
-                                working = state.working,
-                                error = state.error,
-                                phoneNumber = state.codePhoneNumber,
-                                channel = state.codeChannel,
-                                codeLength = state.codeLength,
-                                onSubmit = viewModel::submitCode,
-                                onResend = viewModel::resendCode
-                            )
+                                OnboardingStep.EMAIL_ADDRESS -> EmailAddressStep(
+                                    working = state.working,
+                                    error = state.error,
+                                    onSubmit = viewModel::submitEmailAddress
+                                )
 
-                            OnboardingStep.PASSWORD -> PasswordStep(
-                                working = state.working,
-                                error = state.error,
-                                hint = state.passwordHint,
-                                onSubmit = viewModel::submitPassword
-                            )
+                                OnboardingStep.EMAIL_CODE -> EmailCodeStep(
+                                    working = state.working,
+                                    error = state.error,
+                                    emailPattern = state.codePhoneNumber,
+                                    codeLength = state.codeLength,
+                                    onSubmit = viewModel::submitEmailCode
+                                )
 
-                            OnboardingStep.PERMISSIONS -> PermissionsStep(
-                                working = state.working,
-                                onResolved = viewModel::onPermissionsResolved
-                            )
+                                OnboardingStep.PHONE -> if (state.qrMode) {
+                                    QrStep(
+                                        working = state.working,
+                                        error = state.error,
+                                        link = state.qrLink,
+                                        onCancel = viewModel::cancelQrLogin
+                                    )
+                                } else PhoneStep(
+                                    countries = state.countries,
+                                    selectedCountry = state.selectedCountry,
+                                    countryLoadState = state.countryLoadState,
+                                    onLoadCountries = viewModel::loadCountries,
+                                    onSelectCountry = viewModel::selectCountry,
+                                    onUseQrCode = viewModel::startQrLogin,
+                                    onOpenProxy = onOpenProxy,
+                                    working = state.working,
+                                    error = state.error,
+                                    registrationRequired = state.registrationRequired,
+                                    onSubmit = viewModel::submitPhone
+                                )
 
-                            OnboardingStep.CHANNEL_SELECT -> ChannelSelectStep(
-                                channels = state.channels,
-                                selectedChatId = state.selectedChatId,
-                                justCreated = state.channelCreated,
-                                working = state.working,
-                                error = state.error,
-                                onSelect = viewModel::selectChannel,
-                                onRetry = viewModel::retryDriveSetup,
-                                onContinue = viewModel::confirmChannel
-                            )
+                                OnboardingStep.CODE -> CodeStep(
+                                    working = state.working,
+                                    error = state.error,
+                                    phoneNumber = state.codePhoneNumber,
+                                    channel = state.codeChannel,
+                                    codeLength = state.codeLength,
+                                    onSubmit = viewModel::submitCode,
+                                    onResend = viewModel::resendCode
+                                )
 
-                            OnboardingStep.BACKUP_SETUP -> BackupSetupStep(
-                                state = state,
-                                onDcim = viewModel::setBackupDcim,
-                                onPictures = viewModel::setBackupPictures,
-                                onMovies = viewModel::setBackupMovies,
-                                onAutoBackup = viewModel::setAutoBackup,
-                                onWifiOnly = viewModel::setWifiOnly,
-                                onFinish = viewModel::finishSetup,
-                                finishing = state.finishing
-                            )
+                                OnboardingStep.PASSWORD -> PasswordStep(
+                                    working = state.working,
+                                    error = state.error,
+                                    hint = state.passwordHint,
+                                    onSubmit = viewModel::submitPassword
+                                )
 
-                            OnboardingStep.DONE -> Unit
+                                OnboardingStep.PERMISSIONS -> PermissionsStep(
+                                    working = state.working,
+                                    onResolved = viewModel::onPermissionsResolved
+                                )
+
+                                OnboardingStep.CHANNEL_SELECT -> ChannelSelectStep(
+                                    channels = state.channels,
+                                    selectedChatId = state.selectedChatId,
+                                    justCreated = state.channelCreated,
+                                    working = state.working,
+                                    error = state.error,
+                                    onSelect = viewModel::selectChannel,
+                                    onRetry = viewModel::retryDriveSetup,
+                                    onContinue = viewModel::confirmChannel
+                                )
+
+                                OnboardingStep.BACKUP_SETUP -> BackupSetupStep(
+                                    state = state,
+                                    onDcim = viewModel::setBackupDcim,
+                                    onPictures = viewModel::setBackupPictures,
+                                    onMovies = viewModel::setBackupMovies,
+                                    onAutoBackup = viewModel::setAutoBackup,
+                                    onWifiOnly = viewModel::setWifiOnly,
+                                    onFinish = viewModel::finishSetup,
+                                    finishing = state.finishing
+                                )
+
+                                OnboardingStep.DONE -> Unit
+                            }
                         }
+                        Spacer(Modifier.height(32.dp + padding.calculateBottomPadding()))
                     }
-                    Spacer(Modifier.height(32.dp + padding.calculateBottomPadding()))
+                    VerticalScrollbar(pageScroll)
                 }
             }
         }
@@ -1116,33 +1122,37 @@ private fun CountryPickerSheet(
                         modifier = Modifier.padding(vertical = 24.dp)
                     )
                 }
-                LazyColumn(modifier = Modifier.fillMaxWidth()) {
-                    items(matches, key = { "${it.isoCode}_${it.callingCode}" }) { country ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(MaterialTheme.shapes.large)
-                                .clickable(role = Role.Button) { onSelect(country) }
-                                .padding(horizontal = 8.dp, vertical = 14.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(text = country.flag, style = MaterialTheme.typography.titleMedium)
-                            Spacer(Modifier.width(14.dp))
-                            Text(
-                                text = country.name,
-                                style = MaterialTheme.typography.bodyLarge,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Spacer(Modifier.width(12.dp))
-                            Text(
-                                text = "+${country.callingCode}",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                Box {
+                    val countryListState = rememberLazyListState()
+                    LazyColumn(state = countryListState, modifier = Modifier.fillMaxWidth()) {
+                        items(matches, key = { "${it.isoCode}_${it.callingCode}" }) { country ->
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(MaterialTheme.shapes.large)
+                                    .clickable(role = Role.Button) { onSelect(country) }
+                                    .padding(horizontal = 8.dp, vertical = 14.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(text = country.flag, style = MaterialTheme.typography.titleMedium)
+                                Spacer(Modifier.width(14.dp))
+                                Text(
+                                    text = country.name,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Spacer(Modifier.width(12.dp))
+                                Text(
+                                    text = "+${country.callingCode}",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
+                    VerticalScrollbar(countryListState)
                 }
             }
         }

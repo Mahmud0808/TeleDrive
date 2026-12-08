@@ -5,7 +5,9 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -61,6 +63,7 @@ import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
@@ -264,50 +267,53 @@ fun TransfersScreen(
         val actionsFocusable: (TransferTask) -> Boolean = { transfer ->
             keyboard.current == rows.indexOf(transfer)
         }
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .keyboardCollection(keyboard, rows.count { it != null }, shortcuts),
-            contentPadding = padding.add(horizontal = 16.dp, top = 16.dp, bottom = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            section("active", activeTitle, state.active, state.activeTotal) { transfer ->
-                TransferRow(
-                    transfer = transfer,
-                    primaryIcon = Icons.Filled.Pause,
-                    primaryLabel = stringResource(Res.string.common_pause),
-                    onPrimary = { viewModel.pause(transfer.id) },
-                    onCancel = { viewModel.cancel(transfer.id) },
-                    actionsFocusable = actionsFocusable(transfer),
-                    modifier = itemModifier(transfer)
-                )
+        Box {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .keyboardCollection(keyboard, rows.count { it != null }, shortcuts),
+                contentPadding = padding.add(horizontal = 16.dp, top = 16.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                section("active", activeTitle, state.active, state.activeTotal) { transfer ->
+                    TransferRow(
+                        transfer = transfer,
+                        primaryIcon = Icons.Filled.Pause,
+                        primaryLabel = stringResource(Res.string.common_pause),
+                        onPrimary = { viewModel.pause(transfer.id) },
+                        onCancel = { viewModel.cancel(transfer.id) },
+                        actionsFocusable = actionsFocusable(transfer),
+                        modifier = itemModifier(transfer)
+                    )
+                }
+                section("paused", pausedTitle, state.paused, state.pausedTotal) { transfer ->
+                    TransferRow(
+                        transfer = transfer,
+                        primaryIcon = Icons.Filled.PlayArrow,
+                        primaryLabel = stringResource(Res.string.common_resume),
+                        onPrimary = { viewModel.resume(transfer.id) },
+                        onCancel = { viewModel.cancel(transfer.id) },
+                        actionsFocusable = actionsFocusable(transfer),
+                        modifier = itemModifier(transfer)
+                    )
+                }
+                section("failed", failedTitle, state.failed, state.failedTotal) { transfer ->
+                    TransferRow(
+                        transfer = transfer,
+                        primaryIcon = Icons.Filled.Refresh,
+                        primaryLabel = stringResource(Res.string.common_retry),
+                        onPrimary = { viewModel.retry(transfer.id) },
+                        onCancel = { viewModel.cancel(transfer.id) },
+                        actionsFocusable = actionsFocusable(transfer),
+                        modifier = itemModifier(transfer)
+                    )
+                }
+                section("finished", finishedTitle, state.completed, state.completedTotal) { transfer ->
+                    TransferRow(transfer = transfer, modifier = itemModifier(transfer))
+                }
             }
-            section("paused", pausedTitle, state.paused, state.pausedTotal) { transfer ->
-                TransferRow(
-                    transfer = transfer,
-                    primaryIcon = Icons.Filled.PlayArrow,
-                    primaryLabel = stringResource(Res.string.common_resume),
-                    onPrimary = { viewModel.resume(transfer.id) },
-                    onCancel = { viewModel.cancel(transfer.id) },
-                    actionsFocusable = actionsFocusable(transfer),
-                    modifier = itemModifier(transfer)
-                )
-            }
-            section("failed", failedTitle, state.failed, state.failedTotal) { transfer ->
-                TransferRow(
-                    transfer = transfer,
-                    primaryIcon = Icons.Filled.Refresh,
-                    primaryLabel = stringResource(Res.string.common_retry),
-                    onPrimary = { viewModel.retry(transfer.id) },
-                    onCancel = { viewModel.cancel(transfer.id) },
-                    actionsFocusable = actionsFocusable(transfer),
-                    modifier = itemModifier(transfer)
-                )
-            }
-            section("finished", finishedTitle, state.completed, state.completedTotal) { transfer ->
-                TransferRow(transfer = transfer, modifier = itemModifier(transfer))
-            }
+            VerticalScrollbar(listState, PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()))
         }
     }
 }

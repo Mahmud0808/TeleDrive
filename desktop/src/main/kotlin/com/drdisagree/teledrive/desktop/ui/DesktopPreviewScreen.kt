@@ -12,6 +12,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -108,6 +110,7 @@ import com.drdisagree.teledrive.presentation.components.ErrorState
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.components.RenameDialog
+import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.platform.LocalFileRevealer
 import com.drdisagree.teledrive.presentation.platform.LocalUrlOpener
 import com.drdisagree.teledrive.presentation.preview.PreviewContent
@@ -666,73 +669,82 @@ private fun PreviewPane(
                 )
             }
 
-            is PreviewContent.PlainText -> Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(24.dp)
-            ) {
-                if (MimeTypes.isMarkdown(file.mimeType)) {
-                    MarkdownText(
-                        text = current.text,
-                        onOpenUrl = { url -> urlOpener.open(url) }
-                    )
-                } else {
-                    LinkedText(
-                        text = current.text,
-                        style = MaterialTheme.typography.bodySmall
-                            .copy(fontFamily = FontFamily.Monospace)
-                            .copy(color = MaterialTheme.colorScheme.onSurface),
-                        linkColor = MaterialTheme.colorScheme.primary,
-                        onOpenUrl = { url -> urlOpener.open(url) }
-                    )
+            is PreviewContent.PlainText -> Box {
+                val textScroll = rememberScrollState()
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(textScroll)
+                        .padding(24.dp)
+                ) {
+                    if (MimeTypes.isMarkdown(file.mimeType)) {
+                        MarkdownText(
+                            text = current.text,
+                            onOpenUrl = { url -> urlOpener.open(url) }
+                        )
+                    } else {
+                        LinkedText(
+                            text = current.text,
+                            style = MaterialTheme.typography.bodySmall
+                                .copy(fontFamily = FontFamily.Monospace)
+                                .copy(color = MaterialTheme.colorScheme.onSurface),
+                            linkColor = MaterialTheme.colorScheme.primary,
+                            onOpenUrl = { url -> urlOpener.open(url) }
+                        )
+                    }
+                    if (current.truncated) {
+                        Text(
+                            text = stringResource(Res.string.preview_truncated_download_view),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
-                if (current.truncated) {
-                    Text(
-                        text = stringResource(Res.string.preview_truncated_download_view),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                VerticalScrollbar(textScroll)
             }
 
-            is PreviewContent.Archive -> LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)
-            ) {
-                items(current.entries) { entry ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = if (entry.isDirectory) {
-                                Icons.Filled.Folder
-                            } else {
-                                Icons.AutoMirrored.Filled.InsertDriveFile
-                            },
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Text(
-                            text = entry.name,
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        if (!entry.isDirectory) {
-                            Text(
-                                text = Formatters.bytes(entry.sizeBytes),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+            is PreviewContent.Archive -> Box {
+                val archiveListState = rememberLazyListState()
+                LazyColumn(
+                    state = archiveListState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)
+                ) {
+                    items(current.entries) { entry ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = if (entry.isDirectory) {
+                                    Icons.Filled.Folder
+                                } else {
+                                    Icons.AutoMirrored.Filled.InsertDriveFile
+                                },
+                                contentDescription = null,
+                                modifier = Modifier.size(20.dp),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                            Text(
+                                text = entry.name,
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            if (!entry.isDirectory) {
+                                Text(
+                                    text = Formatters.bytes(entry.sizeBytes),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
                 }
+                VerticalScrollbar(archiveListState)
             }
 
             is PreviewContent.RequiresDownload -> DownloadState(

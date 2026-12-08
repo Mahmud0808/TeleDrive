@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -99,6 +100,7 @@ import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.dpadExit
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -216,66 +218,69 @@ fun ProxyScreen(
             onDelete = { index -> state.proxies.getOrNull(index - proxyStart)?.let { pendingDelete = it } },
             onBack = onBack
         )
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .keyboardCollection(keyboard, state.proxies.size, shortcuts),
-            contentPadding = padding.add(top = 8.dp, bottom = 96.dp)
-        ) {
-            item(key = ROUTING_CARD_KEY) {
-                RoutingCard(
-                    enabled = state.enabled,
-                    hasProxies = state.proxies.isNotEmpty(),
-                    onChange = viewModel::setEnabled,
-                    modifier = Modifier.animateItem()
-                )
-            }
-            if (state.loading) {
-                return@LazyColumn
-            }
-            if (state.proxies.isEmpty()) {
-                item(key = EMPTY_STATE_KEY) {
-                    EmptyState(
-                        icon = Icons.Outlined.VpnKey,
-                        title = stringResource(Res.string.proxy_none_saved),
-                        description = stringResource(Res.string.proxy_none_saved_summary),
-                        modifier = Modifier
-                            .animateItem()
-                            .padding(top = 24.dp)
+        Box {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .keyboardCollection(keyboard, state.proxies.size, shortcuts),
+                contentPadding = padding.add(top = 8.dp, bottom = 96.dp)
+            ) {
+                item(key = ROUTING_CARD_KEY) {
+                    RoutingCard(
+                        enabled = state.enabled,
+                        hasProxies = state.proxies.isNotEmpty(),
+                        onChange = viewModel::setEnabled,
+                        modifier = Modifier.animateItem()
                     )
                 }
-            } else {
-                item(key = LIST_HEADER_KEY) {
-                    Text(
-                        text = stringResource(Res.string.proxy_saved),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier
-                            .animateItem()
-                            .padding(start = 24.dp, top = 24.dp, bottom = 8.dp)
-                            .semantics { heading() }
-                    )
+                if (state.loading) {
+                    return@LazyColumn
                 }
-                itemsIndexed(state.proxies, key = { _, it -> it.id }) { index, proxy ->
-                    ProxyCard(
-                        proxy = proxy,
-                        routing = state.enabled,
-                        reachability = state.reachability[proxy.id],
-                        actionsFocusable = keyboard.current == proxyStart + index,
-                        modifier = Modifier
-                            .keyboardCollectionItem(keyboard, proxyStart + index, index)
-                            .animateItem(),
-                        onSelect = { viewModel.select(proxy.id) },
-                        onTest = { viewModel.test(proxy) },
-                        onEdit = {
-                            editing = proxy
-                            editorOpen = true
-                        },
-                        onDelete = { pendingDelete = proxy }
-                    )
+                if (state.proxies.isEmpty()) {
+                    item(key = EMPTY_STATE_KEY) {
+                        EmptyState(
+                            icon = Icons.Outlined.VpnKey,
+                            title = stringResource(Res.string.proxy_none_saved),
+                            description = stringResource(Res.string.proxy_none_saved_summary),
+                            modifier = Modifier
+                                .animateItem()
+                                .padding(top = 24.dp)
+                        )
+                    }
+                } else {
+                    item(key = LIST_HEADER_KEY) {
+                        Text(
+                            text = stringResource(Res.string.proxy_saved),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier
+                                .animateItem()
+                                .padding(start = 24.dp, top = 24.dp, bottom = 8.dp)
+                                .semantics { heading() }
+                        )
+                    }
+                    itemsIndexed(state.proxies, key = { _, it -> it.id }) { index, proxy ->
+                        ProxyCard(
+                            proxy = proxy,
+                            routing = state.enabled,
+                            reachability = state.reachability[proxy.id],
+                            actionsFocusable = keyboard.current == proxyStart + index,
+                            modifier = Modifier
+                                .keyboardCollectionItem(keyboard, proxyStart + index, index)
+                                .animateItem(),
+                            onSelect = { viewModel.select(proxy.id) },
+                            onTest = { viewModel.test(proxy) },
+                            onEdit = {
+                                editing = proxy
+                                editorOpen = true
+                            },
+                            onDelete = { pendingDelete = proxy }
+                        )
+                    }
                 }
             }
+            VerticalScrollbar(listState, PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()))
         }
     }
 
@@ -584,142 +589,146 @@ private fun ProxyEditorSheet(
         contentWindowInsets = { SheetTopInset }
     ) {
         FocusRingHost {
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 24.dp)
-                    .padding(bottom = sheetBottomPadding() + 24.dp)
-            ) {
-                Text(
-                    text = stringResource(
-                        if (original == null) Res.string.proxy_add else Res.string.proxy_edit
-                    ),
-                    style = MaterialTheme.typography.headlineSmallEmphasized
-                )
-                Spacer(Modifier.height(20.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(
-                        ButtonGroupDefaults.ConnectedSpaceBetween
-                    )
+            Box {
+                val addScroll = rememberScrollState()
+                Column(
+                    modifier = Modifier
+                        .verticalScroll(addScroll)
+                        .padding(horizontal = 24.dp)
+                        .padding(bottom = sheetBottomPadding() + 24.dp)
                 ) {
-                    val types = TelegramProxyType.entries
-                    types.forEachIndexed { index, option ->
-                        ToggleButton(
-                            checked = type == option,
-                            onCheckedChange = { type = option },
-                            shapes = when (index) {
-                                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                                types.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                            },
-                            colors = ToggleButtonDefaults.toggleButtonColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
-                            ),
-                            contentPadding = ButtonDefaults.ContentPadding,
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Text(typeLabel(option), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        text = stringResource(
+                            if (original == null) Res.string.proxy_add else Res.string.proxy_edit
+                        ),
+                        style = MaterialTheme.typography.headlineSmallEmphasized
+                    )
+                    Spacer(Modifier.height(20.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(
+                            ButtonGroupDefaults.ConnectedSpaceBetween
+                        )
+                    ) {
+                        val types = TelegramProxyType.entries
+                        types.forEachIndexed { index, option ->
+                            ToggleButton(
+                                checked = type == option,
+                                onCheckedChange = { type = option },
+                                shapes = when (index) {
+                                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                    types.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                                },
+                                colors = ToggleButtonDefaults.toggleButtonColors(
+                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
+                                ),
+                                contentPadding = ButtonDefaults.ContentPadding,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(typeLabel(option), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
                         }
                     }
-                }
-                Spacer(Modifier.height(16.dp))
-                OutlinedTextField(
-                    value = label,
-                    onValueChange = { label = it },
-                    label = { Text(stringResource(Res.string.proxy_name_optional)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().dpadExit()
-                )
-                Spacer(Modifier.height(12.dp))
-                Row(modifier = Modifier.fillMaxWidth()) {
+                    Spacer(Modifier.height(16.dp))
                     OutlinedTextField(
-                        value = host,
-                        onValueChange = { host = it.trim() },
-                        label = { Text(stringResource(Res.string.proxy_host)) },
+                        value = label,
+                        onValueChange = { label = it },
+                        label = { Text(stringResource(Res.string.proxy_name_optional)) },
                         singleLine = true,
-                        modifier = Modifier.weight(2f).dpadExit()
+                        modifier = Modifier.fillMaxWidth().dpadExit()
                     )
-                    Spacer(Modifier.width(12.dp))
-                    OutlinedTextField(
-                        value = port,
-                        onValueChange = { value -> port = value.filter { it.isDigit() } },
-                        label = { Text(stringResource(Res.string.proxy_port)) },
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        modifier = Modifier.weight(1f).dpadExit()
-                    )
-                }
-                Spacer(Modifier.height(12.dp))
-                AnimatedContent(
-                    targetState = type == TelegramProxyType.MTPROTO,
-                    label = CREDENTIALS_LABEL
-                ) { mtproto ->
-                    Column {
-                        if (mtproto) {
-                            OutlinedTextField(
-                                value = secret,
-                                onValueChange = { secret = it.trim() },
-                                label = { Text(stringResource(Res.string.proxy_secret)) },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth().dpadExit()
-                            )
-                        } else {
-                            OutlinedTextField(
-                                value = username,
-                                onValueChange = { username = it },
-                                label = { Text(stringResource(Res.string.proxy_username_optional)) },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth().dpadExit()
-                            )
-                            Spacer(Modifier.height(12.dp))
-                            OutlinedTextField(
-                                value = password,
-                                onValueChange = { password = it },
-                                label = { Text(stringResource(Res.string.proxy_password_optional)) },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth().dpadExit()
-                            )
-                        }
+                    Spacer(Modifier.height(12.dp))
+                    Row(modifier = Modifier.fillMaxWidth()) {
+                        OutlinedTextField(
+                            value = host,
+                            onValueChange = { host = it.trim() },
+                            label = { Text(stringResource(Res.string.proxy_host)) },
+                            singleLine = true,
+                            modifier = Modifier.weight(2f).dpadExit()
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        OutlinedTextField(
+                            value = port,
+                            onValueChange = { value -> port = value.filter { it.isDigit() } },
+                            label = { Text(stringResource(Res.string.proxy_port)) },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            modifier = Modifier.weight(1f).dpadExit()
+                        )
                     }
-                }
-                Spacer(Modifier.height(24.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    OutlinedButton(
-                        onClick = onDismiss,
-                        shapes = ButtonDefaults.shapes(),
-                        modifier = Modifier.weight(1f)
-                    ) { Text(stringResource(Res.string.common_cancel)) }
-                    Button(
-                        onClick = {
-                            onSave(
-                                ProxyServer(
-                                    id = original?.id ?: UUID.randomUUID().toString(),
-                                    label = label.trim().ifBlank { host.trim() },
-                                    type = type,
-                                    host = host.trim(),
-                                    port = portNumber ?: return@Button,
-                                    username = username.takeIf {
-                                        type != TelegramProxyType.MTPROTO && it.isNotBlank()
-                                    },
-                                    password = password.takeIf {
-                                        type != TelegramProxyType.MTPROTO && it.isNotBlank()
-                                    },
-                                    secret = secret.takeIf {
-                                        type == TelegramProxyType.MTPROTO && it.isNotBlank()
-                                    },
-                                    isActive = original?.isActive == true
+                    Spacer(Modifier.height(12.dp))
+                    AnimatedContent(
+                        targetState = type == TelegramProxyType.MTPROTO,
+                        label = CREDENTIALS_LABEL
+                    ) { mtproto ->
+                        Column {
+                            if (mtproto) {
+                                OutlinedTextField(
+                                    value = secret,
+                                    onValueChange = { secret = it.trim() },
+                                    label = { Text(stringResource(Res.string.proxy_secret)) },
+                                    singleLine = true,
+                                    modifier = Modifier.fillMaxWidth().dpadExit()
                                 )
-                            )
-                        },
-                        shapes = ButtonDefaults.shapes(),
-                        enabled = valid,
-                        modifier = Modifier.weight(1f)
-                    ) { Text(stringResource(Res.string.common_save)) }
+                            } else {
+                                OutlinedTextField(
+                                    value = username,
+                                    onValueChange = { username = it },
+                                    label = { Text(stringResource(Res.string.proxy_username_optional)) },
+                                    singleLine = true,
+                                    modifier = Modifier.fillMaxWidth().dpadExit()
+                                )
+                                Spacer(Modifier.height(12.dp))
+                                OutlinedTextField(
+                                    value = password,
+                                    onValueChange = { password = it },
+                                    label = { Text(stringResource(Res.string.proxy_password_optional)) },
+                                    singleLine = true,
+                                    modifier = Modifier.fillMaxWidth().dpadExit()
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(24.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = onDismiss,
+                            shapes = ButtonDefaults.shapes(),
+                            modifier = Modifier.weight(1f)
+                        ) { Text(stringResource(Res.string.common_cancel)) }
+                        Button(
+                            onClick = {
+                                onSave(
+                                    ProxyServer(
+                                        id = original?.id ?: UUID.randomUUID().toString(),
+                                        label = label.trim().ifBlank { host.trim() },
+                                        type = type,
+                                        host = host.trim(),
+                                        port = portNumber ?: return@Button,
+                                        username = username.takeIf {
+                                            type != TelegramProxyType.MTPROTO && it.isNotBlank()
+                                        },
+                                        password = password.takeIf {
+                                            type != TelegramProxyType.MTPROTO && it.isNotBlank()
+                                        },
+                                        secret = secret.takeIf {
+                                            type == TelegramProxyType.MTPROTO && it.isNotBlank()
+                                        },
+                                        isActive = original?.isActive == true
+                                    )
+                                )
+                            },
+                            shapes = ButtonDefaults.shapes(),
+                            enabled = valid,
+                            modifier = Modifier.weight(1f)
+                        ) { Text(stringResource(Res.string.common_save)) }
+                    }
                 }
+                VerticalScrollbar(addScroll)
             }
         }
     }
@@ -736,47 +745,51 @@ private fun ImportLinkSheet(onImport: (String) -> Unit, onDismiss: () -> Unit) {
         contentWindowInsets = { SheetTopInset }
     ) {
         FocusRingHost {
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 24.dp)
-                    .padding(bottom = sheetBottomPadding() + 24.dp)
-            ) {
-                Text(
-                    text = stringResource(Res.string.proxy_paste_link),
-                    style = MaterialTheme.typography.headlineSmallEmphasized
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = stringResource(Res.string.proxy_paste_link_summary),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(20.dp))
-                OutlinedTextField(
-                    value = link,
-                    onValueChange = { link = it },
-                    label = { Text(stringResource(Res.string.proxy_link)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().dpadExit()
-                )
-                Spacer(Modifier.height(24.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+            Box {
+                val editScroll = rememberScrollState()
+                Column(
+                    modifier = Modifier
+                        .verticalScroll(editScroll)
+                        .padding(horizontal = 24.dp)
+                        .padding(bottom = sheetBottomPadding() + 24.dp)
                 ) {
-                    OutlinedButton(
-                        onClick = onDismiss,
-                        shapes = ButtonDefaults.shapes(),
-                        modifier = Modifier.weight(1f)
-                    ) { Text(stringResource(Res.string.common_cancel)) }
-                    Button(
-                        onClick = { onImport(link) },
-                        shapes = ButtonDefaults.shapes(),
-                        enabled = link.isNotBlank(),
-                        modifier = Modifier.weight(1f)
-                    ) { Text(stringResource(Res.string.proxy_import)) }
+                    Text(
+                        text = stringResource(Res.string.proxy_paste_link),
+                        style = MaterialTheme.typography.headlineSmallEmphasized
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = stringResource(Res.string.proxy_paste_link_summary),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(20.dp))
+                    OutlinedTextField(
+                        value = link,
+                        onValueChange = { link = it },
+                        label = { Text(stringResource(Res.string.proxy_link)) },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().dpadExit()
+                    )
+                    Spacer(Modifier.height(24.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = onDismiss,
+                            shapes = ButtonDefaults.shapes(),
+                            modifier = Modifier.weight(1f)
+                        ) { Text(stringResource(Res.string.common_cancel)) }
+                        Button(
+                            onClick = { onImport(link) },
+                            shapes = ButtonDefaults.shapes(),
+                            enabled = link.isNotBlank(),
+                            modifier = Modifier.weight(1f)
+                        ) { Text(stringResource(Res.string.proxy_import)) }
+                    }
                 }
+                VerticalScrollbar(editScroll)
             }
         }
     }

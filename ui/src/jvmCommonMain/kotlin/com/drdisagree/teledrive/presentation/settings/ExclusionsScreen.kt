@@ -5,7 +5,9 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -61,6 +63,8 @@ import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.HorizontalScrollbar
+import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.dpadExit
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -174,54 +178,57 @@ fun ExclusionsScreen(
             onDelete = { index -> exclusions.getOrNull(index)?.let { exclusionToRemove = it } },
             onBack = onBack
         )
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .keyboardCollection(keyboard, exclusions.size, shortcuts),
-            contentPadding = padding.add(top = 8.dp, bottom = 96.dp)
-        ) {
-            itemsIndexed(exclusions, key = { _, it -> it.id }) { index, exclusion ->
-                val interactionSource = remember { MutableInteractionSource() }
-                val actions = Modifier.focusProperties { canFocus = keyboard.current == index }
-                Row(
-                    modifier = Modifier
-                        .keyboardCollectionItem(keyboard, index)
-                        .animateItem()
-                        .fillMaxWidth()
-                        .semantics(mergeDescendants = true) {}
-                        .indication(interactionSource, ripple())
-                        .focusable(interactionSource = interactionSource)
-                        .padding(horizontal = 16.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = displayValue(exclusion),
-                            style = MaterialTheme.typography.bodyLarge,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+        Box {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .keyboardCollection(keyboard, exclusions.size, shortcuts),
+                contentPadding = padding.add(top = 8.dp, bottom = 96.dp)
+            ) {
+                itemsIndexed(exclusions, key = { _, it -> it.id }) { index, exclusion ->
+                    val interactionSource = remember { MutableInteractionSource() }
+                    val actions = Modifier.focusProperties { canFocus = keyboard.current == index }
+                    Row(
+                        modifier = Modifier
+                            .keyboardCollectionItem(keyboard, index)
+                            .animateItem()
+                            .fillMaxWidth()
+                            .semantics(mergeDescendants = true) {}
+                            .indication(interactionSource, ripple())
+                            .focusable(interactionSource = interactionSource)
+                            .padding(horizontal = 16.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = displayValue(exclusion),
+                                style = MaterialTheme.typography.bodyLarge,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = labelFor(exclusion.type),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        val exclusionLabel = displayValue(exclusion)
+                        Switch(
+                            checked = exclusion.enabled,
+                            onCheckedChange = { viewModel.setEnabled(exclusion.id, it) },
+                            modifier = actions.semantics { contentDescription = exclusionLabel }
                         )
-                        Text(
-                            text = labelFor(exclusion.type),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    val exclusionLabel = displayValue(exclusion)
-                    Switch(
-                        checked = exclusion.enabled,
-                        onCheckedChange = { viewModel.setEnabled(exclusion.id, it) },
-                        modifier = actions.semantics { contentDescription = exclusionLabel }
-                    )
-                    IconButton(onClick = { exclusionToRemove = exclusion }, modifier = actions) {
-                        Icon(
-                            Icons.Filled.Delete,
-                            contentDescription = stringResource(Res.string.settings_remove)
-                        )
+                        IconButton(onClick = { exclusionToRemove = exclusion }, modifier = actions) {
+                            Icon(
+                                Icons.Filled.Delete,
+                                contentDescription = stringResource(Res.string.settings_remove)
+                            )
+                        }
                     }
                 }
             }
+            VerticalScrollbar(listState, PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()))
         }
     }
 
@@ -258,31 +265,35 @@ private fun AddExclusionDialog(
         text = {
             FocusRingHost {
                 Column {
-                    Row(
-                        modifier = Modifier.horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        listOf(
-                            ExclusionType.FOLDER_PATH,
-                            ExclusionType.FILE_PATH,
-                            ExclusionType.HIDDEN,
-                            ExclusionType.EXTENSION,
-                            ExclusionType.MIME_TYPE,
-                            ExclusionType.PATH_PATTERN,
-                            ExclusionType.MAX_SIZE
-                        ).forEach { option ->
-                            FilterChip(
-                                selected = type == option,
-                                onClick = {
-                                    if (type != option) {
-                                        value = ""
-                                        pickerError = false
-                                    }
-                                    type = option
-                                },
-                                label = { Text(labelFor(option)) }
-                            )
+                    Column {
+                        val chipsScroll = rememberScrollState()
+                        Row(
+                            modifier = Modifier.horizontalScroll(chipsScroll),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            listOf(
+                                ExclusionType.FOLDER_PATH,
+                                ExclusionType.FILE_PATH,
+                                ExclusionType.HIDDEN,
+                                ExclusionType.EXTENSION,
+                                ExclusionType.MIME_TYPE,
+                                ExclusionType.PATH_PATTERN,
+                                ExclusionType.MAX_SIZE
+                            ).forEach { option ->
+                                FilterChip(
+                                    selected = type == option,
+                                    onClick = {
+                                        if (type != option) {
+                                            value = ""
+                                            pickerError = false
+                                        }
+                                        type = option
+                                    },
+                                    label = { Text(labelFor(option)) }
+                                )
+                            }
                         }
+                        HorizontalScrollbar(chipsScroll)
                     }
                     if (type == ExclusionType.HIDDEN) {
                         Text(

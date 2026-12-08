@@ -2,6 +2,7 @@ package com.drdisagree.teledrive.presentation.note
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -67,6 +68,7 @@ import com.drdisagree.teledrive.resources.note_strikethrough
 import com.drdisagree.teledrive.resources.note_title_hint
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.components.BottomBarSnackbarHost
+import com.drdisagree.teledrive.presentation.components.HorizontalScrollbar
 import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -193,42 +195,46 @@ fun NoteEditorScreen(
 
 @Composable
 private fun MarkdownToolbar(enabled: Boolean, onAction: (MarkdownAction) -> Unit) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-    ) {
-        ToolbarButton(Icons.Filled.FormatBold, Res.string.note_bold, enabled) {
-            onAction(MarkdownAction.Wrap("**"))
-        }
-        ToolbarButton(Icons.Filled.FormatItalic, Res.string.note_italic, enabled) {
-            onAction(MarkdownAction.Wrap("_"))
-        }
-        ToolbarButton(Icons.Filled.StrikethroughS, Res.string.note_strikethrough, enabled) {
-            onAction(MarkdownAction.Wrap("~~"))
-        }
-        ToolbarButton(Icons.Filled.Code, Res.string.note_code, enabled) {
-            onAction(MarkdownAction.Wrap("`"))
-        }
-        ToolbarButton(Icons.Filled.Link, Res.string.note_link, enabled) {
-            onAction(MarkdownAction.Link)
-        }
-        ToolbarButton(Icons.Filled.Title, Res.string.note_heading, enabled) {
-            onAction(MarkdownAction.LinePrefix("## "))
-        }
-        ToolbarButton(
-            Icons.AutoMirrored.Filled.FormatListBulleted,
-            Res.string.note_bullet,
-            enabled
+    Column {
+        val toolbarScroll = rememberScrollState()
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(toolbarScroll)
+                .padding(horizontal = 12.dp, vertical = 8.dp)
         ) {
-            onAction(MarkdownAction.LinePrefix("- "))
+            ToolbarButton(Icons.Filled.FormatBold, Res.string.note_bold, enabled) {
+                onAction(MarkdownAction.Wrap("**"))
+            }
+            ToolbarButton(Icons.Filled.FormatItalic, Res.string.note_italic, enabled) {
+                onAction(MarkdownAction.Wrap("_"))
+            }
+            ToolbarButton(Icons.Filled.StrikethroughS, Res.string.note_strikethrough, enabled) {
+                onAction(MarkdownAction.Wrap("~~"))
+            }
+            ToolbarButton(Icons.Filled.Code, Res.string.note_code, enabled) {
+                onAction(MarkdownAction.Wrap("`"))
+            }
+            ToolbarButton(Icons.Filled.Link, Res.string.note_link, enabled) {
+                onAction(MarkdownAction.Link)
+            }
+            ToolbarButton(Icons.Filled.Title, Res.string.note_heading, enabled) {
+                onAction(MarkdownAction.LinePrefix("## "))
+            }
+            ToolbarButton(
+                Icons.AutoMirrored.Filled.FormatListBulleted,
+                Res.string.note_bullet,
+                enabled
+            ) {
+                onAction(MarkdownAction.LinePrefix("- "))
+            }
+            ToolbarButton(Icons.Filled.FormatQuote, Res.string.note_quote, enabled) {
+                onAction(MarkdownAction.LinePrefix("> "))
+            }
         }
-        ToolbarButton(Icons.Filled.FormatQuote, Res.string.note_quote, enabled) {
-            onAction(MarkdownAction.LinePrefix("> "))
-        }
+        HorizontalScrollbar(toolbarScroll)
     }
 }
 

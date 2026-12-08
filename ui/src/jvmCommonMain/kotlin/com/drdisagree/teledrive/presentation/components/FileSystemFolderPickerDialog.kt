@@ -157,32 +157,36 @@ fun FileSystemFolderPickerDialog(
             FocusRingHost {
                 Column {
                     if (quickChips.isNotEmpty()) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .horizontalScroll(rememberScrollState())
-                                .padding(bottom = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            quickChips.forEach { chip ->
-                                FilterChip(
-                                    selected = currentPath == chip.path,
-                                    onClick = { currentPath = chip.path },
-                                    label = {
-                                        Text(
-                                            if (chip.isHome) stringResource(Res.string.picker_internal_storage)
-                                            else chip.label
-                                        )
-                                    },
-                                    leadingIcon = {
-                                        Icon(
-                                            imageVector = if (chip.isHome) Icons.Filled.Home else if (chip.label == "Download") Icons.Filled.SystemUpdateAlt else Icons.Filled.Folder,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(16.dp)
-                                        )
-                                    }
-                                )
+                        Column {
+                            val chipsScroll = rememberScrollState()
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(chipsScroll)
+                                    .padding(bottom = 8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                quickChips.forEach { chip ->
+                                    FilterChip(
+                                        selected = currentPath == chip.path,
+                                        onClick = { currentPath = chip.path },
+                                        label = {
+                                            Text(
+                                                if (chip.isHome) stringResource(Res.string.picker_internal_storage)
+                                                else chip.label
+                                            )
+                                        },
+                                        leadingIcon = {
+                                            Icon(
+                                                imageVector = if (chip.isHome) Icons.Filled.Home else if (chip.label == "Download") Icons.Filled.SystemUpdateAlt else Icons.Filled.Folder,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(16.dp)
+                                            )
+                                        }
+                                    )
+                                }
                             }
+                            HorizontalScrollbar(chipsScroll)
                         }
                     }
 
@@ -264,6 +268,7 @@ fun FileSystemFolderPickerDialog(
                                             }
                                         }
                                     }
+                                    VerticalScrollbar(listState)
                                     ScrollEdgeFade(
                                         visible = listState.canScrollBackward,
                                         top = true,

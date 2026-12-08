@@ -17,6 +17,7 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -80,6 +81,7 @@ import com.drdisagree.teledrive.presentation.components.ChannelAvatar
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.dpadExit
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -271,35 +273,38 @@ fun ChannelsScreen(
             onRename = { index -> channels.getOrNull(index)?.let { renameTarget = it } },
             onBack = onBack
         )
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxSize()
-                .keyboardCollection(keyboard, channels.size, shortcuts),
-            contentPadding = padding.add(horizontal = 16.dp, top = 8.dp, bottom = 96.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            itemsIndexed(channels, key = { _, it -> it.chatId }) { index, channel ->
-                ChannelRow(
-                    channel = channel,
-                    onOpen = { viewModel.switchTo(channel.chatId) },
-                    onRename = { renameTarget = channel },
-                    onChangePicture = { pictureTarget = channel },
-                    onDelete = { deleteTarget = channel },
-                    canDelete = channels.size > 1,
-                    actionsFocusable = keyboard.current == index,
-                    modifier = Modifier
-                        .keyboardCollectionItem(keyboard, index)
-                        .animateItem(
-                        fadeInSpec = tween(ROW_FADE_MS),
-                        fadeOutSpec = tween(ROW_FADE_MS),
-                        placementSpec = spring(
-                            stiffness = Spring.StiffnessMediumLow,
-                            visibilityThreshold = IntOffset.VisibilityThreshold
+        Box {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .keyboardCollection(keyboard, channels.size, shortcuts),
+                contentPadding = padding.add(horizontal = 16.dp, top = 8.dp, bottom = 96.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                itemsIndexed(channels, key = { _, it -> it.chatId }) { index, channel ->
+                    ChannelRow(
+                        channel = channel,
+                        onOpen = { viewModel.switchTo(channel.chatId) },
+                        onRename = { renameTarget = channel },
+                        onChangePicture = { pictureTarget = channel },
+                        onDelete = { deleteTarget = channel },
+                        canDelete = channels.size > 1,
+                        actionsFocusable = keyboard.current == index,
+                        modifier = Modifier
+                            .keyboardCollectionItem(keyboard, index)
+                            .animateItem(
+                            fadeInSpec = tween(ROW_FADE_MS),
+                            fadeOutSpec = tween(ROW_FADE_MS),
+                            placementSpec = spring(
+                                stiffness = Spring.StiffnessMediumLow,
+                                visibilityThreshold = IntOffset.VisibilityThreshold
+                            )
                         )
                     )
-                )
+                }
             }
+            VerticalScrollbar(listState, PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()))
         }
     }
 }

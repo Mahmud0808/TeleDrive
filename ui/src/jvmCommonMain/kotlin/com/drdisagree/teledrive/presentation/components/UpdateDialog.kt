@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.presentation.components
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -36,23 +37,27 @@ fun UpdateDialog(
         title = { Text(stringResource(Res.string.about_update_title, release.version)) },
         text = {
             FocusRingHost {
-                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                    Text(
-                        text = stringResource(
-                            Res.string.about_update_from,
-                            currentVersion,
-                            release.version
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    if (release.notes.isNotBlank()) {
-                        Spacer(Modifier.height(12.dp))
-                        MarkdownText(
-                            text = release.notes,
-                            onOpenUrl = onOpenUrl
+                Box {
+                    val notesScroll = rememberScrollState()
+                    Column(modifier = Modifier.verticalScroll(notesScroll)) {
+                        Text(
+                            text = stringResource(
+                                Res.string.about_update_from,
+                                currentVersion,
+                                release.version
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                        if (release.notes.isNotBlank()) {
+                            Spacer(Modifier.height(12.dp))
+                            MarkdownText(
+                                text = release.notes,
+                                onOpenUrl = onOpenUrl
+                            )
+                        }
                     }
+                    VerticalScrollbar(notesScroll)
                 }
             }
         },
