@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.presentation
 
+import com.drdisagree.teledrive.presentation.navigation.TabSwitch
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -238,6 +239,7 @@ private fun MainScaffold(
     driveMissing: Flow<Unit>
 ) {
     val navController = rememberNavController()
+    val tabSwitch = remember { TabSwitch() }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
 
@@ -315,7 +317,10 @@ private fun MainScaffold(
                         selected = selected,
                         onClick = {
                             if (currentDestination?.hasRoute(destination.route::class) != true) {
-                                navigateTopLevel(navController, destination)
+                                val from = TopLevelDestination.entries.indexOfFirst {
+                                    currentDestination.belongsTo(it, useRail)
+                                }
+                                navigateTopLevel(navController, tabSwitch, from, destination)
                             }
                         },
                         icon = {
@@ -331,6 +336,7 @@ private fun MainScaffold(
             AppNavHost(
                 navController = navController,
                 startDestination = startDestination,
+                tabSwitch = tabSwitch,
                 modifier = Modifier
                     .fillMaxSize()
                     .consumeWindowInsets(WindowInsets.systemBars.only(WindowInsetsSides.Start)),
@@ -350,6 +356,7 @@ private fun MainScaffold(
                 AppNavHost(
                     navController = navController,
                     startDestination = startDestination,
+                    tabSwitch = tabSwitch,
                     modifier = Modifier
                         .fillMaxSize()
                         .glassSource(navBackdrop)
@@ -374,7 +381,9 @@ private fun MainScaffold(
                 FloatingNavigationBar(
                     backdrop = navBackdrop,
                     selectedIndex = selectedNavIndex,
-                    onNavigate = { navigateTopLevel(navController, it) },
+                    onNavigate = {
+                        navigateTopLevel(navController, tabSwitch, selectedNavIndex, it)
+                    },
                     slots = navSlots,
                     onSlotMeasured = { index, slot ->
                         if (navSlots[index] != slot) navSlots = navSlots + (index to slot)
@@ -569,9 +578,12 @@ private fun NavDestination?.belongsTo(destination: TopLevelDestination, rail: Bo
 
 private fun navigateTopLevel(
     navController: NavHostController,
+    tabSwitch: TabSwitch,
+    from: Int,
     destination: TopLevelDestination
 ) {
     if (!navController.isReadyForNavigation) return
+    tabSwitch.begin(from, destination.ordinal)
     while (navController.previousBackStackEntry?.destination?.hasRoute(Route.Home::class) == false) {
         if (!navController.popBackStack()) break
     }

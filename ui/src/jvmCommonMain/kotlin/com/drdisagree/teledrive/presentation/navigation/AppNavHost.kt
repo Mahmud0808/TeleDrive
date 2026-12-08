@@ -1,5 +1,8 @@
 package com.drdisagree.teledrive.presentation.navigation
 
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -33,28 +36,47 @@ import com.drdisagree.teledrive.presentation.trash.TrashScreen
 fun AppNavHost(
     navController: NavHostController,
     startDestination: Route,
+    tabSwitch: TabSwitch,
     modifier: Modifier = Modifier,
     verticalTabMotion: Boolean = false
 ) {
+    val currentEntry by navController.currentBackStackEntryAsState()
+    LaunchedEffect(currentEntry) { tabSwitch.end() }
     NavHost(
         navController = navController,
         startDestination = startDestination,
         modifier = modifier,
         enterTransition = {
-            if (isPeerSwitch()) tabEnterFor(verticalTabMotion, movesForward())
-            else NavigationTransitions.sharedAxisEnter(forward = true)
+            val tab = tabSwitch.forward
+            when {
+                tab != null -> tabEnterFor(verticalTabMotion, tab)
+                isPeerSwitch() -> tabEnterFor(verticalTabMotion, movesForward())
+                else -> NavigationTransitions.sharedAxisEnter(forward = true)
+            }
         },
         exitTransition = {
-            if (isPeerSwitch()) tabExitFor(verticalTabMotion, movesForward())
-            else NavigationTransitions.sharedAxisExit(forward = true)
+            val tab = tabSwitch.forward
+            when {
+                tab != null -> tabExitFor(verticalTabMotion, tab)
+                isPeerSwitch() -> tabExitFor(verticalTabMotion, movesForward())
+                else -> NavigationTransitions.sharedAxisExit(forward = true)
+            }
         },
         popEnterTransition = {
-            if (isPeerSwitch()) tabEnterFor(verticalTabMotion, movesForward())
-            else NavigationTransitions.sharedAxisEnter(forward = false)
+            val tab = tabSwitch.forward
+            when {
+                tab != null -> tabEnterFor(verticalTabMotion, tab)
+                isPeerSwitch() -> tabEnterFor(verticalTabMotion, movesForward())
+                else -> NavigationTransitions.sharedAxisEnter(forward = false)
+            }
         },
         popExitTransition = {
-            if (isPeerSwitch()) tabExitFor(verticalTabMotion, movesForward())
-            else NavigationTransitions.sharedAxisExit(forward = false)
+            val tab = tabSwitch.forward
+            when {
+                tab != null -> tabExitFor(verticalTabMotion, tab)
+                isPeerSwitch() -> tabExitFor(verticalTabMotion, movesForward())
+                else -> NavigationTransitions.sharedAxisExit(forward = false)
+            }
         }
     ) {
         composable<Route.Onboarding> {
