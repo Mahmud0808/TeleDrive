@@ -32,6 +32,14 @@ fun SettingsGroup(content: GroupedListScope.() -> Unit) {
 }
 
 @Composable
+fun SettingsGroup(title: String, content: GroupedListScope.() -> Unit) {
+    if (GroupedListScope().apply(content).items.any { it.visible }) {
+        SettingsSectionTitle(title)
+    }
+    SettingsGroup(content)
+}
+
+@Composable
 fun SettingsSectionTitle(title: String) {
     Text(
         text = title,

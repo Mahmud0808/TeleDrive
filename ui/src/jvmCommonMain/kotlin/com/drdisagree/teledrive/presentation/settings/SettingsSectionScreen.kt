@@ -93,6 +93,18 @@ import com.drdisagree.teledrive.resources.settings_back_new_files_instantly
 import com.drdisagree.teledrive.resources.settings_back_new_media_instantly
 import com.drdisagree.teledrive.resources.settings_background_playback
 import com.drdisagree.teledrive.resources.settings_backup_folders_title
+import com.drdisagree.teledrive.resources.settings_group_schedule
+import com.drdisagree.teledrive.resources.settings_group_rules
+import com.drdisagree.teledrive.resources.settings_group_files
+import com.drdisagree.teledrive.resources.settings_group_space
+import com.drdisagree.teledrive.resources.settings_group_privacy
+import com.drdisagree.teledrive.resources.settings_group_encryption
+import com.drdisagree.teledrive.resources.settings_group_style
+import com.drdisagree.teledrive.resources.settings_group_layout
+import com.drdisagree.teledrive.resources.settings_group_content
+import com.drdisagree.teledrive.resources.settings_group_network
+import com.drdisagree.teledrive.resources.settings_group_transfers
+import com.drdisagree.teledrive.resources.settings_group_debugging
 import com.drdisagree.teledrive.resources.settings_backup_interval
 import com.drdisagree.teledrive.resources.settings_backup_results
 import com.drdisagree.teledrive.resources.settings_block_screenshots
@@ -472,7 +484,7 @@ private fun BackupSection(
         )
     }
 
-    SettingsGroup {
+    SettingsGroup(stringResource(Res.string.settings_group_schedule)) {
         add {
             SettingsSwitchRow(
                 title = stringResource(Res.string.settings_automatic_backup),
@@ -528,6 +540,8 @@ private fun BackupSection(
                 onClick = { showIntervalDialog = true }
             )
         }
+    }
+    SettingsGroup(stringResource(Res.string.settings_group_rules)) {
         add(visible = capabilities.supportsBackupConditions) {
             SettingsSwitchRow(
                 title = stringResource(Res.string.settings_wi_fi_only),
@@ -560,7 +574,6 @@ private fun BackupSection(
             )
         }
     }
-    Spacer(Modifier.height(16.dp))
     SettingsSectionTitle(stringResource(Res.string.settings_backup_folders_title))
 
     val backupFolders by viewModel.backupFolders.collectAsStateWithLifecycle()
@@ -690,7 +703,7 @@ private fun StorageSection(
 
     val downloadLocationConfigurable = LocalDownloadLocationConfigurable.current
     val downloadFolderPicker = LocalFolderPicker.current
-    SettingsGroup {
+    SettingsGroup(stringResource(Res.string.settings_group_files)) {
         add(visible = downloadLocationConfigurable) {
             SettingsClickRow(
                 title = stringResource(Res.string.settings_download_location),
@@ -732,6 +745,8 @@ private fun StorageSection(
                 }
             )
         }
+    }
+    SettingsGroup(stringResource(Res.string.settings_group_space)) {
         add {
             SettingsClickRow(
                 title = stringResource(Res.string.common_free_space),
@@ -858,7 +873,7 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
     }
 
     val capabilities = LocalPlatformCapabilities.current
-    SettingsGroup {
+    SettingsGroup(stringResource(Res.string.settings_group_privacy)) {
         add(visible = capabilities.supportsAppLock) {
             SettingsSwitchRow(
                 title = stringResource(Res.string.settings_app_lock),
@@ -903,6 +918,8 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
                 }
             )
         }
+    }
+    SettingsGroup(stringResource(Res.string.settings_group_encryption)) {
         add {
             SettingsSwitchRow(
                 title = stringResource(Res.string.settings_encrypt_uploads),
@@ -1035,7 +1052,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         )
     }
 
-    SettingsGroup {
+    SettingsGroup(stringResource(Res.string.settings_group_style)) {
         add {
             SettingsClickRow(
                 title = stringResource(Res.string.settings_theme),
@@ -1089,6 +1106,8 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
                 }
             )
         }
+    }
+    SettingsGroup(stringResource(Res.string.settings_group_layout)) {
         add {
             SettingsSwitchRow(
                 title = stringResource(Res.string.settings_grid_view),
@@ -1142,6 +1161,8 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
                 }
             )
         }
+    }
+    SettingsGroup(stringResource(Res.string.settings_group_content)) {
         add {
             SettingsSwitchRow(
                 title = stringResource(Res.string.settings_link_previews),
@@ -1237,7 +1258,7 @@ private fun AdvancedSection(
     onOpenProxy: () -> Unit
 ) {
     val prefs = state.preferences
-    SettingsGroup {
+    SettingsGroup(stringResource(Res.string.settings_group_network)) {
         add {
             SettingsClickRow(
                 title = stringResource(Res.string.settings_proxy),
@@ -1245,6 +1266,18 @@ private fun AdvancedSection(
                 onClick = onOpenProxy
             )
         }
+        add {
+            SettingsSwitchRow(
+                title = stringResource(Res.string.settings_transfers_wi_fi_only),
+                subtitle = stringResource(Res.string.settings_transfers_wi_fi_only_summary),
+                checked = !prefs.allowMeteredTransfers,
+                onChange = { value ->
+                    viewModel.update { it.copy(allowMeteredTransfers = !value) }
+                }
+            )
+        }
+    }
+    SettingsGroup(stringResource(Res.string.settings_group_transfers)) {
         add {
             SettingsSliderRow(
                 title = stringResource(Res.string.settings_parallel_transfers),
@@ -1265,16 +1298,8 @@ private fun AdvancedSection(
                 }
             )
         }
-        add {
-            SettingsSwitchRow(
-                title = stringResource(Res.string.settings_transfers_wi_fi_only),
-                subtitle = stringResource(Res.string.settings_transfers_wi_fi_only_summary),
-                checked = !prefs.allowMeteredTransfers,
-                onChange = { value ->
-                    viewModel.update { it.copy(allowMeteredTransfers = !value) }
-                }
-            )
-        }
+    }
+    SettingsGroup(stringResource(Res.string.settings_group_debugging)) {
         add {
             SettingsSwitchRow(
                 title = stringResource(Res.string.settings_debug_logging),
