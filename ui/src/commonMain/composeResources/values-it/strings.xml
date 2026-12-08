@@ -475,6 +475,10 @@
     <string name="preview_previous">File precedente</string>
     <string name="preview_progress_bytes">%1$s di %2$s</string>
     <string name="preview_read_failed">Impossibile leggere il file</string>
+    <string name="preview_document_failed">Impossibile leggere questo documento</string>
+    <string name="preview_document_empty">Questo documento non ha nulla da mostrare</string>
+    <string name="preview_document_truncated">Viene mostrata solo la prima parte di questo documento</string>
+    <string name="preview_slide">Diapositiva %1$d</string>
     <string name="preview_remove_favorites">Rimuovi dai preferiti</string>
     <string name="preview_removed_favorites">Rimosso dai preferiti</string>
     <string name="preview_requires_download">Questo file è %1$s e non è stato scaricato su questo dispositivo.</string>

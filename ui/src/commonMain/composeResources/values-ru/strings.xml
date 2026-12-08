@@ -503,6 +503,10 @@
     <string name="preview_previous">Предыдущий файл</string>
     <string name="preview_progress_bytes">%1$s из %2$s</string>
     <string name="preview_read_failed">Не удалось прочитать файл</string>
+    <string name="preview_document_failed">Не удалось прочитать документ</string>
+    <string name="preview_document_empty">В этом документе нечего показать</string>
+    <string name="preview_document_truncated">Показана только первая часть документа</string>
+    <string name="preview_slide">Слайд %1$d</string>
     <string name="preview_remove_favorites">Убрать из избранного</string>
     <string name="preview_removed_favorites">Убрано из избранного</string>
     <string name="preview_requires_download">Этот файл весит %1$s и еще не скачан на устройство.</string>

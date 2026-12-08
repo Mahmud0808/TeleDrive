@@ -461,6 +461,10 @@
     <string name="preview_previous">上一个文件</string>
     <string name="preview_progress_bytes">%1$s / %2$s</string>
     <string name="preview_read_failed">无法读取文件</string>
+    <string name="preview_document_failed">无法读取此文档</string>
+    <string name="preview_document_empty">此文档没有可显示的内容</string>
+    <string name="preview_document_truncated">仅显示此文档的开头部分</string>
+    <string name="preview_slide">幻灯片 %1$d</string>
     <string name="preview_remove_favorites">从收藏中移除</string>
     <string name="preview_removed_favorites">已从收藏中移除</string>
     <string name="preview_requires_download">此文件大小为 %1$s，且尚未下载到本设备。</string>

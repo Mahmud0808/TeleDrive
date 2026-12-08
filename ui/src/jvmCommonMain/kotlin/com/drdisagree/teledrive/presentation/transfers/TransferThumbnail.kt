@@ -54,7 +54,7 @@ fun TransferThumbnail(
             )
         } else {
             Icon(
-                imageVector = iconFor(category),
+                imageVector = iconFor(transfer.displayName),
                 contentDescription = null,
                 modifier = Modifier.size(22.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant

@@ -114,6 +114,8 @@ import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.platform.LocalFileRevealer
 import com.drdisagree.teledrive.presentation.platform.LocalUrlOpener
 import com.drdisagree.teledrive.presentation.preview.PreviewContent
+import com.drdisagree.teledrive.presentation.preview.DocumentPreview
+import com.drdisagree.teledrive.presentation.preview.SpreadsheetPreview
 import com.drdisagree.teledrive.presentation.preview.PreviewViewModel
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_actions
@@ -643,11 +645,24 @@ private fun PreviewPane(
                 )
             }
 
-            is PreviewContent.Pdf -> OpenExternallyState(
-                icon = Icons.Filled.PictureAsPdf,
-                file = file,
-                path = current.path,
-                snackbarHostState = snackbarHostState
+            is PreviewContent.Pdf -> DesktopPdfPreview(path = current.path) {
+                OpenExternallyState(
+                    icon = Icons.Filled.PictureAsPdf,
+                    file = file,
+                    path = current.path,
+                    snackbarHostState = snackbarHostState
+                )
+            }
+
+            is PreviewContent.Document -> DocumentPreview(
+                content = current.content,
+                contentPadding = PaddingValues(24.dp),
+                onOpenUrl = { url -> urlOpener.open(url) }
+            )
+
+            is PreviewContent.Spreadsheet -> SpreadsheetPreview(
+                sheets = current.sheets,
+                contentPadding = PaddingValues(0.dp)
             )
 
             is PreviewContent.StreamedMedia -> if (VlcPlayback.available) {

@@ -6,6 +6,20 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.preview_archive_failed
+import com.drdisagree.teledrive.resources.preview_document_empty
+import com.drdisagree.teledrive.resources.preview_document_failed
+import com.drdisagree.teledrive.presentation.preview.document.CsvReader
+import com.drdisagree.teledrive.presentation.preview.document.DocumentContent
+import com.drdisagree.teledrive.presentation.preview.document.DocumentFormat
+import com.drdisagree.teledrive.presentation.preview.document.DocxReader
+import com.drdisagree.teledrive.presentation.preview.document.EpubReader
+import com.drdisagree.teledrive.presentation.preview.document.OdpReader
+import com.drdisagree.teledrive.presentation.preview.document.OdsReader
+import com.drdisagree.teledrive.presentation.preview.document.OdtReader
+import com.drdisagree.teledrive.presentation.preview.document.PptxReader
+import com.drdisagree.teledrive.presentation.preview.document.RtfReader
+import com.drdisagree.teledrive.presentation.preview.document.SheetContent
+import com.drdisagree.teledrive.presentation.preview.document.XlsxReader
 import com.drdisagree.teledrive.resources.preview_fetch_failed
 import com.drdisagree.teledrive.resources.preview_no_copy_available
 import com.drdisagree.teledrive.resources.preview_no_preview_for_type
@@ -120,7 +134,9 @@ class PreviewContentResolver(
         // never starts unasked.
         val autoFetchable = file.sizeBytes <= AUTO_PREVIEW_LIMIT &&
                 (MimeTypes.isImage(file.mimeType) ||
-                        MimeTypes.isText(file.mimeType) ||
+                        isTextFile(file) ||
+                        MimeTypes.isPdf(file.mimeType) ||
+                        DocumentFormat.of(file.name) != null ||
                         MimeTypes.isApk(file.mimeType, file.name))
         if (!autoFetchable) {
             emit(PreviewContent.RequiresDownload(file.sizeBytes))
@@ -152,16 +168,56 @@ class PreviewContentResolver(
         }
     }
 
-    private fun fromLocal(file: DriveFile, path: String): PreviewContent = when {
-        MimeTypes.isImage(file.mimeType) -> PreviewContent.Image(File(path))
-        MimeTypes.isVideo(file.mimeType) -> PreviewContent.LocalMedia(path, isAudio = false)
-        MimeTypes.isAudio(file.mimeType) -> PreviewContent.LocalMedia(path, isAudio = true)
-        MimeTypes.isPdf(file.mimeType) -> PreviewContent.Pdf(path)
-        MimeTypes.isText(file.mimeType) -> readText(path)
-        MimeTypes.isArchive(file.mimeType) -> readArchive(file, path)
-        MimeTypes.isApk(file.mimeType, file.name) -> readApk(path)
-        else -> PreviewContent.Unsupported(Res.string.preview_no_preview_for_type)
+    private fun fromLocal(file: DriveFile, path: String): PreviewContent {
+        val format = DocumentFormat.of(file.name)
+        return when {
+            MimeTypes.isImage(file.mimeType) -> PreviewContent.Image(File(path))
+            MimeTypes.isVideo(file.mimeType) -> PreviewContent.LocalMedia(path, isAudio = false)
+            MimeTypes.isAudio(file.mimeType) -> PreviewContent.LocalMedia(path, isAudio = true)
+            MimeTypes.isPdf(file.mimeType) -> PreviewContent.Pdf(path)
+            format != null -> readDocument(format, path, file.name)
+            isTextFile(file) -> readText(path)
+            MimeTypes.isArchive(file.mimeType) -> readArchive(file, path)
+            MimeTypes.isApk(file.mimeType, file.name) -> readApk(path)
+            else -> PreviewContent.Unsupported(Res.string.preview_no_preview_for_type)
+        }
     }
+
+    private fun isTextFile(file: DriveFile): Boolean =
+        MimeTypes.isText(file.mimeType) || MimeTypes.isTextName(file.name)
+
+    private fun readDocument(format: DocumentFormat, path: String, name: String): PreviewContent = runCatching {
+        val source = File(path)
+        when (format) {
+            DocumentFormat.DOCX -> document(DocxReader.read(source))
+            DocumentFormat.ODT -> document(OdtReader.read(source))
+            DocumentFormat.PPTX -> document(PptxReader.read(source))
+            DocumentFormat.ODP -> document(OdpReader.read(source))
+            DocumentFormat.EPUB -> document(EpubReader.read(source))
+            DocumentFormat.RTF -> document(RtfReader.read(source))
+            DocumentFormat.XLSX -> spreadsheet(XlsxReader.read(source))
+            DocumentFormat.ODS -> spreadsheet(OdsReader.read(source))
+            DocumentFormat.CSV -> spreadsheet(CsvReader.read(source, ',', name))
+            DocumentFormat.TSV -> spreadsheet(CsvReader.read(source, '\t', name))
+        }
+    }.getOrElse { failure ->
+        SafeLog.w(TAG, "Document preview failed", failure)
+        PreviewContent.Failed(Res.string.preview_document_failed)
+    }
+
+    private fun document(content: DocumentContent): PreviewContent =
+        if (content.blocks.isEmpty()) {
+            PreviewContent.Unsupported(Res.string.preview_document_empty)
+        } else {
+            PreviewContent.Document(content)
+        }
+
+    private fun spreadsheet(sheets: List<SheetContent>): PreviewContent =
+        if (sheets.all { sheet -> sheet.rows.all { row -> row.all(String::isBlank) } }) {
+            PreviewContent.Unsupported(Res.string.preview_document_empty)
+        } else {
+            PreviewContent.Spreadsheet(sheets.filter { it.rows.isNotEmpty() }.ifEmpty { sheets })
+        }
 
     private fun readApk(path: String): PreviewContent = runCatching {
         val file = File(path)

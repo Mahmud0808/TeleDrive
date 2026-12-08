@@ -464,6 +464,10 @@
     <string name="preview_previous">File sebelumnya</string>
     <string name="preview_progress_bytes">%1$s dari %2$s</string>
     <string name="preview_read_failed">Gagal membaca file</string>
+    <string name="preview_document_failed">Tidak dapat membaca dokumen ini</string>
+    <string name="preview_document_empty">Dokumen ini tidak memiliki isi untuk ditampilkan</string>
+    <string name="preview_document_truncated">Hanya bagian awal dokumen ini yang ditampilkan</string>
+    <string name="preview_slide">Slide %1$d</string>
     <string name="preview_remove_favorites">Hapus dari favorit</string>
     <string name="preview_removed_favorites">Dihapus dari favorit</string>
     <string name="preview_requires_download">File ini berukuran %1$s dan belum diunduh di perangkat ini.</string>

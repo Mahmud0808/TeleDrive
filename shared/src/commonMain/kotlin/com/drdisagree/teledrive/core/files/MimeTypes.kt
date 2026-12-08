@@ -68,6 +68,19 @@ object MimeTypes {
                 mimeType == "application/xml" ||
                 mimeType == "application/yaml"
 
+    private val textExtensions = setOf(
+        "txt", "text", "md", "markdown", "log", "ini", "conf", "cfg", "toml", "env", "properties",
+        "json", "jsonc", "xml", "yaml", "yml", "html", "htm", "css", "scss", "less", "js", "mjs",
+        "cjs", "jsx", "tsx", "dart", "py", "java", "kt", "kts", "swift", "c", "h", "cpp", "hpp",
+        "cc", "cs", "go", "rs", "rb", "php", "sh", "bash", "zsh", "fish", "bat", "cmd", "ps1",
+        "sql", "srt", "vtt", "ass", "gradle", "lua", "r", "tex", "pl", "scala", "groovy", "vue",
+        "svelte", "proto", "graphql", "gql", "dockerfile", "makefile", "cmake", "nfo", "diff", "patch"
+    )
+
+    fun isTextName(fileName: String): Boolean =
+        fileName.substringAfterLast('.', "").lowercase() in textExtensions ||
+                fileName.lowercase() in setOf("dockerfile", "makefile", "license", "readme")
+
     fun isArchive(mimeType: String): Boolean = mimeType in setOf(
         "application/zip",
         "application/x-7z-compressed",

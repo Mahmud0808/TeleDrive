@@ -48,6 +48,7 @@ cmpMaterialIcons = "1.7.3"
 jna = "5.19.1"
 vlcj = "4.12.1"
 metadataExtractor = "2.19.0"
+pdfbox = "3.0.5"
 turbine = "1.2.1"
 coroutinesTest = "1.11.0"
 
@@ -136,6 +137,7 @@ cmp-ui-test-junit4 = { group = "org.jetbrains.compose.ui", name = "ui-test-junit
 jna-platform = { group = "net.java.dev.jna", name = "jna-platform", version.ref = "jna" }
 vlcj = { group = "uk.co.caprica", name = "vlcj", version.ref = "vlcj" }
 metadata-extractor = { group = "com.drewnoakes", name = "metadata-extractor", version.ref = "metadataExtractor" }
+pdfbox = { group = "org.apache.pdfbox", name = "pdfbox", version.ref = "pdfbox" }
 
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
