@@ -149,7 +149,7 @@ val desktopModule = module {
     singleOf(::DesktopTransferErrorMessages) bind TransferErrorMessages::class
     singleOf(::DesktopDamagedUploadNotifier) bind DamagedUploadNotifier::class
     singleOf(::DesktopDownloadWriter) bind DownloadWriter::class
-    singleOf(::MediaStreamServer)
+    single { MediaStreamServer() }
     singleOf(::ExternalMediaPlayer)
     singleOf(::DesktopFileImporter) bind FileImporter::class
     singleOf(::DesktopPendingShare) bind PendingShare::class
