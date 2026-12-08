@@ -1,6 +1,8 @@
 package com.drdisagree.teledrive.core.files
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FileNameUtilsTest {
@@ -26,6 +28,17 @@ class FileNameUtilsTest {
     fun `unique name without extension`() {
         val existing = setOf("notes")
         assertEquals("notes (1)", FileNameUtils.uniqueName("notes") { it in existing })
+    }
+
+    @Test
+    fun `numbered copies of a name are recognised`() {
+        assertTrue(FileNameUtils.isCopyOf("photo.jpg", "photo.jpg"))
+        assertTrue(FileNameUtils.isCopyOf("photo (12).jpg", "photo.jpg"))
+        assertTrue(FileNameUtils.isCopyOf("notes (1)", "notes"))
+        assertFalse(FileNameUtils.isCopyOf("photo (a).jpg", "photo.jpg"))
+        assertFalse(FileNameUtils.isCopyOf("photo ().jpg", "photo.jpg"))
+        assertFalse(FileNameUtils.isCopyOf("photo (1).png", "photo.jpg"))
+        assertFalse(FileNameUtils.isCopyOf("photos (1).jpg", "photo.jpg"))
     }
 
     @Test

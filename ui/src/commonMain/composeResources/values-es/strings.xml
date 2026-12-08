@@ -680,6 +680,8 @@
     <string name="settings_clear_thumbnails_title">¿Borrar las miniaturas?</string>
     <string name="settings_free_up_space_started">Liberando espacio en segundo plano</string>
     <string name="settings_free_up_space_title">¿Liberar %1$s?</string>
+    <string name="settings_keep_folder_structure">Mantener estructura de carpetas</string>
+    <string name="settings_keep_folder_structure_summary">Recrea tus carpetas de TeleDrive al descargar. Si está desactivado, los archivos se guardan directamente en la carpeta TeleDrive.</string>
     <string name="settings_delete_after_upload">Eliminar la copia local después del respaldo</string>
     <string name="settings_delete_after_upload_summary">Quita el archivo de este dispositivo una vez guardado en el canal y si su hash sigue coincidiendo. Los archivos disponibles sin conexión nunca se quitan.</string>
     <string name="settings_gallery_previews_regenerated_browse">Las vistas previas de la galería se regenerarán mientras navegas. Tus archivos no se ven afectados.</string>

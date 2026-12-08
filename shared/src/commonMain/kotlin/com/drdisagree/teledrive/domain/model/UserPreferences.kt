@@ -10,6 +10,7 @@ data class UserPreferences(
     val backupFolders: Set<String> = emptySet(),
     val backupWifiOnly: Boolean = false,
     val downloadDirectory: String? = null,
+    val keepFolderStructure: Boolean = true,
     val backupChargingOnly: Boolean = false,
     val backupIntervalHours: Int = 24,
     val backupMaxFileSizeMb: Int = 0,

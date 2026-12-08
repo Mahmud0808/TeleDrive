@@ -19,4 +19,11 @@ interface DownloadWriter {
     ): PartialDownload?
 
     fun freeBytes(folderPath: String?): Long?
+
+    fun findCopy(
+        fileName: String,
+        folderPath: String?,
+        sizeBytes: Long,
+        contentHash: String
+    ): String? = null
 }

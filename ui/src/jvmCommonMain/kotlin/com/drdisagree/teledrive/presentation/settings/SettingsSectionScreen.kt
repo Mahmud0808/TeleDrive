@@ -131,6 +131,8 @@ import com.drdisagree.teledrive.resources.settings_grid_columns
 import com.drdisagree.teledrive.resources.settings_grid_view
 import com.drdisagree.teledrive.resources.settings_hidden_shortcut
 import com.drdisagree.teledrive.resources.settings_hides_app_screenshots_screen
+import com.drdisagree.teledrive.resources.settings_keep_folder_structure
+import com.drdisagree.teledrive.resources.settings_keep_folder_structure_summary
 import com.drdisagree.teledrive.resources.settings_key_backup_stored
 import com.drdisagree.teledrive.resources.settings_language
 import com.drdisagree.teledrive.resources.settings_link_previews
@@ -698,6 +700,16 @@ private fun StorageSection(
                 title = stringResource(Res.string.settings_download_location_reset),
                 subtitle = stringResource(Res.string.settings_download_location_default),
                 onClick = { viewModel.update { it.copy(downloadDirectory = null) } }
+            )
+        }
+        add {
+            SettingsSwitchRow(
+                title = stringResource(Res.string.settings_keep_folder_structure),
+                subtitle = stringResource(Res.string.settings_keep_folder_structure_summary),
+                checked = prefs.keepFolderStructure,
+                onChange = { value ->
+                    viewModel.update { it.copy(keepFolderStructure = value) }
+                }
             )
         }
         add {

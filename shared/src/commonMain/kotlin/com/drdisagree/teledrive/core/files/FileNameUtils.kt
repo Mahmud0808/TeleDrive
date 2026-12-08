@@ -23,4 +23,16 @@ object FileNameUtils {
             index++
         }
     }
+
+    fun isCopyOf(name: String, desired: String): Boolean {
+        if (name == desired) return true
+        val base = baseNameOf(desired)
+        val ext = extensionOf(desired)
+        val suffix = if (ext.isEmpty()) ")" else ").$ext"
+        if (!name.startsWith("$base (") || !name.endsWith(suffix)) return false
+        val start = base.length + 2
+        val end = name.length - suffix.length
+        if (start >= end) return false
+        return name.substring(start, end).all { it.isDigit() }
+    }
 }

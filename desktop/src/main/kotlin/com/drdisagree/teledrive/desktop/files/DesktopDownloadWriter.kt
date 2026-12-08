@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.desktop.files
 
 import com.drdisagree.teledrive.core.files.DownloadWriter
+import com.drdisagree.teledrive.core.files.FileCopyFinder
 import com.drdisagree.teledrive.core.files.FileNameUtils
 import com.drdisagree.teledrive.core.files.FilePartialDownload
 import com.drdisagree.teledrive.core.files.PartialDownload
@@ -43,6 +44,20 @@ class DesktopDownloadWriter(
         val target = directoryFor(folderPath)
         target.mkdirs()
         target.usableSpace.takeIf { it > 0 }
+    }.getOrNull()
+
+    override fun findCopy(
+        fileName: String,
+        folderPath: String?,
+        sizeBytes: Long,
+        contentHash: String
+    ): String? = runCatching {
+        FileCopyFinder.find(
+            directoryFor(folderPath),
+            FileNameUtils.sanitize(fileName),
+            sizeBytes,
+            contentHash
+        )
     }.getOrNull()
 
     private fun directoryFor(folderPath: String?): File {

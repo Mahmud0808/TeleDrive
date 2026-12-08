@@ -446,6 +446,10 @@ class TransferExecutor(
         val entity = fileDao.byId(fileId)
             ?: return TransferOutcome.Failed(messages.fileRecordMissing)
 
+        if (transfer.localPath == null) {
+            reuseExistingCopy(transfer, entity)?.let { return it }
+        }
+
         if (filePartDao.countOf(entity.id) > 1) return downloadInParts(transfer, entity)
 
         val remoteFileId = entity.remoteFileId
@@ -492,7 +496,7 @@ class TransferExecutor(
         transfer: TransferEntity,
         entity: FileEntity
     ): TransferOutcome {
-        val folderPath = folderPathResolver.pathOf(entity.folderId)
+        val folderPath = downloadFolderOf(entity)
         val target = downloadWriter.openPartial(
             fileName = entity.name,
             mimeType = entity.mimeType,
@@ -558,6 +562,27 @@ class TransferExecutor(
         }
     }
 
+    private suspend fun downloadFolderOf(entity: FileEntity): String? =
+        if (settingsRepository.preferences.first().keepFolderStructure) {
+            folderPathResolver.pathOf(entity.folderId)
+        } else {
+            null
+        }
+
+    private suspend fun reuseExistingCopy(
+        transfer: TransferEntity,
+        entity: FileEntity
+    ): TransferOutcome? {
+        val contentHash = entity.contentHash ?: return null
+        val folderPath = downloadFolderOf(entity)
+        val existing = withContext(Dispatchers.IO) {
+            downloadWriter.findCopy(entity.name, folderPath, entity.sizeBytes, contentHash)
+        } ?: return null
+        fileDao.setLocalPath(entity.id, existing)
+        transferDao.setCompleted(transfer.id, System.currentTimeMillis())
+        return TransferOutcome.Completed
+    }
+
     private suspend fun finishParts(
         transfer: TransferEntity,
         entity: FileEntity,
@@ -601,7 +626,7 @@ class TransferExecutor(
             null
         }
 
-        val folderPath = folderPathResolver.pathOf(entity.folderId)
+        val folderPath = downloadFolderOf(entity)
         val savedPath = downloadWriter.write(
             fileName = entity.name,
             mimeType = entity.mimeType,
