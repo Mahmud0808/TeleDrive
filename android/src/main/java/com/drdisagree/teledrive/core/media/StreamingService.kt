@@ -60,8 +60,6 @@ class StreamingService : Service() {
         NotificationCompat.Builder(this, AppNotifications.CHANNEL_STREAMING)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(getString(R.string.notification_streaming_title, fileName))
-            // File names are as private as the files themselves, so they stay off the lock screen.
-            .setVisibility(NotificationCompat.VISIBILITY_SECRET)
             .setOngoing(true)
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .addAction(

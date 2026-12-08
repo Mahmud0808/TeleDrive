@@ -98,11 +98,8 @@ class TransferRepositoryImpl(
                 phantoms.chunked(SQL_BATCH).forEach { fileDao.deleteByIds(it) }
             }
         }
-        // Notes whose replacement upload never started keep their old remote copy; without this
-        // pass they would stay unsynced until the note was edited again.
-        val replacements = fileDao.replacementFileIds(chatId)
         return AppResult.Success(
-            enqueueBatch(pending + requeue + replacements, TransferType.UPLOAD, sessionId = null)
+            enqueueBatch(pending + requeue, TransferType.UPLOAD, sessionId = null)
         )
     }
 

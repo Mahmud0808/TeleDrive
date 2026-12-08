@@ -10,7 +10,6 @@ import com.drdisagree.teledrive.core.files.DownloadWriter
 import com.drdisagree.teledrive.core.files.FileImporter
 import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.LocalCopyDeleter
-import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.files.PartialDownload
 import com.drdisagree.teledrive.core.media.ThumbnailStore
 import com.drdisagree.teledrive.core.telegram.TelegramClient
@@ -301,7 +300,6 @@ class TransferExecutor(
                             }
                         if (check == UploadCheck.VERIFIED) {
                             releaseLocalCopy(transfer.type, entity, localPath, contentHash)
-                            releaseEncryptedNoteCopy(entity, localPath, contentHash, encrypt)
                         }
                         transferDao.setCompleted(transfer.id, System.currentTimeMillis())
                         outcome = TransferOutcome.Completed
@@ -322,31 +320,6 @@ class TransferExecutor(
             stagingFile?.delete()
             previewFile?.delete()
         }
-    }
-
-    /**
-     * A note is uploaded sealed, but its local copy has to be readable Markdown for the editor and
-     * for the uploader itself. Once Telegram holds the sealed version that plaintext copy is of no
-     * use, so it is dropped and [readNote] decrypts on demand from the cloud. The copy is kept when
-     * the file changed meanwhile (the user saved again) or the hash cannot be confirmed.
-     */
-    private suspend fun releaseEncryptedNoteCopy(
-        entity: FileEntity,
-        localPath: String,
-        contentHash: String?,
-        encrypt: Boolean
-    ) {
-        if (!encrypt) return
-        if (!MimeTypes.isMarkdown(entity.mimeType) && !entity.name.endsWith(NOTE_EXTENSION, true)) {
-            return
-        }
-        val source = File(localPath)
-        if (source.parentFile?.name != NOTE_DIR) return
-        if (!source.isFile) return
-        if (contentHash != null && runCatching { Hashing.sha256(source) }.getOrNull() != contentHash) {
-            return
-        }
-        if (source.delete()) fileDao.setLocalPath(entity.id, null)
     }
 
     /**
@@ -769,9 +742,5 @@ class TransferExecutor(
         private const val SPACE_MARGIN_BYTES = 256L * 1024 * 1024
         private const val STALL_TIMEOUT_MS = 180_000L
         private const val STALL_CODE = 408
-
-        /** Notes live in filesDir/notes as Markdown; see NoteStore. */
-        private const val NOTE_DIR = "notes"
-        private const val NOTE_EXTENSION = ".md"
     }
 }

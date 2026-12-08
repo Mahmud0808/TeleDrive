@@ -106,6 +106,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -125,7 +126,6 @@ import com.drdisagree.teledrive.presentation.common.MarkdownText
 import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.common.normalizeUrl
 import com.drdisagree.teledrive.presentation.common.scaledBy
-import com.drdisagree.teledrive.presentation.common.shareableUri
 import com.drdisagree.teledrive.presentation.common.soleUrlOf
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
@@ -1094,7 +1094,7 @@ private suspend fun playInAnotherApp(
 ): PlayFailure? {
     val local = file.localPath?.let(::File)?.takeIf { it.isFile }
     val uri = if (local != null) {
-        shareableUri(context, local) ?: return PlayFailure.NO_STREAM
+        FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", local)
     } else {
         val url = viewModel.externalStreamUrl(file) ?: return PlayFailure.NO_STREAM
         StreamingService.start(context, file.name)
@@ -1113,7 +1113,11 @@ private suspend fun playInAnotherApp(
 
 private fun shareFile(context: Context, file: DriveFile, chooserTitle: String) {
     val localPath = file.localPath ?: return
-    val uri = shareableUri(context, File(localPath)) ?: return
+    val uri = FileProvider.getUriForFile(
+        context,
+        "${context.packageName}.fileprovider",
+        File(localPath)
+    )
     val intent = Intent(Intent.ACTION_SEND).apply {
         type = file.mimeType
         putExtra(Intent.EXTRA_STREAM, uri)

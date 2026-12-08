@@ -10,5 +10,5 @@ build/
 local.properties
 .kotlin
 
-# Local deliverable archives
+# Local build deliverables
 TeleDrive-*.zip
