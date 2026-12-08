@@ -1,5 +1,13 @@
 package com.drdisagree.teledrive.presentation.search
 
+import androidx.compose.ui.unit.Dp
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
+import com.drdisagree.teledrive.presentation.components.glass.liquidGlass
+import com.drdisagree.teledrive.presentation.components.glass.GlassStyles
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +38,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import com.drdisagree.teledrive.presentation.components.glass.LocalGlassBackdrop
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -42,9 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -63,7 +71,6 @@ import com.drdisagree.teledrive.presentation.components.dpadExit
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
-import com.drdisagree.teledrive.presentation.components.glass.LocalLiquidGlass
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.label
@@ -200,6 +207,7 @@ fun SearchScreen(
         )
         GlassScaffold(
             topBar = {
+                Column {
                 if (state.selectionMode && !plainClick) {
                     SearchSelectionBar(
                         state = state,
@@ -213,12 +221,21 @@ fun SearchScreen(
                     TopAppBar(
                         colors = liftedTopAppBarColors(lifted),
                         title = {
-                            GlassToolbarItem(contentPadding = PaddingValues(horizontal = 16.dp)) {
+                            val glass = LocalGlassBackdrop.current != null
+                            GlassToolbarItem(contentPadding = PaddingValues(horizontal = 4.dp)) {
                                 OutlinedTextField(
                                     value = state.query,
                                     onValueChange = viewModel::setQuery,
                                     placeholder = { Text(stringResource(Res.string.app_search_files)) },
                                     singleLine = true,
+                                    colors = if (glass) {
+                                        OutlinedTextFieldDefaults.colors(
+                                            focusedBorderColor = Color.Transparent,
+                                            unfocusedBorderColor = Color.Transparent
+                                        )
+                                    } else {
+                                        OutlinedTextFieldDefaults.colors()
+                                    },
                                     modifier = Modifier.fillMaxWidth().dpadExit(),
                                     trailingIcon = {
                                         if (state.query.isNotEmpty()) {
@@ -245,16 +262,11 @@ fun SearchScreen(
                         }
                     )
                 }
+                    SearchFilters(state = state, viewModel = viewModel)
+                }
             }
         ) { padding ->
-            val density = LocalDensity.current
-            var filtersHeight by remember { mutableStateOf(0.dp) }
-            val topPadding = padding.calculateTopPadding() + filtersHeight
-            val filtersBackground = if (LocalLiquidGlass.current) {
-                Color.Transparent
-            } else {
-                MaterialTheme.colorScheme.background
-            }
+            val topPadding = padding.calculateTopPadding()
             Box(modifier = Modifier.fillMaxSize()) {
                 when {
                     state.searching -> CollectionSkeleton(
@@ -364,40 +376,67 @@ fun SearchScreen(
                         }
                     }
                 }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = padding.calculateTopPadding())
-                        .onSizeChanged { filtersHeight = with(density) { it.height.toDp() } }
-                        .background(filtersBackground)
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 12.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    FilterChip(
-                        selected = state.filters.backedUpOnly,
-                        onClick = { viewModel.setBackedUpOnly(!state.filters.backedUpOnly) },
-                        label = { Text(stringResource(Res.string.app_backed_up)) }
-                    )
-                    FilterChip(
-                        selected = state.filters.notBackedUpOnly,
-                        onClick = { viewModel.setNotBackedUpOnly(!state.filters.notBackedUpOnly) },
-                        label = { Text(stringResource(Res.string.app_not_backed_up)) }
-                    )
-                    FileCategory.entries.filter { it != FileCategory.OTHER }.forEach { category ->
-                        FilterChip(
-                            selected = state.filters.category == category,
-                            onClick = {
-                                viewModel.setCategory(
-                                    if (state.filters.category == category) null else category
-                                )
-                            },
-                            label = { Text(category.label()) }
-                        )
-                    }
-                }
             }
         }
+    }
+}
+
+@Composable
+private fun SearchFilters(state: SearchUiState, viewModel: SearchViewModel) {
+    val glass = LocalGlassBackdrop.current != null
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(if (glass) Color.Transparent else MaterialTheme.colorScheme.background)
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 12.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        SearchFilterChip(
+            selected = state.filters.backedUpOnly,
+            onClick = { viewModel.setBackedUpOnly(!state.filters.backedUpOnly) },
+            label = stringResource(Res.string.app_backed_up)
+        )
+        SearchFilterChip(
+            selected = state.filters.notBackedUpOnly,
+            onClick = { viewModel.setNotBackedUpOnly(!state.filters.notBackedUpOnly) },
+            label = stringResource(Res.string.app_not_backed_up)
+        )
+        FileCategory.entries.filter { it != FileCategory.OTHER }.forEach { category ->
+            SearchFilterChip(
+                selected = state.filters.category == category,
+                onClick = {
+                    viewModel.setCategory(
+                        if (state.filters.category == category) null else category
+                    )
+                },
+                label = category.label()
+            )
+        }
+    }
+}
+
+@Composable
+private fun SearchFilterChip(selected: Boolean, onClick: () -> Unit, label: String) {
+    val backdrop = LocalGlassBackdrop.current
+    if (backdrop == null) {
+        FilterChip(selected = selected, onClick = onClick, label = { Text(label) })
+        return
+    }
+    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
+        FilterChip(
+            selected = selected,
+            onClick = onClick,
+            label = { Text(label) },
+            shape = CircleShape,
+            border = null,
+            colors = FilterChipDefaults.filterChipColors(
+                containerColor = Color.Transparent,
+                selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer
+                    .copy(alpha = SELECTED_CHIP_ALPHA)
+            ),
+            modifier = Modifier.liquidGlass(backdrop, GlassStyles.toolbarButton())
+        )
     }
 }
 
@@ -520,3 +559,5 @@ private fun SearchSectionHeader(title: String, modifier: Modifier = Modifier) {
             .semantics { heading() }
     )
 }
+
+private const val SELECTED_CHIP_ALPHA = 0.7f
