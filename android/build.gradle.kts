@@ -23,12 +23,21 @@ android {
     }
 
     val splitAbis = providers.gradleProperty("splitAbis").orNull?.toBoolean() ?: true
+    val targetAbi = (providers.gradleProperty("abi").orNull
+        ?: providers.gradleProperty("android.injected.build.abi").orNull)
+        ?.substringBefore(',')
+        ?.takeIf { it.isNotBlank() }
+
     splits {
         abi {
-            isEnable = splitAbis
+            isEnable = splitAbis || targetAbi != null
             reset()
-            include("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
-            isUniversalApk = splitAbis
+            if (targetAbi != null) {
+                include(targetAbi)
+            } else {
+                include("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
+            }
+            isUniversalApk = splitAbis && targetAbi == null
         }
     }
 
