@@ -24,6 +24,7 @@ fun GlassDropdownMenu(
             onDismissRequest = onDismissRequest,
             modifier = modifier,
             offset = offset,
+            shape = RoundedCornerShape(MENU_CORNER),
             content = content
         )
         return

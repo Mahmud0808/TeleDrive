@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.desktop.media.player
 
+import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -32,7 +33,6 @@ import androidx.compose.material.icons.filled.Subtitles
 import androidx.compose.material.icons.filled.SubtitlesOff
 import androidx.compose.material.icons.filled.ZoomOutMap
 import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -535,7 +535,7 @@ private fun PlayerControlsBar(
                 }) {
                     Text(text = "${rate}x", color = Color.White)
                 }
-                DropdownMenu(
+                GlassDropdownMenu(
                     expanded = showRateMenu,
                     onDismissRequest = { showRateMenu = false }
                 ) {
@@ -591,7 +591,7 @@ private fun PlayerControlsBar(
                             }
                         )
                     }
-                    DropdownMenu(
+                    GlassDropdownMenu(
                         expanded = showSubtitleMenu,
                         onDismissRequest = { showSubtitleMenu = false }
                     ) {
@@ -634,7 +634,7 @@ private fun PlayerControlsBar(
                         }
                     )
                 }
-                DropdownMenu(
+                GlassDropdownMenu(
                     expanded = showAudioMenu,
                     onDismissRequest = { showAudioMenu = false }
                 ) {
