@@ -105,6 +105,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
@@ -259,6 +261,7 @@ fun FilesScreen(
     onNewNote: (String?) -> Unit,
     onEditNote: (String, String) -> Unit,
     onBack: (() -> Unit)?,
+    onReplaceFolder: (String) -> Unit,
     viewModel: FilesViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -293,6 +296,13 @@ fun FilesScreen(
     val deleteConsentLauncher = LocalDeleteConsentLauncher.current
 
     CollectSnackbarMessages(viewModel.messages, snackbarHostState)
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(state.folderGone) {
+        if (!state.folderGone) return@LaunchedEffect
+        val survivor = viewModel.onFolderGone()
+        lifecycleOwner.lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.RESUMED) }
+        if (survivor != null) onReplaceFolder(survivor) else onBack?.invoke()
+    }
     LaunchedEffect(Unit) {
         viewModel.deleteConsentRequests.collect { request ->
             deleteConsentLauncher.launch(request) { granted ->

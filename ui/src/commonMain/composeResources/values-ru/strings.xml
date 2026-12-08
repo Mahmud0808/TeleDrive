@@ -960,6 +960,9 @@
     <string name="message_key_restored">Ключ шифрования восстановлен, переиндексация</string>
     <string name="message_moved_count">Перемещено %1$d</string>
     <string name="message_moved_to_trash">Перемещено в корзину</string>
+    <string name="message_folder_deleted">Эта папка удалена</string>
+    <string name="message_folder_merged">Эта папка объединена с другой папкой с таким же именем</string>
+    <string name="message_file_deleted">Этот файл удалён</string>
     <string name="message_moved_to_trash_count">Перемещено в корзину: %1$d</string>
     <string name="message_nothing_to_download">Нечего скачивать</string>
     <string name="message_rebuild_done">Индексация: добавлено %1$d, обновлено %2$d, удалено %3$d</string>

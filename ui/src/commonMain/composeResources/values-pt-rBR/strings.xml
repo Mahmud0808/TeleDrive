@@ -932,6 +932,9 @@
     <string name="message_key_restored">Chave de criptografia restaurada; reindexando</string>
     <string name="message_moved_count">%1$d movidos</string>
     <string name="message_moved_to_trash">Movido para a lixeira</string>
+    <string name="message_folder_deleted">Esta pasta foi excluída</string>
+    <string name="message_folder_merged">Esta pasta foi mesclada com outra pasta de mesmo nome</string>
+    <string name="message_file_deleted">Este arquivo foi excluído</string>
     <string name="message_moved_to_trash_count">%1$d movidos para a lixeira</string>
     <string name="message_nothing_to_download">Nada para baixar</string>
     <string name="message_rebuild_done">Reconstruído: %1$d adicionados, %2$d atualizados, %3$d removidos</string>

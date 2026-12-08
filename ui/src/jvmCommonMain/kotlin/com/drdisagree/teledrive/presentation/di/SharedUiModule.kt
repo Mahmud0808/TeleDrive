@@ -20,10 +20,12 @@ import com.drdisagree.teledrive.presentation.trash.TrashViewModel
 import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
+import com.drdisagree.teledrive.presentation.common.UserNotices
 
 val sharedUiModule = module {
     singleOf(::PreviewContentResolver)
     singleOf(::FileClipboard)
+    single { UserNotices() }
     viewModelOf(::AppViewModel)
     viewModelOf(::PreviewViewModel)
     viewModelOf(::ChannelsViewModel)

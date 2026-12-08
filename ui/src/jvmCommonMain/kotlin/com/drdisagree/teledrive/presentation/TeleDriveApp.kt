@@ -114,6 +114,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withTimeoutOrNull
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
+import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
+import com.drdisagree.teledrive.presentation.common.UserNotices
+import org.koin.compose.koinInject
+import androidx.compose.ui.unit.Dp
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarHost
 import com.drdisagree.teledrive.presentation.common.platformConfiguration
 import com.drdisagree.teledrive.presentation.navigation.isReadyForNavigation
 
@@ -405,8 +411,26 @@ private fun MainScaffold(
                     )
                 }
             }
+            NoticeHost(
+                bottomInset = if (!useRail && isTopLevel) BottomBarHeight else 0.dp,
+                modifier = Modifier.align(Alignment.BottomCenter)
+            )
         }
     }
+}
+
+@Composable
+private fun NoticeHost(bottomInset: Dp, modifier: Modifier = Modifier) {
+    val notices = koinInject<UserNotices>()
+    val hostState = remember { SnackbarHostState() }
+    CollectSnackbarMessages(notices.messages, hostState)
+    val inset by animateDpAsState(targetValue = bottomInset, label = "noticeInset")
+    SnackbarHost(
+        hostState = hostState,
+        modifier = modifier
+            .windowInsetsPadding(WindowInsets.navigationBars)
+            .padding(bottom = inset)
+    )
 }
 
 /** A single pill slides between items instead of each item drawing its own indicator. */

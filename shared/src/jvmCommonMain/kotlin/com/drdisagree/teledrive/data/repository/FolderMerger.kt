@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.data.repository
 
 import com.drdisagree.teledrive.core.common.SafeLog
+import com.drdisagree.teledrive.core.files.MergedFolders
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.FolderDao
 import com.drdisagree.teledrive.data.local.dao.FolderTombstoneDao
@@ -13,7 +14,8 @@ class FolderMerger(
     private val folderDao: FolderDao,
     private val fileDao: FileDao,
     private val tombstoneDao: FolderTombstoneDao,
-    private val database: TeleDriveDatabase
+    private val database: TeleDriveDatabase,
+    private val mergedFolders: MergedFolders
 ) {
 
     suspend fun mergeDuplicates(chatId: Long): Int {
@@ -42,6 +44,7 @@ class FolderMerger(
                     folderDao.retargetTrashedChildren(loser.id, survivor.id, now)
                     tombstoneDao.upsert(listOf(FolderTombstoneEntity(loser.id, chatId, now)))
                     folderDao.delete(loser.id)
+                    mergedFolders.record(loser.id, survivor.id)
                     merged++
                 }
             }

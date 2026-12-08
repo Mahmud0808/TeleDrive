@@ -918,6 +918,9 @@
     <string name="message_key_restored">加密密钥已恢复，正在重建索引</string>
     <string name="message_moved_count">已移动 %1$d 项</string>
     <string name="message_moved_to_trash">已移入回收站</string>
+    <string name="message_folder_deleted">此文件夹已被删除</string>
+    <string name="message_folder_merged">此文件夹已与另一个同名文件夹合并</string>
+    <string name="message_file_deleted">此文件已被删除</string>
     <string name="message_moved_to_trash_count">已移入回收站 %1$d 项</string>
     <string name="message_nothing_to_download">没有可下载的内容</string>
     <string name="message_rebuild_done">重建完成：新增 %1$d 个，更新 %2$d 个，移除 %3$d 个</string>

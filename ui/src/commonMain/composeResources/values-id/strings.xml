@@ -930,6 +930,9 @@
     <string name="message_key_restored">Kunci enkripsi berhasil dipulihkan, sedang mengindeks ulang...</string>
     <string name="message_moved_count">%1$d dipindahkan</string>
     <string name="message_moved_to_trash">Dipindahkan ke tempat sampah</string>
+    <string name="message_folder_deleted">Folder ini telah dihapus</string>
+    <string name="message_folder_merged">Folder ini digabungkan dengan folder lain yang bernama sama</string>
+    <string name="message_file_deleted">File ini telah dihapus</string>
     <string name="message_moved_to_trash_count">%1$d dipindahkan ke tempat sampah</string>
     <string name="message_nothing_to_download">Tidak ada file yang perlu diunduh</string>
     <string name="message_rebuild_done">Diindeks ulang: %1$d ditambah, %2$d diupdate, %3$d dihapus</string>

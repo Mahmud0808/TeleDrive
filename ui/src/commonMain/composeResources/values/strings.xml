@@ -935,6 +935,9 @@
     <string name="message_key_restored">Encryption key restored, reindexing</string>
     <string name="message_moved_count">Moved %1$d</string>
     <string name="message_moved_to_trash">Moved to trash</string>
+    <string name="message_folder_deleted">This folder was deleted</string>
+    <string name="message_folder_merged">This folder was merged with another folder of the same name</string>
+    <string name="message_file_deleted">This file was deleted</string>
     <string name="message_moved_to_trash_count">%1$d moved to trash</string>
     <string name="message_nothing_to_download">Nothing to download</string>
     <string name="message_rebuild_done">Rebuilt: %1$d added, %2$d updated, %3$d removed</string>

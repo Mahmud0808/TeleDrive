@@ -935,6 +935,9 @@
     <string name="message_key_restored">Chiave di crittografia ripristinata, reindicizzazione in corso</string>
     <string name="message_moved_count">Spostati: %1$d</string>
     <string name="message_moved_to_trash">Spostato nel cestino</string>
+    <string name="message_folder_deleted">Questa cartella è stata eliminata</string>
+    <string name="message_folder_merged">Questa cartella è stata unita a un'altra cartella con lo stesso nome</string>
+    <string name="message_file_deleted">Questo file è stato eliminato</string>
     <string name="message_moved_to_trash_count">%1$d elementi spostati nel cestino</string>
     <string name="message_nothing_to_download">Nulla da scaricare</string>
     <string name="message_rebuild_done">Ricostruito: %1$d aggiunti, %2$d aggiornati, %3$d rimossi</string>

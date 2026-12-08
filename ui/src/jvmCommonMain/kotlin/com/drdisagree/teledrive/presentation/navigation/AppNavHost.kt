@@ -138,7 +138,12 @@ fun AppNavHost(
                             Route.NoteEditor(fileId = fileId, title = title)
                         )
                     },
-                    onBack = if (isRoot) null else ({ navController.popBackStackOnce() })
+                    onBack = if (isRoot) null else ({ navController.popBackStackOnce() }),
+                    onReplaceFolder = { survivorId ->
+                        navController.navigate(Route.Files(survivorId)) {
+                            popUpTo(filesRoute) { inclusive = true }
+                        }
+                    }
                 )
             }
         }

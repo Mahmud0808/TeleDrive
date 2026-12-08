@@ -19,10 +19,12 @@ import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.presentation.common.UiText
+import com.drdisagree.teledrive.presentation.common.UserNotices
 import com.drdisagree.teledrive.presentation.common.toUiText
 import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.message_download_queued
+import com.drdisagree.teledrive.resources.message_file_deleted
 import com.drdisagree.teledrive.resources.message_moved_to_trash
 import com.drdisagree.teledrive.resources.message_renamed
 import com.drdisagree.teledrive.resources.message_upload_queued
@@ -50,6 +52,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -63,7 +66,8 @@ class PreviewViewModel(
     private val settingsRepository: SettingsRepository,
     private val contentResolver: PreviewContentResolver,
     private val mediaSourceFactory: MediaSourceFactory,
-    private val localStreamServer: LocalStreamServer
+    private val localStreamServer: LocalStreamServer,
+    private val notices: UserNotices
 ) : ViewModel() {
 
     private val route: Route.Preview = savedStateHandle.toRoute()
@@ -78,6 +82,8 @@ class PreviewViewModel(
     val infoTarget: StateFlow<DriveFile?> = _infoTarget.asStateFlow()
 
     private val contentCache = mutableMapOf<String, StateFlow<PreviewContent>>()
+
+    private val removedHere = mutableSetOf<String>()
 
     init {
         viewModelScope.launch {
@@ -207,7 +213,21 @@ class PreviewViewModel(
 
     fun observeFile(fileId: String): Flow<DriveFile?> = flow {
         fileRepository.reconcileLocalCopies(listOf(fileId))
-        emitAll(fileRepository.observeFile(fileId))
+        emitAll(
+            fileRepository.observeFile(fileId).onEach { file ->
+                if (file == null || file.isTrashed) onFileGone(fileId)
+            }
+        )
+    }
+
+    private fun onFileGone(fileId: String) {
+        if (fileId in removedHere) return
+        val files = _uiState.value.files
+        if (files.none { it.id == fileId }) return
+        removedHere += fileId
+        notices.post(UiText.Resource(Res.string.message_file_deleted))
+        val remaining = files.filterNot { it.id == fileId }
+        _uiState.update { it.copy(files = remaining, closed = remaining.isEmpty()) }
     }
 
     fun download(file: DriveFile) {
@@ -324,6 +344,7 @@ class PreviewViewModel(
     }
 
     fun moveToTrash(file: DriveFile) {
+        removedHere += file.id
         viewModelScope.launch {
             trashRepository.moveFilesToTrash(listOf(file.id))
             _messages.tryEmit(UiText.Resource(Res.string.message_moved_to_trash))

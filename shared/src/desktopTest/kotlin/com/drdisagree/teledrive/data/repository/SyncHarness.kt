@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.data.repository
 
+import com.drdisagree.teledrive.core.files.MergedFolders
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
@@ -40,7 +41,8 @@ internal class SyncHarness : AutoCloseable {
         database.folderDao(),
         database.fileDao(),
         database.folderTombstoneDao(),
-        database
+        database,
+        MergedFolders()
     )
     val folderState = FolderStateSynchronizer(
         storagePaths,
