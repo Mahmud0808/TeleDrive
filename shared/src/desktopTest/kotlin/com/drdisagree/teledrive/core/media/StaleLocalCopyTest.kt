@@ -43,6 +43,10 @@ class StaleLocalCopyTest {
         override fun fileUpdates(fileId: Int): Flow<TelegramFileInfo> = emptyFlow()
 
         override suspend fun cancelFileDownload(fileId: Int) = Unit
+
+        override fun claimFile(fileId: Int) = Unit
+
+        override fun releaseFile(fileId: Int) = Unit
     }
 
     @Test

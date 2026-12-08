@@ -9,21 +9,16 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
 
-/**
- * Reads a Telegram file by asking TDLib for fixed-size ranges only, so a reader that stops early,
- * such as a thumbnail grab, never leaves an open-ended download running. Playback keeps using
- * open-ended reads, which buffer more smoothly. Past [byteBudget] it reads as end of file.
- */
 internal class BoundedTelegramByteSource(
     private val telegramClient: TelegramClient,
     private val remoteFileId: String,
-    private val byteBudget: Long = Long.MAX_VALUE
+    private val byteBudget: Long = Long.MAX_VALUE,
+    private val interfered: () -> Boolean = { false }
 ) : MediaByteSource {
 
     private var fileId: Int = 0
     private var totalSize: Long = -1
 
-    /** Bytes asked of Telegram so far; an upper bound on what this source downloaded. */
     @Volatile
     var requestedBytes: Long = 0
         private set
@@ -38,7 +33,7 @@ internal class BoundedTelegramByteSource(
         val toRead = minOf(count.toLong(), totalSize - position)
         if (toRead <= 0) return ByteArray(0)
         readDownloaded(position, toRead)?.let { return it }
-        if (requestedBytes + toRead > byteBudget) return ByteArray(0)
+        if (interfered() || requestedBytes + toRead > byteBudget) return ByteArray(0)
         val limit = minOf(
             maxOf(toRead, CHUNK_BYTES),
             totalSize - position,
@@ -79,7 +74,7 @@ internal class BoundedTelegramByteSource(
     }
 
     override fun close() {
-        if (fileId != 0) {
+        if (fileId != 0 && !interfered()) {
             runCatching { runBlocking { telegramClient.cancelFileDownload(fileId) } }
         }
     }
