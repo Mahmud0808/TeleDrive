@@ -113,6 +113,7 @@ fun MediaPlayer(
     dataSourceFactory: TelegramDataSourceFactory,
     isActivePage: Boolean,
     controlsVisible: Boolean = true,
+    controlsHeld: Boolean = false,
     allowBackgroundPlayback: Boolean = false,
     preferredAudioLanguage: String = "",
     preferredSubtitleLanguage: String = "",
@@ -266,8 +267,10 @@ fun MediaPlayer(
         onDispose { player.removeListener(listener) }
     }
 
-    LaunchedEffect(controlsVisible, playing, interactionTick, activePage, audioOnly) {
-        if (!controlsVisible || !playing || !activePage || audioOnly) return@LaunchedEffect
+    LaunchedEffect(controlsVisible, controlsHeld, playing, interactionTick, activePage, audioOnly) {
+        if (!controlsVisible || controlsHeld || !playing || !activePage || audioOnly) {
+            return@LaunchedEffect
+        }
         delay(CONTROLLER_TIMEOUT_MS.milliseconds)
         notifyControls(false)
     }
