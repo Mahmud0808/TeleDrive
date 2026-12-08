@@ -60,6 +60,11 @@ android {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+        create("review") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
