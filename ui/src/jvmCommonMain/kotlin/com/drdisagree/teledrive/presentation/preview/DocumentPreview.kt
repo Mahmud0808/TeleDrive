@@ -205,6 +205,7 @@ private fun TableView(block: DocBlock.Table, textScale: Float, onOpenUrl: (Strin
     Column(
         modifier = Modifier
             .padding(vertical = 4.dp)
+            .keepHorizontalScroll()
             .horizontalScroll(rememberScrollState())
             .border(1.dp, border, RoundedCornerShape(6.dp))
     ) {

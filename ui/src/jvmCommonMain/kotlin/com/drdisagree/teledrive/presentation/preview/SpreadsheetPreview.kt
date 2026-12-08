@@ -95,7 +95,7 @@ private fun SheetGrid(sheet: SheetContent, bottomPadding: Dp, modifier: Modifier
     val rowHeaderWidth = remember(sheet) { (sheet.rows.size.toString().length * 9 + 16).coerceAtLeast(36).dp }
     val listState = rememberLazyListState()
     val horizontal = rememberScrollState()
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(modifier = modifier.fillMaxWidth().keepHorizontalScroll()) {
         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
             SelectionContainer {
                 LazyColumn(
