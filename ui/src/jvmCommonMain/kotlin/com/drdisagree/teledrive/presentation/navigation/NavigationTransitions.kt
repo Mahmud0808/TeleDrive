@@ -83,8 +83,12 @@ object NavigationTransitions {
                     animationSpec = tween(EXIT_MS, easing = EmphasizedAccelerate)
                 )
 
-    fun AnimatedContentTransitionScope<NavBackStackEntry>.isPeerSwitch(): Boolean =
-        initialState.isTopLevel() && targetState.isTopLevel()
+    fun AnimatedContentTransitionScope<NavBackStackEntry>.isPeerSwitch(): Boolean {
+        if (initialState.isTopLevel() && targetState.isTopLevel()) return true
+        val from = initialState.topLevelIndex() ?: return false
+        val to = targetState.topLevelIndex() ?: return false
+        return from != to
+    }
 
     fun AnimatedContentTransitionScope<NavBackStackEntry>.movesForward(): Boolean {
         val from = initialState.topLevelIndex() ?: return true
