@@ -4,11 +4,14 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.pdf.PdfRenderer
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.media.MediaMetadataRetriever
 import android.media.ThumbnailUtils
 import android.os.Build
+import android.os.ParcelFileDescriptor
 import android.util.Size
 import com.drdisagree.teledrive.core.crypto.CryptoKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
@@ -199,9 +202,38 @@ class AndroidThumbnailStore(
             MimeTypes.isImage(mimeType) -> decodeImageThumbnail(file)
             MimeTypes.isVideo(mimeType) -> decodeVideoThumbnail(file)
             MimeTypes.isApk(mimeType, file.name) -> decodeApkIcon(file)
+            MimeTypes.isPdf(mimeType) -> decodePdfThumbnail(file)
             else -> null
         }
     }.getOrNull()
+
+    /** Renders the first page on white, scaled to the thumbnail size. */
+    private fun decodePdfThumbnail(file: File): Bitmap? {
+        val descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
+        try {
+            val renderer = PdfRenderer(descriptor)
+            try {
+                if (renderer.pageCount <= 0) return null
+                val page = renderer.openPage(0)
+                try {
+                    val longest = maxOf(page.width, page.height).coerceAtLeast(1)
+                    val scale = MAX_DIMENSION.toFloat() / longest
+                    val width = (page.width * scale).toInt().coerceAtLeast(1)
+                    val height = (page.height * scale).toInt().coerceAtLeast(1)
+                    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                    bitmap.eraseColor(Color.WHITE)
+                    page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                    return bitmap
+                } finally {
+                    page.close()
+                }
+            } finally {
+                renderer.close()
+            }
+        } finally {
+            runCatching { descriptor.close() }
+        }
+    }
 
     private fun decodeApkIcon(file: File): Bitmap? {
         val bitmapFromPm = runCatching {
