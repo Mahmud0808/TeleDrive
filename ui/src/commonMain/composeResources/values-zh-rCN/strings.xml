@@ -742,6 +742,9 @@
     <string name="settings_shows_hidden_collection_home">在首页显示“已隐藏”集合</string>
     <string name="settings_theme">主题</string>
     <string name="settings_language">语言</string>
+    <string name="settings_app_icon">应用图标</string>
+    <string name="settings_app_icon_note_android">部分启动器会在图标更改时移除主屏幕快捷方式。</string>
+    <string name="settings_app_icon_note_desktop">在 TeleDrive 运行时更改窗口和任务栏图标。</string>
     <string name="language_system">跟随系统</string>
     <string name="language_english">English</string>
     <string name="language_russian">Русский</string>
@@ -1006,4 +1009,19 @@
     <string name="channels_remove_picture">移除图片</string>
     <string name="channels_updating_picture">正在更新图片…</string>
     <string name="error_image_unreadable">无法读取该图片</string>
+    <string-array name="launcher_icon_labels">
+        <item>经典</item>
+        <item>浅色</item>
+        <item>午夜</item>
+        <item>磨砂玻璃</item>
+        <item>黏土</item>
+        <item>霓虹</item>
+        <item>蓝图</item>
+        <item>纸艺</item>
+        <item>像素</item>
+        <item>日落</item>
+        <item>极光</item>
+        <item>金色</item>
+        <item>Monet</item>
+    </string-array>
 </resources>

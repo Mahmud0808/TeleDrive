@@ -756,6 +756,9 @@
     <string name="settings_shows_hidden_collection_home">Shows the Hidden collection on the home screen</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_language">Language</string>
+    <string name="settings_app_icon">App icon</string>
+    <string name="settings_app_icon_note_android">Some launchers remove the home screen shortcut when the icon changes.</string>
+    <string name="settings_app_icon_note_desktop">Changes the window and taskbar icon while TeleDrive is running.</string>
     <string name="language_system">System default</string>
     <string name="language_english">English</string>
     <string name="language_russian">Русский</string>
@@ -1023,4 +1026,19 @@
     <string name="channels_remove_picture">Remove picture</string>
     <string name="channels_updating_picture">Updating picture…</string>
     <string name="error_image_unreadable">Couldn\'t read that image</string>
+    <string-array name="launcher_icon_labels">
+        <item>Classic</item>
+        <item>Light</item>
+        <item>Midnight</item>
+        <item>Frosted Glass</item>
+        <item>Clay</item>
+        <item>Neon</item>
+        <item>Blueprint</item>
+        <item>Papercraft</item>
+        <item>Pixel</item>
+        <item>Sunset</item>
+        <item>Aurora</item>
+        <item>Gold</item>
+        <item>Monet</item>
+    </string-array>
 </resources>

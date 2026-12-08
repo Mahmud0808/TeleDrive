@@ -107,6 +107,7 @@ class SettingsRepositoryImpl(
                 ?: defaults.keyBackupCreated,
             theme = enumOrDefault(this[PreferenceKeys.THEME], defaults.theme),
             language = AppLanguage.fromCode(this[PreferenceKeys.LANGUAGE]),
+            launcherIcon = enumOrDefault(this[PreferenceKeys.LAUNCHER_ICON], defaults.launcherIcon),
             dynamicColor = this[PreferenceKeys.DYNAMIC_COLOR] ?: defaults.dynamicColor,
             liquidGlass = this[PreferenceKeys.LIQUID_GLASS] ?: defaults.liquidGlass,
             liquidGlassBatterySaver = this[PreferenceKeys.LIQUID_GLASS_BATTERY_SAVER]
@@ -204,6 +205,7 @@ class SettingsRepositoryImpl(
         this[PreferenceKeys.FOLDER_OWNERSHIP_REPAIRED] = prefs.folderOwnershipRepaired
         this[PreferenceKeys.THEME] = prefs.theme.name
         this[PreferenceKeys.LANGUAGE] = prefs.language.code
+        this[PreferenceKeys.LAUNCHER_ICON] = prefs.launcherIcon.name
         this[PreferenceKeys.DYNAMIC_COLOR] = prefs.dynamicColor
         this[PreferenceKeys.LIQUID_GLASS] = prefs.liquidGlass
         this[PreferenceKeys.LIQUID_GLASS_BATTERY_SAVER] = prefs.liquidGlassBatterySaver

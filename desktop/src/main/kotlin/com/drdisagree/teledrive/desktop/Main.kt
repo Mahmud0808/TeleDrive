@@ -8,6 +8,10 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Notification
 import androidx.compose.ui.window.Tray
@@ -33,10 +37,8 @@ import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
 import com.drdisagree.teledrive.data.repository.FolderOwnershipRepair
 import com.drdisagree.teledrive.desktop.di.desktopModule
-import com.drdisagree.teledrive.desktop.resources.Res
 import com.drdisagree.teledrive.desktop.resources.Res as DesktopRes
 import com.drdisagree.teledrive.desktop.resources.app_already_running
-import com.drdisagree.teledrive.desktop.resources.app_icon
 import com.drdisagree.teledrive.desktop.resources.tray_back_up_now
 import com.drdisagree.teledrive.desktop.resources.tray_open
 import com.drdisagree.teledrive.desktop.resources.tray_quit
@@ -48,9 +50,11 @@ import com.drdisagree.teledrive.desktop.tray.TrayHint
 import com.drdisagree.teledrive.desktop.ui.FullscreenController
 import com.drdisagree.teledrive.desktop.ui.LocalFullscreenController
 import com.drdisagree.teledrive.desktop.ui.ProvideDesktopPlatformActions
+import com.drdisagree.teledrive.desktop.ui.drawable
 import com.drdisagree.teledrive.desktop.window.WindowsTitleBar
 import com.drdisagree.teledrive.domain.model.AppTheme
 import com.drdisagree.teledrive.domain.model.BackupTrigger
+import com.drdisagree.teledrive.domain.model.LauncherIcon
 import com.drdisagree.teledrive.domain.repository.BackupRepository
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
@@ -61,6 +65,7 @@ import com.drdisagree.teledrive.presentation.theme.systemDarkTheme
 import com.drdisagree.teledrive.resources.Res as SharedRes
 import com.drdisagree.teledrive.resources.app_name
 import java.awt.Dimension
+import java.awt.Taskbar
 import javax.swing.JOptionPane
 import kotlin.system.exitProcess
 import kotlinx.coroutines.CoroutineScope
@@ -145,11 +150,25 @@ fun main(args: Array<String>) {
         LaunchedEffect(windowVisible, keepRunning) {
             if (!windowVisible && keepRunning == false) exitApplication()
         }
+        val launcherIcon by remember {
+            settingsRepository.preferences.map { it.launcherIcon }.distinctUntilChanged()
+        }.collectAsState(initial = LauncherIcon.CLASSIC)
+        val appIcon = painterResource(launcherIcon.drawable)
+        LaunchedEffect(appIcon) {
+            if (Taskbar.isTaskbarSupported() &&
+                Taskbar.getTaskbar().isSupported(Taskbar.Feature.ICON_IMAGE)
+            ) {
+                runCatching {
+                    Taskbar.getTaskbar().iconImage =
+                        appIcon.toAwtImage(Density(1f), LayoutDirection.Ltr, Size(512f, 512f))
+                }
+            }
+        }
         val hintTitle = stringResource(DesktopRes.string.tray_running_title)
         val hintMessage = stringResource(DesktopRes.string.tray_running_message)
         if (keepRunning == true || !windowVisible) {
             Tray(
-                icon = painterResource(Res.drawable.app_icon),
+                icon = appIcon,
                 state = trayState,
                 tooltip = stringResource(SharedRes.string.app_name),
                 onAction = showWindow,
@@ -191,7 +210,7 @@ fun main(args: Array<String>) {
             },
             visible = windowVisible,
             title = stringResource(SharedRes.string.app_name),
-            icon = painterResource(Res.drawable.app_icon),
+            icon = appIcon,
             state = windowState
         ) {
             window.minimumSize = Dimension(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)

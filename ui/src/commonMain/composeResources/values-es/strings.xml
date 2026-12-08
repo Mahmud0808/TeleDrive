@@ -756,6 +756,9 @@
     <string name="settings_shows_hidden_collection_home">Muestra la colección Ocultos en la pantalla de inicio</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_language">Idioma</string>
+    <string name="settings_app_icon">Icono de la app</string>
+    <string name="settings_app_icon_note_android">Algunos launchers eliminan el acceso directo de la pantalla de inicio al cambiar el icono.</string>
+    <string name="settings_app_icon_note_desktop">Cambia el icono de la ventana y de la barra de tareas mientras TeleDrive está en ejecución.</string>
     <string name="language_system">Predeterminado del sistema</string>
     <string name="language_english">English</string>
     <string name="language_russian">Русский</string>
@@ -1023,4 +1026,19 @@
     <string name="channels_remove_picture">Quitar imagen</string>
     <string name="channels_updating_picture">Actualizando imagen…</string>
     <string name="error_image_unreadable">No se pudo leer esa imagen</string>
+    <string-array name="launcher_icon_labels">
+        <item>Clásico</item>
+        <item>Claro</item>
+        <item>Medianoche</item>
+        <item>Vidrio esmerilado</item>
+        <item>Arcilla</item>
+        <item>Neón</item>
+        <item>Plano</item>
+        <item>Papel</item>
+        <item>Píxel</item>
+        <item>Atardecer</item>
+        <item>Aurora</item>
+        <item>Oro</item>
+        <item>Monet</item>
+    </string-array>
 </resources>

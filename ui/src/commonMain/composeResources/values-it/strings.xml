@@ -756,6 +756,9 @@
     <string name="settings_shows_hidden_collection_home">Mostra la raccolta "Nascosti" nella schermata iniziale</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_language">Lingua</string>
+    <string name="settings_app_icon">Icona dell'app</string>
+    <string name="settings_app_icon_note_android">Alcuni launcher rimuovono la scorciatoia dalla schermata Home quando l'icona cambia.</string>
+    <string name="settings_app_icon_note_desktop">Cambia l'icona della finestra e della barra delle applicazioni mentre TeleDrive è in esecuzione.</string>
     <string name="language_system">Predefinito di sistema</string>
     <string name="language_english">Inglese</string>
     <string name="language_russian">Russo</string>
@@ -1023,5 +1026,20 @@
     <string name="channels_remove_picture">Rimuovi immagine</string>
     <string name="channels_updating_picture">Aggiornamento immagine…</string>
     <string name="error_image_unreadable">Impossibile leggere l\'immagine</string>
+    <string-array name="launcher_icon_labels">
+        <item>Classica</item>
+        <item>Chiara</item>
+        <item>Mezzanotte</item>
+        <item>Vetro satinato</item>
+        <item>Argilla</item>
+        <item>Neon</item>
+        <item>Progetto</item>
+        <item>Carta</item>
+        <item>Pixel</item>
+        <item>Tramonto</item>
+        <item>Aurora</item>
+        <item>Oro</item>
+        <item>Monet</item>
+    </string-array>
 </resources>
 	

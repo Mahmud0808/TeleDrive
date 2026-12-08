@@ -228,7 +228,8 @@ fun ProvidePlatformActions(content: @Composable () -> Unit) {
         LocalDeviceOwnerGate provides deviceOwnerGate,
         LocalAppVersion provides BuildConfig.VERSION_NAME,
         LocalPlatformScreens provides AndroidPlatformScreens,
-        LocalPlatformCapabilities provides capabilities
+        LocalPlatformCapabilities provides capabilities,
+        LocalLauncherIconOptions provides AndroidLauncherIconOptions.takeUnless { capabilities.usesRemoteControl }
     ) {
         content()
 

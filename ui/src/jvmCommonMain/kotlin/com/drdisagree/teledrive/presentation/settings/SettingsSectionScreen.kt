@@ -40,6 +40,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drdisagree.teledrive.core.telegram.TelegramConnectionState
 import com.drdisagree.teledrive.domain.model.AppLanguage
 import com.drdisagree.teledrive.domain.model.AppTheme
+import com.drdisagree.teledrive.domain.model.LauncherIcon
 import com.drdisagree.teledrive.domain.model.LayoutDensity
 import com.drdisagree.teledrive.domain.model.ViewMode
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
@@ -59,6 +60,7 @@ import com.drdisagree.teledrive.presentation.platform.LocalDeviceOwnerGate
 import com.drdisagree.teledrive.presentation.platform.LocalDownloadLocationConfigurable
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
 import com.drdisagree.teledrive.presentation.platform.LocalFolderPicker
+import com.drdisagree.teledrive.presentation.platform.LocalLauncherIconOptions
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.LocalStandardFolders
 import com.drdisagree.teledrive.presentation.platform.PickResult
@@ -81,9 +83,11 @@ import com.drdisagree.teledrive.resources.language_portuguese_br
 import com.drdisagree.teledrive.resources.language_russian
 import com.drdisagree.teledrive.resources.language_spanish
 import com.drdisagree.teledrive.resources.language_system
+import com.drdisagree.teledrive.resources.launcher_icon_labels
 import com.drdisagree.teledrive.resources.lock_timeout_labels
 import com.drdisagree.teledrive.resources.rebuild_indexed_files
 import com.drdisagree.teledrive.resources.settings_add_another_folder
+import com.drdisagree.teledrive.resources.settings_app_icon
 import com.drdisagree.teledrive.resources.settings_app_lock
 import com.drdisagree.teledrive.resources.settings_archived_shortcut
 import com.drdisagree.teledrive.resources.settings_auto_clear_trash
@@ -1025,6 +1029,8 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
     val capabilities = LocalPlatformCapabilities.current
     var showThemeDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
+    val iconOptions = LocalLauncherIconOptions.current
+    val iconLabels = LauncherIcon.entries.zip(stringArrayResource(Res.array.launcher_icon_labels)).toMap()
 
     if (showThemeDialog) {
         ChoiceDialog(
@@ -1052,6 +1058,18 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         )
     }
 
+    if (iconOptions != null) {
+        SettingsGroup(stringResource(Res.string.settings_app_icon)) {
+            add {
+                LauncherIconPicker(
+                    options = iconOptions,
+                    labels = iconLabels,
+                    selected = prefs.launcherIcon,
+                    onSelect = { choice -> viewModel.update { it.copy(launcherIcon = choice) } }
+                )
+            }
+        }
+    }
     SettingsGroup(stringResource(Res.string.settings_group_style)) {
         add {
             SettingsClickRow(

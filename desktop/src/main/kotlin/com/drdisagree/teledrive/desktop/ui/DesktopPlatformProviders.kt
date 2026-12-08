@@ -24,6 +24,7 @@ import com.drdisagree.teledrive.presentation.platform.LocalFileRevealer
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
 import com.drdisagree.teledrive.presentation.platform.LocalFolderPicker
 import com.drdisagree.teledrive.presentation.platform.LocalImagePicker
+import com.drdisagree.teledrive.presentation.platform.LocalLauncherIconOptions
 import com.drdisagree.teledrive.presentation.platform.LocalMultiFilePicker
 import com.drdisagree.teledrive.presentation.platform.LocalPermissionRequester
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
@@ -190,6 +191,7 @@ fun ProvideDesktopPlatformActions(content: @Composable () -> Unit) {
         LocalPlatformScreens provides DesktopPlatformScreens,
         LocalFileRevealer provides fileRevealer,
         LocalPlatformCapabilities provides capabilities,
+        LocalLauncherIconOptions provides DesktopLauncherIconOptions,
         content = content
     )
 }

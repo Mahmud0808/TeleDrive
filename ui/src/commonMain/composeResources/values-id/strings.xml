@@ -751,6 +751,9 @@
     <string name="settings_shows_hidden_collection_home">Tampilkan koleksi Tersembunyi di layar beranda</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_language">Bahasa</string>
+    <string name="settings_app_icon">Ikon aplikasi</string>
+    <string name="settings_app_icon_note_android">Beberapa launcher menghapus pintasan layar utama saat ikon diganti.</string>
+    <string name="settings_app_icon_note_desktop">Mengganti ikon jendela dan taskbar selama TeleDrive berjalan.</string>
     <string name="language_system">Sistem Default</string>
     <string name="language_english">English</string>
     <string name="language_russian">Русский</string>
@@ -1018,4 +1021,19 @@
     <string name="channels_remove_picture">Hapus gambar</string>
     <string name="channels_updating_picture">Memperbarui gambar…</string>
     <string name="error_image_unreadable">Tidak dapat membaca gambar itu</string>
+    <string-array name="launcher_icon_labels">
+        <item>Klasik</item>
+        <item>Terang</item>
+        <item>Tengah Malam</item>
+        <item>Kaca Buram</item>
+        <item>Tanah Liat</item>
+        <item>Neon</item>
+        <item>Cetak Biru</item>
+        <item>Kertas</item>
+        <item>Piksel</item>
+        <item>Senja</item>
+        <item>Aurora</item>
+        <item>Emas</item>
+        <item>Monet</item>
+    </string-array>
 </resources>

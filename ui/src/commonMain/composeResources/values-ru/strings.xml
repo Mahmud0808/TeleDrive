@@ -784,6 +784,9 @@
     <string name="settings_shows_hidden_collection_home">Отображает коллекцию «Скрытое» на главном экране</string>
     <string name="settings_theme">Тема оформления</string>
     <string name="settings_language">Язык приложения</string>
+    <string name="settings_app_icon">Значок приложения</string>
+    <string name="settings_app_icon_note_android">Некоторые лаунчеры удаляют ярлык с главного экрана при смене значка.</string>
+    <string name="settings_app_icon_note_desktop">Меняет значок окна и панели задач, пока TeleDrive запущен.</string>
     <string name="language_system">Системный (по умолчанию)</string>
     <string name="language_english">English</string>
     <string name="language_russian">Русский</string>
@@ -1048,4 +1051,19 @@
     <string name="channels_remove_picture">Удалить изображение</string>
     <string name="channels_updating_picture">Обновление изображения…</string>
     <string name="error_image_unreadable">Не удалось прочитать изображение</string>
+    <string-array name="launcher_icon_labels">
+        <item>Классический</item>
+        <item>Светлый</item>
+        <item>Полночь</item>
+        <item>Матовое стекло</item>
+        <item>Глина</item>
+        <item>Неон</item>
+        <item>Чертёж</item>
+        <item>Бумага</item>
+        <item>Пиксели</item>
+        <item>Закат</item>
+        <item>Сияние</item>
+        <item>Золото</item>
+        <item>Monet</item>
+    </string-array>
 </resources>

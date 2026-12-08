@@ -24,12 +24,15 @@ import com.drdisagree.teledrive.core.common.AppNotifications
 import com.drdisagree.teledrive.core.files.PendingShare
 import com.drdisagree.teledrive.core.media.PipController
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
+import com.drdisagree.teledrive.presentation.platform.LauncherIconSwitcher
 import com.drdisagree.teledrive.presentation.platform.ProvidePlatformActions
 import com.drdisagree.teledrive.presentation.platform.ProvideTvFocus
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
 
 /** BiometricPrompt requires a FragmentActivity. */
@@ -69,6 +72,19 @@ class MainActivity : FragmentActivity() {
                         pipController.setSecureWindow(locked)
                     }
             }
+        }
+    }
+
+    private fun observeLauncherIcon() {
+        lifecycleScope.launch {
+            settingsRepository.preferences
+                .map { it.launcherIcon }
+                .distinctUntilChanged()
+                .collect { icon ->
+                    withContext(Dispatchers.IO) {
+                        LauncherIconSwitcher.apply(applicationContext, icon)
+                    }
+                }
         }
     }
 
@@ -140,6 +156,7 @@ class MainActivity : FragmentActivity() {
         )
         applyWindowBackground()
         observeScreenshotProtection()
+        observeLauncherIcon()
         handleIntent(intent)
         setContent {
             ProvideTvFocus {
