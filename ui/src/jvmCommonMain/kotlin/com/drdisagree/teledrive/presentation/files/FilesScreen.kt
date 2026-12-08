@@ -672,22 +672,24 @@ fun FilesScreen(
                                                     contentDescription = stringResource(Res.string.files_new_folder)
                                                 )
                                             }
-                                            IconButton(onClick = { showSortMenu = true }) {
-                                                Icon(
-                                                    Icons.AutoMirrored.Filled.Sort,
-                                                    contentDescription = stringResource(Res.string.files_sort)
+                                            Box {
+                                                IconButton(onClick = { showSortMenu = true }) {
+                                                    Icon(
+                                                        Icons.AutoMirrored.Filled.Sort,
+                                                        contentDescription = stringResource(Res.string.files_sort)
+                                                    )
+                                                }
+                                                SortMenu(
+                                                    expanded = showSortMenu,
+                                                    current = state.sortField,
+                                                    direction = state.sortDirection,
+                                                    onDismiss = { showSortMenu = false },
+                                                    onSelect = { field, direction ->
+                                                        showSortMenu = false
+                                                        viewModel.setSort(field, direction)
+                                                    }
                                                 )
                                             }
-                                            SortMenu(
-                                                expanded = showSortMenu,
-                                                current = state.sortField,
-                                                direction = state.sortDirection,
-                                                onDismiss = { showSortMenu = false },
-                                                onSelect = { field, direction ->
-                                                    showSortMenu = false
-                                                    viewModel.setSort(field, direction)
-                                                }
-                                            )
                                         }
                                     }
                                 }
