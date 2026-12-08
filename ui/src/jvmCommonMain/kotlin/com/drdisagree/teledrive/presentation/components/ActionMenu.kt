@@ -1,9 +1,9 @@
 package com.drdisagree.teledrive.presentation.components
 
+import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -42,7 +42,7 @@ fun ActionMenu(
 
     val parent = stack.lastOrNull()
 
-    DropdownMenu(
+    GlassDropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
         offset = EDGE_INSET,

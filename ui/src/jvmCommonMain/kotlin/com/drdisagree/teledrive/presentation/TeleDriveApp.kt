@@ -39,6 +39,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
@@ -80,6 +81,13 @@ import com.drdisagree.teledrive.domain.model.AppLanguage
 import com.drdisagree.teledrive.domain.model.AppTheme
 import com.drdisagree.teledrive.presentation.applock.LockScreen
 import com.drdisagree.teledrive.presentation.components.LocalCompactLayout
+import com.drdisagree.teledrive.presentation.components.glass.GlassBackdrop
+import com.drdisagree.teledrive.presentation.components.glass.GlassStyles
+import com.drdisagree.teledrive.presentation.components.glass.LocalLiquidGlass
+import com.drdisagree.teledrive.presentation.components.glass.liquidGlass
+import com.drdisagree.teledrive.presentation.components.glass.glassSource
+import com.drdisagree.teledrive.presentation.components.glass.liquidGlassSupported
+import com.drdisagree.teledrive.presentation.components.glass.rememberGlassBackdrop
 import com.drdisagree.teledrive.presentation.components.SessionBrokenDialog
 import com.drdisagree.teledrive.presentation.components.DamagedUploadsDialog
 import com.drdisagree.teledrive.presentation.components.UpdateDialog
@@ -168,10 +176,13 @@ fun TeleDriveApp(
         true
     }
 
+    val liquidGlass = state.liquidGlass && liquidGlassSupported
+
     TeleDriveTheme(darkTheme = darkTheme, dynamicColor = state.dynamicColor) {
         CompositionLocalProvider(
             (LocalLocaleList as ProvidableCompositionLocal<LocaleList>) provides targetLocaleList,
-            LocalCompactLayout provides state.compactLayout
+            LocalCompactLayout provides state.compactLayout,
+            LocalLiquidGlass provides liquidGlass
         ) {
             when {
                 state.loading -> Box(
@@ -332,13 +343,16 @@ private fun MainScaffold(
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
         ) {
+            val navBackdrop = if (LocalLiquidGlass.current) rememberGlassBackdrop() else null
             CompositionLocalProvider(
                 LocalBottomBarHeight provides BottomBarHeight
             ) {
                 AppNavHost(
                     navController = navController,
                     startDestination = startDestination,
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .glassSource(navBackdrop)
                 )
             }
             var navSlots by remember { mutableStateOf(emptyMap<Int, DpRect>()) }
@@ -358,6 +372,7 @@ private fun MainScaffold(
                 modifier = Modifier.align(Alignment.BottomCenter)
             ) {
                 FloatingNavigationBar(
+                    backdrop = navBackdrop,
                     selectedIndex = selectedNavIndex,
                     onNavigate = { navigateTopLevel(navController, it) },
                     slots = navSlots,
@@ -373,6 +388,7 @@ private fun MainScaffold(
 /** A single pill slides between items instead of each item drawing its own indicator. */
 @Composable
 private fun FloatingNavigationBar(
+    backdrop: GlassBackdrop?,
     selectedIndex: Int,
     onNavigate: (TopLevelDestination) -> Unit,
     slots: Map<Int, DpRect>,
@@ -394,15 +410,7 @@ private fun FloatingNavigationBar(
         label = "pillWidth"
     )
 
-    Surface(
-        shape = RoundedCornerShape(BAR_CORNER),
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-        tonalElevation = 3.dp,
-        shadowElevation = 6.dp,
-        modifier = Modifier
-            .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(horizontal = BAR_MARGIN, vertical = BAR_MARGIN)
-    ) {
+    NavigationBarContainer(backdrop) {
         Box(
             modifier = Modifier
                 .height(BAR_HEIGHT)
@@ -415,9 +423,18 @@ private fun FloatingNavigationBar(
                         .offset(x = pillX)
                         .width(pillWidth)
                         .height(PILL_HEIGHT)
-                        .background(
-                            color = MaterialTheme.colorScheme.secondaryContainer,
-                            shape = CircleShape
+                        .then(
+                            if (backdrop != null) {
+                                Modifier.liquidGlass(
+                                    backdrop,
+                                    GlassStyles.indicator(MaterialTheme.colorScheme.secondaryContainer)
+                                )
+                            } else {
+                                Modifier.background(
+                                    color = MaterialTheme.colorScheme.secondaryContainer,
+                                    shape = CircleShape
+                                )
+                            }
                         )
                 )
             }
@@ -442,6 +459,35 @@ private fun FloatingNavigationBar(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun NavigationBarContainer(backdrop: GlassBackdrop?, content: @Composable () -> Unit) {
+    val placement = Modifier
+        .windowInsetsPadding(WindowInsets.navigationBars)
+        .padding(horizontal = BAR_MARGIN, vertical = BAR_MARGIN)
+    if (backdrop == null) {
+        Surface(
+            shape = RoundedCornerShape(BAR_CORNER),
+            color = MaterialTheme.colorScheme.surfaceContainerHighest,
+            tonalElevation = 3.dp,
+            shadowElevation = 6.dp,
+            modifier = placement,
+            content = content
+        )
+        return
+    }
+    Box(
+        modifier = placement.liquidGlass(
+            backdrop,
+            GlassStyles.bar(BAR_CORNER, MaterialTheme.colorScheme.surfaceContainerHighest)
+        )
+    ) {
+        CompositionLocalProvider(
+            LocalContentColor provides MaterialTheme.colorScheme.onSurface,
+            content = content
+        )
     }
 }
 

@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.presentation.transfers
 
+import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -25,14 +26,12 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material3.Card
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ripple
@@ -62,6 +61,9 @@ import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
@@ -147,64 +149,72 @@ fun TransfersScreen(
     val listState = rememberLazyListState()
     val lifted by rememberToolbarLift(listState)
 
-    Scaffold(
+    GlassScaffold(
         topBar = {
             TopAppBar(
                 colors = liftedTopAppBarColors(lifted),
-                title = { Text(stringResource(Res.string.transfers)) },
+                title = {
+                    GlassToolbarTitle { Text(stringResource(Res.string.transfers)) }
+                },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(Res.string.common_back)
-                        )
+                    GlassToolbarItem {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(Res.string.common_back)
+                            )
+                        }
                     }
                 },
                 actions = {
-                    if (state.active.isNotEmpty()) {
-                        IconButton(onClick = viewModel::pauseAll) {
-                            Icon(
-                                Icons.Filled.Pause,
-                                contentDescription = stringResource(Res.string.transfers_pause)
-                            )
-                        }
-                    } else if (state.paused.isNotEmpty()) {
-                        IconButton(onClick = viewModel::resumeAll) {
-                            Icon(
-                                Icons.Filled.PlayArrow,
-                                contentDescription = stringResource(Res.string.transfers_resume)
-                            )
-                        }
-                    }
-                    IconButton(onClick = { showMenu = true }) {
-                        Icon(
-                            Icons.Filled.MoreVert,
-                            contentDescription = stringResource(Res.string.common_actions)
-                        )
-                    }
-                    DropdownMenu(
-                        expanded = showMenu,
-                        onDismissRequest = { showMenu = false }
-                    ) {
-                        FocusRingHost {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.transfers_cancel)) },
-                                enabled = state.active.isNotEmpty() ||
-                                        state.paused.isNotEmpty() ||
-                                        state.failed.isNotEmpty(),
-                                onClick = {
-                                    showMenu = false
-                                    confirmCancelAll = true
+                    GlassToolbarItem {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (state.active.isNotEmpty()) {
+                                IconButton(onClick = viewModel::pauseAll) {
+                                    Icon(
+                                        Icons.Filled.Pause,
+                                        contentDescription = stringResource(Res.string.transfers_pause)
+                                    )
                                 }
-                            )
-                            DropdownMenuItem(
-                                text = { Text(stringResource(Res.string.transfers_clear_finished)) },
-                                enabled = state.completed.isNotEmpty(),
-                                onClick = {
-                                    showMenu = false
-                                    confirmClearFinished = true
+                            } else if (state.paused.isNotEmpty()) {
+                                IconButton(onClick = viewModel::resumeAll) {
+                                    Icon(
+                                        Icons.Filled.PlayArrow,
+                                        contentDescription = stringResource(Res.string.transfers_resume)
+                                    )
                                 }
-                            )
+                            }
+                            IconButton(onClick = { showMenu = true }) {
+                                Icon(
+                                    Icons.Filled.MoreVert,
+                                    contentDescription = stringResource(Res.string.common_actions)
+                                )
+                            }
+                            GlassDropdownMenu(
+                                expanded = showMenu,
+                                onDismissRequest = { showMenu = false }
+                            ) {
+                                FocusRingHost {
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(Res.string.transfers_cancel)) },
+                                        enabled = state.active.isNotEmpty() ||
+                                                state.paused.isNotEmpty() ||
+                                                state.failed.isNotEmpty(),
+                                        onClick = {
+                                            showMenu = false
+                                            confirmCancelAll = true
+                                        }
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(Res.string.transfers_clear_finished)) },
+                                        enabled = state.completed.isNotEmpty(),
+                                        onClick = {
+                                            showMenu = false
+                                            confirmClearFinished = true
+                                        }
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -220,7 +230,7 @@ fun TransfersScreen(
                 description = stringResource(Res.string.transfers_uploads_downloads_appear_here),
                 modifier = Modifier.padding(padding)
             )
-            return@Scaffold
+            return@GlassScaffold
         }
         val activeTitle = stringResource(Res.string.transfers_section_active)
         val pausedTitle = stringResource(Res.string.transfers_section_paused)

@@ -1,5 +1,15 @@
 package com.drdisagree.teledrive.presentation.preview
 
+import com.drdisagree.teledrive.presentation.components.glass.rememberGlassBackdrop
+import com.drdisagree.teledrive.presentation.components.glass.glassSource
+import com.drdisagree.teledrive.presentation.components.glass.LocalLiquidGlass
+import com.drdisagree.teledrive.presentation.components.glass.LocalGlassMenuBackdrop
+import com.drdisagree.teledrive.presentation.components.glass.LocalGlassBackdrop
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
+import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
+import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.CompositionLocalProvider
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.ActivityNotFoundException
@@ -60,7 +70,6 @@ import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -301,6 +310,7 @@ fun PreviewScreen(
         runCatching { backFocus.requestFocus() }
     }
 
+    val previewBackdrop = if (LocalLiquidGlass.current) rememberGlassBackdrop() else null
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         snackbarHost = { SnackbarHost(snackbarHostState) }
@@ -311,6 +321,7 @@ fun PreviewScreen(
                 beyondViewportPageCount = 1,
                 modifier = Modifier
                     .fillMaxSize()
+                    .glassSource(previewBackdrop)
                     .background(MaterialTheme.colorScheme.surfaceContainerLowest)
                     .focusRequester(stageFocus)
                     .onFocusChanged { stageFocused = it.isFocused }
@@ -388,189 +399,206 @@ fun PreviewScreen(
                         true
                     }
             ) {
-                TopAppBar(
-                    title = {
-                        Text(
-                            currentFile.name,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                    },
-                    navigationIcon = {
-                        IconButton(
-                            onClick = onBack,
-                            modifier = Modifier.focusRequester(backFocus)
-                        ) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(Res.string.common_back)
-                            )
-                        }
-                    },
-                    actions = {
-                        if (MimeTypes.isText(currentFile.mimeType)) {
-                            IconButton(
-                                onClick = {
-                                    onEditNote(
-                                        currentFile.id,
-                                        currentFile.name.substringBeforeLast('.')
+                CompositionLocalProvider(
+                    LocalGlassBackdrop provides previewBackdrop,
+                    LocalGlassMenuBackdrop provides previewBackdrop
+                ) {
+                    TopAppBar(
+                        title = {
+                            GlassToolbarTitle {
+                                Text(
+                                    currentFile.name,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                            }
+                        },
+                        navigationIcon = {
+                            GlassToolbarItem {
+                                IconButton(
+                                    onClick = onBack,
+                                    modifier = Modifier.focusRequester(backFocus)
+                                ) {
+                                    Icon(
+                                        Icons.AutoMirrored.Filled.ArrowBack,
+                                        contentDescription = stringResource(Res.string.common_back)
                                     )
                                 }
-                            ) {
-                                Icon(
-                                    Icons.Filled.Edit,
-                                    contentDescription = stringResource(Res.string.note_edit_action)
-                                )
                             }
-                        }
-                        IconButton(onClick = { viewModel.showInfo(currentFile) }) {
-                            Icon(
-                                Icons.Filled.Info,
-                                contentDescription = stringResource(Res.string.preview_file_info)
-                            )
-                        }
-                        Box {
-                            IconButton(onClick = { showOverflow = true }) {
-                                Icon(
-                                    Icons.Filled.MoreVert,
-                                    contentDescription = stringResource(Res.string.common_actions)
-                                )
-                            }
-                            DropdownMenu(
-                                expanded = showOverflow,
-                                onDismissRequest = { showOverflow = false }
-                            ) {
-                                FocusRingHost {
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                if (currentFile.isFavorite) stringResource(Res.string.preview_remove_favorites)
-                                                else stringResource(Res.string.preview_add_favorites)
-                                            )
-                                        },
-                                        onClick = {
-                                            showOverflow = false
-                                            viewModel.setFavorite(
-                                                currentFile,
-                                                !currentFile.isFavorite
+                        },
+                        actions = {
+                            GlassToolbarItem {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    if (MimeTypes.isText(currentFile.mimeType)) {
+                                        IconButton(
+                                            onClick = {
+                                                onEditNote(
+                                                    currentFile.id,
+                                                    currentFile.name.substringBeforeLast('.')
+                                                )
+                                            }
+                                        ) {
+                                            Icon(
+                                                Icons.Filled.Edit,
+                                                contentDescription = stringResource(Res.string.note_edit_action)
                                             )
                                         }
-                                    )
-                                    if (currentFile.category == FileCategory.VIDEO ||
-                                        currentFile.category == FileCategory.AUDIO
-                                    ) {
-                                        DropdownMenuItem(
-                                            text = {
-                                                Text(stringResource(Res.string.preview_play_in_another_app))
-                                            },
-                                            onClick = {
-                                                showOverflow = false
-                                                val target = currentFile
-                                                playScope.launch {
-                                                    val failure = playInAnotherApp(
-                                                        context,
-                                                        target,
-                                                        viewModel
-                                                    )
-                                                    when (failure) {
-                                                        PlayFailure.NO_APP -> noPlayerMessage
-                                                        PlayFailure.NO_STREAM -> streamFailedMessage
-                                                        null -> null
-                                                    }?.let { message ->
-                                                        Toast
-                                                            .makeText(context, message, Toast.LENGTH_SHORT)
-                                                            .show()
+                                    }
+                                    IconButton(onClick = { viewModel.showInfo(currentFile) }) {
+                                        Icon(
+                                            Icons.Filled.Info,
+                                            contentDescription = stringResource(Res.string.preview_file_info)
+                                        )
+                                    }
+                                    Box {
+                                        IconButton(onClick = { showOverflow = true }) {
+                                            Icon(
+                                                Icons.Filled.MoreVert,
+                                                contentDescription = stringResource(Res.string.common_actions)
+                                            )
+                                        }
+                                        GlassDropdownMenu(
+                                            expanded = showOverflow,
+                                            onDismissRequest = { showOverflow = false }
+                                        ) {
+                                            FocusRingHost {
+                                                DropdownMenuItem(
+                                                    text = {
+                                                        Text(
+                                                            if (currentFile.isFavorite) stringResource(Res.string.preview_remove_favorites)
+                                                            else stringResource(Res.string.preview_add_favorites)
+                                                        )
+                                                    },
+                                                    onClick = {
+                                                        showOverflow = false
+                                                        viewModel.setFavorite(
+                                                            currentFile,
+                                                            !currentFile.isFavorite
+                                                        )
                                                     }
+                                                )
+                                                if (currentFile.category == FileCategory.VIDEO ||
+                                                    currentFile.category == FileCategory.AUDIO
+                                                ) {
+                                                    DropdownMenuItem(
+                                                        text = {
+                                                            Text(stringResource(Res.string.preview_play_in_another_app))
+                                                        },
+                                                        onClick = {
+                                                            showOverflow = false
+                                                            val target = currentFile
+                                                            playScope.launch {
+                                                                val failure = playInAnotherApp(
+                                                                    context,
+                                                                    target,
+                                                                    viewModel
+                                                                )
+                                                                when (failure) {
+                                                                    PlayFailure.NO_APP -> noPlayerMessage
+                                                                    PlayFailure.NO_STREAM -> streamFailedMessage
+                                                                    null -> null
+                                                                }?.let { message ->
+                                                                    Toast
+                                                                        .makeText(context, message, Toast.LENGTH_SHORT)
+                                                                        .show()
+                                                                }
+                                                            }
+                                                        }
+                                                    )
                                                 }
+                                                if (currentFile.hasLocalCopy) {
+                                                    DropdownMenuItem(
+                                                        text = { Text(stringResource(Res.string.preview_share_copy)) },
+                                                        onClick = {
+                                                            showOverflow = false
+                                                            shareFile(context, currentFile, shareChooserTitle)
+                                                        }
+                                                    )
+                                                }
+                                                if (currentFile.hasRemoteCopy && !currentFile.hasLocalCopy) {
+                                                    DropdownMenuItem(
+                                                        text = { Text(stringResource(Res.string.common_download)) },
+                                                        onClick = {
+                                                            showOverflow = false
+                                                            viewModel.download(currentFile)
+                                                        }
+                                                    )
+                                                }
+                                                if (!currentFile.hasRemoteCopy) {
+                                                    DropdownMenuItem(
+                                                        text = { Text(stringResource(Res.string.common_upload)) },
+                                                        onClick = {
+                                                            showOverflow = false
+                                                            viewModel.upload(currentFile)
+                                                        }
+                                                    )
+                                                }
+                                                if (currentFile.hasRemoteCopy && currentFile.hasLocalCopy) {
+                                                    DropdownMenuItem(
+                                                        text = { Text(stringResource(Res.string.common_free_space)) },
+                                                        onClick = {
+                                                            showOverflow = false
+                                                            viewModel.freeUpSpace(currentFile)
+                                                        }
+                                                    )
+                                                }
+                                                DropdownMenuItem(
+                                                    text = {
+                                                        Text(
+                                                            if (currentFile.isHidden) stringResource(Res.string.files_unhide)
+                                                            else stringResource(Res.string.files_hide)
+                                                        )
+                                                    },
+                                                    onClick = {
+                                                        showOverflow = false
+                                                        viewModel.setHidden(currentFile, !currentFile.isHidden)
+                                                    }
+                                                )
+                                                DropdownMenuItem(
+                                                    text = {
+                                                        Text(
+                                                            if (currentFile.isArchived) stringResource(Res.string.preview_unarchive)
+                                                            else stringResource(Res.string.preview_archive)
+                                                        )
+                                                    },
+                                                    onClick = {
+                                                        showOverflow = false
+                                                        viewModel.setArchived(
+                                                            currentFile,
+                                                            !currentFile.isArchived
+                                                        )
+                                                    }
+                                                )
+                                                DropdownMenuItem(
+                                                    text = { Text(stringResource(Res.string.common_rename)) },
+                                                    onClick = {
+                                                        showOverflow = false
+                                                        renameTarget = currentFile
+                                                    }
+                                                )
+                                                DropdownMenuItem(
+                                                    text = { Text(stringResource(Res.string.common_move_trash)) },
+                                                    onClick = {
+                                                        showOverflow = false
+                                                        deleteTarget = currentFile
+                                                    }
+                                                )
                                             }
-                                        )
-                                    }
-                                    if (currentFile.hasLocalCopy) {
-                                        DropdownMenuItem(
-                                            text = { Text(stringResource(Res.string.preview_share_copy)) },
-                                            onClick = {
-                                                showOverflow = false
-                                                shareFile(context, currentFile, shareChooserTitle)
-                                            }
-                                        )
-                                    }
-                                    if (currentFile.hasRemoteCopy && !currentFile.hasLocalCopy) {
-                                        DropdownMenuItem(
-                                            text = { Text(stringResource(Res.string.common_download)) },
-                                            onClick = {
-                                                showOverflow = false
-                                                viewModel.download(currentFile)
-                                            }
-                                        )
-                                    }
-                                    if (!currentFile.hasRemoteCopy) {
-                                        DropdownMenuItem(
-                                            text = { Text(stringResource(Res.string.common_upload)) },
-                                            onClick = {
-                                                showOverflow = false
-                                                viewModel.upload(currentFile)
-                                            }
-                                        )
-                                    }
-                                    if (currentFile.hasRemoteCopy && currentFile.hasLocalCopy) {
-                                        DropdownMenuItem(
-                                            text = { Text(stringResource(Res.string.common_free_space)) },
-                                            onClick = {
-                                                showOverflow = false
-                                                viewModel.freeUpSpace(currentFile)
-                                            }
-                                        )
-                                    }
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                if (currentFile.isHidden) stringResource(Res.string.files_unhide)
-                                                else stringResource(Res.string.files_hide)
-                                            )
-                                        },
-                                        onClick = {
-                                            showOverflow = false
-                                            viewModel.setHidden(currentFile, !currentFile.isHidden)
                                         }
-                                    )
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                if (currentFile.isArchived) stringResource(Res.string.preview_unarchive)
-                                                else stringResource(Res.string.preview_archive)
-                                            )
-                                        },
-                                        onClick = {
-                                            showOverflow = false
-                                            viewModel.setArchived(
-                                                currentFile,
-                                                !currentFile.isArchived
-                                            )
-                                        }
-                                    )
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(Res.string.common_rename)) },
-                                        onClick = {
-                                            showOverflow = false
-                                            renameTarget = currentFile
-                                        }
-                                    )
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(Res.string.common_move_trash)) },
-                                        onClick = {
-                                            showOverflow = false
-                                            deleteTarget = currentFile
-                                        }
-                                    )
+                                    }
                                 }
                             }
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f)
+                        },
+                        colors = TopAppBarDefaults.topAppBarColors(
+                            containerColor = if (previewBackdrop != null) {
+                                Color.Transparent
+                            } else {
+                                MaterialTheme.colorScheme.surface.copy(alpha = 0.92f)
+                            }
+                        )
                     )
-                )
+                }
             }
         }
     }

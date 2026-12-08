@@ -728,6 +728,10 @@
     <!-- Settings: appearance -->
     <string name="settings_archived_shortcut">Collegamento ad "Archiviati"</string>
     <string name="settings_compact_layout">Layout compatto</string>
+    <string name="settings_liquid_glass">Vetro liquido</string>
+    <string name="settings_liquid_glass_summary">Effetto vetro sulla barra di navigazione e sulle barre superiori.</string>
+    <string name="settings_liquid_glass_battery_saver">Disattiva con risparmio energetico</string>
+    <string name="settings_liquid_glass_battery_saver_summary">Usa barre piene quando il risparmio energetico è attivo.</string>
     <string name="settings_dynamic_color">Colori dinamici</string>
     <string name="settings_gallery_grid_columns">Colonne nella griglia della galleria</string>
     <string name="settings_gallery_grid_view">Visualizzazione a griglia nella galleria</string>

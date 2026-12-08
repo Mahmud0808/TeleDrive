@@ -714,6 +714,10 @@
     <!-- Settings: appearance -->
     <string name="settings_archived_shortcut">已归档快捷入口</string>
     <string name="settings_compact_layout">紧凑布局</string>
+    <string name="settings_liquid_glass">液态玻璃</string>
+    <string name="settings_liquid_glass_summary">导航栏和顶部栏使用玻璃效果。</string>
+    <string name="settings_liquid_glass_battery_saver">省电模式下关闭</string>
+    <string name="settings_liquid_glass_battery_saver_summary">开启省电模式时使用纯色栏。</string>
     <string name="settings_dynamic_color">动态配色</string>
     <string name="settings_gallery_grid_columns">图库网格列数</string>
     <string name="settings_gallery_grid_view">图库使用网格视图</string>

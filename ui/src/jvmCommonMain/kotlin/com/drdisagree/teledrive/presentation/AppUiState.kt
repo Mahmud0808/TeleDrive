@@ -9,6 +9,7 @@ data class AppUiState(
     val theme: AppTheme = AppTheme.SYSTEM,
     val language: AppLanguage = AppLanguage.SYSTEM,
     val dynamicColor: Boolean = true,
+    val liquidGlass: Boolean = false,
     val compactLayout: Boolean = false,
     val locked: Boolean = false
 )

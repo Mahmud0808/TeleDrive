@@ -27,7 +27,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -69,6 +68,10 @@ import com.drdisagree.teledrive.resources.note_title_hint
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.components.BottomBarSnackbarHost
 import com.drdisagree.teledrive.presentation.components.LoadingState
+import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
+import com.drdisagree.teledrive.presentation.components.glassAwareTopAppBarColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -86,24 +89,29 @@ fun NoteEditorScreen(
     CollectSnackbarMessages(viewModel.messages, snackbarHostState)
     LaunchedEffect(Unit) { viewModel.saved.collect { onBack() } }
 
-    Scaffold(
+    GlassScaffold(
         modifier = Modifier.imePadding(),
         snackbarHost = { BottomBarSnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
+                colors = glassAwareTopAppBarColors(),
                 title = {
-                    Text(
-                        stringResource(
-                            if (state.isNew) Res.string.note_new else Res.string.note_edit
+                    GlassToolbarTitle {
+                        Text(
+                            stringResource(
+                                if (state.isNew) Res.string.note_new else Res.string.note_edit
+                            )
                         )
-                    )
+                    }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(Res.string.common_back)
-                        )
+                    GlassToolbarItem {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(Res.string.common_back)
+                            )
+                        }
                     }
                 }
             )
@@ -134,7 +142,7 @@ fun NoteEditorScreen(
     ) { padding ->
         if (state.loading) {
             LoadingState(modifier = Modifier.padding(padding))
-            return@Scaffold
+            return@GlassScaffold
         }
         Column(
             modifier = Modifier

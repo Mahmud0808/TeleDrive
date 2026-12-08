@@ -20,7 +20,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -49,6 +48,10 @@ import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.components.ChoiceDialog
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.LoadingState
+import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
+import com.drdisagree.teledrive.presentation.components.glass.liquidGlassSupported
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
 import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
@@ -135,6 +138,10 @@ import com.drdisagree.teledrive.resources.settings_keep_folder_structure
 import com.drdisagree.teledrive.resources.settings_keep_folder_structure_summary
 import com.drdisagree.teledrive.resources.settings_key_backup_stored
 import com.drdisagree.teledrive.resources.settings_language
+import com.drdisagree.teledrive.resources.settings_liquid_glass
+import com.drdisagree.teledrive.resources.settings_liquid_glass_battery_saver
+import com.drdisagree.teledrive.resources.settings_liquid_glass_battery_saver_summary
+import com.drdisagree.teledrive.resources.settings_liquid_glass_summary
 import com.drdisagree.teledrive.resources.settings_link_previews
 import com.drdisagree.teledrive.resources.settings_link_previews_subtitle
 import com.drdisagree.teledrive.resources.settings_local_copies_files_already
@@ -238,18 +245,22 @@ fun SettingsSectionScreen(
     val scrollState = rememberScrollState()
     val lifted by rememberToolbarLift(scrollState)
 
-    Scaffold(
+    GlassScaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 colors = liftedTopAppBarColors(lifted),
-                title = { Text(stringResource(section.titleRes)) },
+                title = {
+                    GlassToolbarTitle { Text(stringResource(section.titleRes)) }
+                },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(Res.string.common_back)
-                        )
+                    GlassToolbarItem {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(Res.string.common_back)
+                            )
+                        }
                     }
                 }
             )
@@ -257,15 +268,14 @@ fun SettingsSectionScreen(
     ) { padding ->
         if (state.loading) {
             LoadingState(modifier = Modifier.padding(padding))
-            return@Scaffold
+            return@GlassScaffold
         }
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = padding.calculateTopPadding())
                 .verticalScroll(scrollState)
         ) {
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(padding.calculateTopPadding() + 8.dp))
             when (section) {
                 SettingsSectionType.ACCOUNT -> AccountSection(
                     onPickChannel = onOpenChannels,
@@ -1059,6 +1069,24 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
                 subtitle = stringResource(Res.string.settings_use_wallpaper_colors_available),
                 checked = prefs.dynamicColor,
                 onChange = { value -> viewModel.update { it.copy(dynamicColor = value) } }
+            )
+        }
+        add(visible = liquidGlassSupported) {
+            SettingsSwitchRow(
+                title = stringResource(Res.string.settings_liquid_glass),
+                subtitle = stringResource(Res.string.settings_liquid_glass_summary),
+                checked = prefs.liquidGlass,
+                onChange = { value -> viewModel.update { it.copy(liquidGlass = value) } }
+            )
+        }
+        add(visible = liquidGlassSupported && prefs.liquidGlass) {
+            SettingsSwitchRow(
+                title = stringResource(Res.string.settings_liquid_glass_battery_saver),
+                subtitle = stringResource(Res.string.settings_liquid_glass_battery_saver_summary),
+                checked = prefs.liquidGlassBatterySaver,
+                onChange = { value ->
+                    viewModel.update { it.copy(liquidGlassBatterySaver = value) }
+                }
             )
         }
         add {

@@ -18,6 +18,9 @@ import com.drdisagree.teledrive.domain.repository.SyncRepository
 import com.drdisagree.teledrive.domain.repository.TelegramAuthRepository
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import com.drdisagree.teledrive.presentation.platform.PowerSaveMonitor
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,6 +30,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
@@ -44,7 +49,8 @@ class AppViewModel(
     private val appLockManager: AppLockManager,
     private val localDataWiper: LocalDataWiper,
     private val updateChecker: UpdateChecker,
-    private val damagedUploads: DamagedUploads
+    private val damagedUploads: DamagedUploads,
+    private val powerSaveMonitor: PowerSaveMonitor
 ) : ViewModel() {
 
     val damagedUploadNames: StateFlow<List<String>> = damagedUploads.pending
@@ -65,16 +71,24 @@ class AppViewModel(
     private var driveReady = false
     private var following: Job? = null
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val glassPaused: Flow<Boolean> = settingsRepository.preferences
+        .map { it.liquidGlass && it.liquidGlassBatterySaver }
+        .distinctUntilChanged()
+        .flatMapLatest { watch -> if (watch) powerSaveMonitor.powerSaving else flowOf(false) }
+
     val uiState: StateFlow<AppUiState> = combine(
         settingsRepository.preferences,
-        appLockManager.locked
-    ) { prefs, locked ->
+        appLockManager.locked,
+        glassPaused
+    ) { prefs, locked, paused ->
         AppUiState(
             loading = false,
             onboardingComplete = prefs.onboardingComplete,
             theme = prefs.theme,
             language = prefs.language,
             dynamicColor = prefs.dynamicColor,
+            liquidGlass = prefs.liquidGlass && !paused,
             compactLayout = prefs.layoutDensity == LayoutDensity.COMPACT,
             locked = locked
         )

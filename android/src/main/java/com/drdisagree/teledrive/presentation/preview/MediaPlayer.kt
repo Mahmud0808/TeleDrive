@@ -89,6 +89,11 @@ import com.drdisagree.teledrive.resources.common_retry
 import com.drdisagree.teledrive.resources.player_codec_unsupported
 import com.drdisagree.teledrive.resources.player_playback_failed
 import com.drdisagree.teledrive.resources.player_unlock_controls
+import android.content.Context
+import android.view.LayoutInflater
+import androidx.compose.runtime.key
+import com.drdisagree.teledrive.R
+import com.drdisagree.teledrive.presentation.components.glass.LocalLiquidGlass
 import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
@@ -288,6 +293,7 @@ fun MediaPlayer(
     }
 
     val activity = LocalActivity.current
+    val glass = LocalLiquidGlass.current
     DisposableEffect(activity, playing, activePage, audioOnly) {
         val window = activity?.window
         val holding = playing && activePage && !audioOnly
@@ -364,25 +370,27 @@ fun MediaPlayer(
             )
         }
         if (!audioOnly && player != null) {
-            AndroidView(
-                factory = { viewContext ->
-                    PlayerView(viewContext).apply {
-                        useController = false
-                        this.player = player
-                        setBackgroundColor(Color.TRANSPARENT)
-                        setShutterBackgroundColor(Color.TRANSPARENT)
-                    }
-                },
-                update = { view ->
-                    view.player = player
-                    view.resizeMode = when (resizeMode) {
-                        PlayerResizeMode.FIT -> AspectRatioFrameLayout.RESIZE_MODE_FIT
-                        PlayerResizeMode.ZOOM -> AspectRatioFrameLayout.RESIZE_MODE_ZOOM
-                        PlayerResizeMode.FILL -> AspectRatioFrameLayout.RESIZE_MODE_FILL
-                    }
-                },
-                modifier = Modifier.fillMaxSize()
-            )
+            key(glass) {
+                AndroidView(
+                    factory = { viewContext ->
+                        createPlayerView(viewContext, glass).apply {
+                            useController = false
+                            this.player = player
+                            setBackgroundColor(Color.TRANSPARENT)
+                            setShutterBackgroundColor(Color.TRANSPARENT)
+                        }
+                    },
+                    update = { view ->
+                        view.player = player
+                        view.resizeMode = when (resizeMode) {
+                            PlayerResizeMode.FIT -> AspectRatioFrameLayout.RESIZE_MODE_FIT
+                            PlayerResizeMode.ZOOM -> AspectRatioFrameLayout.RESIZE_MODE_ZOOM
+                            PlayerResizeMode.FILL -> AspectRatioFrameLayout.RESIZE_MODE_FILL
+                        }
+                    },
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
         }
         if (!audioOnly && !sized) {
             Box(
@@ -621,3 +629,10 @@ private fun PlaybackException.failedDecoderName(): String? =
                 else -> null
             }
         }
+
+private fun createPlayerView(context: Context, textureSurface: Boolean): PlayerView =
+    if (textureSurface) {
+        LayoutInflater.from(context).inflate(R.layout.texture_player_view, null) as PlayerView
+    } else {
+        PlayerView(context)
+    }

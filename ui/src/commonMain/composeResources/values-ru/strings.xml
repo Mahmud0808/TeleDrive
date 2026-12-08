@@ -756,6 +756,10 @@
     <!-- Settings: appearance -->
     <string name="settings_archived_shortcut">Ярлык архива</string>
     <string name="settings_compact_layout">Компактный вид</string>
+    <string name="settings_liquid_glass">Жидкое стекло</string>
+    <string name="settings_liquid_glass_summary">Эффект стекла на панели навигации и верхних панелях.</string>
+    <string name="settings_liquid_glass_battery_saver">Отключать при энергосбережении</string>
+    <string name="settings_liquid_glass_battery_saver_summary">Панели становятся сплошными, пока включено энергосбережение.</string>
     <string name="settings_dynamic_color">Динамические цвета</string>
     <string name="settings_gallery_grid_columns">Колонок в сетке галереи</string>
     <string name="settings_gallery_grid_view">Вид сеткой в галерее</string>

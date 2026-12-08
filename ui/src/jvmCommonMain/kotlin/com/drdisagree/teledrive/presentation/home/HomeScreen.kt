@@ -49,7 +49,6 @@ import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -93,6 +92,9 @@ import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.components.BottomBarSnackbarHost
+import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
+import com.drdisagree.teledrive.presentation.components.glassAwareTopAppBarColors
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.ConnectionDot
 import com.drdisagree.teledrive.presentation.components.ConnectionIndicator
@@ -238,7 +240,7 @@ fun HomeScreen(
     )
     CollectSnackbarMessages(viewModel.messages, snackbarHostState)
 
-    Scaffold(
+    GlassScaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         snackbarHost = { BottomBarSnackbarHost(snackbarHostState) },
         topBar = {
@@ -263,11 +265,13 @@ fun HomeScreen(
                 },
                 actions = {
                     if (state.appLockEnabled) {
-                        IconButton(onClick = viewModel::lockNow) {
-                            Icon(
-                                Icons.Filled.Lock,
-                                contentDescription = stringResource(Res.string.home_lock_app)
-                            )
+                        GlassToolbarItem {
+                            IconButton(onClick = viewModel::lockNow) {
+                                Icon(
+                                    Icons.Filled.Lock,
+                                    contentDescription = stringResource(Res.string.home_lock_app)
+                                )
+                            }
                         }
                     }
                     state.activeChannel?.let { channel ->
@@ -288,6 +292,7 @@ fun HomeScreen(
                         }
                     }
                 },
+                colors = glassAwareTopAppBarColors(),
                 scrollBehavior = scrollBehavior
             )
         }
@@ -302,7 +307,7 @@ fun HomeScreen(
                     bottom = 24.dp + LocalBottomBarInset.current
                 )
             )
-            return@Scaffold
+            return@GlassScaffold
         }
         LazyColumn(
             modifier = Modifier.fillMaxSize(),

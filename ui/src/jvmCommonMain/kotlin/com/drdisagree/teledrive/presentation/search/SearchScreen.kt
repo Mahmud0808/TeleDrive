@@ -1,9 +1,9 @@
 package com.drdisagree.teledrive.presentation.search
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,7 +30,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -38,10 +37,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -57,6 +60,10 @@ import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
 import com.drdisagree.teledrive.presentation.components.MenuAction
 import com.drdisagree.teledrive.presentation.components.PointerMenu
 import com.drdisagree.teledrive.presentation.components.dpadExit
+import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
+import com.drdisagree.teledrive.presentation.components.glass.LocalLiquidGlass
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.label
@@ -191,7 +198,7 @@ fun SearchScreen(
                 if (!acted && contextCreatedSelection) viewModel.clearSelection()
             }
         )
-        Scaffold(
+        GlassScaffold(
             topBar = {
                 if (state.selectionMode && !plainClick) {
                     SearchSelectionBar(
@@ -206,91 +213,71 @@ fun SearchScreen(
                     TopAppBar(
                         colors = liftedTopAppBarColors(lifted),
                         title = {
-                            OutlinedTextField(
-                                value = state.query,
-                                onValueChange = viewModel::setQuery,
-                                placeholder = { Text(stringResource(Res.string.app_search_files)) },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth().dpadExit(),
-                                trailingIcon = {
-                                    if (state.query.isNotEmpty()) {
-                                        IconButton(onClick = { viewModel.setQuery("") }) {
-                                            Icon(
-                                                Icons.Filled.Close,
-                                                contentDescription = stringResource(Res.string.common_clear)
-                                            )
+                            GlassToolbarItem(contentPadding = PaddingValues(horizontal = 16.dp)) {
+                                OutlinedTextField(
+                                    value = state.query,
+                                    onValueChange = viewModel::setQuery,
+                                    placeholder = { Text(stringResource(Res.string.app_search_files)) },
+                                    singleLine = true,
+                                    modifier = Modifier.fillMaxWidth().dpadExit(),
+                                    trailingIcon = {
+                                        if (state.query.isNotEmpty()) {
+                                            IconButton(onClick = { viewModel.setQuery("") }) {
+                                                Icon(
+                                                    Icons.Filled.Close,
+                                                    contentDescription = stringResource(Res.string.common_clear)
+                                                )
+                                            }
                                         }
                                     }
-                                }
-                            )
+                                )
+                            }
                         },
                         navigationIcon = {
-                            IconButton(onClick = onBack) {
-                                Icon(
-                                    Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = stringResource(Res.string.common_back)
-                                )
+                            GlassToolbarItem {
+                                IconButton(onClick = onBack) {
+                                    Icon(
+                                        Icons.AutoMirrored.Filled.ArrowBack,
+                                        contentDescription = stringResource(Res.string.common_back)
+                                    )
+                                }
                             }
                         }
                     )
                 }
             }
         ) { padding ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = padding.calculateTopPadding())
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 12.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    FilterChip(
-                        selected = state.filters.backedUpOnly,
-                        onClick = { viewModel.setBackedUpOnly(!state.filters.backedUpOnly) },
-                        label = { Text(stringResource(Res.string.app_backed_up)) }
-                    )
-                    FilterChip(
-                        selected = state.filters.notBackedUpOnly,
-                        onClick = { viewModel.setNotBackedUpOnly(!state.filters.notBackedUpOnly) },
-                        label = { Text(stringResource(Res.string.app_not_backed_up)) }
-                    )
-                    FileCategory.entries.filter { it != FileCategory.OTHER }.forEach { category ->
-                        FilterChip(
-                            selected = state.filters.category == category,
-                            onClick = {
-                                viewModel.setCategory(
-                                    if (state.filters.category == category) null else category
-                                )
-                            },
-                            label = { Text(category.label()) }
-                        )
-                    }
-                }
-
+            val density = LocalDensity.current
+            var filtersHeight by remember { mutableStateOf(0.dp) }
+            val topPadding = padding.calculateTopPadding() + filtersHeight
+            val filtersBackground = if (LocalLiquidGlass.current) {
+                Color.Transparent
+            } else {
+                MaterialTheme.colorScheme.background
+            }
+            Box(modifier = Modifier.fillMaxSize()) {
                 when {
                     state.searching -> CollectionSkeleton(
                         columns = 1,
                         contentPadding = PaddingValues(
                             start = 12.dp,
                             end = 12.dp,
-                            top = 12.dp,
+                            top = 12.dp + topPadding,
                             bottom = 12.dp + padding.calculateBottomPadding()
                         )
                     )
                     !state.searched -> EmptyState(
                         icon = Icons.Outlined.Search,
                         title = stringResource(Res.string.app_search_drive),
-                        description = stringResource(Res.string.app_search_name_filter_type)
+                        description = stringResource(Res.string.app_search_name_filter_type),
+                        modifier = Modifier.padding(top = topPadding)
                     )
 
                     state.results.isEmpty() && state.folders.isEmpty() -> EmptyState(
                         icon = Icons.Outlined.Search,
                         title = stringResource(Res.string.app_no_results),
-                        description = stringResource(Res.string.app_nothing_matches_search)
+                        description = stringResource(Res.string.app_nothing_matches_search),
+                        modifier = Modifier.padding(top = topPadding)
                     )
 
                     else -> LazyColumn(
@@ -312,7 +299,7 @@ fun SearchScreen(
                         contentPadding = PaddingValues(
                             start = 12.dp,
                             end = 12.dp,
-                            top = 12.dp,
+                            top = 12.dp + topPadding,
                             bottom = 12.dp + padding.calculateBottomPadding()
                         )
                     ) {
@@ -375,6 +362,38 @@ fun SearchScreen(
                                     .animateItem()
                             )
                         }
+                    }
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = padding.calculateTopPadding())
+                        .onSizeChanged { filtersHeight = with(density) { it.height.toDp() } }
+                        .background(filtersBackground)
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 12.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    FilterChip(
+                        selected = state.filters.backedUpOnly,
+                        onClick = { viewModel.setBackedUpOnly(!state.filters.backedUpOnly) },
+                        label = { Text(stringResource(Res.string.app_backed_up)) }
+                    )
+                    FilterChip(
+                        selected = state.filters.notBackedUpOnly,
+                        onClick = { viewModel.setNotBackedUpOnly(!state.filters.notBackedUpOnly) },
+                        label = { Text(stringResource(Res.string.app_not_backed_up)) }
+                    )
+                    FileCategory.entries.filter { it != FileCategory.OTHER }.forEach { category ->
+                        FilterChip(
+                            selected = state.filters.category == category,
+                            onClick = {
+                                viewModel.setCategory(
+                                    if (state.filters.category == category) null else category
+                                )
+                            },
+                            label = { Text(category.label()) }
+                        )
                     }
                 }
             }
@@ -450,35 +469,41 @@ private fun SearchSelectionBar(
     TopAppBar(
         colors = liftedTopAppBarColors(lifted),
         title = {
-            Text(state.selection.size.toString())
+            GlassToolbarTitle { Text(state.selection.size.toString()) }
         },
         navigationIcon = {
-            IconButton(onClick = viewModel::clearSelection) {
-                Icon(
-                    Icons.Filled.Close,
-                    contentDescription = stringResource(Res.string.common_clear)
-                )
+            GlassToolbarItem {
+                IconButton(onClick = viewModel::clearSelection) {
+                    Icon(
+                        Icons.Filled.Close,
+                        contentDescription = stringResource(Res.string.common_clear)
+                    )
+                }
             }
         },
         actions = {
-            IconButton(onClick = viewModel::selectAll) {
-                Icon(
-                    Icons.Filled.SelectAll,
-                    contentDescription = stringResource(Res.string.common_select_all)
-                )
-            }
-            Box {
-                IconButton(onClick = { onMenuExpandedChange(true) }) {
-                    Icon(
-                        Icons.Filled.MoreVert,
-                        contentDescription = stringResource(Res.string.common_actions)
-                    )
+            GlassToolbarItem {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = viewModel::selectAll) {
+                        Icon(
+                            Icons.Filled.SelectAll,
+                            contentDescription = stringResource(Res.string.common_select_all)
+                        )
+                    }
+                    Box {
+                        IconButton(onClick = { onMenuExpandedChange(true) }) {
+                            Icon(
+                                Icons.Filled.MoreVert,
+                                contentDescription = stringResource(Res.string.common_actions)
+                            )
+                        }
+                        ActionMenu(
+                            expanded = menuExpanded,
+                            onDismissRequest = { onMenuExpandedChange(false) },
+                            actions = actions
+                        )
+                    }
                 }
-                ActionMenu(
-                    expanded = menuExpanded,
-                    onDismissRequest = { onMenuExpandedChange(false) },
-                    actions = actions
-                )
             }
         }
     )

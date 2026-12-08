@@ -728,6 +728,10 @@
     <!-- Settings: appearance -->
     <string name="settings_archived_shortcut">Atalho para Arquivados</string>
     <string name="settings_compact_layout">Layout compacto</string>
+    <string name="settings_liquid_glass">Vidro líquido</string>
+    <string name="settings_liquid_glass_summary">Efeito de vidro na barra de navegação e nas barras superiores.</string>
+    <string name="settings_liquid_glass_battery_saver">Desativar na economia de bateria</string>
+    <string name="settings_liquid_glass_battery_saver_summary">Usa barras sólidas enquanto a economia de bateria estiver ativa.</string>
     <string name="settings_dynamic_color">Cor dinâmica</string>
     <string name="settings_gallery_grid_columns">Colunas da grade na galeria</string>
     <string name="settings_gallery_grid_view">Visualização em grade na galeria</string>

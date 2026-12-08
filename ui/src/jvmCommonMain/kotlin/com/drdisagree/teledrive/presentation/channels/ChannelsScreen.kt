@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.presentation.channels
 
+import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
@@ -39,7 +40,6 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -49,7 +49,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -82,6 +81,9 @@ import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.dpadExit
+import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
@@ -206,26 +208,34 @@ fun ChannelsScreen(
     val listState = rememberLazyListState()
     val lifted by rememberToolbarLift(listState)
 
-    Scaffold(
+    GlassScaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 colors = liftedTopAppBarColors(lifted),
-                title = { Text(stringResource(Res.string.common_storage_channels)) },
+                title = {
+                    GlassToolbarTitle { Text(stringResource(Res.string.common_storage_channels)) }
+                },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(Res.string.common_back)
-                        )
+                    GlassToolbarItem {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(Res.string.common_back)
+                            )
+                        }
                     }
                 },
                 actions = {
-                    IconButton(onClick = viewModel::refresh) {
-                        Icon(
-                            Icons.Filled.Refresh,
-                            contentDescription = stringResource(Res.string.channels_look_drives)
-                        )
+                    GlassToolbarItem {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = viewModel::refresh) {
+                                Icon(
+                                    Icons.Filled.Refresh,
+                                    contentDescription = stringResource(Res.string.channels_look_drives)
+                                )
+                            }
+                        }
                     }
                 }
             )
@@ -250,7 +260,7 @@ fun ChannelsScreen(
                 description = stringResource(Res.string.channels_create_one_teledrive_store),
                 modifier = Modifier.padding(padding)
             )
-            return@Scaffold
+            return@GlassScaffold
         }
 
         val keyboard = rememberKeyboardCollection(listState)
@@ -374,7 +384,7 @@ private fun ChannelRow(
                     contentDescription = stringResource(Res.string.channels_drive_actions)
                 )
             }
-            DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+            GlassDropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                 FocusRingHost {
                     DropdownMenuItem(
                         text = { Text(stringResource(Res.string.common_rename)) },

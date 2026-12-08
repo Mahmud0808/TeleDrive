@@ -22,7 +22,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -31,6 +30,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
 import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.navigation.LocalBottomBarInset
@@ -49,18 +51,22 @@ fun SettingsScreen(
     val scrollState = rememberScrollState()
     val lifted by rememberToolbarLift(scrollState)
 
-    Scaffold(
+    GlassScaffold(
         topBar = {
             TopAppBar(
                 colors = liftedTopAppBarColors(lifted),
-                title = { Text(stringResource(Res.string.settings)) },
+                title = {
+                    GlassToolbarTitle { Text(stringResource(Res.string.settings)) }
+                },
                 navigationIcon = {
                     onBack?.let {
-                        IconButton(onClick = it) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(Res.string.common_back)
-                            )
+                        GlassToolbarItem {
+                            IconButton(onClick = it) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = stringResource(Res.string.common_back)
+                                )
+                            }
                         }
                     }
                 }
@@ -70,10 +76,9 @@ fun SettingsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = padding.calculateTopPadding())
                 .verticalScroll(scrollState)
         ) {
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(padding.calculateTopPadding() + 8.dp))
             val capabilities = LocalPlatformCapabilities.current
             val hiddenSections = buildSet {
                 if (!capabilities.supportsAutoBackup) add(SettingsSectionType.BACKUP)

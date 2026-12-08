@@ -1,10 +1,10 @@
 package com.drdisagree.teledrive.presentation.components
 
+import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -34,7 +34,7 @@ internal fun SortMenu(
     onSelect: (FileSortField, SortDirection) -> Unit,
     fields: List<FileSortField> = FILE_SORT_FIELDS
 ) {
-    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
+    GlassDropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
         FocusRingHost {
             fields.forEach { field ->
                 val selected = field == current

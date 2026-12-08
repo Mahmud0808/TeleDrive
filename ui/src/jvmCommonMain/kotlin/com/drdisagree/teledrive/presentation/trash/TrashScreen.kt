@@ -29,7 +29,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -62,6 +61,9 @@ import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileThumbnail
+import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
@@ -151,75 +153,96 @@ fun TrashScreen(
         onClear = if (state.selectionMode) viewModel::clearSelection else null
     )
 
-    Scaffold(
+    GlassScaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             if (state.selectionMode) {
                 TopAppBar(
                     colors = liftedTopAppBarColors(lifted),
                     title = {
-                        Text(stringResource(Res.string.common_selection_count, state.selection.size))
+                        GlassToolbarTitle {
+                            Text(
+                                stringResource(
+                                    Res.string.common_selection_count,
+                                    state.selection.size
+                                )
+                            )
+                        }
                     },
                     navigationIcon = {
-                        IconButton(onClick = viewModel::clearSelection) {
-                            Icon(
-                                Icons.Filled.Close,
-                                contentDescription = stringResource(Res.string.common_clear_selection)
-                            )
+                        GlassToolbarItem {
+                            IconButton(onClick = viewModel::clearSelection) {
+                                Icon(
+                                    Icons.Filled.Close,
+                                    contentDescription = stringResource(Res.string.common_clear_selection)
+                                )
+                            }
                         }
                     },
                     actions = {
-                        IconButton(
-                            onClick = {
-                                if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
-                            }
-                        ) {
-                            Icon(
-                                imageVector = if (allSelected) {
-                                    Icons.Filled.Deselect
-                                } else {
-                                    Icons.Filled.SelectAll
-                                },
-                                contentDescription = if (allSelected) {
-                                    stringResource(Res.string.common_deselect_all)
-                                } else {
-                                    stringResource(Res.string.common_select_all)
+                        GlassToolbarItem {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                IconButton(
+                                    onClick = {
+                                        if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
+                                    }
+                                ) {
+                                    Icon(
+                                        imageVector = if (allSelected) {
+                                            Icons.Filled.Deselect
+                                        } else {
+                                            Icons.Filled.SelectAll
+                                        },
+                                        contentDescription = if (allSelected) {
+                                            stringResource(Res.string.common_deselect_all)
+                                        } else {
+                                            stringResource(Res.string.common_select_all)
+                                        }
+                                    )
                                 }
-                            )
-                        }
-                        IconButton(onClick = viewModel::restoreSelected) {
-                            Icon(
-                                Icons.Filled.RestoreFromTrash,
-                                contentDescription = stringResource(Res.string.common_restore)
-                            )
-                        }
-                        IconButton(onClick = { confirmDeleteSelected = true }) {
-                            Icon(
-                                Icons.Filled.DeleteForever,
-                                contentDescription = stringResource(Res.string.common_delete_forever)
-                            )
+                                IconButton(onClick = viewModel::restoreSelected) {
+                                    Icon(
+                                        Icons.Filled.RestoreFromTrash,
+                                        contentDescription = stringResource(Res.string.common_restore)
+                                    )
+                                }
+                                IconButton(onClick = { confirmDeleteSelected = true }) {
+                                    Icon(
+                                        Icons.Filled.DeleteForever,
+                                        contentDescription = stringResource(Res.string.common_delete_forever)
+                                    )
+                                }
+                            }
                         }
                     }
                 )
             } else {
                 TopAppBar(
                     colors = liftedTopAppBarColors(lifted),
-                    title = { Text(stringResource(Res.string.trash)) },
+                    title = {
+                        GlassToolbarTitle { Text(stringResource(Res.string.trash)) }
+                    },
                     navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(Res.string.common_back)
-                            )
+                        GlassToolbarItem {
+                            IconButton(onClick = onBack) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = stringResource(Res.string.common_back)
+                                )
+                            }
                         }
                     },
                     actions = {
                         if (state.items.isNotEmpty()) {
-                            IconButton(onClick = { confirmEmpty = true }) {
-                                Icon(
-                                    Icons.Filled.DeleteForever,
-                                    contentDescription = stringResource(Res.string.trash_empty_trash_action)
-                                )
+                            GlassToolbarItem {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    IconButton(onClick = { confirmEmpty = true }) {
+                                        Icon(
+                                            Icons.Filled.DeleteForever,
+                                            contentDescription = stringResource(Res.string.trash_empty_trash_action)
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
@@ -238,7 +261,7 @@ fun TrashScreen(
                 },
                 modifier = Modifier.padding(padding)
             )
-            return@Scaffold
+            return@GlassScaffold
         }
         LazyColumn(
             state = listState,

@@ -723,6 +723,10 @@
     <!-- Settings: appearance -->
     <string name="settings_archived_shortcut">Pintasan ke Arsip</string>
     <string name="settings_compact_layout">Tata letak ringkas (compact)</string>
+    <string name="settings_liquid_glass">Kaca cair</string>
+    <string name="settings_liquid_glass_summary">Efek kaca pada bilah navigasi dan bilah atas.</string>
+    <string name="settings_liquid_glass_battery_saver">Matikan saat penghemat baterai</string>
+    <string name="settings_liquid_glass_battery_saver_summary">Menggunakan bilah solid saat penghemat baterai aktif.</string>
     <string name="settings_dynamic_color">Warna dinamis</string>
     <string name="settings_gallery_grid_columns">Kolom grid galeri</string>
     <string name="settings_gallery_grid_view">Tampilan grid Galeri</string>

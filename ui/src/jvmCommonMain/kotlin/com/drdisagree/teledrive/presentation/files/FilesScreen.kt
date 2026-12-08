@@ -1,5 +1,9 @@
 package com.drdisagree.teledrive.presentation.files
 
+import com.drdisagree.teledrive.presentation.components.glass.LocalGlassBackdrop
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.heightIn
+import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -60,7 +64,6 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButtonMenu
@@ -68,7 +71,6 @@ import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -92,7 +94,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -143,6 +144,9 @@ import com.drdisagree.teledrive.presentation.components.RefreshAction
 import com.drdisagree.teledrive.presentation.components.RefreshableContent
 import com.drdisagree.teledrive.presentation.components.RenameDialog
 import com.drdisagree.teledrive.presentation.components.SortMenu
+import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
@@ -558,119 +562,143 @@ fun FilesScreen(
                 actions = backgroundActions,
                 onDismiss = { backgroundMenuAt = null }
             )
-            Scaffold(
+            GlassScaffold(
                 snackbarHost = {},
                 topBar = {
-                    if (state.selectionMode && !plainClick) {
-                        TopAppBar(
-                            colors = liftedTopAppBarColors(lifted),
-                            title = {
-                                Text(
-                                    text = stringResource(
-                                        Res.string.common_selection_count,
-                                        state.selectionCount
-                                    ),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            },
-                            navigationIcon = {
-                                IconButton(onClick = viewModel::clearSelection) {
-                                    Icon(
-                                        Icons.Filled.Close,
-                                        contentDescription = stringResource(Res.string.common_clear_selection)
-                                    )
-                                }
-                            },
-                            actions = {
-                                IconButton(
-                                    onClick = {
-                                        if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
+                    Column {
+                        if (state.selectionMode && !plainClick) {
+                            TopAppBar(
+                                colors = liftedTopAppBarColors(lifted),
+                                title = {
+                                    GlassToolbarTitle {
+                                        Text(
+                                            text = stringResource(
+                                                Res.string.common_selection_count,
+                                                state.selectionCount
+                                            ),
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
                                     }
-                                ) {
-                                    Icon(
-                                        imageVector = if (allSelected) {
-                                            Icons.Filled.Deselect
-                                        } else {
-                                            Icons.Filled.SelectAll
-                                        },
-                                        contentDescription = if (allSelected) {
-                                            stringResource(Res.string.common_deselect_all)
-                                        } else {
-                                            stringResource(Res.string.common_select_all)
+                                },
+                                navigationIcon = {
+                                    GlassToolbarItem {
+                                        IconButton(onClick = viewModel::clearSelection) {
+                                            Icon(
+                                                Icons.Filled.Close,
+                                                contentDescription = stringResource(Res.string.common_clear_selection)
+                                            )
                                         }
-                                    )
-                                }
-                                IconButton(onClick = { showMovePicker = true }) {
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.DriveFileMove,
-                                        contentDescription = stringResource(Res.string.files_move)
-                                    )
-                                }
-                                Box {
-                                    IconButton(onClick = { showSelectionOverflow = true }) {
-                                        Icon(
-                                            Icons.Filled.MoreVert,
-                                            contentDescription = stringResource(Res.string.common_actions)
-                                        )
                                     }
-                                    ActionMenu(
-                                        expanded = showSelectionOverflow,
-                                        onDismissRequest = { showSelectionOverflow = false },
-                                        actions = selectionActions
-                                    )
-                                }
-                            }
-                        )
-                    } else {
-                        TopAppBar(
-                            colors = liftedTopAppBarColors(lifted),
-                            title = { Text(stringResource(Res.string.files)) },
-                            navigationIcon = {
-                                onBack?.let {
-                                    IconButton(onClick = it) {
-                                        Icon(
-                                            Icons.AutoMirrored.Filled.ArrowBack,
-                                            contentDescription = stringResource(Res.string.common_back)
-                                        )
+                                },
+                                actions = {
+                                    GlassToolbarItem {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            IconButton(
+                                                onClick = {
+                                                    if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
+                                                }
+                                            ) {
+                                                Icon(
+                                                    imageVector = if (allSelected) {
+                                                        Icons.Filled.Deselect
+                                                    } else {
+                                                        Icons.Filled.SelectAll
+                                                    },
+                                                    contentDescription = if (allSelected) {
+                                                        stringResource(Res.string.common_deselect_all)
+                                                    } else {
+                                                        stringResource(Res.string.common_select_all)
+                                                    }
+                                                )
+                                            }
+                                            IconButton(onClick = { showMovePicker = true }) {
+                                                Icon(
+                                                    Icons.AutoMirrored.Filled.DriveFileMove,
+                                                    contentDescription = stringResource(Res.string.files_move)
+                                                )
+                                            }
+                                            Box {
+                                                IconButton(onClick = { showSelectionOverflow = true }) {
+                                                    Icon(
+                                                        Icons.Filled.MoreVert,
+                                                        contentDescription = stringResource(Res.string.common_actions)
+                                                    )
+                                                }
+                                                ActionMenu(
+                                                    expanded = showSelectionOverflow,
+                                                    onDismissRequest = { showSelectionOverflow = false },
+                                                    actions = selectionActions
+                                                )
+                                            }
+                                        }
                                     }
                                 }
-                            },
-                            actions = {
-                                RefreshAction(
-                                    refreshing = refreshing,
-                                    onRefresh = viewModel::refresh
-                                )
-                                IconButton(onClick = onOpenSearch) {
-                                    Icon(
-                                        Icons.Filled.Search,
-                                        contentDescription = stringResource(Res.string.files_search)
-                                    )
-                                }
-                                IconButton(onClick = { showCreateFolder = true }) {
-                                    Icon(
-                                        Icons.Filled.CreateNewFolder,
-                                        contentDescription = stringResource(Res.string.files_new_folder)
-                                    )
-                                }
-                                IconButton(onClick = { showSortMenu = true }) {
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.Sort,
-                                        contentDescription = stringResource(Res.string.files_sort)
-                                    )
-                                }
-                                SortMenu(
-                                    expanded = showSortMenu,
-                                    current = state.sortField,
-                                    direction = state.sortDirection,
-                                    onDismiss = { showSortMenu = false },
-                                    onSelect = { field, direction ->
-                                        showSortMenu = false
-                                        viewModel.setSort(field, direction)
+                            )
+                        } else {
+                            TopAppBar(
+                                colors = liftedTopAppBarColors(lifted),
+                                title = {
+                                    GlassToolbarTitle { Text(stringResource(Res.string.files)) }
+                                },
+                                navigationIcon = {
+                                    onBack?.let {
+                                        GlassToolbarItem {
+                                            IconButton(onClick = it) {
+                                                Icon(
+                                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                                    contentDescription = stringResource(Res.string.common_back)
+                                                )
+                                            }
+                                        }
                                     }
-                                )
-                            }
-                        )
+                                },
+                                actions = {
+                                    GlassToolbarItem {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            RefreshAction(
+                                                refreshing = refreshing,
+                                                onRefresh = viewModel::refresh
+                                            )
+                                            IconButton(onClick = onOpenSearch) {
+                                                Icon(
+                                                    Icons.Filled.Search,
+                                                    contentDescription = stringResource(Res.string.files_search)
+                                                )
+                                            }
+                                            IconButton(onClick = { showCreateFolder = true }) {
+                                                Icon(
+                                                    Icons.Filled.CreateNewFolder,
+                                                    contentDescription = stringResource(Res.string.files_new_folder)
+                                                )
+                                            }
+                                            IconButton(onClick = { showSortMenu = true }) {
+                                                Icon(
+                                                    Icons.AutoMirrored.Filled.Sort,
+                                                    contentDescription = stringResource(Res.string.files_sort)
+                                                )
+                                            }
+                                            SortMenu(
+                                                expanded = showSortMenu,
+                                                current = state.sortField,
+                                                direction = state.sortDirection,
+                                                onDismiss = { showSortMenu = false },
+                                                onSelect = { field, direction ->
+                                                    showSortMenu = false
+                                                    viewModel.setSort(field, direction)
+                                                }
+                                            )
+                                        }
+                                    }
+                                }
+                            )
+                        }
+                        if (state.breadcrumbs.size > 1) {
+                            Breadcrumbs(
+                                crumbs = state.breadcrumbs,
+                                onOpen = onOpenCrumb
+                            )
+                        }
                     }
                 },
                 floatingActionButton = {
@@ -749,19 +777,17 @@ fun FilesScreen(
                 }
                 val isLoading = loadingNow && !everLoaded
                 val isEmpty = files.itemCount == 0 && state.folders.isEmpty() && !loadingNow
-                Column(
+                val contentTop = padding.calculateTopPadding()
+                Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(top = padding.calculateTopPadding())
                         .nestedScroll(fabScrollConnection)
                 ) {
-                    if (state.breadcrumbs.size > 1) {
-                        Breadcrumbs(crumbs = state.breadcrumbs, onOpen = onOpenCrumb)
-                    }
                     RefreshableContent(
                         isRefreshing = refreshing,
                         onRefresh = viewModel::refresh,
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.fillMaxSize(),
+                        indicatorPadding = PaddingValues(top = contentTop)
                     ) {
                         if (isLoading) {
                             CollectionSkeleton(
@@ -769,7 +795,7 @@ fun FilesScreen(
                                 contentPadding = PaddingValues(
                                     start = 12.dp,
                                     end = 12.dp,
-                                    top = 12.dp,
+                                    top = 12.dp + contentTop,
                                     bottom = 100.dp + padding.calculateBottomPadding() +
                                             LocalBottomBarInset.current
                                 ),
@@ -780,7 +806,8 @@ fun FilesScreen(
                             EmptyState(
                                 icon = Icons.Outlined.FolderOff,
                                 title = stringResource(Res.string.files_nothing_here_yet),
-                                description = stringResource(Res.string.files_back_import_appear)
+                                description = stringResource(Res.string.files_back_import_appear),
+                                modifier = Modifier.padding(top = contentTop)
                             )
                         } else {
                             FilesContent(
@@ -794,6 +821,7 @@ fun FilesScreen(
                                 state = state,
                                 files = files,
                                 padding = PaddingValues(
+                                    top = contentTop,
                                     bottom = padding.calculateBottomPadding() +
                                             LocalBottomBarInset.current
                                 ),
@@ -1042,36 +1070,73 @@ fun FilesScreen(
 @Composable
 private fun Breadcrumbs(
     crumbs: List<FolderCrumb>,
-    onOpen: (String?) -> Unit
+    onOpen: (String?) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     var showCollapsed by remember { mutableStateOf(false) }
     val inlineCount = INLINE_CRUMBS.coerceAtMost(crumbs.size)
     val collapsed = crumbs.dropLast(inlineCount)
     val inline = crumbs.takeLast(inlineCount)
 
-    Row(
-        modifier = Modifier
+    Box(
+        modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 12.dp, vertical = 2.dp)
     ) {
+        val row = @Composable {
+            CrumbRow(
+                collapsed = collapsed,
+                inline = inline,
+                showCollapsed = showCollapsed,
+                onShowCollapsed = { showCollapsed = it },
+                onOpen = onOpen
+            )
+        }
+        if (LocalGlassBackdrop.current != null) {
+            GlassToolbarItem(
+                contentPadding = PaddingValues(horizontal = 6.dp),
+                minSize = CRUMB_PILL_HEIGHT,
+                content = row
+            )
+        } else {
+            Box(
+                modifier = Modifier
+                    .heightIn(min = CRUMB_PILL_HEIGHT)
+                    .background(MaterialTheme.colorScheme.surfaceContainer, CircleShape)
+                    .padding(horizontal = 6.dp),
+                contentAlignment = Alignment.Center,
+                content = { row() }
+            )
+        }
+    }
+}
+
+@Composable
+private fun CrumbRow(
+    collapsed: List<FolderCrumb>,
+    inline: List<FolderCrumb>,
+    showCollapsed: Boolean,
+    onShowCollapsed: (Boolean) -> Unit,
+    onOpen: (String?) -> Unit
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
         if (collapsed.isNotEmpty()) {
             Box {
                 CrumbLabel(
                     text = "…",
                     current = false,
-                    onClick = { showCollapsed = true }
+                    onClick = { onShowCollapsed(true) }
                 )
-                DropdownMenu(
+                GlassDropdownMenu(
                     expanded = showCollapsed,
-                    onDismissRequest = { showCollapsed = false }
+                    onDismissRequest = { onShowCollapsed(false) }
                 ) {
                     FocusRingHost {
                         collapsed.forEach { crumb ->
                             DropdownMenuItem(
                                 text = { Text(crumb.name.resolve()) },
                                 onClick = {
-                                    showCollapsed = false
+                                    onShowCollapsed(false)
                                     onOpen(crumb.id)
                                 }
                             )
@@ -1130,6 +1195,7 @@ private fun CrumbLabel(
 }
 
 private const val INLINE_CRUMBS = 3
+private val CRUMB_PILL_HEIGHT = 32.dp
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

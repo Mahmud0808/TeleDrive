@@ -728,6 +728,10 @@
     <!-- Settings: appearance -->
     <string name="settings_archived_shortcut">Archived shortcut</string>
     <string name="settings_compact_layout">Compact layout</string>
+    <string name="settings_liquid_glass">Liquid glass</string>
+    <string name="settings_liquid_glass_summary">Glass effect on the navigation bar and toolbars.</string>
+    <string name="settings_liquid_glass_battery_saver">Turn off in battery saver</string>
+    <string name="settings_liquid_glass_battery_saver_summary">Uses solid bars while battery saver is on.</string>
     <string name="settings_dynamic_color">Dynamic color</string>
     <string name="settings_gallery_grid_columns">Gallery grid columns</string>
     <string name="settings_gallery_grid_view">Grid view in gallery</string>

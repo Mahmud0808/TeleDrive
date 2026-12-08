@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -22,7 +23,6 @@ import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -43,6 +44,9 @@ import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderRow
+import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
+import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
@@ -105,85 +109,95 @@ fun CollectionScreen(
     val listState = rememberLazyListState()
     val lifted by rememberToolbarLift(listState)
 
-    Scaffold(
+    GlassScaffold(
         topBar = {
             TopAppBar(
                 colors = liftedTopAppBarColors(lifted),
                 title = {
-                    Text(
-                        text = if (selectionMode) {
-                            stringResource(Res.string.common_selection_count, selectionCount)
-                        } else {
-                            stringResource(viewModel.type.titleRes)
-                        },
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
-                navigationIcon = {
-                    IconButton(
-                        onClick = { if (selectionMode) viewModel.clearSelection() else onBack() }
-                    ) {
-                        Icon(
-                            imageVector = if (selectionMode) {
-                                Icons.Filled.Close
+                    GlassToolbarTitle {
+                        Text(
+                            text = if (selectionMode) {
+                                stringResource(Res.string.common_selection_count, selectionCount)
                             } else {
-                                Icons.AutoMirrored.Filled.ArrowBack
+                                stringResource(viewModel.type.titleRes)
                             },
-                            contentDescription = if (selectionMode) stringResource(Res.string.common_clear_selection) else stringResource(
-                                Res.string.common_back
-                            )
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 },
-                actions = {
-                    AnimatedVisibility(
-                        visible = !selectionMode && missingCount > 0,
-                        enter = fadeIn() + scaleIn(),
-                        exit = fadeOut() + scaleOut()
-                    ) {
-                        IconButton(onClick = viewModel::downloadMissing) {
+                navigationIcon = {
+                    GlassToolbarItem {
+                        IconButton(
+                            onClick = { if (selectionMode) viewModel.clearSelection() else onBack() }
+                        ) {
                             Icon(
-                                Icons.Filled.CloudDownload,
-                                contentDescription = stringResource(
-                                    Res.string.collection_offline_download_missing
+                                imageVector = if (selectionMode) {
+                                    Icons.Filled.Close
+                                } else {
+                                    Icons.AutoMirrored.Filled.ArrowBack
+                                },
+                                contentDescription = if (selectionMode) stringResource(Res.string.common_clear_selection) else stringResource(
+                                    Res.string.common_back
                                 )
                             )
                         }
                     }
-                    if (selectionMode) {
-                        IconButton(
-                            onClick = {
-                                if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
-                            }
-                        ) {
-                            Icon(
-                                imageVector = if (allSelected) {
-                                    Icons.Filled.Deselect
-                                } else {
-                                    Icons.Filled.SelectAll
-                                },
-                                contentDescription = if (allSelected) {
-                                    stringResource(Res.string.common_deselect_all)
-                                } else {
-                                    stringResource(Res.string.common_select_all)
+                },
+                actions = {
+                    if (selectionMode || missingCount > 0) {
+                        GlassToolbarItem {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                AnimatedVisibility(
+                                    visible = !selectionMode && missingCount > 0,
+                                    enter = fadeIn() + scaleIn(),
+                                    exit = fadeOut() + scaleOut()
+                                ) {
+                                    IconButton(onClick = viewModel::downloadMissing) {
+                                        Icon(
+                                            Icons.Filled.CloudDownload,
+                                            contentDescription = stringResource(
+                                                Res.string.collection_offline_download_missing
+                                            )
+                                        )
+                                    }
                                 }
-                            )
-                        }
-                        IconButton(onClick = viewModel::removeFromCollection) {
-                            Icon(
-                                Icons.Filled.RemoveCircleOutline,
-                                contentDescription = stringResource(
-                                    Res.string.collection_remove_from,
-                                    stringResource(viewModel.type.titleRes)
-                                )
-                            )
-                        }
-                        IconButton(onClick = { confirmTrash = true }) {
-                            Icon(
-                                Icons.Filled.Delete,
-                                contentDescription = stringResource(Res.string.common_move_trash)
-                            )
+                                if (selectionMode) {
+                                    IconButton(
+                                        onClick = {
+                                            if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
+                                        }
+                                    ) {
+                                        Icon(
+                                            imageVector = if (allSelected) {
+                                                Icons.Filled.Deselect
+                                            } else {
+                                                Icons.Filled.SelectAll
+                                            },
+                                            contentDescription = if (allSelected) {
+                                                stringResource(Res.string.common_deselect_all)
+                                            } else {
+                                                stringResource(Res.string.common_select_all)
+                                            }
+                                        )
+                                    }
+                                    IconButton(onClick = viewModel::removeFromCollection) {
+                                        Icon(
+                                            Icons.Filled.RemoveCircleOutline,
+                                            contentDescription = stringResource(
+                                                Res.string.collection_remove_from,
+                                                stringResource(viewModel.type.titleRes)
+                                            )
+                                        )
+                                    }
+                                    IconButton(onClick = { confirmTrash = true }) {
+                                        Icon(
+                                            Icons.Filled.Delete,
+                                            contentDescription = stringResource(Res.string.common_move_trash)
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -200,7 +214,7 @@ fun CollectionScreen(
                     bottom = 8.dp + padding.calculateBottomPadding()
                 )
             )
-            return@Scaffold
+            return@GlassScaffold
         }
         if (files.itemCount == 0 && folders.isEmpty()) {
             EmptyState(
@@ -212,7 +226,7 @@ fun CollectionScreen(
                 description = stringResource(viewModel.type.emptyMessageRes),
                 modifier = Modifier.padding(padding)
             )
-            return@Scaffold
+            return@GlassScaffold
         }
         val dragSelect = rememberDragSelect(
             listState = listState,
@@ -256,13 +270,12 @@ fun CollectionScreen(
             state = listState,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(top = padding.calculateTopPadding())
                 .keyboardCollection(keyboard, folders.size + files.itemCount, shortcuts)
                 .then(dragSelect),
             contentPadding = PaddingValues(
                 start = 8.dp,
                 end = 8.dp,
-                top = 8.dp,
+                top = 8.dp + padding.calculateTopPadding(),
                 bottom = 8.dp + padding.calculateBottomPadding()
             )
         ) {
