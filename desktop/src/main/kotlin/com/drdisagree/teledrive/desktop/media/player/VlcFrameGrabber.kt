@@ -14,10 +14,6 @@ import uk.co.caprica.vlcj.player.embedded.videosurface.callback.BufferFormatCall
 import uk.co.caprica.vlcj.player.embedded.videosurface.callback.RenderCallback
 import uk.co.caprica.vlcj.player.embedded.videosurface.callback.format.RV32BufferFormat
 
-/**
- * Grabs one still from a video through libVLC, rendering off screen; null when VLC is missing
- * or no frame arrives in time.
- */
 internal object VlcFrameGrabber {
 
     fun grab(file: File): BufferedImage? {
@@ -29,11 +25,6 @@ internal object VlcFrameGrabber {
         return null
     }
 
-    /**
-     * Grabs the first frame from a stream URL. Seeking in would read through that much of the
-     * video, which for high-bitrate camera footage is many megabytes a second, and VLC's default
-     * read-ahead would pull megabytes more.
-     */
     fun grabStream(url: String): BufferedImage? {
         if (!VlcPlayback.available) return null
         return grabAt(url, mediaOptions(0.0) + STREAM_OPTIONS, STREAM_TIMEOUT_SECONDS)
@@ -109,11 +100,6 @@ internal object VlcFrameGrabber {
         )
     }
 
-    /**
-     * libVLC on Linux corrects the size it offers for the monitor's pixel shape, stretching the
-     * frame; the track's own size and sample aspect give the true shape, and VLC scales into
-     * whatever buffer is asked for. The offered size still says whether rotation applies.
-     */
     private fun frameSize(player: MediaPlayer, offeredWidth: Int, offeredHeight: Int): Pair<Int, Int> {
         val track = runCatching { player.media().info().videoTracks().firstOrNull() }.getOrNull()
         var width = offeredWidth.toDouble()
@@ -132,7 +118,6 @@ internal object VlcFrameGrabber {
         return (width * scale).toInt().coerceAtLeast(1) to (height * scale).toInt().coerceAtLeast(1)
     }
 
-    /** RV32 lays each pixel out as B, G, R, A. */
     private fun toImage(buffer: ByteBuffer, width: Int, height: Int): BufferedImage? {
         val bytes = ByteArray(width * height * 4)
         buffer.rewind()
@@ -150,12 +135,7 @@ internal object VlcFrameGrabber {
         }
     }
 
-    /** One second in skips black lead-ins; the start covers clips shorter than that. */
     private val FRAME_SECONDS = doubleArrayOf(1.0, 0.0)
-    /**
-     * VLC's read-ahead (buffer in KiB, read size in bytes) and buffering (milliseconds) cut to what
-     * one frame needs; the defaults read several megabytes past it.
-     */
     private val STREAM_OPTIONS = arrayOf(
         ":prefetch-buffer-size=16",
         ":prefetch-read-size=16384",

@@ -36,8 +36,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * Cache files are sealed when thumbnail encryption is on; non-images fall back to the thumbnail
- * Telegram holds. Videos uploaded without one, such as from older iOS builds, get a frame grabbed
- * from the Telegram stream instead.
+ * Telegram holds.
  */
 class DesktopThumbnailStore(
     private val storagePaths: AppStoragePaths,
@@ -50,14 +49,10 @@ class DesktopThumbnailStore(
 ) : ThumbnailStore {
 
     private val generationSemaphore = Semaphore(3)
-
-    /** One stream at a time keeps a folder of videos from saturating the connection. */
+    private val videoSemaphore = Semaphore(2)
     private val streamSemaphore = Semaphore(1)
     private val streamServer = MediaStreamServer(responseLimit = STREAM_RESPONSE_BYTES)
-
-    /** Videos whose stream gave no frame; not retried this session, as each try costs data. */
     private val streamFailures = ConcurrentHashMap.newKeySet<String>()
-
 
     override suspend fun thumbnailBytes(fileId: String): ByteArray? {
         if (!settingsRepository.preferences.first().linkPreviews && isNote(fileId)) {
@@ -65,7 +60,9 @@ class DesktopThumbnailStore(
             return null
         }
         cachedBytes(fileId)?.let { return it }
-        return generationSemaphore.withPermit { generate(fileId) }
+        val isVideo = fileDao.byId(fileId)?.let { MimeTypes.isVideo(it.mimeType) } == true
+        val semaphore = if (isVideo) videoSemaphore else generationSemaphore
+        return semaphore.withPermit { generate(fileId) }
             ?: streamVideoThumbnail(fileId)
     }
 
@@ -254,11 +251,6 @@ class DesktopThumbnailStore(
         return runCatching { telegramClient.fetchThumbnail(chatId, messageId) }.getOrNull()
     }
 
-    /**
-     * Streams just enough of an unencrypted single-part video for VLC to decode a frame, asking
-     * Telegram for bounded ranges only. A partial download this leaves in TDLib's cache is
-     * removed, unless the file was already cached.
-     */
     private suspend fun streamVideoThumbnail(fileId: String): ByteArray? {
         if (!VlcPlayback.available || fileId in streamFailures) return null
         val entity = fileDao.byId(fileId) ?: return null
@@ -267,33 +259,37 @@ class DesktopThumbnailStore(
             return null
         }
         return streamSemaphore.withPermit {
-            // An earlier caller may have grabbed this video while this one waited.
             cachedBytes(fileId)?.let { return@withPermit it }
-            // A grab outlives a caller that scrolls away: cancelling it after the download would
-            // skip saving the frame and deleting the partial file, and the next caller would
-            // stream it again.
             withContext(Dispatchers.IO + NonCancellable) { grabFromStream(entity, remoteFileId) }
         }
     }
 
     private suspend fun grabFromStream(entity: FileEntity, remoteFileId: String): ByteArray? {
-        val alreadyCached = runCatching {
-            telegramClient.resolveFile(remoteFileId).let { info ->
-                info.isDownloadingCompleted || info.isDownloadingActive ||
-                    info.downloadedPrefixSize > 0
-            }
-        }.getOrDefault(true)
+        val info = runCatching { telegramClient.resolveFile(remoteFileId) }.getOrNull()
+            ?: return null
+        val fileId = info.fileId
+        if (info.isDownloadingActive || telegramClient.isFileClaimed(fileId)) return null
+        val alreadyCached = info.isDownloadingCompleted || info.downloadedPrefixSize > 0
+        val claimsBefore = telegramClient.fileClaimCount(fileId)
+        val interfered = {
+            telegramClient.isFileClaimed(fileId) ||
+                telegramClient.fileClaimCount(fileId) != claimsBefore
+        }
         val startedAt = System.currentTimeMillis()
         var source: BoundedTelegramByteSource? = null
         val image = try {
             val url = streamServer.serve(entity.name, entity.mimeType) {
-                BoundedTelegramByteSource(telegramClient, remoteFileId, STREAM_BUDGET_BYTES)
-                    .also { source = it }
+                BoundedTelegramByteSource(
+                    telegramClient,
+                    remoteFileId,
+                    STREAM_BUDGET_BYTES,
+                    interfered
+                ).also { source = it }
             }
             runCatching { VlcFrameGrabber.grabStream(url) }.getOrNull()
         } finally {
             streamServer.stop()
-            if (!alreadyCached) {
+            if (!alreadyCached && !interfered()) {
                 runCatching { telegramClient.deleteLocalCopy(remoteFileId) }
             }
         }
@@ -305,7 +301,7 @@ class DesktopThumbnailStore(
                 "${entity.sizeBytes / 1024} KiB in ${System.currentTimeMillis() - startedAt} ms"
         )
         if (scaled == null) {
-            streamFailures += entity.id
+            if (!interfered()) streamFailures += entity.id
             return null
         }
         return save(entity.id, toJpeg(scaled))
@@ -319,11 +315,7 @@ class DesktopThumbnailStore(
         const val MAX_DIMENSION = 512
         const val IMAGE_SCALE_MODE = Image.SCALE_SMOOTH
         const val TAG = "DesktopThumbnailStore"
-
-        /** Short responses keep VLC from reading far past the first frame. */
         const val STREAM_RESPONSE_BYTES = 512L * 1024L
-
-        /** A grab needing more than this gives up rather than pull more of the video. */
         const val STREAM_BUDGET_BYTES = 16L * 1024L * 1024L
     }
 }

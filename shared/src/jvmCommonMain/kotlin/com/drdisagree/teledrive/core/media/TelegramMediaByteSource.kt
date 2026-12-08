@@ -43,6 +43,7 @@ class TelegramMediaByteSource(
         val info = telegramClient.resolveFile(remoteFileId)
         fileId = info.fileId
         totalSize = info.sizeBytes
+        telegramClient.claimFile(fileId)
         if (!info.hasLocalCopy) {
             telegramClient.requestFileRange(fileId, 0, 0)
         }
@@ -77,6 +78,7 @@ class TelegramMediaByteSource(
 
     override fun close() {
         if (fileId != 0) {
+            telegramClient.releaseFile(fileId)
             runCatching { runBlocking { telegramClient.cancelFileDownload(fileId) } }
         }
     }
