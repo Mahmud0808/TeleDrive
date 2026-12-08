@@ -84,11 +84,17 @@ fun SettingsScreen(
                 if (!capabilities.supportsAutoBackup) add(SettingsSectionType.BACKUP)
                 if (!capabilities.requiresPermissions) add(SettingsSectionType.PERMISSIONS)
             }
-            SettingsGroup {
-                SettingsSectionType.entries.filterNot { it in hiddenSections }.forEach { section ->
-                    add { SectionRow(section = section, onClick = { onOpenSection(section) }) }
+            SECTION_GROUPS
+                .map { group -> group.filterNot { it in hiddenSections } }
+                .filter { it.isNotEmpty() }
+                .forEachIndexed { index, group ->
+                    if (index > 0) Spacer(Modifier.height(GROUP_GAP))
+                    SettingsGroup {
+                        group.forEach { section ->
+                            add { SectionRow(section = section, onClick = { onOpenSection(section) }) }
+                        }
+                    }
                 }
-            }
             Spacer(
                 Modifier.height(
                     24.dp + padding.calculateBottomPadding() + LocalBottomBarInset.current
@@ -139,3 +145,20 @@ private fun SectionRow(section: SettingsSectionType, onClick: () -> Unit) {
         )
     }
 }
+
+private val SECTION_GROUPS = listOf(
+    listOf(SettingsSectionType.ACCOUNT, SettingsSectionType.BACKUP, SettingsSectionType.STORAGE),
+    listOf(
+        SettingsSectionType.APPEARANCE,
+        SettingsSectionType.PLAYBACK,
+        SettingsSectionType.NOTIFICATIONS
+    ),
+    listOf(
+        SettingsSectionType.SECURITY,
+        SettingsSectionType.PERMISSIONS,
+        SettingsSectionType.ADVANCED
+    ),
+    listOf(SettingsSectionType.ABOUT)
+)
+
+private val GROUP_GAP = 16.dp
