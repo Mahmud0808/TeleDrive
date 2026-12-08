@@ -8,6 +8,8 @@ import com.drdisagree.teledrive.core.common.AppNotifications
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.logging.DebugLogController
 import com.drdisagree.teledrive.core.proxy.ProxyFailover
+import com.drdisagree.teledrive.core.telegram.ForegroundReconnector
+import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
 import com.drdisagree.teledrive.core.transfer.MediaStoreWatcher
@@ -53,6 +55,8 @@ class TeleDriveApplication : Application(), SingletonImageLoader.Factory {
 
     private val debugLogController: DebugLogController by inject()
 
+    private val telegramClient: TelegramClient by inject()
+
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     override fun newImageLoader(context: PlatformContext): ImageLoader = imageLoader
@@ -68,6 +72,11 @@ class TeleDriveApplication : Application(), SingletonImageLoader.Factory {
         appNotifications.createChannels()
         mediaStoreWatcher.start()
         proxyFailover.start(applicationScope)
+        ForegroundReconnector(
+            scope = applicationScope,
+            connectionState = { telegramClient.connectionState.value },
+            reconnect = telegramClient::reconnect
+        ).register(this)
         debugLogController.start(applicationScope, alwaysVerbose = BuildConfig.DEBUG)
         applicationScope.launch {
             transferRepository.recoverOrphanedTransfers()
