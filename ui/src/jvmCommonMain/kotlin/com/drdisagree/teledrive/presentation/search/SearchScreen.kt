@@ -432,10 +432,16 @@ private fun SearchFilterChip(selected: Boolean, onClick: () -> Unit, label: Stri
             border = null,
             colors = FilterChipDefaults.filterChipColors(
                 containerColor = Color.Transparent,
-                selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer
-                    .copy(alpha = SELECTED_CHIP_ALPHA)
+                selectedContainerColor = Color.Transparent
             ),
-            modifier = Modifier.liquidGlass(backdrop, GlassStyles.toolbarButton())
+            modifier = Modifier.liquidGlass(
+                backdrop,
+                if (selected) {
+                    GlassStyles.indicator(MaterialTheme.colorScheme.secondaryContainer)
+                } else {
+                    GlassStyles.toolbarButton()
+                }
+            )
         )
     }
 }
@@ -560,4 +566,3 @@ private fun SearchSectionHeader(title: String, modifier: Modifier = Modifier) {
     )
 }
 
-private const val SELECTED_CHIP_ALPHA = 0.7f
