@@ -122,6 +122,14 @@ interface TelegramClient {
 
     suspend fun cancelFileDownload(fileId: Int)
 
+    fun claimFile(fileId: Int) = Unit
+
+    fun releaseFile(fileId: Int) = Unit
+
+    fun isFileClaimed(fileId: Int): Boolean = false
+
+    fun fileClaimCount(fileId: Int): Long = 0
+
     suspend fun clearDownloadedFiles()
 
     suspend fun deleteLocalCopy(remoteFileId: String)

@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.desktop.media
 
+import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.crypto.CryptoKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
@@ -14,6 +15,8 @@ import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.ThumbnailDao
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.ThumbnailEntity
+import com.drdisagree.teledrive.desktop.media.player.VlcFrameGrabber
+import com.drdisagree.teledrive.desktop.media.player.VlcPlayback
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import java.awt.Color
 import java.awt.Image
@@ -21,11 +24,15 @@ import java.awt.image.BufferedImage
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import javax.imageio.ImageIO
 import com.drdisagree.teledrive.core.media.ApkIconExtractor
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
 
 /**
  * Cache files are sealed when thumbnail encryption is on; non-images fall back to the thumbnail
@@ -42,26 +49,35 @@ class DesktopThumbnailStore(
 ) : ThumbnailStore {
 
     private val generationSemaphore = Semaphore(3)
+    private val videoSemaphore = Semaphore(2)
+    private val streamSemaphore = Semaphore(1)
+    private val streamServer = MediaStreamServer(responseLimit = STREAM_RESPONSE_BYTES)
+    private val streamFailures = ConcurrentHashMap.newKeySet<String>()
 
     override suspend fun thumbnailBytes(fileId: String): ByteArray? {
         if (!settingsRepository.preferences.first().linkPreviews && isNote(fileId)) {
             thumbnailDao.delete(fileId)
             return null
         }
-        thumbnailDao.byFileId(fileId)?.let { cached ->
-            val file = File(cached.path)
-            if (file.exists()) {
-                thumbnailDao.touch(fileId, System.currentTimeMillis())
-                val raw = file.readBytes()
-                return if (cached.encrypted) {
-                    runCatching {
-                        streamCrypto.decryptBytes(thumbnailKey(), raw)
-                    }.getOrNull()
-                } else raw
-            }
+        cachedBytes(fileId)?.let { return it }
+        val isVideo = fileDao.byId(fileId)?.let { MimeTypes.isVideo(it.mimeType) } == true
+        val semaphore = if (isVideo) videoSemaphore else generationSemaphore
+        return semaphore.withPermit { generate(fileId) }
+            ?: streamVideoThumbnail(fileId)
+    }
+
+    private suspend fun cachedBytes(fileId: String): ByteArray? {
+        val cached = thumbnailDao.byFileId(fileId) ?: return null
+        val file = File(cached.path)
+        if (!file.exists()) {
             thumbnailDao.delete(fileId)
+            return null
         }
-        return generationSemaphore.withPermit { generate(fileId) }
+        thumbnailDao.touch(fileId, System.currentTimeMillis())
+        val raw = file.readBytes()
+        return if (cached.encrypted) {
+            runCatching { streamCrypto.decryptBytes(thumbnailKey(), raw) }.getOrNull()
+        } else raw
     }
 
     override suspend fun uploadThumbnailFile(fileId: String): File? {
@@ -87,6 +103,7 @@ class DesktopThumbnailStore(
                 !file.exists() -> null
                 MimeTypes.isText(entity.mimeType) -> linkThumbnail(file)
                 MimeTypes.isImage(entity.mimeType) -> decodeImageThumbnail(file)
+                MimeTypes.isVideo(entity.mimeType) -> decodeVideoThumbnail(file)
                 MimeTypes.isApk(entity.mimeType, file.name) -> decodeApkIcon(file)
                 else -> null
             }
@@ -163,8 +180,15 @@ class DesktopThumbnailStore(
         return runCatching { ImageIO.read(ByteArrayInputStream(bytes)) }.getOrNull()
     }
 
-    private fun decodeImageThumbnail(file: File): BufferedImage? = runCatching {
-        val original = ImageIO.read(file) ?: return null
+    private suspend fun decodeVideoThumbnail(file: File): BufferedImage? =
+        withContext(Dispatchers.IO) {
+            runCatching { VlcFrameGrabber.grab(file) }.getOrNull()?.let(::scaleDown)
+        }
+
+    private fun decodeImageThumbnail(file: File): BufferedImage? =
+        runCatching { ImageIO.read(file) }.getOrNull()?.let(::scaleDown)
+
+    private fun scaleDown(original: BufferedImage): BufferedImage? = runCatching {
         if (original.width <= MAX_DIMENSION && original.height <= MAX_DIMENSION) {
             return@runCatching original
         }
@@ -227,6 +251,62 @@ class DesktopThumbnailStore(
         return runCatching { telegramClient.fetchThumbnail(chatId, messageId) }.getOrNull()
     }
 
+    private suspend fun streamVideoThumbnail(fileId: String): ByteArray? {
+        if (!VlcPlayback.available || fileId in streamFailures) return null
+        val entity = fileDao.byId(fileId) ?: return null
+        val remoteFileId = entity.remoteFileId ?: return null
+        if (!MimeTypes.isVideo(entity.mimeType) || entity.isEncrypted || entity.partCount > 0) {
+            return null
+        }
+        return streamSemaphore.withPermit {
+            cachedBytes(fileId)?.let { return@withPermit it }
+            withContext(Dispatchers.IO + NonCancellable) { grabFromStream(entity, remoteFileId) }
+        }
+    }
+
+    private suspend fun grabFromStream(entity: FileEntity, remoteFileId: String): ByteArray? {
+        val info = runCatching { telegramClient.resolveFile(remoteFileId) }.getOrNull()
+            ?: return null
+        val fileId = info.fileId
+        if (info.isDownloadingActive || telegramClient.isFileClaimed(fileId)) return null
+        val alreadyCached = info.isDownloadingCompleted || info.downloadedPrefixSize > 0
+        val claimsBefore = telegramClient.fileClaimCount(fileId)
+        val interfered = {
+            telegramClient.isFileClaimed(fileId) ||
+                telegramClient.fileClaimCount(fileId) != claimsBefore
+        }
+        val startedAt = System.currentTimeMillis()
+        var source: BoundedTelegramByteSource? = null
+        val image = try {
+            val url = streamServer.serve(entity.name, entity.mimeType) {
+                BoundedTelegramByteSource(
+                    telegramClient,
+                    remoteFileId,
+                    STREAM_BUDGET_BYTES,
+                    interfered
+                ).also { source = it }
+            }
+            runCatching { VlcFrameGrabber.grabStream(url) }.getOrNull()
+        } finally {
+            streamServer.stop()
+            if (!alreadyCached && !interfered()) {
+                runCatching { telegramClient.deleteLocalCopy(remoteFileId) }
+            }
+        }
+        val scaled = image?.let(::scaleDown)
+        SafeLog.d(
+            TAG,
+            "stream thumbnail ${entity.id}: ${if (scaled != null) "ok" else "failed"}, " +
+                "${(source?.requestedBytes ?: 0) / 1024} KiB requested of " +
+                "${entity.sizeBytes / 1024} KiB in ${System.currentTimeMillis() - startedAt} ms"
+        )
+        if (scaled == null) {
+            if (!interfered()) streamFailures += entity.id
+            return null
+        }
+        return save(entity.id, toJpeg(scaled))
+    }
+
     private fun thumbnailKey(): ByteArray =
         wrappedKeyRepository.getOrCreate(CryptoKeys.THUMBNAIL)
 
@@ -234,5 +314,8 @@ class DesktopThumbnailStore(
         const val LINK_NOTE_LIMIT = 8L * 1024
         const val MAX_DIMENSION = 512
         const val IMAGE_SCALE_MODE = Image.SCALE_SMOOTH
+        const val TAG = "DesktopThumbnailStore"
+        const val STREAM_RESPONSE_BYTES = 512L * 1024L
+        const val STREAM_BUDGET_BYTES = 16L * 1024L * 1024L
     }
 }

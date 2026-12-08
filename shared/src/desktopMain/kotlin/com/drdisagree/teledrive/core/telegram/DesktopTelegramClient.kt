@@ -13,6 +13,7 @@ import it.tdlight.UpdatesHandler
 import it.tdlight.jni.TdApi
 import java.io.File
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.io.encoding.Base64
@@ -94,6 +95,8 @@ class DesktopTelegramClient(
         onBufferOverflow = BufferOverflow.DROP_OLDEST
     )
     private val ownWrites = OwnWrites()
+    private val activeClaims = ConcurrentHashMap<Int, Int>()
+    private val claimCounts = ConcurrentHashMap<Int, Long>()
 
     override suspend fun start(credentials: TelegramCredentials) {
         clientMutex.withLock {
@@ -1025,44 +1028,49 @@ class DesktopTelegramClient(
             val file: TdApi.File = remoteFile(remoteFileId)
             val fileId = file.id
             downloadedFileId.complete(fileId)
-
-            file.readyPath()?.let { path ->
-                trySend(TelegramDownloadEvent.Completed(path, file.size))
-                close()
-            }
-
-            if (!isClosedForSend) {
-                if (file.local?.isDownloadingCompleted == true) {
-                    send<TdApi.Ok>(TdApi.DeleteFile(fileId))
-                }
-                val started: TdApi.File =
-                    send(TdApi.DownloadFile(fileId, DOWNLOAD_PRIORITY, 0, 0, false))
-                started.readyPath()?.let { path ->
-                    trySend(TelegramDownloadEvent.Completed(path, started.size))
+            claimFile(fileId)
+            try {
+                file.readyPath()?.let { path ->
+                    trySend(TelegramDownloadEvent.Completed(path, file.size))
                     close()
                 }
-            }
 
-            val resumer = launch {
-                while (true) {
-                    delay(DOWNLOAD_RESUME_INTERVAL_MS)
-                    val current = runCatching { send<TdApi.File>(TdApi.GetFile(fileId)) }.getOrNull()
-                        ?: continue
-                    if (current.local?.isDownloadingCompleted == true) break
-                    if (current.local?.isDownloadingActive != true) {
-                        runCatching {
-                            send<TdApi.File>(
-                                TdApi.DownloadFile(fileId, DOWNLOAD_PRIORITY, 0, 0, false)
-                            )
+                if (!isClosedForSend) {
+                    if (file.local?.isDownloadingCompleted == true) {
+                        send<TdApi.Ok>(TdApi.DeleteFile(fileId))
+                    }
+                    val started: TdApi.File =
+                        send(TdApi.DownloadFile(fileId, DOWNLOAD_PRIORITY, 0, 0, false))
+                    started.readyPath()?.let { path ->
+                        trySend(TelegramDownloadEvent.Completed(path, started.size))
+                        close()
+                    }
+                }
+
+                val resumer = launch {
+                    while (true) {
+                        delay(DOWNLOAD_RESUME_INTERVAL_MS)
+                        val current = runCatching {
+                            send<TdApi.File>(TdApi.GetFile(fileId))
+                        }.getOrNull() ?: continue
+                        if (current.local?.isDownloadingCompleted == true) break
+                        if (current.local?.isDownloadingActive != true) {
+                            runCatching {
+                                send<TdApi.File>(
+                                    TdApi.DownloadFile(fileId, DOWNLOAD_PRIORITY, 0, 0, false)
+                                )
+                            }
                         }
                     }
                 }
-            }
 
-            awaitClose {
-                resumer.cancel()
-                job.cancel()
-                client?.send(TdApi.CancelDownloadFile(fileId, true)) { }
+                awaitClose {
+                    resumer.cancel()
+                    job.cancel()
+                    client?.send(TdApi.CancelDownloadFile(fileId, true)) { }
+                }
+            } finally {
+                releaseFile(fileId)
             }
         }.buffer(capacity = 64)
 
@@ -1109,6 +1117,19 @@ class DesktopTelegramClient(
     override suspend fun cancelFileDownload(fileId: Int) {
         send(TdApi.CancelDownloadFile(fileId, false))
     }
+
+    override fun claimFile(fileId: Int) {
+        activeClaims.merge(fileId, 1, Int::plus)
+        claimCounts.merge(fileId, 1L, Long::plus)
+    }
+
+    override fun releaseFile(fileId: Int) {
+        activeClaims.computeIfPresent(fileId) { _, count -> (count - 1).takeIf { it > 0 } }
+    }
+
+    override fun isFileClaimed(fileId: Int): Boolean = activeClaims.containsKey(fileId)
+
+    override fun fileClaimCount(fileId: Int): Long = claimCounts[fileId] ?: 0
 
     override suspend fun clearDownloadedFiles() {
         if (client == null) {

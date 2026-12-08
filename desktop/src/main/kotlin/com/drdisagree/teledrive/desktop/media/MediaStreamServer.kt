@@ -16,7 +16,7 @@ import kotlinx.coroutines.sync.withLock
  * Players probe with parallel connections, so one source is shared and reads serialized; separate
  * sources would fight over TDLib's single ranged download.
  */
-class MediaStreamServer {
+class MediaStreamServer(private val responseLimit: Long? = null) {
 
     private var server: HttpServer? = null
     private var active: ActiveStream? = null
@@ -64,7 +64,11 @@ class MediaStreamServer {
 
     private fun respond(exchange: HttpExchange, stream: ActiveStream) {
         val size = lockedRead(stream) { stream.source.size() }
-        val range = parseRange(exchange.requestHeaders.getFirst("Range"), size)
+        val requested = parseRange(exchange.requestHeaders.getFirst("Range"), size)
+        val range = if (responseLimit != null && requested != null) {
+            val (from, to) = requested
+            from to minOf(to, from + responseLimit - 1)
+        } else requested
         val start = range?.first ?: 0L
         val end = range?.second ?: (size - 1)
         val length = end - start + 1
