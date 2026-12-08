@@ -12,7 +12,9 @@ import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,6 +26,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
@@ -67,6 +70,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -302,11 +306,18 @@ private fun MainScaffold(
         onDestinationHandled()
     }
 
-    if (useRail && isTopLevel) {
-        Row(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
+    val showRail = useRail && isTopLevel
+    Row(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        AnimatedVisibility(
+            visible = showRail,
+            enter = expandHorizontally(railSizeSpec(), expandFrom = Alignment.Start) +
+                    slideInHorizontally(barSlideSpec()) { width -> -width },
+            exit = shrinkHorizontally(railSizeSpec(), shrinkTowards = Alignment.Start) +
+                    slideOutHorizontally(barSlideSpec()) { width -> -width }
         ) {
             NavigationRail(
                 containerColor = MaterialTheme.colorScheme.surfaceContainer,
@@ -335,28 +346,15 @@ private fun MainScaffold(
                     )
                 }
             }
-            AppNavHost(
-                navController = navController,
-                startDestination = startDestination,
-                tabSwitch = tabSwitch,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .consumeWindowInsets(
-                        WindowInsets.systemBars.union(WindowInsets.displayCutout)
-                            .only(WindowInsetsSides.Start)
-                    ),
-                verticalTabMotion = true
-            )
         }
-    } else {
         Box(
             modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
+                .weight(1f)
+                .fillMaxHeight()
         ) {
             val navBackdrop = if (LocalLiquidGlass.current) rememberGlassBackdrop() else null
             CompositionLocalProvider(
-                LocalBottomBarHeight provides BottomBarHeight
+                LocalBottomBarHeight provides if (showRail) 0.dp else BottomBarHeight
             ) {
                 AppNavHost(
                     navController = navController,
@@ -364,36 +362,48 @@ private fun MainScaffold(
                     tabSwitch = tabSwitch,
                     modifier = Modifier
                         .fillMaxSize()
-                        .glassSource(navBackdrop)
+                        .then(
+                            if (showRail) {
+                                Modifier.consumeWindowInsets(
+                                    WindowInsets.systemBars.union(WindowInsets.displayCutout)
+                                        .only(WindowInsetsSides.Start)
+                                )
+                            } else {
+                                Modifier.glassSource(navBackdrop)
+                            }
+                        ),
+                    verticalTabMotion = useRail
                 )
             }
-            var navSlots by remember { mutableStateOf(emptyMap<Int, DpRect>()) }
-            val topLevelIndex = TopLevelDestination.entries.indexOfFirst { destination ->
-                currentDestination.belongsTo(destination, useRail)
-            }
-            var selectedNavIndex by remember { mutableIntStateOf(0) }
-            LaunchedEffect(topLevelIndex) {
-                if (topLevelIndex >= 0) selectedNavIndex = topLevelIndex
-            }
-            AnimatedVisibility(
-                visible = isTopLevel,
-                enter = slideInVertically(barSlideSpec()) { height -> height } +
-                        fadeIn(tween(BAR_SLIDE_MS)),
-                exit = slideOutVertically(barSlideSpec()) { height -> height } +
-                        fadeOut(tween(BAR_SLIDE_MS)),
-                modifier = Modifier.align(Alignment.BottomCenter)
-            ) {
-                FloatingNavigationBar(
-                    backdrop = navBackdrop,
-                    selectedIndex = selectedNavIndex,
-                    onNavigate = {
-                        navigateTopLevel(navController, tabSwitch, selectedNavIndex, it)
-                    },
-                    slots = navSlots,
-                    onSlotMeasured = { index, slot ->
-                        if (navSlots[index] != slot) navSlots = navSlots + (index to slot)
-                    }
-                )
+            if (!useRail) {
+                var navSlots by remember { mutableStateOf(emptyMap<Int, DpRect>()) }
+                val topLevelIndex = TopLevelDestination.entries.indexOfFirst { destination ->
+                    currentDestination.belongsTo(destination, useRail)
+                }
+                var selectedNavIndex by remember { mutableIntStateOf(0) }
+                LaunchedEffect(topLevelIndex) {
+                    if (topLevelIndex >= 0) selectedNavIndex = topLevelIndex
+                }
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = isTopLevel,
+                    enter = slideInVertically(barSlideSpec()) { height -> height } +
+                            fadeIn(tween(BAR_SLIDE_MS)),
+                    exit = slideOutVertically(barSlideSpec()) { height -> height } +
+                            fadeOut(tween(BAR_SLIDE_MS)),
+                    modifier = Modifier.align(Alignment.BottomCenter)
+                ) {
+                    FloatingNavigationBar(
+                        backdrop = navBackdrop,
+                        selectedIndex = selectedNavIndex,
+                        onNavigate = {
+                            navigateTopLevel(navController, tabSwitch, selectedNavIndex, it)
+                        },
+                        slots = navSlots,
+                        onSlotMeasured = { index, slot ->
+                            if (navSlots[index] != slot) navSlots = navSlots + (index to slot)
+                        }
+                    )
+                }
             }
         }
     }
@@ -553,6 +563,11 @@ private fun NavigationPillItem(
 }
 
 /** One spec for both directions so the bar leaves exactly the way it arrives. */
+private fun railSizeSpec() = tween<IntSize>(
+    durationMillis = BAR_SLIDE_MS,
+    easing = FastOutSlowInEasing
+)
+
 private fun barSlideSpec() = tween<IntOffset>(
     durationMillis = BAR_SLIDE_MS,
     easing = FastOutSlowInEasing
