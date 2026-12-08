@@ -1,8 +1,8 @@
-<p align="right"><a href="README.md">English</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · Русский · <a href="README.zh-CN.md">简体中文</a></p>
+<p align="right"><a href="../README.md">English</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · Русский · <a href="README.zh-CN.md">简体中文</a></p>
 
 <div align="center">
 
-<img src="android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Иконка TeleDrive">
+<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Иконка TeleDrive">
 
 # TeleDrive
 
@@ -16,7 +16,7 @@
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
 [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
-[![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](../LICENSE)
 <br><br>
 <a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://raw.githubusercontent.com/Mahmud0808/ColorBlendr/master/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
 </div>
@@ -63,14 +63,14 @@ TeleDrive хранит ваши файлы в приватном канале Te
 ## Скриншоты
 
 <div align="center">
-<img src=".github/screenshots/1.png" width="24%" alt="Главная"> <img src=".github/screenshots/2.png" width="24%" alt="Файлы"> <img src=".github/screenshots/3.png" width="24%" alt="Галерея"> <img src=".github/screenshots/4.png" width="24%" alt="Настройки">
+<img src="../.github/screenshots/1.png" width="24%" alt="Главная"> <img src="../.github/screenshots/2.png" width="24%" alt="Файлы"> <img src="../.github/screenshots/3.png" width="24%" alt="Галерея"> <img src="../.github/screenshots/4.png" width="24%" alt="Настройки">
 </div>
 
 ## Установка
 
 ### Windows
 
-Скачайте `TeleDrive-<version>.msi` со [страницы релизов](../../releases) и
+Скачайте `TeleDrive-<version>.msi` со [страницы релизов](../../../releases) и
 запустите его. Установка идёт для текущего пользователя без запроса прав
 администратора, добавляет ярлыки в меню «Пуск» и на рабочий стол, а удаляется
 через Параметры Windows. Ваша сессия и настройки хранятся в
@@ -78,7 +78,7 @@ TeleDrive хранит ваши файлы в приватном канале Te
 
 ### Linux (x86_64)
 
-Скачайте со [страницы релизов](../../releases). Всё необходимое уже внутри,
+Скачайте со [страницы релизов](../../../releases). Всё необходимое уже внутри,
 ничего больше ставить не нужно.
 
 **AppImage** (большинство дистрибутивов 2022 года и новее)
@@ -100,7 +100,7 @@ sudo apt install ./teledrive_<version>_amd64.deb
 
 ### macOS (Apple Silicon)
 
-Скачайте `TeleDrive-<version>.dmg` со [страницы релизов](../../releases),
+Скачайте `TeleDrive-<version>.dmg` со [страницы релизов](../../../releases),
 откройте его и перетащите TeleDrive в «Программы». Сборка только для Apple
 Silicon, потому что у нативной библиотеки Telegram, которую использует
 TeleDrive, нет сборки для Mac с Intel.
@@ -123,7 +123,7 @@ xattr -dr com.apple.quarantine /Applications/TeleDrive.app
 
 ### Android
 
-Возьмите APK на [странице релизов](../../releases). Сборки разделены по
+Возьмите APK на [странице релизов](../../../releases). Сборки разделены по
 архитектуре процессора, поэтому выберите ту, что подходит вашему устройству:
 
 | APK | Когда использовать |
@@ -207,7 +207,7 @@ Linux и macOS на Apple Silicon), поэтому нативный тулчей
 `desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage` из той же папки
 приложения и включает libVLC, установленную на машине сборки, вместе с
 библиотеками, нужными её плагинам. Он запускает
-[`desktop/packaging/linux/build-appimage.sh`](desktop/packaging/linux/build-appimage.sh),
+[`desktop/packaging/linux/build-appimage.sh`](../desktop/packaging/linux/build-appimage.sh),
 которому нужны `patchelf`, `desktop-file-utils`, пакеты `libvlc5`,
 `libvlccore9`, `vlc-plugin-base` и `vlc-plugin-video-output`,
 [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy) и
@@ -315,7 +315,7 @@ domain и crypto в `shared/`.
 
 ## Лицензия
 
-[Apache License 2.0](LICENSE).
+[Apache License 2.0](../LICENSE).
 
 TDLib распространяется под BSL-1.0. Предсобранная обёртка для Android
 (`tdlibx/td`) под Apache-2.0.

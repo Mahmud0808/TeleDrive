@@ -1,8 +1,8 @@
-<p align="right"><a href="README.md">English</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · 简体中文</p>
+<p align="right"><a href="../README.md">English</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · 简体中文</p>
 
 <div align="center">
 
-<img src="android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="TeleDrive icon">
+<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="TeleDrive icon">
 
 # TeleDrive
 
@@ -16,7 +16,7 @@
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
 [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
-[![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](../LICENSE)
 <br><br>
 <a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://raw.githubusercontent.com/Mahmud0808/ColorBlendr/master/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
 </div>
@@ -57,18 +57,18 @@ TeleDrive 把你的文件存放在你自己账号下的私有 Telegram 频道里
 ## 截图
 
 <div align="center">
-<img src=".github/screenshots/1.png" width="24%" alt="主页"> <img src=".github/screenshots/2.png" width="24%" alt="文件"> <img src=".github/screenshots/3.png" width="24%" alt="图库"> <img src=".github/screenshots/4.png" width="24%" alt="设置">
+<img src="../.github/screenshots/1.png" width="24%" alt="主页"> <img src="../.github/screenshots/2.png" width="24%" alt="文件"> <img src="../.github/screenshots/3.png" width="24%" alt="图库"> <img src="../.github/screenshots/4.png" width="24%" alt="设置">
 </div>
 
 ## 安装
 
 ### Windows
 
-从[发布页](../../releases)下载 `TeleDrive-<version>.msi` 并运行。它按用户安装，无需管理员权限，会添加开始菜单和桌面快捷方式，并可在 Windows 设置中卸载。你的会话和设置保存在 `%APPDATA%\TeleDrive`，重新安装后依然保留。
+从[发布页](../../../releases)下载 `TeleDrive-<version>.msi` 并运行。它按用户安装，无需管理员权限，会添加开始菜单和桌面快捷方式，并可在 Windows 设置中卸载。你的会话和设置保存在 `%APPDATA%\TeleDrive`，重新安装后依然保留。
 
 ### Linux (x86_64)
 
-从[发布页](../../releases)下载。所有依赖都已包含，无需再安装其他东西。
+从[发布页](../../../releases)下载。所有依赖都已包含，无需再安装其他东西。
 
 **AppImage**（2022 年及以后的大多数发行版）
 
@@ -88,7 +88,7 @@ sudo apt install ./teledrive_<version>_amd64.deb
 
 ### macOS (Apple Silicon)
 
-从[发布页](../../releases)下载 `TeleDrive-<version>.dmg`，打开后把 TeleDrive 拖到“应用程序”。该构建仅支持 Apple Silicon，因为 TeleDrive 使用的 Telegram 原生库没有 Intel Mac 版本。
+从[发布页](../../../releases)下载 `TeleDrive-<version>.dmg`，打开后把 TeleDrive 拖到“应用程序”。该构建仅支持 Apple Silicon，因为 TeleDrive 使用的 Telegram 原生库没有 Intel Mac 版本。
 
 应用没有使用 Apple Developer ID 签名，所以 Gatekeeper 会在首次启动时拦截它。清除一次隔离标记，之后就能正常打开：
 
@@ -102,7 +102,7 @@ xattr -dr com.apple.quarantine /Applications/TeleDrive.app
 
 ### Android
 
-从[发布页](../../releases)获取 APK。构建按 CPU 架构拆分，请选择与你的设备匹配的版本：
+从[发布页](../../../releases)获取 APK。构建按 CPU 架构拆分，请选择与你的设备匹配的版本：
 
 | APK | 适用情况 |
 | --- | --- |
@@ -156,7 +156,7 @@ TDLib 原生库在所有平台上都是预编译的：Android 上通过 JitPack 
 
 `packageDebUser` 会生成 `desktop/build/deb/teledrive_<version>_amd64.deb`。它通过 jlink 内嵌 JVM 运行时，并声明了 Debian 依赖，所以最终用户只需运行 `sudo apt install ./teledrive_<version>_amd64.deb`。Linux 上不打包 libVLC，而是作为软件包依赖安装。
 
-`packageAppImage` 会基于同一个应用文件夹生成 `desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage`，并打包构建机器上已安装的 libVLC 及其插件所需的库。它运行 [`desktop/packaging/linux/build-appimage.sh`](desktop/packaging/linux/build-appimage.sh)，该脚本需要 `patchelf`、`desktop-file-utils`、`libvlc5`、`libvlccore9`、`vlc-plugin-base` 和 `vlc-plugin-video-output` 软件包、[linuxdeploy](https://github.com/linuxdeploy/linuxdeploy) 以及 [appimagetool](https://github.com/AppImage/appimagetool)。把最后两个放进 `PATH`，或传入 `-Plinuxdeploy=/path/to/linuxdeploy` 和 `-Pappimagetool=/path/to/appimagetool`。请在你想支持的最旧发行版上构建，因为打包的库决定了最低 glibc 版本；发布构建使用 Ubuntu 22.04。
+`packageAppImage` 会基于同一个应用文件夹生成 `desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage`，并打包构建机器上已安装的 libVLC 及其插件所需的库。它运行 [`desktop/packaging/linux/build-appimage.sh`](../desktop/packaging/linux/build-appimage.sh)，该脚本需要 `patchelf`、`desktop-file-utils`、`libvlc5`、`libvlccore9`、`vlc-plugin-base` 和 `vlc-plugin-video-output` 软件包、[linuxdeploy](https://github.com/linuxdeploy/linuxdeploy) 以及 [appimagetool](https://github.com/AppImage/appimagetool)。把最后两个放进 `PATH`，或传入 `-Plinuxdeploy=/path/to/linuxdeploy` 和 `-Pappimagetool=/path/to/appimagetool`。请在你想支持的最旧发行版上构建，因为打包的库决定了最低 glibc 版本；发布构建使用 Ubuntu 22.04。
 
 ## 导入已有文件
 
@@ -224,7 +224,7 @@ desktop/              # Desktop shell: window, tray, ciphers, schedulers, packag
 
 ## 许可证
 
-[Apache License 2.0](LICENSE)。
+[Apache License 2.0](../LICENSE)。
 
 TDLib 为 BSL-1.0。预编译的 Android 封装（`tdlibx/td`）为 Apache-2.0。
 

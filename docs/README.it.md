@@ -1,8 +1,8 @@
-<p align="right"><a href="README.md">English</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.es.md">Español</a> · Italiano · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
+<p align="right"><a href="../README.md">English</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.es.md">Español</a> · Italiano · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
 <div align="center">
 
-<img src="android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="TeleDrive icon">
+<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="TeleDrive icon">
 
 # TeleDrive
 
@@ -16,7 +16,7 @@ Esegui il backup e sfoglia i tuoi file usando un canale Telegram privato come ar
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
 [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
-[![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](../LICENSE)
 <br><br>
 <a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://raw.githubusercontent.com/Mahmud0808/ColorBlendr/master/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
 </div>
@@ -63,14 +63,14 @@ stesso drive.
 ## Screenshot
 
 <div align="center">
-<img src=".github/screenshots/1.png" width="24%" alt="Home"> <img src=".github/screenshots/2.png" width="24%" alt="File"> <img src=".github/screenshots/3.png" width="24%" alt="Galleria"> <img src=".github/screenshots/4.png" width="24%" alt="Impostazioni">
+<img src="../.github/screenshots/1.png" width="24%" alt="Home"> <img src="../.github/screenshots/2.png" width="24%" alt="File"> <img src="../.github/screenshots/3.png" width="24%" alt="Galleria"> <img src="../.github/screenshots/4.png" width="24%" alt="Impostazioni">
 </div>
 
 ## Installazione
 
 ### Windows
 
-Scarica `TeleDrive-<version>.msi` dalla [pagina delle release](../../releases) ed
+Scarica `TeleDrive-<version>.msi` dalla [pagina delle release](../../../releases) ed
 eseguilo. Si installa per utente senza richiedere i permessi di amministratore,
 aggiunge collegamenti al menu Start e sul desktop e si disinstalla da
 Impostazioni di Windows. La tua sessione e le impostazioni si trovano in
@@ -78,7 +78,7 @@ Impostazioni di Windows. La tua sessione e le impostazioni si trovano in
 
 ### Linux (x86_64)
 
-Scarica dalla [pagina delle release](../../releases). C'è tutto incluso, quindi
+Scarica dalla [pagina delle release](../../../releases). C'è tutto incluso, quindi
 non devi installare nient'altro.
 
 **AppImage** (la maggior parte delle distro dal 2022 in poi)
@@ -100,7 +100,7 @@ La tua sessione e le impostazioni si trovano in `~/.local/share/TeleDrive`.
 
 ### macOS (Apple Silicon)
 
-Scarica `TeleDrive-<version>.dmg` dalla [pagina delle release](../../releases),
+Scarica `TeleDrive-<version>.dmg` dalla [pagina delle release](../../../releases),
 aprilo e trascina TeleDrive in Applicazioni. La build è solo per Apple Silicon,
 perché la libreria nativa di Telegram usata da TeleDrive non ha una build per i
 Mac Intel.
@@ -124,7 +124,7 @@ l'applicazione predefinita.
 
 ### Android
 
-Scarica un APK dalla [pagina delle release](../../releases). Le build sono
+Scarica un APK dalla [pagina delle release](../../../releases). Le build sono
 divise per architettura della CPU, quindi scegli quella adatta al tuo dispositivo:
 
 | APK | Usalo quando |
@@ -210,7 +210,7 @@ pacchetto.
 `desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage` dalla stessa
 cartella dell'app e include il libVLC installato sulla macchina di build insieme
 alle librerie necessarie ai suoi plugin. Esegue
-[`desktop/packaging/linux/build-appimage.sh`](desktop/packaging/linux/build-appimage.sh),
+[`desktop/packaging/linux/build-appimage.sh`](../desktop/packaging/linux/build-appimage.sh),
 che richiede `patchelf`, `desktop-file-utils`, i pacchetti `libvlc5`,
 `libvlccore9`, `vlc-plugin-base` e `vlc-plugin-video-output`,
 [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy) e
@@ -320,7 +320,7 @@ modifiche ai package domain o crypto di `shared/`.
 
 ## Licenza
 
-[Apache License 2.0](LICENSE).
+[Apache License 2.0](../LICENSE).
 
 TDLib è BSL-1.0. Il wrapper Android precompilato (`tdlibx/td`) è Apache-2.0.
 

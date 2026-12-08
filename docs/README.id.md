@@ -1,8 +1,8 @@
-<p align="right"><a href="README.md">English</a> · Bahasa Indonesia · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
+<p align="right"><a href="../README.md">English</a> · Bahasa Indonesia · <a href="README.es.md">Español</a> · <a href="README.it.md">Italiano</a> · <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.ru.md">Русский</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
 <div align="center">
 
-<img src="android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="TeleDrive icon">
+<img src="../android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="TeleDrive icon">
 
 # TeleDrive
 
@@ -16,7 +16,7 @@ Cadangkan dan jelajahi file Anda dengan channel Telegram privat sebagai penyimpa
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
 [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
-[![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](../LICENSE)
 <br><br>
 <a href="https://www.buymeacoffee.com/DrDisagree"><img src="https://raw.githubusercontent.com/Mahmud0808/ColorBlendr/master/.github/resources/bmc-button.png" width="30%" alt="Buy me a coffee" /></a>
 </div>
@@ -63,14 +63,14 @@ drive yang sama.
 ## Tangkapan layar
 
 <div align="center">
-<img src=".github/screenshots/1.png" width="24%" alt="Beranda"> <img src=".github/screenshots/2.png" width="24%" alt="File"> <img src=".github/screenshots/3.png" width="24%" alt="Galeri"> <img src=".github/screenshots/4.png" width="24%" alt="Pengaturan">
+<img src="../.github/screenshots/1.png" width="24%" alt="Beranda"> <img src="../.github/screenshots/2.png" width="24%" alt="File"> <img src="../.github/screenshots/3.png" width="24%" alt="Galeri"> <img src="../.github/screenshots/4.png" width="24%" alt="Pengaturan">
 </div>
 
 ## Instal
 
 ### Windows
 
-Unduh `TeleDrive-<version>.msi` dari [halaman rilis](../../releases) lalu
+Unduh `TeleDrive-<version>.msi` dari [halaman rilis](../../../releases) lalu
 jalankan. Instalasi per pengguna tanpa permintaan admin, menambahkan pintasan di
 menu Start dan desktop, dan bisa dihapus dari Pengaturan Windows. Sesi dan
 pengaturan Anda disimpan di `%APPDATA%\TeleDrive` dan tetap ada setelah instal
@@ -78,7 +78,7 @@ ulang.
 
 ### Linux (x86_64)
 
-Unduh dari [halaman rilis](../../releases). Semuanya sudah disertakan, jadi
+Unduh dari [halaman rilis](../../../releases). Semuanya sudah disertakan, jadi
 tidak ada lagi yang perlu diinstal.
 
 **AppImage** (sebagian besar distro 2022 atau lebih baru)
@@ -100,7 +100,7 @@ Sesi dan pengaturan Anda disimpan di `~/.local/share/TeleDrive`.
 
 ### macOS (Apple Silicon)
 
-Unduh `TeleDrive-<version>.dmg` dari [halaman rilis](../../releases), buka lalu
+Unduh `TeleDrive-<version>.dmg` dari [halaman rilis](../../../releases), buka lalu
 seret TeleDrive ke Applications. Build ini hanya untuk Apple Silicon, karena
 library native Telegram yang dipakai TeleDrive tidak punya build untuk Mac
 Intel.
@@ -123,7 +123,7 @@ pratinjau beralih ke membuka file di aplikasi bawaan Anda.
 
 ### Android
 
-Ambil APK dari [halaman rilis](../../releases). Build dipisah per arsitektur
+Ambil APK dari [halaman rilis](../../../releases). Build dipisah per arsitektur
 CPU, jadi pilih yang cocok dengan perangkat Anda:
 
 | APK | Gunakan saat |
@@ -208,7 +208,7 @@ Linux, melainkan ditarik sebagai dependensi paket.
 `desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage` dari folder
 aplikasi yang sama dan membundel libVLC yang terinstal di mesin build beserta
 library yang dibutuhkan plugin-nya. Perintah ini menjalankan
-[`desktop/packaging/linux/build-appimage.sh`](desktop/packaging/linux/build-appimage.sh),
+[`desktop/packaging/linux/build-appimage.sh`](../desktop/packaging/linux/build-appimage.sh),
 yang membutuhkan `patchelf`, `desktop-file-utils`, paket `libvlc5`,
 `libvlccore9`, `vlc-plugin-base` dan `vlc-plugin-video-output`,
 [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy) dan
@@ -315,7 +315,7 @@ perubahan di paket domain atau crypto pada `shared/`.
 
 ## Lisensi
 
-[Apache License 2.0](LICENSE).
+[Apache License 2.0](../LICENSE).
 
 TDLib berlisensi BSL-1.0. Wrapper Android prebuilt (`tdlibx/td`) berlisensi
 Apache-2.0.
