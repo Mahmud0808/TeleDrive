@@ -739,7 +739,6 @@
     <string name="settings_liquid_glass_summary">Efek kaca pada bilah navigasi dan bilah atas.</string>
     <string name="settings_liquid_glass_battery_saver">Matikan saat penghemat baterai</string>
     <string name="settings_liquid_glass_battery_saver_summary">Menggunakan bilah solid saat penghemat baterai aktif.</string>
-    <string name="settings_dynamic_color">Warna dinamis</string>
     <string name="settings_gallery_grid_columns">Kolom grid galeri</string>
     <string name="settings_gallery_grid_view">Tampilan grid Galeri</string>
     <string name="settings_grid_columns">Kolom grid file</string>
@@ -752,6 +751,9 @@
     <string name="settings_theme">Tema</string>
     <string name="settings_language">Bahasa</string>
     <string name="settings_app_icon">Ikon aplikasi</string>
+    <string name="settings_theme_color">Warna tema</string>
+    <string name="settings_color_style">Gaya warna</string>
+    <string name="settings_color_style_system">Mengikuti warna sistem</string>
     <string name="settings_app_icon_note_android">Beberapa launcher menghapus pintasan layar utama saat ikon diganti.</string>
     <string name="settings_app_icon_note_desktop">Mengganti ikon jendela dan taskbar selama TeleDrive berjalan.</string>
     <string name="language_system">Sistem Default</string>
@@ -763,7 +765,6 @@
     <string name="language_indonesian">Bahasa Indonesia</string>
     <string name="language_italian">Italiano</string>
     <string name="settings_tighter_list_rows_without">Baris daftar lebih rapat, tanpa informasi ukuran dan tanggal</string>
-    <string name="settings_use_wallpaper_colors_available">Gunakan warna dari wallpaper jika tersedia</string>
     <string name="theme_dark">Gelap</string>
     <string name="theme_light">Terang</string>
     <string name="theme_system">Ikuti Sistem</string>
@@ -1035,5 +1036,29 @@
         <item>Aurora</item>
         <item>Emas</item>
         <item>Monet</item>
+    </string-array>
+    <string-array name="theme_color_labels">
+        <item>Sistem</item>
+        <item>Biru</item>
+        <item>Hijau toska</item>
+        <item>Hijau</item>
+        <item>Kuning</item>
+        <item>Oranye</item>
+        <item>Merah</item>
+        <item>Merah muda</item>
+        <item>Ungu</item>
+        <item>Nila</item>
+        <item>Cokelat</item>
+    </string-array>
+    <string-array name="theme_style_labels">
+        <item>Tonal</item>
+        <item>Cerah</item>
+        <item>Ekspresif</item>
+        <item>Netral</item>
+        <item>Monokrom</item>
+        <item>Fidelitas</item>
+        <item>Konten</item>
+        <item>Pelangi</item>
+        <item>Salad buah</item>
     </string-array>
 </resources>

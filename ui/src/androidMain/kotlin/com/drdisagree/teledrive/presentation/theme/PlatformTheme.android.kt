@@ -16,8 +16,8 @@ import androidx.core.view.WindowCompat
 actual fun systemDarkTheme(): Boolean = isSystemInDarkTheme()
 
 @Composable
-internal actual fun platformColorScheme(darkTheme: Boolean, dynamicColor: Boolean): ColorScheme? {
-    if (!dynamicColor || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
+internal actual fun platformColorScheme(darkTheme: Boolean): ColorScheme? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
     val context = LocalContext.current
     return if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
 }

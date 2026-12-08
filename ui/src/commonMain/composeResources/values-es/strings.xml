@@ -744,7 +744,6 @@
     <string name="settings_liquid_glass_summary">Efecto de vidrio en la barra de navegación y las barras superiores.</string>
     <string name="settings_liquid_glass_battery_saver">Desactivar con ahorro de batería</string>
     <string name="settings_liquid_glass_battery_saver_summary">Usa barras sólidas mientras el ahorro de batería está activado.</string>
-    <string name="settings_dynamic_color">Color dinámico</string>
     <string name="settings_gallery_grid_columns">Columnas de la cuadrícula de la galería</string>
     <string name="settings_gallery_grid_view">Vista de cuadrícula en la galería</string>
     <string name="settings_grid_columns">Columnas de la cuadrícula de archivos</string>
@@ -757,6 +756,9 @@
     <string name="settings_theme">Tema</string>
     <string name="settings_language">Idioma</string>
     <string name="settings_app_icon">Icono de la app</string>
+    <string name="settings_theme_color">Color del tema</string>
+    <string name="settings_color_style">Estilo de color</string>
+    <string name="settings_color_style_system">Sigue los colores del sistema</string>
     <string name="settings_app_icon_note_android">Algunos launchers eliminan el acceso directo de la pantalla de inicio al cambiar el icono.</string>
     <string name="settings_app_icon_note_desktop">Cambia el icono de la ventana y de la barra de tareas mientras TeleDrive está en ejecución.</string>
     <string name="language_system">Predeterminado del sistema</string>
@@ -768,7 +770,6 @@
     <string name="language_indonesian">Bahasa Indonesia</string>
     <string name="language_italian">Italiano</string>
     <string name="settings_tighter_list_rows_without">Filas de lista más compactas, sin la línea de tamaño y fecha</string>
-    <string name="settings_use_wallpaper_colors_available">Usar los colores del fondo de pantalla cuando estén disponibles</string>
     <string name="theme_dark">Oscuro</string>
     <string name="theme_light">Claro</string>
     <string name="theme_system">Seguir el sistema</string>
@@ -1040,5 +1041,29 @@
         <item>Aurora</item>
         <item>Oro</item>
         <item>Monet</item>
+    </string-array>
+    <string-array name="theme_color_labels">
+        <item>Sistema</item>
+        <item>Azul</item>
+        <item>Verde azulado</item>
+        <item>Verde</item>
+        <item>Amarillo</item>
+        <item>Naranja</item>
+        <item>Rojo</item>
+        <item>Rosa</item>
+        <item>Morado</item>
+        <item>Índigo</item>
+        <item>Marrón</item>
+    </string-array>
+    <string-array name="theme_style_labels">
+        <item>Tonal</item>
+        <item>Vibrante</item>
+        <item>Expresivo</item>
+        <item>Neutro</item>
+        <item>Monocromo</item>
+        <item>Fidelidad</item>
+        <item>Contenido</item>
+        <item>Arcoíris</item>
+        <item>Macedonia</item>
     </string-array>
 </resources>

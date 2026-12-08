@@ -87,7 +87,8 @@ class AppViewModel(
             onboardingComplete = prefs.onboardingComplete,
             theme = prefs.theme,
             language = prefs.language,
-            dynamicColor = prefs.dynamicColor,
+            themeColor = prefs.themeColor,
+            themeStyle = prefs.themeStyle,
             liquidGlass = prefs.liquidGlass && !paused,
             compactLayout = prefs.layoutDensity == LayoutDensity.COMPACT,
             locked = locked

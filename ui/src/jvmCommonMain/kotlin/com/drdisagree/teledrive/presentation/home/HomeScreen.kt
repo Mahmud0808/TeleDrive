@@ -447,7 +447,7 @@ fun HomeScreen(
                                         }
                                     }
                                 }
-                                HorizontalScrollbar(recentState)
+                                HorizontalScrollbar(recentState, Modifier.padding(top = 6.dp))
                             }
                         }
                     }

@@ -14,7 +14,7 @@ actual fun systemDarkTheme(): Boolean {
 }
 
 @Composable
-internal actual fun platformColorScheme(darkTheme: Boolean, dynamicColor: Boolean): ColorScheme? =
+internal actual fun platformColorScheme(darkTheme: Boolean): ColorScheme? =
     null
 
 @Composable

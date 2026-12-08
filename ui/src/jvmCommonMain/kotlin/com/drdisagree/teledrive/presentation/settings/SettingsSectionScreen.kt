@@ -44,6 +44,8 @@ import com.drdisagree.teledrive.domain.model.AppLanguage
 import com.drdisagree.teledrive.domain.model.AppTheme
 import com.drdisagree.teledrive.domain.model.LauncherIcon
 import com.drdisagree.teledrive.domain.model.LayoutDensity
+import com.drdisagree.teledrive.domain.model.ThemeColor
+import com.drdisagree.teledrive.domain.model.ThemeStyle
 import com.drdisagree.teledrive.domain.model.ViewMode
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.common.Formatters
@@ -91,6 +93,8 @@ import com.drdisagree.teledrive.resources.lock_timeout_labels
 import com.drdisagree.teledrive.resources.rebuild_indexed_files
 import com.drdisagree.teledrive.resources.settings_add_another_folder
 import com.drdisagree.teledrive.resources.settings_app_icon
+import com.drdisagree.teledrive.resources.settings_color_style
+import com.drdisagree.teledrive.resources.settings_color_style_system
 import com.drdisagree.teledrive.resources.settings_app_lock
 import com.drdisagree.teledrive.resources.settings_archived_shortcut
 import com.drdisagree.teledrive.resources.settings_auto_clear_trash
@@ -133,7 +137,6 @@ import com.drdisagree.teledrive.resources.settings_delete_after_upload_summary
 import com.drdisagree.teledrive.resources.settings_download_location
 import com.drdisagree.teledrive.resources.settings_download_location_default
 import com.drdisagree.teledrive.resources.settings_download_location_reset
-import com.drdisagree.teledrive.resources.settings_dynamic_color
 import com.drdisagree.teledrive.resources.settings_encrypt_thumbnails
 import com.drdisagree.teledrive.resources.settings_encrypt_uploads
 import com.drdisagree.teledrive.resources.settings_encryption_stays_off
@@ -204,6 +207,7 @@ import com.drdisagree.teledrive.resources.settings_stream_downloading
 import com.drdisagree.teledrive.resources.settings_switch_drives_create_another
 import com.drdisagree.teledrive.resources.settings_telegram_account
 import com.drdisagree.teledrive.resources.settings_theme
+import com.drdisagree.teledrive.resources.settings_theme_color
 import com.drdisagree.teledrive.resources.settings_tighter_list_rows_without
 import com.drdisagree.teledrive.resources.settings_transfers_wi_fi_only
 import com.drdisagree.teledrive.resources.settings_transfers_wi_fi_only_summary
@@ -212,11 +216,12 @@ import com.drdisagree.teledrive.resources.settings_unlock_files_encrypted_earlie
 import com.drdisagree.teledrive.resources.settings_uploads_new_files_soon
 import com.drdisagree.teledrive.resources.settings_uploads_photos_videos_soon
 import com.drdisagree.teledrive.resources.settings_uploads_stay_unencrypted_set
-import com.drdisagree.teledrive.resources.settings_use_wallpaper_colors_available
 import com.drdisagree.teledrive.resources.settings_wi_fi_only
 import com.drdisagree.teledrive.resources.settings_wi_fi_only_summary
 import com.drdisagree.teledrive.resources.theme_dark
+import com.drdisagree.teledrive.resources.theme_color_labels
 import com.drdisagree.teledrive.resources.theme_labels
+import com.drdisagree.teledrive.resources.theme_style_labels
 import com.drdisagree.teledrive.resources.theme_light
 import com.drdisagree.teledrive.resources.theme_system
 import com.drdisagree.teledrive.resources.trash_clear_labels
@@ -1037,6 +1042,12 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
     var showLanguageDialog by remember { mutableStateOf(false) }
     val iconOptions = LocalLauncherIconOptions.current
     val iconLabels = LauncherIcon.entries.zip(stringArrayResource(Res.array.launcher_icon_labels)).toMap()
+    var showStyleDialog by remember { mutableStateOf(false) }
+    val colorLabels = ThemeColor.entries.zip(stringArrayResource(Res.array.theme_color_labels)).toMap()
+    val styleLabels = ThemeStyle.entries.zip(stringArrayResource(Res.array.theme_style_labels))
+    val themeColors = ThemeColor.entries.filter { it != ThemeColor.AUTO || capabilities.supportsDynamicColor }
+    val themeColor = prefs.themeColor?.takeIf { it in themeColors }
+        ?: if (capabilities.supportsDynamicColor) ThemeColor.AUTO else ThemeColor.BLUE
 
     if (showThemeDialog) {
         ChoiceDialog(
@@ -1064,6 +1075,19 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         )
     }
 
+    if (showStyleDialog) {
+        ChoiceDialog(
+            title = stringResource(Res.string.settings_color_style),
+            options = styleLabels,
+            selected = prefs.themeStyle,
+            onSelect = { choice ->
+                showStyleDialog = false
+                viewModel.update { it.copy(themeStyle = choice) }
+            },
+            onDismiss = { showStyleDialog = false }
+        )
+    }
+
     if (iconOptions != null) {
         SettingsGroup(stringResource(Res.string.settings_app_icon)) {
             add {
@@ -1074,6 +1098,29 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
                     onSelect = { choice -> viewModel.update { it.copy(launcherIcon = choice) } }
                 )
             }
+        }
+    }
+    SettingsGroup(stringResource(Res.string.settings_theme_color)) {
+        add {
+            ThemeColorPicker(
+                colors = themeColors,
+                labels = colorLabels,
+                selected = themeColor,
+                style = prefs.themeStyle,
+                onSelect = { choice -> viewModel.update { it.copy(themeColor = choice) } }
+            )
+        }
+        add {
+            SettingsClickRow(
+                title = stringResource(Res.string.settings_color_style),
+                subtitle = if (themeColor == ThemeColor.AUTO) {
+                    stringResource(Res.string.settings_color_style_system)
+                } else {
+                    styleLabels.first { it.first == prefs.themeStyle }.second
+                },
+                enabled = themeColor != ThemeColor.AUTO,
+                onClick = { showStyleDialog = true }
+            )
         }
     }
     SettingsGroup(stringResource(Res.string.settings_group_style)) {
@@ -1102,14 +1149,6 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
                     AppLanguage.ITALIAN -> stringResource(Res.string.language_italian)
                 },
                 onClick = { showLanguageDialog = true }
-            )
-        }
-        add(visible = capabilities.supportsDynamicColor) {
-            SettingsSwitchRow(
-                title = stringResource(Res.string.settings_dynamic_color),
-                subtitle = stringResource(Res.string.settings_use_wallpaper_colors_available),
-                checked = prefs.dynamicColor,
-                onChange = { value -> viewModel.update { it.copy(dynamicColor = value) } }
             )
         }
         add(visible = liquidGlassSupported) {

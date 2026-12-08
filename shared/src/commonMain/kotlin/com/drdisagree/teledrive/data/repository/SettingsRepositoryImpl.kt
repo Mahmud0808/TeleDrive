@@ -9,6 +9,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramCredentials
 import com.drdisagree.teledrive.data.local.preferences.PreferenceKeys
 import com.drdisagree.teledrive.domain.model.AppLanguage
 import com.drdisagree.teledrive.domain.model.FileSortField
+import com.drdisagree.teledrive.domain.model.ThemeColor
 import com.drdisagree.teledrive.domain.model.UserPreferences
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.Flow
@@ -108,7 +109,10 @@ class SettingsRepositoryImpl(
             theme = enumOrDefault(this[PreferenceKeys.THEME], defaults.theme),
             language = AppLanguage.fromCode(this[PreferenceKeys.LANGUAGE]),
             launcherIcon = enumOrDefault(this[PreferenceKeys.LAUNCHER_ICON], defaults.launcherIcon),
-            dynamicColor = this[PreferenceKeys.DYNAMIC_COLOR] ?: defaults.dynamicColor,
+            themeColor = this[PreferenceKeys.THEME_COLOR]
+                ?.let { runCatching { enumValueOf<ThemeColor>(it) }.getOrNull() }
+                ?: ThemeColor.BLUE.takeIf { this[PreferenceKeys.DYNAMIC_COLOR] == false },
+            themeStyle = enumOrDefault(this[PreferenceKeys.THEME_STYLE], defaults.themeStyle),
             liquidGlass = this[PreferenceKeys.LIQUID_GLASS] ?: defaults.liquidGlass,
             liquidGlassBatterySaver = this[PreferenceKeys.LIQUID_GLASS_BATTERY_SAVER]
                 ?: defaults.liquidGlassBatterySaver,
@@ -206,7 +210,14 @@ class SettingsRepositoryImpl(
         this[PreferenceKeys.THEME] = prefs.theme.name
         this[PreferenceKeys.LANGUAGE] = prefs.language.code
         this[PreferenceKeys.LAUNCHER_ICON] = prefs.launcherIcon.name
-        this[PreferenceKeys.DYNAMIC_COLOR] = prefs.dynamicColor
+        val themeColor = prefs.themeColor
+        if (themeColor != null) {
+            this[PreferenceKeys.THEME_COLOR] = themeColor.name
+        } else {
+            remove(PreferenceKeys.THEME_COLOR)
+        }
+        remove(PreferenceKeys.DYNAMIC_COLOR)
+        this[PreferenceKeys.THEME_STYLE] = prefs.themeStyle.name
         this[PreferenceKeys.LIQUID_GLASS] = prefs.liquidGlass
         this[PreferenceKeys.LIQUID_GLASS_BATTERY_SAVER] = prefs.liquidGlassBatterySaver
         this[PreferenceKeys.VIEW_MODE] = prefs.viewMode.name
