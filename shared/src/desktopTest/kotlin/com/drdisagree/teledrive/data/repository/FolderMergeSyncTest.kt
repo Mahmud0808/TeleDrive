@@ -80,17 +80,15 @@ class FolderMergeSyncTest {
     }
 
     @Test
-    fun `a newer subfolder survives its parent's deletion at the root`() = runBlocking {
+    fun `a newer subfolder keeps its deleted parent and stays inside it`() = runBlocking {
         folders.upsert(folder("p", "Parent", changedAt = recent + 1_000))
         folders.upsert(folder("c", "Child", parentId = "p", changedAt = recent + 3_000))
         telegram.publishFolderState(RemoteFolderState(deleted = listOf(RemoteFolderTombstone("p", recent + 2_000))))
 
         harness.folderState.pull()
 
-        assertNull(folders.byId("p"))
-        val child = folders.byId("c")
-        assertNotNull(child)
-        assertNull(child!!.parentId)
+        assertNotNull(folders.byId("p"))
+        assertEquals("p", folders.byId("c")!!.parentId)
     }
 
     @Test

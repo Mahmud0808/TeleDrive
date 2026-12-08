@@ -17,14 +17,18 @@ internal object FolderStateMerge {
         remote?.folders.orEmpty().forEach { newest[it.id] = it }
         local.forEach { entry ->
             val other = newest[entry.id]
-            if (other == null || entry.clock >= other.clock) newest[entry.id] = entry
+            if (other == null || wins(entry, over = other)) newest[entry.id] = entry
         }
 
         val deletions = (localDeleted + remote?.deleted.orEmpty())
             .groupBy { it.id }
             .map { (_, copies) -> copies.maxBy { it.deletedAt } }
             .filter { it.deletedAt >= keepDeletionsSince }
-            .filter { deletion -> newest[deletion.id]?.let { it.clock <= deletion.deletedAt } ?: true }
+            .filter { deletion ->
+                val copy = newest[deletion.id] ?: return@filter true
+                copy.clock <= deletion.deletedAt &&
+                        !hasNewerDescendant(copy.id, deletion.deletedAt, newest.values)
+            }
         val deletedIds = deletions.map { it.id }.toSet()
 
         val alive = newest.values.filter { it.id !in deletedIds }
@@ -34,4 +38,26 @@ internal object FolderStateMerge {
         }
         return RemoteFolderState(folders = folders, deleted = deletions)
     }
+
+    private fun wins(local: RemoteFolderEntry, over: RemoteFolderEntry): Boolean = when {
+        local.clock != over.clock -> local.clock > over.clock
+        else -> local.parentId != null || over.parentId == null
+    }
+
+    private fun hasNewerDescendant(
+        folderId: String,
+        deletedAt: Long,
+        all: Collection<RemoteFolderEntry>
+    ): Boolean {
+        var frontier = setOf(folderId)
+        var guard = 0
+        while (frontier.isNotEmpty() && guard++ < MAX_DEPTH) {
+            val children = all.filter { it.parentId in frontier || it.preTrashParentId in frontier }
+            if (children.any { it.clock > deletedAt }) return true
+            frontier = children.mapTo(mutableSetOf()) { it.id }
+        }
+        return false
+    }
+
+    private const val MAX_DEPTH = 64
 }

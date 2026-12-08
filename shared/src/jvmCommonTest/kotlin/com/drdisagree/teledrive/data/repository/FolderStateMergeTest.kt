@@ -97,9 +97,41 @@ class FolderStateMergeTest {
     }
 
     @Test
-    fun `a newer child of a deleted folder moves to the root`() {
+    fun `a deleted folder with newer contents is kept so they stay nested`() {
         val merged = merge(
             local = listOf(entry("child", "Kept", parentId = "parent", clock = 3_000)),
+            remote = RemoteFolderState(
+                folders = listOf(entry("parent", "Parent", clock = 1_000)),
+                deleted = listOf(RemoteFolderTombstone("parent", 2_000))
+            )
+        )
+
+        assertEquals("parent", merged.byId("child").parentId)
+        assertTrue(merged.deleted.isEmpty())
+    }
+
+    @Test
+    fun `a newer folder deep inside a deleted one keeps the whole chain`() {
+        val merged = merge(
+            local = emptyList(),
+            localDeleted = listOf(RemoteFolderTombstone("top", 2_000)),
+            remote = RemoteFolderState(
+                folders = listOf(
+                    entry("top", "Camera Roll", clock = 1_000),
+                    entry("year", "2022", parentId = "top", clock = 1_000),
+                    entry("month", "06", parentId = "year", clock = 3_000)
+                )
+            )
+        )
+
+        assertEquals("top", merged.byId("year").parentId)
+        assertEquals("year", merged.byId("month").parentId)
+    }
+
+    @Test
+    fun `a child of a folder deleted with nothing newer moves to the root`() {
+        val merged = merge(
+            local = listOf(entry("child", "Kept", parentId = "parent", clock = 1_500)),
             remote = RemoteFolderState(
                 folders = listOf(entry("parent", "Gone", clock = 1_000)),
                 deleted = listOf(RemoteFolderTombstone("parent", 2_000))
@@ -108,6 +140,21 @@ class FolderStateMergeTest {
 
         assertNull(merged.byId("child").parentId)
         assertTrue(merged.folders.none { it.id == "parent" })
+    }
+
+    @Test
+    fun `a folder wrongly moved to the root goes back under its parent`() {
+        val merged = merge(
+            local = listOf(entry("month", "06", clock = 2_000)),
+            remote = RemoteFolderState(
+                folders = listOf(
+                    entry("year", "2022"),
+                    entry("month", "06", parentId = "year", clock = 2_000)
+                )
+            )
+        )
+
+        assertEquals("year", merged.byId("month").parentId)
     }
 
     @Test
