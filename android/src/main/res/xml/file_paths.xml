@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Only the directories the app actually shares are served. The previous
+  <files-path "."/> and <cache-path "."/> entries exposed the wrapped key store, the TDLib
+  session directory and the decrypted scratch files in the thumbnail cache through the same
+  provider that third-party apps receive grants for. Anything outside these roots is staged into
+  cache/share-tmp before sharing (see shareableUri).
+-->
 <paths>
-    <cache-path name="cache" path="." />
+    <cache-path name="share_cache" path="share-tmp/" />
+    <cache-path name="cache_previews" path="previews/" />
     <files-path name="imports" path="imports/" />
-    <files-path name="notes" path="notes/" />
     <files-path name="previews" path="previews/" />
     <files-path name="drive_photos" path="drive-photos/" />
-    <external-files-path name="external_files" path="." />
     <external-path name="external" path="." />
 </paths>

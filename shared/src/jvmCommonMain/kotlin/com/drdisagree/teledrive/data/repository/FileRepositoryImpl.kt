@@ -707,34 +707,17 @@ class FileRepositoryImpl(
             }
         }
 
-        val partMessages = filePartDao.partsOf(existing.id)
-            .mapNotNull { part ->
-                val pChat = part.chatId
-                val pMsg = part.messageId
-                if (pChat != null && pMsg != null) pChat to pMsg else null
-            }
-        val chatId = existing.chatId
-        val messageId = existing.messageId
-        val remoteByChat = (
-            listOfNotNull(if (chatId != null && messageId != null) chatId to messageId else null) +
-                partMessages
-            )
-            .distinct()
-            .groupBy({ it.first }, { it.second })
-        for ((targetChatId, messageIds) in remoteByChat) {
-            runCatching { telegramClient.deleteMessages(targetChatId, messageIds) }
-        }
+        // The previous Telegram copy is removed by the upload once the replacement is verified
+        // (TransferExecutor deletes supersededMessageId after a successful, checked upload), so a
+        // failed or offline save can no longer delete the only remote version of the note. Only the
+        // old part rows are dropped, because their offsets describe bytes that no longer exist.
         filePartDao.deleteFor(listOf(existing.id))
         fileDao.upsert(
             existing.copy(
                 name = name,
                 localPath = file.absolutePath,
                 sizeBytes = file.length(),
-                partCount = 1,
                 contentHash = null,
-                messageId = null,
-                remoteFileId = null,
-                remoteUniqueId = null,
                 backupState = BackupState.NONE,
                 modifiedAt = now
             )
@@ -744,7 +727,7 @@ class FileRepositoryImpl(
 
     override suspend fun linkPreview(url: String): LinkMetadata? {
         val prefs = settingsRepository.preferences.first()
-        if (!prefs.linkPreviews || (prefs.encryptFiles && prefs.keyBackupCreated)) return null
+        if (!prefs.linkPreviews || prefs.encryptFiles) return null
         return telegramClient.linkPreview(url, withImage = true)
     }
 

@@ -614,6 +614,33 @@ interface FileDao {
     )
     suspend fun queuedWithoutTransferFileIds(chatId: Long?): List<String>
 
+    /**
+     * A note edited on this device keeps its previous remote copy until the replacement upload is
+     * verified, so it still has a messageId. These rows need a second upload pass.
+     */
+    @Query(
+        """SELECT id FROM files
+           WHERE trashedAt IS NULL
+             AND localPath IS NOT NULL
+             AND messageId IS NOT NULL
+             AND backupState IN ('NONE', 'FAILED', 'QUEUED')
+             AND chatId IS :chatId
+             AND id NOT IN (
+               SELECT fileId FROM transfers
+               WHERE state IN ('QUEUED', 'RUNNING', 'PAUSED')
+             )"""
+    )
+    suspend fun replacementFileIds(chatId: Long?): List<String>
+
+    /** Local copies with no remote copy at all; logout must not delete these silently. */
+    @Query(
+        """SELECT localPath FROM files
+           WHERE trashedAt IS NULL
+             AND localPath IS NOT NULL
+             AND messageId IS NULL"""
+    )
+    suspend fun localPathsWithoutRemoteCopy(): List<String>
+
     @Query(
         """SELECT f.folderId AS folderId,
                   fo.name AS name,

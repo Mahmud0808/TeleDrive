@@ -22,6 +22,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.io.File
 import org.koin.android.ext.android.inject
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.workmanager.koin.workManagerFactory
@@ -55,7 +56,34 @@ class TeleDriveApplication : Application(), SingletonImageLoader.Factory {
 
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
+    private companion object {
+        const val SCRATCH_MAX_AGE_MS = 60L * 60 * 1000
+    }
+
     override fun newImageLoader(context: PlatformContext): ImageLoader = imageLoader
+
+    /**
+     * Decrypted scratch files (thumbnail sources, APK previews) and share copies are deleted in a
+     * finally block, but a crash or a killed process can leave them behind. Anything older than an
+     * hour cannot belong to a running operation, so it is removed at startup.
+     */
+    private fun clearStaleScratchFiles() {
+        val cutoff = System.currentTimeMillis() - SCRATCH_MAX_AGE_MS
+        val directories = listOf(
+            File(cacheDir, "thumbnail-sources"),
+            File(cacheDir, "share-tmp"),
+            File(cacheDir, "upload-thumbs"),
+            File(cacheDir, "staging")
+        )
+        directories.forEach { directory ->
+            directory.listFiles()
+                ?.filter { it.isFile && it.lastModified() < cutoff }
+                ?.forEach { it.delete() }
+        }
+        cacheDir.listFiles()
+            ?.filter { it.isFile && it.name.startsWith("apk-preview-") && it.lastModified() < cutoff }
+            ?.forEach { it.delete() }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -66,6 +94,7 @@ class TeleDriveApplication : Application(), SingletonImageLoader.Factory {
             modules(appModules)
         }
         appNotifications.createChannels()
+        clearStaleScratchFiles()
         mediaStoreWatcher.start()
         proxyFailover.start(applicationScope)
         debugLogController.start(applicationScope, alwaysVerbose = BuildConfig.DEBUG)

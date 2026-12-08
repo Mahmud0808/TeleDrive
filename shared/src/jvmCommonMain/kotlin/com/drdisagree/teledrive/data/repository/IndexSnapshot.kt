@@ -90,9 +90,12 @@ class IndexSnapshot(
                 GZIPOutputStream(buffer).use { it.write(payload.toByteArray(Charsets.UTF_8)) }
                 buffer.toByteArray()
             }
-            staging.writeBytes(
-                if (prefs.encryptFiles && prefs.keyBackupCreated) seal(gzipped) else gzipped
-            )
+            // The index carries every file and folder name, so it is sealed as soon as encryption
+            // is on. Waiting for the key backup left the names in plaintext on Telegram for anyone
+            // who had not run the backup step yet. A missing local key still falls back to the
+            // plaintext snapshot instead of failing the publish.
+            val sealed = if (prefs.encryptFiles) runCatching { seal(gzipped) }.getOrNull() else null
+            staging.writeBytes(sealed ?: gzipped)
             var uploaded: RemoteDocument? = null
             telegramClient.uploadDocument(
                 chatId = chatId,
