@@ -47,11 +47,10 @@ class AndroidLocalDataWiper(
         for (name in CACHE_DIRECTORIES) {
             runCatching { File(context.cacheDir, name).deleteRecursively() }
         }
-        runCatching {
-            File(context.cacheDir).listFiles()
-                ?.filter { it.name.startsWith(APK_PREVIEW_PREFIX) }
-                ?.forEach { it.delete() }
-        }
+        val cacheFiles: Array<File>? = context.cacheDir.listFiles()
+        cacheFiles
+            ?.filter { file: File -> file.name.startsWith(APK_PREVIEW_PREFIX) }
+            ?.forEach { file: File -> file.delete() }
         SafeLog.d(TAG, "Local drive data cleared")
     }
 
