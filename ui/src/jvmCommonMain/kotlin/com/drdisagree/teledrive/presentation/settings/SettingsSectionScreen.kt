@@ -1126,7 +1126,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
                 colors = themeColors,
                 labels = colorLabels,
                 selected = themeColor,
-                style = prefs.themeStyle,
+                style = if (themeColor == ThemeColor.AUTO) ThemeStyle.VIBRANT else prefs.themeStyle,
                 onSelect = { choice -> viewModel.update { it.copy(themeColor = choice) } }
             )
         }
