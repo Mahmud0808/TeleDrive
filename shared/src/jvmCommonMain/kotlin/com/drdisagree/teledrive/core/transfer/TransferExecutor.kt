@@ -37,6 +37,7 @@ import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -74,7 +75,7 @@ class TransferExecutor(
     private val filePartDao: FilePartDao,
     private val partUploader: PartUploader,
     private val partDownloader: PartDownloader,
-    private val apkIconUploader: ApkIconUploader,
+    private val previewUploader: PreviewUploader,
     private val localCopyDeleter: LocalCopyDeleter,
     private val uploadVerifier: UploadVerifier
 ) {
@@ -138,6 +139,7 @@ class TransferExecutor(
         val encrypt = prefs.encryptFiles && prefs.keyBackupCreated
         val uploadSize = sourceFile.length()
         val sizeChanged = entity.sizeBytes != uploadSize
+        val previousIcon = entity.iconFileId
         val hashUpFront = uploadSize <= EAGER_HASH_LIMIT ||
                 !splitsIntoParts(entity, sourceFile, encrypt)
         val contentHash = when {
@@ -148,13 +150,23 @@ class TransferExecutor(
         if (sizeChanged || (contentHash != null && contentHash != entity.contentHash)) {
             fileDao.upsert(entity.copy(sizeBytes = uploadSize, contentHash = contentHash))
         }
+        val contentChanged = entity.messageId != null && (sizeChanged ||
+                (contentHash != null && entity.contentHash != null && contentHash != entity.contentHash))
         val supersededMessageId = entity.messageId
             ?.takeIf { transfer.type != TransferType.BACKUP }
             ?.takeIf { entity.chatId == chatId && filePartDao.countOf(entity.id) == 0 }
 
-        val rawIconPath = thumbnailStore.uploadThumbnailFile(entity.id)?.absolutePath
-        val iconFileId = apkIconUploader.uploadIconIfApk(entity, chatId, encrypt)
-        val previewPath = if (encrypt) null else rawIconPath
+        val rawIconPath = previewUploader.prepare(entity, contentChanged)
+        val previewPath = if (encrypt) null else previewUploader.telegramThumbnail(entity.id)
+        val preview = PendingPreview(
+            entity = entity,
+            chatId = chatId,
+            encrypt = encrypt,
+            thumbnailPath = rawIconPath,
+            previousIcon = previousIcon,
+            contentChanged = contentChanged,
+            supersededMessageId = supersededMessageId
+        )
 
         val manifest = RemoteFileManifest(
             fileId = entity.id,
@@ -171,8 +183,7 @@ class TransferExecutor(
             modifiedAt = entity.modifiedAt,
             width = entity.width,
             height = entity.height,
-            durationMs = entity.durationMs,
-            iconFileId = iconFileId
+            durationMs = entity.durationMs
         )
         val caption = manifestCodec.encode(manifest, encrypt)
 
@@ -189,7 +200,8 @@ class TransferExecutor(
                 encrypt = encrypt,
                 contentHash = contentHash,
                 supersededMessageId = supersededMessageId,
-                previewPath = previewPath
+                previewPath = previewPath,
+                preview = preview
             )
         }
 
@@ -259,8 +271,7 @@ class TransferExecutor(
                             remoteFileId = document.remoteFileId,
                             remoteUniqueId = document.uniqueFileId,
                             state = BackupState.BACKED_UP,
-                            encrypted = encrypt,
-                            iconFileId = iconFileId
+                            encrypted = encrypt
                         )
                         fileDao.setRemoteBase(entity.id, FileBase.of(manifest).toText())
                         if (transfer.type == TransferType.BACKUP) {
@@ -284,6 +295,7 @@ class TransferExecutor(
                                     telegramClient.deleteMessages(chatId, listOf(stale))
                                 }
                             }
+                        finishPreview(preview, document.messageId)
                         if (check == UploadCheck.VERIFIED) {
                             releaseLocalCopy(transfer.type, entity, localPath, contentHash)
                         }
@@ -304,6 +316,23 @@ class TransferExecutor(
             TransferOutcome.Failed(e.message, e.retryAfterSeconds)
         } finally {
             stagingFile?.delete()
+        }
+    }
+
+    private suspend fun finishPreview(preview: PendingPreview, messageId: Long?) {
+        val oldMessageId = preview.entity.messageId
+        val sameMessage = oldMessageId != null && oldMessageId == messageId
+        if (sameMessage && !preview.contentChanged && preview.previousIcon != null) return
+        val oldMessageKept = oldMessageId != null && !sameMessage &&
+                preview.supersededMessageId == null
+        withContext(NonCancellable) {
+            previewUploader.attach(
+                fileId = preview.entity.id,
+                chatId = preview.chatId,
+                encrypt = preview.encrypt,
+                thumbnailPath = preview.thumbnailPath,
+                replacedIcon = preview.previousIcon.takeUnless { oldMessageKept }
+            )
         }
     }
 
@@ -335,7 +364,8 @@ class TransferExecutor(
         encrypt: Boolean,
         contentHash: String?,
         supersededMessageId: Long?,
-        previewPath: String?
+        previewPath: String?,
+        preview: PendingPreview
     ): TransferOutcome {
         val ticker = ProgressTicker().apply { start(0, System.currentTimeMillis()) }
         var outcome: TransferOutcome =
@@ -395,8 +425,7 @@ class TransferExecutor(
                                 remoteFileId = first.remoteFileId,
                                 remoteUniqueId = first.remoteUniqueId,
                                 state = BackupState.BACKED_UP,
-                                encrypted = encrypt,
-                                iconFileId = manifest.iconFileId
+                                encrypted = encrypt
                             )
                             fileDao.setRemoteBase(entity.id, FileBase.of(manifest).toText())
                             if (transfer.type == TransferType.BACKUP) {
@@ -418,6 +447,7 @@ class TransferExecutor(
                                     telegramClient.deleteMessages(chatId, listOf(stale))
                                 }
                             }
+                            finishPreview(preview, first.messageId)
                             if (check == UploadCheck.VERIFIED) {
                                 releaseLocalCopy(transfer.type, entity, localPath, contentHash)
                             }

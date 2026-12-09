@@ -8,6 +8,7 @@ import com.drdisagree.teledrive.core.crypto.SecureFileDeleter
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramException
+import com.drdisagree.teledrive.core.transfer.PreviewUploader
 import com.drdisagree.teledrive.data.local.dao.BackupDao
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.FilePartDao
@@ -15,6 +16,7 @@ import com.drdisagree.teledrive.data.local.dao.FolderDao
 import com.drdisagree.teledrive.data.local.dao.FolderTombstoneDao
 import com.drdisagree.teledrive.data.local.dao.PendingDeleteDao
 import com.drdisagree.teledrive.data.local.dao.ThumbnailDao
+import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.PendingDeleteEntity
 import com.drdisagree.teledrive.data.local.entity.FolderTombstoneEntity
 import com.drdisagree.teledrive.data.mapper.toDomain
@@ -165,12 +167,22 @@ class TrashRepositoryImpl(
         return AppResult.Success(Unit)
     }
 
+    private suspend fun iconsKeptElsewhere(entities: List<FileEntity>): Set<String> {
+        val deleting = entities.mapNotNull { it.iconFileId }.groupingBy { it }.eachCount()
+        if (deleting.isEmpty()) return emptySet()
+        val total = deleting.keys.toList().chunked(SQL_BATCH)
+            .flatMap { fileDao.iconReferences(it) }
+            .groupingBy { it }.eachCount()
+        return deleting.filter { (icon, count) -> (total[icon] ?: 0) > count }.keys
+    }
+
     override suspend fun deleteFilesPermanently(ids: List<String>): AppResult<Unit> {
         if (ids.isEmpty()) return AppResult.Success(Unit)
         transferRepository.cancelForFiles(ids)
         val entities = ids.chunked(SQL_BATCH).flatMap { fileDao.byIds(it) }
 
         val parts = ids.chunked(SQL_BATCH).flatMap { filePartDao.partsOfAll(it) }
+        val sharedIcons = iconsKeptElsewhere(entities)
         val remoteByChat = (
                 entities
                     .filter { it.chatId != null && it.messageId != null }
@@ -180,8 +192,9 @@ class TrashRepositoryImpl(
                             .map { it.chatId!! to it.messageId!! } +
                         entities
                             .filter { it.chatId != null && it.iconFileId != null }
+                            .filter { it.iconFileId !in sharedIcons }
                             .mapNotNull { entity ->
-                                val iconMsgId = entity.iconFileId?.substringAfter(":", "")?.toLongOrNull()
+                                val iconMsgId = entity.iconFileId?.let(PreviewUploader::messageIdOf)
                                 if (iconMsgId != null) entity.chatId!! to iconMsgId else null
                             }
                 )

@@ -8,6 +8,8 @@ interface ThumbnailStore {
 
     suspend fun uploadThumbnailFile(fileId: String): File?
 
+    suspend fun telegramThumbnailFile(fileId: String): File?
+
     suspend fun storeFromDecrypted(fileId: String, plain: File)
 
     suspend fun storeFromStream(fileId: String, parts: List<MediaPart>, encrypted: Boolean)
