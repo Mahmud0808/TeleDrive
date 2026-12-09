@@ -1,14 +1,17 @@
 package com.drdisagree.teledrive.data.repository
 
 import com.drdisagree.teledrive.core.common.AppResult
+import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.transfer.FileParts
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFolderEntry
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFolderState
 import com.drdisagree.teledrive.domain.repository.SyncStats
+import java.util.Base64
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Test
 
 class RepeatSyncTest {
@@ -42,11 +45,11 @@ class RepeatSyncTest {
                 )
             ),
             document(24, "")
-        )
+        ).withIdVersion(ANDROID_ID_VERSION)
 
         stats(harness.newSync().fullResync())
         telegram.documents = telegram.documents.map {
-            it.copy(remoteFileId = "${it.remoteFileId}-next-session")
+            it.copy(remoteFileId = persistentId("${it.messageId}-next-session", ANDROID_ID_VERSION))
         }
         val second = stats(harness.newSync().fullResync())
 
@@ -54,6 +57,39 @@ class RepeatSyncTest {
         assertEquals(0, second.updated)
     }
 
+    @Test
+    fun `ids another client wrote are replaced by this client's own`() = runBlocking {
+        telegram.documents = listOf(
+            document(30, harness.caption(manifest("g1", "a.mp4"))),
+            document(31, harness.caption(manifest("g2", "b.jpg")))
+        ).withIdVersion(DESKTOP_ID_VERSION)
+        stats(harness.newSync().fullResync())
+
+        telegram.documents = telegram.documents.withIdVersion(ANDROID_ID_VERSION)
+        val second = stats(harness.newSync().fullResync())
+
+        assertEquals(2, second.updated)
+        val stored = harness.database.fileDao().byIds(listOf("g1", "g2"))
+        assertEquals(2, stored.size)
+        stored.forEach { entity ->
+            val expected = telegram.documents.first { it.messageId == entity.messageId }.remoteFileId
+            assertNotNull(entity.remoteFileId)
+            assertEquals(expected, entity.remoteFileId)
+        }
+    }
+
+    private fun List<RemoteDocument>.withIdVersion(version: Int) = map {
+        it.copy(remoteFileId = persistentId("${it.messageId}", version))
+    }
+
+    private fun persistentId(seed: String, version: Int): String =
+        Base64.getUrlEncoder().withoutPadding().encodeToString(seed.encodeToByteArray() + version.toByte())
+
     private fun stats(result: AppResult<SyncStats>): SyncStats =
         (result as AppResult.Success).value
+
+    private companion object {
+        const val ANDROID_ID_VERSION = 4
+        const val DESKTOP_ID_VERSION = 5
+    }
 }

@@ -8,6 +8,7 @@ import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.files.NoteStore
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.RemoteDocument
+import com.drdisagree.teledrive.core.telegram.RemoteFileIdFormat
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.transfer.FileParts
@@ -611,7 +612,9 @@ class SyncRepositoryImpl(
     }
 
     private fun FileEntity.keepingRemoteIdOf(existing: FileEntity): FileEntity =
-        if (remoteUniqueId != null && remoteUniqueId == existing.remoteUniqueId) {
+        if (remoteUniqueId != null && remoteUniqueId == existing.remoteUniqueId &&
+            RemoteFileIdFormat.sameFormat(remoteFileId, existing.remoteFileId)
+        ) {
             copy(remoteFileId = existing.remoteFileId)
         } else {
             this
