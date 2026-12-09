@@ -365,9 +365,6 @@
     <string name="files_files_exist_message">При замене существующие файлы переместятся в корзину. Если оставить оба, новые файлы загрузятся с номером в названии.</string>
     <string name="files_file_replace">Заменить</string>
     <string name="files_file_keep_both">Оставить оба</string>
-    <string name="upload_damaged_title">Загрузка повреждена</string>
-    <string name="upload_damaged_message_one">«%1$s» загрузился с ошибкой, поэтому повреждённая копия удалена. Файл на этом устройстве сохранён. Повторите загрузку в разделе «Передачи».</string>
-    <string name="upload_damaged_message_many">Эти файлы загрузились с ошибкой, поэтому повреждённые копии удалены. Файлы на этом устройстве сохранены. Повторите загрузку в разделе «Передачи».</string>
     <string name="files_import_preparing">Подготовка файлов к загрузке…</string>
     <string name="files_import_restored">Восстановлено %1$d из корзины</string>
     <string name="files_import_uploading">Загрузка %1$d</string>
@@ -410,6 +407,9 @@
     <string name="files_removed_local_copies">Удалено локальных копий: %1$d</string>
     <string name="files_kept_offline_copies">Сохранено файлов, доступных офлайн: %1$d</string>
     <string name="files_sync_result">Новых: %1$d, обновлено: %2$d</string>
+    <string name="upload_damaged_title">Загрузка повреждена</string>
+    <string name="upload_damaged_message_one">«%1$s» загрузился с ошибкой, поэтому повреждённая копия удалена. Файл на этом устройстве сохранён. Повторите загрузку в разделе «Передачи».</string>
+    <string name="upload_damaged_message_many">Эти файлы загрузились с ошибкой, поэтому повреждённые копии удалены. Файлы на этом устройстве сохранены. Повторите загрузку в разделе «Передачи».</string>
 
     <!-- File and folder info -->
     <string name="info_added">Добавлен</string>
@@ -516,6 +516,9 @@
     <string name="preview_unarchive">Разархивировать</string>
     <string name="preview_unarchived">Извлечено из архива</string>
     <string name="preview_unhidden">Отображено</string>
+    <string name="preview_play_in_another_app">Воспроизвести в другом приложении</string>
+    <string name="preview_no_player_app">На этом устройстве нет приложения для воспроизведения</string>
+    <string name="preview_stream_failed">Не удалось запустить трансляцию</string>
 
     <!-- Player -->
     <string name="player_audio_track">Аудиодорожка</string>
@@ -529,9 +532,6 @@
     <string name="player_volume">Громкость</string>
     <string name="player_track_unsupported">Не поддерживается на этом устройстве</string>
     <string name="player_codec_unsupported">Устройство не может декодировать это видео. Скачайте его и откройте в другом плеере.</string>
-    <string name="preview_play_in_another_app">Воспроизвести в другом приложении</string>
-    <string name="preview_no_player_app">На этом устройстве нет приложения для воспроизведения</string>
-    <string name="preview_stream_failed">Не удалось запустить трансляцию</string>
     <string name="player_exit_full_screen">Выйти из полноэкранного режима</string>
     <string name="player_fewer_controls">Меньше элементов управления</string>
     <string name="player_full_screen">Полный экран</string>
@@ -640,6 +640,10 @@
     <string name="channels_rename_drive">Переименовать диск</string>
     <string name="channels_renames_channel_telegram_well">Переименовывает канал также и в самом Telegram.</string>
     <string name="channels_renaming">Переименование</string>
+    <string name="channels_change_picture">Изменить изображение</string>
+    <string name="channels_choose_from_device">Выбрать на устройстве</string>
+    <string name="channels_remove_picture">Удалить изображение</string>
+    <string name="channels_updating_picture">Обновление изображения…</string>
 
     <!-- Settings home -->
     <string name="settings">Настройки</string>
@@ -685,6 +689,7 @@
     <string name="settings_add_another_folder">Добавить еще папку</string>
     <string name="settings_automatic_backup">Автоматический бэкап</string>
     <string name="settings_back_new_media_instantly">Мгновенный бэкап новых медиафайлов</string>
+    <string name="settings_back_new_files_instantly">Сразу сохранять новые файлы</string>
     <string name="settings_backup_folders_title">Папки для копирования</string>
     <string name="settings_group_style">Оформление</string>
     <string name="settings_group_layout">Макет</string>
@@ -705,8 +710,11 @@
     <string name="settings_remove_backup_folder">Удалить папку из бэкапа?</string>
     <string name="settings_skip_files_larger_than">Пропускать файлы крупнее</string>
     <string name="settings_uploads_photos_videos_soon">Загружает фото и видео сразу при их появлении</string>
+    <string name="settings_uploads_new_files_soon">Загружает новые и изменённые файлы сразу после появления</string>
     <string name="settings_wi_fi_only">Бэкап только по Wi-Fi</string>
     <string name="settings_wi_fi_only_summary">Автоматический бэкап ждет подключения к безлимитной сети</string>
+    <string name="settings_start_with_computer">Запускать вместе с компьютером</string>
+    <string name="settings_start_with_computer_summary">Открывается в трее, чтобы резервное копирование продолжалось</string>
 
     <!-- Settings: storage -->
     <string name="settings_auto_clear_trash">Автоочистка корзины</string>
@@ -772,6 +780,7 @@
     <!-- Settings: appearance -->
     <string name="settings_archived_shortcut">Ярлык архива</string>
     <string name="settings_compact_layout">Компактный вид</string>
+    <string name="settings_tighter_list_rows_without">Компактные строки без размера и даты</string>
     <string name="settings_liquid_glass">Жидкое стекло</string>
     <string name="settings_liquid_glass_summary">Эффект стекла на панели навигации и верхних панелях.</string>
     <string name="settings_liquid_glass_battery_saver">Отключать при энергосбережении</string>
@@ -803,7 +812,6 @@
     <string name="language_spanish">Español</string>
     <string name="language_indonesian">Bahasa Indonesia</string>
     <string name="language_italian">Italiano</string>
-    <string name="settings_tighter_list_rows_without">Компактные строки без размера и даты</string>
     <string name="theme_dark">Тёмная</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_system">Системная</string>
@@ -1002,6 +1010,7 @@
     <string name="error_timed_out">Время ожидания истекло</string>
     <string name="error_transfer_incomplete">Передача не завершилась</string>
     <string name="error_unknown">Что-то пошло не так</string>
+    <string name="error_image_unreadable">Не удалось прочитать изображение</string>
 
     <!-- Settings choice labels -->
     <string-array name="backup_interval_labels">
@@ -1052,15 +1061,6 @@
         <item>Bahasa Indonesia</item>
         <item>Italiano</item>
     </string-array>
-    <string name="settings_back_new_files_instantly">Сразу сохранять новые файлы</string>
-    <string name="settings_uploads_new_files_soon">Загружает новые и изменённые файлы сразу после появления</string>
-    <string name="settings_start_with_computer">Запускать вместе с компьютером</string>
-    <string name="settings_start_with_computer_summary">Открывается в трее, чтобы резервное копирование продолжалось</string>
-    <string name="channels_change_picture">Изменить изображение</string>
-    <string name="channels_choose_from_device">Выбрать на устройстве</string>
-    <string name="channels_remove_picture">Удалить изображение</string>
-    <string name="channels_updating_picture">Обновление изображения…</string>
-    <string name="error_image_unreadable">Не удалось прочитать изображение</string>
     <string-array name="launcher_icon_labels">
         <item>Классический</item>
         <item>Светлый</item>

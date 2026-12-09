@@ -337,9 +337,6 @@
     <string name="files_files_exist_message">Reemplazar mueve los archivos existentes a la Papelera. Conservar ambos sube los archivos nuevos con un número añadido a cada nombre.</string>
     <string name="files_file_replace">Reemplazar</string>
     <string name="files_file_keep_both">Conservar ambos</string>
-    <string name="upload_damaged_title">Subida dañada</string>
-    <string name="upload_damaged_message_one">“%1$s” no se subió correctamente, así que se eliminó la copia dañada. El archivo de este dispositivo se conservó. Reinténtalo desde Transferencias.</string>
-    <string name="upload_damaged_message_many">Estos archivos no se subieron correctamente, así que se eliminaron las copias dañadas. Los archivos de este dispositivo se conservaron. Reinténtalos desde Transferencias.</string>
     <string name="files_import_preparing">Preparando archivos para subir…</string>
     <string name="files_import_restored">Se restauraron %1$d de la papelera</string>
     <string name="files_import_uploading">Subiendo %1$d</string>
@@ -382,6 +379,9 @@
     <string name="files_removed_local_copies">Se quitaron %1$d copias locales</string>
     <string name="files_kept_offline_copies">Se conservaron %1$d archivo(s) disponible(s) sin conexión</string>
     <string name="files_sync_result">%1$d nuevos, %2$d actualizados</string>
+    <string name="upload_damaged_title">Subida dañada</string>
+    <string name="upload_damaged_message_one">“%1$s” no se subió correctamente, así que se eliminó la copia dañada. El archivo de este dispositivo se conservó. Reinténtalo desde Transferencias.</string>
+    <string name="upload_damaged_message_many">Estos archivos no se subieron correctamente, así que se eliminaron las copias dañadas. Los archivos de este dispositivo se conservaron. Reinténtalos desde Transferencias.</string>
 
     <!-- File and folder info -->
     <string name="info_added">Agregado</string>
@@ -488,6 +488,9 @@
     <string name="preview_unarchive">Desarchivar</string>
     <string name="preview_unarchived">Desarchivado</string>
     <string name="preview_unhidden">Visible</string>
+    <string name="preview_play_in_another_app">Reproducir en otra app</string>
+    <string name="preview_no_player_app">Ninguna app de este dispositivo puede reproducir esto</string>
+    <string name="preview_stream_failed">No se pudo iniciar la transmisión</string>
 
     <!-- Player -->
     <string name="player_audio_track">Pista de audio</string>
@@ -501,9 +504,6 @@
     <string name="player_volume">Volumen</string>
     <string name="player_track_unsupported">No compatible con este dispositivo</string>
     <string name="player_codec_unsupported">Este dispositivo no puede decodificar este video. Descárgalo y reprodúcelo en otra app.</string>
-    <string name="preview_play_in_another_app">Reproducir en otra app</string>
-    <string name="preview_no_player_app">Ninguna app de este dispositivo puede reproducir esto</string>
-    <string name="preview_stream_failed">No se pudo iniciar la transmisión</string>
     <string name="player_exit_full_screen">Salir de pantalla completa</string>
     <string name="player_fewer_controls">Menos controles</string>
     <string name="player_full_screen">Pantalla completa</string>
@@ -612,6 +612,10 @@
     <string name="channels_rename_drive">Cambiar nombre de la unidad</string>
     <string name="channels_renames_channel_telegram_well">También cambia el nombre del canal en Telegram.</string>
     <string name="channels_renaming">Cambiando el nombre</string>
+    <string name="channels_change_picture">Cambiar imagen</string>
+    <string name="channels_choose_from_device">Elegir del dispositivo</string>
+    <string name="channels_remove_picture">Quitar imagen</string>
+    <string name="channels_updating_picture">Actualizando imagen…</string>
 
     <!-- Settings home -->
     <string name="settings">Ajustes</string>
@@ -657,6 +661,7 @@
     <string name="settings_add_another_folder">Agregar otra carpeta</string>
     <string name="settings_automatic_backup">Respaldo automático</string>
     <string name="settings_back_new_media_instantly">Respaldar archivos multimedia nuevos al instante</string>
+    <string name="settings_back_new_files_instantly">Hacer copia de archivos nuevos al instante</string>
     <string name="settings_backup_folders_title">Carpetas de respaldo</string>
     <string name="settings_group_style">Estilo</string>
     <string name="settings_group_layout">Diseño</string>
@@ -677,8 +682,11 @@
     <string name="settings_remove_backup_folder">¿Quitar la carpeta de respaldo?</string>
     <string name="settings_skip_files_larger_than">Omitir archivos mayores de</string>
     <string name="settings_uploads_photos_videos_soon">Sube fotos y videos en cuanto aparecen</string>
+    <string name="settings_uploads_new_files_soon">Sube los archivos nuevos y modificados en cuanto aparecen</string>
     <string name="settings_wi_fi_only">Respaldar solo con Wi-Fi</string>
     <string name="settings_wi_fi_only_summary">Los respaldos automáticos esperan a una red sin límite de datos</string>
+    <string name="settings_start_with_computer">Iniciar con el equipo</string>
+    <string name="settings_start_with_computer_summary">Se abre en la bandeja para que las copias sigan</string>
 
     <!-- Settings: storage -->
     <string name="settings_auto_clear_trash">Vaciado automático de la papelera</string>
@@ -744,6 +752,7 @@
     <!-- Settings: appearance -->
     <string name="settings_archived_shortcut">Acceso directo a Archivados</string>
     <string name="settings_compact_layout">Diseño compacto</string>
+    <string name="settings_tighter_list_rows_without">Filas de lista más compactas, sin la línea de tamaño y fecha</string>
     <string name="settings_liquid_glass">Vidrio líquido</string>
     <string name="settings_liquid_glass_summary">Efecto de vidrio en la barra de navegación y las barras superiores.</string>
     <string name="settings_liquid_glass_battery_saver">Desactivar con ahorro de batería</string>
@@ -775,7 +784,6 @@
     <string name="language_spanish">Español</string>
     <string name="language_indonesian">Bahasa Indonesia</string>
     <string name="language_italian">Italiano</string>
-    <string name="settings_tighter_list_rows_without">Filas de lista más compactas, sin la línea de tamaño y fecha</string>
     <string name="theme_dark">Oscuro</string>
     <string name="theme_light">Claro</string>
     <string name="theme_system">Seguir el sistema</string>
@@ -977,6 +985,7 @@
     <string name="error_timed_out">La operación agotó el tiempo de espera</string>
     <string name="error_transfer_incomplete">La transferencia no terminó</string>
     <string name="error_unknown">Algo salió mal</string>
+    <string name="error_image_unreadable">No se pudo leer esa imagen</string>
 
     <!-- Settings choice labels -->
     <string-array name="backup_interval_labels">
@@ -1027,15 +1036,6 @@
         <item>Bahasa Indonesia</item>
         <item>Italiano</item>
     </string-array>
-    <string name="settings_back_new_files_instantly">Hacer copia de archivos nuevos al instante</string>
-    <string name="settings_uploads_new_files_soon">Sube los archivos nuevos y modificados en cuanto aparecen</string>
-    <string name="settings_start_with_computer">Iniciar con el equipo</string>
-    <string name="settings_start_with_computer_summary">Se abre en la bandeja para que las copias sigan</string>
-    <string name="channels_change_picture">Cambiar imagen</string>
-    <string name="channels_choose_from_device">Elegir del dispositivo</string>
-    <string name="channels_remove_picture">Quitar imagen</string>
-    <string name="channels_updating_picture">Actualizando imagen…</string>
-    <string name="error_image_unreadable">No se pudo leer esa imagen</string>
     <string-array name="launcher_icon_labels">
         <item>Clásico</item>
         <item>Claro</item>

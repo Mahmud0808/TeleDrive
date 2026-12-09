@@ -326,9 +326,6 @@
     <string name="files_files_exist_message">Ganti akan memindahkan file yang ada ke Tempat sampah. Simpan keduanya akan mengunggah file baru dengan tambahan nomor pada setiap namanya.</string>
     <string name="files_file_replace">Ganti</string>
     <string name="files_file_keep_both">Simpan keduanya</string>
-    <string name="upload_damaged_title">Unggahan rusak</string>
-    <string name="upload_damaged_message_one">"%1$s" tidak terunggah dengan benar, jadi salinan yang rusak dihapus. File di perangkat ini tetap disimpan. Coba lagi dari Transfer.</string>
-    <string name="upload_damaged_message_many">File ini tidak terunggah dengan benar, jadi salinan yang rusak dihapus. File di perangkat ini tetap disimpan. Coba lagi dari Transfer.</string>
     <string name="files_import_preparing">Menyiapkan file untuk diunggah…</string>
     <string name="files_import_restored">%1$d dipulihkan dari tempat sampah</string>
     <string name="files_import_uploading">Mengunggah %1$d</string>
@@ -371,6 +368,9 @@
     <string name="files_removed_local_copies">%1$d salinan lokal dihapus</string>
     <string name="files_kept_offline_copies">%1$d file tetap dipertahankan tersedia offline</string>
     <string name="files_sync_result">%1$d baru, %2$d diperbarui</string>
+    <string name="upload_damaged_title">Unggahan rusak</string>
+    <string name="upload_damaged_message_one">"%1$s" tidak terunggah dengan benar, jadi salinan yang rusak dihapus. File di perangkat ini tetap disimpan. Coba lagi dari Transfer.</string>
+    <string name="upload_damaged_message_many">File ini tidak terunggah dengan benar, jadi salinan yang rusak dihapus. File di perangkat ini tetap disimpan. Coba lagi dari Transfer.</string>
 
     <!-- File and folder info -->
     <string name="info_added">Ditambahkan</string>
@@ -477,6 +477,9 @@
     <string name="preview_unarchive">Ekstrak arsip</string>
     <string name="preview_unarchived">Diekstrak</string>
     <string name="preview_unhidden">Tidak disembunyikan</string>
+    <string name="preview_play_in_another_app">Putar di aplikasi lain</string>
+    <string name="preview_no_player_app">Tidak ada aplikasi di perangkat ini yang bisa memutarnya</string>
+    <string name="preview_stream_failed">Tidak dapat memulai streaming</string>
 
     <!-- Player -->
     <string name="player_audio_track">Trek audio</string>
@@ -490,9 +493,6 @@
     <string name="player_volume">Volume</string>
     <string name="player_track_unsupported">Tidak didukung pada perangkat ini</string>
     <string name="player_codec_unsupported">Perangkat ini tidak dapat memecahkan kode video ini. Unduh dan putar di aplikasi lain.</string>
-    <string name="preview_play_in_another_app">Putar di aplikasi lain</string>
-    <string name="preview_no_player_app">Tidak ada aplikasi di perangkat ini yang bisa memutarnya</string>
-    <string name="preview_stream_failed">Tidak dapat memulai streaming</string>
     <string name="player_exit_full_screen">Keluar dari layar penuh</string>
     <string name="player_fewer_controls">Sedikit kontrol</string>
     <string name="player_full_screen">Layar penuh</string>
@@ -607,6 +607,10 @@
     <string name="channels_rename_drive">Ganti nama drive</string>
     <string name="channels_renames_channel_telegram_well">Ini juga akan mengganti nama channelnya langsung di Telegram.</string>
     <string name="channels_renaming">Mengganti nama</string>
+    <string name="channels_change_picture">Ubah gambar</string>
+    <string name="channels_choose_from_device">Pilih dari perangkat</string>
+    <string name="channels_remove_picture">Hapus gambar</string>
+    <string name="channels_updating_picture">Memperbarui gambar…</string>
 
     <!-- Settings home -->
     <string name="settings">Pengaturan</string>
@@ -652,6 +656,7 @@
     <string name="settings_add_another_folder">Tambah folder lain</string>
     <string name="settings_automatic_backup">Pencadangan otomatis</string>
     <string name="settings_back_new_media_instantly">Cadangkan file media baru secara instan</string>
+    <string name="settings_back_new_files_instantly">Cadangkan file baru seketika</string>
     <string name="settings_backup_folders_title">Folder pencadangan</string>
     <string name="settings_group_style">Gaya</string>
     <string name="settings_group_layout">Tata letak</string>
@@ -672,8 +677,11 @@
     <string name="settings_remove_backup_folder">Hapus folder cadangan?</string>
     <string name="settings_skip_files_larger_than">Lewati file yang lebih besar dari</string>
     <string name="settings_uploads_photos_videos_soon">Unggah foto dan video segera setelah mereka muncul</string>
+    <string name="settings_uploads_new_files_soon">Mengunggah file baru dan yang berubah segera setelah muncul</string>
     <string name="settings_wi_fi_only">Cadangkan hanya melalui Wi-Fi</string>
     <string name="settings_wi_fi_only_summary">Pencadangan otomatis akan menunggu hingga terhubung ke jaringan tanpa kuota data (unmetered)</string>
+    <string name="settings_start_with_computer">Mulai bersama komputer</string>
+    <string name="settings_start_with_computer_summary">Terbuka di tray agar pencadangan terus berjalan</string>
 
     <!-- Settings: storage -->
     <string name="settings_auto_clear_trash">Kosongkan tempat sampah otomatis</string>
@@ -739,6 +747,7 @@
     <!-- Settings: appearance -->
     <string name="settings_archived_shortcut">Pintasan ke Arsip</string>
     <string name="settings_compact_layout">Tata letak ringkas (compact)</string>
+    <string name="settings_tighter_list_rows_without">Baris daftar lebih rapat, tanpa informasi ukuran dan tanggal</string>
     <string name="settings_liquid_glass">Kaca cair</string>
     <string name="settings_liquid_glass_summary">Efek kaca pada bilah navigasi dan bilah atas.</string>
     <string name="settings_liquid_glass_battery_saver">Matikan saat penghemat baterai</string>
@@ -770,7 +779,6 @@
     <string name="language_spanish">Español</string>
     <string name="language_indonesian">Bahasa Indonesia</string>
     <string name="language_italian">Italiano</string>
-    <string name="settings_tighter_list_rows_without">Baris daftar lebih rapat, tanpa informasi ukuran dan tanggal</string>
     <string name="theme_dark">Gelap</string>
     <string name="theme_light">Terang</string>
     <string name="theme_system">Ikuti Sistem</string>
@@ -972,6 +980,7 @@
     <string name="error_timed_out">Proses sudah terlalu lama dan terputus (time out)</string>
     <string name="error_transfer_incomplete">Transfer tidak selesai dengan sempurna</string>
     <string name="error_unknown">Terjadi masalah tak terduga</string>
+    <string name="error_image_unreadable">Tidak dapat membaca gambar itu</string>
 
     <!-- Settings choice labels -->
     <string-array name="backup_interval_labels">
@@ -1022,15 +1031,6 @@
         <item>Bahasa Indonesia</item>
         <item>Italiano</item>
     </string-array>
-    <string name="settings_back_new_files_instantly">Cadangkan file baru seketika</string>
-    <string name="settings_uploads_new_files_soon">Mengunggah file baru dan yang berubah segera setelah muncul</string>
-    <string name="settings_start_with_computer">Mulai bersama komputer</string>
-    <string name="settings_start_with_computer_summary">Terbuka di tray agar pencadangan terus berjalan</string>
-    <string name="channels_change_picture">Ubah gambar</string>
-    <string name="channels_choose_from_device">Pilih dari perangkat</string>
-    <string name="channels_remove_picture">Hapus gambar</string>
-    <string name="channels_updating_picture">Memperbarui gambar…</string>
-    <string name="error_image_unreadable">Tidak dapat membaca gambar itu</string>
     <string-array name="launcher_icon_labels">
         <item>Klasik</item>
         <item>Terang</item>

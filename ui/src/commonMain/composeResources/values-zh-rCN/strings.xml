@@ -323,9 +323,6 @@
     <string name="files_files_exist_message">替换会把现有文件移到回收站。保留两者会上传名称带编号的新文件。</string>
     <string name="files_file_replace">替换</string>
     <string name="files_file_keep_both">保留两者</string>
-    <string name="upload_damaged_title">上传已损坏</string>
-    <string name="upload_damaged_message_one">“%1$s”未正确上传，已删除损坏的副本。此设备上的文件已保留。请在“传输”中重试。</string>
-    <string name="upload_damaged_message_many">这些文件未正确上传，已删除损坏的副本。此设备上的文件已保留。请在“传输”中重试。</string>
     <string name="files_import_preparing">正在准备上传文件…</string>
     <string name="files_import_restored">已从回收站恢复 %1$d 个</string>
     <string name="files_import_uploading">正在上传 %1$d 个</string>
@@ -368,6 +365,9 @@
     <string name="files_removed_local_copies">已移除 %1$d 个本地副本</string>
     <string name="files_kept_offline_copies">已保留 %1$d 个离线可用的文件</string>
     <string name="files_sync_result">%1$d 个新增，%2$d 个更新</string>
+    <string name="upload_damaged_title">上传已损坏</string>
+    <string name="upload_damaged_message_one">“%1$s”未正确上传，已删除损坏的副本。此设备上的文件已保留。请在“传输”中重试。</string>
+    <string name="upload_damaged_message_many">这些文件未正确上传，已删除损坏的副本。此设备上的文件已保留。请在“传输”中重试。</string>
 
     <!-- File and folder info -->
     <string name="info_added">添加时间</string>
@@ -474,6 +474,9 @@
     <string name="preview_unarchive">取消归档</string>
     <string name="preview_unarchived">已取消归档</string>
     <string name="preview_unhidden">已取消隐藏</string>
+    <string name="preview_play_in_another_app">在其他应用中播放</string>
+    <string name="preview_no_player_app">此设备上没有可播放此文件的应用</string>
+    <string name="preview_stream_failed">无法开始串流</string>
 
     <!-- Player -->
     <string name="player_audio_track">音轨</string>
@@ -487,9 +490,6 @@
     <string name="player_volume">音量</string>
     <string name="player_track_unsupported">此设备不支持</string>
     <string name="player_codec_unsupported">此设备无法解码该视频，请下载后用其他应用播放。</string>
-    <string name="preview_play_in_another_app">在其他应用中播放</string>
-    <string name="preview_no_player_app">此设备上没有可播放此文件的应用</string>
-    <string name="preview_stream_failed">无法开始串流</string>
     <string name="player_exit_full_screen">退出全屏</string>
     <string name="player_fewer_controls">收起控制栏</string>
     <string name="player_full_screen">全屏</string>
@@ -598,6 +598,10 @@
     <string name="channels_rename_drive">重命名云端硬盘</string>
     <string name="channels_renames_channel_telegram_well">同时会在 Telegram 中重命名该频道。</string>
     <string name="channels_renaming">正在重命名</string>
+    <string name="channels_change_picture">更换图片</string>
+    <string name="channels_choose_from_device">从设备中选择</string>
+    <string name="channels_remove_picture">移除图片</string>
+    <string name="channels_updating_picture">正在更新图片…</string>
 
     <!-- Settings home -->
     <string name="settings">设置</string>
@@ -643,6 +647,7 @@
     <string name="settings_add_another_folder">添加其他文件夹</string>
     <string name="settings_automatic_backup">自动备份</string>
     <string name="settings_back_new_media_instantly">立即备份新的媒体文件</string>
+    <string name="settings_back_new_files_instantly">立即备份新文件</string>
     <string name="settings_backup_folders_title">备份文件夹</string>
     <string name="settings_group_style">风格</string>
     <string name="settings_group_layout">布局</string>
@@ -663,8 +668,11 @@
     <string name="settings_remove_backup_folder">移除备份文件夹？</string>
     <string name="settings_skip_files_larger_than">跳过大于以下大小的文件</string>
     <string name="settings_uploads_photos_videos_soon">照片和视频一出现就上传</string>
+    <string name="settings_uploads_new_files_soon">新文件或改动的文件出现后立即上传</string>
     <string name="settings_wi_fi_only">仅在 Wi-Fi 下备份</string>
     <string name="settings_wi_fi_only_summary">自动备份会等待不计量网络</string>
+    <string name="settings_start_with_computer">开机时启动</string>
+    <string name="settings_start_with_computer_summary">在托盘中启动，备份持续运行</string>
 
     <!-- Settings: storage -->
     <string name="settings_auto_clear_trash">自动清理回收站</string>
@@ -730,6 +738,7 @@
     <!-- Settings: appearance -->
     <string name="settings_archived_shortcut">已归档快捷入口</string>
     <string name="settings_compact_layout">紧凑布局</string>
+    <string name="settings_tighter_list_rows_without">更紧凑的列表行，不显示大小和日期</string>
     <string name="settings_liquid_glass">液态玻璃</string>
     <string name="settings_liquid_glass_summary">导航栏和顶部栏使用玻璃效果。</string>
     <string name="settings_liquid_glass_battery_saver">省电模式下关闭</string>
@@ -761,7 +770,6 @@
     <string name="language_spanish">Español</string>
     <string name="language_indonesian">Bahasa Indonesia</string>
     <string name="language_italian">Italiano</string>
-    <string name="settings_tighter_list_rows_without">更紧凑的列表行，不显示大小和日期</string>
     <string name="theme_dark">深色</string>
     <string name="theme_light">浅色</string>
     <string name="theme_system">跟随系统</string>
@@ -960,6 +968,7 @@
     <string name="error_timed_out">操作超时</string>
     <string name="error_transfer_incomplete">传输未完成</string>
     <string name="error_unknown">出了点问题</string>
+    <string name="error_image_unreadable">无法读取该图片</string>
 
     <!-- Settings choice labels -->
     <string-array name="backup_interval_labels">
@@ -1010,15 +1019,6 @@
         <item>Bahasa Indonesia</item>
         <item>Italiano</item>
     </string-array>
-    <string name="settings_back_new_files_instantly">立即备份新文件</string>
-    <string name="settings_uploads_new_files_soon">新文件或改动的文件出现后立即上传</string>
-    <string name="settings_start_with_computer">开机时启动</string>
-    <string name="settings_start_with_computer_summary">在托盘中启动，备份持续运行</string>
-    <string name="channels_change_picture">更换图片</string>
-    <string name="channels_choose_from_device">从设备中选择</string>
-    <string name="channels_remove_picture">移除图片</string>
-    <string name="channels_updating_picture">正在更新图片…</string>
-    <string name="error_image_unreadable">无法读取该图片</string>
     <string-array name="launcher_icon_labels">
         <item>经典</item>
         <item>浅色</item>
