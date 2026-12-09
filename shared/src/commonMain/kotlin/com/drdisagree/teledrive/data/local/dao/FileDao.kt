@@ -261,6 +261,9 @@ interface FileDao {
     @Query("UPDATE files SET iconFileId = :iconFileId WHERE id = :id")
     suspend fun setIconFileId(id: String, iconFileId: String?)
 
+    @Query("UPDATE files SET remoteFileId = :remoteFileId WHERE id = :id")
+    suspend fun setRemoteFileId(id: String, remoteFileId: String)
+
     @Query("SELECT iconFileId FROM files WHERE iconFileId IN (:iconFileIds)")
     suspend fun iconReferences(iconFileIds: List<String>): List<String>
 

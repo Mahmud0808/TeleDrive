@@ -55,6 +55,9 @@ class RepeatSyncTest {
 
         assertEquals(0, second.inserted)
         assertEquals(0, second.updated)
+        harness.database.fileDao().byIds(listOf("f1", "f2")).forEach { entity ->
+            assertEquals(persistentId("${entity.messageId}-next-session", ANDROID_ID_VERSION), entity.remoteFileId)
+        }
     }
 
     @Test
@@ -68,7 +71,7 @@ class RepeatSyncTest {
         telegram.documents = telegram.documents.withIdVersion(ANDROID_ID_VERSION)
         val second = stats(harness.newSync().fullResync())
 
-        assertEquals(2, second.updated)
+        assertEquals(0, second.updated)
         val stored = harness.database.fileDao().byIds(listOf("g1", "g2"))
         assertEquals(2, stored.size)
         stored.forEach { entity ->
