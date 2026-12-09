@@ -1,7 +1,9 @@
 package com.drdisagree.teledrive.presentation.search
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
@@ -10,6 +12,7 @@ import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
+import com.drdisagree.teledrive.presentation.navigation.Route
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.NonCancellable
@@ -33,6 +36,7 @@ import kotlin.time.Duration.Companion.milliseconds
 /** Queries only the local index; nothing remote happens while typing. */
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
 class SearchViewModel(
+    savedStateHandle: SavedStateHandle,
     private val fileRepository: FileRepository,
     private val trashRepository: TrashRepository,
     private val transferRepository: TransferRepository,
@@ -44,7 +48,12 @@ class SearchViewModel(
     val clickSelection: StateFlow<Boolean> = _clickSelection.asStateFlow()
 
     private val query = MutableStateFlow("")
-    private val filters = MutableStateFlow(SearchFilters())
+    private val filters = MutableStateFlow(
+        SearchFilters(
+            category = savedStateHandle.toRoute<Route.Search>().category
+                ?.let { name -> FileCategory.entries.firstOrNull { it.name == name } }
+        )
+    )
     private val searching = MutableStateFlow(false)
 
     private val results = combine(

@@ -86,6 +86,7 @@ import com.drdisagree.teledrive.domain.model.BackupHold
 import com.drdisagree.teledrive.domain.model.BackupSessionStatus
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.SortDirection
+import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.StorageSlice
 import com.drdisagree.teledrive.presentation.collection.CollectionType
 import com.drdisagree.teledrive.presentation.common.AgeBucket
@@ -106,6 +107,7 @@ import com.drdisagree.teledrive.presentation.components.HorizontalScrollbar
 import com.drdisagree.teledrive.presentation.components.PermissionWarningCard
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.chartColor
+import com.drdisagree.teledrive.presentation.components.iconFor
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.label
@@ -160,14 +162,11 @@ import com.drdisagree.teledrive.resources.home_status_connecting
 import com.drdisagree.teledrive.resources.home_status_offline
 import com.drdisagree.teledrive.resources.home_status_syncing
 import com.drdisagree.teledrive.resources.home_status_rebuilding
-import com.drdisagree.teledrive.resources.home_storage_percent
-import com.drdisagree.teledrive.resources.home_storage_percent_min
 import com.drdisagree.teledrive.resources.home_sync_now
 import com.drdisagree.teledrive.resources.home_transfer_history
 import com.drdisagree.teledrive.resources.home_transfer_history_subtitle
 import com.drdisagree.teledrive.resources.home_waiting_count
 import com.drdisagree.teledrive.resources.trash
-import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
@@ -183,6 +182,8 @@ fun HomeScreen(
     onOpenTrash: () -> Unit,
     onOpenChannels: () -> Unit,
     onOpenCollection: (CollectionType) -> Unit,
+    onOpenAllFiles: () -> Unit,
+    onOpenCategory: (FileCategory) -> Unit,
     onOpenBackupSettings: () -> Unit,
     onOpenSecuritySettings: () -> Unit,
     viewModel: HomeViewModel = koinViewModel()
@@ -459,6 +460,8 @@ fun HomeScreen(
                             Spacer(Modifier.height(8.dp))
                             StorageCard(
                                 slices = state.storage,
+                                onOpenAllFiles = onOpenAllFiles,
+                                onOpenCategory = onOpenCategory,
                                 modifier = Modifier.focusable(
                                     enabled = LocalPlatformCapabilities.current.usesRemoteControl
                                 )
@@ -898,7 +901,12 @@ internal fun rememberConnectionStatus(
 }
 
 @Composable
-private fun StorageCard(slices: List<StorageSlice>, modifier: Modifier = Modifier) {
+private fun StorageCard(
+    slices: List<StorageSlice>,
+    onOpenAllFiles: () -> Unit,
+    onOpenCategory: (FileCategory) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val totalBytes = remember(slices) { slices.sumOf { it.totalBytes } }
     val totalFiles = remember(slices) { slices.sumOf { it.fileCount } }
     if (totalBytes <= 0L) return
@@ -906,12 +914,18 @@ private fun StorageCard(slices: List<StorageSlice>, modifier: Modifier = Modifie
     Card(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+            containerColor = MaterialTheme.colorScheme.surfaceContainer
         ),
         shape = MaterialTheme.shapes.extraLarge
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Column(modifier = Modifier.semantics(mergeDescendants = true) {}) {
+        Column(modifier = Modifier.padding(vertical = 8.dp)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(role = Role.Button, onClick = onOpenAllFiles)
+                    .semantics(mergeDescendants = true) {}
+                    .padding(horizontal = 20.dp, vertical = 12.dp)
+            ) {
                 Text(
                     text = Formatters.bytes(totalBytes),
                     style = MaterialTheme.typography.headlineSmall,
@@ -923,19 +937,27 @@ private fun StorageCard(slices: List<StorageSlice>, modifier: Modifier = Modifie
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Spacer(Modifier.height(16.dp))
-            StorageBar(slices = slices, totalBytes = totalBytes)
-            Spacer(Modifier.height(16.dp))
-            StorageLegend(slices = slices, totalBytes = totalBytes)
+            Spacer(Modifier.height(4.dp))
+            StorageBar(
+                slices = slices,
+                totalBytes = totalBytes,
+                modifier = Modifier.padding(horizontal = 20.dp)
+            )
+            Spacer(Modifier.height(12.dp))
+            StorageLegend(slices = slices, onOpenCategory = onOpenCategory)
         }
     }
 }
 
 /** Every slice keeps a sliver, so nothing vanishes entirely. */
 @Composable
-private fun StorageBar(slices: List<StorageSlice>, totalBytes: Long) {
+private fun StorageBar(
+    slices: List<StorageSlice>,
+    totalBytes: Long,
+    modifier: Modifier = Modifier
+) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .height(BAR_HEIGHT),
         horizontalArrangement = Arrangement.spacedBy(BAR_GAP)
@@ -957,21 +979,19 @@ private val LegendTextStyle: TextStyle
     @Composable get() = MaterialTheme.typography.bodyLarge
 
 @Composable
-private fun StorageLegend(slices: List<StorageSlice>, totalBytes: Long) {
-    val percents = slices.map { slice ->
-        val percent = slice.totalBytes * 100f / totalBytes
-        if (percent < 1f) {
-            stringResource(Res.string.home_storage_percent_min)
-        } else {
-            stringResource(Res.string.home_storage_percent, percent.roundToInt())
-        }
+private fun StorageLegend(
+    slices: List<StorageSlice>,
+    onOpenCategory: (FileCategory) -> Unit
+) {
+    val counts = slices.map { slice ->
+        pluralStringResource(Res.plurals.file_count, slice.fileCount, slice.fileCount)
     }
     val sizes = slices.map { Formatters.bytes(it.totalBytes) }
     val style = LegendTextStyle
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
-    val percentWidth = with(density) {
-        percents.maxOf { measurer.measure(it, style).size.width }.toDp()
+    val countWidth = with(density) {
+        counts.maxOf { measurer.measure(it, style).size.width }.toDp()
     }
     val sizeWidth = with(density) {
         sizes.maxOf { measurer.measure(it, style).size.width }.toDp()
@@ -982,15 +1002,16 @@ private fun StorageLegend(slices: List<StorageSlice>, totalBytes: Long) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .clickable(role = Role.Button) { onOpenCategory(slice.category) }
                     .semantics(mergeDescendants = true) {}
-                    .padding(vertical = LEGEND_ROW_GAP),
+                    .padding(horizontal = 20.dp, vertical = LEGEND_ROW_GAP),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(LEGEND_DOT)
-                        .clip(CircleShape)
-                        .background(slice.category.chartColor())
+                Icon(
+                    imageVector = iconFor(slice.category),
+                    contentDescription = null,
+                    tint = slice.category.chartColor(),
+                    modifier = Modifier.size(LEGEND_ICON)
                 )
                 Spacer(Modifier.width(12.dp))
                 Text(
@@ -1003,12 +1024,12 @@ private fun StorageLegend(slices: List<StorageSlice>, totalBytes: Long) {
                 )
                 Spacer(Modifier.width(16.dp))
                 Text(
-                    text = percents[index],
+                    text = counts[index],
                     style = style,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     textAlign = TextAlign.End,
-                    modifier = Modifier.width(percentWidth)
+                    modifier = Modifier.width(countWidth)
                 )
                 Spacer(Modifier.width(16.dp))
                 Text(
@@ -1066,6 +1087,6 @@ private val AVATAR_SIZE = 32.dp
 private const val RECOVERED_VISIBLE_MS = 2_000L
 private val BAR_HEIGHT = 14.dp
 private val BAR_GAP = 3.dp
-private val LEGEND_DOT = 12.dp
+private val LEGEND_ICON = 20.dp
 private const val MIN_SLICE = 0.02f
-private val LEGEND_ROW_GAP = 6.dp
+private val LEGEND_ROW_GAP = 12.dp

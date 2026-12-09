@@ -286,8 +286,6 @@
     <string name="home_status_offline">Offline</string>
     <string name="home_status_rebuilding">Membangun ulang indeks…</string>
     <string name="home_status_syncing">Menyinkronkan…</string>
-    <string name="home_storage_percent">%1$d%%</string>
-    <string name="home_storage_percent_min">&lt;1%%</string>
     <string name="home_switched_drive">Beralih ke %1$s</string>
     <string name="home_transfer_history">Riwayat transfer</string>
     <string name="home_transfer_history_subtitle">Unggahan dan unduhan</string>

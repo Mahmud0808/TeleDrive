@@ -297,8 +297,6 @@
     <string name="home_status_offline">Offline</string>
     <string name="home_status_rebuilding">Reconstruindo índice…</string>
     <string name="home_status_syncing">Sincronizando…</string>
-    <string name="home_storage_percent">%1$d%</string>
-    <string name="home_storage_percent_min">&lt;1%</string>
     <string name="home_switched_drive">Alternado para %1$s</string>
     <string name="home_transfer_history">Histórico de transferências</string>
     <string name="home_transfer_history_subtitle">Envios e downloads</string>

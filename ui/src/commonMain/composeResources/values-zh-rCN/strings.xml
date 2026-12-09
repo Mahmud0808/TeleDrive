@@ -283,8 +283,6 @@
     <string name="home_status_offline">离线</string>
     <string name="home_status_rebuilding">正在重建索引…</string>
     <string name="home_status_syncing">正在同步…</string>
-    <string name="home_storage_percent">%1$d%</string>
-    <string name="home_storage_percent_min">&lt;1%</string>
     <string name="home_switched_drive">已切换到 %1$s</string>
     <string name="home_transfer_history">传输记录</string>
     <string name="home_transfer_history_subtitle">上传与下载</string>

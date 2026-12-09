@@ -412,7 +412,7 @@ private fun SearchFilters(state: SearchUiState, viewModel: SearchViewModel) {
                 onClick = { viewModel.setNotBackedUpOnly(!state.filters.notBackedUpOnly) },
                 label = stringResource(Res.string.app_not_backed_up)
             )
-            FileCategory.entries.filter { it != FileCategory.OTHER }.forEach { category ->
+            FileCategory.entries.forEach { category ->
                 SearchFilterChip(
                     selected = state.filters.category == category,
                     onClick = {

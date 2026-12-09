@@ -18,6 +18,7 @@ import com.drdisagree.teledrive.presentation.collection.CollectionScreen
 import com.drdisagree.teledrive.presentation.files.FilesScreen
 import com.drdisagree.teledrive.presentation.gallery.GalleryScreen
 import com.drdisagree.teledrive.presentation.home.HomeScreen
+import com.drdisagree.teledrive.presentation.navigateTopLevel
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformScreens
 import com.drdisagree.teledrive.presentation.navigation.NavigationTransitions.isPeerSwitch
 import com.drdisagree.teledrive.presentation.navigation.NavigationTransitions.movesForward
@@ -100,6 +101,15 @@ fun AppNavHost(
                     onOpenTrash = { navController.navigateOnce(Route.Trash) },
                     onOpenChannels = { navController.navigateOnce(Route.Channels) },
                     onOpenCollection = { navController.navigateOnce(Route.Collection(it.name)) },
+                    onOpenAllFiles = {
+                        navigateTopLevel(
+                            navController,
+                            tabSwitch,
+                            TopLevelDestination.HOME.ordinal,
+                            TopLevelDestination.FILES
+                        )
+                    },
+                    onOpenCategory = { navController.navigateOnce(Route.Search(it.name)) },
                     onOpenBackupSettings = {
                         navController.navigateOnce(
                             Route.SettingsSection(SettingsSectionType.BACKUP.name)
@@ -129,7 +139,7 @@ fun AppNavHost(
                     onOpenFile = { id, sequence ->
                         navController.navigateOnce(sequence.routeFor(id))
                     },
-                    onOpenSearch = { navController.navigateOnce(Route.Search) },
+                    onOpenSearch = { navController.navigateOnce(Route.Search()) },
                     onNewNote = { folderId ->
                         navController.navigateOnce(Route.NoteEditor(folderId = folderId))
                     },

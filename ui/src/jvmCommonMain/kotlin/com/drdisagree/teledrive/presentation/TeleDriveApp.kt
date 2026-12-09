@@ -625,7 +625,7 @@ private fun NavDestination?.belongsTo(destination: TopLevelDestination, rail: Bo
     }
 }
 
-private fun navigateTopLevel(
+internal fun navigateTopLevel(
     navController: NavHostController,
     tabSwitch: TabSwitch,
     from: Int,
