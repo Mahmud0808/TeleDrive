@@ -363,7 +363,7 @@ fun PreviewScreen(
                 val file = state.files[page]
                 val content by viewModel.contentFor(file).collectAsStateWithLifecycle()
                 PreviewPage(
-                    loadLinkMetadata = { url -> viewModel.linkPreview(url) },
+                    loadLinkMetadata = { url -> if (file.isEncrypted) null else viewModel.linkPreview(url) },
                     storedTextScale = storedTextScale,
                     onTextScaleChange = viewModel::setTextScale,
                     file = file,

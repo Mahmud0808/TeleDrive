@@ -369,8 +369,10 @@ class PreviewViewModel(
 
     private val linkCache = mutableMapOf<String, LinkMetadata?>()
 
-    suspend fun linkPreview(url: String): LinkMetadata? =
-        linkCache.getOrPut(url) { fileRepository.linkPreview(url) }
+    suspend fun linkPreview(url: String): LinkMetadata? {
+        if (linkCache.containsKey(url)) return linkCache[url]
+        return fileRepository.linkPreview(url).also { linkCache[url] = it }
+    }
 
     fun showInfo(file: DriveFile) {
         viewModelScope.launch {

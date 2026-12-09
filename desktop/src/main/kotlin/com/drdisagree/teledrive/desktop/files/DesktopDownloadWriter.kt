@@ -20,16 +20,23 @@ class DesktopDownloadWriter(
         mimeType: String,
         folderPath: String?,
         body: (OutputStream) -> Unit
-    ): String? = runCatching {
-        val target = directoryFor(folderPath)
-        target.mkdirs()
-        val unique = FileNameUtils.uniqueName(FileNameUtils.sanitize(fileName)) { candidate ->
-            File(target, candidate).exists()
+    ): String? {
+        val destination = runCatching {
+            val target = directoryFor(folderPath)
+            target.mkdirs()
+            val unique = FileNameUtils.uniqueName(FileNameUtils.sanitize(fileName)) { candidate ->
+                File(target, candidate).exists()
+            }
+            File(target, unique)
+        }.getOrNull() ?: return null
+        return runCatching {
+            destination.outputStream().use(body)
+            destination.absolutePath
+        }.getOrElse {
+            destination.delete()
+            null
         }
-        val destination = File(target, unique)
-        destination.outputStream().use(body)
-        destination.absolutePath
-    }.getOrNull()
+    }
 
     override fun openPartial(
         fileName: String,

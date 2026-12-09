@@ -47,6 +47,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
+import java.io.FilterOutputStream
+import java.security.MessageDigest
 import java.util.UUID
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -626,24 +628,52 @@ class TransferExecutor(
             null
         }
 
+        val digest = entity.contentHash?.let { MessageDigest.getInstance("SHA-256") }
+        var writtenBytes = 0L
+        var verificationFailed = false
+
         val folderPath = downloadFolderOf(entity)
         val savedPath = downloadWriter.write(
             fileName = entity.name,
             mimeType = entity.mimeType,
             folderPath = folderPath
         ) { output ->
-            source.inputStream().buffered().use { input ->
-                if (key != null) {
-                    streamCrypto.decryptStream(key, input, output)
-                } else {
-                    input.copyTo(output)
+            val tracked = object : FilterOutputStream(output) {
+                override fun write(b: Int) {
+                    out.write(b)
+                    digest?.update(b.toByte())
+                    writtenBytes++
+                }
+
+                override fun write(b: ByteArray, off: Int, len: Int) {
+                    out.write(b, off, len)
+                    if (len > 0) {
+                        digest?.update(b, off, len)
+                        writtenBytes += len
+                    }
                 }
             }
+            source.inputStream().buffered().use { input ->
+                if (key != null) {
+                    streamCrypto.decryptStream(key, input, tracked)
+                } else {
+                    input.copyTo(tracked)
+                }
+            }
+            tracked.flush()
+            val sizeMismatch = entity.sizeBytes > 0 && writtenBytes != entity.sizeBytes
+            val hashMismatch = digest != null && !digest.digest()
+                .joinToString("") { "%02x".format(it) }
+                .equals(entity.contentHash, ignoreCase = true)
+            if (sizeMismatch || hashMismatch) {
+                verificationFailed = true
+                error("Downloaded content does not match")
+            }
         } ?: return TransferOutcome.Failed(
-            if (entity.isEncrypted) {
-                messages.decryptionFailed
-            } else {
-                messages.saveFailed
+            when {
+                verificationFailed -> messages.verifyFailed
+                entity.isEncrypted -> messages.decryptionFailed
+                else -> messages.saveFailed
             }
         )
 
