@@ -80,6 +80,15 @@ class AndroidThumbnailStore(
         }.getOrNull()
     }
 
+    override suspend fun telegramThumbnailFile(fileId: String): File? {
+        val bytes = thumbnailBytes(fileId) ?: return null
+        val jpeg = decodeBytesThumbnail(bytes, TELEGRAM_EDGE)?.let(::toJpeg)
+            ?.takeIf { it.size <= TELEGRAM_MAX_BYTES }
+            ?: return null
+        val dir = File(context.cacheDir, "upload-thumbs").apply { mkdirs() }
+        return runCatching { File(dir, "$fileId.tg.jpg").apply { writeBytes(jpeg) } }.getOrNull()
+    }
+
     private suspend fun isNote(fileId: String): Boolean =
         fileDao.byId(fileId)?.let { MimeTypes.isText(it.mimeType) } == true
 
@@ -90,7 +99,7 @@ class AndroidThumbnailStore(
             when {
                 !file.exists() -> null
                 MimeTypes.isText(entity.mimeType) -> if (entity.isEncrypted) null else linkThumbnail(file)
-                else -> decodeThumbnail(file, entity.mimeType)
+                else -> decodeThumbnail(file, entity.mimeType, entity.name)
             }
         }
 
@@ -111,7 +120,7 @@ class AndroidThumbnailStore(
         if (hasThumbnail(fileId)) return
         val entity = fileDao.byId(fileId) ?: return
         generationSemaphore.withPermit {
-            val bitmap = decodeThumbnail(plain, entity.mimeType) ?: return@withPermit
+            val bitmap = decodeThumbnail(plain, entity.mimeType, entity.name) ?: return@withPermit
             save(fileId, toJpeg(bitmap))
         }
     }
@@ -140,10 +149,10 @@ class AndroidThumbnailStore(
         }
     }
 
-    private fun scaledToFit(frame: Bitmap): Bitmap {
+    private fun scaledToFit(frame: Bitmap, maxEdge: Int = MAX_DIMENSION): Bitmap {
         val longest = maxOf(frame.width, frame.height)
-        if (longest <= MAX_DIMENSION) return frame
-        val scale = MAX_DIMENSION.toFloat() / longest
+        if (longest <= maxEdge) return frame
+        val scale = maxEdge.toFloat() / longest
         val scaled = Bitmap.createScaledBitmap(
             frame,
             (frame.width * scale).toInt().coerceAtLeast(1),
@@ -197,42 +206,56 @@ class AndroidThumbnailStore(
         return File(imagePath).takeIf { it.exists() }?.let(::decodeImageThumbnail)
     }
 
-    private fun decodeThumbnail(file: File, mimeType: String): Bitmap? = runCatching {
-        when {
-            MimeTypes.isImage(mimeType) -> decodeImageThumbnail(file)
-            MimeTypes.isVideo(mimeType) -> decodeVideoThumbnail(file)
-            MimeTypes.isApk(mimeType, file.name) -> decodeApkIcon(file)
-            MimeTypes.isPdf(mimeType) -> decodePdfThumbnail(file)
-            else -> null
-        }
-    }.getOrNull()
-
-    /** Renders the first page on white, scaled to the thumbnail size. */
-    private fun decodePdfThumbnail(file: File): Bitmap? {
-        val descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
-        try {
-            val renderer = PdfRenderer(descriptor)
-            try {
-                if (renderer.pageCount <= 0) return null
-                val page = renderer.openPage(0)
-                try {
-                    val longest = maxOf(page.width, page.height).coerceAtLeast(1)
-                    val scale = MAX_DIMENSION.toFloat() / longest
-                    val width = (page.width * scale).toInt().coerceAtLeast(1)
-                    val height = (page.height * scale).toInt().coerceAtLeast(1)
-                    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-                    bitmap.eraseColor(Color.WHITE)
-                    page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                    return bitmap
-                } finally {
-                    page.close()
-                }
-            } finally {
-                renderer.close()
+    private fun decodeThumbnail(file: File, mimeType: String, fileName: String): Bitmap? =
+        runCatching {
+            when {
+                MimeTypes.isImage(mimeType) -> decodeImageThumbnail(file)
+                MimeTypes.isVideo(mimeType) -> decodeVideoThumbnail(file)
+                MimeTypes.isApk(mimeType, fileName) -> decodeApkIcon(file)
+                MimeTypes.isPdf(mimeType) -> decodePdfThumbnail(file)
+                MimeTypes.isAudio(mimeType) -> decodeAudioArtwork(file)
+                ThumbnailSupport.hasEmbeddedPreview(fileName) ->
+                    EmbeddedPreview.extract(file, fileName)?.let(::decodeBytesThumbnail)
+                else -> null
             }
-        } finally {
-            runCatching { descriptor.close() }
+        }.getOrNull()
+
+    private fun decodePdfThumbnail(file: File): Bitmap? =
+        ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { descriptor ->
+            PdfRenderer(descriptor).use { renderer ->
+                if (renderer.pageCount <= 0) return null
+                renderer.openPage(0).use { page ->
+                    val scale = MAX_DIMENSION.toFloat() / maxOf(page.width, page.height, 1)
+                    Bitmap.createBitmap(
+                        (page.width * scale).toInt().coerceAtLeast(1),
+                        (page.height * scale).toInt().coerceAtLeast(1),
+                        Bitmap.Config.ARGB_8888
+                    ).apply {
+                        eraseColor(Color.WHITE)
+                        page.render(this, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                    }
+                }
+            }
         }
+
+    private fun decodeAudioArtwork(file: File): Bitmap? {
+        val retriever = MediaMetadataRetriever()
+        val picture = try {
+            retriever.setDataSource(file.absolutePath)
+            retriever.embeddedPicture
+        } finally {
+            retriever.release()
+        }
+        return picture?.let(::decodeBytesThumbnail)
+    }
+
+    private fun decodeBytesThumbnail(bytes: ByteArray, maxEdge: Int = MAX_DIMENSION): Bitmap? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        val sample = maxOf(1, maxOf(bounds.outWidth, bounds.outHeight) / maxEdge)
+        val options = BitmapFactory.Options().apply { inSampleSize = sample }
+        return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+            ?.let { scaledToFit(it, maxEdge) }
     }
 
     private fun decodeApkIcon(file: File): Bitmap? {
@@ -335,5 +358,7 @@ class AndroidThumbnailStore(
         private const val LINK_NOTE_LIMIT = 8L * 1024
         private const val MAX_DIMENSION = 512
         private const val JPEG_QUALITY = 82
+        private const val TELEGRAM_EDGE = 320
+        private const val TELEGRAM_MAX_BYTES = 200 * 1024
     }
 }

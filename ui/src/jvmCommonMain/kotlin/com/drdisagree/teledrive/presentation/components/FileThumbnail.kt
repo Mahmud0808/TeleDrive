@@ -24,8 +24,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.media.ThumbnailModel
+import com.drdisagree.teledrive.core.media.ThumbnailSupport
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.presentation.common.Formatters
@@ -38,10 +38,7 @@ fun FileThumbnail(
     contentDescription: String? = file.name
 ) {
     // Text can carry one too: a note holding a link previews as that link.
-    val supportsThumbnail = file.category == FileCategory.IMAGE ||
-            file.category == FileCategory.VIDEO ||
-            MimeTypes.isText(file.mimeType) ||
-            MimeTypes.isApk(file.mimeType, file.name)
+    val supportsThumbnail = ThumbnailSupport.supports(file.name, file.mimeType)
     var failed by remember(file.id) { mutableStateOf(false) }
 
     BoxWithConstraints(

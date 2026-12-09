@@ -27,6 +27,12 @@ import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import javax.imageio.ImageIO
 import com.drdisagree.teledrive.core.media.ApkIconExtractor
+import com.drdisagree.teledrive.core.media.AudioArtwork
+import com.drdisagree.teledrive.core.media.EmbeddedPreview
+import com.drdisagree.teledrive.core.media.ThumbnailSupport
+import org.apache.pdfbox.Loader
+import org.apache.pdfbox.rendering.ImageType
+import org.apache.pdfbox.rendering.PDFRenderer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
@@ -80,6 +86,17 @@ class DesktopThumbnailStore(
         } else raw
     }
 
+    override suspend fun telegramThumbnailFile(fileId: String): File? {
+        val bytes = thumbnailBytes(fileId) ?: return null
+        val jpeg = runCatching { ImageIO.read(ByteArrayInputStream(bytes)) }.getOrNull()
+            ?.let { scaleDown(it, TELEGRAM_EDGE) }
+            ?.let(::toJpeg)
+            ?.takeIf { it.size <= TELEGRAM_MAX_BYTES }
+            ?: return null
+        val dir = File(storagePaths.cacheDir, "upload-thumbs").apply { mkdirs() }
+        return runCatching { File(dir, "$fileId.tg.jpg").apply { writeBytes(jpeg) } }.getOrNull()
+    }
+
     override suspend fun uploadThumbnailFile(fileId: String): File? {
         val bytes = thumbnailBytes(fileId) ?: return null
         val dir = File(storagePaths.cacheDir, "upload-thumbs").apply { mkdirs() }
@@ -102,10 +119,8 @@ class DesktopThumbnailStore(
             when {
                 !file.exists() -> null
                 MimeTypes.isText(entity.mimeType) -> if (entity.isEncrypted) null else linkThumbnail(file)
-                MimeTypes.isImage(entity.mimeType) -> decodeImageThumbnail(file)
                 MimeTypes.isVideo(entity.mimeType) -> decodeVideoThumbnail(file)
-                MimeTypes.isApk(entity.mimeType, file.name) -> decodeApkIcon(file)
-                else -> null
+                else -> decodeFileThumbnail(file, entity.mimeType, entity.name)
             }
         }
 
@@ -125,9 +140,9 @@ class DesktopThumbnailStore(
     override suspend fun storeFromDecrypted(fileId: String, plain: File) {
         if (thumbnailDao.byFileId(fileId)?.let { File(it.path).exists() } == true) return
         val entity = fileDao.byId(fileId) ?: return
-        if (!MimeTypes.isImage(entity.mimeType)) return
         generationSemaphore.withPermit {
-            val image = decodeImageThumbnail(plain) ?: return@withPermit
+            val image = decodeFileThumbnail(plain, entity.mimeType, entity.name)
+                ?: return@withPermit
             save(fileId, toJpeg(image))
         }
     }
@@ -175,6 +190,30 @@ class DesktopThumbnailStore(
         return File(imagePath).takeIf { it.exists() }?.let(::decodeImageThumbnail)
     }
 
+    private fun decodeFileThumbnail(file: File, mimeType: String, fileName: String): BufferedImage? =
+        runCatching {
+            when {
+                MimeTypes.isImage(mimeType) -> decodeImageThumbnail(file)
+                MimeTypes.isApk(mimeType, fileName) -> decodeApkIcon(file)
+                MimeTypes.isPdf(mimeType) -> decodePdfThumbnail(file)
+                MimeTypes.isAudio(mimeType) -> AudioArtwork.extract(file)?.let(::decodeBytesThumbnail)
+                ThumbnailSupport.hasEmbeddedPreview(fileName) ->
+                    EmbeddedPreview.extract(file, fileName)?.let(::decodeBytesThumbnail)
+                else -> null
+            }
+        }.getOrNull()
+
+    private fun decodePdfThumbnail(file: File): BufferedImage? =
+        Loader.loadPDF(file).use { document ->
+            if (document.numberOfPages <= 0) return null
+            val page = document.getPage(0).cropBox
+            val scale = MAX_DIMENSION / maxOf(page.width, page.height, 1f)
+            PDFRenderer(document).renderImage(0, scale, ImageType.RGB)
+        }
+
+    private fun decodeBytesThumbnail(bytes: ByteArray): BufferedImage? =
+        ImageIO.read(ByteArrayInputStream(bytes))?.let(::scaleDown)
+
     private fun decodeApkIcon(file: File): BufferedImage? {
         val bytes = ApkIconExtractor.extractIconBytes(file) ?: return null
         return runCatching { ImageIO.read(ByteArrayInputStream(bytes)) }.getOrNull()
@@ -188,13 +227,16 @@ class DesktopThumbnailStore(
     private fun decodeImageThumbnail(file: File): BufferedImage? =
         runCatching { ImageIO.read(file) }.getOrNull()?.let(::scaleDown)
 
-    private fun scaleDown(original: BufferedImage): BufferedImage? = runCatching {
-        if (original.width <= MAX_DIMENSION && original.height <= MAX_DIMENSION) {
+    private fun scaleDown(
+        original: BufferedImage,
+        maxEdge: Int = MAX_DIMENSION
+    ): BufferedImage? = runCatching {
+        if (original.width <= maxEdge && original.height <= maxEdge) {
             return@runCatching original
         }
         val scale = minOf(
-            MAX_DIMENSION.toDouble() / original.width,
-            MAX_DIMENSION.toDouble() / original.height
+            maxEdge.toDouble() / original.width,
+            maxEdge.toDouble() / original.height
         )
         val targetW = (original.width * scale).toInt().coerceAtLeast(1)
         val targetH = (original.height * scale).toInt().coerceAtLeast(1)
@@ -313,6 +355,8 @@ class DesktopThumbnailStore(
     private companion object {
         const val LINK_NOTE_LIMIT = 8L * 1024
         const val MAX_DIMENSION = 512
+        const val TELEGRAM_EDGE = 320
+        const val TELEGRAM_MAX_BYTES = 200 * 1024
         const val IMAGE_SCALE_MODE = Image.SCALE_SMOOTH
         const val TAG = "DesktopThumbnailStore"
         const val STREAM_RESPONSE_BYTES = 512L * 1024L

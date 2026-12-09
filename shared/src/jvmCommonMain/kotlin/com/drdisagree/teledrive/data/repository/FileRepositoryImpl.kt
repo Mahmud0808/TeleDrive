@@ -22,6 +22,7 @@ import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.core.telegram.TelegramException
+import com.drdisagree.teledrive.core.transfer.PreviewUploader
 import com.drdisagree.teledrive.data.local.FileQueryBuilder
 import com.drdisagree.teledrive.data.local.OffsetRefreshPagingSource
 import com.drdisagree.teledrive.data.local.dao.FileDao
@@ -640,8 +641,11 @@ class FileRepositoryImpl(
 
         val chatId = existing.chatId
         val messageId = existing.messageId
+        val icon = existing.iconFileId
+            ?.takeIf { fileDao.iconReferences(listOf(it)).size <= 1 }
+            ?.let(PreviewUploader::messageIdOf)
         if (chatId != null && messageId != null) {
-            runCatching { telegramClient.deleteMessages(chatId, listOf(messageId)) }
+            runCatching { telegramClient.deleteMessages(chatId, listOfNotNull(messageId, icon)) }
         }
         fileDao.upsert(
             existing.copy(
@@ -652,6 +656,7 @@ class FileRepositoryImpl(
                 messageId = null,
                 remoteFileId = null,
                 remoteUniqueId = null,
+                iconFileId = null,
                 backupState = BackupState.NONE,
                 modifiedAt = now
             )

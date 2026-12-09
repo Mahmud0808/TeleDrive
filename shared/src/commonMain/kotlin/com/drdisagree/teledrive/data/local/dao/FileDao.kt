@@ -258,6 +258,12 @@ interface FileDao {
     @Query("UPDATE files SET contentHash = :contentHash WHERE id = :id")
     suspend fun setContentHash(id: String, contentHash: String)
 
+    @Query("UPDATE files SET iconFileId = :iconFileId WHERE id = :id")
+    suspend fun setIconFileId(id: String, iconFileId: String?)
+
+    @Query("SELECT iconFileId FROM files WHERE iconFileId IN (:iconFileIds)")
+    suspend fun iconReferences(iconFileIds: List<String>): List<String>
+
     @Query("UPDATE files SET isAvailableOffline = :available WHERE id IN (:ids)")
     suspend fun setAvailableOffline(ids: List<String>, available: Boolean)
 

@@ -153,13 +153,12 @@ class BackupHoldDrainTest {
             filePartDao = database.filePartDao(),
             partUploader = PartUploader(
                 unused(), unused(), database.filePartDao(), codec, StreamCrypto(), unused(),
-                unused(), unused<DispatcherProvider>(),
-                ApkIconUploader(unused(), unused(), StreamCrypto(), unused(), unused())
+                unused(), unused<DispatcherProvider>()
             ),
             partDownloader = PartDownloader(
                 unused(), database.filePartDao(), StreamCrypto(), unused(), unused()
             ),
-            apkIconUploader = ApkIconUploader(unused(), unused(), StreamCrypto(), unused(), unused()),
+            previewUploader = testPreviewUploader(database),
             localCopyDeleter = unused(),
             uploadVerifier = UploadVerifier(unused(), StreamCrypto(), unused())
         )

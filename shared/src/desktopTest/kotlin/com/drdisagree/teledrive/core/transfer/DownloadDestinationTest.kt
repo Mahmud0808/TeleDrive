@@ -215,13 +215,12 @@ class DownloadDestinationTest {
             filePartDao = database.filePartDao(),
             partUploader = PartUploader(
                 unused(), unused(), database.filePartDao(), codec, StreamCrypto(), unused(),
-                unused(), unused<DispatcherProvider>(),
-                ApkIconUploader(unused(), unused(), StreamCrypto(), unused(), unused())
+                unused(), unused<DispatcherProvider>()
             ),
             partDownloader = PartDownloader(
                 telegram, database.filePartDao(), StreamCrypto(), unused(), dispatchers
             ),
-            apkIconUploader = ApkIconUploader(unused(), unused(), StreamCrypto(), unused(), unused()),
+            previewUploader = testPreviewUploader(database),
             localCopyDeleter = unused(),
             uploadVerifier = UploadVerifier(telegram, StreamCrypto(), unused())
         )

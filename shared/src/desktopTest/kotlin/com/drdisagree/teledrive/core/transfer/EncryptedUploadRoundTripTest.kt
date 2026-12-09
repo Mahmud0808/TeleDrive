@@ -235,6 +235,7 @@ class EncryptedUploadRoundTripTest {
         val thumbnails = object : ThumbnailStore {
             override suspend fun thumbnailBytes(fileId: String): ByteArray? = null
             override suspend fun uploadThumbnailFile(fileId: String): File? = null
+            override suspend fun telegramThumbnailFile(fileId: String): File? = null
             override suspend fun storeFromDecrypted(fileId: String, plain: File) = Unit
             override suspend fun storeFromStream(
                 fileId: String,
@@ -274,7 +275,6 @@ class EncryptedUploadRoundTripTest {
             override val io = Dispatchers.IO
             override val default = Dispatchers.Default
         }
-        val icons = ApkIconUploader(unused(), unused(), StreamCrypto(), unused(), unused())
         return TransferExecutor(
             messages = namedErrorMessages(),
             storagePaths = paths,
@@ -297,12 +297,12 @@ class EncryptedUploadRoundTripTest {
             filePartDao = database.filePartDao(),
             partUploader = PartUploader(
                 paths, telegram, database.filePartDao(), codec, StreamCrypto(), keys,
-                thumbnails, dispatchers, icons
+                thumbnails, dispatchers
             ),
             partDownloader = PartDownloader(
                 telegram, database.filePartDao(), StreamCrypto(), keys, dispatchers
             ),
-            apkIconUploader = icons,
+            previewUploader = testPreviewUploader(database, telegram, thumbnails),
             localCopyDeleter = unused(),
             uploadVerifier = UploadVerifier(telegram, StreamCrypto(), keys)
         )
