@@ -630,6 +630,7 @@ class TransferExecutor(
 
         val digest = entity.contentHash?.let { MessageDigest.getInstance("SHA-256") }
         var writtenBytes = 0L
+        var verificationFailed = false
 
         val folderPath = downloadFolderOf(entity)
         val savedPath = downloadWriter.write(
@@ -660,22 +661,19 @@ class TransferExecutor(
                 }
             }
             tracked.flush()
-            if (entity.sizeBytes > 0 && writtenBytes != entity.sizeBytes) {
-                error("Downloaded size mismatch: expected ${entity.sizeBytes}, got $writtenBytes")
-            }
-            if (digest != null) {
-                val actualHash = digest.digest().joinToString("") { "%02x".format(it) }
-                if (!actualHash.equals(entity.contentHash, ignoreCase = true)) {
-                    error("Downloaded content hash mismatch")
-                }
+            val sizeMismatch = entity.sizeBytes > 0 && writtenBytes != entity.sizeBytes
+            val hashMismatch = digest != null && !digest.digest()
+                .joinToString("") { "%02x".format(it) }
+                .equals(entity.contentHash, ignoreCase = true)
+            if (sizeMismatch || hashMismatch) {
+                verificationFailed = true
+                error("Downloaded content does not match")
             }
         } ?: return TransferOutcome.Failed(
-            if (entity.isEncrypted) {
-                messages.decryptionFailed
-            } else if (entity.contentHash != null || entity.sizeBytes > 0) {
-                messages.verifyFailed
-            } else {
-                messages.saveFailed
+            when {
+                verificationFailed -> messages.verifyFailed
+                entity.isEncrypted -> messages.decryptionFailed
+                else -> messages.saveFailed
             }
         )
 
