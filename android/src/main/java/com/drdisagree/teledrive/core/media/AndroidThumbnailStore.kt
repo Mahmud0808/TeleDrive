@@ -86,7 +86,7 @@ class AndroidThumbnailStore(
             val file = File(path)
             when {
                 !file.exists() -> null
-                MimeTypes.isText(entity.mimeType) -> linkThumbnail(file)
+                MimeTypes.isText(entity.mimeType) -> if (entity.isEncrypted) null else linkThumbnail(file)
                 else -> decodeThumbnail(file, entity.mimeType)
             }
         }
