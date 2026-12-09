@@ -13,6 +13,25 @@ class FileNameUtilsTest {
     }
 
     @Test
+    fun `fit bytes keeps short names`() {
+        assertEquals("photo.jpg", FileNameUtils.fitBytes("photo.jpg", 255))
+    }
+
+    @Test
+    fun `fit bytes trims the base and keeps the extension`() {
+        val result = FileNameUtils.fitBytes("a".repeat(300) + ".jpg", 100)
+        assertEquals("a".repeat(96) + ".jpg", result)
+    }
+
+    @Test
+    fun `fit bytes counts multibyte characters and never splits them`() {
+        val emoji = String(Character.toChars(0x1F600))
+        val result = FileNameUtils.fitBytes(emoji.repeat(100) + ".png", 30)
+        assertEquals(emoji.repeat(6) + ".png", result)
+        assertTrue(result.encodeToByteArray().size <= 30)
+    }
+
+    @Test
     fun `sanitize of blank yields placeholder`() {
         assertEquals("unnamed", FileNameUtils.sanitize("   "))
     }

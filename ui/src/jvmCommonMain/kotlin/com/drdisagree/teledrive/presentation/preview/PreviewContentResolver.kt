@@ -27,6 +27,7 @@ import com.drdisagree.teledrive.resources.preview_only_zip
 import com.drdisagree.teledrive.resources.preview_read_failed
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.files.AppStoragePaths
+import com.drdisagree.teledrive.core.files.FileNameUtils
 import com.drdisagree.teledrive.core.crypto.CryptoKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
@@ -268,7 +269,12 @@ class PreviewContentResolver(
     ): File? {
         val previewDir = File(storagePaths.cacheDir, "previews").apply { mkdirs() }
         val version = file.remoteUniqueId ?: file.messageId?.toString()
-        val target = File(previewDir, "${file.id}-$version-${file.name}")
+        val prefix = "${file.id}-$version-"
+        val name = FileNameUtils.fitBytes(
+            FileNameUtils.sanitize(file.name),
+            MAX_FILE_NAME_BYTES - prefix.encodeToByteArray().size
+        )
+        val target = File(previewDir, prefix + name)
         if (target.exists() && target.length() > 0) {
             cacheDao.touch(target.absolutePath, System.currentTimeMillis())
             return target
@@ -346,6 +352,7 @@ class PreviewContentResolver(
 
     companion object {
         private const val TAG = "PreviewContent"
+        private const val MAX_FILE_NAME_BYTES = 255
         private const val AUTO_PREVIEW_LIMIT = 10L * 1024 * 1024
         private const val TEXT_LIMIT = 256 * 1024
     }
