@@ -1090,6 +1090,24 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         )
     }
 
+    SettingsGroup(stringResource(Res.string.settings_language)) {
+        add {
+            SettingsClickRow(
+                title = stringResource(Res.string.settings_language),
+                subtitle = when (prefs.language) {
+                    AppLanguage.SYSTEM -> stringResource(Res.string.language_system)
+                    AppLanguage.ENGLISH -> stringResource(Res.string.language_english)
+                    AppLanguage.RUSSIAN -> stringResource(Res.string.language_russian)
+                    AppLanguage.PORTUGUESE_BR -> stringResource(Res.string.language_portuguese_br)
+                    AppLanguage.CHINESE_SIMPLIFIED -> stringResource(Res.string.language_chinese)
+                    AppLanguage.SPANISH -> stringResource(Res.string.language_spanish)
+                    AppLanguage.INDONESIAN -> stringResource(Res.string.language_indonesian)
+                    AppLanguage.ITALIAN -> stringResource(Res.string.language_italian)
+                },
+                onClick = { showLanguageDialog = true }
+            )
+        }
+    }
     if (iconOptions != null) {
         SettingsGroup(stringResource(Res.string.settings_app_icon)) {
             add {
@@ -1144,22 +1162,6 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
                 checked = prefs.pureBlack,
                 enabled = prefs.theme != AppTheme.LIGHT,
                 onChange = { value -> viewModel.update { it.copy(pureBlack = value) } }
-            )
-        }
-        add {
-            SettingsClickRow(
-                title = stringResource(Res.string.settings_language),
-                subtitle = when (prefs.language) {
-                    AppLanguage.SYSTEM -> stringResource(Res.string.language_system)
-                    AppLanguage.ENGLISH -> stringResource(Res.string.language_english)
-                    AppLanguage.RUSSIAN -> stringResource(Res.string.language_russian)
-                    AppLanguage.PORTUGUESE_BR -> stringResource(Res.string.language_portuguese_br)
-                    AppLanguage.CHINESE_SIMPLIFIED -> stringResource(Res.string.language_chinese)
-                    AppLanguage.SPANISH -> stringResource(Res.string.language_spanish)
-                    AppLanguage.INDONESIAN -> stringResource(Res.string.language_indonesian)
-                    AppLanguage.ITALIAN -> stringResource(Res.string.language_italian)
-                },
-                onClick = { showLanguageDialog = true }
             )
         }
         add(visible = liquidGlassSupported) {
