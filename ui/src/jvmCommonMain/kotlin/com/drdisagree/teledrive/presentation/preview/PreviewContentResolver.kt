@@ -275,8 +275,13 @@ class PreviewContentResolver(
         }
         dropOlderPreviews(file.id, target)
 
+        val remoteFileId = file.remoteFileId
+        if (remoteFileId == null) {
+            SafeLog.w(TAG, "Preview fetch skipped for ${file.id}: no remote file")
+            return null
+        }
         var tdlibPath: String? = null
-        telegramClient.downloadDocument(file.remoteFileId ?: return null)
+        telegramClient.downloadDocument(remoteFileId)
             .collect { event ->
                 when (event) {
                     is TelegramDownloadEvent.Progress ->
@@ -285,7 +290,14 @@ class PreviewContentResolver(
                     is TelegramDownloadEvent.Completed -> tdlibPath = event.localPath
                 }
             }
-        val source = tdlibPath?.let(::File)?.takeIf { it.exists() } ?: return null
+        val source = tdlibPath?.let(::File)?.takeIf { it.exists() }
+        if (source == null) {
+            SafeLog.w(
+                TAG,
+                "Preview fetch for ${file.id} ended without a file, path=${tdlibPath != null}"
+            )
+            return null
+        }
 
         val success = runCatching {
             if (file.isEncrypted) {
@@ -299,6 +311,8 @@ class PreviewContentResolver(
             } else {
                 source.copyTo(target, overwrite = true)
             }
+        }.onFailure { failure ->
+            SafeLog.w(TAG, "Preview copy failed for ${file.id}, encrypted=${file.isEncrypted}", failure)
         }.isSuccess
 
         if (!success) {

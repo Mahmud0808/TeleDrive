@@ -1,8 +1,11 @@
 package com.drdisagree.teledrive.core.media
 
+import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramFileInfo
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -40,7 +43,14 @@ class TelegramMediaByteSource(
 
     private suspend fun resolve() {
         if (totalSize >= 0) return
-        val info = telegramClient.resolveFile(remoteFileId)
+        val info = try {
+            telegramClient.resolveFile(remoteFileId)
+        } catch (e: Exception) {
+            if (e !is CancellationException || e is TimeoutCancellationException) {
+                SafeLog.w(TAG, "Stream could not resolve its file", e)
+            }
+            throw e
+        }
         fileId = info.fileId
         totalSize = info.sizeBytes
         telegramClient.claimFile(fileId)
@@ -60,12 +70,23 @@ class TelegramMediaByteSource(
         ) {
             telegramClient.requestFileRange(fileId, readPosition, 0)
         }
-        withTimeout(BUFFER_TIMEOUT_MS.milliseconds) {
-            while (!covers(telegramClient.getFileInfo(fileId), readPosition, count)) {
-                withTimeoutOrNull(RECHECK_INTERVAL_MS.milliseconds) {
-                    telegramClient.fileUpdates(fileId).first { covers(it, readPosition, count) }
+        try {
+            withTimeout(BUFFER_TIMEOUT_MS.milliseconds) {
+                while (!covers(telegramClient.getFileInfo(fileId), readPosition, count)) {
+                    withTimeoutOrNull(RECHECK_INTERVAL_MS.milliseconds) {
+                        telegramClient.fileUpdates(fileId).first { covers(it, readPosition, count) }
+                    }
                 }
             }
+        } catch (e: TimeoutCancellationException) {
+            val state = runCatching { telegramClient.getFileInfo(fileId) }.getOrNull()
+            SafeLog.w(
+                TAG,
+                "Stream stalled on file $fileId at $readPosition+$count of $totalSize, " +
+                        "offset=${state?.downloadOffset} prefix=${state?.downloadedPrefixSize} " +
+                        "active=${state?.isDownloadingActive} done=${state?.isDownloadingCompleted}"
+            )
+            throw e
         }
     }
 
@@ -84,6 +105,7 @@ class TelegramMediaByteSource(
     }
 
     private companion object {
+        const val TAG = "TelegramStream"
         const val BUFFER_TIMEOUT_MS = 30_000L
         const val RECHECK_INTERVAL_MS = 500L
     }

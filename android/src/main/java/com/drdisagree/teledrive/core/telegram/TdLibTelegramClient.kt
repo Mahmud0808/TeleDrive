@@ -1055,11 +1055,16 @@ class TdLibTelegramClient(
                         ?: continue
                     if (current.local?.isDownloadingCompleted == true) break
                     if (current.local?.isDownloadingActive != true) {
+                        SafeLog.w(
+                            TAG,
+                            "Download of file $fileId stalled at " +
+                                    "${current.local?.downloadedSize ?: 0} of ${current.size}, restarting"
+                        )
                         runCatching {
                             send<TdApi.File>(
                                 TdApi.DownloadFile(fileId, DOWNLOAD_PRIORITY, 0, 0, false)
                             )
-                        }
+                        }.onFailure { SafeLog.w(TAG, "Download restart of file $fileId failed", it) }
                     }
                 }
             }

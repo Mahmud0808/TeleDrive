@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.desktop.ui
 
+import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -615,7 +616,10 @@ private fun PreviewPane(
                         contentScale = ContentScale.Fit,
                         onState = { state ->
                             when (state) {
-                                is AsyncImagePainter.State.Error -> undecodable = true
+                                is AsyncImagePainter.State.Error -> {
+                                    SafeLog.w(TAG, "Image decode failed", state.result.throwable)
+                                    undecodable = true
+                                }
                                 is AsyncImagePainter.State.Success ->
                                     imageSize = state.painter.intrinsicSize
 
@@ -947,4 +951,5 @@ private fun openExternally(path: String): Boolean = runCatching {
     Desktop.getDesktop().open(target)
 }.isSuccess
 
+private const val TAG = "DesktopPreview"
 private const val MAX_ZOOM = 6f
