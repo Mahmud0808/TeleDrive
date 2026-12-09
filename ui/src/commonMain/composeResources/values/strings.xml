@@ -763,6 +763,8 @@
     <string name="settings_theme_color">Theme color</string>
     <string name="settings_color_style">Color style</string>
     <string name="settings_color_style_system">Follows system colors</string>
+    <string name="settings_pure_black">Pure black</string>
+    <string name="settings_pure_black_summary">Use a black background in dark mode.</string>
     <string name="settings_app_icon_note_android">Some launchers remove the home screen shortcut when the icon changes.</string>
     <string name="settings_app_icon_note_desktop">Changes the window and taskbar icon while TeleDrive is running.</string>
     <string name="language_system">System default</string>

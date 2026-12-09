@@ -791,6 +791,8 @@
     <string name="settings_theme_color">Цвет темы</string>
     <string name="settings_color_style">Стиль цвета</string>
     <string name="settings_color_style_system">Следует системным цветам</string>
+    <string name="settings_pure_black">Чисто чёрный</string>
+    <string name="settings_pure_black_summary">Чёрный фон в тёмной теме.</string>
     <string name="settings_app_icon_note_android">Некоторые лаунчеры удаляют ярлык с главного экрана при смене значка.</string>
     <string name="settings_app_icon_note_desktop">Меняет значок окна и панели задач, пока TeleDrive запущен.</string>
     <string name="language_system">Системный (по умолчанию)</string>

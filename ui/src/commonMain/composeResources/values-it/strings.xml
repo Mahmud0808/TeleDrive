@@ -763,6 +763,8 @@
     <string name="settings_theme_color">Colore del tema</string>
     <string name="settings_color_style">Stile colore</string>
     <string name="settings_color_style_system">Segue i colori di sistema</string>
+    <string name="settings_pure_black">Nero puro</string>
+    <string name="settings_pure_black_summary">Usa uno sfondo nero nel tema scuro.</string>
     <string name="settings_app_icon_note_android">Alcuni launcher rimuovono la scorciatoia dalla schermata Home quando l'icona cambia.</string>
     <string name="settings_app_icon_note_desktop">Cambia l'icona della finestra e della barra delle applicazioni mentre TeleDrive è in esecuzione.</string>
     <string name="language_system">Predefinito di sistema</string>

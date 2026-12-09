@@ -763,6 +763,8 @@
     <string name="settings_theme_color">Color del tema</string>
     <string name="settings_color_style">Estilo de color</string>
     <string name="settings_color_style_system">Sigue los colores del sistema</string>
+    <string name="settings_pure_black">Negro puro</string>
+    <string name="settings_pure_black_summary">Usa un fondo negro en el modo oscuro.</string>
     <string name="settings_app_icon_note_android">Algunos launchers eliminan el acceso directo de la pantalla de inicio al cambiar el icono.</string>
     <string name="settings_app_icon_note_desktop">Cambia el icono de la ventana y de la barra de tareas mientras TeleDrive está en ejecución.</string>
     <string name="language_system">Predeterminado del sistema</string>

@@ -14,15 +14,17 @@ fun TeleDriveTheme(
     darkTheme: Boolean = systemDarkTheme(),
     themeColor: ThemeColor? = null,
     themeStyle: ThemeStyle = ThemeStyle.VIBRANT,
+    pureBlack: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val useSystem = themeColor == null || themeColor == ThemeColor.AUTO
-    val colorScheme = (if (useSystem) platformColorScheme(darkTheme) else null)
+    val baseScheme = (if (useSystem) platformColorScheme(darkTheme) else null)
         ?: rememberDynamicColorScheme(
             seedColor = (themeColor ?: ThemeColor.BLUE).seedColor,
             isDark = darkTheme,
             style = themeStyle.paletteStyle
         )
+    val colorScheme = if (darkTheme && pureBlack) baseScheme.toPureBlack() else baseScheme
 
     PlatformThemeSideEffects(darkTheme)
 

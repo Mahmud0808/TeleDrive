@@ -749,6 +749,8 @@
     <string name="settings_theme_color">主题颜色</string>
     <string name="settings_color_style">配色风格</string>
     <string name="settings_color_style_system">跟随系统颜色</string>
+    <string name="settings_pure_black">纯黑</string>
+    <string name="settings_pure_black_summary">深色模式下使用纯黑背景。</string>
     <string name="settings_app_icon_note_android">部分启动器会在图标更改时移除主屏幕快捷方式。</string>
     <string name="settings_app_icon_note_desktop">在 TeleDrive 运行时更改窗口和任务栏图标。</string>
     <string name="language_system">跟随系统</string>

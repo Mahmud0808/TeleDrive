@@ -12,6 +12,7 @@ data class AppUiState(
     val language: AppLanguage = AppLanguage.SYSTEM,
     val themeColor: ThemeColor? = null,
     val themeStyle: ThemeStyle = ThemeStyle.VIBRANT,
+    val pureBlack: Boolean = false,
     val liquidGlass: Boolean = false,
     val compactLayout: Boolean = false,
     val locked: Boolean = false

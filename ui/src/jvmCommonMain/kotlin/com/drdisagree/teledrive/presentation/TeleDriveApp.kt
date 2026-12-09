@@ -191,7 +191,12 @@ fun TeleDriveApp(
 
     val liquidGlass = state.liquidGlass && liquidGlassSupported
 
-    TeleDriveTheme(darkTheme = darkTheme, themeColor = state.themeColor, themeStyle = state.themeStyle) {
+    TeleDriveTheme(
+        darkTheme = darkTheme,
+        themeColor = state.themeColor,
+        themeStyle = state.themeStyle,
+        pureBlack = state.pureBlack
+    ) {
         CompositionLocalProvider(
             (LocalLocaleList as ProvidableCompositionLocal<LocaleList>) provides targetLocaleList,
             LocalCompactLayout provides state.compactLayout,

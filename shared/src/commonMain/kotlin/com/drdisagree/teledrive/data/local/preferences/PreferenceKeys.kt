@@ -42,6 +42,7 @@ object PreferenceKeys {
     val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
     val THEME_COLOR = stringPreferencesKey("theme_color")
     val THEME_STYLE = stringPreferencesKey("theme_style")
+    val PURE_BLACK = booleanPreferencesKey("pure_black")
     val LIQUID_GLASS = booleanPreferencesKey("liquid_glass")
     val LIQUID_GLASS_BATTERY_SAVER = booleanPreferencesKey("liquid_glass_battery_saver")
     val VIEW_MODE = stringPreferencesKey("view_mode")

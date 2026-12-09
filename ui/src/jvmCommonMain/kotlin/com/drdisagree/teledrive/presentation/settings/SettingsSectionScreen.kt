@@ -186,6 +186,8 @@ import com.drdisagree.teledrive.resources.settings_remove_backup_folder
 import com.drdisagree.teledrive.resources.settings_removes_session_stored_api
 import com.drdisagree.teledrive.resources.settings_require_fingerprint_screen_lock
 import com.drdisagree.teledrive.resources.settings_required_before_encrypt
+import com.drdisagree.teledrive.resources.settings_pure_black
+import com.drdisagree.teledrive.resources.settings_pure_black_summary
 import com.drdisagree.teledrive.resources.settings_restore_encryption_key
 import com.drdisagree.teledrive.resources.settings_restores_file_list
 import com.drdisagree.teledrive.resources.settings_retry_attempts
@@ -1133,6 +1135,15 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
                     AppTheme.SYSTEM -> stringResource(Res.string.theme_system)
                 },
                 onClick = { showThemeDialog = true }
+            )
+        }
+        add {
+            SettingsSwitchRow(
+                title = stringResource(Res.string.settings_pure_black),
+                subtitle = stringResource(Res.string.settings_pure_black_summary),
+                checked = prefs.pureBlack,
+                enabled = prefs.theme != AppTheme.LIGHT,
+                onChange = { value -> viewModel.update { it.copy(pureBlack = value) } }
             )
         }
         add {

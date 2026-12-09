@@ -763,6 +763,8 @@
     <string name="settings_theme_color">Cor do tema</string>
     <string name="settings_color_style">Estilo de cor</string>
     <string name="settings_color_style_system">Segue as cores do sistema</string>
+    <string name="settings_pure_black">Preto puro</string>
+    <string name="settings_pure_black_summary">Usa fundo preto no modo escuro.</string>
     <string name="settings_app_icon_note_android">Alguns launchers removem o atalho da tela inicial quando o ícone muda.</string>
     <string name="settings_app_icon_note_desktop">Muda o ícone da janela e da barra de tarefas enquanto o TeleDrive está em execução.</string>
     <string name="language_system">Padrão do sistema</string>

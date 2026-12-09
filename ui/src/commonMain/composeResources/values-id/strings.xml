@@ -758,6 +758,8 @@
     <string name="settings_theme_color">Warna tema</string>
     <string name="settings_color_style">Gaya warna</string>
     <string name="settings_color_style_system">Mengikuti warna sistem</string>
+    <string name="settings_pure_black">Hitam pekat</string>
+    <string name="settings_pure_black_summary">Gunakan latar hitam pada mode gelap.</string>
     <string name="settings_app_icon_note_android">Beberapa launcher menghapus pintasan layar utama saat ikon diganti.</string>
     <string name="settings_app_icon_note_desktop">Mengganti ikon jendela dan taskbar selama TeleDrive berjalan.</string>
     <string name="language_system">Sistem Default</string>
