@@ -368,9 +368,17 @@ class PreviewViewModel(
     }
 
     private val linkCache = mutableMapOf<String, LinkMetadata?>()
+    private val linkCacheMutex = kotlinx.coroutines.sync.Mutex()
 
-    suspend fun linkPreview(url: String): LinkMetadata? =
-        linkCache.getOrPut(url) { fileRepository.linkPreview(url) }
+    suspend fun linkPreview(url: String): LinkMetadata? {
+        linkCacheMutex.lock()
+        try {
+            if (linkCache.containsKey(url)) return linkCache[url]
+            return fileRepository.linkPreview(url).also { linkCache[url] = it }
+        } finally {
+            linkCacheMutex.unlock()
+        }
+    }
 
     fun showInfo(file: DriveFile) {
         viewModelScope.launch {
