@@ -5,6 +5,7 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.network.NetworkStatus
+import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.data.local.database.TeleDriveDatabase
 import com.drdisagree.teledrive.data.local.entity.TransferEntity
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
@@ -129,50 +130,58 @@ class BackupHoldDrainTest {
         prefs: UserPreferences,
         charging: Boolean,
         network: NetworkStatus = NetworkStatus.UNMETERED
-    ): TransferQueueDrainer {
-        val settings = FakeSettings(prefs.copy(transferRetryCount = 0))
-        val codec = ManifestCodec(StreamCrypto(), testDriveKeys())
-        val executor = TransferExecutor(
-            messages = namedErrorMessages(),
-            storagePaths = unused(),
-            telegramClient = unused(),
-            transferDao = transfers,
-            fileDao = database.fileDao(),
-            backupDao = database.backupDao(),
-            manifestCodec = codec,
-            folderPathResolver = FolderPathResolver(
-                database.folderDao(),
-                ActiveChannel(settings),
-                database.folderTombstoneDao()
-            ),
-            thumbnailStore = unused(),
-            streamCrypto = StreamCrypto(),
-            driveKeys = testDriveKeys(settings = settings),
-            downloadWriter = unused(),
-            fileImporter = unused(),
-            settingsRepository = settings,
-            filePartDao = database.filePartDao(),
-            partUploader = PartUploader(
-                unused(), unused(), database.filePartDao(), codec, StreamCrypto(), testDriveKeys(),
-                unused(), unused<DispatcherProvider>()
-            ),
-            partDownloader = PartDownloader(
-                unused(), database.filePartDao(), StreamCrypto(), testDriveKeys(), unused()
-            ),
-            previewUploader = testPreviewUploader(database),
-            localCopyDeleter = unused(),
-            uploadVerifier = UploadVerifier(unused(), StreamCrypto(), testDriveKeys())
-        )
-        return TransferQueueDrainer(
-            transferDao = transfers,
-            fileDao = database.fileDao(),
-            transferExecutor = executor,
-            backupSessionTracker = NoOpBackupSessionTracker(),
-            settingsRepository = settings,
-            networkMonitor = FakeNetworkMonitor(network),
-            powerMonitor = FakePowerMonitor(charging),
-            backupResumeScheduler = resume,
-            damagedUploadNotifier = {}
-        )
-    }
+    ) = database.testDrainer(prefs, charging, network = network, resume = resume)
+}
+
+internal fun TeleDriveDatabase.testDrainer(
+    prefs: UserPreferences,
+    charging: Boolean = true,
+    telegram: TelegramClient = unused(),
+    network: NetworkStatus = NetworkStatus.UNMETERED,
+    resume: RecordingBackupResumeScheduler = RecordingBackupResumeScheduler()
+): TransferQueueDrainer {
+    val settings = FakeSettings(prefs.copy(transferRetryCount = 0))
+    val codec = ManifestCodec(StreamCrypto(), testDriveKeys())
+    val executor = TransferExecutor(
+        messages = namedErrorMessages(),
+        storagePaths = unused(),
+        telegramClient = telegram,
+        transferDao = transferDao(),
+        fileDao = fileDao(),
+        backupDao = backupDao(),
+        manifestCodec = codec,
+        folderPathResolver = FolderPathResolver(
+            folderDao(),
+            ActiveChannel(settings),
+            folderTombstoneDao()
+        ),
+        thumbnailStore = unused(),
+        streamCrypto = StreamCrypto(),
+        driveKeys = testDriveKeys(settings = settings),
+        downloadWriter = unused(),
+        fileImporter = unused(),
+        settingsRepository = settings,
+        filePartDao = filePartDao(),
+        partUploader = PartUploader(
+            unused(), unused(), filePartDao(), codec, StreamCrypto(), testDriveKeys(),
+            unused(), unused<DispatcherProvider>()
+        ),
+        partDownloader = PartDownloader(
+            unused(), filePartDao(), StreamCrypto(), testDriveKeys(), unused()
+        ),
+        previewUploader = testPreviewUploader(this),
+        localCopyDeleter = unused(),
+        uploadVerifier = UploadVerifier(unused(), StreamCrypto(), testDriveKeys())
+    )
+    return TransferQueueDrainer(
+        transferDao = transferDao(),
+        fileDao = fileDao(),
+        transferExecutor = executor,
+        backupSessionTracker = NoOpBackupSessionTracker(),
+        settingsRepository = settings,
+        networkMonitor = FakeNetworkMonitor(network),
+        powerMonitor = FakePowerMonitor(charging),
+        backupResumeScheduler = resume,
+        damagedUploadNotifier = {}
+    )
 }

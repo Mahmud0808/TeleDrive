@@ -157,9 +157,12 @@ class TransferQueueDrainer(
 
     private suspend fun claimNextQueued(includeBackups: Boolean): String? = claimLock.withLock {
         val uploading = executing.values.any { !it.isIncoming }
-        val next = nextClaimable(includeBackups, executing.keys, includeUploads = !uploading)
-            ?: return@withLock null
-        transferDao.setState(next.id, TransferState.RUNNING, System.currentTimeMillis())
+        var next: TransferEntity
+        do {
+            next = nextClaimable(includeBackups, executing.keys, includeUploads = !uploading)
+                ?: return@withLock null
+            // A user can pause or cancel between selection and the conditional update.
+        } while (transferDao.claimQueued(next.id, System.currentTimeMillis()) == 0)
         executing[next.id] = next.type
         next.id
     }
