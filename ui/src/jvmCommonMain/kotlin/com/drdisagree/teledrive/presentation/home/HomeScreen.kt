@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.CloudUpload
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Lock
@@ -182,6 +183,7 @@ fun HomeScreen(
     onOpenTrash: () -> Unit,
     onOpenChannels: () -> Unit,
     onOpenCollection: (CollectionType) -> Unit,
+    onOpenDuplicates: () -> Unit,
     onOpenAllFiles: () -> Unit,
     onOpenCategory: (FileCategory) -> Unit,
     onOpenBackupSettings: () -> Unit,
@@ -477,6 +479,7 @@ fun HomeScreen(
                             activeTransferCount = state.activeTransferCount,
                             offlineBytes = state.offlineBytes,
                             onOpenCollection = onOpenCollection,
+                            onOpenDuplicates = onOpenDuplicates,
                             onOpenTransfers = onOpenTransfers,
                             onOpenTrash = onOpenTrash
                         )
@@ -495,6 +498,7 @@ private fun CollectionLinks(
     activeTransferCount: Int,
     offlineBytes: Long,
     onOpenCollection: (CollectionType) -> Unit,
+    onOpenDuplicates: () -> Unit,
     onOpenTransfers: () -> Unit,
     onOpenTrash: () -> Unit
 ) {
@@ -522,6 +526,14 @@ private fun CollectionLinks(
                     onClick = { onOpenCollection(collection) }
                 )
             }
+        }
+        add {
+            CollectionRow(
+                icon = Icons.Filled.ContentCopy,
+                title = "Duplicates",
+                subtitle = "Find and clean up copies of the same file",
+                onClick = onOpenDuplicates
+            )
         }
         add {
             CollectionRow(

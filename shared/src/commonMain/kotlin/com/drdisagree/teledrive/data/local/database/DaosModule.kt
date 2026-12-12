@@ -15,4 +15,5 @@ val daosModule = module {
     single { get<TeleDriveDatabase>().filePartDao() }
     single { get<TeleDriveDatabase>().proxyDao() }
     single { get<TeleDriveDatabase>().folderTombstoneDao() }
+    single { get<TeleDriveDatabase>().ignoreDao() }
 }

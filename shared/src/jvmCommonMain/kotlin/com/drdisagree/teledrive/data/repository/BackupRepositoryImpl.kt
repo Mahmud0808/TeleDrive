@@ -25,11 +25,13 @@ import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.BackupTrigger
 import com.drdisagree.teledrive.domain.model.ExclusionType
 import com.drdisagree.teledrive.domain.model.FileCategory
+import com.drdisagree.teledrive.domain.model.IgnoredFile
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.repository.BackupRepository
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.ExclusionRepository
 import com.drdisagree.teledrive.domain.repository.FileRepository
+import com.drdisagree.teledrive.domain.repository.IgnoreRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.usecase.DecideBackupActionUseCase
 import com.drdisagree.teledrive.domain.usecase.ExclusionCandidate
@@ -50,6 +52,7 @@ class BackupRepositoryImpl(
     private val transferRepository: TransferRepositoryImpl,
     private val backupSessionTracker: BackupSessionTracker,
     private val exclusionRepository: ExclusionRepository,
+    private val ignoreRepository: IgnoreRepository,
     private val settingsRepository: SettingsRepository,
     private val decideBackupAction: DecideBackupActionUseCase,
     private val mediaMetadataExtractor: MediaMetadataExtractor,
@@ -69,6 +72,82 @@ class BackupRepositoryImpl(
 
     override suspend fun startBackup(trigger: BackupTrigger): AppResult<String?> =
         withContext(dispatchers.io) { scanLock.withLock { runBackup(trigger) } }
+
+    override suspend fun restoreIgnoredFiles() {
+        withContext(dispatchers.io) {
+            scanLock.withLock {
+                runCatching {
+                    val chatId = settingsRepository.preferences.first().storageChatId
+                    restoreIgnoredRows(ignoreRepository.snapshot(), emptyList(), chatId)
+                }.onFailure { SafeLog.w(TAG, "Could not restore ignored files: ${it.message}") }
+            }
+        }
+    }
+
+    /**
+     * Older builds deleted the local-only row of a file once it was ignored (its cancelled upload
+     * was cleaned up with it), so the file vanished from its folder. This puts those rows back,
+     * without queueing anything: the file shows in its folder with the "ignored" marker again.
+     *
+     * Sources are the exact paths stored in the ignore list plus any scanned file that matches an
+     * entry. Copies removed by the duplicate cleanup (path-only entries) stay gone, and nothing is
+     * added when the file already has a row or a cloud copy.
+     */
+    private suspend fun restoreIgnoredRows(
+        ignored: List<IgnoredFile>,
+        scannedMatches: List<File>,
+        chatId: Long?
+    ) {
+        val regular = ignored.filter { !it.isPathOnly }
+        if (regular.isEmpty()) return
+        val pathOnly = ignored.filter { it.isPathOnly }
+        val files = LinkedHashMap<String, File>()
+        regular.mapNotNull { it.path }.forEach { path ->
+            val file = File(path)
+            if (file.isFile && file.length() > 0) files[file.absolutePath] = file
+        }
+        scannedMatches.forEach { files[it.absolutePath] = it }
+        var restored = 0
+        for (file in files.values) {
+            val path = file.absolutePath
+            if (pathOnly.any { it.matches(path, file.name, file.length()) }) continue
+            if (regular.none { it.matches(path, file.name, file.length()) }) continue
+            if (fileDao.byLocalPath(path, chatId) != null) continue
+            if (fileDao.unlinkedRemoteMatches(file.name, file.length(), chatId).isNotEmpty()) continue
+            insertLocalOnlyRow(file, backupFolderIdFor(file, chatId), chatId)
+            restored++
+        }
+        if (restored > 0) SafeLog.d(TAG, "Restored $restored ignored file(s) to their folders")
+    }
+
+    private suspend fun insertLocalOnlyRow(source: File, folderId: String?, chatId: Long?) {
+        val mime = MimeTypes.fromFileName(source.name)
+        val media = mediaMetadataExtractor.extract(source, mime)
+        val now = System.currentTimeMillis()
+        fileDao.upsert(
+            FileEntity(
+                id = UUID.randomUUID().toString(),
+                chatId = chatId,
+                folderId = folderId,
+                name = fileDao.freeNameIn(folderId, source.name),
+                sizeBytes = source.length(),
+                mimeType = mime,
+                category = FileCategory.fromMimeType(mime),
+                localPath = source.absolutePath,
+                contentHash = null,
+                messageId = null,
+                remoteFileId = null,
+                remoteUniqueId = null,
+                backupState = BackupState.NONE,
+                width = media.width,
+                height = media.height,
+                durationMs = media.durationMs,
+                createdAt = media.capturedAt ?: source.lastModified().takeIf { it > 0 } ?: now,
+                modifiedAt = source.lastModified().takeIf { it > 0 } ?: now,
+                addedAt = now
+            )
+        )
+    }
 
     private suspend fun runBackup(trigger: BackupTrigger): AppResult<String?> {
         if (backupDao.activeSession() != null) {
@@ -93,6 +172,9 @@ class BackupRepositoryImpl(
 
         backupDao.deleteOrphanedRecords()
         val exclusions = exclusionRepository.getEnabled()
+        // A fresh login or another device may have ignored files since the last look.
+        ignoreRepository.refreshFromCloud()
+        val ignored = ignoreRepository.snapshot()
         val maxSizeBytes = prefs.backupMaxFileSizeMb.toLong() * 1024 * 1024
         val skipHidden = exclusions.any { it.type == ExclusionType.HIDDEN }
         val candidates = mutableListOf<File>()
@@ -119,7 +201,15 @@ class BackupRepositoryImpl(
         var skipped = 0
         val reasons = mutableMapOf<BackupDecision, Int>()
         val toBackup = mutableListOf<File>()
+        val ignoredCandidates = mutableListOf<File>()
         for (candidate in candidates) {
+            if (ignored.any { it.matches(candidate.absolutePath, candidate.name, candidate.length()) }) {
+                ignoredCandidates.add(candidate)
+                skipped++
+                reasons[BackupDecision.SKIP_IGNORED] =
+                    (reasons[BackupDecision.SKIP_IGNORED] ?: 0) + 1
+                continue
+            }
             if (backupDao.recordByPath(candidate.absolutePath, activeChatId) == null &&
                 (adoptLinkedUpload(candidate, activeChatId) ||
                         reviveTrashedUpload(candidate, activeChatId) ||
@@ -155,6 +245,9 @@ class BackupRepositoryImpl(
                 reasons[decision] = (reasons[decision] ?: 0) + 1
             }
         }
+
+        runCatching { restoreIgnoredRows(ignored, ignoredCandidates, activeChatId) }
+            .onFailure { SafeLog.w(TAG, "Could not restore ignored files: ${it.message}") }
 
         if (toBackup.isEmpty()) {
             SafeLog.d(

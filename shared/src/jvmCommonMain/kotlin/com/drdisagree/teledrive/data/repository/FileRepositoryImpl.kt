@@ -35,6 +35,7 @@ import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.domain.model.DuplicateGroup
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
@@ -781,6 +782,35 @@ class FileRepositoryImpl(
         }
         gone.chunked(SQL_BATCH).forEach { batch -> fileDao.clearLocalPaths(batch.map { it.id }) }
         return AppResult.Success(LocalCleanup(gone.size, keptOffline = kept.size))
+    }
+
+    override suspend fun duplicateGroups(limit: Int): List<DuplicateGroup> {
+        val chatId = activeChannel.observe().first()
+        val hashGroups = fileDao.duplicateHashGroups(chatId, limit).mapNotNull { row ->
+            val files = fileDao.byContentHash(row.groupKey, chatId).map { it.toDomain() }
+            if (files.size < 2) return@mapNotNull null
+            DuplicateGroup(
+                key = "hash:${row.groupKey}",
+                name = files.first().name,
+                sizeBytes = row.sizeBytes,
+                files = files,
+                wastedBytes = row.totalBytes - row.sizeBytes
+            )
+        }
+        val nameSizeGroups = fileDao.duplicateNameSizeGroups(chatId, limit).mapNotNull { row ->
+            val files = fileDao.byNameAndSize(row.groupKey, row.sizeBytes, chatId).map { it.toDomain() }
+            if (files.size < 2) return@mapNotNull null
+            DuplicateGroup(
+                key = "name:${row.groupKey}:${row.sizeBytes}",
+                name = row.groupKey,
+                sizeBytes = row.sizeBytes,
+                files = files,
+                wastedBytes = row.totalBytes - row.sizeBytes
+            )
+        }
+        return (hashGroups + nameSizeGroups)
+            .sortedByDescending { it.wastedBytes }
+            .take(limit)
     }
 
     companion object {

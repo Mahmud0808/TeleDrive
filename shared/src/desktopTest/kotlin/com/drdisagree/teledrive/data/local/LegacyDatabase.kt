@@ -11,6 +11,8 @@ import com.drdisagree.teledrive.data.local.database.MIGRATION_15_16
 import com.drdisagree.teledrive.data.local.database.MIGRATION_16_17
 import com.drdisagree.teledrive.data.local.database.MIGRATION_17_18
 import com.drdisagree.teledrive.data.local.database.MIGRATION_18_19
+import com.drdisagree.teledrive.data.local.database.MIGRATION_19_20
+import com.drdisagree.teledrive.data.local.database.MIGRATION_20_21
 import com.drdisagree.teledrive.data.local.database.TeleDriveDatabase
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -55,7 +57,9 @@ fun openMigrated(file: File): TeleDriveDatabase =
             MIGRATION_15_16,
             MIGRATION_16_17,
             MIGRATION_17_18,
-            MIGRATION_18_19
+            MIGRATION_18_19,
+            MIGRATION_19_20,
+            MIGRATION_20_21
         )
         .setDriver(BundledSQLiteDriver())
         .setQueryCoroutineContext(Dispatchers.IO)

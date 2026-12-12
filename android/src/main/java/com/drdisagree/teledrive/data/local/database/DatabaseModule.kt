@@ -25,7 +25,9 @@ val databaseModule = module {
                 MIGRATION_15_16,
                 MIGRATION_16_17,
                 MIGRATION_17_18,
-                MIGRATION_18_19
+                MIGRATION_18_19,
+                MIGRATION_19_20,
+                MIGRATION_20_21
             )
             .build()
     }

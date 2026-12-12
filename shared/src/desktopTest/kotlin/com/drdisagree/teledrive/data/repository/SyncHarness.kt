@@ -49,6 +49,7 @@ internal class SyncHarness : AutoCloseable {
         telegram,
         database.folderDao(),
         database.folderTombstoneDao(),
+        database.ignoreDao(),
         settings,
         StreamCrypto(),
         unused<WrappedKeyRepository>(),

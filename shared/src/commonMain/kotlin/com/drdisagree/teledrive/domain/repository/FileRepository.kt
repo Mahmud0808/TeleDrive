@@ -5,6 +5,7 @@ import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.files.LocalCleanup
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.domain.model.DuplicateGroup
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.GalleryDay
@@ -116,6 +117,9 @@ interface FileRepository {
     fun observeFilesByIds(ids: List<String>): Flow<List<DriveFile>>
 
     suspend fun filesByIds(ids: List<String>): List<DriveFile>
+
+    /** Groups sharing a content hash, or a name and size if no hash is available. */
+    suspend fun duplicateGroups(limit: Int = 200): List<DuplicateGroup>
 
     /** So a copy deleted outside the app stops looking downloaded. */
     suspend fun reconcileLocalCopies(ids: List<String>)

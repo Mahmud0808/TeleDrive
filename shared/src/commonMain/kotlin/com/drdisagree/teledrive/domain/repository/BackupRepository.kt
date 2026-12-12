@@ -14,6 +14,12 @@ interface BackupRepository {
     /** Returns the session id, or null when there is nothing to back up. */
     suspend fun startBackup(trigger: BackupTrigger): AppResult<String?>
 
+    /**
+     * Puts ignored files that are still on the device back into their folders (they stay ignored
+     * and never upload). Older builds dropped them from the index when they were ignored.
+     */
+    suspend fun restoreIgnoredFiles()
+
     suspend fun pauseBackup(sessionId: String)
 
     suspend fun resumeBackup(sessionId: String)

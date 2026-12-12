@@ -43,6 +43,9 @@ sealed interface Route {
     ) : Route
 
     @Serializable
+    data object Duplicates : Route
+
+    @Serializable
     data object Transfers : Route
 
     @Serializable
