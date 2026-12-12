@@ -28,9 +28,12 @@ data class DriveChannel(
         get() = if (backupPaused) emptySet() else activeBackupFolders
 
     val displayName: String
-        get() = label.ifEmpty { DRIVE_PREFIX }
+        get() = displayNameOf(title)
 
     companion object {
         const val DRIVE_PREFIX = "TeleDrive"
+
+        fun displayNameOf(title: String): String =
+            title.removePrefix(DRIVE_PREFIX).trim().ifEmpty { DRIVE_PREFIX }
     }
 }

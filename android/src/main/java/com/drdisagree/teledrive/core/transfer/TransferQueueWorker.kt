@@ -11,8 +11,10 @@ import androidx.work.WorkerParameters
 import com.drdisagree.teledrive.R
 import com.drdisagree.teledrive.core.common.AppNotifications
 import com.drdisagree.teledrive.core.telegram.TelegramSession
+import com.drdisagree.teledrive.data.local.dao.StorageChannelDao
 import com.drdisagree.teledrive.data.local.dao.TransferDao
 import com.drdisagree.teledrive.data.local.entity.TransferEntity
+import com.drdisagree.teledrive.domain.model.DriveChannel
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
@@ -32,6 +34,7 @@ class TransferQueueWorker(
     private val settingsRepository: SettingsRepository,
     private val appNotifications: AppNotifications,
     private val transferDao: TransferDao,
+    private val channelDao: StorageChannelDao,
     private val telegramSession: TelegramSession
 ) : CoroutineWorker(appContext, params) {
 
@@ -80,16 +83,25 @@ class TransferQueueWorker(
         val seen = mutableMapOf<String, TransferEntity>()
         transferDao.observeActive(PROGRESS_ROW_LIMIT, null).conflate().collect { active ->
             active.forEach { seen[it.id] = it }
-            progressNotification(active, seen.values)?.let { notification ->
+            progressNotification(active, seen.values, driveNameOf(active))?.let { notification ->
                 runCatching { setForeground(foregroundInfo(notification)) }
             }
             delay(PROGRESS_INTERVAL_MS.milliseconds)
         }
     }
 
+    private suspend fun driveNameOf(active: List<TransferEntity>): String? {
+        val chatId = active.firstOrNull { it.state == TransferState.RUNNING }?.chatId ?: return null
+        val channels = channelDao.all()
+        if (channels.size < 2) return null
+        return channels.firstOrNull { it.chatId == chatId }
+            ?.let { DriveChannel.displayNameOf(it.title) }
+    }
+
     private fun progressNotification(
         active: List<TransferEntity>,
-        seen: Collection<TransferEntity>
+        seen: Collection<TransferEntity>,
+        driveName: String?
     ): Notification? {
         val running = active.filter { it.state == TransferState.RUNNING }
         if (running.isEmpty()) return null
@@ -117,6 +129,7 @@ class TransferQueueWorker(
                 R.string.notification_downloading_many, position, total
             )
         }
+        val titleWithDrive = driveName?.let { "$title · $it" } ?: title
         val current = running.first().displayName
         val text = if (running.size > 1) {
             applicationContext.getString(
@@ -134,7 +147,7 @@ class TransferQueueWorker(
         val subText = if (speed > 0) "$percent% · ${Formatters.speed(speed)}" else "$percent%"
 
         return baseNotification()
-            .setContentTitle(title)
+            .setContentTitle(titleWithDrive)
             .setContentText(text)
             .setSubText(subText)
             .setProgress(100, percent, false)
