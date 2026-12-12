@@ -48,7 +48,7 @@ drive yang sama.
 
 ## Fitur
 
-- **Pencadangan otomatis**: folder pilihan diunggah sendiri, dengan jadwal dan pola pengecualian, serta aturan Wi-Fi dan pengisian daya di Android
+- **Pencadangan otomatis**: folder pilihan diunggah sendiri, dengan jadwal dan pola pengecualian, serta aturan Wi-Fi dan pengisian daya di Android, dan setiap folder bisa menyimpan semua versi file yang berubah atau menggantinya
 - **Tanpa batas ukuran file**: video 20 GB tetap satu file di aplikasi, berapa pun batas satu pesan di Telegram
 - **Enkripsi**: AES-256-GCM opsional untuk isi file, nama, keterangan dan struktur folder
 - **Pengelolaan file**: folder, favorit, item tersembunyi dan diarsipkan, tempat sampah, dan aksi massal

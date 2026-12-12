@@ -863,7 +863,13 @@
     <string name="backup_folder_movies">影视</string>
     <string name="backup_folder_pictures">图片</string>
     <string name="backup_folder_remove_message">%1$s 将不再备份，已上传的文件仍留在 Telegram。</string>
-    <string name="backup_folder_subtitle">%1$s \u00b7 点击移除</string>
+    <string name="backup_folder_subtitle">%1$s \u00b7 %2$s</string>
+    <string name="backup_folder_when_changed">文件更改时</string>
+    <string name="backup_folder_keep_versions">保留所有版本</string>
+    <string name="backup_folder_keep_versions_summary">更改的文件会作为新副本上传</string>
+    <string name="backup_folder_replace">替换旧副本</string>
+    <string name="backup_folder_replace_summary">旧版本会移入回收站</string>
+    <string name="settings_remove_backup_folder_action">移除文件夹</string>
     <string name="backup_interval_with_sweep">%1$s \u00b7 补漏扫描</string>
     <string name="backup_paused">备份已暂停</string>
 

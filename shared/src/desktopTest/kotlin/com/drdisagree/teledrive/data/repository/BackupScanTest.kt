@@ -20,6 +20,7 @@ import com.drdisagree.teledrive.domain.model.ExclusionType
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.ExclusionRepository
 import com.drdisagree.teledrive.domain.repository.FileRepository
+import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.DecideBackupActionUseCase
 import com.drdisagree.teledrive.domain.usecase.EvaluateExclusionsUseCase
 import com.drdisagree.teledrive.domain.usecase.ValidateUploadUseCase
@@ -31,6 +32,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -111,6 +113,27 @@ class BackupScanTest {
         }
 
     @Test
+    fun `a changed file in a replacing folder sends the old backup to trash and keeps its name`() =
+        runBlocking {
+            val path = File(media, "doc.pdf").apply { writeText("first") }
+            backups(exclude = null, replacing = true).startBackup(BackupTrigger.MANUAL)
+            val old = database.fileDao().byLocalPath(path.absolutePath, TEST_CHAT)!!
+            markBackedUp(old.id, path)
+
+            path.delete()
+            path.writeText("a different document")
+            backups(exclude = null, replacing = true).startBackup(BackupTrigger.MANUAL)
+
+            val trashed = database.fileDao().byId(old.id)!!
+            assertNotNull(trashed.trashedAt)
+            assertNull(trashed.localPath)
+            val added = database.fileDao().byLocalPath(path.absolutePath, TEST_CHAT)!!
+            assertNotEquals(old.id, added.id)
+            assertEquals("doc.pdf", added.name)
+            assertTrue(path.exists())
+        }
+
+    @Test
     fun `an unchanged backed up file is not uploaded again`() = runBlocking {
         val path = File(media, "doc.pdf").apply { writeText("first") }
         backups(exclude = null).startBackup(BackupTrigger.MANUAL)
@@ -179,7 +202,11 @@ class BackupScanTest {
         override val externalStorageRoot: File = root
     }
 
-    private fun backups(exclude: String?, capturedAt: Long? = null) = BackupRepositoryImpl(
+    private fun backups(
+        exclude: String?,
+        capturedAt: Long? = null,
+        replacing: Boolean = false
+    ) = BackupRepositoryImpl(
         backupDao = database.backupDao(),
         fileDao = database.fileDao(),
         transferDao = database.transferDao(),
@@ -206,8 +233,16 @@ class BackupScanTest {
                 folderId: suspend () -> String?
             ) = null
         },
+        trashRepository = object : TrashRepository by unused() {
+            override suspend fun moveFilesToTrash(ids: List<String>): AppResult<Unit> {
+                database.fileDao().moveToTrash(ids, System.currentTimeMillis())
+                return AppResult.Success(Unit)
+            }
+        },
         channelRepository = object : ChannelRepository by unused() {
             override suspend fun activeBackupFolders(chatId: Long) = setOf(media.absolutePath)
+            override suspend fun replacingBackupFolders(chatId: Long) =
+                if (replacing) setOf(media.absolutePath) else emptySet()
         },
         storagePaths = paths,
         dispatchers = object : DispatcherProvider {

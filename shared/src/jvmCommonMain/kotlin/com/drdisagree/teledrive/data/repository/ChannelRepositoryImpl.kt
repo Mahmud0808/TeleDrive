@@ -268,6 +268,13 @@ class ChannelRepositoryImpl(
                 paused.intersect(folders).joinToString(FOLDER_SEPARATOR)
             )
         }
+        val replacing = replacingBackupFolders(chatId)
+        if (replacing.any { it !in folders }) {
+            channelDao.setReplacingBackupFolders(
+                chatId,
+                replacing.intersect(folders).joinToString(FOLDER_SEPARATOR)
+            )
+        }
     }
 
     override suspend fun activeBackupFolders(chatId: Long): Set<String> =
@@ -282,6 +289,16 @@ class ChannelRepositoryImpl(
 
     private suspend fun pausedBackupFolders(chatId: Long): Set<String> =
         channelDao.byId(chatId)?.pausedBackupFolders?.toFolderSet().orEmpty()
+
+    override suspend fun replacingBackupFolders(chatId: Long): Set<String> =
+        channelDao.byId(chatId)?.replacingBackupFolders?.toFolderSet().orEmpty()
+
+    override suspend fun setBackupFolderReplacing(chatId: Long, folder: String, replacing: Boolean) {
+        val current = replacingBackupFolders(chatId)
+        val updated = if (replacing) current + folder else current - folder
+        if (updated == current) return
+        channelDao.setReplacingBackupFolders(chatId, updated.joinToString(FOLDER_SEPARATOR))
+    }
 
     /**
      * Fetched on every refresh so a changed picture propagates; a failed fetch keeps the last one.
@@ -323,6 +340,7 @@ class ChannelRepositoryImpl(
         storedBytes = channelDao.storedBytes(chatId),
         backupFolders = backupFolders.toFolderSet(),
         pausedBackupFolders = pausedBackupFolders.toFolderSet(),
+        replacingBackupFolders = replacingBackupFolders.toFolderSet(),
         photoPath = photoPath?.takeIf { File(it).exists() },
         isActive = chatId == activeId,
         isIndexed = lastOpenedAt > 0 || channelDao.fileCount(chatId) > 0,

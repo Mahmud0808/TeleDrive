@@ -875,7 +875,13 @@
     <string name="backup_folder_movies">Film</string>
     <string name="backup_folder_pictures">Gambar</string>
     <string name="backup_folder_remove_message">%1$s tidak akan dicadangkan lagi. File yang sudah diunggah sebelumnya akan tetap aman di Telegram.</string>
-    <string name="backup_folder_subtitle">%1$s \u00b7 Ketuk untuk menghapus</string>
+    <string name="backup_folder_subtitle">%1$s \u00b7 %2$s</string>
+    <string name="backup_folder_when_changed">Saat file berubah</string>
+    <string name="backup_folder_keep_versions">Simpan semua versi</string>
+    <string name="backup_folder_keep_versions_summary">File yang berubah diunggah sebagai salinan baru</string>
+    <string name="backup_folder_replace">Ganti salinan lama</string>
+    <string name="backup_folder_replace_summary">Versi sebelumnya dipindahkan ke tempat sampah</string>
+    <string name="settings_remove_backup_folder_action">Hapus folder</string>
     <string name="backup_interval_with_sweep">%1$s \u00b7 sapuan perbaikan otomatis</string>
     <string name="backup_paused">Pencadangan sedang dijeda</string>
 

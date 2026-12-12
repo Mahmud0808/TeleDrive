@@ -31,6 +31,7 @@ import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.ExclusionRepository
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
+import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.DecideBackupActionUseCase
 import com.drdisagree.teledrive.domain.usecase.ExclusionCandidate
 import com.drdisagree.teledrive.domain.usecase.ExistingBackupRecord
@@ -55,6 +56,7 @@ class BackupRepositoryImpl(
     private val mediaMetadataExtractor: MediaMetadataExtractor,
     private val folderPathResolver: FolderPathResolver,
     private val fileRepository: FileRepository,
+    private val trashRepository: TrashRepository,
     private val channelRepository: ChannelRepository,
     private val storagePaths: AppStoragePaths,
     private val dispatchers: DispatcherProvider
@@ -95,7 +97,13 @@ class BackupRepositoryImpl(
         val exclusions = exclusionRepository.getEnabled()
         val maxSizeBytes = prefs.backupMaxFileSizeMb.toLong() * 1024 * 1024
         val skipHidden = exclusions.any { it.type == ExclusionType.HIDDEN }
+        val replacingFolders = if (activeChatId != null) {
+            channelRepository.replacingBackupFolders(activeChatId)
+        } else {
+            emptySet()
+        }
         val candidates = mutableListOf<File>()
+        val replacingCandidates = mutableSetOf<File>()
         var unreadable = 0
         for (folderPath in folders) {
             val root = File(folderPath)
@@ -108,7 +116,10 @@ class BackupRepositoryImpl(
             root.walkTopDown()
                 .onEnter { dir -> dir == root || !skipHidden || !isHiddenName(dir) }
                 .filter { it.isFile && it.length() > 0 }
-                .forEach { candidates.add(it) }
+                .forEach { file ->
+                    candidates.add(file)
+                    if (folderPath in replacingFolders) replacingCandidates.add(file)
+                }
         }
 
         if (candidates.isEmpty() && (unreadable > 0 || storageUnreadable())) {
@@ -119,6 +130,7 @@ class BackupRepositoryImpl(
         var skipped = 0
         val reasons = mutableMapOf<BackupDecision, Int>()
         val toBackup = mutableListOf<File>()
+        val replacedVersions = mutableMapOf<File, String>()
         for (candidate in candidates) {
             if (backupDao.recordByPath(candidate.absolutePath, activeChatId) == null &&
                 (adoptLinkedUpload(candidate, activeChatId) ||
@@ -150,6 +162,9 @@ class BackupRepositoryImpl(
             if (decision == BackupDecision.BACKUP) {
                 toBackup.add(candidate)
                 totalBytes += candidate.length()
+                if (candidate in replacingCandidates) {
+                    record?.fileId?.let { replacedVersions[candidate] = it }
+                }
             } else {
                 skipped++
                 reasons[decision] = (reasons[decision] ?: 0) + 1
@@ -177,8 +192,9 @@ class BackupRepositoryImpl(
         backupDao.upsertSession(session)
 
         for (batch in toBackup.chunked(ENQUEUE_BATCH)) {
-            val fileIds = batch.map {
-                registerFile(it, backupFolderIdFor(it, activeChatId), activeChatId)
+            val fileIds = batch.map { source ->
+                replacedVersions[source]?.let { trashReplacedVersion(it, source) }
+                registerFile(source, backupFolderIdFor(source, activeChatId), activeChatId)
             }
             transferRepository.enqueueBackupBatch(fileIds, session.id)
         }
@@ -187,6 +203,14 @@ class BackupRepositoryImpl(
             return AppResult.Success(null)
         }
         return AppResult.Success(session.id)
+    }
+
+    private suspend fun trashReplacedVersion(fileId: String, source: File) {
+        val previous = fileDao.byId(fileId) ?: return
+        if (previous.messageId == null || previous.trashedAt != null) return
+        if (previous.localPath == source.absolutePath) fileDao.setLocalPath(previous.id, null)
+        trashRepository.moveFilesToTrash(listOf(previous.id))
+        SafeLog.d(TAG, "Moved the previous version of a changed file to trash")
     }
 
     /**

@@ -48,7 +48,7 @@ stesso drive.
 
 ## Funzionalità
 
-- **Backup automatico**: le cartelle scelte vengono caricate da sole, con pianificazioni e pattern di esclusione, più regole per Wi-Fi e ricarica su Android
+- **Backup automatico**: le cartelle scelte vengono caricate da sole, con pianificazioni e pattern di esclusione, più regole per Wi-Fi e ricarica su Android, e ogni cartella può mantenere tutte le versioni di un file modificato o sostituirlo
 - **Nessun limite alla dimensione dei file**: un video da 20 GB è un solo file nell'app, qualunque sia il limite di Telegram per un messaggio
 - **Crittografia**: AES-256-GCM opzionale per il contenuto dei file, i nomi, le didascalie e l'albero delle cartelle
 - **Gestione dei file**: cartelle, preferiti, elementi nascosti e archiviati, cestino e azioni di gruppo

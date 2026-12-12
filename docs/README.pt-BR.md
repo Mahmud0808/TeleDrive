@@ -48,7 +48,7 @@ navegam pelo mesmo drive.
 
 ## Recursos
 
-- **Backup automático**: as pastas escolhidas são enviadas sozinhas, com agendamentos e padrões de exclusão, além de regras de Wi-Fi e de carregamento no Android
+- **Backup automático**: as pastas escolhidas são enviadas sozinhas, com agendamentos e padrões de exclusão, além de regras de Wi-Fi e de carregamento no Android, e cada pasta pode manter todas as versões de um arquivo alterado ou substituí-lo
 - **Sem limite de tamanho de arquivo**: um vídeo de 20 GB é um único arquivo no app, seja qual for o limite do Telegram por mensagem
 - **Criptografia**: AES-256-GCM opcional para o conteúdo dos arquivos, nomes, legendas e a árvore de pastas
 - **Gerenciamento de arquivos**: pastas, favoritos, itens ocultos e arquivados, lixeira e ações em massa

@@ -8,6 +8,7 @@ data class DriveChannel(
     val storedBytes: Long,
     val backupFolders: Set<String>,
     val pausedBackupFolders: Set<String> = emptySet(),
+    val replacingBackupFolders: Set<String> = emptySet(),
     val photoPath: String?,
     val isActive: Boolean,
     val isIndexed: Boolean,

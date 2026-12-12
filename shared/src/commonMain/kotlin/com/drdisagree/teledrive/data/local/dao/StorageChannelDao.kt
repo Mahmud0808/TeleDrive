@@ -31,6 +31,9 @@ interface StorageChannelDao {
     @Query("UPDATE storage_channels SET pausedBackupFolders = :folders WHERE chatId = :chatId")
     suspend fun setPausedBackupFolders(chatId: Long, folders: String)
 
+    @Query("UPDATE storage_channels SET replacingBackupFolders = :folders WHERE chatId = :chatId")
+    suspend fun setReplacingBackupFolders(chatId: Long, folders: String)
+
     @Query("UPDATE storage_channels SET remoteFileCount = :count WHERE chatId = :chatId")
     suspend fun setRemoteFileCount(chatId: Long, count: Int)
 

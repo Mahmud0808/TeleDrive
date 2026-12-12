@@ -880,7 +880,13 @@
     <string name="backup_folder_movies">Film</string>
     <string name="backup_folder_pictures">Immagini</string>
     <string name="backup_folder_remove_message">Il backup di %1$s verrà interrotto. I file già caricati rimarranno su Telegram.</string>
-    <string name="backup_folder_subtitle">%1$s · Tocca per rimuovere</string>
+    <string name="backup_folder_subtitle">%1$s \u00b7 %2$s</string>
+    <string name="backup_folder_when_changed">Quando un file cambia</string>
+    <string name="backup_folder_keep_versions">Mantieni tutte le versioni</string>
+    <string name="backup_folder_keep_versions_summary">I file modificati vengono caricati come nuove copie</string>
+    <string name="backup_folder_replace">Sostituisci la copia precedente</string>
+    <string name="backup_folder_replace_summary">La versione precedente viene spostata nel cestino</string>
+    <string name="settings_remove_backup_folder_action">Rimuovi cartella</string>
     <string name="backup_interval_with_sweep">%1$s · scansione di recupero</string>
     <string name="backup_paused">Backup in pausa</string>
 

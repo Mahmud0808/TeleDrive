@@ -877,7 +877,13 @@
     <string name="backup_folder_movies">Filmes</string>
     <string name="backup_folder_pictures">Imagens</string>
     <string name="backup_folder_remove_message">%1$s não será mais salvo em backup. Os arquivos já enviados permanecerão no Telegram.</string>
-    <string name="backup_folder_subtitle">%1$s \u00b7 Toque para remover</string>
+    <string name="backup_folder_subtitle">%1$s \u00b7 %2$s</string>
+    <string name="backup_folder_when_changed">Quando um arquivo muda</string>
+    <string name="backup_folder_keep_versions">Manter todas as versões</string>
+    <string name="backup_folder_keep_versions_summary">Arquivos alterados são enviados como novas cópias</string>
+    <string name="backup_folder_replace">Substituir a cópia antiga</string>
+    <string name="backup_folder_replace_summary">A versão anterior vai para a lixeira</string>
+    <string name="settings_remove_backup_folder_action">Remover pasta</string>
     <string name="backup_interval_with_sweep">%1$s \u00b7 varredura de sincronização</string>
     <string name="backup_paused">O backup está pausado</string>
 

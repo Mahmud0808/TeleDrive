@@ -47,7 +47,7 @@ exploran la misma unidad.
 
 ## Funciones
 
-- **Respaldo automático**: las carpetas elegidas se suben solas, con programación y patrones de exclusión, además de reglas de Wi-Fi y de carga en Android
+- **Respaldo automático**: las carpetas elegidas se suben solas, con programación y patrones de exclusión, además de reglas de Wi-Fi y de carga en Android, y cada carpeta puede conservar todas las versiones de un archivo modificado o reemplazarlo
 - **Sin límite de tamaño de archivo**: un video de 20 GB es un solo archivo en la app, sin importar el límite por mensaje de Telegram
 - **Cifrado**: AES-256-GCM opcional para el contenido de los archivos, sus nombres, los pies de foto y el árbol de carpetas
 - **Gestión de archivos**: carpetas, favoritos, elementos ocultos y archivados, papelera y acciones masivas

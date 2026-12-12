@@ -183,12 +183,23 @@ class SettingsViewModel(
         .map { it?.pausedBackupFolders.orEmpty() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
 
+    val replacingBackupFolders: StateFlow<Set<String>> = activeDrive
+        .map { it?.replacingBackupFolders.orEmpty() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
     fun addBackupFolder(path: String) {
         editBackupFolders { it + path }
     }
 
     fun removeBackupFolder(path: String) {
         editBackupFolders { it - path }
+    }
+
+    fun setBackupFolderReplacing(path: String, replacing: Boolean) {
+        viewModelScope.launch {
+            val chatId = settingsRepository.preferences.first().storageChatId ?: return@launch
+            channelRepository.setBackupFolderReplacing(chatId, path, replacing)
+        }
     }
 
     fun setBackupFolderPaused(path: String, paused: Boolean) {

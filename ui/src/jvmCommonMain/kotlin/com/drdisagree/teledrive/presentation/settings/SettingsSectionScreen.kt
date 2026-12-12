@@ -70,7 +70,9 @@ import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.LocalStandardFolders
 import com.drdisagree.teledrive.presentation.platform.PickResult
 import com.drdisagree.teledrive.resources.Res
+import com.drdisagree.teledrive.resources.backup_folder_keep_versions
 import com.drdisagree.teledrive.resources.backup_folder_remove_message
+import com.drdisagree.teledrive.resources.backup_folder_replace
 import com.drdisagree.teledrive.resources.backup_folder_subtitle
 import com.drdisagree.teledrive.resources.backup_interval_labels
 import com.drdisagree.teledrive.resources.backup_interval_with_sweep
@@ -448,6 +450,7 @@ private fun BackupSection(
     val prefs = state.preferences
     val capabilities = LocalPlatformCapabilities.current
     var folderToRemove by remember { mutableStateOf<String?>(null) }
+    var folderToEdit by remember { mutableStateOf<String?>(null) }
     val folderUnreadableMessage = UiText.Resource(Res.string.settings_folder_unreadable)
     val folderPicker = LocalFolderPicker.current
     val onPickBackupFolder = {
@@ -484,6 +487,29 @@ private fun BackupSection(
                 viewModel.update { it.copy(backupMaxFileSizeMb = limit) }
             },
             onDismiss = { showSizeLimitDialog = false }
+        )
+    }
+
+    val replacingFolders by viewModel.replacingBackupFolders.collectAsStateWithLifecycle()
+
+    folderToEdit?.let { folder ->
+        val standard = LocalStandardFolders.current.firstOrNull { it.path == folder }
+        BackupFolderDialog(
+            title = standard?.let { stringResource(it.label) } ?: folderName(folder),
+            replacing = folder in replacingFolders,
+            onSelectReplacing = { replacing ->
+                folderToEdit = null
+                viewModel.setBackupFolderReplacing(folder, replacing)
+            },
+            onRemove = if (standard == null) {
+                {
+                    folderToEdit = null
+                    folderToRemove = folder
+                }
+            } else {
+                null
+            },
+            onDismiss = { folderToEdit = null }
         )
     }
 
@@ -620,16 +646,32 @@ private fun BackupSection(
     SettingsGroup {
         standardFolders.forEach { folder ->
             add {
-                SettingsSwitchRow(
+                val selected = folder.path in backupFolders
+                SettingsClickRow(
                     title = stringResource(folder.label),
-                    subtitle = folder.path,
-                    checked = folder.path in backupFolders,
-                    onChange = { checked ->
-                        if (checked) {
-                            viewModel.addBackupFolder(folder.path)
+                    subtitle = if (selected) {
+                        backupFolderSubtitle(folder.path, folder.path in replacingFolders)
+                    } else {
+                        folder.path
+                    },
+                    onClick = {
+                        if (selected) {
+                            folderToEdit = folder.path
                         } else {
-                            viewModel.removeBackupFolder(folder.path)
+                            viewModel.addBackupFolder(folder.path)
                         }
+                    },
+                    trailing = {
+                        Switch(
+                            checked = selected,
+                            onCheckedChange = { checked ->
+                                if (checked) {
+                                    viewModel.addBackupFolder(folder.path)
+                                } else {
+                                    viewModel.removeBackupFolder(folder.path)
+                                }
+                            }
+                        )
                     }
                 )
             }
@@ -637,11 +679,9 @@ private fun BackupSection(
         customFolders.forEach { folder ->
             add {
                 SettingsClickRow(
-                    title = folder.trimEnd('/', '\\')
-                        .substringAfterLast('/')
-                        .substringAfterLast('\\'),
-                    subtitle = stringResource(Res.string.backup_folder_subtitle, folder),
-                    onClick = { folderToRemove = folder },
+                    title = folderName(folder),
+                    subtitle = backupFolderSubtitle(folder, folder in replacingFolders),
+                    onClick = { folderToEdit = folder },
                     trailing = {
                         Switch(
                             checked = folder !in pausedFolders,
@@ -662,6 +702,19 @@ private fun BackupSection(
         }
     }
 }
+
+@Composable
+private fun backupFolderSubtitle(path: String, replacing: Boolean): String =
+    stringResource(
+        Res.string.backup_folder_subtitle,
+        path,
+        stringResource(
+            if (replacing) Res.string.backup_folder_replace else Res.string.backup_folder_keep_versions
+        )
+    )
+
+private fun folderName(path: String): String =
+    path.trimEnd('/', '\\').substringAfterLast('/').substringAfterLast('\\')
 
 @Composable
 private fun StorageSection(

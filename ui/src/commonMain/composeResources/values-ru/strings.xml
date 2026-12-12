@@ -905,7 +905,13 @@
     <string name="backup_folder_movies">Фильмы и видео</string>
     <string name="backup_folder_pictures">Изображения</string>
     <string name="backup_folder_remove_message">%1$s больше не будет копироваться. Загруженные ранее файлы останутся в Telegram.</string>
-    <string name="backup_folder_subtitle">%1$s \u00b7 Нажмите для удаления</string>
+    <string name="backup_folder_subtitle">%1$s \u00b7 %2$s</string>
+    <string name="backup_folder_when_changed">Когда файл меняется</string>
+    <string name="backup_folder_keep_versions">Хранить все версии</string>
+    <string name="backup_folder_keep_versions_summary">Изменённые файлы загружаются как новые копии</string>
+    <string name="backup_folder_replace">Заменять старую копию</string>
+    <string name="backup_folder_replace_summary">Предыдущая версия перемещается в корзину</string>
+    <string name="settings_remove_backup_folder_action">Удалить папку</string>
     <string name="backup_interval_with_sweep">%1$s \u00b7 с догонкой</string>
     <string name="backup_paused">Бэкап приостановлен</string>
 
