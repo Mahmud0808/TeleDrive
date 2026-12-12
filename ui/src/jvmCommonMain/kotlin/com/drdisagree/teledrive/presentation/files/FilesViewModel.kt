@@ -29,7 +29,9 @@ import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
 import com.drdisagree.teledrive.presentation.common.ListPosition
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.UserNotices
+import com.drdisagree.teledrive.presentation.common.folderPathOf
 import com.drdisagree.teledrive.presentation.common.toUiText
+import com.drdisagree.teledrive.presentation.components.FileInfoTarget
 import com.drdisagree.teledrive.presentation.components.GridZoomLevel
 import com.drdisagree.teledrive.presentation.components.SelectionCapabilities
 import com.drdisagree.teledrive.presentation.components.zoomedIn
@@ -136,8 +138,8 @@ class FilesViewModel(
     private val _shareRequests = MutableSharedFlow<ShareRequest>(extraBufferCapacity = 2)
     val shareRequests = _shareRequests.asSharedFlow()
 
-    private val _infoTarget = MutableStateFlow<DriveFile?>(null)
-    val infoTarget: StateFlow<DriveFile?> = _infoTarget.asStateFlow()
+    private val _infoTarget = MutableStateFlow<FileInfoTarget?>(null)
+    val infoTarget: StateFlow<FileInfoTarget?> = _infoTarget.asStateFlow()
 
     private val _copying = MutableStateFlow(false)
     val copying: StateFlow<Boolean> = _copying.asStateFlow()
@@ -896,8 +898,6 @@ class FilesViewModel(
         }
     }
 
-    fun showInfo(file: DriveFile) = _infoTarget.update { file }
-
     fun showInfoForSelection() {
         val fileId = selection.value.singleOrNull()
         val folderId = folderSelection.value.singleOrNull()
@@ -905,7 +905,8 @@ class FilesViewModel(
             when {
                 fileId != null ->
                     fileRepository.getFiles(listOf(fileId)).firstOrNull()?.let { file ->
-                        _infoTarget.update { file }
+                        val path = fileRepository.folderPathOf(file.folderId)
+                        _infoTarget.update { FileInfoTarget(file, path) }
                     }
 
                 folderId != null ->

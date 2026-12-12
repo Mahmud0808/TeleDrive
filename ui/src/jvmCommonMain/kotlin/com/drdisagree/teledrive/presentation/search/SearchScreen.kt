@@ -479,7 +479,10 @@ fun SearchScreen(
         FileInfoSheet(
             file = info.file,
             onDismiss = viewModel::dismissInfo,
-            folderPath = info.folderPath
+            folderPath = info.folderPath,
+            onOpenFolder = info.file.folderId
+                ?.takeUnless { info.file.isArchived }
+                ?.let { folderId -> { onOpenFolder(folderId, info.file.id) } }
         )
     }
 

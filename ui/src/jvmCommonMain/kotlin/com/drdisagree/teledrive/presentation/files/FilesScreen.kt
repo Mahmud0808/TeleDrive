@@ -1134,8 +1134,12 @@ fun FilesScreen(
         FolderInfoSheet(folder = folder, onDismiss = viewModel::dismissFolderInfo)
     }
 
-    infoTarget?.let { file ->
-        FileInfoSheet(file = file, onDismiss = viewModel::dismissInfo)
+    infoTarget?.let { info ->
+        FileInfoSheet(
+            file = info.file,
+            onDismiss = viewModel::dismissInfo,
+            folderPath = info.folderPath
+        )
     }
 }
 

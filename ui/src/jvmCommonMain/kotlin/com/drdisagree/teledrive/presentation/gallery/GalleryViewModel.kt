@@ -27,10 +27,12 @@ import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.ListPosition
 import com.drdisagree.teledrive.presentation.common.UiText
+import com.drdisagree.teledrive.presentation.common.folderPathOf
 import com.drdisagree.teledrive.presentation.common.toUiText
 import com.drdisagree.teledrive.presentation.components.GridZoomLevel
 import com.drdisagree.teledrive.presentation.components.MAX_GRID_COLUMNS
 import com.drdisagree.teledrive.presentation.components.MIN_GRID_COLUMNS
+import com.drdisagree.teledrive.presentation.components.FileInfoTarget
 import com.drdisagree.teledrive.presentation.components.SelectionCapabilities
 import com.drdisagree.teledrive.presentation.components.zoomedIn
 import com.drdisagree.teledrive.presentation.components.zoomedOut
@@ -385,13 +387,15 @@ class GalleryViewModel(
         viewModelScope.launch { _renameTarget.value = fileRepository.getFile(id) }
     }
 
-    private val _fileInfo = MutableStateFlow<DriveFile?>(null)
-    val fileInfo: StateFlow<DriveFile?> = _fileInfo.asStateFlow()
+    private val _fileInfo = MutableStateFlow<FileInfoTarget?>(null)
+    val fileInfo: StateFlow<FileInfoTarget?> = _fileInfo.asStateFlow()
 
     fun showInfoForSelection() {
         val id = selection.value.singleOrNull() ?: return
         viewModelScope.launch {
-            _fileInfo.value = fileRepository.getFile(id)
+            _fileInfo.value = fileRepository.getFile(id)?.let { file ->
+                FileInfoTarget(file, fileRepository.folderPathOf(file.folderId))
+            }
             clearSelection()
         }
     }

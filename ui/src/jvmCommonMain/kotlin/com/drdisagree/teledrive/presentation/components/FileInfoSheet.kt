@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.presentation.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -48,7 +50,8 @@ import java.util.Locale
 fun FileInfoSheet(
     file: DriveFile,
     onDismiss: () -> Unit,
-    folderPath: String? = null
+    folderPath: String? = null,
+    onOpenFolder: (() -> Unit)? = null
 ) {
     GlassModalBottomSheet(onDismissRequest = onDismiss) {
         FocusRingHost {
@@ -78,7 +81,16 @@ fun FileInfoSheet(
                     )
                 }
                 folderPath?.let {
-                    InfoRow(stringResource(Res.string.info_folder), it)
+                    InfoRow(
+                        stringResource(Res.string.info_folder),
+                        it,
+                        onClick = onOpenFolder?.let { open ->
+                            {
+                                onDismiss()
+                                open()
+                            }
+                        }
+                    )
                 }
 
                 HorizontalDivider(Modifier.padding(vertical = 12.dp))
@@ -129,10 +141,22 @@ fun FileInfoSheet(
 }
 
 @Composable
-private fun InfoRow(label: String, value: String, monospace: Boolean = false) {
+private fun InfoRow(
+    label: String,
+    value: String,
+    monospace: Boolean = false,
+    onClick: (() -> Unit)? = null
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .then(
+                if (onClick != null) {
+                    Modifier.clickable(role = Role.Button, onClick = onClick)
+                } else {
+                    Modifier
+                }
+            )
             .padding(vertical = 4.dp)
     ) {
         Text(
@@ -149,6 +173,11 @@ private fun InfoRow(label: String, value: String, monospace: Boolean = false) {
                 MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace)
             } else {
                 MaterialTheme.typography.bodyMedium
+            },
+            color = if (onClick != null) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurface
             },
             modifier = Modifier.weight(0.65f)
         )

@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Deselect
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.DriveFileRenameOutline
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.OfflinePin
 import androidx.compose.material.icons.filled.SelectAll
@@ -180,6 +181,7 @@ import com.drdisagree.teledrive.resources.gallery_title
 import com.drdisagree.teledrive.resources.info_details
 import com.drdisagree.teledrive.resources.nav_gallery
 import com.drdisagree.teledrive.resources.preview_remove_favorites
+import com.drdisagree.teledrive.resources.search_open_folder
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -423,6 +425,7 @@ private fun MenuAction.thenRun(after: () -> Unit): MenuAction = copy(
 fun GalleryScreen(
     onOpenFile: (String, PreviewSequence) -> Unit,
     onOpenAlbum: (MediaAlbum) -> Unit = {},
+    onOpenFolder: (String, String) -> Unit,
     onBack: (() -> Unit)? = null,
     viewModel: GalleryViewModel = koinViewModel()
 ) {
@@ -587,6 +590,19 @@ fun GalleryScreen(
                     children = organize
                 )
             )
+            val containingFolder = state.capabilities.soleFolderId
+            val selectedId = state.selection.singleOrNull()
+            if (containingFolder != null && selectedId != null) {
+                add(
+                    MenuAction(
+                        label = stringResource(Res.string.search_open_folder),
+                        icon = Icons.Filled.FolderOpen
+                    ) {
+                        viewModel.clearSelection()
+                        onOpenFolder(containingFolder, selectedId)
+                    }
+                )
+            }
             if (state.selection.size == 1) {
                 add(
                     MenuAction(
@@ -708,8 +724,15 @@ fun GalleryScreen(
     }
 
     val fileInfo by viewModel.fileInfo.collectAsStateWithLifecycle()
-    fileInfo?.let { file ->
-        FileInfoSheet(file = file, onDismiss = viewModel::dismissFileInfo)
+    fileInfo?.let { info ->
+        FileInfoSheet(
+            file = info.file,
+            onDismiss = viewModel::dismissFileInfo,
+            folderPath = info.folderPath,
+            onOpenFolder = info.file.folderId
+                ?.takeUnless { info.file.isArchived }
+                ?.let { folderId -> { onOpenFolder(folderId, info.file.id) } }
+        )
     }
 
     albumInfo?.let { folder ->

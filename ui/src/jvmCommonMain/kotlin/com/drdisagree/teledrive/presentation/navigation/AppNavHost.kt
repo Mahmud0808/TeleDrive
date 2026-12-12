@@ -168,6 +168,9 @@ fun AppNavHost(
                         navController.navigateOnce(
                             Route.GalleryAlbum(album.folderId, album.name ?: unfiledAlbumName)
                         )
+                    },
+                    onOpenFolder = { folderId, fileId ->
+                        navController.navigateOnce(Route.Files(folderId, fileId))
                     }
                 )
             }
@@ -177,6 +180,9 @@ fun AppNavHost(
                 GalleryScreen(
                     onOpenFile = { id, sequence ->
                         navController.navigateOnce(sequence.routeFor(id))
+                    },
+                    onOpenFolder = { folderId, fileId ->
+                        navController.navigateOnce(Route.Files(folderId, fileId))
                     },
                     onBack = { navController.popBackStackOnce() }
                 )

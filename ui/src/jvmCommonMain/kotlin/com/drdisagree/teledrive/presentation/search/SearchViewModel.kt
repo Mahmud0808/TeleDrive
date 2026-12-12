@@ -16,7 +16,9 @@ import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.UserNotices
+import com.drdisagree.teledrive.presentation.common.folderPathOf
 import com.drdisagree.teledrive.presentation.common.toUiText
+import com.drdisagree.teledrive.presentation.components.FileInfoTarget
 import com.drdisagree.teledrive.presentation.files.RenameTarget
 import com.drdisagree.teledrive.presentation.files.ShareRequest
 import com.drdisagree.teledrive.presentation.navigation.Route
@@ -174,8 +176,8 @@ class SearchViewModel(
     private val _renameTarget = MutableStateFlow<RenameTarget?>(null)
     val renameTarget: StateFlow<RenameTarget?> = _renameTarget.asStateFlow()
 
-    private val _infoTarget = MutableStateFlow<SearchFileInfo?>(null)
-    val infoTarget: StateFlow<SearchFileInfo?> = _infoTarget.asStateFlow()
+    private val _infoTarget = MutableStateFlow<FileInfoTarget?>(null)
+    val infoTarget: StateFlow<FileInfoTarget?> = _infoTarget.asStateFlow()
 
     fun favoriteSelected(favorite: Boolean) {
         val ids = selection.value.toList()
@@ -262,7 +264,7 @@ class SearchViewModel(
         val file = uiState.value.selectedFiles.singleOrNull() ?: return
         clearSelection()
         viewModelScope.launch {
-            _infoTarget.value = SearchFileInfo(file, folderPath(file.folderId))
+            _infoTarget.value = FileInfoTarget(file, fileRepository.folderPathOf(file.folderId))
         }
     }
 
@@ -281,17 +283,6 @@ class SearchViewModel(
                 false
             }
         }
-
-    private suspend fun folderPath(folderId: String?): String {
-        val names = ArrayDeque<String>()
-        var current = folderId?.let { fileRepository.getFolder(it) }
-        var depth = 0
-        while (current != null && depth++ < MAX_FOLDER_DEPTH) {
-            names.addFirst(current.name)
-            current = current.parentId?.let { fileRepository.getFolder(it) }
-        }
-        return "/" + names.joinToString("/")
-    }
 
     fun setSelectedAvailableOffline(available: Boolean) {
         val ids = selection.value.toList()
@@ -321,9 +312,5 @@ class SearchViewModel(
 
     fun setSort(field: FileSortField, direction: SortDirection) = filters.update {
         it.copy(sortField = field, sortDirection = direction)
-    }
-
-    private companion object {
-        const val MAX_FOLDER_DEPTH = 64
     }
 }
