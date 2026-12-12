@@ -519,6 +519,12 @@ private fun BackupSection(
     val capabilities = LocalPlatformCapabilities.current
     var folderToRemove by remember { mutableStateOf<String?>(null) }
     var folderToEdit by remember { mutableStateOf<String?>(null) }
+    var folderJustAdded by remember { mutableStateOf(false) }
+    val addFolder: (String) -> Unit = { path ->
+        viewModel.addBackupFolder(path)
+        folderJustAdded = true
+        folderToEdit = path
+    }
     val folderUnreadableMessage = UiText.Resource(Res.string.settings_folder_unreadable)
     val folderPicker = LocalFolderPicker.current
     val onPickBackupFolder = {
@@ -526,7 +532,7 @@ private fun BackupSection(
             when (result) {
                 is PickResult.Canceled -> Unit
                 is PickResult.Unreadable -> viewModel.notify(folderUnreadableMessage)
-                is PickResult.Picked -> viewModel.addBackupFolder(result.path)
+                is PickResult.Picked -> addFolder(result.path)
             }
         }
     }
@@ -567,9 +573,10 @@ private fun BackupSection(
             replacing = folder in replacingFolders,
             onSelectReplacing = { replacing ->
                 folderToEdit = null
+                folderJustAdded = false
                 viewModel.setBackupFolderReplacing(folder, replacing)
             },
-            onRemove = if (standard == null) {
+            onRemove = if (standard == null && !folderJustAdded) {
                 {
                     folderToEdit = null
                     folderToRemove = folder
@@ -577,7 +584,10 @@ private fun BackupSection(
             } else {
                 null
             },
-            onDismiss = { folderToEdit = null }
+            onDismiss = {
+                folderToEdit = null
+                folderJustAdded = false
+            }
         )
     }
 
@@ -731,19 +741,17 @@ private fun BackupSection(
                     } else {
                         folder.path
                     },
-                    onClick = {
-                        if (selected) {
-                            folderToEdit = folder.path
-                        } else {
-                            viewModel.addBackupFolder(folder.path)
-                        }
+                    onClick = if (selected) {
+                        { folderToEdit = folder.path }
+                    } else {
+                        null
                     },
                     trailing = {
-                        Switch(
+                        DividedSwitch(
                             checked = selected,
                             onCheckedChange = { checked ->
                                 if (checked) {
-                                    viewModel.addBackupFolder(folder.path)
+                                    addFolder(folder.path)
                                 } else {
                                     viewModel.removeBackupFolder(folder.path)
                                 }
@@ -761,7 +769,7 @@ private fun BackupSection(
                     subtitle = backupFolderSubtitle(folder, folder in replacingFolders),
                     onClick = { folderToEdit = folder },
                     trailing = {
-                        Switch(
+                        DividedSwitch(
                             checked = folder !in pausedFolders,
                             onCheckedChange = { on ->
                                 viewModel.setBackupFolderPaused(folder, paused = !on)
