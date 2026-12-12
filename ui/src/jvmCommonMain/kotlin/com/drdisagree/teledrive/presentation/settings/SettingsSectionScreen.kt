@@ -823,7 +823,7 @@ private fun StorageSection(
 }
 
 @Composable
-private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel) {
+internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel) {
     val encryptionOffMessage = UiText.Resource(Res.string.settings_encryption_stays_off)
     val prefs = state.preferences
     val deviceOwnerGate = LocalDeviceOwnerGate.current

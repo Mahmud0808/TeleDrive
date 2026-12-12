@@ -1,0 +1,23 @@
+# APK parity investigation (in progress)
+
+Compared source revision `799d12580db35b0bb390cea8671179f56fbd409e` with fork revision `ce2692edaa9d21b44f0699c2e3e49ef3ea4e4198`. The user supplied `ankit.apk` under the filename `ankit.png`; it is a valid ZIP/APK and its Dropbox content hash matches `/ankit.apk`. Static inspection confirms package `com.drdisagree.teledrive`, version 1.9.0 / 16, min SDK 26, target SDK 37, and Git revision `799d12580db35b0bb390cea8671179f56fbd409e` in the APK metadata. Its embedded v2 signing certificate SHA-256 fingerprint is `be8e588dadc1af52d7d64b3753d7bd69aee0227e10d89ad3986a07ed0af88e36`; extracting a certificate is not cryptographic signature verification. The user subsequently removed the second APK and password-PDF work from scope. No screen/device comparison has been performed.
+
+## Source-level findings
+
+- The old revision specifies Android version name 1.9.0, version code 16, and Room database version 21. The fork specifies 1.7.1 / 13 and database version 19. Its Android Room builder registers migrations only through 18→19 and no downgrade migration. Therefore the fork is **not a safe in-place update** for a database from the old revision. The old revision has 19→20 and 20→21 migrations for `ignored_files`; its 20/21 schema exports are not present in that revision. Future work must preserve this table and its data, restore a compatible schema and migration chain, and test real 19 and 21 upgrades before release. Bumping the version number by itself is not a migration.
+- The APK DEX contains duplicate screen and ignored-file migration strings, consistent with the old revision; this is evidence of inclusion, not a behavioral verification. The old revision contains duplicate finding UI and data queries, ignore entities/repository and sync/backup handling, folder/file backup counts and badges, category collection shortcuts, onboarding security setup, transfer long-press and trash actions, and app-level plus window animations. Corresponding code is absent or changed in the current fork. Restore these by reconciling implementations, not wholesale replacing newer code.
+- Home storage UI differs. The current version has clickable storage categories, which should not be lost while restoring old shortcuts and visual styling.
+- The Android thumbnail store differs: the old revision includes a limited cloud-download fallback for encrypted image/video/PDF previews. The current fork has other newer preview upload and caching changes. Both privacy and deletion behavior require tests before merging.
+- Settings and update behavior differ and require a detailed comparison; the fork also adds settings such as folder-structure retention and pure black appearance.
+- The current fork adds document/spreadsheet previews, embedded preview upload, thumbnail and synchronization work, foreground reconnection, and other functionality absent from the old revision. These must be retained.
+- Password-protected PDF support is outside the revised scope. Existing PDF behavior must not be changed incidentally.
+
+## Work started
+
+Restored the old revision's four activity-window animation XML resources, theme references, and Compose whole-app enter/exit and predictive-back animation code without reverting other activity changes. Also restored the Transfers long-press/actions menu and move-to-trash action from the old revision; these still require runtime tests, especially cancellation and trash behavior. Restored the onboarding security step and battery-permission flow. Skipping security always asks for confirmation instead of treating a failed key-backup lookup as proof that there is no key; this intentionally differs from the old implementation for safety. XML syntax was parsed successfully; Android compilation and visual behavior were not tested.
+
+## Blockers and release safety
+
+`./gradlew --version` fails because this environment has no Java installation. It also has no Android SDK or device/emulator, and permitted network hosts do not include Gradle distribution, Android SDK, Google Maven, or Dropbox download hosts. Thus an APK build, device tests, and signing verification were not possible here. No APK was produced or uploaded.
+
+An APK signed with a different key cannot update the old app in place. Uninstalling the old app can erase local data, settings, database, and locally held encryption material. Do not uninstall or suggest doing so without first ensuring a verified backup and assessing the old signing certificate and key availability. Even with matching signatures, the version and Room issues above must be fixed and tested.

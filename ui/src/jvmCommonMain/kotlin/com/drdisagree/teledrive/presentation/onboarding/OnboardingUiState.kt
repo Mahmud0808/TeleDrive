@@ -23,6 +23,8 @@ data class OnboardingUiState(
     val channels: List<DriveChannel> = emptyList(),
     val selectedChatId: Long? = null,
     val channelCreated: Boolean = false,
+    /** Skip was tapped on a drive that holds a key backup; asks before going on unencrypted. */
+    val confirmSkipEncrypted: Boolean = false,
     val backupDcim: Boolean = true,
     val cameraFolderAvailable: Boolean = true,
     val backupConditionsAvailable: Boolean = true,

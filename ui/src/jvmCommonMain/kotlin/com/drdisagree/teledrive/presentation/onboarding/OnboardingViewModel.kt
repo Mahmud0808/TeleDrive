@@ -261,6 +261,7 @@ class OnboardingViewModel(
      * gets one.
      */
     fun onPermissionsResolved() {
+        if (_uiState.value.working) return
         _uiState.update { it.copy(working = true, error = null) }
         viewModelScope.launch { loadOrCreateDrive() }
     }
@@ -326,7 +327,12 @@ class OnboardingViewModel(
 
     fun selectChannel(chatId: Long) = _uiState.update { it.copy(selectedChatId = chatId) }
 
+    /**
+     * Tapping a drive opens the security step, so the key backup can be restored (or encryption
+     * set up) before anything is indexed or backed up.
+     */
     fun confirmChannel() {
+        if (_uiState.value.working) return
         val chatId = _uiState.value.selectedChatId ?: run {
             advancePastChannel()
             return
@@ -334,10 +340,39 @@ class OnboardingViewModel(
         _uiState.update { it.copy(working = true) }
         viewModelScope.launch {
             channelRepository.switchTo(chatId, index = false)
-            _uiState.update { it.copy(working = false) }
-            advancePastChannel()
+            _uiState.update { it.copy(working = false, step = OnboardingStep.SECURITY) }
         }
     }
+
+    /** Opens the highlighted drive without the security step: uploads stay unencrypted. */
+    fun skipChannel() {
+        if (_uiState.value.working) return
+        val chatId = _uiState.value.selectedChatId
+        _uiState.update { it.copy(working = true) }
+        viewModelScope.launch {
+            if (chatId != null) channelRepository.switchTo(chatId, index = false)
+            // A failed or incomplete remote lookup cannot prove that no key backup exists.
+            // Always confirm before disabling encryption rather than silently treating errors
+            // or timeouts as evidence that the drive is unencrypted.
+            _uiState.update { it.copy(working = false, confirmSkipEncrypted = true) }
+        }
+    }
+
+    fun confirmSkip() {
+        _uiState.update { it.copy(confirmSkipEncrypted = false, working = true) }
+        viewModelScope.launch { proceedUnencrypted() }
+    }
+
+    fun cancelSkip() = _uiState.update { it.copy(confirmSkipEncrypted = false) }
+
+    private suspend fun proceedUnencrypted() {
+        settingsRepository.update { it.copy(encryptFiles = false) }
+        _uiState.update { it.copy(working = false) }
+        advancePastChannel()
+    }
+
+    /** Leaves the security step; whatever was set there is already saved. */
+    fun finishSecurity() = advancePastChannel()
 
     private fun advancePastChannel() {
         if (platformCapabilities.supportsAutoBackup) {

@@ -70,6 +70,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -81,6 +83,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -111,9 +114,11 @@ import com.drdisagree.teledrive.core.permissions.PermissionChecker
 import com.drdisagree.teledrive.core.telegram.CodeDeliveryChannel
 import com.drdisagree.teledrive.domain.model.Country
 import com.drdisagree.teledrive.domain.model.DriveChannel
+import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.resolve
 import com.drdisagree.teledrive.presentation.components.ChannelAvatar
+import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.QrCode
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
@@ -122,6 +127,8 @@ import com.drdisagree.teledrive.presentation.platform.LocalPermissionRequester
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.LocalSystemScreens
 import com.drdisagree.teledrive.presentation.platform.LocalTelegramLinkOpener
+import com.drdisagree.teledrive.presentation.settings.SecuritySection
+import com.drdisagree.teledrive.presentation.settings.SettingsViewModel
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.app_name
 import com.drdisagree.teledrive.resources.backup
@@ -215,6 +222,13 @@ import com.drdisagree.teledrive.resources.onboarding_toggle_wifi_only
 import com.drdisagree.teledrive.resources.onboarding_two_step_verification
 import com.drdisagree.teledrive.resources.onboarding_verify
 import com.drdisagree.teledrive.resources.onboarding_where_i_get_these
+import com.drdisagree.teledrive.resources.onboarding_skip_encrypted_title
+import com.drdisagree.teledrive.resources.onboarding_skip_encrypted_message
+import com.drdisagree.teledrive.resources.onboarding_skip_anyway
+import com.drdisagree.teledrive.resources.onboarding_skip
+import com.drdisagree.teledrive.resources.onboarding_security_title
+import com.drdisagree.teledrive.resources.onboarding_security_desc
+import com.drdisagree.teledrive.resources.onboarding_next
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -234,7 +248,20 @@ fun OnboardingScreen(
         return
     }
 
-    Scaffold { padding ->
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    if (state.confirmSkipEncrypted) {
+        ConfirmDialog(
+            title = stringResource(Res.string.onboarding_skip_encrypted_title),
+            message = stringResource(Res.string.onboarding_skip_encrypted_message),
+            confirmLabel = stringResource(Res.string.onboarding_skip_anyway),
+            destructive = true,
+            onConfirm = viewModel::confirmSkip,
+            onDismiss = viewModel::cancelSkip
+        )
+    }
+
+    Scaffold(snackbarHost = { SnackbarHost(snackbarHostState) }) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -244,7 +271,16 @@ fun OnboardingScreen(
             Spacer(Modifier.height(20.dp))
             StepHeader(
                 step = state.step,
-                modifier = Modifier.padding(horizontal = PAGE_PADDING)
+                modifier = Modifier.padding(horizontal = PAGE_PADDING),
+                action = if (
+                    state.step == OnboardingStep.CHANNEL_SELECT &&
+                    state.channels.isNotEmpty() &&
+                    state.selectedChatId != null
+                ) {
+                    {
+                        SkipButton(enabled = !state.working, onClick = viewModel::skipChannel)
+                    }
+                } else null
             )
             BoxWithConstraints(modifier = Modifier.weight(1f)) {
                 val availableHeight = maxHeight
@@ -352,6 +388,11 @@ fun OnboardingScreen(
                                     onContinue = viewModel::confirmChannel
                                 )
 
+                                OnboardingStep.SECURITY -> SecurityStep(
+                                    snackbarHostState = snackbarHostState,
+                                    onNext = viewModel::finishSecurity
+                                )
+
                                 OnboardingStep.BACKUP_SETUP -> BackupSetupStep(
                                     state = state,
                                     onDcim = viewModel::setBackupDcim,
@@ -425,9 +466,12 @@ private fun ChannelSelectStep(
                     )
                     .selectable(
                         selected = selected,
-                        enabled = !single,
+                        enabled = !working,
                         role = Role.RadioButton,
-                        onClick = { onSelect(channel.chatId) }
+                        onClick = {
+                            onSelect(channel.chatId)
+                            onContinue()
+                        }
                     )
                     .padding(horizontal = 16.dp, vertical = 14.dp)
             ) {
@@ -478,9 +522,78 @@ private fun ChannelSelectStep(
     }
 }
 
+/** Top-right "Skip" on the drive step: opens the drive with uploads left unencrypted. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun StepHeader(step: OnboardingStep, modifier: Modifier = Modifier) {
+private fun SkipButton(enabled: Boolean, onClick: () -> Unit) {
+    FilledTonalButton(
+        onClick = onClick,
+        enabled = enabled,
+        shapes = ButtonDefaults.shapes(),
+        contentPadding = PaddingValues(start = 18.dp, end = 10.dp, top = 6.dp, bottom = 6.dp)
+    ) {
+        Text(stringResource(Res.string.onboarding_skip), style = MaterialTheme.typography.labelLarge)
+        Spacer(Modifier.width(2.dp))
+        Icon(
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = null,
+            modifier = Modifier.size(20.dp)
+        )
+    }
+}
+
+/**
+ * The Settings → Security screen, shown inside setup so the key backup can be restored (and the
+ * drive indexed with it) before anything is backed up. Everything here stays editable in Settings.
+ */
+@Composable
+private fun SecurityStep(snackbarHostState: SnackbarHostState, onNext: () -> Unit) {
+    val settingsViewModel: SettingsViewModel = koinViewModel()
+    val settingsState by settingsViewModel.uiState.collectAsStateWithLifecycle()
+    val keyBackupWorking by settingsViewModel.keyBackupWorking.collectAsStateWithLifecycle()
+    CollectSnackbarMessages(settingsViewModel.messages, snackbarHostState)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = PAGE_VERTICAL_PADDING)
+    ) {
+        Column(modifier = Modifier.padding(horizontal = PAGE_PADDING)) {
+            HeroShape(icon = Icons.Filled.Lock, iconPainter = null)
+            Spacer(Modifier.height(24.dp))
+            StepTitle(
+                title = stringResource(Res.string.onboarding_security_title),
+                description = stringResource(Res.string.onboarding_security_desc)
+            )
+        }
+        Spacer(Modifier.height(20.dp))
+        if (settingsState.loading) {
+            Box(
+                modifier = Modifier.fillMaxWidth().padding(24.dp),
+                contentAlignment = Alignment.Center
+            ) { CircularProgressIndicator() }
+        } else {
+            SecuritySection(settingsState, settingsViewModel)
+        }
+        Spacer(Modifier.height(24.dp))
+        Column(modifier = Modifier.padding(horizontal = PAGE_PADDING)) {
+            BigButton(
+                label = stringResource(Res.string.onboarding_next),
+                onClick = onNext,
+                enabled = !keyBackupWorking,
+                loading = keyBackupWorking
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun StepHeader(
+    step: OnboardingStep,
+    modifier: Modifier = Modifier,
+    action: (@Composable () -> Unit)? = null
+) {
     val capabilities = LocalPlatformCapabilities.current
     val counted = OnboardingStep.counted(
         includePermissions = capabilities.requiresPermissions,
@@ -488,17 +601,25 @@ private fun StepHeader(step: OnboardingStep, modifier: Modifier = Modifier) {
     )
     val stepNumber = step.displayNumber(counted)
     val totalSteps = counted.size
-    Column(modifier = modifier.semantics(mergeDescendants = true) {}) {
-        Surface(
-            shape = RoundedCornerShape(100),
-            color = MaterialTheme.colorScheme.secondaryContainer
+    Column(modifier = modifier) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp)
         ) {
-            Text(
-                text = stringResource(Res.string.onboarding_step_counter, stepNumber, totalSteps),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
-            )
+            Surface(
+                shape = RoundedCornerShape(100),
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                modifier = Modifier.semantics(mergeDescendants = true) {}
+            ) {
+                Text(
+                    text = stringResource(Res.string.onboarding_step_counter, stepNumber, totalSteps),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
+                )
+            }
+            Spacer(Modifier.weight(1f))
+            action?.invoke()
         }
         Spacer(Modifier.height(14.dp))
         LinearWavyProgressIndicator(
@@ -1346,12 +1467,29 @@ private fun PermissionsStep(working: Boolean, onResolved: () -> Unit) {
     var mediaGranted by remember { mutableStateOf(mediaAccess()) }
 
     var allFilesGranted by remember { mutableStateOf(permissionChecker.hasAllFilesAccess()) }
+    fun batteryAccess(): Boolean = permissionChecker.isGranted(AppPermission.UNRESTRICTED_BATTERY)
+    // Set once the battery popup is shown; coming back from it (allowed or not) moves on.
+    var batteryAsked by rememberSaveable { mutableStateOf(false) }
+
+    // Storage first, then the battery popup once, then the next step.
+    fun proceed() {
+        if (!batteryAsked && !batteryAccess()) {
+            batteryAsked = true
+            systemScreens.openBatteryOptimization()
+        } else {
+            onResolved()
+        }
+    }
+
+    val currentWorking by rememberUpdatedState(working)
+    val currentOnResolved by rememberUpdatedState(onResolved)
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 mediaGranted = mediaAccess()
                 allFilesGranted = permissionChecker.hasAllFilesAccess()
+                if (batteryAsked && !currentWorking) currentOnResolved()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -1376,7 +1514,7 @@ private fun PermissionsStep(working: Boolean, onResolved: () -> Unit) {
                 when {
                     askForMedia -> permissionRequester.request(mediaPermissions) { mediaRequested = true }
                     !allFilesGranted -> systemScreens.openAllFilesAccess()
-                    else -> onResolved()
+                    else -> proceed()
                 }
             }
         )
@@ -1389,7 +1527,7 @@ private fun PermissionsStep(working: Boolean, onResolved: () -> Unit) {
             )
             Spacer(Modifier.height(4.dp))
             OutlinedButton(
-                onClick = onResolved,
+                onClick = { proceed() },
                 shapes = ButtonDefaults.shapes(),
                 enabled = !working,
                 modifier = Modifier.fillMaxWidth()

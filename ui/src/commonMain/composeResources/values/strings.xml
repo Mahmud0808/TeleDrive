@@ -1073,4 +1073,12 @@
         <item>Rainbow</item>
         <item>Fruit salad</item>
     </string-array>
+
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_security_desc">Restore your encryption key if this drive has encrypted files, or set up encryption and app lock. You can change all of this later in Settings.</string>
+    <string name="onboarding_security_title">Security</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_skip_anyway">Skip anyway</string>
+    <string name="onboarding_skip_encrypted_message">This drive may have an encryption key backup. Without restoring it, encrypted files stay locked and the ignore list cannot be read. New uploads will not be encrypted. You can restore the key later from Settings → Security.</string>
+    <string name="onboarding_skip_encrypted_title">Skip key restore?</string>
 </resources>
