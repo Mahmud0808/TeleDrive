@@ -314,6 +314,8 @@
     <string name="files_archive">Archivio</string>
     <string name="files_back_import_appear">Qui appaiono i file di cui hai effettuato il backup o che hai importato.</string>
     <string name="files_copy">Copia in…</string>
+    <string name="files_change_icon">Cambia icona</string>
+    <string name="files_default_icon">Predefinita</string>
     <string name="files_copy_here">Copia qui</string>
     <string name="files_copy_to">Copia in</string>
     <string name="files_delete_local">Elimina copia locale</string>

@@ -525,6 +525,11 @@ class FilesViewModel(
         }
     }
 
+    fun setFolderIcon(id: String, icon: String?) {
+        clearSelection()
+        viewModelScope.launch { fileRepository.setFolderIcon(id, icon) }
+    }
+
     fun moveSelected(targetFolderId: String?) {
         val ids = selection.value.toList()
         val folderIds = folderSelection.value.toList()

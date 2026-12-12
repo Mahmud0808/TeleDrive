@@ -235,6 +235,9 @@ interface FolderDao {
     @Query("UPDATE folders SET isArchived = :archived, changedAt = :changedAt WHERE id = :id")
     suspend fun setArchived(id: String, archived: Boolean, changedAt: Long)
 
+    @Query("UPDATE folders SET icon = :icon, changedAt = :changedAt WHERE id = :id")
+    suspend fun setIcon(id: String, icon: String?, changedAt: Long)
+
     @Query(
         """UPDATE folders SET trashedAt = :trashedAt, preTrashParentId = parentId, parentId = NULL,
                   changedAt = :trashedAt

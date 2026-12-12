@@ -314,6 +314,8 @@
     <string name="files_archive">Arquivar</string>
     <string name="files_back_import_appear">Os arquivos salvos em backup ou importados aparecem aqui.</string>
     <string name="files_copy">Copiar para…</string>
+    <string name="files_change_icon">Alterar ícone</string>
+    <string name="files_default_icon">Padrão</string>
     <string name="files_copy_here">Copiar aqui</string>
     <string name="files_copy_to">Copiar para</string>
     <string name="files_delete_local">Excluir cópia local</string>

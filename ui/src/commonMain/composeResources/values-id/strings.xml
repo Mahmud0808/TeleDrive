@@ -303,6 +303,8 @@
     <string name="files_archive">Arsipkan</string>
     <string name="files_back_import_appear">File yang Anda cadangkan atau impor akan muncul di sini.</string>
     <string name="files_copy">Salin ke…</string>
+    <string name="files_change_icon">Ubah ikon</string>
+    <string name="files_default_icon">Bawaan</string>
     <string name="files_copy_here">Salin di sini</string>
     <string name="files_copy_to">Salin ke</string>
     <string name="files_delete_local">Hapus salinan lokal</string>

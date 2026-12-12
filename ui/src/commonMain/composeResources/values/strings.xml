@@ -314,6 +314,8 @@
     <string name="files_archive">Archive</string>
     <string name="files_back_import_appear">Files you back up or import appear here.</string>
     <string name="files_copy">Copy to…</string>
+    <string name="files_change_icon">Change icon</string>
+    <string name="files_default_icon">Default</string>
     <string name="files_copy_here">Copy here</string>
     <string name="files_copy_to">Copy to</string>
     <string name="files_delete_local">Delete local</string>

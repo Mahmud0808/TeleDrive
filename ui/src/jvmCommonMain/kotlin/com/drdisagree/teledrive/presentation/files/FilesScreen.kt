@@ -51,6 +51,7 @@ import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.OfflinePin
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material.icons.filled.Share
@@ -136,6 +137,7 @@ import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.FolderGridItem
+import com.drdisagree.teledrive.presentation.components.FolderIconDialog
 import com.drdisagree.teledrive.presentation.components.FolderInfoSheet
 import com.drdisagree.teledrive.presentation.components.FolderPickerDialog
 import com.drdisagree.teledrive.presentation.components.FolderRow
@@ -202,6 +204,7 @@ import com.drdisagree.teledrive.resources.files_add_files
 import com.drdisagree.teledrive.resources.files_add_folder
 import com.drdisagree.teledrive.resources.files_archive
 import com.drdisagree.teledrive.resources.files_back_import_appear
+import com.drdisagree.teledrive.resources.files_change_icon
 import com.drdisagree.teledrive.resources.files_copy
 import com.drdisagree.teledrive.resources.files_copy_here
 import com.drdisagree.teledrive.resources.files_copy_to
@@ -279,6 +282,7 @@ fun FilesScreen(
     var showAddMenu by remember { mutableStateOf(false) }
     var showMovePicker by remember { mutableStateOf(false) }
     var showCopyPicker by remember { mutableStateOf(false) }
+    var iconTarget by remember { mutableStateOf<DriveFolder?>(null) }
     var showSelectionOverflow by remember { mutableStateOf(false) }
     var confirmTrash by remember { mutableStateOf(false) }
     val uploadPicker = LocalMultiFilePicker.current
@@ -421,6 +425,17 @@ fun FilesScreen(
                         label = stringResource(Res.string.common_rename),
                         icon = Icons.Filled.DriveFileRenameOutline
                     ) { viewModel.requestRenameSelected() }
+                )
+            }
+            val soleFolder = state.folderSelection.singleOrNull()
+                ?.takeIf { state.selectionCount == 1 }
+                ?.let { id -> state.folders.firstOrNull { it.id == id } }
+            if (soleFolder != null) {
+                add(
+                    MenuAction(
+                        label = stringResource(Res.string.files_change_icon),
+                        icon = Icons.Filled.Palette
+                    ) { iconTarget = soleFolder }
                 )
             }
             if (filesOnly) {
@@ -992,6 +1007,16 @@ fun FilesScreen(
                 showMovePicker = false
                 showCopyPicker = false
             }
+        )
+    }
+    iconTarget?.let { target ->
+        FolderIconDialog(
+            current = target.icon,
+            onSave = { icon ->
+                iconTarget = null
+                viewModel.setFolderIcon(target.id, icon)
+            },
+            onDismiss = { iconTarget = null }
         )
     }
     if (showCreateFolder) {

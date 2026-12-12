@@ -342,6 +342,8 @@
     <string name="files_archive">В архив</string>
     <string name="files_back_import_appear">Файлы после импорта или бэкапа появятся здесь.</string>
     <string name="files_copy">Копировать в…</string>
+    <string name="files_change_icon">Изменить значок</string>
+    <string name="files_default_icon">По умолчанию</string>
     <string name="files_copy_here">Копировать сюда</string>
     <string name="files_copy_to">Копировать в</string>
     <string name="files_delete_local">Удалить локально</string>

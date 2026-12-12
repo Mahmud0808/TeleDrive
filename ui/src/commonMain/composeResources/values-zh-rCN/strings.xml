@@ -300,6 +300,8 @@
     <string name="files_archive">归档</string>
     <string name="files_back_import_appear">你备份或导入的文件会显示在这里。</string>
     <string name="files_copy">复制到…</string>
+    <string name="files_change_icon">更改图标</string>
+    <string name="files_default_icon">默认</string>
     <string name="files_copy_here">复制到此处</string>
     <string name="files_copy_to">复制到</string>
     <string name="files_delete_local">删除本地文件</string>

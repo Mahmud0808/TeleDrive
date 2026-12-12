@@ -26,6 +26,7 @@ data class FolderEntity(
     val isArchived: Boolean = false,
     val isFavorite: Boolean = false,
     val isAvailableOffline: Boolean = false,
+    val icon: String? = null,
     val trashedAt: Long? = null,
     val preTrashParentId: String? = null,
     val pendingPublish: Boolean = false,

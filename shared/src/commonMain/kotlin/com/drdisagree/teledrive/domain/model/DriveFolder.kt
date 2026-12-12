@@ -8,6 +8,7 @@ data class DriveFolder(
     val isArchived: Boolean,
     val isFavorite: Boolean,
     val isAvailableOffline: Boolean = false,
+    val icon: String? = null,
     val trashedAt: Long?,
     val createdAt: Long,
     val modifiedAt: Long,

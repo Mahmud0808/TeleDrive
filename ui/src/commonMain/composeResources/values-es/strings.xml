@@ -314,6 +314,8 @@
     <string name="files_archive">Archivar</string>
     <string name="files_back_import_appear">Los archivos que respaldes o importes aparecerán aquí.</string>
     <string name="files_copy">Copiar a…</string>
+    <string name="files_change_icon">Cambiar icono</string>
+    <string name="files_default_icon">Predeterminado</string>
     <string name="files_copy_here">Copiar aquí</string>
     <string name="files_copy_to">Copiar a</string>
     <string name="files_delete_local">Eliminar copia local</string>
