@@ -26,6 +26,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -51,8 +52,9 @@ fun FolderIconDialog(
 ) {
     val initial = remember(current) { FolderIcons.indicesOf(current) }
     var iconIndex by remember { mutableIntStateOf(initial?.first ?: 0) }
-    var colorIndex by remember { mutableIntStateOf(initial?.second ?: 0) }
-    val color = FolderIcons.colors[colorIndex]
+    var colorIndex by remember { mutableStateOf(initial?.second) }
+    val color = colorIndex?.let { FolderIcons.colors[it] } ?: MaterialTheme.colorScheme.primary
+    val swatches = listOf<Int?>(null) + FolderIcons.colors.indices
 
     GlassAlertDialog(
         onDismissRequest = onDismiss,
@@ -87,7 +89,9 @@ fun FolderIconDialog(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        FolderIcons.colors.forEachIndexed { index, option ->
+                        swatches.forEach { index ->
+                            val option = index?.let { FolderIcons.colors[it] }
+                                ?: MaterialTheme.colorScheme.primary
                             val selected = index == colorIndex
                             Box(
                                 contentAlignment = Alignment.Center,
@@ -114,7 +118,11 @@ fun FolderIconDialog(
                                     Icon(
                                         Icons.Filled.Check,
                                         contentDescription = null,
-                                        tint = Color.White,
+                                        tint = if (index == null) {
+                                            MaterialTheme.colorScheme.onPrimary
+                                        } else {
+                                            Color.White
+                                        },
                                         modifier = Modifier.size((SWATCH_SIZE / 2).dp)
                                     )
                                 }

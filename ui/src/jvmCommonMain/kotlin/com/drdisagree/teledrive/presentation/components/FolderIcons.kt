@@ -54,17 +54,23 @@ object FolderIcons {
         Color(0xFF546E7A)
     )
 
-    fun keyOf(iconIndex: Int, colorIndex: Int): String = "${icons[iconIndex].first}:$colorIndex"
+    fun keyOf(iconIndex: Int, colorIndex: Int?): String? = when {
+        iconIndex == 0 && colorIndex == null -> null
+        colorIndex == null -> icons[iconIndex].first
+        else -> "${icons[iconIndex].first}$SEPARATOR$colorIndex"
+    }
 
-    fun indicesOf(key: String?): Pair<Int, Int>? {
-        val (name, color) = key?.split(SEPARATOR)?.takeIf { it.size == 2 } ?: return null
-        val iconIndex = icons.indexOfFirst { it.first == name }.takeIf { it >= 0 } ?: return null
-        val colorIndex = color.toIntOrNull()?.takeIf { it in colors.indices } ?: return null
+    fun indicesOf(key: String?): Pair<Int, Int?>? {
+        val parts = key?.split(SEPARATOR) ?: return null
+        val iconIndex = icons.indexOfFirst { it.first == parts[0] }.takeIf { it >= 0 } ?: return null
+        val colorIndex = parts.getOrNull(1)?.toIntOrNull()?.takeIf { it in colors.indices }
         return iconIndex to colorIndex
     }
 
     fun styleOf(key: String?): FolderIconStyle? =
-        indicesOf(key)?.let { (icon, color) -> FolderIconStyle(icons[icon].second, colors[color]) }
+        indicesOf(key)?.let { (icon, color) ->
+            FolderIconStyle(icons[icon].second, color?.let { colors[it] })
+        }
 
     private const val SEPARATOR = ":"
 }
