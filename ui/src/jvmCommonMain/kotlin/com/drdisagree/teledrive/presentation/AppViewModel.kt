@@ -140,10 +140,10 @@ class AppViewModel(
             .launchIn(viewModelScope)
     }
 
-    /** Folders live with the active drive, so the check has to ask the channel. */
+    /** Folders live with each drive, so the check has to ask every channel. */
     private suspend fun catchUpBackup() {
-        val chatId = settingsRepository.preferences.first().storageChatId ?: return
-        if (channelRepository.activeBackupFolders(chatId).isEmpty()) return
+        val channels = channelRepository.observeChannels().first()
+        if (channels.all { it.activeBackupFolders.isEmpty() }) return
         backupRepository.startBackup(BackupTrigger.SCHEDULED)
     }
 

@@ -52,7 +52,7 @@ transfers and the entire UI layer, and all of them browse the same drive.
 - **File management**: folders, favorites, hidden and archived items, trash and bulk actions
 - **Streaming**: video and audio play straight from Telegram with seeking, encrypted files included
 - **Previews**: images, text and ZIP contents open inline, and PDFs too on Android
-- **Multiple drives**: separate channels for personal, work or photos on one account
+- **Multiple drives**: separate channels for personal, work or photos on one account, each backing up its own folders
 - **Sharing**: files arrive from the Android share sheet, and identical bytes are never uploaded twice
 - **Transfers**: parallel queue with pause and resume that survives reboots
 - **Recovery**: reinstall, sign in, enter your passphrase, and the whole drive is back

@@ -79,14 +79,8 @@ class DesktopMaintenanceScheduler(
         }
     }
 
-    private fun backupFolders(): Flow<Set<String>> = settingsRepository.preferences
-        .map { it.storageChatId }
-        .distinctUntilChanged()
-        .flatMapLatest { chatId ->
-            channelRepository.observeChannels().map { channels ->
-                channels.firstOrNull { it.chatId == chatId }?.activeBackupFolders.orEmpty()
-            }
-        }
+    private fun backupFolders(): Flow<Set<String>> = channelRepository.observeChannels()
+        .map { channels -> channels.flatMapTo(HashSet()) { it.activeBackupFolders } }
         .distinctUntilChanged()
 
     private suspend fun backUp(trigger: BackupTrigger) {

@@ -15,6 +15,7 @@ import com.drdisagree.teledrive.data.local.entity.BackupRecordEntity
 import com.drdisagree.teledrive.domain.model.BackupSessionStatus
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.BackupTrigger
+import com.drdisagree.teledrive.domain.model.DriveChannel
 import com.drdisagree.teledrive.domain.model.Exclusion
 import com.drdisagree.teledrive.domain.model.ExclusionType
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
@@ -28,6 +29,7 @@ import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -63,6 +65,20 @@ class BackupScanTest {
         val names = database.folderDao().allFolders(TEST_CHAT).map { it.name }
         assertTrue(names.any { it.endsWith("Images") })
         assertTrue(names.none { "Private" in it })
+    }
+
+    @Test
+    fun `a scan backs up the folders of drives that are not selected`() = runBlocking {
+        val photos = File(root, "DCIM/Camera").apply { mkdirs() }
+        val photo = File(photos, "p.jpg").apply { writeText("p") }
+        File(media, "a.jpg").writeText("a")
+
+        backups(exclude = null, otherFolders = mapOf(OTHER_CHAT to photos))
+            .startBackup(BackupTrigger.MANUAL)
+
+        assertNotNull(database.fileDao().byLocalPath(photo.absolutePath, OTHER_CHAT))
+        assertNull(database.fileDao().byLocalPath(photo.absolutePath, TEST_CHAT))
+        assertNotNull(database.fileDao().byLocalPath(File(media, "a.jpg").absolutePath, TEST_CHAT))
     }
 
     @Test
@@ -205,7 +221,8 @@ class BackupScanTest {
     private fun backups(
         exclude: String?,
         capturedAt: Long? = null,
-        replacing: Boolean = false
+        replacing: Boolean = false,
+        otherFolders: Map<Long, File> = emptyMap()
     ) = BackupRepositoryImpl(
         backupDao = database.backupDao(),
         fileDao = database.fileDao(),
@@ -240,9 +257,10 @@ class BackupScanTest {
             }
         },
         channelRepository = object : ChannelRepository by unused() {
-            override suspend fun activeBackupFolders(chatId: Long) = setOf(media.absolutePath)
-            override suspend fun replacingBackupFolders(chatId: Long) =
-                if (replacing) setOf(media.absolutePath) else emptySet()
+            override fun observeChannels() = flowOf(
+                listOf(channel(TEST_CHAT, media, replacing)) +
+                        otherFolders.map { (chatId, folder) -> channel(chatId, folder, false) }
+            )
         },
         storagePaths = paths,
         dispatchers = object : DispatcherProvider {
@@ -251,4 +269,22 @@ class BackupScanTest {
             override val default = Dispatchers.Default
         }
     )
+
+    private fun channel(chatId: Long, folder: File, replacing: Boolean) = DriveChannel(
+        chatId = chatId,
+        title = "Drive $chatId",
+        fileCount = 0,
+        remoteFileCount = 0,
+        storedBytes = 0,
+        backupFolders = setOf(folder.absolutePath),
+        replacingBackupFolders = if (replacing) setOf(folder.absolutePath) else emptySet(),
+        photoPath = null,
+        isActive = chatId == TEST_CHAT,
+        isIndexed = true,
+        lastOpenedAt = 0
+    )
+
+    private companion object {
+        const val OTHER_CHAT = 88L
+    }
 }
