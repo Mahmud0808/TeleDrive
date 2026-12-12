@@ -34,8 +34,8 @@ data class DuplicatesUiState(
     val selectionCount: Int get() = selection.size
 
     /** Copies "Clean all" would move to Trash: every file except each group's keeper. */
-    val extraCopies: Int get() = groups.sumOf { it.count - 1 }
-    val reclaimableBytes: Long get() = groups.sumOf { it.wastedBytes }
+    val extraCopies: Int get() = groups.filter { it.isContentMatch }.sumOf { it.count - 1 }
+    val reclaimableBytes: Long get() = groups.filter { it.isContentMatch }.sumOf { it.wastedBytes }
 }
 
 /** A snackbar line, with the ids an Undo would bring back. */
@@ -107,7 +107,7 @@ class DuplicateViewModel(
     /** Selects every copy except the suggested keeper of each group. */
     fun selectExtraCopies() {
         selection.update {
-            uiState.value.groups.flatMap { group ->
+            uiState.value.groups.filter { it.isContentMatch }.flatMap { group ->
                 val keep = group.suggestedKeeper().id
                 group.files.filter { it.id != keep }.map { it.id }
             }.toSet()
@@ -135,7 +135,7 @@ class DuplicateViewModel(
 
     /** One tap cleanup: keeps the suggested copy of every group and removes the rest. */
     fun cleanAll() {
-        val ids = uiState.value.groups.flatMap { group ->
+        val ids = uiState.value.groups.filter { it.isContentMatch }.flatMap { group ->
             val keep = group.suggestedKeeper().id
             group.files.filter { it.id != keep }.map { it.id }
         }.toSet()
@@ -177,7 +177,7 @@ class DuplicateViewModel(
                 _messages.tryEmit(
                     DuplicateMessage(
                         text = "${removedIds.size} moved to Trash · " +
-                                "${Formatters.bytes(freed)} freed · won't upload again",
+                                "${Formatters.bytes(freed)} moved · check Trash to restore",
                         undoIds = removedIds
                     )
                 )

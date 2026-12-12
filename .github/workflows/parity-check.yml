@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: apk-parity-${{ github.ref }}
+  group: apk-parity-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:

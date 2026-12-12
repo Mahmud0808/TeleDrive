@@ -11,5 +11,6 @@ data class DuplicateGroup(
     val files: List<DriveFile>,
     val wastedBytes: Long
 ) {
+    val isContentMatch: Boolean get() = key.startsWith("hash:")
     val count: Int get() = files.size
 }

@@ -106,10 +106,11 @@ fun DuplicatesScreen(
     if (confirmCleanAll) {
         ConfirmDialog(
             title = "Clean up all duplicates?",
-            message = "Keeps one copy of every file and moves ${state.extraCopies} extra " +
+            message = "Keeps one copy of each content-hash match and moves ${state.extraCopies} extra " +
                     "copies (${Formatters.bytes(state.reclaimableBytes)}) to Trash. The removed " +
                     "copies are marked as ignored first, so a later storage scan will not " +
-                    "upload them again. Files on your phone storage are not touched.",
+                    "upload them again. Name-and-size matches are not cleaned automatically; " +
+                    "they may contain different content. Files on your phone storage are not touched.",
             confirmLabel = "Clean all",
             destructive = true,
             onConfirm = {
@@ -266,7 +267,7 @@ fun DuplicatesScreen(
                         item(key = "header-${group.key}") {
                             GroupHeader(
                                 group = group,
-                                showAction = !selectionMode && !state.working,
+                                showAction = !selectionMode && !state.working && group.isContentMatch,
                                 onKeepSuggested = { viewModel.keepOnly(group.key, keeper.id) },
                                 modifier = Modifier.animateItem()
                             )
@@ -285,7 +286,7 @@ fun DuplicatesScreen(
                                     CopyActions(
                                         file = file,
                                         suggested = file.id == keeper.id,
-                                        showActions = !selectionMode && !state.working,
+                                        showActions = !selectionMode && !state.working && group.isContentMatch,
                                         onKeep = { viewModel.keepOnly(group.key, file.id) },
                                         onDelete = { viewModel.trashOne(file.id) }
                                     )
@@ -333,7 +334,7 @@ private fun CleanupSummaryCard(
             Spacer(Modifier.height(2.dp))
             Text(
                 text = "$extraCopies extra copies · ${Formatters.bytes(reclaimableBytes)} " +
-                        "can be freed. One copy of each file is always kept.",
+                        "in content-matched groups can be moved to Trash. Name-and-size matches need review.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSecondaryContainer
             )
@@ -380,8 +381,11 @@ private fun GroupHeader(
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = group.count.toString() + " copies · " +
-                        Formatters.bytes(group.wastedBytes) + " wasted",
+                text = if (group.isContentMatch) {
+                    "${group.count} content matches · ${Formatters.bytes(group.wastedBytes)} extra"
+                } else {
+                    "${group.count} name-and-size matches · content may differ"
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
