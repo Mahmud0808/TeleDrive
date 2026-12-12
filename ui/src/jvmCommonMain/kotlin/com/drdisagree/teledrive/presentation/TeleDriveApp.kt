@@ -659,8 +659,18 @@ internal fun navigateTopLevel(
     while (navController.previousBackStackEntry?.destination?.hasRoute(Route.Home::class) == false) {
         if (!navController.popBackStack()) break
     }
+
+    val leavingTab = TopLevelDestination.entries.any {
+        navController.currentDestination?.hasRoute(it.route::class) == true
+    }
+
+    if (destination == TopLevelDestination.HOME) {
+        navController.popBackStack(Route.Home, inclusive = false, saveState = leavingTab)
+        return
+    }
+
     navController.navigate(destination.route) {
-        popUpTo(Route.Home) { saveState = true }
+        popUpTo(Route.Home) { saveState = leavingTab }
         launchSingleTop = true
         restoreState = true
     }
