@@ -147,6 +147,7 @@ import com.drdisagree.teledrive.presentation.components.RefreshableContent
 import com.drdisagree.teledrive.presentation.components.RenameDialog
 import com.drdisagree.teledrive.presentation.components.SortMenu
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
+import com.drdisagree.teledrive.presentation.components.glass.rememberScaffoldBackdrop
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
@@ -552,6 +553,7 @@ fun FilesScreen(
     val density = LocalDensity.current
     var snackbarHeight by remember { mutableStateOf(0.dp) }
     val fabLift by animateDpAsState(targetValue = snackbarHeight, label = "fabLift")
+    val scaffoldBackdrop = rememberScaffoldBackdrop()
 
     FileDropArea(onDropped = { references -> viewModel.importAndUpload(references) }) {
         Box(
@@ -573,6 +575,7 @@ fun FilesScreen(
                 onDismiss = { backgroundMenuAt = null }
             )
             GlassScaffold(
+                backdrop = scaffoldBackdrop,
                 snackbarHost = {},
                 topBar = {
                     Column {
@@ -856,7 +859,8 @@ fun FilesScreen(
                     hostState = snackbarHostState,
                     modifier = Modifier.onSizeChanged { size ->
                         snackbarHeight = with(density) { size.height.toDp() }
-                    }
+                    },
+                    backdrop = scaffoldBackdrop
                 )
             }
         }

@@ -91,6 +91,7 @@ import com.drdisagree.teledrive.presentation.applock.LockScreen
 import com.drdisagree.teledrive.presentation.components.LocalCompactLayout
 import com.drdisagree.teledrive.presentation.components.glass.GlassBackdrop
 import com.drdisagree.teledrive.presentation.components.glass.GlassStyles
+import com.drdisagree.teledrive.presentation.components.glass.GlassSnackbarHost
 import com.drdisagree.teledrive.presentation.components.glass.LocalGlassDialogBackdrop
 import com.drdisagree.teledrive.presentation.components.glass.LocalLiquidGlass
 import com.drdisagree.teledrive.presentation.components.glass.liquidGlass
@@ -121,7 +122,6 @@ import com.drdisagree.teledrive.presentation.common.UserNotices
 import org.koin.compose.koinInject
 import androidx.compose.ui.unit.Dp
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarHost
 import com.drdisagree.teledrive.presentation.common.platformConfiguration
 import com.drdisagree.teledrive.presentation.navigation.isReadyForNavigation
 
@@ -393,9 +393,10 @@ private fun MainScaffold(
                                         .only(WindowInsetsSides.Start)
                                 )
                             } else {
-                                Modifier.glassSource(navBackdrop)
+                                Modifier
                             }
-                        ),
+                        )
+                        .glassSource(navBackdrop),
                     verticalTabMotion = useRail
                 )
             }
@@ -431,6 +432,7 @@ private fun MainScaffold(
             }
             NoticeHost(
                 bottomInset = if (!useRail && isTopLevel) BottomBarHeight else 0.dp,
+                backdrop = navBackdrop,
                 modifier = Modifier.align(Alignment.BottomCenter)
             )
         }
@@ -438,16 +440,22 @@ private fun MainScaffold(
 }
 
 @Composable
-private fun NoticeHost(bottomInset: Dp, modifier: Modifier = Modifier) {
+private fun NoticeHost(
+    bottomInset: Dp,
+    backdrop: GlassBackdrop?,
+    modifier: Modifier = Modifier
+) {
     val notices = koinInject<UserNotices>()
     val hostState = remember { SnackbarHostState() }
     CollectSnackbarMessages(notices.messages, hostState)
     val inset by animateDpAsState(targetValue = bottomInset, label = "noticeInset")
-    SnackbarHost(
+
+    GlassSnackbarHost(
         hostState = hostState,
         modifier = modifier
             .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(bottom = inset)
+            .padding(bottom = inset),
+        backdrop = backdrop
     )
 }
 

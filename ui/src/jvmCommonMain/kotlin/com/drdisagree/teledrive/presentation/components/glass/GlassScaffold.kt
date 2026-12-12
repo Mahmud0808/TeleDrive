@@ -25,9 +25,9 @@ fun GlassScaffold(
     containerColor: Color = MaterialTheme.colorScheme.background,
     contentColor: Color = contentColorFor(containerColor),
     contentWindowInsets: WindowInsets = ScaffoldDefaults.contentWindowInsets,
+    backdrop: GlassBackdrop? = rememberScaffoldBackdrop(),
     content: @Composable (PaddingValues) -> Unit
 ) {
-    val backdrop = if (LocalLiquidGlass.current) rememberGlassBackdrop() else null
     CompositionLocalProvider(LocalGlassMenuBackdrop provides backdrop) {
         GlassScaffoldContent(
             backdrop = backdrop,
@@ -81,3 +81,7 @@ private fun GlassScaffoldContent(
         Box(Modifier.fillMaxSize().glassSource(backdrop)) { content(padding) }
     }
 }
+
+@Composable
+fun rememberScaffoldBackdrop(): GlassBackdrop? =
+    if (LocalLiquidGlass.current) rememberGlassBackdrop() else null
