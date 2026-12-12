@@ -62,6 +62,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
@@ -532,10 +533,12 @@ private fun NavigationBarContainer(backdrop: GlassBackdrop?, content: @Composabl
         return
     }
     Box(
-        modifier = placement.liquidGlass(
-            backdrop,
-            GlassStyles.bar(BAR_CORNER, MaterialTheme.colorScheme.surfaceContainerHighest)
-        )
+        modifier = placement
+            .liquidGlass(
+                backdrop,
+                GlassStyles.bar(BAR_CORNER, MaterialTheme.colorScheme.surfaceContainerHighest)
+            )
+            .pointerInput(Unit) {}
     ) {
         CompositionLocalProvider(
             LocalContentColor provides MaterialTheme.colorScheme.onSurface,
