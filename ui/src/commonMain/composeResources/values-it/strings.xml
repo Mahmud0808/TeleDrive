@@ -86,8 +86,10 @@
     <string name="common_backup_queued">In coda</string>
     <string name="common_backup_uploading">Caricamento in corso</string>
     <string name="common_cancel">Annulla</string>
+    <string name="common_category_apps">App</string>
     <string name="common_category_archives">Archivi</string>
     <string name="common_category_audio">Audio</string>
+    <string name="common_category_books">Libri</string>
     <string name="common_category_documents">Documenti</string>
     <string name="common_category_other">Altro</string>
     <string name="common_category_photos">Foto</string>

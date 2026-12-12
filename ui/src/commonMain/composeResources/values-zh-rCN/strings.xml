@@ -72,8 +72,10 @@
     <string name="common_backup_queued">已排队</string>
     <string name="common_backup_uploading">正在上传</string>
     <string name="common_cancel">取消</string>
+    <string name="common_category_apps">应用</string>
     <string name="common_category_archives">压缩包</string>
     <string name="common_category_audio">音频</string>
+    <string name="common_category_books">图书</string>
     <string name="common_category_documents">文档</string>
     <string name="common_category_other">其他</string>
     <string name="common_category_photos">照片</string>

@@ -6,6 +6,26 @@ import androidx.sqlite.execSQL
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.domain.model.FileCategory
 
+val MIGRATION_23_24 = object : Migration(23, 24) {
+    override fun migrate(connection: SQLiteConnection) {
+        val changes = mutableListOf<Pair<String, String>>()
+        connection.prepare("SELECT `id`, `name`, `mimeType`, `category` FROM `files`").use { rows ->
+            while (rows.step()) {
+                val category = FileCategory.fromMimeType(rows.getText(2), rows.getText(1)).name
+                if (category != rows.getText(3)) changes += rows.getText(0) to category
+            }
+        }
+        connection.prepare("UPDATE `files` SET `category` = ? WHERE `id` = ?").use { update ->
+            changes.forEach { (id, category) ->
+                update.bindText(1, category)
+                update.bindText(2, id)
+                update.step()
+                update.reset()
+            }
+        }
+    }
+}
+
 val MIGRATION_22_23 = object : Migration(22, 23) {
     override fun migrate(connection: SQLiteConnection) {
         connection.execSQL("ALTER TABLE `folders` ADD COLUMN `icon` TEXT")

@@ -311,6 +311,7 @@ class FileRepositoryImpl(
         if (unique == file.name) return AppResult.Success(Unit)
         val now = System.currentTimeMillis()
         fileDao.rename(id, unique, now)
+        fileDao.setCategory(id, FileCategory.fromMimeType(file.mimeType, unique))
 
         file.localPath?.let { path ->
             val localFile = File(path)
@@ -592,7 +593,7 @@ class FileRepositoryImpl(
             name = name,
             sizeBytes = source.length(),
             mimeType = mime,
-            category = FileCategory.fromMimeType(mime),
+            category = FileCategory.fromMimeType(mime, name),
             localPath = source.absolutePath,
             contentHash = null,
             messageId = null,

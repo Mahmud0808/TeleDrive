@@ -114,8 +114,10 @@
     <string name="common_backup_queued">В очереди</string>
     <string name="common_backup_uploading">Загрузка</string>
     <string name="common_cancel">Отмена</string>
+    <string name="common_category_apps">Приложения</string>
     <string name="common_category_archives">Архивы</string>
     <string name="common_category_audio">Аудио</string>
+    <string name="common_category_books">Книги</string>
     <string name="common_category_documents">Документы</string>
     <string name="common_category_other">Прочее</string>
     <string name="common_category_photos">Фотографии</string>

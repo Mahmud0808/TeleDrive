@@ -5,6 +5,7 @@ import androidx.compose.material.icons.automirrored.outlined.Article
 import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Android
+import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.AudioFile
 import androidx.compose.material.icons.outlined.Code
@@ -24,19 +25,22 @@ fun iconFor(category: FileCategory): ImageVector = when (category) {
     FileCategory.VIDEO -> Icons.Outlined.VideoFile
     FileCategory.AUDIO -> Icons.Outlined.AudioFile
     FileCategory.DOCUMENT -> Icons.Outlined.Description
+    FileCategory.BOOK -> Icons.AutoMirrored.Outlined.MenuBook
     FileCategory.ARCHIVE -> Icons.Outlined.Archive
+    FileCategory.APP -> Icons.Outlined.Apps
     FileCategory.OTHER -> Icons.AutoMirrored.Outlined.InsertDriveFile
 }
 
 fun iconFor(
     fileName: String,
     mimeType: String = MimeTypes.fromFileName(fileName),
-    category: FileCategory = FileCategory.fromMimeType(mimeType)
+    category: FileCategory = FileCategory.fromMimeType(mimeType, fileName)
 ): ImageVector {
     val extension = fileName.substringAfterLast('.', "").lowercase()
     return when {
         MimeTypes.isPdf(mimeType) || extension == "pdf" -> Icons.Outlined.PictureAsPdf
-        MimeTypes.isApk(mimeType, fileName) -> Icons.Outlined.Android
+        MimeTypes.isApk(mimeType, fileName) || extension in androidPackageExtensions ->
+            Icons.Outlined.Android
         else -> when (DocumentFormat.of(fileName)) {
             DocumentFormat.XLSX, DocumentFormat.ODS, DocumentFormat.CSV, DocumentFormat.TSV ->
                 Icons.Outlined.TableChart
@@ -52,6 +56,8 @@ fun iconFor(
         }
     }
 }
+
+private val androidPackageExtensions = setOf("aab", "apks", "apkm", "xapk", "obb")
 
 private val codeExtensions = setOf(
     "json", "jsonc", "xml", "yaml", "yml", "toml", "ini", "html", "htm", "css", "scss", "less",

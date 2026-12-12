@@ -532,7 +532,7 @@ class SyncRepositoryImpl(
             name = name,
             sizeBytes = manifest?.sizeBytes ?: document.sizeBytes,
             mimeType = mime,
-            category = FileCategory.fromMimeType(mime),
+            category = FileCategory.fromMimeType(mime, name),
             localPath = existing?.localPath?.takeIf { staleNote == null },
             contentHash = manifest?.contentHash ?: existing?.contentHash,
             chatId = document.chatId,

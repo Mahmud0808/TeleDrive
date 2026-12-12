@@ -75,8 +75,10 @@
     <string name="common_backup_queued">Dalam antrean</string>
     <string name="common_backup_uploading">Mengunggah</string>
     <string name="common_cancel">Batal</string>
+    <string name="common_category_apps">Aplikasi</string>
     <string name="common_category_archives">Arsip</string>
     <string name="common_category_audio">Audio</string>
+    <string name="common_category_books">Buku</string>
     <string name="common_category_documents">Dokumen</string>
     <string name="common_category_other">Lainnya</string>
     <string name="common_category_photos">Foto</string>

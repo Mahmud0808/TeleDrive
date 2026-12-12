@@ -337,7 +337,7 @@ class BackupRepositoryImpl(
             name = fileDao.freeNameIn(folderId, source.name),
             sizeBytes = source.length(),
             mimeType = mime,
-            category = FileCategory.fromMimeType(mime),
+            category = FileCategory.fromMimeType(mime, source.name),
             localPath = source.absolutePath,
             contentHash = null,
             messageId = null,

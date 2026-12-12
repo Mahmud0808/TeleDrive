@@ -16,6 +16,7 @@ import com.drdisagree.teledrive.data.local.entity.GalleryRowEntity
 import com.drdisagree.teledrive.data.local.entity.HomeAggregates
 import com.drdisagree.teledrive.data.local.entity.LocalCopyRef
 import com.drdisagree.teledrive.domain.model.BackupState
+import com.drdisagree.teledrive.domain.model.FileCategory
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -198,6 +199,9 @@ interface FileDao {
 
     @Query("UPDATE files SET name = :name, modifiedAt = :modifiedAt WHERE id = :id")
     suspend fun rename(id: String, name: String, modifiedAt: Long)
+
+    @Query("UPDATE files SET category = :category WHERE id = :id")
+    suspend fun setCategory(id: String, category: FileCategory)
 
     @Query("UPDATE files SET folderId = :folderId, modifiedAt = :modifiedAt WHERE id IN (:ids)")
     suspend fun move(ids: List<String>, folderId: String?, modifiedAt: Long)

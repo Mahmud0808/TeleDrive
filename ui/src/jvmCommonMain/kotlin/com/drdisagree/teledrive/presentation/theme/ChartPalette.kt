@@ -12,5 +12,7 @@ object ChartPalette {
     val Teal = Color(0xFF00BFA6)
     val Amber = Color(0xFFF4A62A)
     val Rose = Color(0xFFF2617A)
+    val Green = Color(0xFF7CB342)
+    val Brown = Color(0xFFB07A52)
     val Slate = Color(0xFF8A93A6)
 }

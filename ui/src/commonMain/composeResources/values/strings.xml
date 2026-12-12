@@ -86,8 +86,10 @@
     <string name="common_backup_queued">Queued</string>
     <string name="common_backup_uploading">Uploading</string>
     <string name="common_cancel">Cancel</string>
+    <string name="common_category_apps">Apps</string>
     <string name="common_category_archives">Archives</string>
     <string name="common_category_audio">Audio</string>
+    <string name="common_category_books">Books</string>
     <string name="common_category_documents">Documents</string>
     <string name="common_category_other">Other</string>
     <string name="common_category_photos">Photos</string>

@@ -86,8 +86,10 @@
     <string name="common_backup_queued">Na fila</string>
     <string name="common_backup_uploading">Enviando</string>
     <string name="common_cancel">Cancelar</string>
+    <string name="common_category_apps">Apps</string>
     <string name="common_category_archives">Arquivos compactados</string>
     <string name="common_category_audio">Áudio</string>
+    <string name="common_category_books">Livros</string>
     <string name="common_category_documents">Documentos</string>
     <string name="common_category_other">Outro</string>
     <string name="common_category_photos">Fotos</string>
