@@ -16,6 +16,7 @@ import com.drdisagree.teledrive.data.local.entity.TransferEntity
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
+import com.drdisagree.teledrive.presentation.common.Formatters
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -129,11 +130,13 @@ class TransferQueueWorker(
         val doneBytes = finished.sumOf { it.sizeBytes } +
                 running.sumOf { it.transferredBytes.coerceAtMost(it.sizeBytes) }
         val percent = if (totalBytes > 0) (doneBytes * 100 / totalBytes).toInt() else 0
+        val speed = running.sumOf { it.speedBytesPerSecond }
+        val subText = if (speed > 0) "$percent% · ${Formatters.speed(speed)}" else "$percent%"
 
         return baseNotification()
             .setContentTitle(title)
             .setContentText(text)
-            .setSubText("$percent%")
+            .setSubText(subText)
             .setProgress(100, percent, false)
             .build()
     }
