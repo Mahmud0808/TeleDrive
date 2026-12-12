@@ -25,6 +25,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -61,6 +62,7 @@ import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.collection_empty_title
 import com.drdisagree.teledrive.resources.collection_offline_download_missing
 import com.drdisagree.teledrive.resources.collection_remove_from
+import com.drdisagree.teledrive.resources.collection_unhide
 import com.drdisagree.teledrive.resources.common_back
 import com.drdisagree.teledrive.resources.common_clear_selection
 import com.drdisagree.teledrive.resources.common_confirm_trash_count_title
@@ -183,14 +185,20 @@ fun CollectionScreen(
                                             }
                                         )
                                     }
-                                    IconButton(onClick = viewModel::removeFromCollection) {
-                                        Icon(
-                                            Icons.Filled.RemoveCircleOutline,
-                                            contentDescription = stringResource(
-                                                Res.string.collection_remove_from,
-                                                stringResource(viewModel.type.titleRes)
+                                    if (viewModel.type == CollectionType.HIDDEN) {
+                                        TextButton(onClick = viewModel::removeFromCollection) {
+                                            Text(stringResource(Res.string.collection_unhide))
+                                        }
+                                    } else {
+                                        IconButton(onClick = viewModel::removeFromCollection) {
+                                            Icon(
+                                                Icons.Filled.RemoveCircleOutline,
+                                                contentDescription = stringResource(
+                                                    Res.string.collection_remove_from,
+                                                    stringResource(viewModel.type.titleRes)
+                                                )
                                             )
-                                        )
+                                        }
                                     }
                                     IconButton(onClick = { confirmTrash = true }) {
                                         Icon(

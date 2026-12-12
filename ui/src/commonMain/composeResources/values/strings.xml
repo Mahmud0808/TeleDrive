@@ -49,6 +49,7 @@
         <item quantity="one">%1$d encrypted file</item>
         <item quantity="other">%1$d encrypted files</item>
     </plurals>
+    <string name="collection_unhide">Unhide</string>
     <string name="home_encrypted_title">Encrypted files found</string>
     <string name="home_encrypted_open_settings">Open settings</string>
     <string name="home_encrypted_later">Later</string>
