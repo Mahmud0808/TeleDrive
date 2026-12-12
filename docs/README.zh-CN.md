@@ -179,11 +179,13 @@ Kotlin Multiplatform，采用 Clean Architecture 和 MVVM。依赖规则是 `pre
 shared/               # KMP: storage engine, crypto, sync, transfers
 ├── commonMain/           # core, data, domain
 ├── jvmCommonMain/        # JVM pieces both apps use
-├── androidMain/          # Android logging, MIME types and APK icons
-└── desktopMain/          # tdlight client
+├── androidMain/          # Android logging, MIME types, delete consent, APK icons
+└── desktopMain/          # tdlight client and desktop counterparts
 ui/                   # KMP: every screen, theme and string resource
 ├── commonMain/           # compose resources
-└── jvmCommonMain/        # the entire presentation layer
+├── jvmCommonMain/        # screens, view models, components
+├── androidMain/          # Android scrollbars, glass, theme colors, insets
+└── desktopMain/          # desktop scrollbars, glass, theme colors, file drop
 android/              # Android shell: Keystore, MediaStore, workers, media3 player
 desktop/              # Desktop shell: window, tray, ciphers, schedulers, packaging
 ```
