@@ -4,7 +4,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import androidx.navigation.NavHostController
@@ -32,6 +31,7 @@ import com.drdisagree.teledrive.presentation.settings.SettingsSectionScreen
 import com.drdisagree.teledrive.presentation.settings.SettingsSectionType
 import com.drdisagree.teledrive.presentation.transfers.TransfersScreen
 import com.drdisagree.teledrive.presentation.trash.TrashScreen
+import com.drdisagree.teledrive.presentation.navigation.components.UnderBottomBar
 
 @Composable
 fun AppNavHost(
@@ -279,12 +279,3 @@ private fun tabEnterFor(vertical: Boolean, forward: Boolean) =
 private fun tabExitFor(vertical: Boolean, forward: Boolean) =
     if (vertical) NavigationTransitions.tabExitVertical(forward)
     else NavigationTransitions.tabExit(forward)
-
-/** Read per screen, so an outgoing screen's padding stays steady while it animates away. */
-@Composable
-private fun UnderBottomBar(content: @Composable () -> Unit) {
-    CompositionLocalProvider(
-        LocalBottomBarInset provides LocalBottomBarHeight.current,
-        content = content
-    )
-}
