@@ -49,6 +49,7 @@
         <item quantity="one">%1$d arquivo criptografado</item>
         <item quantity="other">%1$d arquivos criptografados</item>
     </plurals>
+    <string name="collection_unhide">Reexibir</string>
     <string name="home_encrypted_title">Arquivos criptografados encontrados</string>
     <string name="home_encrypted_open_settings">Abrir configurações</string>
     <string name="home_encrypted_later">Depois</string>
