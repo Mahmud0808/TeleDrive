@@ -1,0 +1,30 @@
+name: APK parity checks
+
+on:
+  push:
+    branches:
+      - 'arena/507cc4f1-teledrive'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk-parity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Run Android and shared tests
+        run: ./gradlew :android:testDebugUnitTest :shared:desktopTest :ui:desktopTest
