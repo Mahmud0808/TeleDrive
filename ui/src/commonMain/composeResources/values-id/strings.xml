@@ -389,6 +389,7 @@
     <string name="info_modified">Dimodifikasi</string>
     <string name="info_no">Tidak</string>
     <string name="info_path">Jalur (Path)</string>
+    <string name="info_folder">Folder</string>
     <string name="info_resolution">Resolusi</string>
     <string name="info_sha256">SHA-256</string>
     <string name="info_size">Ukuran</string>

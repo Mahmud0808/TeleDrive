@@ -400,6 +400,7 @@
     <string name="info_modified">Modificado</string>
     <string name="info_no">No</string>
     <string name="info_path">Ruta</string>
+    <string name="info_folder">Carpeta</string>
     <string name="info_resolution">Resolución</string>
     <string name="info_sha256">SHA-256</string>
     <string name="info_size">Tamaño</string>

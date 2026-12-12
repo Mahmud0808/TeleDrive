@@ -400,6 +400,7 @@
     <string name="info_modified">Modificado</string>
     <string name="info_no">Não</string>
     <string name="info_path">Caminho</string>
+    <string name="info_folder">Pasta</string>
     <string name="info_resolution">Resolução</string>
     <string name="info_sha256">SHA-256</string>
     <string name="info_size">Tamanho</string>

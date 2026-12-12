@@ -18,4 +18,6 @@ data class SearchUiState(
     val capabilities: SelectionCapabilities get() = SelectionCapabilities.of(selectedFiles)
     val allSelectedAvailableOffline: Boolean get() = selectionMode && !capabilities.anyNotAvailableOffline
     val soleFolderId: String? get() = selectedFiles.singleOrNull()?.folderId
+    val allSelectedFavorite: Boolean get() = selectionMode && selectedFiles.all { it.isFavorite }
+    val allSelectedArchived: Boolean get() = selectionMode && selectedFiles.all { it.isArchived }
 }

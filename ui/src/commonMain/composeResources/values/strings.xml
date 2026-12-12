@@ -400,6 +400,7 @@
     <string name="info_modified">Modified</string>
     <string name="info_no">No</string>
     <string name="info_path">Path</string>
+    <string name="info_folder">Folder</string>
     <string name="info_resolution">Resolution</string>
     <string name="info_sha256">SHA-256</string>
     <string name="info_size">Size</string>

@@ -28,6 +28,7 @@ import com.drdisagree.teledrive.resources.info_created
 import com.drdisagree.teledrive.resources.info_duration
 import com.drdisagree.teledrive.resources.info_encrypted
 import com.drdisagree.teledrive.resources.info_extension
+import com.drdisagree.teledrive.resources.info_folder
 import com.drdisagree.teledrive.resources.info_local_copy
 import com.drdisagree.teledrive.resources.info_modified
 import com.drdisagree.teledrive.resources.info_no
@@ -46,7 +47,8 @@ import java.util.Locale
 @Composable
 fun FileInfoSheet(
     file: DriveFile,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    folderPath: String? = null
 ) {
     GlassModalBottomSheet(onDismissRequest = onDismiss) {
         FocusRingHost {
@@ -74,6 +76,9 @@ fun FileInfoSheet(
                         stringResource(Res.string.info_duration),
                         Formatters.duration(it)
                     )
+                }
+                folderPath?.let {
+                    InfoRow(stringResource(Res.string.info_folder), it)
                 }
 
                 HorizontalDivider(Modifier.padding(vertical = 12.dp))

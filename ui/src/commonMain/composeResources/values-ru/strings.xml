@@ -428,6 +428,7 @@
     <string name="info_modified">Изменен</string>
     <string name="info_no">Нет</string>
     <string name="info_path">Путь</string>
+    <string name="info_folder">Папка</string>
     <string name="info_resolution">Разрешение</string>
     <string name="info_sha256">SHA-256</string>
     <string name="info_size">Размер</string>
