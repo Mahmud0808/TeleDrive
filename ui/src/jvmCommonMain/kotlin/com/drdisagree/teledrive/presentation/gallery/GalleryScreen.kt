@@ -92,6 +92,7 @@ import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.MediaAlbum
 import com.drdisagree.teledrive.domain.model.ViewMode
 import com.drdisagree.teledrive.presentation.common.AppBackHandler
+import com.drdisagree.teledrive.presentation.common.isIgnoredBy
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.common.DayBucket
 import com.drdisagree.teledrive.presentation.common.Formatters
@@ -403,6 +404,8 @@ fun GalleryScreen(
     viewModel: GalleryViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val ignoredEntries by viewModel.ignoredEntries.collectAsStateWithLifecycle()
+    val allSelectedIgnored by viewModel.allSelectedIgnored.collectAsStateWithLifecycle()
     val media = viewModel.pagedMedia.collectAsLazyPagingItems()
     val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
     var confirmTrash by remember { mutableStateOf(false) }
@@ -533,6 +536,12 @@ fun GalleryScreen(
             )
         }
         val actions = buildList {
+            add(
+                MenuAction(
+                    label = if (allSelectedIgnored) "Remove ignore" else "Mark as ignore",
+                    icon = Icons.Filled.VisibilityOff
+                ) { viewModel.setSelectedIgnored(!allSelectedIgnored) }
+            )
             if (state.selection.size == 1) {
                 add(
                     MenuAction(
@@ -1069,6 +1078,7 @@ fun GalleryScreen(
                                             val file = item.file
                                             FileListItem(
                                                 file = file,
+                                                ignored = file.isIgnoredBy(ignoredEntries),
                                                 selected = file.id in state.selection,
                                                 checked = file.id in state.selection && ticks,
                                                 selectionMode = state.selectionMode,
@@ -1153,6 +1163,7 @@ fun GalleryScreen(
                                             val file = item.file
                                             FileGridItem(
                                                 file = file,
+                                                ignored = file.isIgnoredBy(ignoredEntries),
                                                 selected = file.id in state.selection,
                                                 checked = file.id in state.selection && ticks,
                                                 compact = true,

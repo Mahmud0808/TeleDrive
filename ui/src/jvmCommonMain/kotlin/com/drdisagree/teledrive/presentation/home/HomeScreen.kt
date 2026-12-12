@@ -512,7 +512,7 @@ private fun CollectionLinks(
             add(visible = visible) {
                 CollectionRow(
                     icon = collection.icon,
-                    title = stringResource(collection.titleRes),
+                    title = collection.plainTitle ?: stringResource(collection.titleRes!!),
                     subtitle = if (
                         collection == CollectionType.AVAILABLE_OFFLINE && offlineBytes > 0
                     ) {
@@ -521,7 +521,7 @@ private fun CollectionLinks(
                             Formatters.bytes(offlineBytes)
                         )
                     } else {
-                        stringResource(collection.subtitleRes)
+                        collection.plainSubtitle ?: stringResource(collection.subtitleRes!!)
                     },
                     onClick = { onOpenCollection(collection) }
                 )

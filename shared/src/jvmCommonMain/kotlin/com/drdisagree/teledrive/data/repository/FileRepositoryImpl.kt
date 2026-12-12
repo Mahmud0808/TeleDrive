@@ -27,8 +27,10 @@ import com.drdisagree.teledrive.data.local.FileQueryBuilder
 import com.drdisagree.teledrive.data.local.OffsetRefreshPagingSource
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.FolderDao
+import com.drdisagree.teledrive.data.local.dao.FolderWithCount
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.FolderEntity
+import com.drdisagree.teledrive.data.local.entity.FolderBackupCount
 import com.drdisagree.teledrive.data.mapper.toDomain
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
@@ -56,6 +58,7 @@ import java.util.UUID
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
@@ -203,8 +206,69 @@ class FileRepositoryImpl(
     ): Flow<List<DriveFolder>> =
         activeChannel.observe().flatMapLatest { chatId ->
             folderDao.observeChildrenWithCountsScoped(parentId, chatId, showHidden, showArchived)
-                .map { list -> list.map { it.toDomain() }.sortedBy(sortField, sortDirection) }
+                .withBackupCounts(chatId)
+                .map { it.sortedBy(sortField, sortDirection) }
+                .distinctUntilChanged()
         }
+
+    /**
+     * Attaches subtree backup totals to every folder in the list, so the folder marker shows
+     * red with the number of files its "upload folder alone" tap would queue, or green once
+     * every file underneath (subfolders included) has a copy in the channel.
+     */
+    private fun Flow<List<FolderWithCount>>.withBackupCounts(
+        chatId: Long?
+    ): Flow<List<DriveFolder>> =
+        combine(
+            this,
+            fileDao.observeBackupCountsByFolder(chatId),
+            folderDao.observeAllFolders(chatId)
+        ) { folders, counts, all ->
+            val subtree = backupSubtreeCounts(folders.map { it.folder.id }, counts, all)
+            folders.map { row ->
+                val totals = subtree[row.folder.id]
+                row.toDomain().copy(
+                    notBackedUpCount = totals?.pending ?: 0,
+                    subtreeFileCount = totals?.total ?: row.fileCount
+                )
+            }
+        }
+
+    private data class SubtreeTotals(val total: Int, val pending: Int)
+
+    /**
+     * Sums direct totals over every descendant folder. Children are indexed once so the walk is
+     * linear in the number of folders instead of quadratic.
+     */
+    private fun backupSubtreeCounts(
+        visibleIds: List<String>,
+        counts: List<FolderBackupCount>,
+        all: List<FolderEntity>
+    ): Map<String, SubtreeTotals> {
+        val direct = counts.associateBy { it.folderId }
+        val childrenOf = HashMap<String, MutableList<String>>()
+        for (folder in all) {
+            val parent = folder.parentId ?: continue
+            childrenOf.getOrPut(parent) { mutableListOf() }.add(folder.id)
+        }
+        val memo = HashMap<String, SubtreeTotals>()
+        fun subtreeOf(folderId: String, depth: Int, visiting: MutableSet<String>): SubtreeTotals {
+            memo[folderId]?.let { return it }
+            if (depth > FOLDER_DEPTH_GUARD || !visiting.add(folderId)) return SubtreeTotals(0, 0)
+            val own = direct[folderId]
+            var total = own?.total ?: 0
+            var pending = own?.pending ?: 0
+            childrenOf[folderId]?.forEach { childId ->
+                val child = subtreeOf(childId, depth + 1, visiting)
+                total += child.total
+                pending += child.pending
+            }
+            visiting.remove(folderId)
+            return SubtreeTotals(total, pending).also { memo[folderId] = it }
+        }
+        return visibleIds.associateWith { subtreeOf(it, 0, HashSet()) }
+    }
+
 
     /**
      * Folders carry no size, type or backup state, so those fields fall back to
@@ -235,7 +299,7 @@ class FileRepositoryImpl(
                 showHidden = showHidden,
                 showArchived = showArchived,
                 limit = FOLDER_SEARCH_LIMIT
-            ).map { list -> list.map { it.toDomain() } }
+            ).withBackupCounts(chatId).distinctUntilChanged()
         }
 
     override fun observeStorageByCategory(): Flow<List<StorageSlice>> =
@@ -252,12 +316,13 @@ class FileRepositoryImpl(
 
     override fun observeFavoriteFolders(): Flow<List<DriveFolder>> =
         activeChannel.observe().flatMapLatest { chatId ->
-            folderDao.observeFavorites(chatId).map { list -> list.map { it.toDomain() } }
+            folderDao.observeFavorites(chatId).withBackupCounts(chatId).distinctUntilChanged()
         }
 
     override fun observeAvailableOfflineFolders(): Flow<List<DriveFolder>> =
         activeChannel.observe().flatMapLatest { chatId ->
-            folderDao.observeAvailableOffline(chatId).map { list -> list.map { it.toDomain() } }
+            folderDao.observeAvailableOffline(chatId).withBackupCounts(chatId)
+                .distinctUntilChanged()
         }
 
     override fun observeAvailableOfflineMissingIds(): Flow<List<String>> =
@@ -267,12 +332,12 @@ class FileRepositoryImpl(
 
     override fun observeArchivedFolders(): Flow<List<DriveFolder>> =
         activeChannel.observe().flatMapLatest { chatId ->
-            folderDao.observeArchived(chatId).map { list -> list.map { it.toDomain() } }
+            folderDao.observeArchived(chatId).withBackupCounts(chatId).distinctUntilChanged()
         }
 
     override fun observeHiddenFolders(): Flow<List<DriveFolder>> =
         activeChannel.observe().flatMapLatest { chatId ->
-            folderDao.observeHidden(chatId).map { list -> list.map { it.toDomain() } }
+            folderDao.observeHidden(chatId).withBackupCounts(chatId).distinctUntilChanged()
         }
 
     override suspend fun folderNamesIn(parentId: String?): List<String> =
@@ -817,6 +882,7 @@ class FileRepositoryImpl(
         private const val MAX_FOLDER_DEPTH = 64
         private const val SQL_BATCH = 500
         private const val FOLDER_SEARCH_LIMIT = 200
+        private const val FOLDER_DEPTH_GUARD = 32
         private const val NOTE_TITLE_LIMIT = 60
     }
 

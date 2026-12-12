@@ -37,6 +37,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Archive
+import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
@@ -265,6 +266,7 @@ fun FilesScreen(
     viewModel: FilesViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val allSelectedIgnored by viewModel.allSelectedIgnored.collectAsStateWithLifecycle()
     val renameTarget by viewModel.renameTarget.collectAsStateWithLifecycle()
     val files = viewModel.pagedFiles.collectAsLazyPagingItems()
     val infoTarget by viewModel.infoTarget.collectAsStateWithLifecycle()
@@ -446,6 +448,14 @@ fun FilesScreen(
                     children = organize
                 )
             )
+            if (filesOnly) {
+                add(MenuAction(
+                    label = if (allSelectedIgnored) "Remove ignore" else "Mark as ignore",
+                    icon = Icons.Filled.Block
+                ) {
+                    if (allSelectedIgnored) viewModel.unignoreSelected() else viewModel.ignoreSelected()
+                })
+            }
             if (editableNote) {
                 add(
                     MenuAction(
@@ -1225,6 +1235,7 @@ private fun FilesContent(
     onBack: (() -> Unit)?,
     viewModel: FilesViewModel
 ) {
+    val ignoredEntries by viewModel.ignoredEntries.collectAsStateWithLifecycle()
     val columns = if (state.viewMode == ViewMode.GRID) state.gridSize else 1
     val keyboard = rememberKeyboardCollection(gridState, columns)
     val itemCount = state.folders.size + files.itemCount
@@ -1386,6 +1397,7 @@ private fun FilesContent(
                         folder = folder,
                         selected = folderSelected,
                         checked = folderSelected && ticks,
+                        onUploadClick = { viewModel.uploadFolderNow(folder.id) },
                         onClick = {
                             if (state.selectionMode && !pointer) {
                                 viewModel.toggleFolderSelection(folder.id)
@@ -1405,6 +1417,7 @@ private fun FilesContent(
                         folder = folder,
                         selected = folderSelected,
                         checked = folderSelected && ticks,
+                        onUploadClick = { viewModel.uploadFolderNow(folder.id) },
                         onClick = {
                             if (state.selectionMode && !pointer) {
                                 viewModel.toggleFolderSelection(folder.id)
@@ -1437,11 +1450,17 @@ private fun FilesContent(
                 }
                 val selected = file.id in state.selection
                 val highlighted = file.id == highlightedFileId
+                val ignored = file.hasLocalCopy && !file.hasRemoteCopy && ignoredEntries.any {
+                    it.matches(file.localPath.orEmpty(), file.name, file.sizeBytes)
+                }
+                val uploadClick: (() -> Unit)? = if (ignored) null else ({ viewModel.uploadNow(file.id) })
                 if (state.viewMode == ViewMode.GRID) {
                     FileGridItem(
                         file = file,
                         selected = selected,
                         checked = selected && ticks,
+                        onUploadClick = uploadClick,
+                        ignored = ignored,
                         onClick = {
                             if (state.selectionMode && !pointer) viewModel.toggleSelection(file.id)
                             else onOpenFile(
@@ -1467,6 +1486,8 @@ private fun FilesContent(
                         selected = selected,
                         checked = selected && ticks,
                         selectionMode = state.selectionMode,
+                        onUploadClick = uploadClick,
+                        ignored = ignored,
                         onClick = {
                             if (state.selectionMode && !pointer) viewModel.toggleSelection(file.id)
                             else onOpenFile(

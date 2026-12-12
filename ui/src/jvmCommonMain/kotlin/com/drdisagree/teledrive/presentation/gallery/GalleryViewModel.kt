@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
+import androidx.paging.filter
 import androidx.paging.map
 import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.core.common.AppResult
@@ -18,13 +19,15 @@ import com.drdisagree.teledrive.domain.model.GalleryDay
 import com.drdisagree.teledrive.domain.model.GalleryEntry
 import com.drdisagree.teledrive.domain.model.MediaAlbum
 import com.drdisagree.teledrive.domain.model.SortDirection
+import com.drdisagree.teledrive.domain.repository.IgnoreRepository
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.SyncRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
-import com.drdisagree.teledrive.presentation.common.Formatters
+import com.drdisagree.teledrive.presentation.common.hideMissingIgnored
+import com.drdisagree.teledrive.presentation.common.isIgnoredBy
 import com.drdisagree.teledrive.presentation.common.ListPosition
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.toUiText
@@ -66,6 +69,7 @@ import kotlinx.coroutines.launch
 class GalleryViewModel(
     savedStateHandle: SavedStateHandle,
     private val fileRepository: FileRepository,
+    private val ignoreRepository: IgnoreRepository,
     private val trashRepository: TrashRepository,
     private val transferRepository: TransferRepository,
     private val settingsRepository: SettingsRepository,
@@ -148,11 +152,24 @@ class GalleryViewModel(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PreviewSequence())
 
-    val pagedMedia: Flow<PagingData<GalleryListItem>> = spec
+    val ignoredEntries = ignoreRepository.observeAll()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    private val unfilteredMedia: Flow<PagingData<GalleryListItem>> = spec
         .flatMapLatest { current ->
             pagedItems(current)
         }
         .cachedIn(viewModelScope)
+
+    val pagedMedia = combine(unfilteredMedia, ignoredEntries) { data, ignored ->
+        data.filter { item -> item !is GalleryListItem.Media || !item.file.hideMissingIgnored(ignored) }
+    }
+
+    val allSelectedIgnored = combine(selection, ignoredEntries) { ids, ignored ->
+        ids.isNotEmpty() && fileRepository.getFiles(ids.toList()).let { files ->
+            files.size == ids.size && files.all { it.isIgnoredBy(ignored) }
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     private val selectionCapabilities: Flow<Pair<Set<String>, SelectionCapabilities>> = selection
         .flatMapLatest { ids ->
@@ -292,7 +309,9 @@ class GalleryViewModel(
 
     fun selectAll() {
         viewModelScope.launch {
-            selection.update { fileRepository.fileIds(spec.first()).toSet() }
+            val ids = fileRepository.fileIds(spec.first())
+            val visible = fileRepository.getFiles(ids).filterNot { it.hideMissingIgnored(ignoredEntries.value) }
+            selection.update { visible.map { it.id }.toSet() }
             _allSelected.update { true }
             _clickSelection.update { false }
         }
@@ -350,6 +369,21 @@ class GalleryViewModel(
         clearSelection()
         clipboard.cut(CutItems(ids, emptyList()))
         _messages.tryEmit(UiText.Resource(Res.string.files_cut_count, ids.size))
+    }
+
+    fun setSelectedIgnored(ignored: Boolean) {
+        val ids = selection.value.toList()
+        clearSelection()
+        viewModelScope.launch {
+            val files = fileRepository.getFiles(ids)
+            files.forEach { file ->
+                if (ignored) ignoreRepository.add(file.localPath, file.name, file.sizeBytes, file.contentHash)
+                else ignoreRepository.removeMatching(file.localPath, file.name, file.sizeBytes)
+            }
+            if (ignored) {
+                runCatching { transferRepository.cancelForFiles(files.filter { !it.hasRemoteCopy }.map { it.id }) }
+            }
+        }
     }
 
     fun trashSelected() {

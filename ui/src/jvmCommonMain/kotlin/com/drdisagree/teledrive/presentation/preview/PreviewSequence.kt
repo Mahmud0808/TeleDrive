@@ -11,6 +11,7 @@ data class PreviewSequence(
     val filterByFolder: Boolean = false,
     val nameQuery: String? = null,
     val categories: List<FileCategory> = emptyList(),
+    val extension: String? = null,
     val favoritesOnly: Boolean = false,
     val availableOfflineOnly: Boolean = false,
     val hiddenOnly: Boolean = false,
@@ -26,6 +27,7 @@ data class PreviewSequence(
         nameQuery = nameQuery,
         categories = categories.takeIf { it.isNotEmpty() }
             ?.joinToString(CATEGORY_SEPARATOR) { it.name },
+        extension = extension,
         favoritesOnly = favoritesOnly,
         availableOfflineOnly = availableOfflineOnly,
         hiddenOnly = hiddenOnly,

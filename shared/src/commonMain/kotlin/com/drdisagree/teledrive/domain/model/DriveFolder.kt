@@ -12,7 +12,11 @@ data class DriveFolder(
     val createdAt: Long,
     val modifiedAt: Long,
     val fileCount: Int = 0,
-    val folderCount: Int = 0
+    val folderCount: Int = 0,
+    /** Files anywhere under this folder (subfolders included) still missing from the channel. */
+    val notBackedUpCount: Int = 0,
+    /** Live files anywhere under this folder, subfolders included. */
+    val subtreeFileCount: Int = 0
 ) {
     val isTrashed: Boolean get() = trashedAt != null
 }

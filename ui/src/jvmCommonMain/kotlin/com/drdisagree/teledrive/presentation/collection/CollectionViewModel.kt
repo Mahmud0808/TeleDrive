@@ -6,16 +6,20 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
+import androidx.paging.filter
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.model.TransferState
+import com.drdisagree.teledrive.domain.repository.IgnoreRepository
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
+import com.drdisagree.teledrive.presentation.common.hideMissingIgnored
 import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
 import kotlinx.coroutines.flow.Flow
@@ -33,6 +37,7 @@ import kotlinx.coroutines.launch
 class CollectionViewModel(
     savedStateHandle: SavedStateHandle,
     private val fileRepository: FileRepository,
+    private val ignoreRepository: IgnoreRepository,
     private val trashRepository: TrashRepository,
     private val transferRepository: TransferRepository,
     private val makeAvailableOffline: MakeAvailableOfflineUseCase
@@ -53,6 +58,8 @@ class CollectionViewModel(
         CollectionType.AVAILABLE_OFFLINE -> fileRepository.observeAvailableOfflineFolders()
         CollectionType.ARCHIVED -> fileRepository.observeArchivedFolders()
         CollectionType.HIDDEN -> fileRepository.observeHiddenFolders()
+
+        else -> flowOf(emptyList())
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     private val _allSelected = MutableStateFlow(false)
@@ -61,6 +68,13 @@ class CollectionViewModel(
     private var rangeBase: Pair<Set<String>, Set<String>>? = null
 
     private val spec = FileQuerySpec(
+        categories = when (type) {
+            CollectionType.DOCUMENTS -> listOf(FileCategory.DOCUMENT)
+            CollectionType.PHOTOS -> listOf(FileCategory.IMAGE)
+            CollectionType.VIDEOS -> listOf(FileCategory.VIDEO)
+            else -> emptyList()
+        },
+        extension = if (type == CollectionType.APKS) "apk" else null,
         favoritesOnly = type == CollectionType.FAVORITES,
         availableOfflineOnly = type == CollectionType.AVAILABLE_OFFLINE,
         hiddenOnly = type == CollectionType.HIDDEN,
@@ -72,6 +86,13 @@ class CollectionViewModel(
     )
 
     val previewSequence = PreviewSequence(
+        categories = when (type) {
+            CollectionType.DOCUMENTS -> listOf(FileCategory.DOCUMENT)
+            CollectionType.PHOTOS -> listOf(FileCategory.IMAGE)
+            CollectionType.VIDEOS -> listOf(FileCategory.VIDEO)
+            else -> emptyList()
+        },
+        extension = if (type == CollectionType.APKS) "apk" else null,
         favoritesOnly = type == CollectionType.FAVORITES,
         availableOfflineOnly = type == CollectionType.AVAILABLE_OFFLINE,
         hiddenOnly = type == CollectionType.HIDDEN,
@@ -80,8 +101,12 @@ class CollectionViewModel(
         sortDirection = SortDirection.DESCENDING
     )
 
-    val files: Flow<PagingData<DriveFile>> = fileRepository.pagedFiles(spec)
-        .cachedIn(viewModelScope)
+    private val ignoredEntries = ignoreRepository.observeAll()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val unfilteredFiles = fileRepository.pagedFiles(spec).cachedIn(viewModelScope)
+    val files: Flow<PagingData<DriveFile>> = combine(unfilteredFiles, ignoredEntries) { data, ignored ->
+        data.filter { !it.hideMissingIgnored(ignored) }
+    }
 
     /** Files on their way down, keyed by id; a null progress means not started yet. */
     val downloads: StateFlow<Map<String, Float?>> =
@@ -129,7 +154,9 @@ class CollectionViewModel(
     /** Selects every file in this collection, including pages not loaded yet. */
     fun selectAll() {
         viewModelScope.launch {
-            _selection.update { fileRepository.fileIds(spec).toSet() }
+            val ids = fileRepository.fileIds(spec)
+            val visible = fileRepository.getFiles(ids).filterNot { it.hideMissingIgnored(ignoredEntries.value) }
+            _selection.update { visible.map { it.id }.toSet() }
             _folderSelection.update { folders.value.map { folder -> folder.id }.toSet() }
             _allSelected.update { true }
         }
@@ -151,6 +178,7 @@ class CollectionViewModel(
     }
 
     fun removeFromCollection() {
+        if (!type.canRemoveFrom) return
         val ids = _selection.value.toList()
         val folderIds = _folderSelection.value.toList()
         clearSelection()
@@ -173,8 +201,15 @@ class CollectionViewModel(
                     if (ids.isNotEmpty()) fileRepository.setFilesHidden(ids, false)
                     folderIds.forEach { fileRepository.setFolderHidden(it, false) }
                 }
+
+                else -> Unit
             }
         }
+    }
+
+    /** Uploads one file on demand, straight from its red corner marker. */
+    fun uploadNow(fileId: String) {
+        viewModelScope.launch { transferRepository.enqueueUpload(fileId) }
     }
 
     fun trashSelected() {
