@@ -1,6 +1,5 @@
 package com.drdisagree.teledrive.desktop.media
 
-import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.crypto.CryptoKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
@@ -8,6 +7,7 @@ import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.files.Urls
 import com.drdisagree.teledrive.core.media.MediaPart
+import com.drdisagree.teledrive.core.media.StreamedFrameSource
 import com.drdisagree.teledrive.core.media.ThumbnailStore
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
@@ -24,7 +24,6 @@ import java.awt.image.BufferedImage
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
-import java.util.concurrent.ConcurrentHashMap
 import javax.imageio.ImageIO
 import com.drdisagree.teledrive.core.media.ApkIconExtractor
 import com.drdisagree.teledrive.core.media.AudioArtwork
@@ -34,7 +33,6 @@ import org.apache.pdfbox.Loader
 import org.apache.pdfbox.rendering.ImageType
 import org.apache.pdfbox.rendering.PDFRenderer
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -51,14 +49,13 @@ class DesktopThumbnailStore(
     private val telegramClient: TelegramClient,
     private val streamCrypto: StreamCrypto,
     private val wrappedKeyRepository: WrappedKeyRepository,
-    private val settingsRepository: SettingsRepository
+    private val settingsRepository: SettingsRepository,
+    private val streamedFrameSource: StreamedFrameSource
 ) : ThumbnailStore {
 
     private val generationSemaphore = Semaphore(3)
     private val videoSemaphore = Semaphore(2)
-    private val streamSemaphore = Semaphore(1)
     private val streamServer = MediaStreamServer(responseLimit = STREAM_RESPONSE_BYTES)
-    private val streamFailures = ConcurrentHashMap.newKeySet<String>()
 
     override suspend fun thumbnailBytes(fileId: String): ByteArray? {
         if (!settingsRepository.preferences.first().linkPreviews && isNote(fileId)) {
@@ -294,58 +291,19 @@ class DesktopThumbnailStore(
     }
 
     private suspend fun streamVideoThumbnail(fileId: String): ByteArray? {
-        if (!VlcPlayback.available || fileId in streamFailures) return null
+        if (!VlcPlayback.available) return null
         val entity = fileDao.byId(fileId) ?: return null
-        val remoteFileId = entity.remoteFileId ?: return null
-        if (!MimeTypes.isVideo(entity.mimeType) || entity.isEncrypted || entity.partCount > 0) {
-            return null
-        }
-        return streamSemaphore.withPermit {
-            cachedBytes(fileId)?.let { return@withPermit it }
-            withContext(Dispatchers.IO + NonCancellable) { grabFromStream(entity, remoteFileId) }
-        }
-    }
-
-    private suspend fun grabFromStream(entity: FileEntity, remoteFileId: String): ByteArray? {
-        val info = runCatching { telegramClient.resolveFile(remoteFileId) }.getOrNull()
-            ?: return null
-        val fileId = info.fileId
-        if (info.isDownloadingActive || telegramClient.isFileClaimed(fileId)) return null
-        val alreadyCached = info.isDownloadingCompleted || info.downloadedPrefixSize > 0
-        val claimsBefore = telegramClient.fileClaimCount(fileId)
-        val interfered = {
-            telegramClient.isFileClaimed(fileId) ||
-                telegramClient.fileClaimCount(fileId) != claimsBefore
-        }
-        val startedAt = System.currentTimeMillis()
-        var source: BoundedTelegramByteSource? = null
-        val image = try {
-            val url = streamServer.serve(entity.name, entity.mimeType) {
-                BoundedTelegramByteSource(
-                    telegramClient,
-                    remoteFileId,
-                    STREAM_BUDGET_BYTES,
-                    interfered
-                ).also { source = it }
+        val image = streamedFrameSource.grab(entity) { source ->
+            withContext(Dispatchers.IO) {
+                try {
+                    val url = streamServer.serve(entity.name, entity.mimeType) { source }
+                    VlcFrameGrabber.grabStream(url)
+                } finally {
+                    streamServer.stop()
+                }
             }
-            runCatching { VlcFrameGrabber.grabStream(url) }.getOrNull()
-        } finally {
-            streamServer.stop()
-            if (!alreadyCached && !interfered()) {
-                runCatching { telegramClient.deleteLocalCopy(remoteFileId) }
-            }
-        }
-        val scaled = image?.let(::scaleDown)
-        SafeLog.d(
-            TAG,
-            "stream thumbnail ${entity.id}: ${if (scaled != null) "ok" else "failed"}, " +
-                "${(source?.requestedBytes ?: 0) / 1024} KiB requested of " +
-                "${entity.sizeBytes / 1024} KiB in ${System.currentTimeMillis() - startedAt} ms"
-        )
-        if (scaled == null) {
-            if (!interfered()) streamFailures += entity.id
-            return null
-        }
+        } ?: return null
+        val scaled = scaleDown(image) ?: return null
         return save(entity.id, toJpeg(scaled))
     }
 
@@ -358,8 +316,6 @@ class DesktopThumbnailStore(
         const val TELEGRAM_EDGE = 320
         const val TELEGRAM_MAX_BYTES = 200 * 1024
         const val IMAGE_SCALE_MODE = Image.SCALE_SMOOTH
-        const val TAG = "DesktopThumbnailStore"
         const val STREAM_RESPONSE_BYTES = 512L * 1024L
-        const val STREAM_BUDGET_BYTES = 16L * 1024L * 1024L
     }
 }

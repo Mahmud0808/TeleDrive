@@ -25,9 +25,11 @@ import com.drdisagree.teledrive.data.local.dao.ThumbnailDao
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.ThumbnailEntity
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
 
@@ -42,7 +44,8 @@ class AndroidThumbnailStore(
     private val telegramClient: TelegramClient,
     private val streamCrypto: StreamCrypto,
     private val wrappedKeyRepository: WrappedKeyRepository,
-    private val settingsRepository: SettingsRepository
+    private val settingsRepository: SettingsRepository,
+    private val streamedFrameSource: StreamedFrameSource
 ) : ThumbnailStore {
 
     private val generationSemaphore = Semaphore(3)
@@ -65,7 +68,16 @@ class AndroidThumbnailStore(
             }
             thumbnailDao.delete(fileId)
         }
-        return generationSemaphore.withPermit { generate(fileId) }
+        return generationSemaphore.withPermit { generate(fileId) } ?: streamedThumbnail(fileId)
+    }
+
+    private suspend fun streamedThumbnail(fileId: String): ByteArray? {
+        val entity = fileDao.byId(fileId) ?: return null
+        if (entity.localPath?.let { File(it).exists() } == true) return null
+        val frame = streamedFrameSource.grab(entity) { source ->
+            withContext(Dispatchers.IO) { streamedVideoFrame(source) }
+        } ?: return null
+        return save(fileId, toJpeg(frame))
     }
 
     override suspend fun uploadThumbnailFile(fileId: String): File? {
