@@ -31,14 +31,14 @@
     <string name="auth_registration_required">Questo numero non è associato ad alcun account Telegram. Registrati prima tramite un telefono.</string>
     <string name="auth_signed_in_as">Accesso effettuato come %1$s</string>
     <string name="auth_signing_out">Disconnessione in corso</string>
-    <string name="auth_session_closed">Sessione chiusa. Riavvia l\'app.</string>
+    <string name="auth_session_closed">Sessione chiusa. Riavvia l'app.</string>
     <string name="auth_failed">Accesso non riuscito: %1$s</string>
     <string name="auth_your_account">il tuo account</string>
     <string name="auth_sign_out">Esci</string>
 
     <!-- Drive -->
     <string name="drive_loading">Caricamento delle unità in corso</string>
-    <string name="drive_pick_title">Scegli un\'unità</string>
+    <string name="drive_pick_title">Scegli un'unità</string>
     <string name="drive_pick_subtitle">I file vengono archiviati in un canale Telegram privato</string>
     <string name="drive_create">Crea una nuova unità</string>
     <string name="drive_open">Apri</string>
@@ -53,9 +53,9 @@
     <string name="drive_upload_chooser_title">Scegli un file da caricare</string>
 
     <!-- Preview -->
-    <string name="preview_open_externally">Apri con l\'app di sistema</string>
+    <string name="preview_open_externally">Apri con l'app di sistema</string>
     <string name="preview_stream">Riproduci con il lettore di sistema</string>
-    <string name="preview_open_failed">Impossibile aprire il file con un\'app di sistema</string>
+    <string name="preview_open_failed">Impossibile aprire il file con un'app di sistema</string>
 
     <!-- Transfer errors -->
     <string name="transfer_error_key_missing">Chiave di crittografia mancante. Ripristinala nelle Impostazioni.</string>
@@ -80,5 +80,5 @@
     <string name="tray_back_up_now">Esegui backup ora</string>
     <string name="tray_quit">Esci</string>
     <string name="tray_running_title">TeleDrive è ancora in esecuzione</string>
-    <string name="tray_running_message">Backup e trasferimenti continuano in background. Usa l\'icona nell\'area di notifica per aprire o uscire.</string>
+    <string name="tray_running_message">Backup e trasferimenti continuano in background. Usa l'icona nell'area di notifica per aprire o uscire.</string>
 </resources>

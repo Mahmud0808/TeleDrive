@@ -180,7 +180,7 @@
     <string name="onboarding_get_api_keys">Get your API keys</string>
     <string name="onboarding_my_telegram_org">my.telegram.org</string>
     <string name="onboarding_one_time_setup_keys">One-time setup. Your keys stay on this device, encrypted.</string>
-    <string name="onboarding_open_dev_page">Open Telegram\'s developer page and sign in</string>
+    <string name="onboarding_open_dev_page">Open Telegram's developer page and sign in</string>
     <string name="onboarding_set_up_proxy">Set up a proxy</string>
     <string name="onboarding_telegram_blocked">Telegram blocked on this network?</string>
     <string name="onboarding_where_i_get_these">Where do I get these?</string>
@@ -455,7 +455,7 @@
     <string name="preview_archived">Archived</string>
     <string name="preview_back_10_seconds">Back 10 seconds</string>
     <string name="preview_chevron">chevron</string>
-    <string name="preview_confirm_trash_file_message">\"%1$s\" will move to trash. You can restore it later.</string>
+    <string name="preview_confirm_trash_file_message">"%1$s" will move to trash. You can restore it later.</string>
     <string name="preview_download_view">Download to view</string>
     <string name="preview_extraction_supported_yet_download">Extraction is not supported yet. Download the archive to open it.</string>
     <string name="preview_fetch_failed">Could not fetch file</string>
@@ -497,7 +497,7 @@
     <string name="preview_unhidden">Unhidden</string>
     <string name="preview_play_in_another_app">Play in another app</string>
     <string name="preview_no_player_app">No app on this device can play this</string>
-    <string name="preview_stream_failed">Couldn\'t start the stream</string>
+    <string name="preview_stream_failed">Couldn't start the stream</string>
 
     <!-- Player -->
     <string name="player_audio_track">Audio track</string>
@@ -743,9 +743,9 @@
     <string name="settings_passphrase_min_length">At least %1$d characters</string>
     <string name="settings_passphrases_do_not_match">Passphrases do not match</string>
     <string name="settings_protects_cached_previews_device">Protects cached previews with a device-only key. No passphrase needed. Slower gallery.</string>
-    <string name="settings_looking_for_key_backup">Looking for this drive\'s key backup…</string>
-    <string name="settings_key_backup_check_failed">Couldn\'t check for a key backup. Tap to try again.</string>
-    <string name="settings_key_on_device">This drive\'s key is already on this device</string>
+    <string name="settings_looking_for_key_backup">Looking for this drive's key backup…</string>
+    <string name="settings_key_backup_check_failed">Couldn't check for a key backup. Tap to try again.</string>
+    <string name="settings_key_on_device">This drive's key is already on this device</string>
     <string name="settings_repeat_passphrase">Repeat passphrase</string>
     <string name="settings_require_fingerprint_screen_lock">Require fingerprint or screen lock</string>
     <string name="settings_required_before_encrypt">Required before uploads can be encrypted</string>
@@ -842,7 +842,7 @@
     <string name="settings_choose_folder_device">Choose any folder on this device</string>
     <string name="settings_drive_own_key">This drive has its own key</string>
     <string name="settings_excluded_files_folders_skipped">Excluded files and folders are skipped by automatic backup.</string>
-    <string name="settings_exclusion_remove_message">\"%1$s\" will be included in backups again.</string>
+    <string name="settings_exclusion_remove_message">"%1$s" will be included in backups again.</string>
     <string name="settings_exclusions">Exclusions</string>
     <string name="settings_files_folders_skipped_backup">Files and folders skipped by backup</string>
     <string name="settings_item_lives_app_cloud">That item lives in an app or cloud provider with no device path. Add a Pattern rule instead.</string>
@@ -1005,7 +1005,7 @@
     <string name="error_timed_out">The operation timed out</string>
     <string name="error_transfer_incomplete">Transfer did not finish</string>
     <string name="error_unknown">Something went wrong</string>
-    <string name="error_image_unreadable">Couldn\'t read that image</string>
+    <string name="error_image_unreadable">Couldn't read that image</string>
 
     <!-- Settings choice labels -->
     <string-array name="backup_interval_labels">
