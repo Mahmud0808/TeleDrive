@@ -41,4 +41,6 @@ interface ChannelRepository {
     suspend fun replacingBackupFolders(chatId: Long): Set<String>
 
     suspend fun setBackupFolderReplacing(chatId: Long, folder: String, replacing: Boolean)
+
+    suspend fun setBackupPaused(chatId: Long, paused: Boolean)
 }

@@ -643,6 +643,9 @@
     <string name="channels_renames_channel_telegram_well">Переименовывает канал также и в самом Telegram.</string>
     <string name="channels_renaming">Переименование</string>
     <string name="channels_change_picture">Изменить изображение</string>
+    <string name="channels_pause_backup">Приостановить резервное копирование</string>
+    <string name="channels_resume_backup">Возобновить резервное копирование</string>
+    <string name="channels_backup_paused">Резервное копирование приостановлено</string>
     <string name="channels_choose_from_device">Выбрать на устройстве</string>
     <string name="channels_remove_picture">Удалить изображение</string>
     <string name="channels_updating_picture">Обновление изображения…</string>

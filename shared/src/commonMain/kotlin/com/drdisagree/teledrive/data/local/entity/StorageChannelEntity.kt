@@ -11,6 +11,7 @@ data class StorageChannelEntity(
     val backupFolders: String = "",
     val pausedBackupFolders: String = "",
     val replacingBackupFolders: String = "",
+    val backupPaused: Boolean = false,
     val photoPath: String? = null,
     /** Set once the starting exclusions were added, so removals stay removed. */
     val defaultsSeeded: Boolean = false,

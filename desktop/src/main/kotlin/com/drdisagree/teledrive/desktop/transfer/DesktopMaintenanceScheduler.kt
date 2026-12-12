@@ -80,7 +80,7 @@ class DesktopMaintenanceScheduler(
     }
 
     private fun backupFolders(): Flow<Set<String>> = channelRepository.observeChannels()
-        .map { channels -> channels.flatMapTo(HashSet()) { it.activeBackupFolders } }
+        .map { channels -> channels.flatMapTo(HashSet()) { it.backingUpFolders } }
         .distinctUntilChanged()
 
     private suspend fun backUp(trigger: BackupTrigger) {

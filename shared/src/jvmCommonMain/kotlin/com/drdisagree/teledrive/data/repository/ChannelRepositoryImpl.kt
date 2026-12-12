@@ -288,6 +288,10 @@ class ChannelRepositoryImpl(
         channelDao.setPausedBackupFolders(chatId, updated.joinToString(FOLDER_SEPARATOR))
     }
 
+    override suspend fun setBackupPaused(chatId: Long, paused: Boolean) {
+        channelDao.setBackupPaused(chatId, paused)
+    }
+
     private suspend fun pausedBackupFolders(chatId: Long): Set<String> =
         channelDao.byId(chatId)?.pausedBackupFolders?.toFolderSet().orEmpty()
 
@@ -343,6 +347,7 @@ class ChannelRepositoryImpl(
         backupFolders = backupFolders.toFolderSet(),
         pausedBackupFolders = pausedBackupFolders.toFolderSet(),
         replacingBackupFolders = replacingBackupFolders.toFolderSet(),
+        backupPaused = backupPaused,
         photoPath = photoPath?.takeIf { File(it).exists() },
         isActive = chatId == activeId,
         isIndexed = lastOpenedAt > 0 || channelDao.fileCount(chatId) > 0,

@@ -610,6 +610,9 @@
     <string name="channels_renames_channel_telegram_well">Ini juga akan mengganti nama channelnya langsung di Telegram.</string>
     <string name="channels_renaming">Mengganti nama</string>
     <string name="channels_change_picture">Ubah gambar</string>
+    <string name="channels_pause_backup">Jeda pencadangan</string>
+    <string name="channels_resume_backup">Lanjutkan pencadangan</string>
+    <string name="channels_backup_paused">Pencadangan dijeda</string>
     <string name="channels_choose_from_device">Pilih dari perangkat</string>
     <string name="channels_remove_picture">Hapus gambar</string>
     <string name="channels_updating_picture">Memperbarui gambar…</string>

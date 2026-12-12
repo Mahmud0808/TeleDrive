@@ -6,6 +6,14 @@ import androidx.sqlite.execSQL
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.domain.model.FileCategory
 
+val MIGRATION_21_22 = object : Migration(21, 22) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "ALTER TABLE `storage_channels` ADD COLUMN `backupPaused` INTEGER NOT NULL DEFAULT 0"
+        )
+    }
+}
+
 val MIGRATION_20_21 = object : Migration(20, 21) {
     override fun migrate(connection: SQLiteConnection) {
         connection.execSQL("ALTER TABLE `folder_tombstones` ADD COLUMN `mergedInto` TEXT")

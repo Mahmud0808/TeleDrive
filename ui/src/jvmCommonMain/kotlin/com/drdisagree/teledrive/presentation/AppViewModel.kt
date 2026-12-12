@@ -143,7 +143,7 @@ class AppViewModel(
     /** Folders live with each drive, so the check has to ask every channel. */
     private suspend fun catchUpBackup() {
         val channels = channelRepository.observeChannels().first()
-        if (channels.all { it.activeBackupFolders.isEmpty() }) return
+        if (channels.all { it.backingUpFolders.isEmpty() }) return
         backupRepository.startBackup(BackupTrigger.SCHEDULED)
     }
 

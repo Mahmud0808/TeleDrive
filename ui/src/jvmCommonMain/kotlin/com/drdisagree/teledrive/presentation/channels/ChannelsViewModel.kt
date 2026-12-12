@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.domain.model.DriveChannel
+import com.drdisagree.teledrive.domain.repository.BackupRepository
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.toUiText
@@ -27,7 +28,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class ChannelsViewModel(
-    private val channelRepository: ChannelRepository
+    private val channelRepository: ChannelRepository,
+    private val backupRepository: BackupRepository
 ) : ViewModel() {
 
     val channels: StateFlow<List<DriveChannel>> = channelRepository.observeChannels()
@@ -100,6 +102,13 @@ class ChannelsViewModel(
 
     fun notify(message: UiText) {
         _messages.tryEmit(message)
+    }
+
+    fun setBackupPaused(chatId: Long, paused: Boolean) {
+        viewModelScope.launch {
+            channelRepository.setBackupPaused(chatId, paused)
+            if (paused) backupRepository.syncActiveSessionWithSelection()
+        }
     }
 
     fun deleteRemotely(chatId: Long) = run(UiText.Resource(Res.string.channels_deleting)) {

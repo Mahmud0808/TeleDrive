@@ -9,6 +9,7 @@ data class DriveChannel(
     val backupFolders: Set<String>,
     val pausedBackupFolders: Set<String> = emptySet(),
     val replacingBackupFolders: Set<String> = emptySet(),
+    val backupPaused: Boolean = false,
     val photoPath: String?,
     val isActive: Boolean,
     val isIndexed: Boolean,
@@ -22,6 +23,9 @@ data class DriveChannel(
 
     val activeBackupFolders: Set<String>
         get() = backupFolders - pausedBackupFolders
+
+    val backingUpFolders: Set<String>
+        get() = if (backupPaused) emptySet() else activeBackupFolders
 
     val displayName: String
         get() = label.ifEmpty { DRIVE_PREFIX }

@@ -601,6 +601,9 @@
     <string name="channels_renames_channel_telegram_well">同时会在 Telegram 中重命名该频道。</string>
     <string name="channels_renaming">正在重命名</string>
     <string name="channels_change_picture">更换图片</string>
+    <string name="channels_pause_backup">暂停备份</string>
+    <string name="channels_resume_backup">恢复备份</string>
+    <string name="channels_backup_paused">备份已暂停</string>
     <string name="channels_choose_from_device">从设备中选择</string>
     <string name="channels_remove_picture">移除图片</string>
     <string name="channels_updating_picture">正在更新图片…</string>

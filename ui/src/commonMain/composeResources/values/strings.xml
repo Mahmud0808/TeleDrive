@@ -615,6 +615,9 @@
     <string name="channels_renames_channel_telegram_well">Renames the channel in Telegram as well.</string>
     <string name="channels_renaming">Renaming</string>
     <string name="channels_change_picture">Change picture</string>
+    <string name="channels_pause_backup">Pause backup</string>
+    <string name="channels_resume_backup">Resume backup</string>
+    <string name="channels_backup_paused">Backup paused</string>
     <string name="channels_choose_from_device">Choose from device</string>
     <string name="channels_remove_picture">Remove picture</string>
     <string name="channels_updating_picture">Updating picture…</string>

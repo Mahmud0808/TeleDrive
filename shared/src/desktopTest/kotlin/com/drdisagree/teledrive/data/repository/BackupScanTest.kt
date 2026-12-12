@@ -82,6 +82,17 @@ class BackupScanTest {
     }
 
     @Test
+    fun `a paused drive is skipped and keeps its folders`() = runBlocking {
+        val photos = File(root, "DCIM/Camera").apply { mkdirs() }
+        val photo = File(photos, "p.jpg").apply { writeText("p") }
+
+        backups(exclude = null, otherFolders = mapOf(OTHER_CHAT to photos), pausedChat = OTHER_CHAT)
+            .startBackup(BackupTrigger.MANUAL)
+
+        assertNull(database.fileDao().byLocalPath(photo.absolutePath, OTHER_CHAT))
+    }
+
+    @Test
     fun `queueing files that are already queued still wakes the queue`() = runBlocking {
         File(media, "a.jpg").writeText("a")
         backups(exclude = null).startBackup(BackupTrigger.MANUAL)
@@ -222,7 +233,8 @@ class BackupScanTest {
         exclude: String?,
         capturedAt: Long? = null,
         replacing: Boolean = false,
-        otherFolders: Map<Long, File> = emptyMap()
+        otherFolders: Map<Long, File> = emptyMap(),
+        pausedChat: Long? = null
     ) = BackupRepositoryImpl(
         backupDao = database.backupDao(),
         fileDao = database.fileDao(),
@@ -258,8 +270,9 @@ class BackupScanTest {
         },
         channelRepository = object : ChannelRepository by unused() {
             override fun observeChannels() = flowOf(
-                listOf(channel(TEST_CHAT, media, replacing)) +
-                        otherFolders.map { (chatId, folder) -> channel(chatId, folder, false) }
+                (listOf(channel(TEST_CHAT, media, replacing)) +
+                        otherFolders.map { (chatId, folder) -> channel(chatId, folder, false) })
+                    .map { it.copy(backupPaused = it.chatId == pausedChat) }
             )
         },
         storagePaths = paths,

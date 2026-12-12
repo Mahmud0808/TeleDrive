@@ -79,7 +79,7 @@ class BackupRepositoryImpl(
 
         val prefs = settingsRepository.preferences.first()
         val channels = channelRepository.observeChannels().first()
-            .filter { it.activeBackupFolders.isNotEmpty() }
+            .filter { it.backingUpFolders.isNotEmpty() }
         if (channels.isEmpty()) {
             return AppResult.Failure(
                 AppError.UnsupportedOperation(
@@ -98,7 +98,7 @@ class BackupRepositoryImpl(
         val replacingCandidates = mutableSetOf<Pair<File, Long>>()
         var unreadable = 0
         for (channel in channels) {
-            for (folderPath in channel.activeBackupFolders) {
+            for (folderPath in channel.backingUpFolders) {
                 val root = File(folderPath)
                 if (!root.exists()) continue
                 if (root.listFiles() == null) {
@@ -385,7 +385,7 @@ class BackupRepositoryImpl(
         val session = backupDao.activeSession() ?: return
         val activeChatId = settingsRepository.preferences.first().storageChatId
         val foldersByChat = channelRepository.observeChannels().first()
-            .associate { it.chatId to it.activeBackupFolders }
+            .associate { it.chatId to it.backingUpFolders }
         var dropped = 0
         for (transfer in transferDao.bySession(session.id)) {
             if (transfer.state.isTerminal) continue

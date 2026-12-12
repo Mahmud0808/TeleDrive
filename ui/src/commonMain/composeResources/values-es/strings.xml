@@ -615,6 +615,9 @@
     <string name="channels_renames_channel_telegram_well">También cambia el nombre del canal en Telegram.</string>
     <string name="channels_renaming">Cambiando el nombre</string>
     <string name="channels_change_picture">Cambiar imagen</string>
+    <string name="channels_pause_backup">Pausar respaldo</string>
+    <string name="channels_resume_backup">Reanudar respaldo</string>
+    <string name="channels_backup_paused">Respaldo en pausa</string>
     <string name="channels_choose_from_device">Elegir del dispositivo</string>
     <string name="channels_remove_picture">Quitar imagen</string>
     <string name="channels_updating_picture">Actualizando imagen…</string>
