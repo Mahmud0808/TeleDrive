@@ -2,10 +2,8 @@ package com.drdisagree.teledrive.presentation.preview
 
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,26 +27,14 @@ import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Audiotrack
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.Forward10
 import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PictureInPictureAlt
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.RepeatOne
-import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.Replay10
 import androidx.compose.material.icons.filled.SlowMotionVideo
 import androidx.compose.material.icons.filled.Subtitles
 import androidx.compose.material.icons.filled.SubtitlesOff
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.LoadingIndicator
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.RadioButton
@@ -56,7 +42,6 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -67,11 +52,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLayoutDirection
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import org.jetbrains.compose.resources.stringResource
@@ -89,24 +71,25 @@ import com.drdisagree.teledrive.resources.player_hide_subtitles
 import com.drdisagree.teledrive.resources.player_lock_controls
 import com.drdisagree.teledrive.resources.player_more_controls
 import com.drdisagree.teledrive.resources.player_mute
-import com.drdisagree.teledrive.resources.player_pause
 import com.drdisagree.teledrive.resources.player_picture_in_picture
-import com.drdisagree.teledrive.resources.player_play
 import com.drdisagree.teledrive.resources.player_repeat_off
 import com.drdisagree.teledrive.resources.player_repeat_one
-import com.drdisagree.teledrive.resources.player_replay
 import com.drdisagree.teledrive.resources.player_show_subtitles
 import com.drdisagree.teledrive.resources.player_subtitles
 import com.drdisagree.teledrive.resources.player_subtitles_off
 import com.drdisagree.teledrive.resources.player_track
 import com.drdisagree.teledrive.resources.player_unmute
-import com.drdisagree.teledrive.resources.preview_back_10_seconds
-import com.drdisagree.teledrive.resources.preview_forward_10_seconds
 import com.drdisagree.teledrive.resources.preview_playback_speed
 import com.drdisagree.teledrive.presentation.common.Formatters
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.time.Duration.Companion.milliseconds
+import com.drdisagree.teledrive.presentation.preview.player.TransportRow
+import com.drdisagree.teledrive.presentation.preview.player.ExtraControl
+import com.drdisagree.teledrive.presentation.preview.player.ControlButton
+import com.drdisagree.teledrive.presentation.preview.player.LocalOverVideo
+import com.drdisagree.teledrive.presentation.preview.player.playerContentColor
+import com.drdisagree.teledrive.presentation.preview.player.playerSecondaryColor
 
 /**
  * Not the Media3 controller: it ignores window insets, leaves no side padding and anchors its popup
@@ -591,170 +574,13 @@ fun PlayerControls(
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun TransportRow(
-    player: Player,
-    playing: Boolean,
-    ended: Boolean,
-    waiting: Boolean,
-    onInteraction: () -> Unit,
-    playFocusRequester: FocusRequester?,
-    modifier: Modifier = Modifier
-) {
-    Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(24.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        IconButton(
-            onClick = {
-                onInteraction()
-                player.seekTo((player.currentPosition - SEEK_STEP_MS).coerceAtLeast(0))
-            },
-            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                containerColor = playerSurfaceColor().copy(alpha = TRANSPORT_ALPHA),
-                contentColor = playerContentColor()
-            )
-        ) {
-            Icon(
-                Icons.Filled.Replay10,
-                contentDescription = stringResource(Res.string.preview_back_10_seconds)
-            )
-        }
-        FilledIconButton(
-            onClick = {
-                onInteraction()
-                when {
-                    ended -> {
-                        player.seekTo(0)
-                        player.play()
-                    }
-
-                    player.isPlaying -> player.pause()
-                    else -> player.play()
-                }
-            },
-            colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = playerSurfaceColor().copy(alpha = TRANSPORT_ALPHA),
-                contentColor = playerContentColor()
-            ),
-            modifier = Modifier
-                .size(PLAY_BUTTON_SIZE)
-                .then(
-                    if (playFocusRequester != null) {
-                        Modifier.focusRequester(playFocusRequester)
-                    } else {
-                        Modifier
-                    }
-                )
-        ) {
-            if (waiting) {
-                LoadingIndicator(
-                    color = LocalContentColor.current,
-                    modifier = Modifier.size(PLAY_ICON_SIZE)
-                )
-            } else {
-                Icon(
-                    imageVector = when {
-                        ended -> Icons.Filled.Replay
-                        playing -> Icons.Filled.Pause
-                        else -> Icons.Filled.PlayArrow
-                    },
-                    contentDescription = when {
-                        ended -> stringResource(Res.string.player_replay)
-                        playing -> stringResource(Res.string.player_pause)
-                        else -> stringResource(Res.string.player_play)
-                    },
-                    modifier = Modifier.size(PLAY_ICON_SIZE)
-                )
-            }
-        }
-        IconButton(
-            onClick = {
-                onInteraction()
-                val limit = player.duration.coerceAtLeast(0)
-                player.seekTo((player.currentPosition + SEEK_STEP_MS).coerceAtMost(limit))
-            },
-            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                containerColor = playerSurfaceColor().copy(alpha = TRANSPORT_ALPHA),
-                contentColor = playerContentColor()
-            )
-        ) {
-            Icon(
-                Icons.Filled.Forward10,
-                contentDescription = stringResource(Res.string.preview_forward_10_seconds)
-            )
-        }
-    }
-}
-
-@Composable
-private fun ExtraControl(visible: Boolean, content: @Composable () -> Unit) {
-    AnimatedVisibility(
-        visible = visible,
-        enter = expandHorizontally(expandFrom = Alignment.End) + fadeIn(),
-        exit = shrinkHorizontally(shrinkTowards = Alignment.End) + fadeOut()
-    ) {
-        content()
-    }
-}
-
-@Composable
-private fun ControlButton(
-    icon: ImageVector,
-    description: String,
-    onClick: () -> Unit,
-    active: Boolean = false,
-    enabled: Boolean = true
-) {
-    IconButton(
-        onClick = onClick,
-        enabled = enabled,
-        colors = IconButtonDefaults.filledTonalIconButtonColors(
-            containerColor = if (active) {
-                MaterialTheme.colorScheme.primary.copy(alpha = SURFACE_ALPHA)
-            } else {
-                playerSurfaceColor().copy(alpha = SURFACE_ALPHA)
-            },
-            contentColor = playerContentColor()
-        )
-    ) {
-        Icon(imageVector = icon, contentDescription = description)
-    }
-}
-
-private val LocalOverVideo = compositionLocalOf { true }
-
-@Composable
-private fun playerSurfaceColor(): Color =
-    if (LocalOverVideo.current) Color.Black else MaterialTheme.colorScheme.surface
-
-@Composable
-private fun playerContentColor(): Color =
-    if (LocalOverVideo.current) Color.White else MaterialTheme.colorScheme.onSurface
-
-@Composable
-private fun playerSecondaryColor(): Color =
-    if (LocalOverVideo.current) {
-        Color.White.copy(alpha = SECONDARY_ALPHA)
-    } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
-    }
-
 private fun speedLabel(speed: Float): String =
     if (speed % 1f == 0f) "${speed.toInt()}x" else "${speed}x"
 
 private val SPEEDS = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f)
-private const val SEEK_STEP_MS = 10_000L
 private const val PROGRESS_INTERVAL_MS = 250L
 private const val SEEK_TOLERANCE_MS = 500L
 private const val SCRIM_ALPHA = 0.35f
-private const val SURFACE_ALPHA = 0.35f
-private const val SECONDARY_ALPHA = 0.7f
-private const val TRANSPORT_ALPHA = 0.7f
 private val THUMB_WIDTH = 5.dp
 private val THUMB_HEIGHT = 26.dp
-private val PLAY_BUTTON_SIZE = 72.dp
-private val PLAY_ICON_SIZE = 36.dp
 private val TOP_BAR_HEIGHT = 64.dp
