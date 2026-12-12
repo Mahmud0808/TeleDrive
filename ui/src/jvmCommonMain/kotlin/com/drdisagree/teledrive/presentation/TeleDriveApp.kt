@@ -57,6 +57,7 @@ import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -93,6 +94,7 @@ import com.drdisagree.teledrive.presentation.components.glass.GlassBackdrop
 import com.drdisagree.teledrive.presentation.components.glass.GlassStyles
 import com.drdisagree.teledrive.presentation.components.glass.GlassSnackbarHost
 import com.drdisagree.teledrive.presentation.components.glass.LocalGlassDialogBackdrop
+import com.drdisagree.teledrive.presentation.components.glass.LocalGlassDialogBackdropSlot
 import com.drdisagree.teledrive.presentation.components.glass.LocalLiquidGlass
 import com.drdisagree.teledrive.presentation.components.glass.liquidGlass
 import com.drdisagree.teledrive.presentation.components.glass.glassSource
@@ -200,6 +202,8 @@ fun TeleDriveApp(
         pureBlack = state.pureBlack
     ) {
         val dialogBackdrop = if (liquidGlass) rememberGlassBackdrop() else null
+        val dialogBackdropSlot = LocalGlassDialogBackdropSlot.current
+        SideEffect { dialogBackdropSlot?.value = dialogBackdrop }
 
         CompositionLocalProvider(
             (LocalLocaleList as ProvidableCompositionLocal<LocaleList>) provides targetLocaleList,

@@ -36,6 +36,9 @@ import com.drdisagree.teledrive.presentation.common.shareLocalFiles
 import com.drdisagree.teledrive.presentation.components.FileSystemFolderPickerDialog
 import com.drdisagree.teledrive.presentation.components.FolderListResult
 import com.drdisagree.teledrive.presentation.components.LocalFolderItem
+import com.drdisagree.teledrive.presentation.components.glass.GlassBackdrop
+import com.drdisagree.teledrive.presentation.components.glass.LocalGlassDialogBackdrop
+import com.drdisagree.teledrive.presentation.components.glass.LocalGlassDialogBackdropSlot
 import com.drdisagree.teledrive.presentation.theme.TeleDriveTheme
 import java.io.File
 import kotlin.concurrent.thread
@@ -61,6 +64,7 @@ fun ProvidePlatformActions(content: @Composable () -> Unit) {
     val telegramLinkOpener = remember(context) { AndroidTelegramLinkOpener(context) }
 
     var activeFolderPickerCallback by remember { mutableStateOf<((PickResult) -> Unit)?>(null) }
+    val dialogBackdrop = remember { mutableStateOf<GlassBackdrop?>(null) }
 
     val folderCallback = remember { CallbackHolder<PickResult>() }
     val folderLauncher = rememberLauncherForActivityResult(
@@ -229,7 +233,8 @@ fun ProvidePlatformActions(content: @Composable () -> Unit) {
         LocalAppVersion provides BuildConfig.VERSION_NAME,
         LocalPlatformScreens provides AndroidPlatformScreens,
         LocalPlatformCapabilities provides capabilities,
-        LocalLauncherIconOptions provides AndroidLauncherIconOptions.takeUnless { capabilities.usesRemoteControl }
+        LocalLauncherIconOptions provides AndroidLauncherIconOptions.takeUnless { capabilities.usesRemoteControl },
+        LocalGlassDialogBackdropSlot provides dialogBackdrop
     ) {
         content()
 
@@ -240,42 +245,44 @@ fun ProvidePlatformActions(content: @Composable () -> Unit) {
                 themeStyle = prefs.themeStyle,
                 pureBlack = prefs.pureBlack
             ) {
-                FileSystemFolderPickerDialog(
-                    rootPath = externalStorageRoot,
-                    listSubfolders = { path ->
-                        withContext(Dispatchers.IO) {
-                            val dir = File(path)
-                            val javaFiles = runCatching { dir.listFiles() }.getOrNull()
-                            if (javaFiles == null) {
-                                FolderListResult.Unreadable
-                            } else {
-                                val items = javaFiles.filter { it.isDirectory }
-                                    .sortedBy { it.name.lowercase() }
-                                    .map { LocalFolderItem(it.name, it.absolutePath) }
-                                FolderListResult.Success(items)
+                CompositionLocalProvider(LocalGlassDialogBackdrop provides dialogBackdrop.value) {
+                    FileSystemFolderPickerDialog(
+                        rootPath = externalStorageRoot,
+                        listSubfolders = { path ->
+                            withContext(Dispatchers.IO) {
+                                val dir = File(path)
+                                val javaFiles = runCatching { dir.listFiles() }.getOrNull()
+                                if (javaFiles == null) {
+                                    FolderListResult.Unreadable
+                                } else {
+                                    val items = javaFiles.filter { it.isDirectory }
+                                        .sortedBy { it.name.lowercase() }
+                                        .map { LocalFolderItem(it.name, it.absolutePath) }
+                                    FolderListResult.Success(items)
+                                }
                             }
+                        },
+                        createSubfolder = { parentPath, name ->
+                            withContext(Dispatchers.IO) {
+                                runCatching { File(parentPath, name).mkdir() }.getOrDefault(false)
+                            }
+                        },
+                        onUseSaf = {
+                            val cb = callback
+                            activeFolderPickerCallback = null
+                            folderCallback.arm(cb)
+                            folderLauncher.launch(null)
+                        },
+                        onConfirm = { path ->
+                            activeFolderPickerCallback = null
+                            callback(PickResult.Picked(path))
+                        },
+                        onDismiss = {
+                            activeFolderPickerCallback = null
+                            callback(PickResult.Canceled)
                         }
-                    },
-                    createSubfolder = { parentPath, name ->
-                        withContext(Dispatchers.IO) {
-                            runCatching { File(parentPath, name).mkdir() }.getOrDefault(false)
-                        }
-                    },
-                    onUseSaf = {
-                        val cb = callback
-                        activeFolderPickerCallback = null
-                        folderCallback.arm(cb)
-                        folderLauncher.launch(null)
-                    },
-                    onConfirm = { path ->
-                        activeFolderPickerCallback = null
-                        callback(PickResult.Picked(path))
-                    },
-                    onDismiss = {
-                        activeFolderPickerCallback = null
-                        callback(PickResult.Canceled)
-                    }
-                )
+                    )
+                }
             }
         }
     }
