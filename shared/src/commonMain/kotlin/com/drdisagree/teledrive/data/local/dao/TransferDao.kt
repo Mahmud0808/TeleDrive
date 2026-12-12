@@ -130,6 +130,9 @@ interface TransferDao {
     )
     suspend fun updateProgress(id: String, transferred: Long, speed: Long, updatedAt: Long)
 
+    @Query("UPDATE transfers SET state = 'RUNNING', updatedAt = :now WHERE id = :id AND state = 'QUEUED'")
+    suspend fun claimQueued(id: String, now: Long): Int
+
     @Query("UPDATE transfers SET state = :state, updatedAt = :updatedAt WHERE id = :id")
     suspend fun setState(id: String, state: TransferState, updatedAt: Long)
 
