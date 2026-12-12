@@ -8,11 +8,15 @@ import kotlinx.coroutines.flow.Flow
 interface TransferRepository {
 
     /** Bounded, because a backup can queue tens of thousands of transfers. */
-    fun observeSection(section: TransferSection, limit: Int): Flow<List<TransferTask>>
+    fun observeSection(
+        section: TransferSection,
+        limit: Int,
+        chatId: Long? = null
+    ): Flow<List<TransferTask>>
 
-    fun observeSectionCount(section: TransferSection): Flow<Int>
+    fun observeSectionCount(section: TransferSection, chatId: Long? = null): Flow<Int>
 
-    fun observeActiveCount(): Flow<Int>
+    fun observeActiveCount(chatId: Long? = null): Flow<Int>
 
     fun observeActiveForFile(fileId: String): Flow<TransferTask?>
 
@@ -40,13 +44,13 @@ interface TransferRepository {
 
     suspend fun retry(id: String)
 
-    suspend fun pauseAll()
+    suspend fun pauseAll(chatId: Long? = null)
 
-    suspend fun resumeAll()
+    suspend fun resumeAll(chatId: Long? = null)
 
-    suspend fun cancelAll()
+    suspend fun cancelAll(chatId: Long? = null)
 
-    suspend fun clearFinished()
+    suspend fun clearFinished(chatId: Long? = null)
 
     suspend fun recoverOrphanedTransfers()
 }

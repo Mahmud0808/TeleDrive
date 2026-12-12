@@ -45,22 +45,26 @@ class TransferRepositoryImpl(
 
     override fun observeSection(
         section: TransferSection,
-        limit: Int
+        limit: Int,
+        chatId: Long?
     ): Flow<List<TransferTask>> = when (section) {
-        TransferSection.ACTIVE -> transferDao.observeActive(limit)
-        TransferSection.PAUSED -> transferDao.observePaused(limit)
-        TransferSection.FAILED -> transferDao.observeFailed(limit)
-        TransferSection.COMPLETED -> transferDao.observeCompleted(limit)
+        TransferSection.ACTIVE -> transferDao.observeActive(limit, chatId)
+        TransferSection.PAUSED -> transferDao.observePaused(limit, chatId)
+        TransferSection.FAILED -> transferDao.observeFailed(limit, chatId)
+        TransferSection.COMPLETED -> transferDao.observeCompleted(limit, chatId)
     }.map { list -> list.map { it.toDomain() } }
 
-    override fun observeSectionCount(section: TransferSection): Flow<Int> = when (section) {
-        TransferSection.ACTIVE -> transferDao.observeActiveCount()
-        TransferSection.PAUSED -> transferDao.observeCountByState(TransferState.PAUSED)
-        TransferSection.FAILED -> transferDao.observeCountByState(TransferState.FAILED)
-        TransferSection.COMPLETED -> transferDao.observeCountByState(TransferState.COMPLETED)
-    }
+    override fun observeSectionCount(section: TransferSection, chatId: Long?): Flow<Int> =
+        when (section) {
+            TransferSection.ACTIVE -> transferDao.observeActiveCount(chatId)
+            TransferSection.PAUSED -> transferDao.observeCountByState(TransferState.PAUSED, chatId)
+            TransferSection.FAILED -> transferDao.observeCountByState(TransferState.FAILED, chatId)
+            TransferSection.COMPLETED ->
+                transferDao.observeCountByState(TransferState.COMPLETED, chatId)
+        }
 
-    override fun observeActiveCount(): Flow<Int> = transferDao.observeActiveCount()
+    override fun observeActiveCount(chatId: Long?): Flow<Int> =
+        transferDao.observeActiveCount(chatId)
 
     override fun observeActiveForFile(fileId: String): Flow<TransferTask?> =
         transferDao.observeActiveForFile(fileId).map { it?.toDomain() }
@@ -317,19 +321,19 @@ class TransferRepositoryImpl(
             .forEach { cancel(it) }
     }
 
-    override suspend fun pauseAll() {
-        transferDao.pauseAll(System.currentTimeMillis())
+    override suspend fun pauseAll(chatId: Long?) {
+        transferDao.pauseAll(System.currentTimeMillis(), chatId)
         backupSessionTracker.refreshActive()
     }
 
-    override suspend fun resumeAll() {
-        transferDao.resumeAll(System.currentTimeMillis())
+    override suspend fun resumeAll(chatId: Long?) {
+        transferDao.resumeAll(System.currentTimeMillis(), chatId)
         backupSessionTracker.refreshActive()
         kickWorker()
     }
 
-    override suspend fun cancelAll() {
-        transferDao.cancelAll(System.currentTimeMillis())
+    override suspend fun cancelAll(chatId: Long?) {
+        transferDao.cancelAll(System.currentTimeMillis(), chatId)
         syncFileStates()
         backupSessionTracker.refreshActive()
     }
@@ -349,8 +353,8 @@ class TransferRepositoryImpl(
         }
     }
 
-    override suspend fun clearFinished() {
-        transferDao.clearFinished()
+    override suspend fun clearFinished(chatId: Long?) {
+        transferDao.clearFinished(chatId)
         syncFileStates()
     }
 

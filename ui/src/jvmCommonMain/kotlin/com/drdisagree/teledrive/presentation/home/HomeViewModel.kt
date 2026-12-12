@@ -133,7 +133,7 @@ class HomeViewModel(
         countsAndStorage,
         fileRepository.observeRecent(12),
         fileRepository.observeFavoriteFolders(),
-        transferRepository.observeActiveCount(),
+        activeChannel.observe().flatMapLatest { transferRepository.observeActiveCount(it) },
         combine(
             backupRepository.observeActiveSession(),
             telegramAuthRepository.connectionState,

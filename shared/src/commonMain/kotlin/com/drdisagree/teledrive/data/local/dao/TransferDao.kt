@@ -49,30 +49,34 @@ interface TransferDao {
 
     @Query(
         """SELECT * FROM transfers WHERE state IN ('QUEUED', 'RUNNING')
+           AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)
            ORDER BY priority DESC, createdAt ASC LIMIT :limit"""
     )
-    fun observeActive(limit: Int): Flow<List<TransferEntity>>
+    fun observeActive(limit: Int, chatId: Long?): Flow<List<TransferEntity>>
 
     @Query(
         """SELECT * FROM transfers WHERE state = 'PAUSED'
+           AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)
            ORDER BY createdAt ASC LIMIT :limit"""
     )
-    fun observePaused(limit: Int): Flow<List<TransferEntity>>
+    fun observePaused(limit: Int, chatId: Long?): Flow<List<TransferEntity>>
 
     @Query(
         """SELECT * FROM transfers WHERE state = 'FAILED'
+           AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)
            ORDER BY updatedAt DESC LIMIT :limit"""
     )
-    fun observeFailed(limit: Int): Flow<List<TransferEntity>>
+    fun observeFailed(limit: Int, chatId: Long?): Flow<List<TransferEntity>>
 
     @Query(
         """SELECT * FROM transfers WHERE state = 'COMPLETED'
+           AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)
            ORDER BY COALESCE(completedAt, updatedAt) DESC LIMIT :limit"""
     )
-    fun observeCompleted(limit: Int): Flow<List<TransferEntity>>
+    fun observeCompleted(limit: Int, chatId: Long?): Flow<List<TransferEntity>>
 
-    @Query("SELECT COUNT(*) FROM transfers WHERE state = :state")
-    fun observeCountByState(state: TransferState): Flow<Int>
+    @Query("SELECT COUNT(*) FROM transfers WHERE state = :state AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)")
+    fun observeCountByState(state: TransferState, chatId: Long?): Flow<Int>
 
     @Query(
         """SELECT * FROM transfers
@@ -105,8 +109,8 @@ interface TransferDao {
     @Query("SELECT EXISTS(SELECT 1 FROM transfers WHERE state = 'QUEUED' AND type = :type)")
     suspend fun hasQueued(type: TransferType): Boolean
 
-    @Query("SELECT COUNT(*) FROM transfers WHERE state IN ('QUEUED', 'RUNNING')")
-    fun observeActiveCount(): Flow<Int>
+    @Query("SELECT COUNT(*) FROM transfers WHERE state IN ('QUEUED', 'RUNNING') AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)")
+    fun observeActiveCount(chatId: Long?): Flow<Int>
 
     @Query(
         """SELECT * FROM transfers
@@ -151,26 +155,26 @@ interface TransferDao {
     @Query("DELETE FROM transfers WHERE id IN (:ids)")
     suspend fun deleteByIds(ids: List<String>)
 
-    @Query("DELETE FROM transfers WHERE state IN ('COMPLETED', 'CANCELLED')")
-    suspend fun clearFinished()
+    @Query("DELETE FROM transfers WHERE state IN ('COMPLETED', 'CANCELLED') AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)")
+    suspend fun clearFinished(chatId: Long?)
 
     @Query(
         """UPDATE transfers SET state = 'PAUSED', updatedAt = :now
-           WHERE state IN ('QUEUED', 'RUNNING')"""
+           WHERE state IN ('QUEUED', 'RUNNING') AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)"""
     )
-    suspend fun pauseAll(now: Long): Int
+    suspend fun pauseAll(now: Long, chatId: Long?): Int
 
     @Query(
         """UPDATE transfers SET state = 'QUEUED', updatedAt = :now
-           WHERE state = 'PAUSED'"""
+           WHERE state = 'PAUSED' AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)"""
     )
-    suspend fun resumeAll(now: Long): Int
+    suspend fun resumeAll(now: Long, chatId: Long?): Int
 
     @Query(
         """UPDATE transfers SET state = 'CANCELLED', updatedAt = :now
-           WHERE state IN ('QUEUED', 'RUNNING', 'PAUSED', 'FAILED')"""
+           WHERE state IN ('QUEUED', 'RUNNING', 'PAUSED', 'FAILED') AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)"""
     )
-    suspend fun cancelAll(now: Long): Int
+    suspend fun cancelAll(now: Long, chatId: Long?): Int
 
     @Query("SELECT * FROM transfers WHERE backupSessionId = :sessionId")
     suspend fun bySession(sessionId: String): List<TransferEntity>
