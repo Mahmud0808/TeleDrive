@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 
 @Composable
 actual fun BoxScope.VerticalScrollbar(state: ScrollState, padding: PaddingValues) = Unit
@@ -16,9 +15,3 @@ actual fun BoxScope.VerticalScrollbar(state: LazyListState, padding: PaddingValu
 
 @Composable
 actual fun BoxScope.VerticalScrollbar(state: LazyGridState, padding: PaddingValues) = Unit
-
-@Composable
-actual fun HorizontalScrollbar(state: ScrollState, modifier: Modifier) = Unit
-
-@Composable
-actual fun HorizontalScrollbar(state: LazyListState, modifier: Modifier) = Unit

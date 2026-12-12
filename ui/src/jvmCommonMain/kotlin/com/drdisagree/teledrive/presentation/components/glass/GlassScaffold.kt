@@ -81,7 +81,3 @@ private fun GlassScaffoldContent(
         Box(Modifier.fillMaxSize().glassSource(backdrop)) { content(padding) }
     }
 }
-
-@Composable
-fun rememberScaffoldBackdrop(): GlassBackdrop? =
-    if (LocalLiquidGlass.current) rememberGlassBackdrop() else null

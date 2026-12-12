@@ -36,15 +36,5 @@ fun GlassToolbarItem(
     }
 }
 
-@Composable
-fun GlassToolbarTitle(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    GlassToolbarItem(
-        modifier = modifier,
-        contentPadding = PaddingValues(horizontal = TITLE_PADDING),
-        content = content
-    )
-}
-
 private val PILL_SIZE = 46.dp
 private val PILL_GAP = 7.dp
-private val TITLE_PADDING = 24.dp
