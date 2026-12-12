@@ -99,7 +99,6 @@ class DesktopTelegramClient(
     )
     private val ownWrites = OwnWrites()
     private val activeClaims = ConcurrentHashMap<Int, Int>()
-    private val uploadTurns = TransferTurns()
     private val downloadTurns = TransferTurns()
     private val claimCounts = ConcurrentHashMap<Int, Long>()
 
@@ -943,31 +942,11 @@ class DesktopTelegramClient(
         val pending: TdApi.Message =
             paced { send(TdApi.SendMessage(chatId, null, null, null, null, content)) }
         sentMessageId = pending.id
-        val fileId = (pending.content as? TdApi.MessageDocument)?.document?.document?.id
-        pendingFile.complete(fileId)
+        pendingFile.complete((pending.content as? TdApi.MessageDocument)?.document?.document?.id)
         pendingMessageId.complete(pending.id)
         trySend(TelegramUploadEvent.Started(pending.id))
 
-        val sender = client
-        val turns = launch {
-            if (fileId == null) return@launch
-            uploadTurns.participate { boost ->
-                // The preliminary request shares the pending message's file. Removing that
-                // request drops the boost without cancelling or resending the message.
-                if (boost) {
-                    sender?.send(
-                        TdApi.PreliminaryUploadFile(
-                            TdApi.InputFileId(fileId), TdApi.FileTypeDocument(), TURN_PRIORITY
-                        )
-                    ) { }
-                } else {
-                    sender?.send(TdApi.CancelPreliminaryUploadFile(fileId)) { }
-                }
-            }
-        }
-
         awaitClose {
-            turns.cancel()
             job.cancel()
             if (!finished) {
                 client?.send(

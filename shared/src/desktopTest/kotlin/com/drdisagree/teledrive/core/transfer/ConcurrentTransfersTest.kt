@@ -32,14 +32,18 @@ import org.junit.Test
 class ConcurrentTransfersTest {
 
     @Test
-    fun `six uploads progress together and cancellation and failure free both slots`() =
-        exercise(6, TransferType.UPLOAD)
+    fun `uploads remain serial even with six configured slots`() =
+        exercise(6, TransferType.UPLOAD, expected = 1)
 
     @Test
     fun `six downloads share the same bound`() = exercise(6, TransferType.DOWNLOAD)
 
     @Test
-    fun `one slot serializes the queue`() = exercise(1, TransferType.UPLOAD)
+    fun `one slot serializes downloads`() = exercise(1, TransferType.DOWNLOAD)
+
+    @Test
+    fun `an upload leaves five slots available for downloads`() =
+        exercise(6, TransferType.DOWNLOAD, mixed = true)
 
     @Test
     fun `claiming a stale row cannot restart a cancelled file`() = runBlocking {
@@ -58,11 +62,16 @@ class ConcurrentTransfersTest {
         }
     }
 
-    private fun exercise(limit: Int, type: TransferType) = runBlocking {
+    private fun exercise(
+        limit: Int,
+        type: TransferType,
+        expected: Int = limit,
+        mixed: Boolean = false
+    ) = runBlocking {
         SyncHarness().use { harness ->
             val db = harness.database
             val dao = db.transferDao()
-            val ids = List(limit + 2) { "file-$it" }
+            val ids = List(expected + 2) { "file-$it" }
             val finish = ids.associateWith { CompletableDeferred<Unit>() }
             val active = AtomicInteger()
             val peak = AtomicInteger()
@@ -105,7 +114,8 @@ class ConcurrentTransfersTest {
                 )
                 dao.upsert(
                     TransferEntity(
-                        id, type, fileId = id, displayName = id, localPath = path.path,
+                        id, if (mixed && (index == 0 || index == expected)) TransferType.UPLOAD else type,
+                        fileId = id, displayName = id, localPath = path.path,
                         chatId = 1, messageId = null, remoteFileId = id, sizeBytes = 16,
                         state = TransferState.QUEUED, createdAt = index.toLong(), updatedAt = 1
                     )
@@ -120,12 +130,12 @@ class ConcurrentTransfersTest {
                         rows.count { it.state == TransferState.RUNNING && it.transferredBytes > 0 } == count
                     }
                 }
-                progressing(limit)
-                assertEquals(TransferState.QUEUED, dao.byId(ids[limit])!!.state)
+                progressing(expected)
+                assertEquals(TransferState.QUEUED, dao.byId(ids[expected])!!.state)
                 dao.setState(ids[0], TransferState.CANCELLED, System.currentTimeMillis())
                 finish.getValue(ids[0]).complete(Unit)
                 dao.observeActive(20, null).first { rows ->
-                    rows.any { it.id == ids[limit] && it.transferredBytes > 0 }
+                    rows.any { it.id == ids[expected] && it.transferredBytes > 0 }
                 }
                 // Ending without Completed makes the real executor report a terminal failure.
                 finish.getValue(ids[1]).complete(Unit)
@@ -137,7 +147,7 @@ class ConcurrentTransfersTest {
                 assertEquals(TransferDrainResult.COMPLETED, drain.await())
             }
             assertEquals(TransferState.CANCELLED, dao.byId(ids[0])!!.state)
-            assertEquals(limit, peak.get())
+            assertEquals(expected, peak.get())
             assertEquals(0, active.get())
         }
     }

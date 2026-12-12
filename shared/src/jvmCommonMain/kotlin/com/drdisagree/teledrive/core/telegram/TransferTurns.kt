@@ -6,7 +6,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 
 /**
- * Equal-priority requests can wait behind the first file for its entire upload or download.
+ * Equal-priority requests can wait behind the first file for its entire download.
  * Give each active file a brief priority boost in FIFO order. Keep the original requests alive
  * so TDLib can still use spare capacity and a single request needs no extra calls.
  */
