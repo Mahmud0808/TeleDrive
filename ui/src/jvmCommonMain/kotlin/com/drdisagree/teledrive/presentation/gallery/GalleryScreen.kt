@@ -425,7 +425,7 @@ private fun MenuAction.thenRun(after: () -> Unit): MenuAction = copy(
 fun GalleryScreen(
     onOpenFile: (String, PreviewSequence) -> Unit,
     onOpenAlbum: (MediaAlbum) -> Unit = {},
-    onOpenFolder: (String, String) -> Unit,
+    onOpenFolder: ((String, String) -> Unit)?,
     onBack: (() -> Unit)? = null,
     viewModel: GalleryViewModel = koinViewModel()
 ) {
@@ -487,7 +487,8 @@ fun GalleryScreen(
         LazyListState()
     }
     val allSelected by viewModel.allSelected.collectAsStateWithLifecycle()
-    val previewSequence by viewModel.previewSequence.collectAsStateWithLifecycle()
+    val sequence by viewModel.previewSequence.collectAsStateWithLifecycle()
+    val previewSequence = sequence ?: return
     val mediaGridState = rememberSaveable(state.tab, saver = LazyGridState.Saver) {
         LazyGridState()
     }
@@ -546,18 +547,20 @@ fun GalleryScreen(
                     icon = Icons.Filled.OfflinePin
                 ) { viewModel.setSelectedAvailableOffline(!state.allSelectedAvailableOffline) }
             )
-            add(
-                MenuAction(
-                    label = stringResource(Res.string.files_hide),
-                    icon = Icons.Filled.VisibilityOff
-                ) { viewModel.hideSelected(true) }
-            )
-            add(
-                MenuAction(
-                    label = stringResource(Res.string.files_archive),
-                    icon = Icons.Filled.Archive
-                ) { viewModel.archiveSelected(true) }
-            )
+            if (!viewModel.hidden) {
+                add(
+                    MenuAction(
+                        label = stringResource(Res.string.files_hide),
+                        icon = Icons.Filled.VisibilityOff
+                    ) { viewModel.hideSelected(true) }
+                )
+                add(
+                    MenuAction(
+                        label = stringResource(Res.string.files_archive),
+                        icon = Icons.Filled.Archive
+                    ) { viewModel.archiveSelected(true) }
+                )
+            }
         }
         val actions = buildList {
             if (state.selection.size == 1) {
@@ -568,12 +571,14 @@ fun GalleryScreen(
                     ) { viewModel.requestRenameSelected() }
                 )
             }
-            add(
-                MenuAction(
-                    label = stringResource(Res.string.files_move_to),
-                    icon = Icons.AutoMirrored.Filled.DriveFileMove
-                ) { showMovePicker = true }
-            )
+            if (!viewModel.hidden) {
+                add(
+                    MenuAction(
+                        label = stringResource(Res.string.files_move_to),
+                        icon = Icons.AutoMirrored.Filled.DriveFileMove
+                    ) { showMovePicker = true }
+                )
+            }
             if (storage.isNotEmpty()) {
                 add(
                     MenuAction(
@@ -592,7 +597,7 @@ fun GalleryScreen(
             )
             val containingFolder = state.capabilities.soleFolderId
             val selectedId = state.selection.singleOrNull()
-            if (containingFolder != null && selectedId != null) {
+            if (onOpenFolder != null && containingFolder != null && selectedId != null) {
                 add(
                     MenuAction(
                         label = stringResource(Res.string.search_open_folder),
@@ -730,8 +735,8 @@ fun GalleryScreen(
             onDismiss = viewModel::dismissFileInfo,
             folderPath = info.folderPath,
             onOpenFolder = info.file.folderId
-                ?.takeUnless { info.file.isArchived }
-                ?.let { folderId -> { onOpenFolder(folderId, info.file.id) } }
+                ?.takeUnless { info.file.isArchived || onOpenFolder == null }
+                ?.let { folderId -> { onOpenFolder?.invoke(folderId, info.file.id) } }
         )
     }
 
@@ -999,14 +1004,14 @@ fun GalleryScreen(
                         bottomPadding = padding.calculateBottomPadding() + LocalBottomBarInset.current,
                         onOpenAlbum = onOpenAlbum,
                         onAlbumMenu = { album, at ->
-                            album.folderId?.let { id ->
+                            album.folderId?.takeUnless { viewModel.hidden }?.let { id ->
                                 viewModel.openAlbumMenu(id)
                                 albumMenuAt = at
                             }
                         },
                         selectedAlbumId = selectedAlbum?.id,
                         onAlbumLongPress = { album ->
-                            album.folderId?.let(viewModel::openAlbumMenu)
+                            album.folderId?.takeUnless { viewModel.hidden }?.let(viewModel::openAlbumMenu)
                         },
                         onAlbumDeselect = viewModel::dismissAlbumMenu,
                         onZoomIn = viewModel::zoomAlbumsIn,
@@ -1107,7 +1112,7 @@ fun GalleryScreen(
                         if (viewModel.hasSelection()) confirmTrash = true
                     },
                     onRename = { index -> mediaIdAt(index)?.let(viewModel::requestRename) },
-                    onCut = { index ->
+                    onCut = if (viewModel.hidden) null else { index ->
                         selectIfNone(index)
                         viewModel.cutSelected()
                     },
