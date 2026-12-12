@@ -337,6 +337,7 @@
     <string name="files_files_exist_message">Reemplazar mueve los archivos existentes a la Papelera. Conservar ambos sube los archivos nuevos con un número añadido a cada nombre.</string>
     <string name="files_file_replace">Reemplazar</string>
     <string name="files_file_keep_both">Conservar ambos</string>
+    <string name="files_file_skip">Omitir</string>
     <string name="files_import_preparing">Preparando archivos para subir…</string>
     <string name="files_import_restored">Se restauraron %1$d de la papelera</string>
     <string name="files_import_uploading">Subiendo %1$d</string>

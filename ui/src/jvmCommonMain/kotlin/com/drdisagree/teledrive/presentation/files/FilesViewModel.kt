@@ -783,14 +783,24 @@ class FilesViewModel(
     fun keepBothFiles() = resolveFileConflict(replace = false)
 
     private fun resolveFileConflict(replace: Boolean) {
+        val size = _fileConflict.value?.pending?.size ?: return
+        val choice = if (replace) FileConflictChoice.REPLACE else FileConflictChoice.KEEP_BOTH
+        resolveFileConflicts(List(size) { choice })
+    }
+
+    fun resolveFileConflicts(choices: List<FileConflictChoice>) {
         val conflict = _fileConflict.getAndUpdate { null } ?: return
         importScope.launch {
-            if (replace) {
-                trashRepository.moveFilesToTrash(
-                    conflict.pending.flatMap { it.clashingIds }.distinct()
-                )
-            }
-            val outcomes = conflict.pending.map { uploadImported(it.file, it.destination) }
+            val decided = conflict.pending.zip(choices)
+            decided.filter { it.second == FileConflictChoice.SKIP }
+                .forEach { (pending, _) -> fileImporter.discard(pending.file) }
+            val replaced = decided.filter { it.second == FileConflictChoice.REPLACE }
+                .flatMap { (pending, _) -> pending.clashingIds }
+                .distinct()
+            if (replaced.isNotEmpty()) trashRepository.moveFilesToTrash(replaced)
+            val outcomes = decided.filter { it.second != FileConflictChoice.SKIP }
+                .map { (pending, _) -> uploadImported(pending.file, pending.destination) }
+            if (outcomes.isEmpty()) return@launch
             _messages.tryEmit(
                 importSummary(
                     imported = outcomes.count { it == ImportOutcome.IMPORTED },

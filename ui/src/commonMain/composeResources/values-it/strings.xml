@@ -337,6 +337,7 @@
     <string name="files_files_exist_message">Sostituisci sposta i file esistenti nel Cestino. Mantieni entrambi carica i nuovi file con un numero aggiunto a ciascun nome.</string>
     <string name="files_file_replace">Sostituisci</string>
     <string name="files_file_keep_both">Mantieni entrambi</string>
+    <string name="files_file_skip">Salta</string>
     <string name="files_import_preparing">Preparazione dei file per il caricamento…</string>
     <string name="files_import_restored">Ripristinati %1$d elementi dal cestino</string>
     <string name="files_import_uploading">Caricamento di %1$d elementi</string>

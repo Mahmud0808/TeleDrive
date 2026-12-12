@@ -936,7 +936,14 @@ fun FilesScreen(
     }
 
     val fileConflict by viewModel.fileConflict.collectAsStateWithLifecycle()
-    fileConflict?.let { conflict ->
+    fileConflict?.takeIf { it.pending.size > 1 }?.let { conflict ->
+        FileConflictListDialog(
+            conflict = conflict,
+            onConfirm = viewModel::resolveFileConflicts,
+            onDismiss = viewModel::cancelFileImport
+        )
+    }
+    fileConflict?.takeIf { it.pending.size == 1 }?.let { conflict ->
         val single = conflict.pending.singleOrNull()
         GlassAlertDialog(
             onDismissRequest = viewModel::cancelFileImport,
