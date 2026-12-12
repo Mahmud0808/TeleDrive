@@ -1,6 +1,5 @@
 package com.drdisagree.teledrive.presentation.home
 
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -8,6 +7,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.glass.GlassAlertDialog
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.home_encrypted_later
 import com.drdisagree.teledrive.resources.home_encrypted_message
@@ -23,7 +23,7 @@ fun EncryptedFilesDialog(
     onOpenSettings: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.home_encrypted_title)) },
         text = { FocusRingHost { Text(pluralStringResource(Res.plurals.home_encrypted_message, count, count)) } },

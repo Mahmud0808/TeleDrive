@@ -9,13 +9,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import com.drdisagree.teledrive.presentation.components.glass.GlassModalBottomSheet
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.info_added
 import com.drdisagree.teledrive.resources.info_backup
@@ -48,7 +48,7 @@ fun FileInfoSheet(
     file: DriveFile,
     onDismiss: () -> Unit
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    GlassModalBottomSheet(onDismissRequest = onDismiss) {
         FocusRingHost {
             Column(
                 modifier = Modifier

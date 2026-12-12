@@ -81,6 +81,11 @@ object GlassStyles {
 
     @Composable
     @ReadOnlyComposable
+    fun dialog(cornerRadius: Dp, color: Color): GlassStyle =
+        menu(cornerRadius).copy(tint = color.copy(alpha = TINT_ALPHA))
+
+    @Composable
+    @ReadOnlyComposable
     private fun isDark(): Boolean = MaterialTheme.colorScheme.surface.luminance() < 0.5f
 
     private const val TINT_ALPHA = 0.85f

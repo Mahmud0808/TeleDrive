@@ -268,6 +268,7 @@ class ChannelRepositoryImpl(
                 paused.intersect(folders).joinToString(FOLDER_SEPARATOR)
             )
         }
+
         val replacing = replacingBackupFolders(chatId)
         if (replacing.any { it !in folders }) {
             channelDao.setReplacingBackupFolders(
@@ -297,6 +298,7 @@ class ChannelRepositoryImpl(
         val current = replacingBackupFolders(chatId)
         val updated = if (replacing) current + folder else current - folder
         if (updated == current) return
+
         channelDao.setReplacingBackupFolders(chatId, updated.joinToString(FOLDER_SEPARATOR))
     }
 

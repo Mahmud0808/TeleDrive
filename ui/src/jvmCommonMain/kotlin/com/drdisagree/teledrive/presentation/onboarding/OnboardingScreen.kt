@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.presentation.onboarding
 
+import com.drdisagree.teledrive.presentation.components.glass.GlassAlertDialog
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.CubicBezierEasing
@@ -51,7 +52,6 @@ import androidx.compose.material.icons.filled.Photo
 import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.Sms
 import androidx.compose.material.icons.filled.VpnKey
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -64,7 +64,6 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -118,6 +117,7 @@ import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.QrCode
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.dpadExit
+import com.drdisagree.teledrive.presentation.components.glass.GlassModalBottomSheet
 import com.drdisagree.teledrive.presentation.platform.LocalPermissionRequester
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.LocalSystemScreens
@@ -711,7 +711,7 @@ private fun BlockedNetworkCard(onOpenProxy: () -> Unit) {
 @Composable
 private fun ApiGuideDialog(onDismiss: () -> Unit) {
     val uriHandler = LocalUriHandler.current
-    AlertDialog(
+    GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.onboarding_get_api_keys)) },
         text = {
@@ -1100,7 +1100,7 @@ private fun CountryPickerSheet(
         }
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    GlassModalBottomSheet(onDismissRequest = onDismiss) {
         FocusRingHost {
             Column(modifier = Modifier.padding(horizontal = 20.dp)) {
                 Text(

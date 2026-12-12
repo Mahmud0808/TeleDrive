@@ -102,6 +102,7 @@ class BackupRepositoryImpl(
         } else {
             emptySet()
         }
+
         val candidates = mutableListOf<File>()
         val replacingCandidates = mutableSetOf<File>()
         var unreadable = 0
@@ -208,6 +209,7 @@ class BackupRepositoryImpl(
     private suspend fun trashReplacedVersion(fileId: String, source: File) {
         val previous = fileDao.byId(fileId) ?: return
         if (previous.messageId == null || previous.trashedAt != null) return
+
         if (previous.localPath == source.absolutePath) fileDao.setLocalPath(previous.id, null)
         trashRepository.moveFilesToTrash(listOf(previous.id))
         SafeLog.d(TAG, "Moved the previous version of a changed file to trash")

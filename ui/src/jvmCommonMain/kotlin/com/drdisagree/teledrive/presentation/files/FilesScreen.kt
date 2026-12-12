@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.presentation.files
 
+import com.drdisagree.teledrive.presentation.components.glass.GlassAlertDialog
 import com.drdisagree.teledrive.presentation.components.glass.LocalGlassBackdrop
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.heightIn
@@ -61,7 +62,6 @@ import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
@@ -865,7 +865,7 @@ fun FilesScreen(
     val folderConflict by viewModel.folderConflict.collectAsStateWithLifecycle()
     folderConflict?.let { conflict ->
         val single = conflict.names.singleOrNull()
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = viewModel::cancelFolderImport,
             title = {
                 Text(
@@ -918,7 +918,7 @@ fun FilesScreen(
     val fileConflict by viewModel.fileConflict.collectAsStateWithLifecycle()
     fileConflict?.let { conflict ->
         val single = conflict.pending.singleOrNull()
-        AlertDialog(
+        GlassAlertDialog(
             onDismissRequest = viewModel::cancelFileImport,
             title = {
                 Text(

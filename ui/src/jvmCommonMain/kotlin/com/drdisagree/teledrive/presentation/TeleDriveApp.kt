@@ -91,6 +91,7 @@ import com.drdisagree.teledrive.presentation.applock.LockScreen
 import com.drdisagree.teledrive.presentation.components.LocalCompactLayout
 import com.drdisagree.teledrive.presentation.components.glass.GlassBackdrop
 import com.drdisagree.teledrive.presentation.components.glass.GlassStyles
+import com.drdisagree.teledrive.presentation.components.glass.LocalGlassDialogBackdrop
 import com.drdisagree.teledrive.presentation.components.glass.LocalLiquidGlass
 import com.drdisagree.teledrive.presentation.components.glass.liquidGlass
 import com.drdisagree.teledrive.presentation.components.glass.glassSource
@@ -198,26 +199,37 @@ fun TeleDriveApp(
         themeStyle = state.themeStyle,
         pureBlack = state.pureBlack
     ) {
+        val dialogBackdrop = if (liquidGlass) rememberGlassBackdrop() else null
+
         CompositionLocalProvider(
             (LocalLocaleList as ProvidableCompositionLocal<LocaleList>) provides targetLocaleList,
             LocalCompactLayout provides state.compactLayout,
-            LocalLiquidGlass provides liquidGlass
+            LocalLiquidGlass provides liquidGlass,
+            LocalGlassDialogBackdrop provides dialogBackdrop
         ) {
-            when {
-                state.loading -> Box(
-                    Modifier
-                        .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.background)
-                )
-                state.locked -> LockScreen(onUnlocked = viewModel::unlock)
-                else -> MainScaffold(
-                    pendingShare = pendingShare,
-                    onboardingComplete = state.onboardingComplete,
-                    notificationDestination = notificationDestination,
-                    onDestinationHandled = onDestinationHandled,
-                    onUpdateRequested = { viewModel.checkForUpdate(force = true) },
-                    driveMissing = viewModel.driveMissing
-                )
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .glassSource(dialogBackdrop)
+            ) {
+                when {
+                    state.loading -> Box(
+                        Modifier
+                            .fillMaxSize()
+                            .background(MaterialTheme.colorScheme.background)
+                    )
+
+                    state.locked -> LockScreen(onUnlocked = viewModel::unlock)
+
+                    else -> MainScaffold(
+                        pendingShare = pendingShare,
+                        onboardingComplete = state.onboardingComplete,
+                        notificationDestination = notificationDestination,
+                        onDestinationHandled = onDestinationHandled,
+                        onUpdateRequested = { viewModel.checkForUpdate(force = true) },
+                        driveMissing = viewModel.driveMissing
+                    )
+                }
             }
             if (sessionBroken || sessionRevoked) {
                 SessionBrokenDialog(

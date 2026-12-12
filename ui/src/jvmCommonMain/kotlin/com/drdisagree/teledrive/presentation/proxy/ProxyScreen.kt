@@ -56,7 +56,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -102,6 +101,7 @@ import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.dpadExit
+import com.drdisagree.teledrive.presentation.components.glass.GlassModalBottomSheet
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
@@ -583,7 +583,7 @@ private fun ProxyEditorSheet(
             portNumber in ProxyLink.MIN_PORT..ProxyLink.MAX_PORT &&
             (type != TelegramProxyType.MTPROTO || secret.isNotBlank())
 
-    ModalBottomSheet(
+    GlassModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = formSheetState(),
         contentWindowInsets = { SheetTopInset }
@@ -739,7 +739,7 @@ private fun ProxyEditorSheet(
 private fun ImportLinkSheet(onImport: (String) -> Unit, onDismiss: () -> Unit) {
     var link by remember { mutableStateOf("") }
 
-    ModalBottomSheet(
+    GlassModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = formSheetState(),
         contentWindowInsets = { SheetTopInset }
