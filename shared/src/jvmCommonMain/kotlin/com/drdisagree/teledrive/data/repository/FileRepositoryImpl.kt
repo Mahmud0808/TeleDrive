@@ -177,6 +177,9 @@ class FileRepositoryImpl(
     override suspend fun getFiles(ids: List<String>): List<DriveFile> =
         rowsByIds(ids).map { it.toDomain() }
 
+    override fun observeHiddenLocation(folderId: String?, fileId: String?): Flow<Boolean> =
+        fileDao.observeHiddenLocation(folderId, fileId)
+
     override fun observeRecent(limit: Int): Flow<List<DriveFile>> =
         activeChannel.observe().flatMapLatest { chatId ->
             fileDao.observeRecent(limit, chatId).map { list -> list.map { it.toDomain() } }

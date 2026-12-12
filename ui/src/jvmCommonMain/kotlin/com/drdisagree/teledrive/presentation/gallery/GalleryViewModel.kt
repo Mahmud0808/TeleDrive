@@ -192,7 +192,7 @@ class GalleryViewModel(
             capabilities = capabilities,
             loaded = true
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), GalleryUiState())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000, 0), GalleryUiState())
 
     val days: StateFlow<List<GalleryDay>> = spec
         .flatMapLatest { current ->
@@ -328,7 +328,7 @@ class GalleryViewModel(
     }
 
     suspend fun childFolders(parentId: String?): List<DriveFolder> =
-        fileRepository.observeFolders(parentId, showHidden = true, showArchived = true).first()
+        fileRepository.observeFolders(parentId, showHidden = false, showArchived = true).first()
 
     suspend fun createFolderIn(parentId: String?, name: String): Boolean =
         when (val result = fileRepository.createFolder(parentId, name)) {

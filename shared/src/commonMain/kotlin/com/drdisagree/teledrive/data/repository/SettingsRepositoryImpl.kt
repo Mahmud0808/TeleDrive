@@ -132,6 +132,8 @@ class SettingsRepositoryImpl(
                 defaults.layoutDensity
             ),
             showHiddenFiles = this[PreferenceKeys.SHOW_HIDDEN_FILES] ?: defaults.showHiddenFiles,
+            hiddenPinSalt = this[PreferenceKeys.HIDDEN_PIN_SALT],
+            hiddenPinHash = this[PreferenceKeys.HIDDEN_PIN_HASH],
             showArchivedFiles = this[PreferenceKeys.SHOW_ARCHIVED_FILES]
                 ?: defaults.showArchivedFiles,
             showRecentFiles = this[PreferenceKeys.SHOW_RECENT_FILES] ?: defaults.showRecentFiles,
@@ -230,6 +232,10 @@ class SettingsRepositoryImpl(
         this[PreferenceKeys.ALBUM_GRID_SIZE] = prefs.albumGridSize
         this[PreferenceKeys.LAYOUT_DENSITY] = prefs.layoutDensity.name
         this[PreferenceKeys.SHOW_HIDDEN_FILES] = prefs.showHiddenFiles
+        prefs.hiddenPinSalt?.let { this[PreferenceKeys.HIDDEN_PIN_SALT] = it }
+            ?: remove(PreferenceKeys.HIDDEN_PIN_SALT)
+        prefs.hiddenPinHash?.let { this[PreferenceKeys.HIDDEN_PIN_HASH] = it }
+            ?: remove(PreferenceKeys.HIDDEN_PIN_HASH)
         this[PreferenceKeys.SHOW_ARCHIVED_FILES] = prefs.showArchivedFiles
         this[PreferenceKeys.SHOW_RECENT_FILES] = prefs.showRecentFiles
         this[PreferenceKeys.LINK_PREVIEWS] = prefs.linkPreviews

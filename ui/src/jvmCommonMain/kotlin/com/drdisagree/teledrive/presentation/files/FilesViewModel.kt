@@ -110,7 +110,8 @@ class FilesViewModel(
     private val mergedFolders: MergedFolders
 ) : ViewModel() {
 
-    private val folderId: String? = savedStateHandle.toRoute<Route.Files>().folderId
+    private val route = savedStateHandle.toRoute<Route.Files>()
+    private val folderId = route.folderId
 
     val listPosition = ListPosition(savedStateHandle)
 
@@ -181,7 +182,7 @@ class FilesViewModel(
             FileQuerySpec(
                 folderId = folderId,
                 filterByFolder = true,
-                showHidden = folder?.isHidden == true,
+                showHidden = route.hidden,
                 showArchived = folder?.isArchived == true,
                 sortField = prefs.sortField,
                 sortDirection = prefs.sortDirection
@@ -221,7 +222,7 @@ class FilesViewModel(
         }.flatMapLatest { (prefs, folder) ->
             fileRepository.observeFolders(
                 parentId = folderId,
-                showHidden = folder?.isHidden == true,
+                showHidden = route.hidden,
                 showArchived = folder?.isArchived == true,
                 sortField = prefs.sortField,
                 sortDirection = prefs.sortDirection
@@ -246,7 +247,7 @@ class FilesViewModel(
             folderGone = folderId != null && (folder == null || folder.isTrashed),
             capabilities = capabilities
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), FilesUiState())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000, 0), FilesUiState())
 
     private var folderGoneNoticed = false
 
@@ -600,7 +601,7 @@ class FilesViewModel(
     }
 
     suspend fun childFolders(parentId: String?): List<DriveFolder> =
-        fileRepository.observeFolders(parentId, showHidden = true, showArchived = true).first()
+        fileRepository.observeFolders(parentId, showHidden = false, showArchived = true).first()
 
     suspend fun folderName(id: String): String =
         fileRepository.getFolder(id)?.name.orEmpty()

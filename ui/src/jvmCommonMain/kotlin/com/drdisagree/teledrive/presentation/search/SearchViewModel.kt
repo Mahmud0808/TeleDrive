@@ -273,7 +273,7 @@ class SearchViewModel(
     }
 
     suspend fun childFolders(parentId: String?): List<DriveFolder> =
-        fileRepository.observeFolders(parentId, showHidden = true, showArchived = true).first()
+        fileRepository.observeFolders(parentId, showHidden = false, showArchived = true).first()
 
     suspend fun createFolderIn(parentId: String?, name: String): Boolean =
         when (val result = fileRepository.createFolder(parentId, name)) {

@@ -1,6 +1,22 @@
 package com.drdisagree.teledrive.presentation.navigation
 
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.currentBackStackEntryAsState
+import com.drdisagree.teledrive.core.security.HiddenPinManager
+import com.drdisagree.teledrive.domain.repository.FileRepository
+import com.drdisagree.teledrive.presentation.collection.CollectionType
+import com.drdisagree.teledrive.presentation.security.HiddenPinUnlockDialog
+import com.drdisagree.teledrive.resources.settings_hidden_pin_enter
+import com.drdisagree.teledrive.resources.settings_hidden_pin_unlock
+import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
@@ -42,7 +58,20 @@ fun AppNavHost(
     verticalTabMotion: Boolean = false
 ) {
     val currentEntry by navController.currentBackStackEntryAsState()
-    LaunchedEffect(currentEntry) { tabSwitch.end() }
+    val pin: HiddenPinManager = koinInject()
+    LaunchedEffect(currentEntry) {
+        tabSwitch.end()
+        val entry = currentEntry ?: return@LaunchedEffect
+        val destination = entry.destination
+        val inside = when {
+            destination.hasRoute(Route.Collection::class) ->
+                entry.toRoute<Route.Collection>().type == CollectionType.HIDDEN.name
+            destination.hasRoute(Route.Files::class) -> entry.toRoute<Route.Files>().hidden
+            destination.hasRoute(Route.Preview::class) -> entry.toRoute<Route.Preview>().hiddenOnly
+            else -> destination.hasRoute(Route.NoteEditor::class)
+        }
+        if (!inside) pin.lockNow()
+    }
     NavHost(
         navController = navController,
         startDestination = startDestination,
@@ -124,37 +153,39 @@ fun AppNavHost(
             }
         }
         composable<Route.Files> { entry ->
-            UnderBottomBar {
-                val filesRoute = entry.toRoute<Route.Files>()
-                val isRoot = filesRoute.folderId == null
-                FilesScreen(
-                    focusFileId = filesRoute.focusFileId,
-                    onOpenFolder = { navController.navigateOnce(Route.Files(it)) },
-                    onOpenCrumb = { folderId ->
-                        val route = Route.Files(folderId)
-                        if (!navController.popBackStack(route, inclusive = false)) {
-                            navController.navigateOnce(route)
+            val filesRoute = entry.toRoute<Route.Files>()
+            HiddenGate(navController, filesRoute.hidden, folderId = filesRoute.folderId) {
+                UnderBottomBar {
+                    val isRoot = filesRoute.folderId == null
+                    FilesScreen(
+                        focusFileId = filesRoute.focusFileId,
+                        onOpenFolder = { navController.navigateOnce(Route.Files(it, hidden = filesRoute.hidden)) },
+                        onOpenCrumb = { folderId ->
+                            val route = Route.Files(folderId, hidden = folderId != null && filesRoute.hidden)
+                            if (!navController.popBackStack(route, inclusive = false)) {
+                                navController.navigateOnce(route)
+                            }
+                        },
+                        onOpenFile = { id, sequence ->
+                            navController.navigateOnce(sequence.copy(hiddenOnly = filesRoute.hidden).routeFor(id))
+                        },
+                        onOpenSearch = { navController.navigateOnce(Route.Search()) },
+                        onNewNote = { folderId ->
+                            navController.navigateOnce(Route.NoteEditor(folderId = folderId))
+                        },
+                        onEditNote = { fileId, title ->
+                            navController.navigateOnce(
+                                Route.NoteEditor(fileId = fileId, title = title)
+                            )
+                        },
+                        onBack = if (isRoot) null else ({ navController.popBackStackOnce() }),
+                        onReplaceFolder = { survivorId ->
+                            navController.navigate(Route.Files(survivorId, hidden = filesRoute.hidden)) {
+                                popUpTo(filesRoute) { inclusive = true }
+                            }
                         }
-                    },
-                    onOpenFile = { id, sequence ->
-                        navController.navigateOnce(sequence.routeFor(id))
-                    },
-                    onOpenSearch = { navController.navigateOnce(Route.Search()) },
-                    onNewNote = { folderId ->
-                        navController.navigateOnce(Route.NoteEditor(folderId = folderId))
-                    },
-                    onEditNote = { fileId, title ->
-                        navController.navigateOnce(
-                            Route.NoteEditor(fileId = fileId, title = title)
-                        )
-                    },
-                    onBack = if (isRoot) null else ({ navController.popBackStackOnce() }),
-                    onReplaceFolder = { survivorId ->
-                        navController.navigate(Route.Files(survivorId)) {
-                            popUpTo(filesRoute) { inclusive = true }
-                        }
-                    }
-                )
+                    )
+                }
             }
         }
         composable<Route.Gallery> {
@@ -175,17 +206,19 @@ fun AppNavHost(
                 )
             }
         }
-        composable<Route.GalleryAlbum> {
-            UnderBottomBar {
-                GalleryScreen(
-                    onOpenFile = { id, sequence ->
-                        navController.navigateOnce(sequence.routeFor(id))
-                    },
-                    onOpenFolder = { folderId, fileId ->
-                        navController.navigateOnce(Route.Files(folderId, fileId))
-                    },
-                    onBack = { navController.popBackStackOnce() }
-                )
+        composable<Route.GalleryAlbum> { entry ->
+            HiddenGate(navController, false, folderId = entry.toRoute<Route.GalleryAlbum>().folderId) {
+                UnderBottomBar {
+                    GalleryScreen(
+                        onOpenFile = { id, sequence ->
+                            navController.navigateOnce(sequence.routeFor(id))
+                        },
+                        onOpenFolder = { folderId, fileId ->
+                            navController.navigateOnce(Route.Files(folderId, fileId))
+                        },
+                        onBack = { navController.popBackStackOnce() }
+                    )
+                }
             }
         }
         composable<Route.Preview>(
@@ -193,15 +226,21 @@ fun AppNavHost(
             exitTransition = { NavigationTransitions.fadeThroughExit() },
             popEnterTransition = { NavigationTransitions.fadeThroughEnter() },
             popExitTransition = { NavigationTransitions.previewExit() }
-        ) {
-            LocalPlatformScreens.current.Preview(
-                onBack = { navController.popBackStackOnce() },
-                onEditNote = { fileId, title ->
-                    navController.navigateOnce(
-                        Route.NoteEditor(fileId = fileId, title = title)
-                    )
-                }
-            )
+        ) { entry ->
+            val preview = entry.toRoute<Route.Preview>()
+            val parent = preview.folderId.takeIf {
+                preview.hiddenOnly && preview.filterByFolder && preview.categories == null
+            }
+            HiddenGate(navController, preview.hiddenOnly, folderId = parent) {
+                LocalPlatformScreens.current.Preview(
+                    onBack = { navController.popBackStackOnce() },
+                    onEditNote = { fileId, title ->
+                        navController.navigateOnce(
+                            Route.NoteEditor(fileId = fileId, title = title)
+                        )
+                    }
+                )
+            }
         }
         composable<Route.Transfers> {
             TransfersScreen(onBack = { navController.popBackStackOnce() })
@@ -217,17 +256,23 @@ fun AppNavHost(
                 }
             )
         }
-        composable<Route.Collection> {
-            CollectionScreen(
-                onBack = { navController.popBackStackOnce() },
-                onOpenFile = { id, sequence ->
-                    navController.navigateOnce(sequence.routeFor(id))
-                },
-                onOpenFolder = { navController.navigateOnce(Route.Files(it)) }
-            )
+        composable<Route.Collection> { entry ->
+            val hidden = entry.toRoute<Route.Collection>().type == CollectionType.HIDDEN.name
+            HiddenGate(navController, hidden) {
+                CollectionScreen(
+                    onBack = { navController.popBackStackOnce() },
+                    onOpenFile = { id, sequence ->
+                        navController.navigateOnce(sequence.routeFor(id))
+                    },
+                    onOpenFolder = { navController.navigateOnce(Route.Files(it, hidden = hidden)) }
+                )
+            }
         }
-        composable<Route.NoteEditor> {
-            NoteEditorScreen(onBack = { navController.popBackStackOnce() })
+        composable<Route.NoteEditor> { entry ->
+            val note = entry.toRoute<Route.NoteEditor>()
+            HiddenGate(navController, null, note.folderId, note.fileId) {
+                NoteEditorScreen(onBack = { navController.popBackStackOnce() })
+            }
         }
         composable<Route.Channels> {
             ChannelsScreen(onBack = { navController.popBackStackOnce() })
@@ -268,6 +313,76 @@ fun AppNavHost(
         }
         composable<Route.Proxy> {
             ProxyScreen(onBack = { navController.popBackStackOnce() })
+        }
+    }
+}
+
+/** Do not compose a protected screen (or start its viewer) until access is known. */
+@Composable
+private fun HiddenGate(
+    navController: NavHostController,
+    hidden: Boolean?,
+    folderId: String? = null,
+    fileId: String? = null,
+    content: @Composable () -> Unit
+) {
+    val protected = if (folderId != null || fileId != null) {
+        val files: FileRepository = koinInject()
+        val location by remember(folderId, fileId) {
+            files.observeHiddenLocation(folderId, fileId)
+        }.collectAsState(initial = null)
+        val current = location ?: return
+        if (hidden != null && current != hidden) {
+            LaunchedEffect(Unit) { navController.popBackStackOnce() }
+            return
+        }
+        current
+    } else hidden == true
+
+    if (!protected) {
+        content()
+        return
+    }
+
+    val manager: HiddenPinManager = koinInject()
+    HiddenPinGate(manager, onDismiss = { navController.popBackStackOnce() }, content)
+}
+
+@Composable
+internal fun HiddenPinGate(
+    manager: HiddenPinManager,
+    onDismiss: () -> Unit,
+    content: @Composable () -> Unit
+) {
+    val open by manager.open.collectAsState(initial = null)
+    when (open) {
+        null -> return
+        true -> content()
+        false -> {
+            val lifecycle = LocalLifecycleOwner.current.lifecycle
+            val state by lifecycle.currentStateFlow.collectAsState()
+            if (state != Lifecycle.State.RESUMED) return
+            val scope = rememberCoroutineScope()
+            var wrong by remember { mutableStateOf(false) }
+            var working by remember { mutableStateOf(false) }
+            HiddenPinUnlockDialog(
+                title = stringResource(Res.string.settings_hidden_pin_enter),
+                confirmLabel = stringResource(Res.string.settings_hidden_pin_unlock),
+                wrongPin = wrong,
+                working = working,
+                onPinChange = { wrong = false },
+                onConfirm = { pin ->
+                    working = true
+                    scope.launch {
+                        try {
+                            wrong = !manager.unlock(pin.toCharArray())
+                        } finally {
+                            working = false
+                        }
+                    }
+                },
+                onDismiss = onDismiss
+            )
         }
     }
 }

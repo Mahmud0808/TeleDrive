@@ -3,6 +3,7 @@ package com.drdisagree.teledrive.data.repository
 import androidx.paging.PagingSource
 import com.drdisagree.teledrive.data.local.FileQueryBuilder
 import com.drdisagree.teledrive.data.local.entity.FileEntity
+import com.drdisagree.teledrive.data.local.entity.FolderEntity
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
@@ -23,6 +24,37 @@ class GalleryQueryTest {
 
     @After
     fun tearDown() = harness.close()
+
+    @Test
+    fun `recent albums covers and deep links follow hidden ancestors and drive changes`() =
+        runBlocking {
+            val folders = harness.database.folderDao()
+            fun folder(id: String, parent: String? = null) =
+                FolderEntity(id, TEST_CHAT, parent, id, isFavorite = true, createdAt = 1, modifiedAt = 1)
+            folders.upsert(folder("secret").copy(isHidden = true))
+            folders.upsert(folder("child", "secret"))
+            folders.upsert(folder("mixed"))
+            files.upsert(photo("nested", 4).copy(folderId = "child"))
+            files.upsert(photo("hidden", 3).copy(folderId = "mixed", isHidden = true))
+            files.upsert(photo("visible", 2).copy(folderId = "mixed"))
+            files.upsert(photo("other", 9).copy(chatId = TEST_CHAT + 1))
+            files.upsert(photo("loose", 1))
+            val recent = files.observeRecent(2, TEST_CHAT)
+            val albums = files.observeAlbumsScoped(false, false, TEST_CHAT)
+            val location = files.observeHiddenLocation(null, "nested")
+            assertEquals(true, location.first())
+            assertEquals(true, files.observeHiddenLocation("child", null).first())
+            assertEquals(setOf("visible", "loose"), recent.first().map { it.id }.toSet())
+            assertEquals(listOf("mixed"), folders.observeFavorites(TEST_CHAT).first().map { it.folder.id })
+            assertEquals(
+                setOf(1L to "visible", 1L to "loose"),
+                albums.first().map { it.itemCount.toLong() to it.coverFileId }.toSet()
+            )
+            folders.setHidden("secret", false, 9)
+            assertEquals(false, location.first())
+            assertEquals(3, albums.first().size)
+            assertEquals("nested", recent.first().first().id)
+        }
 
     @Test
     fun `newest first puts one header before each day`() = runBlocking {

@@ -36,6 +36,8 @@ interface FileRepository {
 
     suspend fun getFiles(ids: List<String>): List<DriveFile>
 
+    fun observeHiddenLocation(folderId: String?, fileId: String?): Flow<Boolean>
+
     fun observeRecent(limit: Int): Flow<List<DriveFile>>
 
     fun observeAlbums(showHidden: Boolean, showArchived: Boolean): Flow<List<MediaAlbum>>

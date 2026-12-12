@@ -110,6 +110,8 @@ import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.components.ChoiceDialog
+import com.drdisagree.teledrive.presentation.security.HiddenPinManageDialog
+import com.drdisagree.teledrive.presentation.security.HiddenPinUnlockDialog
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
@@ -217,6 +219,10 @@ import com.drdisagree.teledrive.resources.settings_group_schedule
 import com.drdisagree.teledrive.resources.settings_group_space
 import com.drdisagree.teledrive.resources.settings_group_style
 import com.drdisagree.teledrive.resources.settings_group_transfers
+import com.drdisagree.teledrive.resources.settings_hidden_pin
+import com.drdisagree.teledrive.resources.settings_hidden_pin_is_set
+import com.drdisagree.teledrive.resources.settings_hidden_pin_not_set
+import com.drdisagree.teledrive.resources.settings_hidden_pin_remove
 import com.drdisagree.teledrive.resources.settings_hidden_shortcut
 import com.drdisagree.teledrive.resources.settings_hides_app_screenshots_screen
 import com.drdisagree.teledrive.resources.settings_keep_folder_structure
@@ -1014,6 +1020,10 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
             KeyHint.Unknown, KeyHint.Loading -> Unit
         }
     }
+    var showHiddenPinManageDialog by remember { mutableStateOf(false) }
+    var showHiddenPinRemoveDialog by remember { mutableStateOf(false) }
+    var hiddenPinWrong by remember { mutableStateOf(false) }
+    val hiddenPinWorking by viewModel.hiddenPinWorking.collectAsStateWithLifecycle()
 
     if (showKeyBackupDialog) {
         KeyBackupDialog(
@@ -1047,6 +1057,42 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
                     enablingEncryption = false
                     viewModel.notify(encryptionOffMessage)
                 }
+            }
+        )
+    }
+
+    if (showHiddenPinManageDialog) {
+        HiddenPinManageDialog(
+            hasPin = prefs.hiddenPinHash != null,
+            wrongCurrentPin = hiddenPinWrong,
+            working = hiddenPinWorking,
+            onPinChange = { hiddenPinWrong = false },
+            onConfirm = { current, new ->
+                viewModel.setHiddenPin(current, new) { ok ->
+                    if (ok) showHiddenPinManageDialog = false else hiddenPinWrong = true
+                }
+            },
+            onDismiss = {
+                showHiddenPinManageDialog = false
+                hiddenPinWrong = false
+            }
+        )
+    }
+    if (showHiddenPinRemoveDialog) {
+        HiddenPinUnlockDialog(
+            title = stringResource(Res.string.settings_hidden_pin_remove),
+            confirmLabel = stringResource(Res.string.settings_hidden_pin_remove),
+            wrongPin = hiddenPinWrong,
+            working = hiddenPinWorking,
+            onPinChange = { hiddenPinWrong = false },
+            onConfirm = { pin ->
+                viewModel.removeHiddenPin(pin) { ok ->
+                    if (ok) showHiddenPinRemoveDialog = false else hiddenPinWrong = true
+                }
+            },
+            onDismiss = {
+                showHiddenPinRemoveDialog = false
+                hiddenPinWrong = false
             }
         )
     }
@@ -1127,6 +1173,28 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
                 onChange = { value ->
                     viewModel.update { it.copy(encryptThumbnails = value) }
                 }
+            )
+        }
+        add {
+            SettingsClickRow(
+                icon = Icons.Filled.Lock,
+                title = stringResource(Res.string.settings_hidden_pin),
+                subtitle = stringResource(
+                    if (prefs.hiddenPinHash != null) {
+                        Res.string.settings_hidden_pin_is_set
+                    } else {
+                        Res.string.settings_hidden_pin_not_set
+                    }
+                ),
+                onClick = { showHiddenPinManageDialog = true }
+            )
+        }
+        add(visible = prefs.hiddenPinHash != null) {
+            SettingsClickRow(
+                icon = Icons.Filled.Lock,
+                title = stringResource(Res.string.settings_hidden_pin_remove),
+                subtitle = stringResource(Res.string.settings_hidden_pin_is_set),
+                onClick = { showHiddenPinRemoveDialog = true }
             )
         }
     }
