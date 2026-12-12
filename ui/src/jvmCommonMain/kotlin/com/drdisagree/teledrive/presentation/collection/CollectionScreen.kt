@@ -80,6 +80,23 @@ fun CollectionScreen(
     onOpenFolder: (String) -> Unit,
     viewModel: CollectionViewModel = koinViewModel()
 ) {
+    if (viewModel.type == CollectionType.HIDDEN) {
+        HiddenSections(onBack, onOpenFile) {
+            CollectionFiles(onBack, onOpenFile, onOpenFolder, viewModel)
+        }
+    } else {
+        CollectionFiles(onBack, onOpenFile, onOpenFolder, viewModel)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun CollectionFiles(
+    onBack: () -> Unit,
+    onOpenFile: (String, PreviewSequence) -> Unit,
+    onOpenFolder: (String) -> Unit,
+    viewModel: CollectionViewModel
+) {
     val files = viewModel.files.collectAsLazyPagingItems()
     val folders by viewModel.folders.collectAsStateWithLifecycle()
     val selection by viewModel.selection.collectAsStateWithLifecycle()

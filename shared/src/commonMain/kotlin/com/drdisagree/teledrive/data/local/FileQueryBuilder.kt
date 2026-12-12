@@ -2,6 +2,7 @@ package com.drdisagree.teledrive.data.local
 
 import androidx.room.RoomRawQuery
 import com.drdisagree.teledrive.data.local.FileQueryBuilder.build
+import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.SortDirection
@@ -9,11 +10,15 @@ import com.drdisagree.teledrive.domain.model.SortDirection
 /** Raw queries, because Room's compile-time queries cannot express every sort option. */
 object FileQueryBuilder {
 
+    // Hidden Files lists the roots of hidden trees. Gallery flattens all their media.
+    private val FileQuerySpec.hiddenMedia: Boolean
+        get() = hiddenOnly && categories.isNotEmpty()
+
     private fun coveringColumn(spec: FileQuerySpec): String? = when {
         spec.favoritesOnly -> "isFavorite"
         spec.availableOfflineOnly -> "isAvailableOffline"
         spec.archivedOnly -> "isArchived"
-        spec.hiddenOnly -> "isHidden"
+        spec.hiddenOnly && !spec.hiddenMedia -> "isHidden"
         else -> null
     }
 
@@ -30,6 +35,28 @@ object FileQueryBuilder {
     fun build(spec: FileQuerySpec): RoomRawQuery = query("*", spec)
 
     fun buildIds(spec: FileQuerySpec): RoomRawQuery = query("id", spec)
+
+    fun buildHiddenAlbums(chatId: Long?): RoomRawQuery {
+        val filters = filters(
+            FileQuerySpec(
+                chatId = chatId,
+                hiddenOnly = true,
+                showHidden = true,
+                categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO)
+            )
+        )
+        val sql = """WITH RECURSIVE ${filters.trees.joinToString(", ")},
+            media AS (
+                SELECT id, folderId, modifiedAt FROM files WHERE ${filters.where}
+            )
+            SELECT m.folderId AS folderId, f.name AS name, COUNT(*) AS itemCount,
+                   MAX(m.modifiedAt) AS latestAt,
+                   (SELECT c.id FROM media c WHERE c.folderId IS m.folderId
+                    ORDER BY c.modifiedAt DESC, c.id LIMIT 1) AS coverFileId
+              FROM media m LEFT JOIN folders f ON f.id = m.folderId
+             GROUP BY m.folderId ORDER BY latestAt DESC"""
+        return raw(sql, filters.args)
+    }
 
     fun buildGalleryDays(spec: FileQuerySpec): RoomRawQuery {
         val filters = filters(spec)
@@ -108,6 +135,8 @@ object FileQueryBuilder {
         if (chatId != null) {
             where.append(" AND chatId = ?")
             args.add(chatId)
+        } else if (spec.hiddenMedia) {
+            where.append(" AND chatId IS NULL")
         }
 
         val folderId = spec.folderId
@@ -151,7 +180,12 @@ object FileQueryBuilder {
         if (spec.notBackedUpOnly) where.append(" AND backupState != 'BACKED_UP'")
         if (spec.favoritesOnly) where.append(" AND isFavorite = 1")
         if (spec.availableOfflineOnly) where.append(" AND isAvailableOffline = 1")
-        if (spec.hiddenOnly) where.append(" AND isHidden = 1")
+        if (spec.hiddenMedia) {
+            trees += folderTree("hidden_media_folders", "isHidden")
+            where.append(" AND (isHidden = 1 OR folderId IN (SELECT id FROM hidden_media_folders))")
+        } else if (spec.hiddenOnly) {
+            where.append(" AND isHidden = 1")
+        }
         if (spec.archivedOnly) where.append(" AND isArchived = 1")
         coveringColumn(spec)?.let { column ->
             trees += folderTree("covering_folders", column)

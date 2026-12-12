@@ -135,6 +135,12 @@ class FileRepositoryImpl(
             }
         }
 
+    override fun observeHiddenAlbums(): Flow<List<MediaAlbum>> =
+        activeChannel.observe().flatMapLatest { chatId ->
+            fileDao.observeHiddenAlbums(FileQueryBuilder.buildHiddenAlbums(chatId))
+                .map { rows -> rows.map { it.toDomain() } }
+        }
+
     override fun galleryDays(spec: FileQuerySpec): Flow<List<GalleryDay>> =
         activeChannel.observe().flatMapLatest { chatId ->
             fileDao.observeGalleryDays(FileQueryBuilder.buildGalleryDays(spec.copy(chatId = chatId)))
