@@ -385,6 +385,21 @@ class GalleryViewModel(
         viewModelScope.launch { _renameTarget.value = fileRepository.getFile(id) }
     }
 
+    private val _fileInfo = MutableStateFlow<DriveFile?>(null)
+    val fileInfo: StateFlow<DriveFile?> = _fileInfo.asStateFlow()
+
+    fun showInfoForSelection() {
+        val id = selection.value.singleOrNull() ?: return
+        viewModelScope.launch {
+            _fileInfo.value = fileRepository.getFile(id)
+            clearSelection()
+        }
+    }
+
+    fun dismissFileInfo() {
+        _fileInfo.value = null
+    }
+
     private val _albumFolder = MutableStateFlow<DriveFolder?>(null)
     val albumFolder: StateFlow<DriveFolder?> = _albumFolder.asStateFlow()
 

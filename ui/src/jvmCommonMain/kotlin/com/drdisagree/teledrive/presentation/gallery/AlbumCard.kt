@@ -1,7 +1,7 @@
 package com.drdisagree.teledrive.presentation.gallery
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -36,7 +36,8 @@ fun AlbumCard(
     album: MediaAlbum,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    selected: Boolean = false
+    selected: Boolean = false,
+    onLongClick: (() -> Unit)? = null
 ) {
     val albumName = album.name ?: stringResource(Res.string.album_not_in_folder)
     Column(
@@ -46,7 +47,7 @@ fun AlbumCard(
                 if (selected) MaterialTheme.colorScheme.secondaryContainer
                 else MaterialTheme.colorScheme.surfaceContainerLow
             )
-            .clickable(role = Role.Button, onClick = onClick)
+            .combinedClickable(role = Role.Button, onLongClick = onLongClick, onClick = onClick)
             .padding(6.dp)
     ) {
         Box(

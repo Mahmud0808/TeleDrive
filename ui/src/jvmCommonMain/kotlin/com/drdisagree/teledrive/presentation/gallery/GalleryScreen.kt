@@ -107,6 +107,7 @@ import com.drdisagree.teledrive.presentation.components.FastScroller
 import com.drdisagree.teledrive.presentation.components.FastScrollerGutter
 import com.drdisagree.teledrive.presentation.components.FileGridItem
 import com.drdisagree.teledrive.presentation.components.FileListItem
+import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FolderInfoSheet
 import com.drdisagree.teledrive.presentation.components.GALLERY_SORT_FIELDS
 import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
@@ -319,6 +320,9 @@ private fun AlbumGrid(
     bottomPadding: Dp,
     onOpenAlbum: (MediaAlbum) -> Unit,
     onAlbumMenu: (MediaAlbum, Offset) -> Unit,
+    selectedAlbumId: String?,
+    onAlbumLongPress: (MediaAlbum) -> Unit,
+    onAlbumDeselect: () -> Unit,
     onZoomIn: () -> Unit,
     onZoomOut: () -> Unit
 ) {
@@ -365,8 +369,20 @@ private fun AlbumGrid(
                 val key = album.folderId ?: UNFILED_ALBUM_KEY
                 AlbumCard(
                     album = album,
-                    onClick = { onOpenAlbum(album) },
-                    selected = pointer && highlighted == key,
+                    onClick = {
+                        when {
+                            pointer || selectedAlbumId == null -> onOpenAlbum(album)
+                            album.folderId == selectedAlbumId -> onAlbumDeselect()
+                            album.folderId != null -> onAlbumLongPress(album)
+                        }
+                    },
+                    selected = (pointer && highlighted == key) ||
+                            (album.folderId != null && album.folderId == selectedAlbumId),
+                    onLongClick = if (!pointer && album.folderId != null) {
+                        { onAlbumLongPress(album) }
+                    } else {
+                        null
+                    },
                     modifier = Modifier
                         .pointerSelection(
                             enabled = pointer,
@@ -393,6 +409,14 @@ private fun AlbumGrid(
 }
 
 private const val UNFILED_ALBUM_KEY = "__unfiled__"
+
+private fun MenuAction.thenRun(after: () -> Unit): MenuAction = copy(
+    children = children.map { it.thenRun(after) },
+    onClick = {
+        onClick()
+        after()
+    }
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -563,6 +587,14 @@ fun GalleryScreen(
                     children = organize
                 )
             )
+            if (state.selection.size == 1) {
+                add(
+                    MenuAction(
+                        label = stringResource(Res.string.info_details),
+                        icon = Icons.Outlined.Info
+                    ) { viewModel.showInfoForSelection() }
+                )
+            }
             add(
                 MenuAction(
                     label = stringResource(Res.string.common_move_trash),
@@ -585,6 +617,11 @@ fun GalleryScreen(
     val albumFolder by viewModel.albumFolder.collectAsStateWithLifecycle()
     val albumRename by viewModel.albumRename.collectAsStateWithLifecycle()
     val albumInfo by viewModel.albumInfo.collectAsStateWithLifecycle()
+    val selectedAlbum = albumFolder?.takeIf { albumMenuAt == null }
+    var showAlbumOverflow by remember { mutableStateOf(false) }
+
+    AppBackHandler(enabled = selectedAlbum != null) { viewModel.dismissAlbumMenu() }
+
     val albumActions = albumFolder?.let { folder ->
         val storage = listOf(
             MenuAction(
@@ -669,6 +706,12 @@ fun GalleryScreen(
             onDismiss = { albumTrashId = null }
         )
     }
+
+    val fileInfo by viewModel.fileInfo.collectAsStateWithLifecycle()
+    fileInfo?.let { file ->
+        FileInfoSheet(file = file, onDismiss = viewModel::dismissFileInfo)
+    }
+
     albumInfo?.let { folder ->
         FolderInfoSheet(folder = folder, onDismiss = viewModel::dismissAlbumInfo)
     }
@@ -726,7 +769,49 @@ fun GalleryScreen(
             },
             topBar = {
                     Column {
-                    if (state.selectionMode && !plainClick) {
+                    if (selectedAlbum != null) {
+                        TopAppBar(
+                            colors = liftedTopAppBarColors(lifted),
+                            title = {
+                                GlassToolbarTitle {
+                                    Text(
+                                        text = selectedAlbum.name,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            },
+                            navigationIcon = {
+                                GlassToolbarItem {
+                                    IconButton(onClick = viewModel::dismissAlbumMenu) {
+                                        Icon(
+                                            Icons.Filled.Close,
+                                            contentDescription = stringResource(Res.string.common_clear_selection)
+                                        )
+                                    }
+                                }
+                            },
+                            actions = {
+                                GlassToolbarItem {
+                                    Box {
+                                        IconButton(onClick = { showAlbumOverflow = true }) {
+                                            Icon(
+                                                Icons.Filled.MoreVert,
+                                                contentDescription = stringResource(Res.string.common_actions)
+                                            )
+                                        }
+                                        ActionMenu(
+                                            expanded = showAlbumOverflow,
+                                            onDismissRequest = { showAlbumOverflow = false },
+                                            actions = albumActions.map { action ->
+                                                action.thenRun(viewModel::dismissAlbumMenu)
+                                            }
+                                        )
+                                    }
+                                }
+                            }
+                        )
+                    } else if (state.selectionMode && !plainClick) {
                         TopAppBar(
                             colors = liftedTopAppBarColors(lifted),
                             title = {
@@ -896,6 +981,11 @@ fun GalleryScreen(
                                 albumMenuAt = at
                             }
                         },
+                        selectedAlbumId = selectedAlbum?.id,
+                        onAlbumLongPress = { album ->
+                            album.folderId?.let(viewModel::openAlbumMenu)
+                        },
+                        onAlbumDeselect = viewModel::dismissAlbumMenu,
                         onZoomIn = viewModel::zoomAlbumsIn,
                         onZoomOut = viewModel::zoomAlbumsOut
                     )

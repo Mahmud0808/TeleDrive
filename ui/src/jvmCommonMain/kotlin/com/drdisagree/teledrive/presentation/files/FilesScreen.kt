@@ -454,7 +454,7 @@ fun FilesScreen(
                     ) { viewModel.editSelectedNote() }
                 )
             }
-            if (state.selectionCount + state.folderSelection.size == 1) {
+            if (state.selectionCount == 1) {
                 add(
                     MenuAction(
                         label = stringResource(Res.string.info_details),
