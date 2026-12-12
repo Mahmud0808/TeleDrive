@@ -16,9 +16,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Image
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconToggleButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -44,7 +48,7 @@ import com.drdisagree.teledrive.resources.common_cancel
 import com.drdisagree.teledrive.resources.common_save
 import org.jetbrains.compose.resources.stringResource
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun DrivePictureDialog(
     hasPicture: Boolean,
@@ -156,11 +160,12 @@ internal fun DrivePictureDialog(
         },
         confirmButton = {
             FocusRingHost {
-                TextButton(
+                Button(
                     onClick = {
                         val size = ChannelPhotoPreparer.SIZE
                         onPreset(DrivePictureRenderer.render(painter, color, size), size)
-                    }
+                    },
+                    shapes = ButtonDefaults.shapes()
                 ) {
                     Text(stringResource(Res.string.common_save))
                 }
@@ -168,7 +173,7 @@ internal fun DrivePictureDialog(
         },
         dismissButton = {
             FocusRingHost {
-                TextButton(onClick = onDismiss) {
+                OutlinedButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(Res.string.common_cancel))
                 }
             }

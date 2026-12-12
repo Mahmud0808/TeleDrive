@@ -4,7 +4,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.glass.GlassAlertDialog
@@ -36,7 +36,7 @@ fun EncryptedFilesDialog(
         },
         dismissButton = {
             FocusRingHost {
-                TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
+                OutlinedButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(Res.string.home_encrypted_later))
                 }
             }

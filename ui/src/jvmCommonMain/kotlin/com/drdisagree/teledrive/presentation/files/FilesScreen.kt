@@ -72,6 +72,7 @@ import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -919,12 +920,12 @@ fun FilesScreen(
             },
             dismissButton = {
                 FocusRingHost {
-                    Row {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         TextButton(
                             onClick = viewModel::cancelFolderImport,
                             shapes = ButtonDefaults.shapes()
                         ) { Text(stringResource(Res.string.common_cancel)) }
-                        TextButton(
+                        OutlinedButton(
                             onClick = viewModel::keepBothFolders,
                             shapes = ButtonDefaults.shapes()
                         ) { Text(stringResource(Res.string.files_folder_keep_both)) }
@@ -971,12 +972,12 @@ fun FilesScreen(
             },
             dismissButton = {
                 FocusRingHost {
-                    Row {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         TextButton(
                             onClick = viewModel::cancelFileImport,
                             shapes = ButtonDefaults.shapes()
                         ) { Text(stringResource(Res.string.common_cancel)) }
-                        TextButton(
+                        OutlinedButton(
                             onClick = viewModel::keepBothFiles,
                             shapes = ButtonDefaults.shapes()
                         ) { Text(stringResource(Res.string.files_file_keep_both)) }
