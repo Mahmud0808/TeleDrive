@@ -41,11 +41,13 @@ fun rememberDragSelect(
 ): Modifier = dragSelect(
     scrollable = gridState,
     indexAt = { offset ->
-        gridState.layoutInfo.visibleItemsInfo.fastFirstOrNull { item ->
+        val info = gridState.layoutInfo
+        val y = offset.y + info.viewportStartOffset
+        info.visibleItemsInfo.fastFirstOrNull { item ->
             offset.x >= item.offset.x &&
                     offset.x <= item.offset.x + item.size.width &&
-                    offset.y >= item.offset.y &&
-                    offset.y <= item.offset.y + item.size.height
+                    y >= item.offset.y &&
+                    y <= item.offset.y + item.size.height
         }?.index
     },
     onStart = onStart,
@@ -66,8 +68,10 @@ fun rememberDragSelect(
 ): Modifier = dragSelect(
     scrollable = listState,
     indexAt = { offset ->
-        listState.layoutInfo.visibleItemsInfo.fastFirstOrNull { item ->
-            offset.y >= item.offset && offset.y <= item.offset + item.size
+        val info = listState.layoutInfo
+        val y = offset.y + info.viewportStartOffset
+        info.visibleItemsInfo.fastFirstOrNull { item ->
+            y >= item.offset && y <= item.offset + item.size
         }?.index
     },
     onStart = onStart,
