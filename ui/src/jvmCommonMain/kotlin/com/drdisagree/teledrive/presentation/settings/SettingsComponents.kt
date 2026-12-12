@@ -107,7 +107,7 @@ fun SettingsClickRow(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        RowIcon(icon)
+        RowIcon(icon, titleColor)
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 title,
@@ -130,12 +130,12 @@ fun SettingsClickRow(
 }
 
 @Composable
-private fun RowIcon(icon: ImageVector?) {
+internal fun RowIcon(icon: ImageVector?, tint: Color? = null) {
     icon ?: return
     Icon(
         imageVector = icon,
         contentDescription = null,
-        tint = MaterialTheme.colorScheme.primary,
+        tint = tint ?: MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.size(ROW_ICON_SIZE)
     )
     Spacer(Modifier.width(16.dp))
@@ -147,31 +147,36 @@ fun SettingsSliderRow(
     value: Int,
     range: IntRange,
     onChange: (Int) -> Unit,
-    valueLabel: (Int) -> String = { it.toString() }
+    valueLabel: (Int) -> String = { it.toString() },
+    icon: ImageVector? = null
 ) {
-    Column(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                title,
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.weight(1f)
-            )
-            Text(
-                valueLabel(value),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+        RowIcon(icon)
+        Column(modifier = Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    valueLabel(value),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Slider(
+                value = value.toFloat(),
+                onValueChange = { onChange(it.toInt()) },
+                valueRange = range.first.toFloat()..range.last.toFloat(),
+                steps = (range.last - range.first - 1).coerceAtLeast(0)
             )
         }
-        Slider(
-            value = value.toFloat(),
-            onValueChange = { onChange(it.toInt()) },
-            valueRange = range.first.toFloat()..range.last.toFloat(),
-            steps = (range.last - range.first - 1).coerceAtLeast(0)
-        )
     }
 }
 

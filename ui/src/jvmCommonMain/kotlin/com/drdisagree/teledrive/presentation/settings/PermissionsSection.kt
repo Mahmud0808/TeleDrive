@@ -9,7 +9,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BatteryStd
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Photo
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.outlined.Cancel
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -22,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -98,6 +104,7 @@ private fun PermissionRow(
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        RowIcon(permission.icon())
         Column(modifier = Modifier.weight(1f)) {
             Text(stringResource(permission.titleRes), style = MaterialTheme.typography.bodyLarge)
             Text(
@@ -133,4 +140,12 @@ private fun PermissionRow(
             }
         )
     }
+}
+
+private fun AppPermission.icon(): ImageVector = when (this) {
+    AppPermission.MEDIA_IMAGES -> Icons.Filled.Photo
+    AppPermission.MEDIA_VIDEO -> Icons.Filled.VideoLibrary
+    AppPermission.NOTIFICATIONS -> Icons.Filled.Notifications
+    AppPermission.ALL_FILES -> Icons.Filled.FolderOpen
+    AppPermission.UNRESTRICTED_BATTERY -> Icons.Filled.BatteryStd
 }

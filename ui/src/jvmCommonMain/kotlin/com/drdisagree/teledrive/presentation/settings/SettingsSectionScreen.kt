@@ -15,7 +15,62 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.AccountTree
+import androidx.compose.material.icons.filled.Archive
+import androidx.compose.material.icons.filled.AutoDelete
+import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.BatteryChargingFull
+import androidx.compose.material.icons.filled.BatterySaver
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.BlurOn
+import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.Brightness6
+import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.CleaningServices
+import androidx.compose.material.icons.filled.ClearAll
+import androidx.compose.material.icons.filled.Contrast
+import androidx.compose.material.icons.filled.CreateNewFolder
+import androidx.compose.material.icons.filled.DataUsage
+import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.Downloading
+import androidx.compose.material.icons.filled.EnhancedEncryption
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.HideImage
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockClock
+import androidx.compose.material.icons.filled.NetworkWifi
+import androidx.compose.material.icons.filled.NoPhotography
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Password
+import androidx.compose.material.icons.filled.PowerSettingsNew
+import androidx.compose.material.icons.filled.Replay
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.SdStorage
+import androidx.compose.material.icons.filled.SettingsBackupRestore
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Storage
+import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material.icons.filled.UnfoldLess
+import androidx.compose.material.icons.filled.ViewColumn
+import androidx.compose.material.icons.filled.ViewComfy
+import androidx.compose.material.icons.filled.ViewModule
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -46,7 +101,6 @@ import com.drdisagree.teledrive.domain.model.LayoutDensity
 import com.drdisagree.teledrive.domain.model.ThemeColor
 import com.drdisagree.teledrive.domain.model.ThemeStyle
 import com.drdisagree.teledrive.domain.model.ViewMode
-import com.drdisagree.teledrive.presentation.components.glass.GlassSnackbarHost
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.UiText
@@ -55,6 +109,7 @@ import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
+import com.drdisagree.teledrive.presentation.components.glass.GlassSnackbarHost
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
 import com.drdisagree.teledrive.presentation.components.glass.liquidGlassSupported
@@ -95,8 +150,6 @@ import com.drdisagree.teledrive.resources.lock_timeout_labels
 import com.drdisagree.teledrive.resources.rebuild_indexed_files
 import com.drdisagree.teledrive.resources.settings_add_another_folder
 import com.drdisagree.teledrive.resources.settings_app_icon
-import com.drdisagree.teledrive.resources.settings_color_style
-import com.drdisagree.teledrive.resources.settings_color_style_system
 import com.drdisagree.teledrive.resources.settings_app_lock
 import com.drdisagree.teledrive.resources.settings_archived_shortcut
 import com.drdisagree.teledrive.resources.settings_auto_clear_trash
@@ -106,18 +159,6 @@ import com.drdisagree.teledrive.resources.settings_back_new_files_instantly
 import com.drdisagree.teledrive.resources.settings_back_new_media_instantly
 import com.drdisagree.teledrive.resources.settings_background_playback
 import com.drdisagree.teledrive.resources.settings_backup_folders_title
-import com.drdisagree.teledrive.resources.settings_group_schedule
-import com.drdisagree.teledrive.resources.settings_group_rules
-import com.drdisagree.teledrive.resources.settings_group_files
-import com.drdisagree.teledrive.resources.settings_group_space
-import com.drdisagree.teledrive.resources.settings_group_privacy
-import com.drdisagree.teledrive.resources.settings_group_encryption
-import com.drdisagree.teledrive.resources.settings_group_style
-import com.drdisagree.teledrive.resources.settings_group_layout
-import com.drdisagree.teledrive.resources.settings_group_content
-import com.drdisagree.teledrive.resources.settings_group_network
-import com.drdisagree.teledrive.resources.settings_group_transfers
-import com.drdisagree.teledrive.resources.settings_group_debugging
 import com.drdisagree.teledrive.resources.settings_backup_interval
 import com.drdisagree.teledrive.resources.settings_backup_results
 import com.drdisagree.teledrive.resources.settings_block_screenshots
@@ -131,6 +172,8 @@ import com.drdisagree.teledrive.resources.settings_clear_cache_action
 import com.drdisagree.teledrive.resources.settings_clear_cache_title
 import com.drdisagree.teledrive.resources.settings_clear_thumbnails_action
 import com.drdisagree.teledrive.resources.settings_clear_thumbnails_title
+import com.drdisagree.teledrive.resources.settings_color_style
+import com.drdisagree.teledrive.resources.settings_color_style_system
 import com.drdisagree.teledrive.resources.settings_compact_layout
 import com.drdisagree.teledrive.resources.settings_confirm_removing_lock
 import com.drdisagree.teledrive.resources.settings_debug_logging
@@ -156,18 +199,30 @@ import com.drdisagree.teledrive.resources.settings_gallery_grid_view
 import com.drdisagree.teledrive.resources.settings_gallery_previews_regenerated_browse
 import com.drdisagree.teledrive.resources.settings_grid_columns
 import com.drdisagree.teledrive.resources.settings_grid_view
+import com.drdisagree.teledrive.resources.settings_group_content
+import com.drdisagree.teledrive.resources.settings_group_debugging
+import com.drdisagree.teledrive.resources.settings_group_encryption
+import com.drdisagree.teledrive.resources.settings_group_files
+import com.drdisagree.teledrive.resources.settings_group_layout
+import com.drdisagree.teledrive.resources.settings_group_network
+import com.drdisagree.teledrive.resources.settings_group_privacy
+import com.drdisagree.teledrive.resources.settings_group_rules
+import com.drdisagree.teledrive.resources.settings_group_schedule
+import com.drdisagree.teledrive.resources.settings_group_space
+import com.drdisagree.teledrive.resources.settings_group_style
+import com.drdisagree.teledrive.resources.settings_group_transfers
 import com.drdisagree.teledrive.resources.settings_hidden_shortcut
 import com.drdisagree.teledrive.resources.settings_hides_app_screenshots_screen
 import com.drdisagree.teledrive.resources.settings_keep_folder_structure
 import com.drdisagree.teledrive.resources.settings_keep_folder_structure_summary
 import com.drdisagree.teledrive.resources.settings_key_backup_stored
 import com.drdisagree.teledrive.resources.settings_language
+import com.drdisagree.teledrive.resources.settings_link_previews
+import com.drdisagree.teledrive.resources.settings_link_previews_subtitle
 import com.drdisagree.teledrive.resources.settings_liquid_glass
 import com.drdisagree.teledrive.resources.settings_liquid_glass_battery_saver
 import com.drdisagree.teledrive.resources.settings_liquid_glass_battery_saver_summary
 import com.drdisagree.teledrive.resources.settings_liquid_glass_summary
-import com.drdisagree.teledrive.resources.settings_link_previews
-import com.drdisagree.teledrive.resources.settings_link_previews_subtitle
 import com.drdisagree.teledrive.resources.settings_local_copies_files_already
 import com.drdisagree.teledrive.resources.settings_log
 import com.drdisagree.teledrive.resources.settings_log_telegram
@@ -179,6 +234,8 @@ import com.drdisagree.teledrive.resources.settings_play_videos_load_instead
 import com.drdisagree.teledrive.resources.settings_protects_cached_previews_device
 import com.drdisagree.teledrive.resources.settings_proxy
 import com.drdisagree.teledrive.resources.settings_proxy_subtitle
+import com.drdisagree.teledrive.resources.settings_pure_black
+import com.drdisagree.teledrive.resources.settings_pure_black_summary
 import com.drdisagree.teledrive.resources.settings_reading_channel
 import com.drdisagree.teledrive.resources.settings_rebuild_index_telegram
 import com.drdisagree.teledrive.resources.settings_recent_files
@@ -188,8 +245,6 @@ import com.drdisagree.teledrive.resources.settings_remove_backup_folder
 import com.drdisagree.teledrive.resources.settings_removes_session_stored_api
 import com.drdisagree.teledrive.resources.settings_require_fingerprint_screen_lock
 import com.drdisagree.teledrive.resources.settings_required_before_encrypt
-import com.drdisagree.teledrive.resources.settings_pure_black
-import com.drdisagree.teledrive.resources.settings_pure_black_summary
 import com.drdisagree.teledrive.resources.settings_restore_encryption_key
 import com.drdisagree.teledrive.resources.settings_restores_file_list
 import com.drdisagree.teledrive.resources.settings_retry_attempts
@@ -222,11 +277,11 @@ import com.drdisagree.teledrive.resources.settings_uploads_photos_videos_soon
 import com.drdisagree.teledrive.resources.settings_uploads_stay_unencrypted_set
 import com.drdisagree.teledrive.resources.settings_wi_fi_only
 import com.drdisagree.teledrive.resources.settings_wi_fi_only_summary
-import com.drdisagree.teledrive.resources.theme_dark
 import com.drdisagree.teledrive.resources.theme_color_labels
+import com.drdisagree.teledrive.resources.theme_dark
 import com.drdisagree.teledrive.resources.theme_labels
-import com.drdisagree.teledrive.resources.theme_style_labels
 import com.drdisagree.teledrive.resources.theme_light
+import com.drdisagree.teledrive.resources.theme_style_labels
 import com.drdisagree.teledrive.resources.theme_system
 import com.drdisagree.teledrive.resources.trash_clear_labels
 import kotlinx.coroutines.launch
@@ -385,6 +440,7 @@ private fun AccountSection(
     SettingsGroup {
         add {
             SettingsClickRow(
+                icon = Icons.Filled.AccountCircle,
                 title = state.user?.let {
                     listOf(it.firstName, it.lastName).filter(String::isNotBlank)
                         .joinToString(" ")
@@ -407,6 +463,7 @@ private fun AccountSection(
         }
         add {
             SettingsClickRow(
+                icon = Icons.Filled.Sync,
                 title = stringResource(Res.string.settings_rebuild_index_telegram),
                 subtitle = when {
                     state.syncing && indexedSoFar > 0 -> pluralStringResource(
@@ -425,6 +482,7 @@ private fun AccountSection(
         }
         add {
             SettingsClickRow(
+                icon = Icons.Filled.Storage,
                 title = stringResource(Res.string.common_storage_channels),
                 subtitle = stringResource(Res.string.settings_switch_drives_create_another),
                 onClick = onPickChannel
@@ -432,6 +490,7 @@ private fun AccountSection(
         }
         add {
             SettingsClickRow(
+                icon = Icons.AutoMirrored.Filled.Logout,
                 title = stringResource(Res.string.settings_log),
                 subtitle = stringResource(Res.string.settings_removes_session_stored_api),
                 titleColor = MaterialTheme.colorScheme.error,
@@ -530,6 +589,7 @@ private fun BackupSection(
     SettingsGroup(stringResource(Res.string.settings_group_schedule)) {
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.Backup,
                 title = stringResource(Res.string.settings_automatic_backup),
                 checked = prefs.autoBackupEnabled,
                 onChange = { value ->
@@ -539,6 +599,7 @@ private fun BackupSection(
         }
         add(visible = prefs.autoBackupEnabled) {
             SettingsSwitchRow(
+                icon = Icons.Filled.Bolt,
                 title = stringResource(
                     if (capabilities.supportsBackupConditions) {
                         Res.string.settings_back_new_media_instantly
@@ -561,6 +622,7 @@ private fun BackupSection(
         }
         add(visible = prefs.autoBackupEnabled && capabilities.supportsStartWithComputer) {
             SettingsSwitchRow(
+                icon = Icons.Filled.PowerSettingsNew,
                 title = stringResource(Res.string.settings_start_with_computer),
                 subtitle = stringResource(Res.string.settings_start_with_computer_summary),
                 checked = prefs.startWithComputer,
@@ -571,6 +633,7 @@ private fun BackupSection(
         }
         add {
             SettingsClickRow(
+                icon = Icons.Filled.Schedule,
                 title = stringResource(Res.string.settings_backup_interval),
                 subtitle = if (prefs.instantBackupEnabled && prefs.autoBackupEnabled) {
                     stringResource(
@@ -587,6 +650,7 @@ private fun BackupSection(
     SettingsGroup(stringResource(Res.string.settings_group_rules)) {
         add(visible = capabilities.supportsBackupConditions) {
             SettingsSwitchRow(
+                icon = Icons.Filled.Wifi,
                 title = stringResource(Res.string.settings_wi_fi_only),
                 subtitle = stringResource(Res.string.settings_wi_fi_only_summary),
                 checked = prefs.backupWifiOnly,
@@ -595,6 +659,7 @@ private fun BackupSection(
         }
         add(visible = capabilities.supportsBackupConditions) {
             SettingsSwitchRow(
+                icon = Icons.Filled.BatteryChargingFull,
                 title = stringResource(Res.string.settings_only_charging),
                 checked = prefs.backupChargingOnly,
                 onChange = { value ->
@@ -604,6 +669,7 @@ private fun BackupSection(
         }
         add {
             SettingsClickRow(
+                icon = Icons.Filled.DataUsage,
                 title = stringResource(Res.string.settings_skip_files_larger_than),
                 subtitle = sizeLimitLabel(prefs.backupMaxFileSizeMb),
                 onClick = { showSizeLimitDialog = true }
@@ -611,6 +677,7 @@ private fun BackupSection(
         }
         add {
             SettingsClickRow(
+                icon = Icons.Filled.Block,
                 title = stringResource(Res.string.settings_exclusions),
                 subtitle = stringResource(Res.string.settings_files_folders_skipped_backup),
                 onClick = onOpenExclusions
@@ -648,6 +715,7 @@ private fun BackupSection(
             add {
                 val selected = folder.path in backupFolders
                 SettingsClickRow(
+                    icon = Icons.Filled.Folder,
                     title = stringResource(folder.label),
                     subtitle = if (selected) {
                         backupFolderSubtitle(folder.path, folder.path in replacingFolders)
@@ -679,6 +747,7 @@ private fun BackupSection(
         customFolders.forEach { folder ->
             add {
                 SettingsClickRow(
+                    icon = Icons.Filled.Folder,
                     title = folderName(folder),
                     subtitle = backupFolderSubtitle(folder, folder in replacingFolders),
                     onClick = { folderToEdit = folder },
@@ -695,6 +764,7 @@ private fun BackupSection(
         }
         add {
             SettingsClickRow(
+                icon = Icons.Filled.CreateNewFolder,
                 title = stringResource(Res.string.settings_add_another_folder),
                 subtitle = stringResource(Res.string.settings_choose_folder_device),
                 onClick = { onPickBackupFolder() }
@@ -776,6 +846,7 @@ private fun StorageSection(
     SettingsGroup(stringResource(Res.string.settings_group_files)) {
         add(visible = downloadLocationConfigurable) {
             SettingsClickRow(
+                icon = Icons.Filled.FileDownload,
                 title = stringResource(Res.string.settings_download_location),
                 subtitle = prefs.downloadDirectory
                     ?: stringResource(Res.string.settings_download_location_default),
@@ -790,6 +861,7 @@ private fun StorageSection(
         }
         add(visible = downloadLocationConfigurable && prefs.downloadDirectory != null) {
             SettingsClickRow(
+                icon = Icons.Filled.RestartAlt,
                 title = stringResource(Res.string.settings_download_location_reset),
                 subtitle = stringResource(Res.string.settings_download_location_default),
                 onClick = { viewModel.update { it.copy(downloadDirectory = null) } }
@@ -797,6 +869,7 @@ private fun StorageSection(
         }
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.AccountTree,
                 title = stringResource(Res.string.settings_keep_folder_structure),
                 subtitle = stringResource(Res.string.settings_keep_folder_structure_summary),
                 checked = prefs.keepFolderStructure,
@@ -807,6 +880,7 @@ private fun StorageSection(
         }
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.DeleteSweep,
                 title = stringResource(Res.string.settings_delete_after_upload),
                 subtitle = stringResource(Res.string.settings_delete_after_upload_summary),
                 checked = prefs.deleteAfterUpload,
@@ -819,6 +893,7 @@ private fun StorageSection(
     SettingsGroup(stringResource(Res.string.settings_group_space)) {
         add {
             SettingsClickRow(
+                icon = Icons.Filled.CleaningServices,
                 title = stringResource(Res.string.common_free_space),
                 subtitle = if (reclaimable > 0) {
                     stringResource(
@@ -839,6 +914,7 @@ private fun StorageSection(
         }
         add {
             SettingsClickRow(
+                icon = Icons.Filled.ClearAll,
                 title = stringResource(Res.string.settings_clear_cache_action),
                 subtitle = stringResource(
                     Res.string.settings_cache_current_size,
@@ -849,6 +925,7 @@ private fun StorageSection(
         }
         add {
             SettingsClickRow(
+                icon = Icons.Filled.HideImage,
                 title = stringResource(Res.string.settings_clear_thumbnails_action),
                 subtitle = Formatters.bytes(state.cacheStats.thumbnailBytes),
                 onClick = { confirmClearThumbnails = true }
@@ -856,6 +933,7 @@ private fun StorageSection(
         }
         add {
             SettingsSliderRow(
+                icon = Icons.Filled.SdStorage,
                 title = stringResource(Res.string.settings_cache_limit),
                 value = prefs.maxCacheSizeMb / 256,
                 range = 1..16,
@@ -867,6 +945,7 @@ private fun StorageSection(
         }
         add {
             SettingsClickRow(
+                icon = Icons.Filled.AutoDelete,
                 title = stringResource(Res.string.settings_auto_clear_trash),
                 subtitle = trashDaysLabel(prefs.trashAutoClearDays),
                 onClick = { showTrashDialog = true }
@@ -946,6 +1025,7 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
     SettingsGroup(stringResource(Res.string.settings_group_privacy)) {
         add(visible = capabilities.supportsAppLock) {
             SettingsSwitchRow(
+                icon = Icons.Filled.Lock,
                 title = stringResource(Res.string.settings_app_lock),
                 subtitle = stringResource(Res.string.settings_require_fingerprint_screen_lock),
                 checked = prefs.appLockEnabled,
@@ -968,6 +1048,7 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
         }
         add(visible = capabilities.supportsAppLock && prefs.appLockEnabled) {
             SettingsClickRow(
+                icon = Icons.Filled.LockClock,
                 title = stringResource(Res.string.settings_auto_lock),
                 subtitle = lockTimeoutLabel(prefs.autoLockTimeoutMinutes),
                 onClick = { showLockTimeoutDialog = true }
@@ -975,6 +1056,7 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
         }
         add(visible = capabilities.supportsScreenCaptureBlocking) {
             SettingsSwitchRow(
+                icon = Icons.Filled.NoPhotography,
                 title = stringResource(Res.string.settings_block_screenshots),
                 subtitle = if (prefs.appLockEnabled) {
                     stringResource(Res.string.settings_block_screenshots_app_lock)
@@ -992,6 +1074,7 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
     SettingsGroup(stringResource(Res.string.settings_group_encryption)) {
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.EnhancedEncryption,
                 title = stringResource(Res.string.settings_encrypt_uploads),
                 subtitle = stringResource(Res.string.settings_files_sealed_leaving_device),
                 checked = prefs.encryptFiles,
@@ -1011,6 +1094,7 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
         }
         add(visible = prefs.encryptFiles) {
             SettingsClickRow(
+                icon = Icons.Filled.Password,
                 title = if (prefs.keyBackupCreated) {
                     stringResource(Res.string.settings_change_passphrase)
                 } else {
@@ -1029,6 +1113,7 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
         }
         add {
             SettingsClickRow(
+                icon = Icons.Filled.SettingsBackupRestore,
                 title = stringResource(Res.string.settings_restore_encryption_key),
                 subtitle = stringResource(Res.string.settings_unlock_files_encrypted_earlier),
                 onClick = { showKeyRestoreDialog = true }
@@ -1036,6 +1121,7 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
         }
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.Image,
                 title = stringResource(Res.string.settings_encrypt_thumbnails),
                 subtitle = stringResource(Res.string.settings_protects_cached_previews_device),
                 checked = prefs.encryptThumbnails,
@@ -1146,6 +1232,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
     SettingsGroup(stringResource(Res.string.settings_language)) {
         add {
             SettingsClickRow(
+                icon = Icons.Filled.Language,
                 title = stringResource(Res.string.settings_language),
                 subtitle = when (prefs.language) {
                     AppLanguage.SYSTEM -> stringResource(Res.string.language_system)
@@ -1185,6 +1272,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         }
         add {
             SettingsClickRow(
+                icon = Icons.Filled.Palette,
                 title = stringResource(Res.string.settings_color_style),
                 subtitle = if (themeColor == ThemeColor.AUTO) {
                     stringResource(Res.string.settings_color_style_system)
@@ -1199,6 +1287,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
     SettingsGroup(stringResource(Res.string.settings_group_style)) {
         add {
             SettingsClickRow(
+                icon = Icons.Filled.Brightness6,
                 title = stringResource(Res.string.settings_theme),
                 subtitle = when (prefs.theme) {
                     AppTheme.LIGHT -> stringResource(Res.string.theme_light)
@@ -1210,6 +1299,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         }
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.Contrast,
                 title = stringResource(Res.string.settings_pure_black),
                 subtitle = stringResource(Res.string.settings_pure_black_summary),
                 checked = prefs.pureBlack,
@@ -1219,6 +1309,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         }
         add(visible = liquidGlassSupported) {
             SettingsSwitchRow(
+                icon = Icons.Filled.BlurOn,
                 title = stringResource(Res.string.settings_liquid_glass),
                 subtitle = stringResource(Res.string.settings_liquid_glass_summary),
                 checked = prefs.liquidGlass,
@@ -1227,6 +1318,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         }
         add(visible = liquidGlassSupported && prefs.liquidGlass) {
             SettingsSwitchRow(
+                icon = Icons.Filled.BatterySaver,
                 title = stringResource(Res.string.settings_liquid_glass_battery_saver),
                 subtitle = stringResource(Res.string.settings_liquid_glass_battery_saver_summary),
                 checked = prefs.liquidGlassBatterySaver,
@@ -1239,6 +1331,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
     SettingsGroup(stringResource(Res.string.settings_group_layout)) {
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.GridView,
                 title = stringResource(Res.string.settings_grid_view),
                 checked = prefs.viewMode == ViewMode.GRID,
                 onChange = { value ->
@@ -1250,6 +1343,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         }
         add(visible = prefs.viewMode == ViewMode.GRID) {
             SettingsSliderRow(
+                icon = Icons.Filled.ViewColumn,
                 title = stringResource(Res.string.settings_grid_columns),
                 value = prefs.gridSize,
                 range = 2..6,
@@ -1258,6 +1352,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         }
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.ViewModule,
                 title = stringResource(Res.string.settings_gallery_grid_view),
                 checked = prefs.galleryViewMode == ViewMode.GRID,
                 onChange = { value ->
@@ -1269,6 +1364,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         }
         add(visible = prefs.galleryViewMode == ViewMode.GRID) {
             SettingsSliderRow(
+                icon = Icons.Filled.ViewComfy,
                 title = stringResource(Res.string.settings_gallery_grid_columns),
                 value = prefs.galleryGridSize,
                 range = 2..6,
@@ -1277,6 +1373,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         }
         add(visible = prefs.viewMode == ViewMode.LIST || prefs.galleryViewMode == ViewMode.LIST) {
             SettingsSwitchRow(
+                icon = Icons.Filled.UnfoldLess,
                 title = stringResource(Res.string.settings_compact_layout),
                 subtitle = stringResource(Res.string.settings_tighter_list_rows_without),
                 checked = prefs.layoutDensity == LayoutDensity.COMPACT,
@@ -1294,6 +1391,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
     SettingsGroup(stringResource(Res.string.settings_group_content)) {
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.Link,
                 title = stringResource(Res.string.settings_link_previews),
                 subtitle = stringResource(Res.string.settings_link_previews_subtitle),
                 checked = prefs.linkPreviews,
@@ -1302,6 +1400,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         }
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.History,
                 title = stringResource(Res.string.settings_recent_files),
                 subtitle = stringResource(Res.string.settings_recent_files_subtitle),
                 checked = prefs.showRecentFiles,
@@ -1310,6 +1409,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         }
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.VisibilityOff,
                 title = stringResource(Res.string.settings_hidden_shortcut),
                 subtitle = stringResource(Res.string.settings_shows_hidden_collection_home),
                 checked = prefs.showHiddenFiles,
@@ -1318,6 +1418,7 @@ private fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMod
         }
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.Archive,
                 title = stringResource(Res.string.settings_archived_shortcut),
                 subtitle = stringResource(Res.string.settings_shows_archived_collection_home),
                 checked = prefs.showArchivedFiles,
@@ -1335,6 +1436,7 @@ private fun PlaybackSection(state: SettingsUiState, viewModel: SettingsViewModel
     SettingsGroup {
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.Downloading,
                 title = stringResource(Res.string.settings_stream_downloading),
                 subtitle = stringResource(Res.string.settings_play_videos_load_instead),
                 checked = prefs.streamBeforeDownload,
@@ -1345,6 +1447,7 @@ private fun PlaybackSection(state: SettingsUiState, viewModel: SettingsViewModel
         }
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.Headphones,
                 title = stringResource(Res.string.settings_background_playback),
                 checked = prefs.backgroundPlayback,
                 onChange = { value ->
@@ -1361,6 +1464,7 @@ private fun NotificationsSection(state: SettingsUiState, viewModel: SettingsView
     SettingsGroup {
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.Notifications,
                 title = stringResource(Res.string.settings_backup_results),
                 checked = prefs.backupNotifications,
                 onChange = { value ->
@@ -1370,6 +1474,7 @@ private fun NotificationsSection(state: SettingsUiState, viewModel: SettingsView
         }
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.ErrorOutline,
                 title = stringResource(Res.string.settings_failures),
                 checked = prefs.failureNotifications,
                 onChange = { value ->
@@ -1390,6 +1495,7 @@ private fun AdvancedSection(
     SettingsGroup(stringResource(Res.string.settings_group_network)) {
         add {
             SettingsClickRow(
+                icon = Icons.Filled.Dns,
                 title = stringResource(Res.string.settings_proxy),
                 subtitle = stringResource(Res.string.settings_proxy_subtitle),
                 onClick = onOpenProxy
@@ -1397,6 +1503,7 @@ private fun AdvancedSection(
         }
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.NetworkWifi,
                 title = stringResource(Res.string.settings_transfers_wi_fi_only),
                 subtitle = stringResource(Res.string.settings_transfers_wi_fi_only_summary),
                 checked = !prefs.allowMeteredTransfers,
@@ -1409,6 +1516,7 @@ private fun AdvancedSection(
     SettingsGroup(stringResource(Res.string.settings_group_transfers)) {
         add {
             SettingsSliderRow(
+                icon = Icons.Filled.SwapVert,
                 title = stringResource(Res.string.settings_parallel_transfers),
                 value = prefs.transferConcurrency,
                 range = 1..6,
@@ -1419,6 +1527,7 @@ private fun AdvancedSection(
         }
         add {
             SettingsSliderRow(
+                icon = Icons.Filled.Replay,
                 title = stringResource(Res.string.settings_retry_attempts),
                 value = prefs.transferRetryCount,
                 range = 0..10,
@@ -1431,6 +1540,7 @@ private fun AdvancedSection(
     SettingsGroup(stringResource(Res.string.settings_group_debugging)) {
         add {
             SettingsSwitchRow(
+                icon = Icons.Filled.BugReport,
                 title = stringResource(Res.string.settings_debug_logging),
                 checked = prefs.debugLogging,
                 onChange = { value -> viewModel.update { it.copy(debugLogging = value) } }
@@ -1439,6 +1549,7 @@ private fun AdvancedSection(
         if (prefs.debugLogging) {
             add {
                 SettingsClickRow(
+                    icon = Icons.Filled.Share,
                     title = stringResource(Res.string.settings_share_debug_log),
                     subtitle = stringResource(Res.string.settings_share_debug_log_subtitle),
                     onClick = viewModel::shareDebugLog
