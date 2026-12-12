@@ -83,7 +83,7 @@ interface FolderDao {
     ): Flow<List<FolderWithCount>>
 
     @Query(
-        """SELECT folders.*,
+        HIDDEN_TREE + """SELECT folders.*,
                   (SELECT COUNT(*) FROM files
                     WHERE files.folderId = folders.id AND files.trashedAt IS NULL
                       AND files.chatId IS :chatId
@@ -97,7 +97,7 @@ interface FolderDao {
              FROM folders
             WHERE chatId IS :chatId AND trashedAt IS NULL
               AND name LIKE :pattern ESCAPE '\'
-              AND (:showHidden = 1 OR isHidden = 0)
+              AND (:showHidden = 1 OR id NOT IN (SELECT id FROM hidden_folders))
               AND (:showArchived = 1 OR isArchived = 0)
             ORDER BY name COLLATE NOCASE ASC
             LIMIT :limit"""
@@ -120,7 +120,7 @@ interface FolderDao {
     suspend fun childrenOf(parentId: String?, chatId: Long?): List<FolderEntity>
 
     @Query(
-        """WITH RECURSIVE covering_folders(id) AS (
+        HIDDEN_TREE + """, covering_folders(id) AS (
                SELECT id FROM folders WHERE isFavorite = 1
                UNION
                SELECT folders.id FROM folders
@@ -134,13 +134,14 @@ interface FolderDao {
                     WHERE child.parentId = folders.id AND child.trashedAt IS NULL) AS folderCount
              FROM folders
             WHERE trashedAt IS NULL AND isFavorite = 1 AND chatId IS :chatId
+              AND id NOT IN (SELECT id FROM hidden_folders)
               AND (parentId IS NULL OR parentId NOT IN (SELECT id FROM covering_folders))
             ORDER BY name COLLATE NOCASE ASC"""
     )
     fun observeFavorites(chatId: Long?): Flow<List<FolderWithCount>>
 
     @Query(
-        """WITH RECURSIVE covering_folders(id) AS (
+        HIDDEN_TREE + """, covering_folders(id) AS (
                SELECT id FROM folders WHERE isAvailableOffline = 1
                UNION
                SELECT folders.id FROM folders
@@ -154,12 +155,13 @@ interface FolderDao {
                     WHERE child.parentId = folders.id AND child.trashedAt IS NULL) AS folderCount
              FROM folders
             WHERE trashedAt IS NULL AND isAvailableOffline = 1 AND chatId IS :chatId
+              AND id NOT IN (SELECT id FROM hidden_folders)
               AND (parentId IS NULL OR parentId NOT IN (SELECT id FROM covering_folders))
             ORDER BY name COLLATE NOCASE ASC"""
     )
     fun observeAvailableOffline(chatId: Long?): Flow<List<FolderWithCount>>
     @Query(
-        """WITH RECURSIVE covering_folders(id) AS (
+        HIDDEN_TREE + """, covering_folders(id) AS (
                SELECT id FROM folders WHERE isArchived = 1
                UNION
                SELECT folders.id FROM folders
@@ -172,6 +174,7 @@ interface FolderDao {
                     WHERE child.parentId = folders.id AND child.trashedAt IS NULL) AS folderCount
              FROM folders
             WHERE trashedAt IS NULL AND isArchived = 1 AND chatId IS :chatId
+              AND id NOT IN (SELECT id FROM hidden_folders)
               AND (parentId IS NULL OR parentId NOT IN (SELECT id FROM covering_folders))
             ORDER BY name COLLATE NOCASE ASC"""
     )

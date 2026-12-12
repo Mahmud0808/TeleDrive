@@ -111,9 +111,9 @@ class PreviewViewModel(
                     nameQuery = route.nameQuery,
                     favoritesOnly = route.favoritesOnly,
                     availableOfflineOnly = route.availableOfflineOnly,
-                    hiddenOnly = route.hiddenOnly,
+                    hiddenOnly = route.hiddenOnly && (!route.filterByFolder || categories.isNotEmpty()),
                     archivedOnly = route.archivedOnly,
-                    showHidden = route.hiddenOnly || target.isHidden,
+                    showHidden = route.hiddenOnly,
                     showArchived = route.archivedOnly || target.isArchived,
                     sortField = sortField,
                     sortDirection = if (route.sortDescending) {
@@ -125,7 +125,7 @@ class PreviewViewModel(
 
                 route.mediaOnly -> FileQuerySpec(
                     categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO),
-                    showHidden = target.isHidden,
+                    showHidden = false,
                     showArchived = target.isArchived,
                     sortField = prefs.sortField,
                     sortDirection = prefs.sortDirection
@@ -134,21 +134,25 @@ class PreviewViewModel(
                 else -> FileQuerySpec(
                     folderId = target.folderId,
                     filterByFolder = true,
-                    showHidden = target.isHidden,
+                    showHidden = false,
                     showArchived = target.isArchived,
                     sortField = prefs.sortField,
                     sortDirection = prefs.sortDirection
                 )
             }
-            val siblings = fileRepository.observeFiles(spec).first()
-            val files = if (siblings.any { it.id == target.id }) siblings else listOf(target)
-            _uiState.update {
-                it.copy(
-                    files = files,
-                    initialIndex = files.indexOfFirst { file -> file.id == target.id }
-                        .coerceAtLeast(0),
-                    ready = true
-                )
+            fileRepository.observeFiles(spec).collect { siblings ->
+                val visible = siblings.filterNot { it.id in removedHere }
+                _uiState.update { state ->
+                    if (state.ready) {
+                        val ids = visible.mapTo(hashSetOf()) { it.id }
+                        val remaining = state.files.filter { it.id in ids }
+                        state.copy(files = remaining, closed = state.closed || remaining.isEmpty())
+                    } else {
+                        val index = visible.indexOfFirst { it.id == target.id }
+                        if (index < 0) state.copy(closed = true)
+                        else state.copy(files = visible, initialIndex = index, ready = true)
+                    }
+                }
             }
         }
     }

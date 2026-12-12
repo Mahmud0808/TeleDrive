@@ -197,7 +197,7 @@ class HomeViewModel(
             offlineBytes = counts.offlineBytes,
             backupHold = misc.backupHold
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), HomeUiState())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000, 0), HomeUiState())
 
     /** A folder scan never reaches files added by hand, or canceled or failed on their way up. */
     fun backUpPending() {

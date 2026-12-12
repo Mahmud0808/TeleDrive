@@ -76,6 +76,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import com.drdisagree.teledrive.core.security.HiddenPinManager
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination
@@ -137,10 +138,14 @@ fun TeleDriveApp(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
 
+    val hiddenPin: HiddenPinManager = koinInject()
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_STOP -> viewModel.onAppStopped()
+                Lifecycle.Event.ON_STOP -> {
+                    hiddenPin.lockNow()
+                    viewModel.onAppStopped()
+                }
                 Lifecycle.Event.ON_START -> viewModel.onAppStarted()
                 else -> Unit
             }

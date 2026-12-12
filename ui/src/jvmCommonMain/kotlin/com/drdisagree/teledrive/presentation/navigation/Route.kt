@@ -13,7 +13,8 @@ sealed interface Route {
     @Serializable
     data class Files(
         val folderId: String? = null,
-        val focusFileId: String? = null
+        val focusFileId: String? = null,
+        val hidden: Boolean = false
     ) : Route
 
     @Serializable

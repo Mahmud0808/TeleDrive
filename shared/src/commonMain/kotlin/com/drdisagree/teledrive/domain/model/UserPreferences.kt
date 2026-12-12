@@ -42,6 +42,8 @@ data class UserPreferences(
     val albumGridSize: Int = 3,
     val layoutDensity: LayoutDensity = LayoutDensity.COMFORTABLE,
     val showHiddenFiles: Boolean = true,
+    val hiddenPinSalt: String? = null,
+    val hiddenPinHash: String? = null,
     val showArchivedFiles: Boolean = true,
     val showRecentFiles: Boolean = true,
     val linkPreviews: Boolean = true,

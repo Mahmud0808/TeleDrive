@@ -19,6 +19,12 @@ import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.FileCategory
 import kotlinx.coroutines.flow.Flow
 
+internal const val HIDDEN_TREE = """WITH RECURSIVE hidden_folders(id) AS (
+    SELECT id FROM folders WHERE isHidden = 1
+    UNION
+    SELECT f.id FROM folders f JOIN hidden_folders h ON f.parentId = h.id
+) """
+
 @Dao
 interface FileDao {
 
@@ -115,8 +121,16 @@ interface FileDao {
     suspend fun idList(query: RoomRawQuery): List<String>
 
     @Query(
-        """SELECT * FROM files
+        HIDDEN_TREE + """SELECT EXISTS(SELECT 1 FROM hidden_folders WHERE id = :folderId)
+            OR EXISTS(SELECT 1 FROM files WHERE id = :fileId
+                AND (isHidden = 1 OR folderId IN (SELECT id FROM hidden_folders)))"""
+    )
+    fun observeHiddenLocation(folderId: String?, fileId: String?): Flow<Boolean>
+
+    @Query(
+        HIDDEN_TREE + """SELECT * FROM files
            WHERE trashedAt IS NULL AND chatId IS :chatId AND isHidden = 0 AND isArchived = 0
+             AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM hidden_folders))
            ORDER BY addedAt DESC LIMIT :limit"""
     )
     fun observeRecent(limit: Int, chatId: Long?): Flow<List<FileEntity>>
@@ -520,23 +534,24 @@ interface FileDao {
     suspend fun queuedWithoutTransferFileIds(chatId: Long?): List<String>
 
     @Query(
-        """SELECT f.folderId AS folderId,
-                  fo.name AS name,
-                  COUNT(*) AS itemCount,
+        HIDDEN_TREE + """, archived_folders(id) AS (
+               SELECT id FROM folders WHERE isArchived = 1
+               UNION
+               SELECT f.id FROM folders f JOIN archived_folders a ON f.parentId = a.id
+           ), media AS (
+               SELECT id, folderId, modifiedAt FROM files
+                WHERE trashedAt IS NULL AND chatId IS :chatId
+                  AND category IN ('IMAGE', 'VIDEO')
+                  AND (:showHidden OR (isHidden = 0 AND
+                       (folderId IS NULL OR folderId NOT IN (SELECT id FROM hidden_folders))))
+                  AND (:showArchived OR (isArchived = 0 AND
+                       (folderId IS NULL OR folderId NOT IN (SELECT id FROM archived_folders))))
+           )
+           SELECT f.folderId AS folderId, fo.name AS name, COUNT(*) AS itemCount,
                   MAX(f.modifiedAt) AS latestAt,
-                  (SELECT c.id FROM files c
-                     WHERE c.folderId IS f.folderId
-                       AND c.trashedAt IS NULL
-                       AND c.category IN ('IMAGE', 'VIDEO')
-                       AND (:showHidden = 1 OR c.isHidden = 0)
-                       AND (:showArchived = 1 OR c.isArchived = 0)
-                     ORDER BY c.modifiedAt DESC LIMIT 1) AS coverFileId
-           FROM files f
-           LEFT JOIN folders fo ON fo.id = f.folderId
-           WHERE f.trashedAt IS NULL AND f.chatId IS :chatId
-             AND f.category IN ('IMAGE', 'VIDEO')
-             AND (:showHidden = 1 OR f.isHidden = 0)
-             AND (:showArchived = 1 OR f.isArchived = 0)
+                  (SELECT c.id FROM media c WHERE c.folderId IS f.folderId
+                     ORDER BY c.modifiedAt DESC, c.id LIMIT 1) AS coverFileId
+           FROM media f LEFT JOIN folders fo ON fo.id = f.folderId
            GROUP BY f.folderId
            ORDER BY latestAt DESC"""
     )

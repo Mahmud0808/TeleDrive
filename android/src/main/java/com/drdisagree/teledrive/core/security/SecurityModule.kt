@@ -5,4 +5,5 @@ import org.koin.dsl.module
 
 val securityModule = module {
     singleOf(::AppLockManager)
+    singleOf(::HiddenPinManager)
 }

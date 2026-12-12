@@ -9,6 +9,7 @@ import com.drdisagree.teledrive.core.files.SpaceCleanupScheduler
 import com.drdisagree.teledrive.core.logging.DebugLogRecorder
 import com.drdisagree.teledrive.core.permissions.PermissionChecker
 import com.drdisagree.teledrive.core.security.AppLockManager
+import com.drdisagree.teledrive.core.security.HiddenPinManager
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramUser
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
@@ -75,6 +76,7 @@ class SettingsViewModel(
     private val channelRepository: ChannelRepository,
     private val backupRepository: BackupRepository,
     private val appLockManager: AppLockManager,
+    private val hiddenPinManager: HiddenPinManager,
     private val maintenanceScheduler: MaintenanceScheduler,
     private val transferScheduler: TransferScheduler,
     val permissionChecker: PermissionChecker,
@@ -267,6 +269,28 @@ class SettingsViewModel(
     private fun setEncryptUploads(encrypt: Boolean) {
         val chatId = currentDrive.value?.chatId ?: return
         viewModelScope.launch { channelRepository.setEncryptUploads(chatId, encrypt) }
+    }
+
+    private val _hiddenPinWorking = MutableStateFlow(false)
+    val hiddenPinWorking: StateFlow<Boolean> = _hiddenPinWorking.asStateFlow()
+
+    fun setHiddenPin(currentPin: String?, newPin: String, onResult: (Boolean) -> Unit) =
+        changeHiddenPin(onResult) {
+            hiddenPinManager.setPin(currentPin?.toCharArray(), newPin.toCharArray())
+        }
+
+    fun removeHiddenPin(currentPin: String, onResult: (Boolean) -> Unit) =
+        changeHiddenPin(onResult) { hiddenPinManager.removePin(currentPin.toCharArray()) }
+
+    private fun changeHiddenPin(onResult: (Boolean) -> Unit, change: suspend () -> Boolean) {
+        if (!_hiddenPinWorking.compareAndSet(false, true)) return
+        viewModelScope.launch {
+            try {
+                onResult(change())
+            } finally {
+                _hiddenPinWorking.value = false
+            }
+        }
     }
 
     private val _keyHint = MutableStateFlow<KeyHint>(KeyHint.Unknown)

@@ -52,6 +52,8 @@ object PreferenceKeys {
     val ALBUM_GRID_SIZE = intPreferencesKey("album_grid_size")
     val LAYOUT_DENSITY = stringPreferencesKey("layout_density")
     val SHOW_HIDDEN_FILES = booleanPreferencesKey("show_hidden_files")
+    val HIDDEN_PIN_SALT = stringPreferencesKey("hidden_pin_salt")
+    val HIDDEN_PIN_HASH = stringPreferencesKey("hidden_pin_hash")
     val SHOW_ARCHIVED_FILES = booleanPreferencesKey("show_archived_files")
     val SHOW_RECENT_FILES = booleanPreferencesKey("show_recent_files")
     val LINK_PREVIEWS = booleanPreferencesKey("link_previews")
