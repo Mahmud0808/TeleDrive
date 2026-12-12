@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.presentation.settings
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -12,11 +13,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.Logout
-import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.AutoDelete
@@ -91,8 +92,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.compose.AsyncImage
 import com.drdisagree.teledrive.core.telegram.TelegramConnectionState
 import com.drdisagree.teledrive.domain.model.AppLanguage
 import com.drdisagree.teledrive.domain.model.AppTheme
@@ -437,30 +442,27 @@ private fun AccountSection(
 ) {
     val indexedSoFar by viewModel.indexedSoFar.collectAsStateWithLifecycle()
 
-    SettingsGroup {
-        add {
-            SettingsClickRow(
-                icon = Icons.Filled.AccountCircle,
-                title = state.user?.let {
-                    listOf(it.firstName, it.lastName).filter(String::isNotBlank)
-                        .joinToString(" ")
-                } ?: stringResource(Res.string.settings_telegram_account),
-                subtitle = buildString {
-                    state.user?.phoneNumber?.let { append("+$it · ") }
-                    append(
-                        when (state.connection) {
-                            TelegramConnectionState.READY -> stringResource(Res.string.settings_state_connected)
-                            TelegramConnectionState.UPDATING -> stringResource(Res.string.settings_state_syncing)
-                            TelegramConnectionState.CONNECTING -> stringResource(Res.string.settings_state_connecting)
-                            TelegramConnectionState.WAITING_FOR_NETWORK ->
-                                stringResource(Res.string.settings_state_waiting_network)
-                        }
-                    )
-                    if (state.user?.isPremium == true) append(" · Premium (4 GB uploads)")
-                },
-                onClick = { }
+    AccountHeader(
+        photoPath = state.user?.photoPath,
+        name = state.user?.let {
+            listOf(it.firstName, it.lastName).filter(String::isNotBlank).joinToString(" ")
+        } ?: stringResource(Res.string.settings_telegram_account),
+        details = buildString {
+            state.user?.phoneNumber?.let { append("+$it · ") }
+            append(
+                when (state.connection) {
+                    TelegramConnectionState.READY -> stringResource(Res.string.settings_state_connected)
+                    TelegramConnectionState.UPDATING -> stringResource(Res.string.settings_state_syncing)
+                    TelegramConnectionState.CONNECTING -> stringResource(Res.string.settings_state_connecting)
+                    TelegramConnectionState.WAITING_FOR_NETWORK ->
+                        stringResource(Res.string.settings_state_waiting_network)
+                }
             )
+            if (state.user?.isPremium == true) append(" · Premium (4 GB uploads)")
         }
+    )
+
+    SettingsGroup {
         add {
             SettingsClickRow(
                 icon = Icons.Filled.Sync,
@@ -1606,4 +1608,53 @@ private fun ChannelCriteria() {
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
+}
+
+@Composable
+private fun AccountHeader(photoPath: String?, name: String, details: String) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(72.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primaryContainer)
+        ) {
+            if (photoPath != null) {
+                AsyncImage(
+                    model = photoPath,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+                return@Box
+            }
+
+            Text(
+                text = name.split(" ").filter(String::isNotBlank).take(2)
+                    .joinToString("") { it.take(1).uppercase() },
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+        }
+
+        Spacer(Modifier.height(12.dp))
+
+        Text(
+            text = name,
+            style = MaterialTheme.typography.titleLarge,
+            textAlign = TextAlign.Center
+        )
+        Text(
+            text = details,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
+        )
+    }
 }

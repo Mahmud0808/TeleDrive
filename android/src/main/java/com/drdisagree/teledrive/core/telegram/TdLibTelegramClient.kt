@@ -380,7 +380,8 @@ class TdLibTelegramClient(
             username = user.usernames?.editableUsername?.takeIf { it.isNotEmpty() }
                 ?: user.usernames?.activeUsernames?.firstOrNull(),
             phoneNumber = user.phoneNumber,
-            isPremium = user.isPremium
+            isPremium = user.isPremium,
+            photoPath = user.profilePhoto?.small?.let { runCatching { downloadedPhoto(it) }.getOrNull() }
         )
     }
 
@@ -478,7 +479,7 @@ class TdLibTelegramClient(
     }
 
     override suspend fun getLimits(): TelegramLimits =
-        TelegramLimits.forPremium(getCurrentUser().isPremium)
+        TelegramLimits.forPremium(send<TdApi.User>(TdApi.GetMe()).isPremium)
 
     override suspend fun ensureStorageChat(knownChatId: Long?): Long =
         storageChatMutex.withLock {
@@ -610,6 +611,10 @@ class TdLibTelegramClient(
         awaitAuthorized()
         val chat = send<TdApi.Chat>(TdApi.GetChat(chatId))
         val photo = chat.photo?.small ?: return null
+        return downloadedPhoto(photo)
+    }
+
+    private suspend fun downloadedPhoto(photo: TdApi.File): String? {
         photo.local?.path?.takeIf { it.isNotEmpty() && File(it).exists() }?.let { return it }
         val downloaded = send<TdApi.File>(
             TdApi.DownloadFile(photo.id, PHOTO_PRIORITY, 0, 0, true)
