@@ -27,18 +27,13 @@ import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.presentation.components.glass.GlassAlertDialog
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_cancel
-import com.drdisagree.teledrive.resources.common_restore
 import com.drdisagree.teledrive.resources.settings_back_encryption_key
-import com.drdisagree.teledrive.resources.settings_enter_passphrase_used_backing
 import com.drdisagree.teledrive.resources.settings_hint_optional
-import com.drdisagree.teledrive.resources.settings_looking_for_key_backup
-import com.drdisagree.teledrive.resources.settings_no_key_backup_found
 import com.drdisagree.teledrive.resources.settings_passphrase
 import com.drdisagree.teledrive.resources.settings_passphrase_min_length
 import com.drdisagree.teledrive.resources.settings_passphrases_do_not_match
 import com.drdisagree.teledrive.resources.settings_repeat_passphrase
 import com.drdisagree.teledrive.resources.settings_required_encryption_key_wrapped
-import com.drdisagree.teledrive.resources.settings_restore_encryption_key
 import com.drdisagree.teledrive.resources.settings_save_backup
 import com.drdisagree.teledrive.resources.settings_stored_unencrypted_never_put
 
@@ -120,82 +115,6 @@ fun KeyBackupDialog(
                     shapes = ButtonDefaults.shapes(),
                     enabled = !working && passphrase.length >= MIN_LENGTH && passphrase == repeated
                 ) { Text(stringResource(Res.string.settings_save_backup)) }
-            }
-        },
-        dismissButton = {
-            FocusRingHost {
-                OutlinedButton(
-                    onClick = onDismiss,
-                    shapes = ButtonDefaults.shapes()
-                ) { Text(stringResource(Res.string.common_cancel)) }
-            }
-        }
-    )
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun KeyRestoreDialog(
-    working: Boolean,
-    hint: KeyHint,
-    onConfirm: (passphrase: String) -> Unit,
-    onDismiss: () -> Unit
-) {
-    var passphrase by remember { mutableStateOf("") }
-    GlassAlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.settings_restore_encryption_key)) },
-        text = {
-            FocusRingHost {
-                Column {
-                    Text(
-                        text = stringResource(Res.string.settings_enter_passphrase_used_backing),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    when (hint) {
-                        KeyHint.Unknown, KeyHint.Loading, KeyHint.Failed -> Text(
-                            text = stringResource(Res.string.settings_looking_for_key_backup),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        is KeyHint.Missing -> Text(
-                            text = stringResource(Res.string.settings_no_key_backup_found),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.error
-                        )
-
-                        is KeyHint.Loaded -> Text(
-                            text = hint.text?.let { saved -> "Hint: $saved" }
-                                ?: "No hint was saved with this backup.",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                    if (hint != KeyHint.Missing) {
-                        Spacer(Modifier.height(16.dp))
-                        OutlinedTextField(
-                            value = passphrase,
-                            onValueChange = { passphrase = it },
-                            label = { Text(stringResource(Res.string.settings_passphrase)) },
-                            singleLine = true,
-                            visualTransformation = PasswordVisualTransformation(),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                            modifier = Modifier.fillMaxWidth().dpadExit()
-                        )
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            FocusRingHost {
-                Button(
-                    onClick = { onConfirm(passphrase) },
-                    shapes = ButtonDefaults.shapes(),
-                    enabled = passphrase.isNotEmpty() && !working && hint != KeyHint.Missing
-                ) { Text(stringResource(Res.string.common_restore)) }
             }
         },
         dismissButton = {
