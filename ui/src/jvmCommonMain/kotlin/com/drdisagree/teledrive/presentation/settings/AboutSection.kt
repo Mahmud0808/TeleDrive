@@ -12,6 +12,7 @@ import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Coffee
+import androidx.compose.material.icons.filled.SystemUpdateAlt
 import androidx.compose.material.icons.filled.Update
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
@@ -34,8 +35,10 @@ import com.drdisagree.teledrive.resources.about_check_updates_summary
 import com.drdisagree.teledrive.resources.about_checking
 import com.drdisagree.teledrive.resources.about_donate
 import com.drdisagree.teledrive.resources.about_donate_summary
+import com.drdisagree.teledrive.resources.about_in_app_updates
+import com.drdisagree.teledrive.resources.about_in_app_updates_summary
+import com.drdisagree.teledrive.resources.about_section_in_app_updates
 import com.drdisagree.teledrive.resources.about_section_project
-import com.drdisagree.teledrive.resources.about_section_updates
 import com.drdisagree.teledrive.resources.about_source_code
 import com.drdisagree.teledrive.resources.about_source_code_summary
 import com.drdisagree.teledrive.resources.about_tagline
@@ -88,9 +91,26 @@ fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
         )
     }
 
-    SettingsSectionTitle(stringResource(Res.string.about_section_updates))
+    SettingsSectionTitle(stringResource(Res.string.about_section_in_app_updates))
     SettingsGroup {
         add {
+            SettingsSwitchRow(
+                title = stringResource(Res.string.about_in_app_updates),
+                icon = Icons.Filled.SystemUpdateAlt,
+                subtitle = stringResource(Res.string.about_in_app_updates_summary),
+                checked = state.preferences.inAppUpdatesEnabled,
+                onChange = { enabled ->
+                    if (!enabled) viewModel.dismissUpdate()
+                    viewModel.update {
+                        it.copy(
+                            inAppUpdatesEnabled = enabled,
+                            updateCheckEnabled = if (enabled) it.updateCheckEnabled else false
+                        )
+                    }
+                }
+            )
+        }
+        add(visible = state.preferences.inAppUpdatesEnabled) {
             SettingsClickRow(
                 title = stringResource(Res.string.about_check_updates),
                 icon = Icons.Filled.Update,
@@ -109,7 +129,7 @@ fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
                 } else null
             )
         }
-        add {
+        add(visible = state.preferences.inAppUpdatesEnabled) {
             SettingsSwitchRow(
                 title = stringResource(Res.string.about_auto_check),
                 icon = Icons.Filled.Autorenew,

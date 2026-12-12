@@ -1081,4 +1081,8 @@
     <string name="onboarding_skip_anyway">Skip anyway</string>
     <string name="onboarding_skip_encrypted_message">This drive may have an encryption key backup. Without restoring it, encrypted files stay locked and the ignore list cannot be read. New uploads will not be encrypted. You can restore the key later from Settings → Security.</string>
     <string name="onboarding_skip_encrypted_title">Skip key restore?</string>
+
+    <string name="about_section_in_app_updates">In-app updates</string>
+    <string name="about_in_app_updates">In-app updates</string>
+    <string name="about_in_app_updates_summary">Allow update checks and show update prompts inside the app</string>
 </resources>

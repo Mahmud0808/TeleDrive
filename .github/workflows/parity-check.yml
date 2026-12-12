@@ -28,3 +28,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Run Android and shared tests
         run: ./gradlew :android:testDebugUnitTest :shared:desktopTest :ui:desktopTest
+      - name: Build debug APKs for testing (not update-compatible)
+        run: ./gradlew :android:assembleDebug
+      - name: Save debug APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: teledrive-debug-apks
+          path: android/build/outputs/apk/debug/**/*.apk
+          if-no-files-found: error
+          retention-days: 7

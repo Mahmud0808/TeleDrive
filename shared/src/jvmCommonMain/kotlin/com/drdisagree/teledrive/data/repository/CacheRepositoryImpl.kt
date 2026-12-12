@@ -33,7 +33,7 @@ class CacheRepositoryImpl(
             previewBytes = cacheDao.sizeByType(CacheEntryType.PREVIEW),
             streamBytes = cacheDao.sizeByType(CacheEntryType.STREAM),
             tempBytes = cacheDao.sizeByType(CacheEntryType.TEMP) + stagingSize() + partSize() +
-                    storageInspector.directorySize(uploadThumbsDir()),
+                    scratchSize(),
             tdlibBytes = storageInspector.directorySize(tdlibFilesDir())
         )
     }
@@ -58,7 +58,7 @@ class CacheRepositoryImpl(
         clearType(CacheEntryType.TEMP)
         stagingDir().deleteRecursively()
         assemblyDir().deleteRecursively()
-        uploadThumbsDir().deleteRecursively()
+        scratchDirs().forEach { it.deleteRecursively() }
         refreshStats()
     }
 
@@ -122,7 +122,10 @@ class CacheRepositoryImpl(
         storageInspector.directorySize(partsDir()) +
                 storageInspector.directorySize(assemblyDir())
 
-    private fun uploadThumbsDir(): File = File(storagePaths.cacheDir, "upload-thumbs")
+    private fun scratchDirs(): List<File> = listOf("upload-thumbs", "thumbnail-sources")
+        .map { File(storagePaths.cacheDir, it) }
+
+    private fun scratchSize(): Long = scratchDirs().sumOf { storageInspector.directorySize(it) }
 
     private fun tdlibFilesDir(): File = File(File(storagePaths.filesDir, "tdlib"), "files")
 

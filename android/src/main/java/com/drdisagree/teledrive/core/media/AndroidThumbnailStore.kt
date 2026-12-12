@@ -197,7 +197,8 @@ class AndroidThumbnailStore(
 
     private suspend fun linkThumbnail(file: File): Bitmap? {
         if (file.length() > LINK_NOTE_LIMIT) return null
-        if (!settingsRepository.preferences.first().linkPreviews) return null
+        val prefs = settingsRepository.preferences.first()
+        if (!prefs.linkPreviews || (prefs.encryptFiles && prefs.keyBackupCreated)) return null
         val url = Urls.sole(file.readText()) ?: return null
         val imagePath = telegramClient
             .linkPreview(Urls.normalize(url), withImage = true)
@@ -345,8 +346,9 @@ class AndroidThumbnailStore(
     private suspend fun fetchRemoteThumbnail(entity: FileEntity): ByteArray? {
         val chatId = entity.chatId ?: return null
         val messageId = entity.messageId ?: return null
+        val prefs = settingsRepository.preferences.first()
         if (MimeTypes.isText(entity.mimeType) &&
-            !settingsRepository.preferences.first().linkPreviews
+            (entity.isEncrypted || !prefs.linkPreviews || (prefs.encryptFiles && prefs.keyBackupCreated))
         ) return null
         return runCatching { telegramClient.fetchThumbnail(chatId, messageId) }.getOrNull()
     }

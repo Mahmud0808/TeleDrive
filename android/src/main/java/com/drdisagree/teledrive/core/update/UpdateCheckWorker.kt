@@ -22,7 +22,9 @@ class UpdateCheckWorker(
 
     override suspend fun doWork(): Result {
         val prefs = settingsRepository.preferences.first()
-        if (!prefs.onboardingComplete || !prefs.updateCheckEnabled) return Result.success()
+        if (!prefs.onboardingComplete || !prefs.inAppUpdatesEnabled || !prefs.updateCheckEnabled) {
+            return Result.success()
+        }
 
         val release = updateChecker.newerRelease()
         settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }

@@ -65,7 +65,8 @@ data class UserPreferences(
     val allowMeteredTransfers: Boolean = true,
     val debugLogging: Boolean = false,
 
-    val updateCheckEnabled: Boolean = true,
+    val inAppUpdatesEnabled: Boolean = false,
+    val updateCheckEnabled: Boolean = false,
     val lastUpdateCheckAt: Long = 0L,
     val notifiedUpdateVersion: String = "",
     val skippedUpdateVersion: String = "",

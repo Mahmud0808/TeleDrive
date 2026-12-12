@@ -136,8 +136,10 @@ class SettingsViewModel(
             ) {
                 transferScheduler.rekick(current.allowMeteredTransfers)
             }
-            if (current.updateCheckEnabled != previous.updateCheckEnabled) {
-                maintenanceScheduler.scheduleUpdateCheck(current.updateCheckEnabled)
+            val currentUpdates = current.inAppUpdatesEnabled && current.updateCheckEnabled
+            val previousUpdates = previous.inAppUpdatesEnabled && previous.updateCheckEnabled
+            if (currentUpdates != previousUpdates) {
+                maintenanceScheduler.scheduleUpdateCheck(currentUpdates)
             }
             backupRepository.syncActiveSessionWithSelection()
             rescheduleWork()
@@ -162,7 +164,7 @@ class SettingsViewModel(
             wifiOnly = prefs.backupWifiOnly,
             chargingOnly = prefs.backupChargingOnly,
             instantBackup = prefs.instantBackupEnabled,
-            updateChecks = prefs.updateCheckEnabled
+            updateChecks = prefs.inAppUpdatesEnabled && prefs.updateCheckEnabled
         )
     }
 
@@ -235,7 +237,8 @@ class SettingsViewModel(
                     settingsRepository.update {
                         it.copy(
                             keyBackupCreated = true,
-                            encryptFiles = if (enableEncryption) true else it.encryptFiles
+                            encryptFiles = if (enableEncryption) true else it.encryptFiles,
+                            encryptThumbnails = if (enableEncryption) true else it.encryptThumbnails
                         )
                     }
                     _messages.tryEmit(UiText.Resource(Res.string.message_key_backup_saved))
@@ -248,7 +251,7 @@ class SettingsViewModel(
 
     /** Only callable once a key backup exists. */
     fun enableEncryption() {
-        update { it.copy(encryptFiles = true) }
+        update { it.copy(encryptFiles = true, encryptThumbnails = true) }
     }
 
     fun disableEncryption() {
