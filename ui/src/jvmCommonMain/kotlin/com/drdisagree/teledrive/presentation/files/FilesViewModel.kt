@@ -692,18 +692,30 @@ class FilesViewModel(
         }
     }
 
-    fun mergeIntoExistingFolders() {
-        val conflict = _folderConflict.getAndUpdate { null } ?: return
-        importScope.launch { runImport(conflict.sources, conflict.target) }
+    fun mergeIntoExistingFolders() = resolveFolderConflict(FolderConflictChoice.MERGE)
+
+    fun keepBothFolders() = resolveFolderConflict(FolderConflictChoice.KEEP_BOTH)
+
+    private fun resolveFolderConflict(choice: FolderConflictChoice) {
+        val size = _folderConflict.value?.names?.size ?: return
+        resolveFolderConflicts(List(size) { choice })
     }
 
-    fun keepBothFolders() {
+    fun resolveFolderConflicts(choices: List<FolderConflictChoice>) {
         val conflict = _folderConflict.getAndUpdate { null } ?: return
-        val sources = conflict.sources.map { source ->
+        val choiceOf = conflict.names.zip(choices).toMap()
+        val sources = conflict.sources.mapNotNull { source ->
             val top = source.relativeFolder.substringBefore('/')
-            val replacement = conflict.renamed[top] ?: return@map source
-            source.copy(relativeFolder = replacement + source.relativeFolder.removePrefix(top))
+            when (choiceOf[top]) {
+                FolderConflictChoice.SKIP -> null
+                FolderConflictChoice.KEEP_BOTH -> conflict.renamed[top]
+                    ?.let { source.copy(relativeFolder = it + source.relativeFolder.removePrefix(top)) }
+                    ?: source
+
+                FolderConflictChoice.MERGE, null -> source
+            }
         }
+        if (sources.isEmpty()) return
         importScope.launch { runImport(sources, conflict.target) }
     }
 

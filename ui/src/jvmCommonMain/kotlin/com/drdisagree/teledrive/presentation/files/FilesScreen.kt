@@ -214,6 +214,7 @@ import com.drdisagree.teledrive.resources.files_delete_local_copies
 import com.drdisagree.teledrive.resources.files_file_exists_message
 import com.drdisagree.teledrive.resources.files_file_keep_both
 import com.drdisagree.teledrive.resources.files_file_replace
+import com.drdisagree.teledrive.resources.files_file_skip
 import com.drdisagree.teledrive.resources.files_files_exist_message
 import com.drdisagree.teledrive.resources.files_files_exist_title
 import com.drdisagree.teledrive.resources.files_folder_exists_message
@@ -883,7 +884,22 @@ fun FilesScreen(
     }
 
     val folderConflict by viewModel.folderConflict.collectAsStateWithLifecycle()
-    folderConflict?.let { conflict ->
+    folderConflict?.takeIf { it.names.size > 1 }?.let { conflict ->
+        ConflictChoiceDialog(
+            title = stringResource(Res.string.files_folders_exist_title),
+            message = stringResource(Res.string.files_folders_exist_message),
+            names = conflict.names,
+            options = listOf(
+                FolderConflictChoice.MERGE to stringResource(Res.string.files_folder_merge),
+                FolderConflictChoice.KEEP_BOTH to stringResource(Res.string.files_folder_keep_both),
+                FolderConflictChoice.SKIP to stringResource(Res.string.files_file_skip)
+            ),
+            initial = FolderConflictChoice.MERGE,
+            onConfirm = viewModel::resolveFolderConflicts,
+            onDismiss = viewModel::cancelFolderImport
+        )
+    }
+    folderConflict?.takeIf { it.names.size == 1 }?.let { conflict ->
         val single = conflict.names.singleOrNull()
         GlassAlertDialog(
             onDismissRequest = viewModel::cancelFolderImport,
@@ -937,8 +953,16 @@ fun FilesScreen(
 
     val fileConflict by viewModel.fileConflict.collectAsStateWithLifecycle()
     fileConflict?.takeIf { it.pending.size > 1 }?.let { conflict ->
-        FileConflictListDialog(
-            conflict = conflict,
+        ConflictChoiceDialog(
+            title = stringResource(Res.string.files_files_exist_title),
+            message = stringResource(Res.string.files_files_exist_message),
+            names = conflict.pending.map { it.file.name },
+            options = listOf(
+                FileConflictChoice.REPLACE to stringResource(Res.string.files_file_replace),
+                FileConflictChoice.KEEP_BOTH to stringResource(Res.string.files_file_keep_both),
+                FileConflictChoice.SKIP to stringResource(Res.string.files_file_skip)
+            ),
+            initial = FileConflictChoice.KEEP_BOTH,
             onConfirm = viewModel::resolveFileConflicts,
             onDismiss = viewModel::cancelFileImport
         )
