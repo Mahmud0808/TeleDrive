@@ -6,6 +6,16 @@ import androidx.sqlite.execSQL
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.domain.model.FileCategory
 
+val MIGRATION_26_27 = object : Migration(26, 27) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "CREATE TABLE IF NOT EXISTS `playback_positions` (`fileId` TEXT NOT NULL, " +
+                    "`positionMs` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, " +
+                    "PRIMARY KEY(`fileId`))"
+        )
+    }
+}
+
 val MIGRATION_25_26 = object : Migration(25, 26) {
     override fun migrate(connection: SQLiteConnection) {
         connection.execSQL(

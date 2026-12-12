@@ -63,6 +63,7 @@ import com.drdisagree.teledrive.data.local.database.MIGRATION_22_23
 import com.drdisagree.teledrive.data.local.database.MIGRATION_23_24
 import com.drdisagree.teledrive.data.local.database.MIGRATION_24_25
 import com.drdisagree.teledrive.data.local.database.MIGRATION_25_26
+import com.drdisagree.teledrive.data.local.database.MIGRATION_26_27
 import com.drdisagree.teledrive.data.local.database.MIGRATION_1_2
 import com.drdisagree.teledrive.data.local.database.MIGRATION_2_3
 import com.drdisagree.teledrive.data.local.database.MIGRATION_3_4
@@ -216,7 +217,8 @@ val desktopModule = module {
                 MIGRATION_22_23,
                 MIGRATION_23_24,
                 MIGRATION_24_25,
-                MIGRATION_25_26
+                MIGRATION_25_26,
+                MIGRATION_26_27
             )
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)

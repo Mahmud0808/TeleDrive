@@ -253,6 +253,8 @@ import com.drdisagree.teledrive.resources.settings_require_fingerprint_screen_lo
 import com.drdisagree.teledrive.resources.settings_required_before_encrypt
 import com.drdisagree.teledrive.resources.settings_restore_encryption_key
 import com.drdisagree.teledrive.resources.settings_restores_file_list
+import com.drdisagree.teledrive.resources.settings_resume_playback
+import com.drdisagree.teledrive.resources.settings_resume_playback_summary
 import com.drdisagree.teledrive.resources.settings_retry_attempts
 import com.drdisagree.teledrive.resources.settings_set
 import com.drdisagree.teledrive.resources.settings_set_passphrase
@@ -1459,6 +1461,17 @@ private fun PlaybackSection(state: SettingsUiState, viewModel: SettingsViewModel
                 checked = prefs.backgroundPlayback,
                 onChange = { value ->
                     viewModel.update { it.copy(backgroundPlayback = value) }
+                }
+            )
+        }
+        add {
+            SettingsSwitchRow(
+                icon = Icons.Filled.History,
+                title = stringResource(Res.string.settings_resume_playback),
+                subtitle = stringResource(Res.string.settings_resume_playback_summary),
+                checked = prefs.resumePlayback,
+                onChange = { value ->
+                    viewModel.update { it.copy(resumePlayback = value) }
                 }
             )
         }

@@ -786,6 +786,8 @@
 
     <!-- Settings: playback -->
     <string name="settings_background_playback">后台播放</string>
+    <string name="settings_resume_playback">继续播放</string>
+    <string name="settings_resume_playback_summary">从上次停止的位置继续播放视频和音频</string>
     <string name="settings_play_videos_load_instead">边加载边播放视频，而不是先下载</string>
     <string name="settings_stream_downloading">先串流再下载</string>
 

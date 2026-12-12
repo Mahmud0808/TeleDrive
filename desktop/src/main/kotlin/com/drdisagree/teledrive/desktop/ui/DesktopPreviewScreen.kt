@@ -664,7 +664,11 @@ private fun PreviewPane(
                     preferredSubtitleLanguage = preferredSubtitleLanguage,
                     onPreferredAudioLanguage = viewModel::setPreferredAudioLanguage,
                     onPreferredSubtitleLanguage = viewModel::setPreferredSubtitleLanguage,
-                    onControlsVisibilityChange = onPlayerControlsVisibilityChange
+                    onControlsVisibilityChange = onPlayerControlsVisibilityChange,
+                    resumePosition = { viewModel.resumePosition(file.id) },
+                    onSavePosition = { position, duration ->
+                        viewModel.savePosition(file.id, position, duration)
+                    }
                 )
             } else {
                 OpenExternallyState(
@@ -703,7 +707,11 @@ private fun PreviewPane(
                     preferredSubtitleLanguage = preferredSubtitleLanguage,
                     onPreferredAudioLanguage = viewModel::setPreferredAudioLanguage,
                     onPreferredSubtitleLanguage = viewModel::setPreferredSubtitleLanguage,
-                    onControlsVisibilityChange = onPlayerControlsVisibilityChange
+                    onControlsVisibilityChange = onPlayerControlsVisibilityChange,
+                    resumePosition = { viewModel.resumePosition(file.id) },
+                    onSavePosition = { position, duration ->
+                        viewModel.savePosition(file.id, position, duration)
+                    }
                 )
             } else {
                 StreamState(
@@ -856,7 +864,9 @@ private fun InlineStreamPlayer(
     preferredSubtitleLanguage: String,
     onPreferredAudioLanguage: (String) -> Unit,
     onPreferredSubtitleLanguage: (String) -> Unit,
-    onControlsVisibilityChange: (Boolean) -> Unit
+    onControlsVisibilityChange: (Boolean) -> Unit,
+    resumePosition: suspend () -> Long,
+    onSavePosition: (Long, Long) -> Unit
 ) {
     val streamServer = koinInject<MediaStreamServer>()
     val telegramClient = koinInject<TelegramClient>()
@@ -888,7 +898,9 @@ private fun InlineStreamPlayer(
         preferredSubtitleLanguage = preferredSubtitleLanguage,
         onPreferredAudioLanguage = onPreferredAudioLanguage,
         onPreferredSubtitleLanguage = onPreferredSubtitleLanguage,
-        onControlsVisibilityChange = onControlsVisibilityChange
+        onControlsVisibilityChange = onControlsVisibilityChange,
+        resumePosition = resumePosition,
+        onSavePosition = onSavePosition
     )
 }
 

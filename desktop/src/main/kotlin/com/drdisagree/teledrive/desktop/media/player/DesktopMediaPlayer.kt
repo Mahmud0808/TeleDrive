@@ -110,9 +110,12 @@ fun DesktopMediaPlayer(
     preferredSubtitleLanguage: String = "",
     onPreferredAudioLanguage: (String) -> Unit = {},
     onPreferredSubtitleLanguage: (String) -> Unit = {},
-    onControlsVisibilityChange: (Boolean) -> Unit = {}
+    onControlsVisibilityChange: (Boolean) -> Unit = {},
+    resumePosition: suspend () -> Long = { 0L },
+    onSavePosition: (Long, Long) -> Unit = { _, _ -> }
 ) {
     val factory = VlcPlayback.factory ?: return
+    val savePosition by rememberUpdatedState(onSavePosition)
     var frame by remember { mutableStateOf<ImageBitmap?>(null) }
     var playing by remember { mutableStateOf(false) }
     var finished by remember { mutableStateOf(false) }
@@ -148,6 +151,7 @@ fun DesktopMediaPlayer(
 
                 override fun paused(mediaPlayer: MediaPlayer) {
                     playing = false
+                    savePosition(mediaPlayer.status().time(), mediaPlayer.status().length())
                 }
 
                 override fun finished(mediaPlayer: MediaPlayer) {
@@ -183,10 +187,19 @@ fun DesktopMediaPlayer(
     }
 
     val fullscreenController = LocalFullscreenController.current
+    LaunchedEffect(mrl) {
+        val startAt = resumePosition()
+        if (startAt > 0) {
+            player.media().play(mrl, ":start-time=${startAt / 1000.0}")
+        } else {
+            player.media().play(mrl)
+        }
+    }
+
     DisposableEffect(mrl) {
-        player.media().play(mrl)
         onDispose {
             runCatching {
+                savePosition(player.status().time(), player.status().length())
                 player.controls().stop()
                 player.release()
             }

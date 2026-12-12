@@ -387,6 +387,10 @@ fun PreviewScreen(
                     onPreferredSubtitleLanguage = viewModel::setPreferredSubtitleLanguage,
                     onToggleChrome = { chromeVisible = !chromeVisible },
                     onChromeRequested = { visible -> chromeVisible = visible },
+                    resumePosition = { viewModel.resumePosition(file.id) },
+                    onSavePosition = { position, duration ->
+                        viewModel.savePosition(file.id, position, duration)
+                    },
                     playerSession = playerSession
                 )
             }
@@ -682,6 +686,8 @@ private fun PreviewPage(
     onPreferredSubtitleLanguage: (String) -> Unit,
     onToggleChrome: () -> Unit,
     onChromeRequested: (Boolean) -> Unit,
+    resumePosition: suspend () -> Long,
+    onSavePosition: (Long, Long) -> Unit,
     loadLinkMetadata: suspend (String) -> LinkMetadata?,
     playerSession: PlayerSession,
     storedTextScale: Float,
@@ -777,6 +783,8 @@ private fun PreviewPage(
                 onPreferredAudioLanguage = onPreferredAudioLanguage,
                 onPreferredSubtitleLanguage = onPreferredSubtitleLanguage,
                 onControlsVisibilityChanged = onChromeRequested,
+                resumePosition = resumePosition,
+                onSavePosition = onSavePosition,
                 session = playerSession
             )
 

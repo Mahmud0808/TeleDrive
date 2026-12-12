@@ -16,6 +16,7 @@ import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.LinkMetadata
 import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.repository.FileRepository
+import com.drdisagree.teledrive.domain.repository.PlaybackPositionRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
@@ -69,7 +70,8 @@ class PreviewViewModel(
     private val contentResolver: PreviewContentResolver,
     private val mediaSourceFactory: MediaSourceFactory,
     private val localStreamServer: LocalStreamServer,
-    private val notices: UserNotices
+    private val notices: UserNotices,
+    private val playbackPositions: PlaybackPositionRepository
 ) : ViewModel() {
 
     private val route: Route.Preview = savedStateHandle.toRoute()
@@ -162,6 +164,11 @@ class PreviewViewModel(
     val preferredSubtitleLanguage: StateFlow<String> = settingsRepository.preferences
         .map { it.preferredSubtitleLanguage }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
+
+    suspend fun resumePosition(fileId: String): Long = playbackPositions.resumePosition(fileId)
+
+    fun savePosition(fileId: String, positionMs: Long, durationMs: Long) =
+        playbackPositions.save(fileId, positionMs, durationMs)
 
     fun setPreferredAudioLanguage(language: String) {
         viewModelScope.launch {

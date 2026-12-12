@@ -53,6 +53,7 @@ data class UserPreferences(
     val gallerySortDirection: SortDirection = SortDirection.DESCENDING,
 
     val backgroundPlayback: Boolean = false,
+    val resumePlayback: Boolean = true,
     val streamBeforeDownload: Boolean = true,
     val preferredAudioLanguage: String = "",
     val preferredSubtitleLanguage: String = "",

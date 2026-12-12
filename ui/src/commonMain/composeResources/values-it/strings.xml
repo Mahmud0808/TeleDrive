@@ -800,6 +800,8 @@
 	
 	<!-- Settings: playback -->
     <string name="settings_background_playback">Riproduzione in background</string>
+    <string name="settings_resume_playback">Riprendi riproduzione</string>
+    <string name="settings_resume_playback_summary">Riprendi video e audio da dove eri rimasto</string>
     <string name="settings_play_videos_load_instead">Riproduci i video durante il caricamento, senza doverli scaricare prima</string>
     <string name="settings_stream_downloading">Riproduci in streaming prima del download</string>
 
