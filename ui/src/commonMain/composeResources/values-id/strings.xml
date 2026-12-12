@@ -729,7 +729,6 @@
     <string name="settings_encryption_stays_off">Enkripsi akan dinonaktifkan sampai frasa sandi (passphrase) dibuat</string>
     <string name="settings_enter_passphrase_used_backing">Masukkan frasa sandi yang Anda gunakan saat mencadangkan kunci.</string>
     <string name="settings_files_sealed_leaving_device">File akan dikunci sebelum keluar dari perangkat ini. Membutuhkan frasa sandi (passphrase) pemulihan.</string>
-    <string name="settings_forgot_show_hint">Lupa? Tampilkan petunjuk</string>
     <string name="settings_hides_app_screenshots_screen">Sembunyikan aplikasi ini dari tangkapan layar, perekaman layar, dan tampilan aplikasi terbaru (recent apps)</string>
     <string name="settings_hint_optional">Petunjuk (opsional)</string>
     <string name="settings_key_backup_stored">Cadangan kunci Anda telah disimpan di channel Telegram Anda</string>
@@ -739,7 +738,9 @@
     <string name="settings_passphrase_min_length">Setidaknya %1$d karakter</string>
     <string name="settings_passphrases_do_not_match">Frasa sandi tidak cocok</string>
     <string name="settings_protects_cached_previews_device">Lindungi pratinjau cache dengan kunci unik perangkat ini. Tidak perlu frasa sandi. Proses buka galeri akan sedikit lebih lambat.</string>
-    <string name="settings_reading_hint">Membaca petunjuk…</string>
+    <string name="settings_looking_for_key_backup">Mencari cadangan kunci drive ini…</string>
+    <string name="settings_key_backup_check_failed">Tidak dapat memeriksa cadangan kunci. Ketuk untuk mencoba lagi.</string>
+    <string name="settings_key_on_device">Kunci drive ini sudah ada di perangkat ini</string>
     <string name="settings_repeat_passphrase">Ulangi frasa sandi</string>
     <string name="settings_require_fingerprint_screen_lock">Gunakan sidik jari atau kunci layar</string>
     <string name="settings_required_before_encrypt">Wajib diatur sebelum Anda bisa mengenkripsi unggahan</string>

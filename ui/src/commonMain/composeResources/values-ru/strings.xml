@@ -762,7 +762,6 @@
     <string name="settings_encryption_stays_off">Шифрование отключено до установки кодовой фразы</string>
     <string name="settings_enter_passphrase_used_backing">Введите кодовую фразу, использованную при бэкапе ключа.</string>
     <string name="settings_files_sealed_leaving_device">Файлы шифруются перед отправкой с устройства. Требуется кодовая фраза.</string>
-    <string name="settings_forgot_show_hint">Забыли? Показать подсказку</string>
     <string name="settings_hides_app_screenshots_screen">Скрывает приложение на скриншотах, при записи экрана и в списке недавних</string>
     <string name="settings_hint_optional">Подсказка (необязательно)</string>
     <string name="settings_key_backup_stored">Копия ключа сохранена в вашем канале Telegram</string>
@@ -772,7 +771,9 @@
     <string name="settings_passphrase_min_length">Не менее %1$d символов</string>
     <string name="settings_passphrases_do_not_match">Кодовые фразы не совпадают</string>
     <string name="settings_protects_cached_previews_device">Защищает кэшированные превью ключом устройства. Фраза не требуется. Галерея грузится медленнее.</string>
-    <string name="settings_reading_hint">Чтение подсказки…</string>
+    <string name="settings_looking_for_key_backup">Поиск резервной копии ключа этого диска…</string>
+    <string name="settings_key_backup_check_failed">Не удалось проверить резервную копию ключа. Нажмите, чтобы повторить.</string>
+    <string name="settings_key_on_device">Ключ этого диска уже есть на этом устройстве</string>
     <string name="settings_repeat_passphrase">Повторите кодовую фразу</string>
     <string name="settings_require_fingerprint_screen_lock">Требовать отпечаток или блокировку экрана</string>
     <string name="settings_required_before_encrypt">Требуется перед включением шифрования загрузок</string>

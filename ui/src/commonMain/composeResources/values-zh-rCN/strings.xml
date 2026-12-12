@@ -720,7 +720,6 @@
     <string name="settings_encryption_stays_off">在设置口令前，加密保持关闭</string>
     <string name="settings_enter_passphrase_used_backing">请输入你在备份密钥时使用的口令。</string>
     <string name="settings_files_sealed_leaving_device">文件在离开本设备前已封装，需要设置恢复口令。</string>
-    <string name="settings_forgot_show_hint">忘记了？显示提示</string>
     <string name="settings_hides_app_screenshots_screen">在截屏、录屏和最近应用预览中隐藏本应用内容</string>
     <string name="settings_hint_optional">提示（可选）</string>
     <string name="settings_key_backup_stored">密钥备份已存储在你的 Telegram 频道中</string>
@@ -730,7 +729,9 @@
     <string name="settings_passphrase_min_length">至少 %1$d 个字符</string>
     <string name="settings_passphrases_do_not_match">两次输入的口令不一致</string>
     <string name="settings_protects_cached_previews_device">使用仅存于本机的密钥保护缓存预览，无需口令，但图库会变慢。</string>
-    <string name="settings_reading_hint">正在读取提示…</string>
+    <string name="settings_looking_for_key_backup">正在查找此云端硬盘的密钥备份…</string>
+    <string name="settings_key_backup_check_failed">无法检查密钥备份。点按重试。</string>
+    <string name="settings_key_on_device">此云端硬盘的密钥已在本设备上</string>
     <string name="settings_repeat_passphrase">重复输入口令</string>
     <string name="settings_require_fingerprint_screen_lock">需要指纹或屏幕锁</string>
     <string name="settings_required_before_encrypt">加密上传前必须先设置</string>

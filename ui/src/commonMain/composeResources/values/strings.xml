@@ -734,7 +734,6 @@
     <string name="settings_encryption_stays_off">Encryption stays off until a passphrase is set</string>
     <string name="settings_enter_passphrase_used_backing">Enter the passphrase you used when backing up the key.</string>
     <string name="settings_files_sealed_leaving_device">Files are sealed before leaving this device. Needs a recovery passphrase.</string>
-    <string name="settings_forgot_show_hint">Forgot it? Show hint</string>
     <string name="settings_hides_app_screenshots_screen">Hides the app from screenshots, screen recording and the recent apps preview</string>
     <string name="settings_hint_optional">Hint (optional)</string>
     <string name="settings_key_backup_stored">Key backup is stored in your Telegram channel</string>
@@ -744,7 +743,9 @@
     <string name="settings_passphrase_min_length">At least %1$d characters</string>
     <string name="settings_passphrases_do_not_match">Passphrases do not match</string>
     <string name="settings_protects_cached_previews_device">Protects cached previews with a device-only key. No passphrase needed. Slower gallery.</string>
-    <string name="settings_reading_hint">Reading hint…</string>
+    <string name="settings_looking_for_key_backup">Looking for this drive\'s key backup…</string>
+    <string name="settings_key_backup_check_failed">Couldn\'t check for a key backup. Tap to try again.</string>
+    <string name="settings_key_on_device">This drive\'s key is already on this device</string>
     <string name="settings_repeat_passphrase">Repeat passphrase</string>
     <string name="settings_require_fingerprint_screen_lock">Require fingerprint or screen lock</string>
     <string name="settings_required_before_encrypt">Required before uploads can be encrypted</string>

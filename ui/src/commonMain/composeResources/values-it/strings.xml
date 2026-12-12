@@ -734,7 +734,6 @@
     <string name="settings_encryption_stays_off">La crittografia rimane disattivata finché non viene impostata una passphrase</string>
     <string name="settings_enter_passphrase_used_backing">Inserisci la passphrase utilizzata durante il backup della chiave.</string>
     <string name="settings_files_sealed_leaving_device">I file vengono protetti prima di lasciare il dispositivo. È richiesta una passphrase di ripristino.</string>
-    <string name="settings_forgot_show_hint">Dimenticata? Mostra suggerimento</string>
     <string name="settings_hides_app_screenshots_screen">Nasconde l\'app da screenshot, registrazioni dello schermo e dall\'anteprima delle app recenti</string>
     <string name="settings_hint_optional">Suggerimento (opzionale)</string>
     <string name="settings_key_backup_stored">Il backup della chiave è archiviato nel tuo canale Telegram</string>
@@ -744,7 +743,9 @@
     <string name="settings_passphrase_min_length">Almeno %1$d caratteri</string>
     <string name="settings_passphrases_do_not_match">Le passphrase non corrispondono</string>
     <string name="settings_protects_cached_previews_device">Protegge le anteprime nella cache con una chiave specifica per il dispositivo. Non è richiesta alcuna passphrase. La galleria sarà più lenta.</string>
-    <string name="settings_reading_hint">Lettura suggerimento…</string>
+    <string name="settings_looking_for_key_backup">Ricerca del backup della chiave di questo drive…</string>
+    <string name="settings_key_backup_check_failed">Impossibile verificare il backup della chiave. Tocca per riprovare.</string>
+    <string name="settings_key_on_device">La chiave di questo drive è già su questo dispositivo</string>
     <string name="settings_repeat_passphrase">Ripeti passphrase</string>
     <string name="settings_require_fingerprint_screen_lock">Richiedi impronta digitale o blocco schermo</string>
     <string name="settings_required_before_encrypt">Necessario per poter crittografare i caricamenti</string>

@@ -734,7 +734,6 @@
     <string name="settings_encryption_stays_off">El cifrado permanece desactivado hasta que se establezca una frase de contraseña</string>
     <string name="settings_enter_passphrase_used_backing">Escribe la frase de contraseña que usaste al respaldar la clave.</string>
     <string name="settings_files_sealed_leaving_device">Los archivos se sellan antes de salir de este dispositivo. Requiere una frase de contraseña de recuperación.</string>
-    <string name="settings_forgot_show_hint">¿La olvidaste? Mostrar la pista</string>
     <string name="settings_hides_app_screenshots_screen">Oculta la app en las capturas de pantalla, la grabación de pantalla y la vista previa de apps recientes</string>
     <string name="settings_hint_optional">Pista (opcional)</string>
     <string name="settings_key_backup_stored">El respaldo de la clave está guardado en tu canal de Telegram</string>
@@ -744,7 +743,9 @@
     <string name="settings_passphrase_min_length">Al menos %1$d caracteres</string>
     <string name="settings_passphrases_do_not_match">Las frases de contraseña no coinciden</string>
     <string name="settings_protects_cached_previews_device">Protege las vistas previas en caché con una clave solo de este dispositivo. No necesita frase de contraseña. Galería más lenta.</string>
-    <string name="settings_reading_hint">Leyendo la pista…</string>
+    <string name="settings_looking_for_key_backup">Buscando la copia de la clave de esta unidad…</string>
+    <string name="settings_key_backup_check_failed">No se pudo comprobar la copia de la clave. Toca para reintentar.</string>
+    <string name="settings_key_on_device">La clave de esta unidad ya está en este dispositivo</string>
     <string name="settings_repeat_passphrase">Repite la frase de contraseña</string>
     <string name="settings_require_fingerprint_screen_lock">Requerir huella digital o bloqueo de pantalla</string>
     <string name="settings_required_before_encrypt">Obligatoria antes de poder cifrar las subidas</string>

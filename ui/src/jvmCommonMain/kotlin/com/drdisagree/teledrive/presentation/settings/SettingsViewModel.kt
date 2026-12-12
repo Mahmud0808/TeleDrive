@@ -2,6 +2,7 @@ package com.drdisagree.teledrive.presentation.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.files.DeleteConsentRequest
 import com.drdisagree.teledrive.core.files.SpaceCleanupScheduler
@@ -277,12 +278,14 @@ class SettingsViewModel(
         viewModelScope.launch {
             _keyHint.value = when (val result = keyBackupRepository.backupHint(chatId)) {
                 is AppResult.Success -> KeyHint.Loaded(result.value)
-                is AppResult.Failure -> KeyHint.Missing
+                is AppResult.Failure -> {
+                    if (result.error == AppError.NotFound) KeyHint.Missing else KeyHint.Failed
+                }
             }
         }
     }
 
-    fun restoreEncryptionKey(passphrase: String) {
+    fun restoreEncryptionKey(passphrase: String, enableEncryption: Boolean = false) {
         val chatId = currentDrive.value?.chatId ?: return
         _keyBackupWorking.value = true
         viewModelScope.launch {
@@ -291,6 +294,7 @@ class SettingsViewModel(
             when (result) {
                 is AppResult.Success -> {
                     if (result.value) {
+                        if (enableEncryption) channelRepository.setEncryptUploads(chatId, true)
                         _messages.tryEmit(UiText.Resource(Res.string.message_key_restored))
                         syncRepository.fullResync()
                     } else {

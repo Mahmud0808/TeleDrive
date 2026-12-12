@@ -1,7 +1,6 @@
 package com.drdisagree.teledrive.presentation.settings
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -13,7 +12,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,13 +30,12 @@ import com.drdisagree.teledrive.resources.common_cancel
 import com.drdisagree.teledrive.resources.common_restore
 import com.drdisagree.teledrive.resources.settings_back_encryption_key
 import com.drdisagree.teledrive.resources.settings_enter_passphrase_used_backing
-import com.drdisagree.teledrive.resources.settings_forgot_show_hint
 import com.drdisagree.teledrive.resources.settings_hint_optional
+import com.drdisagree.teledrive.resources.settings_looking_for_key_backup
 import com.drdisagree.teledrive.resources.settings_no_key_backup_found
 import com.drdisagree.teledrive.resources.settings_passphrase
 import com.drdisagree.teledrive.resources.settings_passphrase_min_length
 import com.drdisagree.teledrive.resources.settings_passphrases_do_not_match
-import com.drdisagree.teledrive.resources.settings_reading_hint
 import com.drdisagree.teledrive.resources.settings_repeat_passphrase
 import com.drdisagree.teledrive.resources.settings_required_encryption_key_wrapped
 import com.drdisagree.teledrive.resources.settings_restore_encryption_key
@@ -141,7 +138,6 @@ fun KeyBackupDialog(
 fun KeyRestoreDialog(
     working: Boolean,
     hint: KeyHint,
-    onShowHint: () -> Unit,
     onConfirm: (passphrase: String) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -159,13 +155,8 @@ fun KeyRestoreDialog(
                     )
                     Spacer(Modifier.height(8.dp))
                     when (hint) {
-                        is KeyHint.Unknown -> TextButton(
-                            onClick = onShowHint,
-                            contentPadding = PaddingValues(0.dp)
-                        ) { Text(stringResource(Res.string.settings_forgot_show_hint)) }
-
-                        is KeyHint.Loading -> Text(
-                            text = stringResource(Res.string.settings_reading_hint),
+                        KeyHint.Unknown, KeyHint.Loading, KeyHint.Failed -> Text(
+                            text = stringResource(Res.string.settings_looking_for_key_backup),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -183,16 +174,18 @@ fun KeyRestoreDialog(
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
-                    Spacer(Modifier.height(16.dp))
-                    OutlinedTextField(
-                        value = passphrase,
-                        onValueChange = { passphrase = it },
-                        label = { Text(stringResource(Res.string.settings_passphrase)) },
-                        singleLine = true,
-                        visualTransformation = PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                        modifier = Modifier.fillMaxWidth().dpadExit()
-                    )
+                    if (hint != KeyHint.Missing) {
+                        Spacer(Modifier.height(16.dp))
+                        OutlinedTextField(
+                            value = passphrase,
+                            onValueChange = { passphrase = it },
+                            label = { Text(stringResource(Res.string.settings_passphrase)) },
+                            singleLine = true,
+                            visualTransformation = PasswordVisualTransformation(),
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            modifier = Modifier.fillMaxWidth().dpadExit()
+                        )
+                    }
                 }
             }
         },
@@ -201,7 +194,7 @@ fun KeyRestoreDialog(
                 Button(
                     onClick = { onConfirm(passphrase) },
                     shapes = ButtonDefaults.shapes(),
-                    enabled = passphrase.isNotEmpty() && !working
+                    enabled = passphrase.isNotEmpty() && !working && hint != KeyHint.Missing
                 ) { Text(stringResource(Res.string.common_restore)) }
             }
         },

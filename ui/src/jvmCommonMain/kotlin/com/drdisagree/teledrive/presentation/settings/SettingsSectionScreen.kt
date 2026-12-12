@@ -221,7 +221,9 @@ import com.drdisagree.teledrive.resources.settings_hidden_shortcut
 import com.drdisagree.teledrive.resources.settings_hides_app_screenshots_screen
 import com.drdisagree.teledrive.resources.settings_keep_folder_structure
 import com.drdisagree.teledrive.resources.settings_keep_folder_structure_summary
+import com.drdisagree.teledrive.resources.settings_key_backup_check_failed
 import com.drdisagree.teledrive.resources.settings_key_backup_stored
+import com.drdisagree.teledrive.resources.settings_key_on_device
 import com.drdisagree.teledrive.resources.settings_language
 import com.drdisagree.teledrive.resources.settings_link_previews
 import com.drdisagree.teledrive.resources.settings_link_previews_subtitle
@@ -232,7 +234,9 @@ import com.drdisagree.teledrive.resources.settings_liquid_glass_summary
 import com.drdisagree.teledrive.resources.settings_local_copies_files_already
 import com.drdisagree.teledrive.resources.settings_log
 import com.drdisagree.teledrive.resources.settings_log_telegram
+import com.drdisagree.teledrive.resources.settings_looking_for_key_backup
 import com.drdisagree.teledrive.resources.settings_no_folders_selected
+import com.drdisagree.teledrive.resources.settings_no_key_backup_found
 import com.drdisagree.teledrive.resources.settings_no_recovery_passphrase
 import com.drdisagree.teledrive.resources.settings_only_charging
 import com.drdisagree.teledrive.resources.settings_parallel_transfers
@@ -975,6 +979,33 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
     val drive by viewModel.currentDrive.collectAsStateWithLifecycle()
     val encrypting = drive?.encryptUploads == true
     val keyReady = drive?.keyReady == true
+    var checkingBackup by remember { mutableStateOf(false) }
+    val needKey: (Boolean) -> Unit = { enable ->
+        enablingEncryption = enable
+        checkingBackup = true
+        if (keyHint == KeyHint.Failed || keyHint == KeyHint.Unknown) viewModel.loadKeyHint()
+    }
+
+    LaunchedEffect(drive?.chatId, keyReady) {
+        if (drive != null && !keyReady) viewModel.loadKeyHint()
+    }
+
+    LaunchedEffect(checkingBackup, keyHint) {
+        if (!checkingBackup) return@LaunchedEffect
+        when (keyHint) {
+            is KeyHint.Loaded -> {
+                checkingBackup = false
+                showKeyRestoreDialog = true
+            }
+
+            KeyHint.Missing, KeyHint.Failed -> {
+                checkingBackup = false
+                showKeyBackupDialog = true
+            }
+
+            KeyHint.Unknown, KeyHint.Loading -> Unit
+        }
+    }
 
     if (showKeyBackupDialog) {
         KeyBackupDialog(
@@ -997,22 +1028,23 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
         KeyRestoreDialog(
             working = keyBackupWorking,
             hint = keyHint,
-            onShowHint = viewModel::loadKeyHint,
             onConfirm = { passphrase ->
                 showKeyRestoreDialog = false
-                viewModel.restoreEncryptionKey(passphrase)
+                viewModel.restoreEncryptionKey(passphrase, enablingEncryption)
+                enablingEncryption = false
             },
-            onDismiss = { showKeyRestoreDialog = false }
+            onDismiss = {
+                showKeyRestoreDialog = false
+                if (enablingEncryption) {
+                    enablingEncryption = false
+                    viewModel.notify(encryptionOffMessage)
+                }
+            }
         )
     }
 
     if (encrypting && !keyReady) {
-        KeyBackupWarning(
-            onSetPassphrase = {
-                enablingEncryption = false
-                showKeyBackupDialog = true
-            }
-        )
+        KeyBackupWarning(onSetPassphrase = { if (!checkingBackup) needKey(false) })
         Spacer(Modifier.height(12.dp))
     }
 
@@ -1098,14 +1130,10 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
                 title = stringResource(Res.string.settings_encrypt_uploads),
                 subtitle = stringResource(Res.string.settings_files_sealed_leaving_device),
                 checked = encrypting,
+                enabled = !checkingBackup,
                 onChange = { value ->
                     if (value) {
-                        if (keyReady) {
-                            viewModel.enableEncryption()
-                        } else {
-                            enablingEncryption = true
-                            showKeyBackupDialog = true
-                        }
+                        if (keyReady) viewModel.enableEncryption() else needKey(true)
                     } else {
                         viewModel.disableEncryption()
                     }
@@ -1126,8 +1154,12 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
                     else -> stringResource(Res.string.settings_required_before_encrypt)
                 },
                 onClick = {
-                    enablingEncryption = false
-                    showKeyBackupDialog = true
+                    if (keyReady) {
+                        enablingEncryption = false
+                        showKeyBackupDialog = true
+                    } else if (!checkingBackup) {
+                        needKey(false)
+                    }
                 }
             )
         }
@@ -1135,8 +1167,28 @@ private fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewModel
             SettingsClickRow(
                 icon = Icons.Filled.SettingsBackupRestore,
                 title = stringResource(Res.string.settings_restore_encryption_key),
-                subtitle = stringResource(Res.string.settings_unlock_files_encrypted_earlier),
-                onClick = { showKeyRestoreDialog = true }
+                subtitle = when {
+                    keyReady -> stringResource(Res.string.settings_key_on_device)
+                    keyHint is KeyHint.Loaded ->
+                        stringResource(Res.string.settings_unlock_files_encrypted_earlier)
+
+                    keyHint == KeyHint.Missing ->
+                        stringResource(Res.string.settings_no_key_backup_found)
+
+                    keyHint == KeyHint.Failed ->
+                        stringResource(Res.string.settings_key_backup_check_failed)
+
+                    else -> stringResource(Res.string.settings_looking_for_key_backup)
+                },
+                enabled = !keyReady && (keyHint is KeyHint.Loaded || keyHint == KeyHint.Failed),
+                onClick = {
+                    if (keyHint == KeyHint.Failed) {
+                        viewModel.loadKeyHint()
+                    } else {
+                        enablingEncryption = false
+                        showKeyRestoreDialog = true
+                    }
+                }
             )
         }
     }
