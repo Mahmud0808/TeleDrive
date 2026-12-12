@@ -1,42 +1,26 @@
 package com.drdisagree.teledrive.presentation.transfers
 
-import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
-import androidx.compose.foundation.focusable
-import androidx.compose.foundation.indication
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Cancel
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.SwapVert
-import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,26 +28,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.drdisagree.teledrive.domain.model.TransferStage
-import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferTask
 import com.drdisagree.teledrive.domain.model.TransferType
-import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
+import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
@@ -72,22 +47,15 @@ import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
 import com.drdisagree.teledrive.presentation.components.rememberKeyboardCollection
 import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
+import com.drdisagree.teledrive.presentation.transfers.components.TransferRow
+import com.drdisagree.teledrive.presentation.transfers.components.section
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_actions
 import com.drdisagree.teledrive.resources.common_back
-import com.drdisagree.teledrive.resources.common_cancel
 import com.drdisagree.teledrive.resources.common_clear
-import com.drdisagree.teledrive.resources.common_dismiss
 import com.drdisagree.teledrive.resources.common_pause
 import com.drdisagree.teledrive.resources.common_resume
 import com.drdisagree.teledrive.resources.common_retry
-import com.drdisagree.teledrive.resources.transfer_stage_joining
-import com.drdisagree.teledrive.resources.transfer_stage_sealing
-import com.drdisagree.teledrive.resources.transfer_stage_verifying
-import com.drdisagree.teledrive.resources.transfer_type_backup
-import com.drdisagree.teledrive.resources.transfer_type_download
-import com.drdisagree.teledrive.resources.transfer_type_restore
-import com.drdisagree.teledrive.resources.transfer_type_upload
 import com.drdisagree.teledrive.resources.transfers
 import com.drdisagree.teledrive.resources.transfers_cancel
 import com.drdisagree.teledrive.resources.transfers_cancel_transfers
@@ -98,7 +66,6 @@ import com.drdisagree.teledrive.resources.transfers_failed
 import com.drdisagree.teledrive.resources.transfers_failed_downloads
 import com.drdisagree.teledrive.resources.transfers_failed_transfers
 import com.drdisagree.teledrive.resources.transfers_failed_uploads
-import com.drdisagree.teledrive.resources.transfers_more_queued
 import com.drdisagree.teledrive.resources.transfers_no_transfers
 import com.drdisagree.teledrive.resources.transfers_pause
 import com.drdisagree.teledrive.resources.transfers_queued_running_paused_failed
@@ -107,7 +74,6 @@ import com.drdisagree.teledrive.resources.transfers_section_active
 import com.drdisagree.teledrive.resources.transfers_section_finished
 import com.drdisagree.teledrive.resources.transfers_section_paused
 import com.drdisagree.teledrive.resources.transfers_uploads_downloads_appear_here
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -318,42 +284,6 @@ fun TransfersScreen(
     }
 }
 
-private fun LazyListScope.section(
-    sectionKey: String,
-    title: String,
-    transfers: List<TransferTask>,
-    total: Int,
-    content: @Composable (TransferTask) -> Unit
-) {
-    if (transfers.isEmpty()) return
-    item(key = "header-$sectionKey") {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleSmall,
-            modifier = Modifier
-                .padding(top = 8.dp, bottom = 2.dp)
-                .semantics { heading() }
-        )
-    }
-    items(transfers, key = { "$sectionKey-${it.id}" }) { transfer ->
-        content(transfer)
-    }
-    val hidden = total - transfers.size
-    if (hidden > 0) {
-        item(key = "more-$sectionKey") {
-            Text(
-                text = pluralStringResource(Res.plurals.transfers_more_queued, hidden, hidden),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 2.dp, bottom = 4.dp)
-            )
-        }
-    }
-}
-
 @Composable
 private fun failedSectionTitle(failed: List<TransferTask>): String {
     val uploads = failed.count {
@@ -364,134 +294,5 @@ private fun failedSectionTitle(failed: List<TransferTask>): String {
         uploads == failed.size -> stringResource(Res.string.transfers_failed_uploads)
         uploads == 0 -> stringResource(Res.string.transfers_failed_downloads)
         else -> stringResource(Res.string.transfers_failed_transfers)
-    }
-}
-
-@Composable
-private fun transferRate(transfer: TransferTask): String {
-    val stage = transfer.stage
-    if (stage != null) {
-        return stringResource(
-            when (stage) {
-                TransferStage.SEALING -> Res.string.transfer_stage_sealing
-                TransferStage.JOINING -> Res.string.transfer_stage_joining
-                TransferStage.VERIFYING -> Res.string.transfer_stage_verifying
-            }
-        )
-    }
-    if (transfer.state != TransferState.RUNNING || transfer.speedBytesPerSecond <= 0) return ""
-    val speed = Formatters.speed(transfer.speedBytesPerSecond)
-    val eta = transfer.etaSeconds?.let { Formatters.eta(it) } ?: return speed
-    return "$speed · $eta"
-}
-
-@Composable
-private fun TransferRow(
-    transfer: TransferTask,
-    primaryIcon: ImageVector? = null,
-    primaryLabel: String? = null,
-    onPrimary: (() -> Unit)? = null,
-    onCancel: (() -> Unit)? = null,
-    actionsFocusable: Boolean = true,
-    modifier: Modifier = Modifier
-) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val actions = Modifier.focusProperties { canFocus = actionsFocusable }
-    Card(
-        shape = MaterialTheme.shapes.large,
-        modifier = modifier
-            .semantics(mergeDescendants = true) {}
-            .clip(MaterialTheme.shapes.large)
-            .indication(interactionSource, ripple())
-            .focusable(interactionSource = interactionSource)
-    ) {
-        Column(modifier = Modifier.padding(14.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TransferThumbnail(transfer = transfer)
-                Spacer(Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = transfer.displayName,
-                        style = MaterialTheme.typography.bodyLarge,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = buildString {
-                            append(
-                                when (transfer.type) {
-                                    TransferType.UPLOAD -> stringResource(Res.string.transfer_type_upload)
-                                    TransferType.DOWNLOAD -> stringResource(Res.string.transfer_type_download)
-                                    TransferType.BACKUP -> stringResource(Res.string.transfer_type_backup)
-                                    TransferType.RESTORE -> stringResource(Res.string.transfer_type_restore)
-                                }
-                            )
-                            append(" · ")
-                            append(Formatters.bytes(transfer.sizeBytes))
-                            transfer.errorMessage?.let {
-                                append(" · ")
-                                append(it)
-                            }
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = if (transfer.state == TransferState.FAILED) {
-                            MaterialTheme.colorScheme.error
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                if (primaryIcon != null && onPrimary != null) {
-                    IconButton(onClick = onPrimary, modifier = actions) {
-                        Icon(primaryIcon, contentDescription = primaryLabel)
-                    }
-                }
-                if (onCancel != null) {
-                    IconButton(onClick = onCancel, modifier = actions) {
-                        Icon(
-                            imageVector = Icons.Filled.Cancel,
-                            contentDescription = if (transfer.state.isTerminal) {
-                                stringResource(Res.string.common_dismiss)
-                            } else {
-                                stringResource(Res.string.common_cancel)
-                            }
-                        )
-                    }
-                }
-            }
-            if (transfer.state == TransferState.RUNNING ||
-                transfer.state == TransferState.PAUSED
-            ) {
-                Spacer(Modifier.height(10.dp))
-                LinearWavyProgressIndicator(
-                    progress = { transfer.progress },
-                    amplitude = { if (transfer.state == TransferState.RUNNING) 1f else 0f },
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Spacer(Modifier.height(6.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = Formatters.percent(transfer.progress),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text(
-                        text = transferRate(transfer),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1
-                    )
-                }
-            }
-        }
     }
 }
