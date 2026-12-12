@@ -820,6 +820,7 @@
     <string name="exclusions_type_pattern">匹配模式</string>
     <string name="settings_add_exclusion">添加排除项</string>
     <string name="settings_choose_folder_device">选择本设备上的任意文件夹</string>
+    <string name="settings_drive_own_key">此云端硬盘使用独立密钥</string>
     <string name="settings_excluded_files_folders_skipped">自动备份会跳过被排除的文件和文件夹。</string>
     <string name="settings_exclusion_remove_message">“%1$s”将重新纳入备份。</string>
     <string name="settings_exclusions">排除项</string>

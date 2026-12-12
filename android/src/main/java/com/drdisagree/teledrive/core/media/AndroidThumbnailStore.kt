@@ -14,6 +14,7 @@ import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.util.Size
 import com.drdisagree.teledrive.core.crypto.CryptoKeys
+import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.files.MimeTypes
@@ -44,6 +45,7 @@ class AndroidThumbnailStore(
     private val telegramClient: TelegramClient,
     private val streamCrypto: StreamCrypto,
     private val wrappedKeyRepository: WrappedKeyRepository,
+    private val driveKeys: DriveKeys,
     private val settingsRepository: SettingsRepository,
     private val streamedFrameSource: StreamedFrameSource
 ) : ThumbnailStore {
@@ -139,7 +141,11 @@ class AndroidThumbnailStore(
 
     override suspend fun storeFromStream(fileId: String, parts: List<MediaPart>, encrypted: Boolean) {
         if (hasThumbnail(fileId)) return
-        val key = if (encrypted) wrappedKeyRepository.get(CryptoKeys.CONTENT) ?: return else null
+        val key = if (encrypted) {
+            driveKeys.get(fileDao.byId(fileId)?.chatId) ?: return
+        } else {
+            null
+        }
         generationSemaphore.withPermit {
             val frame = PartedMediaByteSource(telegramClient, streamCrypto, parts, encrypted, key)
                 .use { source -> runCatching { streamedVideoFrame(source) }.getOrNull() }
@@ -347,7 +353,7 @@ class AndroidThumbnailStore(
         val path = readyPath ?: return null
         val rawBytes = runCatching { File(path).readBytes() }.getOrNull() ?: return null
         return if (entity.isEncrypted) {
-            val key = wrappedKeyRepository.get(CryptoKeys.CONTENT) ?: return null
+            val key = driveKeys.get(entity.chatId) ?: return null
             runCatching { streamCrypto.decryptBytes(key, rawBytes) }.getOrNull()
         } else {
             rawBytes

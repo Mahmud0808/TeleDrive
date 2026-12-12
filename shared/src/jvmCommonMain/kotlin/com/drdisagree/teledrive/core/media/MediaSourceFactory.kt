@@ -1,8 +1,7 @@
 package com.drdisagree.teledrive.core.media
 
-import com.drdisagree.teledrive.core.crypto.CryptoKeys
+import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
-import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.data.local.dao.FilePartDao
 import com.drdisagree.teledrive.domain.model.DriveFile
@@ -10,7 +9,7 @@ import com.drdisagree.teledrive.domain.model.DriveFile
 class MediaSourceFactory(
     private val telegramClient: TelegramClient,
     private val streamCrypto: StreamCrypto,
-    private val wrappedKeyRepository: WrappedKeyRepository,
+    private val driveKeys: DriveKeys,
     private val filePartDao: FilePartDao
 ) {
 
@@ -22,20 +21,26 @@ class MediaSourceFactory(
         }
         if (parts.size != stored.size) return null
         return when {
-            parts.isNotEmpty() -> sourceFor(remoteFileId, parts, file.isEncrypted)
+            parts.isNotEmpty() -> sourceFor(remoteFileId, parts, file.isEncrypted, file.chatId)
             file.isEncrypted -> sourceFor(
                 remoteFileId,
                 listOf(MediaPart(remoteFileId, 0, file.sizeBytes)),
-                encrypted = true
+                encrypted = true,
+                chatId = file.chatId
             )
 
-            else -> sourceFor(remoteFileId, emptyList(), encrypted = false)
+            else -> sourceFor(remoteFileId, emptyList(), encrypted = false, chatId = file.chatId)
         }
     }
 
-    fun sourceFor(remoteFileId: String, parts: List<MediaPart>, encrypted: Boolean): MediaByteSource? {
+    fun sourceFor(
+        remoteFileId: String,
+        parts: List<MediaPart>,
+        encrypted: Boolean,
+        chatId: Long?
+    ): MediaByteSource? {
         if (parts.isEmpty()) return TelegramMediaByteSource(telegramClient, remoteFileId)
-        val key = if (encrypted) wrappedKeyRepository.get(CryptoKeys.CONTENT) ?: return null else null
+        val key = if (encrypted) driveKeys.get(chatId) ?: return null else null
         return PartedMediaByteSource(
             telegramClient = telegramClient,
             streamCrypto = streamCrypto,

@@ -3,6 +3,7 @@ package com.drdisagree.teledrive.data.repository
 import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.common.SafeLog
+import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.media.ChannelPhotoPreparer
 import com.drdisagree.teledrive.core.telegram.StorageChannel
@@ -35,14 +36,16 @@ class ChannelRepositoryImpl(
     private val channelOwnership: ChannelOwnership,
     private val exclusionRepository: ExclusionRepository,
     private val photoPreparer: ChannelPhotoPreparer,
-    private val storagePaths: AppStoragePaths
+    private val storagePaths: AppStoragePaths,
+    private val driveKeys: DriveKeys
 ) : ChannelRepository {
 
     override fun observeChannels(): Flow<List<DriveChannel>> = combine(
         channelDao.observeAll(),
         settingsRepository.preferences.map { it.storageChatId },
-        syncRepository.lockedFileCounts
-    ) { channels, activeId, locked ->
+        syncRepository.lockedFileCounts,
+        driveKeys.changes
+    ) { channels, activeId, locked, _ ->
         channels.map { channel -> channel.toDomain(activeId, locked[channel.chatId] ?: 0) }
     }
 
@@ -60,6 +63,7 @@ class ChannelRepositoryImpl(
                         chatId = channel.chatId,
                         title = channel.title,
                         remoteFileCount = channel.documentCount,
+                        encryptUploads = false,
                         addedAt = now,
                         lastOpenedAt = 0
                     )
@@ -154,6 +158,7 @@ class ChannelRepositoryImpl(
             StorageChannelEntity(
                 chatId = created.chatId,
                 title = created.title,
+                encryptUploads = false,
                 addedAt = now,
                 lastOpenedAt = 0
             )
@@ -292,6 +297,10 @@ class ChannelRepositoryImpl(
         channelDao.setBackupPaused(chatId, paused)
     }
 
+    override suspend fun setEncryptUploads(chatId: Long, encrypt: Boolean) {
+        channelDao.setEncryptUploads(chatId, encrypt)
+    }
+
     private suspend fun pausedBackupFolders(chatId: Long): Set<String> =
         channelDao.byId(chatId)?.pausedBackupFolders?.toFolderSet().orEmpty()
 
@@ -348,6 +357,9 @@ class ChannelRepositoryImpl(
         pausedBackupFolders = pausedBackupFolders.toFolderSet(),
         replacingBackupFolders = replacingBackupFolders.toFolderSet(),
         backupPaused = backupPaused,
+        ownKey = driveKeys.usesOwnKey(chatId),
+        keyReady = driveKeys.keyReady(chatId),
+        encryptUploads = driveKeys.encryptsUploads(chatId),
         photoPath = photoPath?.takeIf { File(it).exists() },
         isActive = chatId == activeId,
         isIndexed = lastOpenedAt > 0 || channelDao.fileCount(chatId) > 0,

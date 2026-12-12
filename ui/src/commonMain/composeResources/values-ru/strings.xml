@@ -862,6 +862,7 @@
     <string name="exclusions_type_pattern">Шаблон</string>
     <string name="settings_add_exclusion">Добавить исключение</string>
     <string name="settings_choose_folder_device">Выберите любую папку на устройстве</string>
+    <string name="settings_drive_own_key">У этого диска свой ключ</string>
     <string name="settings_excluded_files_folders_skipped">Исключенные файлы и папки пропускаются при автобэкапе.</string>
     <string name="settings_exclusion_remove_message">«%1$s» снова будет включаться в бэкапы.</string>
     <string name="settings_exclusions">Исключения</string>

@@ -1,10 +1,8 @@
 package com.drdisagree.teledrive.core.transfer
 
 import com.drdisagree.teledrive.core.common.SafeLog
-import com.drdisagree.teledrive.core.crypto.CryptoKeys
-import com.drdisagree.teledrive.core.crypto.KeyUnavailableException
+import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
-import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.files.PartialDownload
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
@@ -23,7 +21,7 @@ class PartDownloader(
     private val telegramClient: TelegramClient,
     private val filePartDao: FilePartDao,
     private val streamCrypto: StreamCrypto,
-    private val wrappedKeyRepository: WrappedKeyRepository,
+    private val driveKeys: DriveKeys,
     private val dispatchers: DispatcherProvider
 ) {
 
@@ -56,7 +54,7 @@ class PartDownloader(
 
             emit(PartDownloadEvent.Joining(part.partIndex))
             withContext(dispatchers.io) {
-                appendPart(source, target, encrypted)
+                appendPart(source, target, encrypted, part.chatId)
                 if (target.length() != written + part.plainSize) {
                     target.truncate(written)
                     error("Part ${part.partIndex + 1} was not written completely")
@@ -72,12 +70,16 @@ class PartDownloader(
         emit(PartDownloadEvent.Completed(target.token))
     }
 
-    private fun appendPart(source: File, target: PartialDownload, encrypted: Boolean) {
+    private fun appendPart(
+        source: File,
+        target: PartialDownload,
+        encrypted: Boolean,
+        chatId: Long?
+    ) {
         target.append { output ->
             val buffered = output.buffered()
             if (encrypted) {
-                val key = wrappedKeyRepository.get(CryptoKeys.CONTENT)
-                    ?: throw KeyUnavailableException(CryptoKeys.CONTENT)
+                val key = driveKeys.require(chatId)
                 source.inputStream().buffered().use { input ->
                     streamCrypto.decryptStream(key, input, buffered)
                 }

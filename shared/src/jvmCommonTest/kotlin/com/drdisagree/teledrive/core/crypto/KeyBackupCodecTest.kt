@@ -2,7 +2,9 @@ package com.drdisagree.teledrive.core.crypto
 
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class KeyBackupCodecTest {
@@ -38,6 +40,23 @@ class KeyBackupCodecTest {
     fun `decode with hint still works`() {
         val blob = codec.encode(contentKey, "pw".toCharArray(), hint = "some hint")
         assertArrayEquals(contentKey, codec.decode(blob, "pw".toCharArray()))
+    }
+
+    @Test
+    fun `drive scope survives the round trip`() {
+        val blob = codec.encode(contentKey, "pw".toCharArray(), hint = "h", ownKey = true)
+        assertTrue(codec.readInfo(blob)!!.ownKey)
+        assertArrayEquals(contentKey, codec.decode(blob, "pw".toCharArray()))
+        assertFalse(codec.readInfo(codec.encode(contentKey, "pw".toCharArray(), null))!!.ownKey)
+    }
+
+    @Test
+    fun `version 1 backups still open as shared`() {
+        val current = codec.encode(contentKey, "pw".toCharArray(), hint = "old")
+        val legacy = current.copyOfRange(0, 4) + byteArrayOf(1) + current.copyOfRange(6, current.size)
+        assertArrayEquals(contentKey, codec.decode(legacy, "pw".toCharArray()))
+        assertEquals("old", codec.readInfo(legacy)?.hint)
+        assertFalse(codec.readInfo(legacy)!!.ownKey)
     }
 
     @Test

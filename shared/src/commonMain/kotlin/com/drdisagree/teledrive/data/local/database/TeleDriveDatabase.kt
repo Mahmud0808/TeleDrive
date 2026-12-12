@@ -45,7 +45,7 @@ import com.drdisagree.teledrive.data.local.entity.TransferEntity
         ProxyEntity::class,
         FolderTombstoneEntity::class
     ],
-    version = 24,
+    version = 26,
     exportSchema = true
 )
 @ConstructedBy(TeleDriveDatabaseConstructor::class)

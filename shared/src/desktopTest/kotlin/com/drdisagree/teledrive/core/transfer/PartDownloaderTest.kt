@@ -7,6 +7,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.data.local.entity.FilePartEntity
 import com.drdisagree.teledrive.data.repository.SyncHarness
+import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import java.nio.file.Files
@@ -95,7 +96,7 @@ class PartDownloaderTest {
         telegramClient = telegram,
         filePartDao = parts,
         streamCrypto = StreamCrypto(),
-        wrappedKeyRepository = unused(),
+        driveKeys = testDriveKeys(),
         dispatchers = object : DispatcherProvider {
             override val main = Dispatchers.Unconfined
             override val io = Dispatchers.IO

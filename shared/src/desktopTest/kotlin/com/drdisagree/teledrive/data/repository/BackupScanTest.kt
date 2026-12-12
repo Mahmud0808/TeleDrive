@@ -217,6 +217,7 @@ class BackupScanTest {
         },
         settingsRepository = harness.settings,
         validateUpload = ValidateUploadUseCase(),
+        driveKeys = harness.driveKeys,
         storageInspector = StorageInspector(paths),
         backupSessionTracker = CountingBackupSessionTracker(
             database.transferDao(),

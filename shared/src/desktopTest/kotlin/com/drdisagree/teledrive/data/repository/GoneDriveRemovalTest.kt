@@ -65,6 +65,7 @@ class GoneDriveRemovalTest {
         ),
         exclusionRepository = unused<ExclusionRepository>(),
         photoPreparer = unused<ChannelPhotoPreparer>(),
-        storagePaths = unused<AppStoragePaths>()
+        storagePaths = unused<AppStoragePaths>(),
+        driveKeys = harness.driveKeys
     )
 }

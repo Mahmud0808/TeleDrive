@@ -120,7 +120,7 @@ class SplitFileSyncTest {
 
         publisher.publish(row)
 
-        val written = harness.codec.decode(telegram.editedCaptions.getValue(10L))!!
+        val written = harness.codec.decode(telegram.editedCaptions.getValue(10L), TEST_CHAT)!!
         assertTrue(written.isPart)
         assertEquals(0, written.partIndex)
         assertEquals(3, written.partCount)
@@ -140,7 +140,7 @@ class SplitFileSyncTest {
 
         publisher.publish(database.fileDao().byId("single")!!)
 
-        val written = harness.codec.decode(telegram.editedCaptions.getValue(20L))!!
+        val written = harness.codec.decode(telegram.editedCaptions.getValue(20L), TEST_CHAT)!!
         assertFalse(written.isPart)
         assertEquals(0, written.partCount)
         assertNull(written.iconFileId)

@@ -19,6 +19,7 @@ import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.model.UserPreferences
+import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import java.nio.file.Files
@@ -126,7 +127,7 @@ class SplitReuploadCancelTest {
 
     private fun executor(): TransferExecutor {
         val settings = FakeSettings(UserPreferences(storageChatId = 1))
-        val codec = ManifestCodec(StreamCrypto(), unused())
+        val codec = ManifestCodec(StreamCrypto(), testDriveKeys())
         val telegram = object : TelegramClient by unused() {
             override suspend fun deleteMessages(chatId: Long, messageIds: List<Long>) {
                 deleted += messageIds
@@ -167,21 +168,21 @@ class SplitReuploadCancelTest {
             ),
             thumbnailStore = thumbnails,
             streamCrypto = StreamCrypto(),
-            wrappedKeyRepository = unused(),
+            driveKeys = testDriveKeys(settings = settings),
             downloadWriter = unused(),
             fileImporter = unused(),
             settingsRepository = settings,
             filePartDao = database.filePartDao(),
             partUploader = PartUploader(
-                paths, telegram, database.filePartDao(), codec, StreamCrypto(), unused(),
+                paths, telegram, database.filePartDao(), codec, StreamCrypto(), testDriveKeys(),
                 thumbnails, dispatchers
             ),
             partDownloader = PartDownloader(
-                telegram, database.filePartDao(), StreamCrypto(), unused(), dispatchers
+                telegram, database.filePartDao(), StreamCrypto(), testDriveKeys(), dispatchers
             ),
             previewUploader = testPreviewUploader(database, telegram, thumbnails),
             localCopyDeleter = unused(),
-            uploadVerifier = UploadVerifier(telegram, StreamCrypto(), unused())
+            uploadVerifier = UploadVerifier(telegram, StreamCrypto(), testDriveKeys())
         )
     }
 }

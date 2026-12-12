@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.desktop.media
 
 import com.drdisagree.teledrive.core.crypto.CryptoKeys
+import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.files.AppStoragePaths
@@ -49,6 +50,7 @@ class DesktopThumbnailStore(
     private val telegramClient: TelegramClient,
     private val streamCrypto: StreamCrypto,
     private val wrappedKeyRepository: WrappedKeyRepository,
+    private val driveKeys: DriveKeys,
     private val settingsRepository: SettingsRepository,
     private val streamedFrameSource: StreamedFrameSource
 ) : ThumbnailStore {
@@ -274,7 +276,7 @@ class DesktopThumbnailStore(
         val path = readyPath ?: return null
         val rawBytes = runCatching { File(path).readBytes() }.getOrNull() ?: return null
         return if (entity.isEncrypted) {
-            val key = wrappedKeyRepository.get(CryptoKeys.CONTENT) ?: return null
+            val key = driveKeys.get(entity.chatId) ?: return null
             runCatching { streamCrypto.decryptBytes(key, rawBytes) }.getOrNull()
         } else {
             rawBytes

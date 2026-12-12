@@ -6,6 +6,7 @@ import com.drdisagree.teledrive.data.local.database.inImmediateTransaction
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.FileCategory
+import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -80,7 +81,7 @@ class LargeIdListTest {
         activeChannel = harness.activeChannel,
         noteStore = harness.noteStore,
         streamCrypto = StreamCrypto(),
-        wrappedKeyRepository = unused(),
+        driveKeys = testDriveKeys(),
         settingsRepository = harness.settings,
         fileImporter = unused(),
         mediaMetadataExtractor = unused()

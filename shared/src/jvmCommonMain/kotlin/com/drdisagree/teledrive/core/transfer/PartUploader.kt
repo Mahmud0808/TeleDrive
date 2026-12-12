@@ -1,9 +1,8 @@
 package com.drdisagree.teledrive.core.transfer
 
 import com.drdisagree.teledrive.core.common.SafeLog
-import com.drdisagree.teledrive.core.crypto.CryptoKeys
+import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
-import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.HashAccumulator
@@ -32,7 +31,7 @@ class PartUploader(
     private val filePartDao: FilePartDao,
     private val manifestCodec: ManifestCodec,
     private val streamCrypto: StreamCrypto,
-    private val wrappedKeyRepository: WrappedKeyRepository,
+    private val driveKeys: DriveKeys,
     private val thumbnailStore: ThumbnailStore,
     private val dispatchers: DispatcherProvider
 ) {
@@ -67,7 +66,7 @@ class PartUploader(
             try {
                 if (encrypt) emit(PartUploadEvent.Sealing(index))
                 withContext(dispatchers.io) {
-                    writePart(source, plainOffset, plainSize, scratch, encrypt, hasher)
+                    writePart(source, plainOffset, plainSize, scratch, encrypt, chatId, hasher)
                 }
                 if (encrypt) emit(PartUploadEvent.PartDone(index, partCount))
 
@@ -91,7 +90,7 @@ class PartUploader(
                     localPath = scratch.absolutePath,
                     fileName = partName,
                     mimeType = if (encrypt) OCTET_STREAM else entity.mimeType,
-                    caption = manifestCodec.encode(partManifest, encrypt),
+                    caption = manifestCodec.encode(partManifest, encrypt, chatId),
                     thumbnailPath = if (index == 0) thumbnailPath else null
                 ).collect { event ->
                     when (event) {
@@ -152,6 +151,7 @@ class PartUploader(
         plainSize: Long,
         target: File,
         encrypt: Boolean,
+        chatId: Long,
         hasher: HashAccumulator?
     ) {
         target.parentFile?.mkdirs()
@@ -161,7 +161,7 @@ class PartUploader(
             val hashed = hasher?.wrap(ranged) ?: ranged
             target.outputStream().buffered().use { output ->
                 if (encrypt) {
-                    val key = wrappedKeyRepository.getOrCreate(CryptoKeys.CONTENT)
+                    val key = driveKeys.forEncryption(chatId)
                     streamCrypto.encryptStream(key, hashed, output)
                 } else {
                     hashed.copyTo(output)

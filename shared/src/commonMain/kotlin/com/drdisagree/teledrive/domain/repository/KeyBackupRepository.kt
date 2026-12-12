@@ -4,10 +4,10 @@ import com.drdisagree.teledrive.core.common.AppResult
 
 interface KeyBackupRepository {
 
-    suspend fun createBackup(passphrase: CharArray, hint: String?): AppResult<Unit>
+    suspend fun createBackup(chatId: Long, passphrase: CharArray, hint: String?): AppResult<Unit>
 
-    suspend fun restore(passphrase: CharArray): AppResult<Boolean>
+    suspend fun restore(chatId: Long, passphrase: CharArray): AppResult<Boolean>
 
     /** Stored in plaintext, so it can be read without the passphrase. */
-    suspend fun backupHint(): AppResult<String?>
+    suspend fun backupHint(chatId: Long): AppResult<String?>
 }

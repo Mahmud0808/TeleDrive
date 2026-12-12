@@ -19,6 +19,7 @@ import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.model.UserPreferences
+import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import java.io.OutputStream
@@ -107,7 +108,7 @@ class DownloadCacheCleanupTest {
 
     private fun executor(writes: Boolean): TransferExecutor {
         val settings = FakeSettings(UserPreferences())
-        val codec = ManifestCodec(StreamCrypto(), unused())
+        val codec = ManifestCodec(StreamCrypto(), testDriveKeys())
         val telegram = object : TelegramClient by unused() {
             override fun downloadDocument(remoteFileId: String): Flow<TelegramDownloadEvent> {
                 val file = File(workDir, "tdlib-$remoteFileId").apply { writeBytes(byteArrayOf(1, 2, 3)) }
@@ -162,21 +163,21 @@ class DownloadCacheCleanupTest {
             ),
             thumbnailStore = unused(),
             streamCrypto = StreamCrypto(),
-            wrappedKeyRepository = unused(),
+            driveKeys = testDriveKeys(settings = settings),
             downloadWriter = writer,
             fileImporter = unused(),
             settingsRepository = settings,
             filePartDao = database.filePartDao(),
             partUploader = PartUploader(
-                unused(), unused(), database.filePartDao(), codec, StreamCrypto(), unused(),
+                unused(), unused(), database.filePartDao(), codec, StreamCrypto(), testDriveKeys(),
                 unused(), unused<DispatcherProvider>()
             ),
             partDownloader = PartDownloader(
-                telegram, database.filePartDao(), StreamCrypto(), unused(), dispatchers
+                telegram, database.filePartDao(), StreamCrypto(), testDriveKeys(), dispatchers
             ),
             previewUploader = testPreviewUploader(database),
             localCopyDeleter = unused(),
-            uploadVerifier = UploadVerifier(telegram, StreamCrypto(), unused())
+            uploadVerifier = UploadVerifier(telegram, StreamCrypto(), testDriveKeys())
         )
     }
 }

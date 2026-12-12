@@ -21,11 +21,11 @@ class UnknownFieldsTest {
 
     @Test
     fun `a caption field this version does not know survives a decode and encode`() {
-        val decoded = harness.codec.decode(NEWER_CAPTION)!!
+        val decoded = harness.codec.decode(NEWER_CAPTION, TEST_CHAT)!!
 
         assertEquals("a.jpg", decoded.name)
         val written = Json.parseToJsonElement(
-            harness.codec.encode(decoded, encrypt = false).removePrefix("td1:")
+            harness.codec.encode(decoded, encrypt = false, chatId = TEST_CHAT).removePrefix("td1:")
         ).jsonObject
         assertEquals("""{"k":1}""", written.getValue("zz").toString())
         assertEquals("a.jpg", written.getValue("n").toString().trim('"'))

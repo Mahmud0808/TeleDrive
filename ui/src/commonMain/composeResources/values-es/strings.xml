@@ -837,6 +837,7 @@
     <string name="exclusions_type_pattern">Patrón</string>
     <string name="settings_add_exclusion">Agregar exclusión</string>
     <string name="settings_choose_folder_device">Elegir cualquier carpeta de este dispositivo</string>
+    <string name="settings_drive_own_key">Esta unidad tiene su propia clave</string>
     <string name="settings_excluded_files_folders_skipped">El respaldo automático omite los archivos y las carpetas excluidos.</string>
     <string name="settings_exclusion_remove_message">“%1$s” volverá a incluirse en los respaldos.</string>
     <string name="settings_exclusions">Exclusiones</string>

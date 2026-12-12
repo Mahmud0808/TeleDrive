@@ -832,6 +832,7 @@
     <string name="exclusions_type_pattern">Pola Kata (Pattern)</string>
     <string name="settings_add_exclusion">Tambahkan pengecualian</string>
     <string name="settings_choose_folder_device">Pilih folder apapun di perangkat ini</string>
+    <string name="settings_drive_own_key">Drive ini memiliki kunci sendiri</string>
     <string name="settings_excluded_files_folders_skipped">Pencadangan otomatis akan melompati file dan folder yang dikecualikan (excluded).</string>
     <string name="settings_exclusion_remove_message">"%1$s" akan disertakan kembali dalam pencadangan.</string>
     <string name="settings_exclusions">Pengecualian</string>

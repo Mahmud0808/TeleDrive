@@ -1,9 +1,8 @@
 package com.drdisagree.teledrive.core.transfer
 
 import com.drdisagree.teledrive.core.common.SafeLog
-import com.drdisagree.teledrive.core.crypto.CryptoKeys
+import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
-import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.media.hasLocalCopy
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramFileInfo
@@ -19,7 +18,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 class UploadVerifier(
     private val telegramClient: TelegramClient,
     private val streamCrypto: StreamCrypto,
-    private val wrappedKeyRepository: WrappedKeyRepository,
+    private val driveKeys: DriveKeys,
     private val fetchTimeout: Duration = 90.seconds
 ) {
 
@@ -64,7 +63,7 @@ class UploadVerifier(
         val remote = fetchPrefix(document.remoteFileId, fetchSize)
             ?: return UploadCheck.UNVERIFIED
         val plain = if (encrypted) {
-            val key = wrappedKeyRepository.get(CryptoKeys.CONTENT) ?: return UploadCheck.UNVERIFIED
+            val key = driveKeys.get(piece.chatId) ?: return UploadCheck.UNVERIFIED
             decryptFirstFrame(key, remote) ?: return UploadCheck.DAMAGED
         } else {
             remote

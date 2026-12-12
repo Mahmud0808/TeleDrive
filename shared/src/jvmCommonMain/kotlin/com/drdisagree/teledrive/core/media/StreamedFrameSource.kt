@@ -1,9 +1,8 @@
 package com.drdisagree.teledrive.core.media
 
 import com.drdisagree.teledrive.core.common.SafeLog
-import com.drdisagree.teledrive.core.crypto.CryptoKeys
+import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
-import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.network.NetworkMonitor
 import com.drdisagree.teledrive.core.network.NetworkStatus
@@ -19,7 +18,7 @@ import kotlinx.coroutines.withContext
 class StreamedFrameSource(
     private val telegramClient: TelegramClient,
     private val streamCrypto: StreamCrypto,
-    private val wrappedKeyRepository: WrappedKeyRepository,
+    private val driveKeys: DriveKeys,
     private val filePartDao: FilePartDao,
     private val networkMonitor: NetworkMonitor
 ) {
@@ -32,7 +31,7 @@ class StreamedFrameSource(
         if (networkMonitor.currentStatus() != NetworkStatus.UNMETERED) return null
         val parts = partsOf(entity) ?: return null
         val key = if (entity.isEncrypted) {
-            wrappedKeyRepository.get(CryptoKeys.CONTENT) ?: return null
+            driveKeys.get(entity.chatId) ?: return null
         } else {
             null
         }

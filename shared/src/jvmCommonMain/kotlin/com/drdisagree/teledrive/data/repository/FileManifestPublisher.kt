@@ -53,7 +53,7 @@ class FileManifestPublisher(
             telegramClient.editCaption(
                 chatId,
                 messageId,
-                manifestCodec.encode(manifest, entity.isEncrypted)
+                manifestCodec.encode(manifest, entity.isEncrypted, chatId)
             )
             AppResult.Success(Unit)
         } catch (e: TelegramException) {

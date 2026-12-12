@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.desktop.ui
 
 import com.drdisagree.teledrive.core.common.SafeLog
+import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -82,9 +83,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.compose.AsyncImagePainter
-import com.drdisagree.teledrive.core.crypto.CryptoKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
-import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.media.PartedMediaByteSource
 import com.drdisagree.teledrive.core.media.TelegramMediaByteSource
@@ -862,7 +861,7 @@ private fun InlineStreamPlayer(
     val streamServer = koinInject<MediaStreamServer>()
     val telegramClient = koinInject<TelegramClient>()
     val streamCrypto = koinInject<StreamCrypto>()
-    val wrappedKeyRepository = koinInject<WrappedKeyRepository>()
+    val driveKeys = koinInject<DriveKeys>()
     val url = remember(file.id) {
         streamServer.serve(file.name, file.mimeType) {
             if (content.parts.isEmpty()) {
@@ -874,7 +873,7 @@ private fun InlineStreamPlayer(
                     parts = content.parts,
                     encrypted = content.encrypted,
                     contentKey = if (content.encrypted) {
-                        wrappedKeyRepository.get(CryptoKeys.CONTENT)
+                        driveKeys.get(file.chatId)
                     } else {
                         null
                     }
@@ -904,7 +903,7 @@ private fun StreamState(
     val player = koinInject<ExternalMediaPlayer>()
     val telegramClient = koinInject<TelegramClient>()
     val streamCrypto = koinInject<StreamCrypto>()
-    val wrappedKeyRepository = koinInject<WrappedKeyRepository>()
+    val driveKeys = koinInject<DriveKeys>()
 
     var playFailed by remember(file.id) { mutableStateOf(false) }
     if (playFailed) {
@@ -941,7 +940,7 @@ private fun StreamState(
                         parts = content.parts,
                         encrypted = content.encrypted,
                         contentKey = if (content.encrypted) {
-                            wrappedKeyRepository.get(CryptoKeys.CONTENT)
+                            driveKeys.get(file.chatId)
                         } else {
                             null
                         }

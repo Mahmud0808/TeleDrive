@@ -834,6 +834,7 @@
     <string name="exclusions_type_pattern">Padrão</string>
     <string name="settings_add_exclusion">Adicionar exclusão</string>
     <string name="settings_choose_folder_device">Escolha qualquer pasta neste dispositivo</string>
+    <string name="settings_drive_own_key">Este drive tem uma chave própria</string>
     <string name="settings_excluded_files_folders_skipped">Arquivos e pastas excluídos são ignorados pelo backup automático.</string>
     <string name="settings_exclusion_remove_message">&quot;%1$s&quot; será incluído nos backups novamente.</string>
     <string name="settings_exclusions">Exclusões</string>

@@ -7,6 +7,7 @@ import com.drdisagree.teledrive.data.repository.SyncHarness
 import com.drdisagree.teledrive.data.repository.TEST_CHAT
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.FileCategory
+import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -68,7 +69,7 @@ class PreviewUploaderTest {
 
     private fun uploader() = PreviewUploader(
         telegramClient = telegram,
-        wrappedKeyRepository = unused(),
+        driveKeys = testDriveKeys(),
         streamCrypto = StreamCrypto(),
         thumbnailStore = unused(),
         storagePaths = harness.storagePaths,

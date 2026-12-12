@@ -2,16 +2,15 @@ package com.drdisagree.teledrive.core.media
 
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
-import com.drdisagree.teledrive.core.crypto.CryptoKeys
+import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
-import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 
 @UnstableApi
 class TelegramDataSourceFactory(
     private val telegramClient: TelegramClient,
     private val streamCrypto: StreamCrypto,
-    private val wrappedKeyRepository: WrappedKeyRepository
+    private val driveKeys: DriveKeys
 ) {
 
     fun create(remoteFileId: String): DataSource.Factory =
@@ -23,9 +22,10 @@ class TelegramDataSourceFactory(
      */
     fun createParted(
         parts: List<MediaPart>,
-        encrypted: Boolean
+        encrypted: Boolean,
+        chatId: Long?
     ): DataSource.Factory = DataSource.Factory {
-        val key = if (encrypted) wrappedKeyRepository.get(CryptoKeys.CONTENT) else null
+        val key = if (encrypted) driveKeys.get(chatId) else null
         PartedTelegramDataSource(telegramClient, streamCrypto, parts, encrypted, key)
     }
 }

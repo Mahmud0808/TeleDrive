@@ -14,6 +14,7 @@ import com.drdisagree.teledrive.data.repository.FolderPathResolver
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.model.UserPreferences
+import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import kotlin.time.Duration.Companion.seconds
@@ -130,7 +131,7 @@ class BackupHoldDrainTest {
         network: NetworkStatus = NetworkStatus.UNMETERED
     ): TransferQueueDrainer {
         val settings = FakeSettings(prefs.copy(transferRetryCount = 0))
-        val codec = ManifestCodec(StreamCrypto(), unused())
+        val codec = ManifestCodec(StreamCrypto(), testDriveKeys())
         val executor = TransferExecutor(
             messages = namedErrorMessages(),
             storagePaths = unused(),
@@ -146,21 +147,21 @@ class BackupHoldDrainTest {
             ),
             thumbnailStore = unused(),
             streamCrypto = StreamCrypto(),
-            wrappedKeyRepository = unused(),
+            driveKeys = testDriveKeys(settings = settings),
             downloadWriter = unused(),
             fileImporter = unused(),
             settingsRepository = settings,
             filePartDao = database.filePartDao(),
             partUploader = PartUploader(
-                unused(), unused(), database.filePartDao(), codec, StreamCrypto(), unused(),
+                unused(), unused(), database.filePartDao(), codec, StreamCrypto(), testDriveKeys(),
                 unused(), unused<DispatcherProvider>()
             ),
             partDownloader = PartDownloader(
-                unused(), database.filePartDao(), StreamCrypto(), unused(), unused()
+                unused(), database.filePartDao(), StreamCrypto(), testDriveKeys(), unused()
             ),
             previewUploader = testPreviewUploader(database),
             localCopyDeleter = unused(),
-            uploadVerifier = UploadVerifier(unused(), StreamCrypto(), unused())
+            uploadVerifier = UploadVerifier(unused(), StreamCrypto(), testDriveKeys())
         )
         return TransferQueueDrainer(
             transferDao = transfers,

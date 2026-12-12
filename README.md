@@ -48,7 +48,7 @@ transfers and the entire UI layer, and all of them browse the same drive.
 
 - **Automatic backup**: chosen folders upload on their own, with schedules and exclusion patterns, plus Wi-Fi and charging rules on Android, and each folder can keep every version of a changed file or replace it
 - **No file size limit**: a 20 GB video is one file in the app, whatever Telegram caps a message at
-- **Encryption**: optional AES-256-GCM for file bodies, names, captions and the folder tree
+- **Encryption**: optional AES-256-GCM for file bodies, names, captions and the folder tree, switched on per drive, new drives with their own key and passphrase
 - **File management**: folders, favorites, hidden and archived items, trash and bulk actions
 - **Streaming**: video and audio play straight from Telegram with seeking, encrypted files included
 - **Previews**: images, text and ZIP contents open inline, and PDFs too on Android

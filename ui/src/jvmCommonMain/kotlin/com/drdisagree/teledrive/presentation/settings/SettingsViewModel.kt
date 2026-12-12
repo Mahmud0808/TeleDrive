@@ -15,6 +15,7 @@ import com.drdisagree.teledrive.core.transfer.TransferScheduler
 import com.drdisagree.teledrive.core.update.UpdateChecker
 import com.drdisagree.teledrive.data.repository.LocalDataWiper
 import com.drdisagree.teledrive.domain.model.BackupTrigger
+import com.drdisagree.teledrive.domain.model.DriveChannel
 import com.drdisagree.teledrive.domain.model.UserPreferences
 import com.drdisagree.teledrive.domain.repository.BackupRepository
 import com.drdisagree.teledrive.domain.repository.CacheRepository
@@ -175,6 +176,9 @@ class SettingsViewModel(
             }
         }
 
+    val currentDrive: StateFlow<DriveChannel?> = activeDrive
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
     val backupFolders: StateFlow<Set<String>> = activeDrive
         .map { it?.backupFolders.orEmpty() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
@@ -234,21 +238,18 @@ class SettingsViewModel(
      * unrecoverable key.
      */
     fun backUpEncryptionKey(passphrase: String, hint: String, enableEncryption: Boolean) {
+        val chatId = currentDrive.value?.chatId ?: return
         _keyBackupWorking.value = true
         viewModelScope.launch {
             val result = keyBackupRepository.createBackup(
+                chatId,
                 passphrase.toCharArray(),
                 hint.takeIf { it.isNotBlank() }
             )
             _keyBackupWorking.value = false
             when (result) {
                 is AppResult.Success -> {
-                    settingsRepository.update {
-                        it.copy(
-                            keyBackupCreated = true,
-                            encryptFiles = if (enableEncryption) true else it.encryptFiles
-                        )
-                    }
+                    if (enableEncryption) channelRepository.setEncryptUploads(chatId, true)
                     _messages.tryEmit(UiText.Resource(Res.string.message_key_backup_saved))
                 }
 
@@ -258,21 +259,23 @@ class SettingsViewModel(
     }
 
     /** Only callable once a key backup exists. */
-    fun enableEncryption() {
-        update { it.copy(encryptFiles = true) }
-    }
+    fun enableEncryption() = setEncryptUploads(true)
 
-    fun disableEncryption() {
-        update { it.copy(encryptFiles = false) }
+    fun disableEncryption() = setEncryptUploads(false)
+
+    private fun setEncryptUploads(encrypt: Boolean) {
+        val chatId = currentDrive.value?.chatId ?: return
+        viewModelScope.launch { channelRepository.setEncryptUploads(chatId, encrypt) }
     }
 
     private val _keyHint = MutableStateFlow<KeyHint>(KeyHint.Unknown)
     val keyHint: StateFlow<KeyHint> = _keyHint.asStateFlow()
 
     fun loadKeyHint() {
+        val chatId = currentDrive.value?.chatId ?: return
         _keyHint.value = KeyHint.Loading
         viewModelScope.launch {
-            _keyHint.value = when (val result = keyBackupRepository.backupHint()) {
+            _keyHint.value = when (val result = keyBackupRepository.backupHint(chatId)) {
                 is AppResult.Success -> KeyHint.Loaded(result.value)
                 is AppResult.Failure -> KeyHint.Missing
             }
@@ -280,14 +283,14 @@ class SettingsViewModel(
     }
 
     fun restoreEncryptionKey(passphrase: String) {
+        val chatId = currentDrive.value?.chatId ?: return
         _keyBackupWorking.value = true
         viewModelScope.launch {
-            val result = keyBackupRepository.restore(passphrase.toCharArray())
+            val result = keyBackupRepository.restore(chatId, passphrase.toCharArray())
             _keyBackupWorking.value = false
             when (result) {
                 is AppResult.Success -> {
                     if (result.value) {
-                        settingsRepository.update { it.copy(keyBackupCreated = true) }
                         _messages.tryEmit(UiText.Resource(Res.string.message_key_restored))
                         syncRepository.fullResync()
                     } else {

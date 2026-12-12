@@ -5,6 +5,7 @@ import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramFileInfo
+import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -101,9 +102,11 @@ class UploadVerifierTest {
     private fun verifier(contentKey: ByteArray = key) = UploadVerifier(
         telegramClient = telegram,
         streamCrypto = crypto,
-        wrappedKeyRepository = object : WrappedKeyRepository by unused() {
-            override fun get(name: String) = contentKey
-        },
+        driveKeys = testDriveKeys(
+            object : WrappedKeyRepository by unused() {
+                override fun get(name: String) = contentKey
+            }
+        ),
         fetchTimeout = 300.milliseconds
     )
 

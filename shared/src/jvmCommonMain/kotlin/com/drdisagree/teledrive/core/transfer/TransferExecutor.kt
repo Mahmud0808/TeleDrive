@@ -1,10 +1,9 @@
 package com.drdisagree.teledrive.core.transfer
 
 import com.drdisagree.teledrive.core.common.SafeLog
-import com.drdisagree.teledrive.core.crypto.CryptoKeys
+import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.KeyUnavailableException
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
-import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.DownloadWriter
 import com.drdisagree.teledrive.core.files.FileImporter
@@ -68,7 +67,7 @@ class TransferExecutor(
     private val folderPathResolver: FolderPathResolver,
     private val thumbnailStore: ThumbnailStore,
     private val streamCrypto: StreamCrypto,
-    private val wrappedKeyRepository: WrappedKeyRepository,
+    private val driveKeys: DriveKeys,
     private val downloadWriter: DownloadWriter,
     private val fileImporter: FileImporter,
     private val settingsRepository: SettingsRepository,
@@ -136,7 +135,7 @@ class TransferExecutor(
                 }
             }
 
-        val encrypt = prefs.encryptFiles && prefs.keyBackupCreated
+        val encrypt = driveKeys.shouldEncrypt(chatId)
         val uploadSize = sourceFile.length()
         val sizeChanged = entity.sizeBytes != uploadSize
         val previousIcon = entity.iconFileId
@@ -185,7 +184,7 @@ class TransferExecutor(
             height = entity.height,
             durationMs = entity.durationMs
         )
-        val caption = manifestCodec.encode(manifest, encrypt)
+        val caption = manifestCodec.encode(manifest, encrypt, chatId)
 
         fileDao.setBackupState(entity.id, BackupState.UPLOADING)
 
@@ -208,7 +207,7 @@ class TransferExecutor(
         var stagingFile: File? = null
         val (uploadPath, uploadName) = if (encrypt) {
             val staging = File(stagingDir(), "${entity.id}.tde")
-            val key = wrappedKeyRepository.getOrCreate(CryptoKeys.CONTENT)
+            val key = driveKeys.forEncryption(chatId)
             sourceFile.inputStream().use { input ->
                 staging.outputStream().buffered().use { output ->
                     streamCrypto.encryptStream(key, input, output)
@@ -652,7 +651,7 @@ class TransferExecutor(
         if (!source.exists()) return TransferOutcome.Failed(messages.downloadedMissing)
 
         val key = if (entity.isEncrypted && !alreadyPlain) {
-            wrappedKeyRepository.get(CryptoKeys.CONTENT)
+            driveKeys.get(entity.chatId)
                 ?: return TransferOutcome.Failed(messages.keyMissing)
         } else {
             null

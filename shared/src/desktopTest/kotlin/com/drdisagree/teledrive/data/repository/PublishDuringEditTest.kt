@@ -33,7 +33,7 @@ class PublishDuringEditTest {
         drainer().drain(isStopped = { false })
 
         assertFalse(files.byId("f1")!!.pendingPublish)
-        assertEquals("c.jpg", harness.codec.decode(telegram.editedCaptions.getValue(20L))!!.name)
+        assertEquals("c.jpg", harness.codec.decode(telegram.editedCaptions.getValue(20L), TEST_CHAT)!!.name)
     }
 
     @Test

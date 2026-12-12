@@ -3,6 +3,7 @@ package com.drdisagree.teledrive.data.repository
 import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.common.SafeLog
+import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.KeyBackupCodec
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.files.NoteStore
@@ -53,6 +54,7 @@ class SyncRepositoryImpl(
     private val telegramClient: TelegramClient,
     private val fileDao: FileDao,
     private val manifestCodec: ManifestCodec,
+    private val driveKeys: DriveKeys,
     private val pendingDeleteDao: PendingDeleteDao,
     private val filePartDao: FilePartDao,
     private val folderDao: FolderDao,
@@ -193,9 +195,10 @@ class SyncRepositoryImpl(
                     // Still in the chat, but a delete is owed for it.
                     if (document.messageId in pendingDeletes) continue
                     if (indexSnapshot.isSnapshot(document)) snapshots += document
+                    noteKeyScope(document)
                     if (isInternalDocument(document)) continue
                     channelDocuments += document
-                    if (manifestCodec.isLocked(document.caption)) {
+                    if (manifestCodec.isLocked(document.caption, document.chatId)) {
                         locked++
                         continue
                     }
@@ -242,7 +245,8 @@ class SyncRepositoryImpl(
             .onFailure { SafeLog.w(TAG, "Index snapshot load failed", it) }
             .getOrNull()
             .orEmpty()
-            .filter { !isInternalDocument(it) && !manifestCodec.isLocked(it.caption) }
+            .onEach { noteKeyScope(it) }
+            .filter { !isInternalDocument(it) && !manifestCodec.isLocked(it.caption, it.chatId) }
         if (documents.isEmpty()) return 0
         val folderCache = mutableMapOf<String, String?>()
         var inserted = 0
@@ -334,8 +338,9 @@ class SyncRepositoryImpl(
                 if (folderDao.pendingPublishCount() > 0) publishScheduler.kick()
             }
 
+            documents.forEach { noteKeyScope(it) }
             val files = documents.filter {
-                !isInternalDocument(it) && !manifestCodec.isLocked(it.caption)
+                !isInternalDocument(it) && !manifestCodec.isLocked(it.caption, it.chatId)
             }
             if (files.isNotEmpty()) {
                 val repairsBefore = captionRepairsQueued.size
@@ -359,6 +364,16 @@ class SyncRepositoryImpl(
     private fun RemoteDocument.isFolderState(): Boolean =
         fileName == RemoteFolderState.FILE_NAME || caption.startsWith(RemoteFolderState.MARKER)
 
+    private suspend fun noteKeyScope(document: RemoteDocument) {
+        if (KeyBackupRepositoryImpl.isOwnKeyBackup(document) ||
+            manifestCodec.usesDriveKey(document.caption)
+        ) {
+            driveKeys.markOwnKey(document.chatId)
+        } else if (manifestCodec.usesSharedKey(document.caption)) {
+            driveKeys.markSharedKey(document.chatId)
+        }
+    }
+
     /** App-managed bookkeeping documents must never surface as user files. */
     private fun isInternalDocument(document: RemoteDocument): Boolean =
         document.fileName == RemoteFolderState.FILE_NAME ||
@@ -374,7 +389,7 @@ class SyncRepositoryImpl(
     }
 
     private suspend fun existingForPage(documents: List<RemoteDocument>): KnownRows {
-        val manifests = documents.associateWith { manifestCodec.decode(it.caption) }
+        val manifests = documents.associateWith { manifestCodec.decode(it.caption, it.chatId) }
         val fileIds = manifests.values.mapNotNull { it?.fileId }.distinct()
         val uniqueIds = documents.map { it.uniqueFileId }.distinct()
         val byId = if (fileIds.isEmpty()) {

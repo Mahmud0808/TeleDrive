@@ -9,6 +9,7 @@ import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.repository.ActiveChannel
 import com.drdisagree.teledrive.data.repository.FileManifestPublisher
 import com.drdisagree.teledrive.data.repository.FolderPathResolver
+import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 
 internal fun testPreviewUploader(
@@ -17,7 +18,7 @@ internal fun testPreviewUploader(
     thumbnails: ThumbnailStore = unused()
 ): PreviewUploader = PreviewUploader(
     telegramClient = telegram,
-    wrappedKeyRepository = unused(),
+    driveKeys = testDriveKeys(),
     streamCrypto = StreamCrypto(),
     thumbnailStore = thumbnails,
     storagePaths = unused(),
@@ -29,7 +30,7 @@ internal fun testPreviewUploader(
     },
     manifestPublisher = FileManifestPublisher(
         telegram,
-        ManifestCodec(StreamCrypto(), unused()),
+        ManifestCodec(StreamCrypto(), testDriveKeys()),
         FolderPathResolver(
             database.folderDao(),
             ActiveChannel(unused()),

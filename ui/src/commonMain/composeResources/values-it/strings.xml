@@ -837,6 +837,7 @@
     <string name="exclusions_type_pattern">Modello</string>
     <string name="settings_add_exclusion">Aggiungi esclusione</string>
     <string name="settings_choose_folder_device">Scegli una cartella qualsiasi sul dispositivo</string>
+    <string name="settings_drive_own_key">Questo drive ha una propria chiave</string>
     <string name="settings_excluded_files_folders_skipped">I file e le cartelle esclusi vengono ignorati dal backup automatico.</string>
     <string name="settings_exclusion_remove_message">\"%1$s\" verrà nuovamente incluso nei backup.</string>
     <string name="settings_exclusions">Esclusioni</string>

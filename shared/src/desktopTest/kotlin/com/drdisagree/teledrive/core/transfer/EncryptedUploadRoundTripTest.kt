@@ -27,6 +27,8 @@ import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.model.UserPreferences
+import com.drdisagree.teledrive.testing.sharedKeyChannels
+import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import java.io.OutputStream
@@ -162,7 +164,8 @@ class EncryptedUploadRoundTripTest {
             override fun exists(name: String) = true
             override fun store(name: String, key: ByteArray) = Unit
         }
-        val codec = ManifestCodec(StreamCrypto(), keys)
+        val driveKeys = testDriveKeys(keys, settings, sharedKeyChannels(setOf(1L)))
+        val codec = ManifestCodec(StreamCrypto(), driveKeys)
         val telegram = object : TelegramClient by unused() {
             override suspend fun getLimits() = TelegramLimits.REGULAR
 
@@ -290,21 +293,21 @@ class EncryptedUploadRoundTripTest {
             ),
             thumbnailStore = thumbnails,
             streamCrypto = StreamCrypto(),
-            wrappedKeyRepository = keys,
+            driveKeys = driveKeys,
             downloadWriter = writer,
             fileImporter = importer,
             settingsRepository = settings,
             filePartDao = database.filePartDao(),
             partUploader = PartUploader(
-                paths, telegram, database.filePartDao(), codec, StreamCrypto(), keys,
+                paths, telegram, database.filePartDao(), codec, StreamCrypto(), driveKeys,
                 thumbnails, dispatchers
             ),
             partDownloader = PartDownloader(
-                telegram, database.filePartDao(), StreamCrypto(), keys, dispatchers
+                telegram, database.filePartDao(), StreamCrypto(), driveKeys, dispatchers
             ),
             previewUploader = testPreviewUploader(database, telegram, thumbnails),
             localCopyDeleter = unused(),
-            uploadVerifier = UploadVerifier(telegram, StreamCrypto(), keys)
+            uploadVerifier = UploadVerifier(telegram, StreamCrypto(), driveKeys)
         )
     }
 }
