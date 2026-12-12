@@ -22,7 +22,10 @@ internal object FolderStateMerge {
 
         val deletions = (localDeleted + remote?.deleted.orEmpty())
             .groupBy { it.id }
-            .map { (_, copies) -> copies.maxBy { it.deletedAt } }
+            .map { (_, copies) ->
+                val latest = copies.maxBy { it.deletedAt }
+                latest.copy(mergedInto = latest.mergedInto ?: copies.firstNotNullOfOrNull { it.mergedInto })
+            }
             .filter { it.deletedAt >= keepDeletionsSince }
             .filter { deletion ->
                 val copy = newest[deletion.id] ?: return@filter true
@@ -33,10 +36,25 @@ internal object FolderStateMerge {
 
         val alive = newest.values.filter { it.id !in deletedIds }
         val aliveIds = alive.map { it.id }.toSet()
+        val survivors = deletions.mapNotNull { deletion -> deletion.mergedInto?.let { deletion.id to it } }.toMap()
         val folders = alive.map { entry ->
-            if (entry.parentId != null && entry.parentId !in aliveIds) entry.copy(parentId = null) else entry
+            val parentId = entry.parentId
+            if (parentId != null && parentId !in aliveIds) {
+                entry.copy(parentId = survivorOf(parentId, survivors, aliveIds))
+            } else {
+                entry
+            }
         }
         return RemoteFolderState(folders = folders, deleted = deletions)
+    }
+
+    private fun survivorOf(folderId: String, survivors: Map<String, String>, aliveIds: Set<String>): String? {
+        var current = survivors[folderId] ?: return null
+        repeat(MAX_DEPTH) {
+            if (current in aliveIds) return current
+            current = survivors[current] ?: return null
+        }
+        return null
     }
 
     private fun wins(local: RemoteFolderEntry, over: RemoteFolderEntry): Boolean = when {

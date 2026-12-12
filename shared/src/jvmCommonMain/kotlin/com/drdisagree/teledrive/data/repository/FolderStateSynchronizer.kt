@@ -164,7 +164,7 @@ class FolderStateSynchronizer(
         FolderStateMerge.merge(
             local = folderDao.allFolders(chatId).map { it.toEntry() },
             localDeleted = tombstoneDao.inChat(chatId).map {
-                RemoteFolderTombstone(it.id, it.deletedAt)
+                RemoteFolderTombstone(it.id, it.deletedAt, it.mergedInto)
             },
             remote = remote,
             keepDeletionsSince = deletionCutoff()
@@ -218,10 +218,12 @@ class FolderStateSynchronizer(
             .chunked(SQL_BATCH)
             .forEach { tombstoneDao.delete(chatId, it) }
         tombstoneDao.upsert(
-            state.deleted.map { FolderTombstoneEntity(it.id, chatId, it.deletedAt) }
+            state.deleted.map { FolderTombstoneEntity(it.id, chatId, it.deletedAt, it.mergedInto) }
         )
         changed += folderMerger.mergeDuplicates(chatId)
         val all = folderDao.allFolders(chatId)
+        val survivors = state.deleted.mapNotNull { deletion -> deletion.mergedInto?.let { deletion.id to it } }.toMap()
+        val deletedIds = state.deleted.mapTo(mutableSetOf()) { it.id }
         for (deletion in state.deleted) {
             val folder = all.firstOrNull { it.id == deletion.id } ?: continue
             if (folder.changedAt > deletion.deletedAt ||
@@ -230,10 +232,29 @@ class FolderStateSynchronizer(
                 SafeLog.d(TAG, "Kept deleted folder ${folder.id}: it changed after the deletion")
                 continue
             }
+
+            survivorIn(folder.id, survivors, deletedIds, all)?.let { survivor ->
+                folderMerger.moveContents(folder.id, survivor)
+                SafeLog.d(TAG, "Moved the contents of merged folder ${folder.id} into $survivor")
+            }
             folderDao.delete(folder.id)
             changed++
         }
         return changed
+    }
+
+    private fun survivorIn(
+        folderId: String,
+        survivors: Map<String, String>,
+        deletedIds: Set<String>,
+        all: List<FolderEntity>
+    ): String? {
+        var current = survivors[folderId] ?: return null
+        repeat(MAX_DEPTH) {
+            if (current !in deletedIds && all.any { it.id == current }) return current
+            current = survivors[current] ?: return null
+        }
+        return null
     }
 
     private fun hasNewerDescendant(

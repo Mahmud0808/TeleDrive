@@ -8,5 +8,6 @@ import androidx.room.PrimaryKey
 data class FolderTombstoneEntity(
     @PrimaryKey val id: String,
     val chatId: Long?,
-    val deletedAt: Long
+    val deletedAt: Long,
+    val mergedInto: String? = null
 )
