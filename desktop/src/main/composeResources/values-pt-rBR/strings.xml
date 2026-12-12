@@ -81,4 +81,6 @@
     <string name="tray_quit">Sair</string>
     <string name="tray_running_title">O TeleDrive continua em execução</string>
     <string name="tray_running_message">Backups e transferências continuam em segundo plano. Use o ícone na bandeja para abrir ou sair.</string>
+    <string name="tray_update_message">%1$s %2$s está pronto para download</string>
+    <string name="tray_update_title">Atualização disponível</string>
 </resources>

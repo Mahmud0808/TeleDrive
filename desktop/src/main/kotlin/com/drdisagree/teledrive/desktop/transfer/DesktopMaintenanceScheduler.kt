@@ -3,6 +3,8 @@ package com.drdisagree.teledrive.desktop.transfer
 import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.telegram.TelegramAuthState
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
+import com.drdisagree.teledrive.core.update.UpdateChecker
+import com.drdisagree.teledrive.core.update.UpdateNotices
 import com.drdisagree.teledrive.domain.model.BackupTrigger
 import com.drdisagree.teledrive.domain.repository.BackupRepository
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
@@ -34,13 +36,40 @@ class DesktopMaintenanceScheduler(
     private val settingsRepository: SettingsRepository,
     private val channelRepository: ChannelRepository,
     private val folderWatcher: DesktopFolderWatcher,
+    private val updateChecker: UpdateChecker,
+    private val updateNotices: UpdateNotices,
     dispatchers: DispatcherProvider
 ) : MaintenanceScheduler {
 
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.io)
     private val jobs = mutableListOf<Job>()
+    private var updateJob: Job? = null
 
+    @Synchronized
     override fun scheduleUpdateCheck(enabled: Boolean) {
+        updateJob?.cancel()
+        updateJob = null
+        if (!enabled) return
+        updateJob = scope.launch {
+            while (isActive) {
+                runCatching { checkForUpdate() }
+                delay(UPDATE_POLL_MINUTES.minutes)
+            }
+        }
+    }
+
+    private suspend fun checkForUpdate() {
+        val prefs = settingsRepository.preferences.first()
+        if (!prefs.onboardingComplete || !prefs.updateCheckEnabled) return
+        val elapsed = System.currentTimeMillis() - prefs.lastUpdateCheckAt
+        if (elapsed < UPDATE_INTERVAL_HOURS.hours.inWholeMilliseconds) return
+
+        settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }
+        val release = updateChecker.newerRelease() ?: return
+        if (release.version == prefs.notifiedUpdateVersion) return
+        if (release.version == prefs.skippedUpdateVersion) return
+        settingsRepository.update { it.copy(notifiedUpdateVersion = release.version) }
+        updateNotices.post(release)
     }
 
     @Synchronized
@@ -52,6 +81,7 @@ class DesktopMaintenanceScheduler(
         instantBackup: Boolean,
         updateChecks: Boolean
     ) {
+        scheduleUpdateCheck(updateChecks)
         jobs.forEach { it.cancel() }
         jobs.clear()
         if (!backupEnabled) return
@@ -97,5 +127,7 @@ class DesktopMaintenanceScheduler(
         const val SWEEP_INTERVAL_MINUTES = 60
         const val INSTANT_DELAY_SECONDS = 30
         const val AUTH_TIMEOUT_SECONDS = 45
+        const val UPDATE_POLL_MINUTES = 60
+        const val UPDATE_INTERVAL_HOURS = 24
     }
 }

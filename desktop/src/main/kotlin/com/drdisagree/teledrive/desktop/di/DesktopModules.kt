@@ -47,6 +47,7 @@ import com.drdisagree.teledrive.core.transfer.TransferErrorMessages
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
 import com.drdisagree.teledrive.core.transfer.transferEngineModule
 import com.drdisagree.teledrive.core.update.UpdateChecker
+import com.drdisagree.teledrive.core.update.UpdateNotices
 import com.drdisagree.teledrive.data.local.database.MIGRATION_10_11
 import com.drdisagree.teledrive.data.local.database.MIGRATION_11_12
 import com.drdisagree.teledrive.data.local.database.MIGRATION_12_13
@@ -147,6 +148,7 @@ val desktopModule = module {
     singleOf(::ProxyProbe)
     singleOf(::AppLockManager)
     single { UpdateChecker(BuildInfo.VERSION) }
+    singleOf(::UpdateNotices)
     singleOf(::DesktopPermissionChecker) bind PermissionChecker::class
     singleOf(::DesktopStandardFolderPaths) bind StandardFolderPaths::class
     singleOf(::DesktopPlatformCapabilities) bind PlatformCapabilities::class

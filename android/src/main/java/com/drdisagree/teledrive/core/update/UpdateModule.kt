@@ -7,5 +7,6 @@ import org.koin.dsl.module
 
 val updateModule = module {
     single { UpdateChecker(BuildConfig.VERSION_NAME) }
+    singleOf(::UpdateNotices)
     workerOf(::UpdateCheckWorker)
 }

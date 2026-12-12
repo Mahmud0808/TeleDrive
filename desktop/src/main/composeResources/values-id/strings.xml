@@ -81,4 +81,6 @@
     <string name="tray_quit">Keluar</string>
     <string name="tray_running_title">TeleDrive masih berjalan</string>
     <string name="tray_running_message">Pencadangan dan transfer tetap berjalan di latar belakang. Gunakan ikon tray untuk membuka atau keluar.</string>
+    <string name="tray_update_message">%1$s %2$s siap diunduh</string>
+    <string name="tray_update_title">Pembaruan tersedia</string>
 </resources>

@@ -35,6 +35,7 @@ import com.drdisagree.teledrive.core.media.ThumbnailStore
 import com.drdisagree.teledrive.core.media.thumbnailCacheKey
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
+import com.drdisagree.teledrive.core.update.UpdateNotices
 import com.drdisagree.teledrive.data.repository.FolderOwnershipRepair
 import com.drdisagree.teledrive.desktop.di.desktopModule
 import com.drdisagree.teledrive.desktop.resources.Res as DesktopRes
@@ -44,6 +45,8 @@ import com.drdisagree.teledrive.desktop.resources.tray_open
 import com.drdisagree.teledrive.desktop.resources.tray_quit
 import com.drdisagree.teledrive.desktop.resources.tray_running_message
 import com.drdisagree.teledrive.desktop.resources.tray_running_title
+import com.drdisagree.teledrive.desktop.resources.tray_update_message
+import com.drdisagree.teledrive.desktop.resources.tray_update_title
 import com.drdisagree.teledrive.desktop.startup.DesktopAutoStart
 import com.drdisagree.teledrive.desktop.tray.DesktopBackgroundPolicy
 import com.drdisagree.teledrive.desktop.tray.TrayHint
@@ -146,6 +149,22 @@ fun main(args: Array<String>) {
         }
         LaunchedEffect(Unit) {
             instanceSignal.showRequests().collect { showWindow() }
+        }
+        LaunchedEffect(Unit) {
+            getKoin().get<UpdateNotices>().found.collect { release ->
+                if (!windowVisible) {
+                    trayState.sendNotification(
+                        Notification(
+                            getString(DesktopRes.string.tray_update_title),
+                            getString(
+                                DesktopRes.string.tray_update_message,
+                                getString(SharedRes.string.app_name),
+                                release.version
+                            )
+                        )
+                    )
+                }
+            }
         }
         LaunchedEffect(windowVisible, keepRunning) {
             if (!windowVisible && keepRunning == false) exitApplication()

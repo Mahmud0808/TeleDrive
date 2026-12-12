@@ -81,4 +81,6 @@
     <string name="tray_quit">Выйти</string>
     <string name="tray_running_title">TeleDrive продолжает работать</string>
     <string name="tray_running_message">Резервное копирование и передачи продолжаются в фоне. Откройте или закройте приложение через значок в трее.</string>
+    <string name="tray_update_message">%1$s %2$s готова к скачиванию</string>
+    <string name="tray_update_title">Доступно обновление</string>
 </resources>

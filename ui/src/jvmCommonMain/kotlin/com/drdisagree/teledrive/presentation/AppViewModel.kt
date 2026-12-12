@@ -8,6 +8,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramAuthState
 import com.drdisagree.teledrive.core.transfer.DamagedUploads
 import com.drdisagree.teledrive.core.update.AppRelease
 import com.drdisagree.teledrive.core.update.UpdateChecker
+import com.drdisagree.teledrive.core.update.UpdateNotices
 import com.drdisagree.teledrive.data.repository.LocalDataWiper
 import com.drdisagree.teledrive.domain.model.BackupTrigger
 import com.drdisagree.teledrive.domain.model.LayoutDensity
@@ -50,7 +51,8 @@ class AppViewModel(
     private val localDataWiper: LocalDataWiper,
     private val updateChecker: UpdateChecker,
     private val damagedUploads: DamagedUploads,
-    private val powerSaveMonitor: PowerSaveMonitor
+    private val powerSaveMonitor: PowerSaveMonitor,
+    private val updateNotices: UpdateNotices
 ) : ViewModel() {
 
     val damagedUploadNames: StateFlow<List<String>> = damagedUploads.pending
@@ -104,6 +106,9 @@ class AppViewModel(
             if (started is AppResult.Failure) _sessionBroken.value = true
         }
         checkForUpdate()
+        updateNotices.found
+            .onEach { release -> _pendingUpdate.value = release }
+            .launchIn(viewModelScope)
         telegramAuthRepository.sessionRevoked
             .onEach { if (uiState.value.onboardingComplete) _sessionRevoked.value = true }
             .launchIn(viewModelScope)

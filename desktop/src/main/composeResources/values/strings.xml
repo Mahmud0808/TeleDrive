@@ -81,4 +81,6 @@
     <string name="tray_quit">Quit</string>
     <string name="tray_running_title">TeleDrive is still running</string>
     <string name="tray_running_message">Backups and transfers keep going in the background. Use the tray icon to open or quit.</string>
+    <string name="tray_update_message">%1$s %2$s is ready to download</string>
+    <string name="tray_update_title">Update available</string>
 </resources>
