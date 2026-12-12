@@ -22,6 +22,7 @@ import com.drdisagree.teledrive.presentation.platform.LocalDownloadLocationConfi
 import com.drdisagree.teledrive.presentation.platform.LocalFilePicker
 import com.drdisagree.teledrive.presentation.platform.LocalFileRevealer
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
+import com.drdisagree.teledrive.presentation.platform.LocalImageClipboard
 import com.drdisagree.teledrive.presentation.platform.LocalFolderPicker
 import com.drdisagree.teledrive.presentation.platform.LocalImagePicker
 import com.drdisagree.teledrive.presentation.platform.LocalLauncherIconOptions
@@ -145,6 +146,7 @@ fun ProvideDesktopPlatformActions(content: @Composable () -> Unit) {
             }
         }
     }
+    val imageClipboard = remember { DesktopImageClipboard() }
     val deleteConsentLauncher = remember {
         DeleteConsentLauncher { _, onResult -> onResult(true) }
     }
@@ -182,6 +184,7 @@ fun ProvideDesktopPlatformActions(content: @Composable () -> Unit) {
         LocalImagePicker provides imagePicker,
         LocalMultiFilePicker provides multiFilePicker,
         LocalFileSharer provides fileSharer,
+        LocalImageClipboard provides imageClipboard,
         LocalDeleteConsentLauncher provides deleteConsentLauncher,
         LocalPermissionRequester provides permissionRequester,
         LocalSystemScreens provides systemScreens,

@@ -144,6 +144,7 @@ import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.components.RenameDialog
 import com.drdisagree.teledrive.presentation.components.iconFor
+import com.drdisagree.teledrive.presentation.platform.LocalImageClipboard
 import com.drdisagree.teledrive.presentation.platform.rememberIsTv
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_actions
@@ -181,6 +182,9 @@ import com.drdisagree.teledrive.resources.preview_progress_bytes
 import com.drdisagree.teledrive.resources.preview_remove_favorites
 import com.drdisagree.teledrive.resources.preview_requires_download
 import com.drdisagree.teledrive.resources.preview_share_chooser_title
+import com.drdisagree.teledrive.resources.preview_copy_image
+import com.drdisagree.teledrive.resources.preview_copy_image_failed
+import com.drdisagree.teledrive.resources.preview_image_copied
 import com.drdisagree.teledrive.resources.preview_share_copy
 import com.drdisagree.teledrive.resources.preview_stream_failed
 import com.drdisagree.teledrive.resources.preview_truncated_download_view
@@ -214,6 +218,9 @@ fun PreviewScreen(
     val context = LocalContext.current
     val playScope = rememberCoroutineScope()
     val noPlayerMessage = stringResource(Res.string.preview_no_player_app)
+    val imageClipboard = LocalImageClipboard.current
+    val imageCopiedMessage = stringResource(Res.string.preview_image_copied)
+    val copyFailedMessage = stringResource(Res.string.preview_copy_image_failed)
     val streamFailedMessage = stringResource(Res.string.preview_stream_failed)
     val shareChooserTitle = stringResource(Res.string.preview_share_chooser_title)
     val dataSourceFactory = koinInject<TelegramDataSourceFactory>()
@@ -502,6 +509,29 @@ fun PreviewScreen(
                                                                 }?.let { message ->
                                                                     Toast
                                                                         .makeText(context, message, Toast.LENGTH_SHORT)
+                                                                        .show()
+                                                                }
+                                                            }
+                                                        }
+                                                    )
+                                                }
+                                                val imagePath = viewModel.copyableImagePath(currentFile)
+                                                if (imagePath != null) {
+                                                    DropdownMenuItem(
+                                                        text = { Text(stringResource(Res.string.preview_copy_image)) },
+                                                        onClick = {
+                                                            showOverflow = false
+                                                            val mimeType = currentFile.mimeType
+                                                            playScope.launch {
+                                                                val copied = imageClipboard.copy(imagePath, mimeType)
+                                                                val message = when {
+                                                                    !copied -> copyFailedMessage
+                                                                    imageClipboard.confirmsCopy -> null
+                                                                    else -> imageCopiedMessage
+                                                                }
+                                                                message?.let {
+                                                                    Toast
+                                                                        .makeText(context, it, Toast.LENGTH_SHORT)
                                                                         .show()
                                                                 }
                                                             }

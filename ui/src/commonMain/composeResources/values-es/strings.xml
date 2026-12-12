@@ -482,6 +482,9 @@
     <string name="preview_requires_download">Este archivo ocupa %1$s y no está descargado en este dispositivo.</string>
     <string name="preview_share_chooser_title">Compartir</string>
     <string name="preview_share_copy">Compartir una copia</string>
+    <string name="preview_copy_image">Copiar imagen</string>
+    <string name="preview_image_copied">Imagen copiada</string>
+    <string name="preview_copy_image_failed">No se pudo copiar la imagen</string>
     <string name="preview_truncated_download_view">\nVista previa truncada. Descarga para ver el archivo completo.</string>
     <string name="preview_unarchive">Desarchivar</string>
     <string name="preview_unarchived">Desarchivado</string>

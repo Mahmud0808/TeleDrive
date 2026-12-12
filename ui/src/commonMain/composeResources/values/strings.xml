@@ -482,6 +482,9 @@
     <string name="preview_requires_download">This file is %1$s and is not downloaded on this device.</string>
     <string name="preview_share_chooser_title">Share</string>
     <string name="preview_share_copy">Share a copy</string>
+    <string name="preview_copy_image">Copy image</string>
+    <string name="preview_image_copied">Image copied</string>
+    <string name="preview_copy_image_failed">Couldn't copy image</string>
     <string name="preview_truncated_download_view">\nPreview truncated. Download to view the full file.</string>
     <string name="preview_unarchive">Unarchive</string>
     <string name="preview_unarchived">Unarchived</string>

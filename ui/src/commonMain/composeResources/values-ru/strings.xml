@@ -510,6 +510,9 @@
     <string name="preview_requires_download">Этот файл весит %1$s и еще не скачан на устройство.</string>
     <string name="preview_share_chooser_title">Поделиться</string>
     <string name="preview_share_copy">Поделиться копией</string>
+    <string name="preview_copy_image">Копировать изображение</string>
+    <string name="preview_image_copied">Изображение скопировано</string>
+    <string name="preview_copy_image_failed">Не удалось скопировать изображение</string>
     <string name="preview_truncated_download_view">\nПредпросмотр сокращен. Скачайте файл полностью для просмотра.</string>
     <string name="preview_unarchive">Разархивировать</string>
     <string name="preview_unarchived">Извлечено из архива</string>

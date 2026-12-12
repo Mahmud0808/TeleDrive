@@ -468,6 +468,9 @@
     <string name="preview_requires_download">此文件大小为 %1$s，且尚未下载到本设备。</string>
     <string name="preview_share_chooser_title">分享</string>
     <string name="preview_share_copy">分享副本</string>
+    <string name="preview_copy_image">复制图片</string>
+    <string name="preview_image_copied">已复制图片</string>
+    <string name="preview_copy_image_failed">无法复制图片</string>
     <string name="preview_truncated_download_view">\n预览已截断，下载后查看完整文件。</string>
     <string name="preview_unarchive">取消归档</string>
     <string name="preview_unarchived">已取消归档</string>

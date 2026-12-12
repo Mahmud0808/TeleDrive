@@ -471,6 +471,9 @@
     <string name="preview_requires_download">File ini berukuran %1$s dan belum diunduh di perangkat ini.</string>
     <string name="preview_share_chooser_title">Bagikan</string>
     <string name="preview_share_copy">Bagikan salinan</string>
+    <string name="preview_copy_image">Salin gambar</string>
+    <string name="preview_image_copied">Gambar disalin</string>
+    <string name="preview_copy_image_failed">Tidak dapat menyalin gambar</string>
     <string name="preview_truncated_download_view">\nPratinjau dipotong. Unduh untuk melihat file selengkapnya.</string>
     <string name="preview_unarchive">Ekstrak arsip</string>
     <string name="preview_unarchived">Diekstrak</string>

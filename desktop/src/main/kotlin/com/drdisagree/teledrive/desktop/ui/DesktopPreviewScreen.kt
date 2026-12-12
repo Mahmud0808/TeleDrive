@@ -113,6 +113,7 @@ import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.components.RenameDialog
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.platform.LocalFileRevealer
+import com.drdisagree.teledrive.presentation.platform.LocalImageClipboard
 import com.drdisagree.teledrive.presentation.platform.LocalUrlOpener
 import com.drdisagree.teledrive.presentation.preview.PreviewContent
 import com.drdisagree.teledrive.presentation.preview.DocumentPreview
@@ -133,8 +134,11 @@ import com.drdisagree.teledrive.resources.files_unhide
 import com.drdisagree.teledrive.resources.preview_add_favorites
 import com.drdisagree.teledrive.resources.preview_archive
 import com.drdisagree.teledrive.resources.preview_confirm_trash_file_message
+import com.drdisagree.teledrive.resources.preview_copy_image
+import com.drdisagree.teledrive.resources.preview_copy_image_failed
 import com.drdisagree.teledrive.resources.preview_download_view
 import com.drdisagree.teledrive.resources.preview_file_info
+import com.drdisagree.teledrive.resources.preview_image_copied
 import com.drdisagree.teledrive.resources.preview_image_undecodable
 import com.drdisagree.teledrive.resources.preview_move_to_trash
 import com.drdisagree.teledrive.resources.preview_next
@@ -193,6 +197,17 @@ fun DesktopPreviewScreen(
 
     val snackbarHostState = remember { SnackbarHostState() }
     val playScope = rememberCoroutineScope()
+    val imageClipboard = LocalImageClipboard.current
+    val copyImage: (String, String) -> Unit = { path, mimeType ->
+        playScope.launch {
+            val message = if (imageClipboard.copy(path, mimeType)) {
+                Res.string.preview_image_copied
+            } else {
+                Res.string.preview_copy_image_failed
+            }
+            snackbarHostState.showSnackbar(getString(message))
+        }
+    }
     val externalPlayer = koinInject<ExternalMediaPlayer>()
     val streamFailedMessage = stringResource(Res.string.preview_stream_failed)
     val noPlayerMessage = stringResource(Res.string.preview_no_player_app)
@@ -262,7 +277,8 @@ fun DesktopPreviewScreen(
                                 onDismiss = { showOverflow = false },
                                 onRename = { renameTarget = it },
                                 onTrash = { trashTarget = it },
-                                onPlayInAnotherApp = playInAnotherApp
+                                onPlayInAnotherApp = playInAnotherApp,
+                                onCopyImage = copyImage
                             )
                         }
                     }
@@ -394,7 +410,8 @@ private fun PreviewOverflowMenu(
     onDismiss: () -> Unit,
     onRename: (DriveFile) -> Unit,
     onTrash: (DriveFile) -> Unit,
-    onPlayInAnotherApp: (DriveFile) -> Unit
+    onPlayInAnotherApp: (DriveFile) -> Unit,
+    onCopyImage: (String, String) -> Unit
 ) {
     val fileRevealer = LocalFileRevealer.current
     GlassDropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
@@ -416,6 +433,16 @@ private fun PreviewOverflowMenu(
                 onClick = {
                     onDismiss()
                     onPlayInAnotherApp(file)
+                }
+            )
+        }
+        val imagePath = viewModel.copyableImagePath(file)
+        if (imagePath != null) {
+            DropdownMenuItem(
+                text = { Text(stringResource(Res.string.preview_copy_image)) },
+                onClick = {
+                    onDismiss()
+                    onCopyImage(imagePath, file.mimeType)
                 }
             )
         }
