@@ -41,6 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
 import com.drdisagree.teledrive.presentation.common.AppBackHandler
+import com.drdisagree.teledrive.presentation.common.dateFor
 import com.drdisagree.teledrive.presentation.common.isInitialLoad
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
@@ -396,6 +397,7 @@ private fun CollectionFiles(
                     val file = files[index] ?: return@items
                     FileListItem(
                         file = file,
+                        date = file.dateFor(sort.first),
                         selected = file.id in selection,
                         selectionMode = selectionMode,
                         onClick = {

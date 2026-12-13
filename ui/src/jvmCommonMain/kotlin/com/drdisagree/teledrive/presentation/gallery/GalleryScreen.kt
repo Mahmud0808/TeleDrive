@@ -75,6 +75,7 @@ import com.drdisagree.teledrive.presentation.common.AppBackHandler
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.add
+import com.drdisagree.teledrive.presentation.common.dateFor
 import com.drdisagree.teledrive.presentation.common.isInitialLoad
 import com.drdisagree.teledrive.presentation.common.rememberPosition
 import com.drdisagree.teledrive.presentation.components.ALBUM_SORT_FIELDS
@@ -973,6 +974,7 @@ fun GalleryScreen(
                                             val file = item.file
                                             FileListItem(
                                                 file = file,
+                                                date = file.dateFor(state.sortField),
                                                 selected = file.id in state.selection,
                                                 checked = file.id in state.selection && ticks,
                                                 selectionMode = state.selectionMode,

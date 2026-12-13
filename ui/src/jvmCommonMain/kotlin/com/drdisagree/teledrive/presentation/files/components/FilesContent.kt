@@ -29,6 +29,7 @@ import androidx.paging.compose.itemKey
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.ViewMode
 import com.drdisagree.teledrive.presentation.common.add
+import com.drdisagree.teledrive.presentation.common.dateFor
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.FastScroller
 import com.drdisagree.teledrive.presentation.components.FastScrollerGutter
@@ -300,6 +301,7 @@ internal fun FilesContent(
                 } else {
                     FileListItem(
                         file = file,
+                        date = file.dateFor(state.sortField),
                         selected = selected,
                         checked = selected && ticks,
                         selectionMode = state.selectionMode,

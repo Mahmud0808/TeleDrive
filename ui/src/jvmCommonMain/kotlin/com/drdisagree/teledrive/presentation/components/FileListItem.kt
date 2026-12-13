@@ -48,7 +48,8 @@ fun FileListItem(
     showFavorite: Boolean = true,
     showAvailableOffline: Boolean = true,
     status: (@Composable () -> Unit)? = null,
-    checked: Boolean = selected
+    checked: Boolean = selected,
+    date: Long = file.modifiedAt
 ) {
     val compact = LocalCompactLayout.current
     val background = if (selected) {
@@ -107,7 +108,7 @@ fun FileListItem(
                     text = stringResource(
                         Res.string.common_file_size_and_date,
                         Formatters.bytes(file.sizeBytes),
-                        Formatters.date(file.modifiedAt)
+                        Formatters.date(date)
                     ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant

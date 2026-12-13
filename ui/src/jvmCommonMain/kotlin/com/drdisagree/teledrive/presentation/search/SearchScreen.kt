@@ -34,6 +34,7 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drdisagree.teledrive.presentation.common.AppBackHandler
+import com.drdisagree.teledrive.presentation.common.dateFor
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
@@ -349,6 +350,7 @@ fun SearchScreen(
                             itemsIndexed(state.results, key = { _, it -> it.id }) { index, file ->
                                 FileListItem(
                                     file = file,
+                                    date = file.dateFor(state.filters.sortField),
                                     selected = file.id in state.selection,
                                     checked = file.id in state.selection && ticks,
                                     selectionMode = state.selectionMode,
