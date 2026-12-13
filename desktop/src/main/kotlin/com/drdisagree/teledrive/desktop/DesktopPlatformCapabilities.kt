@@ -8,6 +8,10 @@ class DesktopPlatformCapabilities : PlatformCapabilities {
 
     override val supportsBackupConditions: Boolean = false
 
+    override val supportsNotificationSettings: Boolean = false
+
+    override val supportsBackgroundPlayback: Boolean = false
+
     override val supportsStartWithComputer: Boolean = true
 
     override val requiresPermissions: Boolean = false

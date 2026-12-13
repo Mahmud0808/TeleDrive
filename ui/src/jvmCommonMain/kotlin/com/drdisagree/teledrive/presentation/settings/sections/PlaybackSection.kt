@@ -5,6 +5,7 @@ import androidx.compose.material.icons.filled.Downloading
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.History
 import androidx.compose.runtime.Composable
+import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.settings.SettingsGroup
 import com.drdisagree.teledrive.presentation.settings.SettingsSwitchRow
 import com.drdisagree.teledrive.presentation.settings.SettingsUiState
@@ -20,6 +21,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun PlaybackSection(state: SettingsUiState, viewModel: SettingsViewModel) {
     val prefs = state.preferences
+    val capabilities = LocalPlatformCapabilities.current
     SettingsGroup {
         add {
             SettingsSwitchRow(
@@ -32,7 +34,7 @@ internal fun PlaybackSection(state: SettingsUiState, viewModel: SettingsViewMode
                 }
             )
         }
-        add {
+        add(visible = capabilities.supportsBackgroundPlayback) {
             SettingsSwitchRow(
                 icon = Icons.Filled.Headphones,
                 title = stringResource(Res.string.settings_background_playback),

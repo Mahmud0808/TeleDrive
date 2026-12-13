@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.runtime.Composable
+import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.settings.SettingsClickRow
 import com.drdisagree.teledrive.presentation.settings.SettingsGroup
 import com.drdisagree.teledrive.presentation.settings.SettingsSliderRow
@@ -36,6 +37,7 @@ internal fun AdvancedSection(
     onOpenProxy: () -> Unit
 ) {
     val prefs = state.preferences
+    val capabilities = LocalPlatformCapabilities.current
     SettingsGroup(stringResource(Res.string.settings_group_network)) {
         add {
             SettingsClickRow(
@@ -45,7 +47,7 @@ internal fun AdvancedSection(
                 onClick = onOpenProxy
             )
         }
-        add {
+        add(visible = capabilities.supportsBackupConditions) {
             SettingsSwitchRow(
                 icon = Icons.Filled.NetworkWifi,
                 title = stringResource(Res.string.settings_transfers_wi_fi_only),

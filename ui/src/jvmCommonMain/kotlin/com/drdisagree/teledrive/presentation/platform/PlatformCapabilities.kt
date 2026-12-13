@@ -8,6 +8,10 @@ interface PlatformCapabilities {
 
     val supportsBackupConditions: Boolean
 
+    val supportsNotificationSettings: Boolean
+
+    val supportsBackgroundPlayback: Boolean
+
     val supportsStartWithComputer: Boolean
 
     val requiresPermissions: Boolean

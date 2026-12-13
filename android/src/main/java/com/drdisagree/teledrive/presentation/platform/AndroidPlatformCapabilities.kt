@@ -10,6 +10,10 @@ class AndroidPlatformCapabilities(context: Context) : PlatformCapabilities {
 
     override val supportsBackupConditions: Boolean = true
 
+    override val supportsNotificationSettings: Boolean = true
+
+    override val supportsBackgroundPlayback: Boolean = true
+
     override val supportsStartWithComputer: Boolean = false
 
     override val requiresPermissions: Boolean = true

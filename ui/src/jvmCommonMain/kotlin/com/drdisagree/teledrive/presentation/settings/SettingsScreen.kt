@@ -79,6 +79,7 @@ fun SettingsScreen(
                 val hiddenSections = buildSet {
                     if (!capabilities.supportsAutoBackup) add(SettingsSectionType.BACKUP)
                     if (!capabilities.requiresPermissions) add(SettingsSectionType.PERMISSIONS)
+                    if (!capabilities.supportsNotificationSettings) add(SettingsSectionType.NOTIFICATIONS)
                 }
                 SECTION_GROUPS
                     .map { group -> group.filterNot { it in hiddenSections } }
