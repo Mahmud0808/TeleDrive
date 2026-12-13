@@ -7,15 +7,19 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Audiotrack
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -45,7 +49,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.desktop.ui.LocalFullscreenController
 import com.drdisagree.teledrive.resources.Res
+import com.drdisagree.teledrive.resources.common_try_again
 import com.drdisagree.teledrive.resources.player_track
+import com.drdisagree.teledrive.resources.preview_stream_failed
 import java.awt.Point
 import java.awt.Toolkit
 import java.awt.image.BufferedImage
@@ -77,6 +83,7 @@ fun DesktopMediaPlayer(
     var playing by remember { mutableStateOf(false) }
     var finished by remember { mutableStateOf(false) }
     var buffering by remember { mutableStateOf(true) }
+    var failed by remember(mrl) { mutableStateOf(false) }
     var timeMs by remember { mutableLongStateOf(0L) }
     var durationMs by remember { mutableLongStateOf(0L) }
     var muted by remember { mutableStateOf(false) }
@@ -133,6 +140,7 @@ fun DesktopMediaPlayer(
                     playing = false
                     finished = true
                     buffering = false
+                    failed = true
                 }
             })
         }
@@ -151,6 +159,14 @@ fun DesktopMediaPlayer(
         } else {
             player.media().play(mrl)
         }
+    }
+
+    LaunchedEffect(mrl, buffering, timeMs, failed) {
+        if (!buffering || failed) return@LaunchedEffect
+        delay(STALL_TIMEOUT_MS.milliseconds)
+        SafeLog.w(TAG, "Playback stalled")
+        buffering = false
+        failed = true
     }
 
     DisposableEffect(mrl) {
@@ -333,8 +349,28 @@ fun DesktopMediaPlayer(
             )
         }
 
-        if (buffering && !finished) {
+        if (buffering && !finished && !failed) {
             CircularWavyProgressIndicator(modifier = Modifier.size(56.dp))
+        }
+
+        if (failed) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                Text(
+                    text = stringResource(Res.string.preview_stream_failed),
+                    color = Color.White
+                )
+                Button(onClick = {
+                    failed = false
+                    finished = false
+                    buffering = true
+                    player.media().play(mrl, ":start-time=${timeMs / 1000.0}")
+                }) {
+                    Text(stringResource(Res.string.common_try_again))
+                }
+            }
         }
 
         AnimatedVisibility(
@@ -387,4 +423,5 @@ private const val TAG = "DesktopMediaPlayer"
 private const val VOLUME_STEP = 10
 private const val MAX_VOLUME = 200
 private const val CONTROLS_HIDE_DELAY_MS = 3_000L
+private const val STALL_TIMEOUT_MS = 60_000L
 private const val MOVE_THRESHOLD_PX = 4f
