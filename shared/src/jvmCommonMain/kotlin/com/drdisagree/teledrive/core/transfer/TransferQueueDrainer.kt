@@ -161,7 +161,6 @@ class TransferQueueDrainer(
         do {
             next = nextClaimable(includeBackups, executing.keys, includeUploads = !uploading)
                 ?: return@withLock null
-            // A user can pause or cancel between selection and the conditional update.
         } while (transferDao.claimQueued(next.id, System.currentTimeMillis()) == 0)
         executing[next.id] = next.type
         next.id
