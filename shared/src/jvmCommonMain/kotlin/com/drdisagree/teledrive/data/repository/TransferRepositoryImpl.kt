@@ -389,6 +389,18 @@ class TransferRepositoryImpl(
         transferDao.requeueRunningBackups()
     }
 
+    override suspend fun cancelWaitingBackups(
+        chatId: Long,
+        matches: (path: String, sizeBytes: Long) -> Boolean
+    ) {
+        transferDao.waitingBackups(chatId)
+            .filter { transfer ->
+                val path = transfer.fileId?.let { fileDao.byId(it)?.localPath }
+                path != null && matches(path, transfer.sizeBytes)
+            }
+            .forEach { cancel(it.id) }
+    }
+
     private suspend fun kickWorker() {
         val prefs = settingsRepository.preferences.first()
         transferScheduler.kick(prefs.allowMeteredTransfers)

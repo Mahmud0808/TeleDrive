@@ -19,6 +19,7 @@ import com.drdisagree.teledrive.domain.model.BackupTrigger
 import com.drdisagree.teledrive.domain.model.DriveChannel
 import com.drdisagree.teledrive.domain.model.Exclusion
 import com.drdisagree.teledrive.domain.model.ExclusionType
+import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.ExclusionRepository
@@ -116,6 +117,25 @@ class BackupScanTest {
             .startBackup(BackupTrigger.MANUAL)
 
         assertNotNull(database.fileDao().byLocalPath(photo.absolutePath, OTHER_CHAT))
+    }
+
+    @Test
+    fun `adding an exclusion cancels the queued backups it matches`() = runBlocking {
+        val private = File(media, "Private").apply { mkdirs() }
+        File(private, "b.jpg").writeText("b")
+        File(media, "a.jpg").writeText("a")
+        val sessionId = (backups(exclude = null).startBackup(BackupTrigger.MANUAL) as AppResult.Success).value!!
+
+        ExclusionRepositoryImpl(
+            database.exclusionDao(),
+            ActiveChannel(harness.settings),
+            transfers(),
+            EvaluateExclusionsUseCase()
+        ).add(ExclusionType.FOLDER_PATH, private.absolutePath)
+
+        val states = database.transferDao().bySession(sessionId).associate { it.displayName to it.state }
+        assertEquals(TransferState.CANCELLED, states["b.jpg"])
+        assertEquals(TransferState.QUEUED, states["a.jpg"])
     }
 
     @Test
