@@ -43,7 +43,6 @@ import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_retry
 import com.drdisagree.teledrive.resources.home_transfers_done
 import com.drdisagree.teledrive.resources.home_transfers_failed
-import com.drdisagree.teledrive.resources.home_transfers_in_progress
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -72,21 +71,27 @@ internal fun HeroTransfers(
             val fraction by animateFloatAsState(lastProgress.fraction)
             Column(
                 modifier = Modifier
-                    .padding(top = 12.dp)
+                    .padding(top = 16.dp)
                     .fillMaxWidth()
                     .clip(MaterialTheme.shapes.medium)
                     .clickable(role = Role.Button, onClick = onOpenTransfers)
                     .padding(vertical = 4.dp)
             ) {
+                LinearWavyProgressIndicator(
+                    progress = { fraction },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(Modifier.height(6.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = pluralStringResource(
-                            Res.plurals.home_transfers_in_progress,
-                            lastProgress.count,
-                            lastProgress.count
+                        text = stringResource(
+                            Res.string.home_transfers_done,
+                            Formatters.percent(lastProgress.fraction),
+                            Formatters.bytes(lastProgress.doneBytes),
+                            Formatters.bytes(lastProgress.totalBytes)
                         ),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = content,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = muted,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
@@ -98,22 +103,6 @@ internal fun HeroTransfers(
                         modifier = Modifier.size(20.dp)
                     )
                 }
-                Spacer(Modifier.height(8.dp))
-                LinearWavyProgressIndicator(
-                    progress = { fraction },
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text = stringResource(
-                        Res.string.home_transfers_done,
-                        Formatters.percent(lastProgress.fraction),
-                        Formatters.bytes(lastProgress.doneBytes),
-                        Formatters.bytes(lastProgress.totalBytes)
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = muted
-                )
             }
         }
         AnimatedVisibility(

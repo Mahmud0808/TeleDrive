@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.CloudUpload
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -58,6 +59,7 @@ import com.drdisagree.teledrive.resources.backup_age_minutes
 import com.drdisagree.teledrive.resources.common_cancel
 import com.drdisagree.teledrive.resources.common_pause
 import com.drdisagree.teledrive.resources.common_resume
+import com.drdisagree.teledrive.resources.common_retry
 import com.drdisagree.teledrive.resources.home_back_up_pending
 import com.drdisagree.teledrive.resources.home_backing_up
 import com.drdisagree.teledrive.resources.home_backup_all_in_telegram
@@ -76,6 +78,8 @@ import com.drdisagree.teledrive.resources.home_scan_now
 import com.drdisagree.teledrive.resources.home_scanning
 import com.drdisagree.teledrive.resources.home_session_progress
 import com.drdisagree.teledrive.resources.home_status_rebuilding
+import com.drdisagree.teledrive.resources.home_transfers_failed
+import com.drdisagree.teledrive.resources.home_transfers_in_progress
 import com.drdisagree.teledrive.resources.home_waiting_count
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -101,8 +105,13 @@ internal fun BackupCard(
         ),
         shape = MaterialTheme.shapes.extraLarge
     ) {
+        val idle = state.activeBackup == null && !state.rebuilding
+        val transfersRunning = idle && state.transferProgress.count > 0
+        val transfersFailedOnly = idle && !transfersRunning && state.failedTransferCount > 0
         val statusIcon = when {
             state.rebuilding -> Icons.Filled.CloudSync
+            transfersRunning -> Icons.Filled.SwapVert
+            transfersFailedOnly -> Icons.Outlined.ErrorOutline
             state.failedCount > 0 -> Icons.Outlined.ErrorOutline
             state.activeBackup?.status == BackupSessionStatus.PAUSED -> Icons.Filled.CloudSync
             state.pendingCount > 0 -> Icons.Filled.CloudUpload
@@ -155,6 +164,18 @@ internal fun BackupCard(
                                 stringResource(Res.string.home_backup_paused)
 
                             state.rebuilding -> stringResource(Res.string.home_status_rebuilding)
+                            transfersRunning -> pluralStringResource(
+                                Res.plurals.home_transfers_in_progress,
+                                state.transferProgress.count,
+                                state.transferProgress.count
+                            )
+
+                            transfersFailedOnly -> pluralStringResource(
+                                Res.plurals.home_transfers_failed,
+                                state.failedTransferCount,
+                                state.failedTransferCount
+                            )
+
                             state.totalFiles == 0 ->
                                 stringResource(Res.string.home_backup_nothing_to_back_up)
 
@@ -188,8 +209,8 @@ internal fun BackupCard(
             }
             HeroTransfers(
                 progress = state.transferProgress,
-                showProgress = state.activeBackup == null,
-                failedCount = state.failedTransferCount,
+                showProgress = transfersRunning,
+                failedCount = if (transfersFailedOnly) 0 else state.failedTransferCount,
                 onOpenTransfers = onOpenTransfers,
                 onRetryFailed = onRetryFailedTransfers
             )
@@ -278,32 +299,51 @@ internal fun BackupCard(
                     Spacer(Modifier.height(16.dp))
                     val foldersSelected = state.backupFoldersSelected
                     val pending = state.localOnlyCount
-                    Button(
-                        onClick = when {
-                            pending > 0 -> onBackUpPending
-                            foldersSelected -> onScanNow
-                            else -> onChooseFolders
-                        },
-                        shapes = ButtonDefaults.shapes(),
-                        enabled = !scanning,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                            contentColor = MaterialTheme.colorScheme.primaryContainer
-                        )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            when {
-                                scanning -> stringResource(Res.string.home_scanning)
-                                pending > 0 -> pluralStringResource(
-                                    Res.plurals.home_back_up_pending,
-                                    pending,
-                                    pending
-                                )
+                        Button(
+                            onClick = when {
+                                pending > 0 -> onBackUpPending
+                                foldersSelected -> onScanNow
+                                else -> onChooseFolders
+                            },
+                            shapes = ButtonDefaults.shapes(),
+                            enabled = !scanning,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                contentColor = MaterialTheme.colorScheme.primaryContainer
+                            )
+                        ) {
+                            Text(
+                                when {
+                                    scanning -> stringResource(Res.string.home_scanning)
+                                    pending > 0 -> pluralStringResource(
+                                        Res.plurals.home_back_up_pending,
+                                        pending,
+                                        pending
+                                    )
 
-                                foldersSelected -> stringResource(Res.string.home_scan_now)
-                                else -> stringResource(Res.string.home_choose_folders)
-                            }
-                        )
+                                    foldersSelected -> stringResource(Res.string.home_scan_now)
+                                    else -> stringResource(Res.string.home_choose_folders)
+                                }
+                            )
+                        }
+                        if (transfersFailedOnly) {
+                            OutlinedButton(
+                                onClick = onRetryFailedTransfers,
+                                shapes = ButtonDefaults.shapes(),
+                                colors = ButtonDefaults.outlinedButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                                ),
+                                border = BorderStroke(
+                                    width = 1.dp,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                        .copy(alpha = 0.5f)
+                                )
+                            ) { Text(stringResource(Res.string.common_retry)) }
+                        }
                     }
                 }
             }
