@@ -860,7 +860,7 @@
     <string name="exclusions_choose_file">Pilih file</string>
     <string name="exclusions_choose_folder">Pilih folder</string>
     <string name="exclusions_dot_names">Nama yang berawalan titik (dot)</string>
-    <string name="exclusions_size_in_bytes">Ukuran dalam satuan bytes</string>
+    <string name="exclusions_size_in_mb">Ukuran dalam MB</string>
     <string name="exclusions_type_extension">Ekstensi</string>
     <string name="exclusions_type_file">File</string>
     <string name="exclusions_type_folder">Folder</string>

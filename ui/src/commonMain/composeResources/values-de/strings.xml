@@ -858,7 +858,7 @@
     <string name="exclusions_choose_file">Datei auswählen</string>
     <string name="exclusions_choose_folder">Ordner auswählen</string>
     <string name="exclusions_dot_names">Namen, die mit einem Punkt beginnen</string>
-    <string name="exclusions_size_in_bytes">Größe in Byte</string>
+    <string name="exclusions_size_in_mb">Größe in MB</string>
     <string name="exclusions_type_extension">Dateiendung</string>
     <string name="exclusions_type_file">Datei</string>
     <string name="exclusions_type_folder">Ordner</string>

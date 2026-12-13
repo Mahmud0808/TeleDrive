@@ -938,7 +938,7 @@
     <string name="exclusions_choose_file">اختيار ملف</string>
     <string name="exclusions_choose_folder">اختيار مجلد</string>
     <string name="exclusions_dot_names">الأسماء التي تبدأ بنقطة</string>
-    <string name="exclusions_size_in_bytes">الحجم بالبايت</string>
+    <string name="exclusions_size_in_mb">الحجم بالميغابايت</string>
     <string name="exclusions_type_extension">الامتداد</string>
     <string name="exclusions_type_file">ملف</string>
     <string name="exclusions_type_folder">مجلد</string>

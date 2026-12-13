@@ -898,7 +898,7 @@
     <string name="exclusions_choose_file">Вибрати файл</string>
     <string name="exclusions_choose_folder">Вибрати папку</string>
     <string name="exclusions_dot_names">Назви, що починаються з крапки</string>
-    <string name="exclusions_size_in_bytes">Розмір у байтах</string>
+    <string name="exclusions_size_in_mb">Розмір у МБ</string>
     <string name="exclusions_type_extension">Розширення</string>
     <string name="exclusions_type_file">Файл</string>
     <string name="exclusions_type_folder">Папка</string>

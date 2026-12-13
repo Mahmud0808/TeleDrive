@@ -898,7 +898,7 @@
     <string name="exclusions_choose_file">Выбрать файл</string>
     <string name="exclusions_choose_folder">Выбрать папку</string>
     <string name="exclusions_dot_names">Имена, начинающиеся с точки</string>
-    <string name="exclusions_size_in_bytes">Размер в байтах</string>
+    <string name="exclusions_size_in_mb">Размер в МБ</string>
     <string name="exclusions_type_extension">Расширение</string>
     <string name="exclusions_type_file">Файл</string>
     <string name="exclusions_type_folder">Папка</string>

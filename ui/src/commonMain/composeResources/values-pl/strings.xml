@@ -898,7 +898,7 @@
     <string name="exclusions_choose_file">Wybierz plik</string>
     <string name="exclusions_choose_folder">Wybierz folder</string>
     <string name="exclusions_dot_names">Nazwy zaczynające się od kropki</string>
-    <string name="exclusions_size_in_bytes">Rozmiar w bajtach</string>
+    <string name="exclusions_size_in_mb">Rozmiar w MB</string>
     <string name="exclusions_type_extension">Rozszerzenie</string>
     <string name="exclusions_type_file">Plik</string>
     <string name="exclusions_type_folder">Folder</string>

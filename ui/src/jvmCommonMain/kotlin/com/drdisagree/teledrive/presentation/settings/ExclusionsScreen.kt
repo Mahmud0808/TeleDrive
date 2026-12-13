@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drdisagree.teledrive.domain.model.Exclusion
 import com.drdisagree.teledrive.domain.model.ExclusionType
+import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
@@ -217,5 +218,6 @@ fun ExclusionsScreen(
 @Composable
 private fun displayValue(exclusion: Exclusion): String = when (exclusion.type) {
     ExclusionType.HIDDEN -> stringResource(Res.string.exclusions_dot_names)
+    ExclusionType.MAX_SIZE -> exclusion.value.toLongOrNull()?.let(Formatters::bytes) ?: exclusion.value
     else -> exclusion.value
 }

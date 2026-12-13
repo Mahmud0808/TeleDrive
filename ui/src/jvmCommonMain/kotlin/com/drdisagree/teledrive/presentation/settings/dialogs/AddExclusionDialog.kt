@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.InsertDriveFile
 import androidx.compose.material.icons.filled.Folder
@@ -29,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.domain.model.ExclusionType
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
@@ -45,7 +47,7 @@ import com.drdisagree.teledrive.resources.exclusions_change_file
 import com.drdisagree.teledrive.resources.exclusions_change_folder
 import com.drdisagree.teledrive.resources.exclusions_choose_file
 import com.drdisagree.teledrive.resources.exclusions_choose_folder
-import com.drdisagree.teledrive.resources.exclusions_size_in_bytes
+import com.drdisagree.teledrive.resources.exclusions_size_in_mb
 import com.drdisagree.teledrive.resources.settings_add
 import com.drdisagree.teledrive.resources.settings_add_exclusion
 import com.drdisagree.teledrive.resources.settings_item_lives_app_cloud
@@ -157,10 +159,22 @@ internal fun AddExclusionDialog(
                             )
                         }
                     } else {
+                        val sizeInput = type == ExclusionType.MAX_SIZE
                         OutlinedTextField(
                             value = value,
-                            onValueChange = { value = it },
+                            onValueChange = { input ->
+                                if (!sizeInput) {
+                                    value = input
+                                } else if (input.length <= MAX_SIZE_DIGITS && input.all(Char::isDigit)) {
+                                    value = input
+                                }
+                            },
                             label = { Text(hintFor(type)) },
+                            keyboardOptions = if (sizeInput) {
+                                KeyboardOptions(keyboardType = KeyboardType.Number)
+                            } else {
+                                KeyboardOptions.Default
+                            },
                             singleLine = true,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -174,10 +188,21 @@ internal fun AddExclusionDialog(
             FocusRingHost {
                 Button(
                     onClick = {
-                        onAdd(type, if (type == ExclusionType.HIDDEN) "." else value.trim())
+                        onAdd(
+                            type,
+                            when (type) {
+                                ExclusionType.HIDDEN -> "."
+                                ExclusionType.MAX_SIZE -> (value.toLong() * BYTES_PER_MB).toString()
+                                else -> value.trim()
+                            }
+                        )
                     },
                     shapes = ButtonDefaults.shapes(),
-                    enabled = type == ExclusionType.HIDDEN || value.isNotBlank()
+                    enabled = when (type) {
+                        ExclusionType.HIDDEN -> true
+                        ExclusionType.MAX_SIZE -> (value.toLongOrNull() ?: 0) > 0
+                        else -> value.isNotBlank()
+                    }
                 ) { Text(stringResource(Res.string.settings_add)) }
             }
         },
@@ -199,6 +224,9 @@ private fun hintFor(type: ExclusionType): String = when (type) {
     ExclusionType.EXTENSION -> "tmp"
     ExclusionType.MIME_TYPE -> "video/"
     ExclusionType.PATH_PATTERN -> "**/Screenshots/**"
-    ExclusionType.MAX_SIZE -> stringResource(Res.string.exclusions_size_in_bytes)
+    ExclusionType.MAX_SIZE -> stringResource(Res.string.exclusions_size_in_mb)
     ExclusionType.HIDDEN -> ""
 }
+
+private const val MAX_SIZE_DIGITS = 7
+private const val BYTES_PER_MB = 1024L * 1024

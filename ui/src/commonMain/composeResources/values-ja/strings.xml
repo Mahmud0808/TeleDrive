@@ -838,7 +838,7 @@
     <string name="exclusions_choose_file">ファイルを選択</string>
     <string name="exclusions_choose_folder">フォルダを選択</string>
     <string name="exclusions_dot_names">ドットで始まる名前</string>
-    <string name="exclusions_size_in_bytes">サイズ (バイト)</string>
+    <string name="exclusions_size_in_mb">サイズ（MB）</string>
     <string name="exclusions_type_extension">拡張子</string>
     <string name="exclusions_type_file">ファイル</string>
     <string name="exclusions_type_folder">フォルダ</string>
