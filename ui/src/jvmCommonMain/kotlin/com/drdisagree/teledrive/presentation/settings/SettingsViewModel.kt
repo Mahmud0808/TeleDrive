@@ -10,8 +10,6 @@ import com.drdisagree.teledrive.core.logging.DebugLogRecorder
 import com.drdisagree.teledrive.core.network.NetworkMonitor
 import com.drdisagree.teledrive.core.permissions.PermissionChecker
 import com.drdisagree.teledrive.core.power.PowerMonitor
-import com.drdisagree.teledrive.core.security.AppLockManager
-import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramConnectionState
 import com.drdisagree.teledrive.core.telegram.TelegramUser
 import com.drdisagree.teledrive.core.transfer.BackupGate
@@ -73,7 +71,6 @@ import kotlinx.coroutines.withContext
 class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
     private val telegramAuthRepository: TelegramAuthRepository,
-    private val telegramClient: TelegramClient,
     private val cacheRepository: CacheRepository,
     private val fileRepository: FileRepository,
     private val keyBackupRepository: KeyBackupRepository,
@@ -81,7 +78,6 @@ class SettingsViewModel(
     private val localDataWiper: LocalDataWiper,
     private val channelRepository: ChannelRepository,
     private val backupRepository: BackupRepository,
-    private val appLockManager: AppLockManager,
     private val maintenanceScheduler: MaintenanceScheduler,
     private val transferScheduler: TransferScheduler,
     val permissionChecker: PermissionChecker,
