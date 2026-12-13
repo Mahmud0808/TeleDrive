@@ -702,6 +702,7 @@
     <string name="settings_files_stay_telegram_channel">Vos fichiers restent dans le canal Telegram. Cet appareil supprime son index, ses miniatures et ses caches, et les reconstruit lors de votre prochaine connexion.</string>
     <string name="settings_log">Se déconnecter</string>
     <string name="settings_log_telegram">Se déconnecter de Telegram ?</string>
+    <string name="settings_logging_out">Déconnexion…</string>
     <string name="settings_reading_channel">Lecture de votre canal de stockage</string>
     <string name="settings_rebuild_index_telegram">Reconstruire l'index depuis Telegram</string>
     <string name="settings_removes_session_stored_api">Supprime la session et les identifiants API enregistrés</string>

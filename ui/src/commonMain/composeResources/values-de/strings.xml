@@ -682,6 +682,7 @@
     <string name="settings_files_stay_telegram_channel">Ihre Dateien bleiben im Telegram-Kanal. Dieses Gerät verwirft seinen Index, seine Miniaturansichten und Caches und erstellt sie neu, wenn Sie sich erneut anmelden.</string>
     <string name="settings_log">Abmelden</string>
     <string name="settings_log_telegram">Von Telegram abmelden?</string>
+    <string name="settings_logging_out">Abmelden…</string>
     <string name="settings_reading_channel">Ihr Speicherkanal wird gelesen</string>
     <string name="settings_rebuild_index_telegram">Index aus Telegram neu erstellen</string>
     <string name="settings_removes_session_stored_api">Entfernt die Sitzung und die gespeicherten API-Zugangsdaten</string>

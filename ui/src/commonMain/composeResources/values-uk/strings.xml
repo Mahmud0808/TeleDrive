@@ -722,6 +722,7 @@
     <string name="settings_files_stay_telegram_channel">Ваші файли залишаються в каналі Telegram. Цей пристрій видалить свій індекс, мініатюри й кеш і відновить їх, коли ви знову ввійдете.</string>
     <string name="settings_log">Вийти</string>
     <string name="settings_log_telegram">Вийти з Telegram?</string>
+    <string name="settings_logging_out">Вихід…</string>
     <string name="settings_reading_channel">Читання каналу сховища</string>
     <string name="settings_rebuild_index_telegram">Перебудувати індекс із Telegram</string>
     <string name="settings_removes_session_stored_api">Видаляє сеанс і збережені облікові дані API</string>

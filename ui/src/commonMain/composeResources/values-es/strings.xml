@@ -682,6 +682,7 @@
     <string name="settings_files_stay_telegram_channel">Tus archivos permanecen en el canal de Telegram. Este dispositivo descarta su índice, sus miniaturas y sus cachés, y los reconstruye cuando vuelves a iniciar sesión.</string>
     <string name="settings_log">Cerrar sesión</string>
     <string name="settings_log_telegram">¿Cerrar sesión en Telegram?</string>
+    <string name="settings_logging_out">Cerrando sesión…</string>
     <string name="settings_reading_channel">Leyendo tu canal de almacenamiento</string>
     <string name="settings_rebuild_index_telegram">Reconstruir el índice desde Telegram</string>
     <string name="settings_removes_session_stored_api">Quita la sesión y las credenciales de la API guardadas</string>

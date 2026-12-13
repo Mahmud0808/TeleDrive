@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
+import com.drdisagree.teledrive.presentation.components.BlockingProgressDialog
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.LoadingState
@@ -58,6 +59,7 @@ import com.drdisagree.teledrive.resources.settings_debug_log_reveal_failed
 import com.drdisagree.teledrive.resources.settings_files_stay_telegram_channel
 import com.drdisagree.teledrive.resources.settings_log
 import com.drdisagree.teledrive.resources.settings_log_telegram
+import com.drdisagree.teledrive.resources.settings_logging_out
 import com.drdisagree.teledrive.resources.settings_share_debug_log
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -180,6 +182,8 @@ fun SettingsSectionScreen(
         }
     }
 
+    val loggingOut by viewModel.loggingOut.collectAsStateWithLifecycle()
+    if (loggingOut) BlockingProgressDialog(message = stringResource(Res.string.settings_logging_out))
     if (confirmLogout) {
         ConfirmDialog(
             title = stringResource(Res.string.settings_log_telegram),

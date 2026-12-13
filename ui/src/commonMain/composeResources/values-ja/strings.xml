@@ -662,6 +662,7 @@
     <string name="settings_files_stay_telegram_channel">ファイルは Telegram チャンネルに残ります。このデバイスのインデックス、サムネイル、キャッシュは削除され、再度ログインすると再構築されます。</string>
     <string name="settings_log">ログアウト</string>
     <string name="settings_log_telegram">Telegram からログアウトしますか？</string>
+    <string name="settings_logging_out">ログアウトしています…</string>
     <string name="settings_reading_channel">保存用チャンネルを読み込み中</string>
     <string name="settings_rebuild_index_telegram">Telegram からインデックスを再構築</string>
     <string name="settings_removes_session_stored_api">セッションと保存された API 認証情報を削除します</string>

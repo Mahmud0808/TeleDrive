@@ -662,6 +662,7 @@
     <string name="settings_files_stay_telegram_channel">파일은 Telegram 채널에 그대로 남습니다. 이 기기는 색인, 썸네일, 캐시를 삭제하고 다시 로그인하면 새로 만듭니다.</string>
     <string name="settings_log">로그아웃</string>
     <string name="settings_log_telegram">Telegram에서 로그아웃할까요?</string>
+    <string name="settings_logging_out">로그아웃 중…</string>
     <string name="settings_reading_channel">저장 채널을 읽는 중</string>
     <string name="settings_rebuild_index_telegram">Telegram에서 색인 다시 만들기</string>
     <string name="settings_removes_session_stored_api">세션과 저장된 API 자격 증명을 삭제합니다</string>

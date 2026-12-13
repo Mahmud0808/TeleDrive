@@ -662,6 +662,7 @@
     <string name="settings_files_stay_telegram_channel">你的文件仍留在 Telegram 频道中。此设备会清除索引、缩略图和缓存，并在你重新登录时重建。</string>
     <string name="settings_log">退出登录</string>
     <string name="settings_log_telegram">退出 Telegram 登录？</string>
+    <string name="settings_logging_out">正在退出登录…</string>
     <string name="settings_reading_channel">正在读取你的存储频道</string>
     <string name="settings_rebuild_index_telegram">从 Telegram 重建索引</string>
     <string name="settings_removes_session_stored_api">移除会话和已保存的 API 凭据</string>

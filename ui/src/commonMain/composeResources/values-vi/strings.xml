@@ -662,6 +662,7 @@
     <string name="settings_files_stay_telegram_channel">Tệp của bạn vẫn ở trong kênh Telegram. Thiết bị này sẽ xóa chỉ mục, hình thu nhỏ và bộ nhớ đệm, rồi tạo lại khi bạn đăng nhập lại.</string>
     <string name="settings_log">Đăng xuất</string>
     <string name="settings_log_telegram">Đăng xuất khỏi Telegram?</string>
+    <string name="settings_logging_out">Đang đăng xuất…</string>
     <string name="settings_reading_channel">Đang đọc kênh lưu trữ của bạn</string>
     <string name="settings_rebuild_index_telegram">Tạo lại chỉ mục từ Telegram</string>
     <string name="settings_removes_session_stored_api">Xóa phiên và thông tin API đã lưu</string>

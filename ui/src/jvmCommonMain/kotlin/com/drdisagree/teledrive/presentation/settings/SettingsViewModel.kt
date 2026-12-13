@@ -463,25 +463,34 @@ class SettingsViewModel(
         }
     }
 
-    fun logout(onLoggedOut: () -> Unit) {
-        viewModelScope.launch {
-            when (val result = telegramAuthRepository.logout()) {
-                is AppResult.Success -> {
-                    withContext(NonCancellable) {
-                        localDataWiper.wipe()
-                        settingsRepository.clearTelegramCredentials()
-                        settingsRepository.update {
-                            it.copy(
-                                onboardingComplete = false,
-                                storageChatId = null,
-                                backupFolders = emptySet()
-                            )
-                        }
-                    }
-                    onLoggedOut()
-                }
+    private val _loggingOut = MutableStateFlow(false)
+    val loggingOut: StateFlow<Boolean> = _loggingOut.asStateFlow()
 
-                is AppResult.Failure -> _messages.tryEmit(result.error.toUiText())
+    fun logout(onLoggedOut: () -> Unit) {
+        if (_loggingOut.value) return
+        _loggingOut.value = true
+        viewModelScope.launch {
+            try {
+                when (val result = telegramAuthRepository.logout()) {
+                    is AppResult.Success -> {
+                        withContext(NonCancellable) {
+                            localDataWiper.wipe()
+                            settingsRepository.clearTelegramCredentials()
+                            settingsRepository.update {
+                                it.copy(
+                                    onboardingComplete = false,
+                                    storageChatId = null,
+                                    backupFolders = emptySet()
+                                )
+                            }
+                        }
+                        onLoggedOut()
+                    }
+
+                    is AppResult.Failure -> _messages.tryEmit(result.error.toUiText())
+                }
+            } finally {
+                _loggingOut.value = false
             }
         }
     }

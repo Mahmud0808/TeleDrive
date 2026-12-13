@@ -682,6 +682,7 @@
     <string name="settings_files_stay_telegram_channel">Your files stay in the Telegram channel. This device drops its index, thumbnails and caches, and rebuilds them when you sign in again.</string>
     <string name="settings_log">Log out</string>
     <string name="settings_log_telegram">Log out of Telegram?</string>
+    <string name="settings_logging_out">Logging out…</string>
     <string name="settings_reading_channel">Reading your storage channel</string>
     <string name="settings_rebuild_index_telegram">Rebuild index from Telegram</string>
     <string name="settings_removes_session_stored_api">Removes the session and stored API credentials</string>

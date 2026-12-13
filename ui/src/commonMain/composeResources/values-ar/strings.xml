@@ -762,6 +762,7 @@
     <string name="settings_files_stay_telegram_channel">تبقى ملفاتك في قناة Telegram. يتخلص هذا الجهاز من الفهرس والصور المصغرة وذاكرة التخزين المؤقت، ثم يعيد بناءها عند تسجيل الدخول مجددًا.</string>
     <string name="settings_log">تسجيل الخروج</string>
     <string name="settings_log_telegram">تسجيل الخروج من Telegram؟</string>
+    <string name="settings_logging_out">جارٍ تسجيل الخروج…</string>
     <string name="settings_reading_channel">جارٍ قراءة قناة التخزين</string>
     <string name="settings_rebuild_index_telegram">إعادة بناء الفهرس من Telegram</string>
     <string name="settings_removes_session_stored_api">يزيل الجلسة وبيانات اعتماد API المحفوظة</string>

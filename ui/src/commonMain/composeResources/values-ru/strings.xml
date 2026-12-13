@@ -722,6 +722,7 @@
     <string name="settings_files_stay_telegram_channel">Ваши файлы останутся в канале Telegram. Это устройство сбросит локальный индекс, превью и кэши, и пересоздаст их при повторном входе.</string>
     <string name="settings_log">Выйти</string>
     <string name="settings_log_telegram">Выйти из Telegram?</string>
+    <string name="settings_logging_out">Выход…</string>
     <string name="settings_reading_channel">Чтение вашего канала хранения</string>
     <string name="settings_rebuild_index_telegram">Переиндексировать диск из Telegram</string>
     <string name="settings_removes_session_stored_api">Удаляет сессию и сохраненные ключи API</string>

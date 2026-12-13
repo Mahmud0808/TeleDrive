@@ -722,6 +722,7 @@
     <string name="settings_files_stay_telegram_channel">Twoje pliki zostają w kanale Telegram. To urządzenie usunie indeks, miniatury i pamięć podręczną, a odbuduje je po ponownym zalogowaniu.</string>
     <string name="settings_log">Wyloguj</string>
     <string name="settings_log_telegram">Wylogować z Telegrama?</string>
+    <string name="settings_logging_out">Wylogowywanie…</string>
     <string name="settings_reading_channel">Odczytywanie kanału przechowywania</string>
     <string name="settings_rebuild_index_telegram">Odbuduj indeks z Telegrama</string>
     <string name="settings_removes_session_stored_api">Usuwa sesję i zapisane dane API</string>

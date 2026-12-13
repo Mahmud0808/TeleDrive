@@ -682,6 +682,7 @@
     <string name="settings_files_stay_telegram_channel">Dosyalarınız Telegram kanalında kalır. Bu cihaz dizinini, küçük resimlerini ve önbelleklerini siler; tekrar giriş yaptığınızda bunları yeniden oluşturur.</string>
     <string name="settings_log">Çıkış yap</string>
     <string name="settings_log_telegram">Telegram'dan çıkış yapılsın mı?</string>
+    <string name="settings_logging_out">Çıkış yapılıyor…</string>
     <string name="settings_reading_channel">Depolama kanalınız okunuyor</string>
     <string name="settings_rebuild_index_telegram">Dizini Telegram'dan yeniden oluştur</string>
     <string name="settings_removes_session_stored_api">Oturumu ve kayıtlı API kimlik bilgilerini kaldırır</string>

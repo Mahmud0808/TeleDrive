@@ -682,6 +682,7 @@
     <string name="settings_files_stay_telegram_channel">आपकी फ़ाइलें Telegram चैनल में रहेंगी। यह डिवाइस अपना इंडेक्स, थंबनेल और कैश हटा देगा, और फिर से साइन इन करने पर उन्हें दोबारा बनाएगा।</string>
     <string name="settings_log">लॉग आउट करें</string>
     <string name="settings_log_telegram">Telegram से लॉग आउट करें?</string>
+    <string name="settings_logging_out">लॉग आउट हो रहा है…</string>
     <string name="settings_reading_channel">आपका स्टोरेज चैनल पढ़ा जा रहा है</string>
     <string name="settings_rebuild_index_telegram">Telegram से इंडेक्स फिर से बनाएं</string>
     <string name="settings_removes_session_stored_api">सेशन और सेव किए गए API क्रेडेंशियल हटाता है</string>

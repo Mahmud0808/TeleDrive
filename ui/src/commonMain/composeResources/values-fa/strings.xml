@@ -682,6 +682,7 @@
     <string name="settings_files_stay_telegram_channel">فایل‌های شما در کانال Telegram می‌مانند. این دستگاه فهرست، تصاویر کوچک و حافظه‌های پنهان خود را پاک می‌کند و هنگام ورود دوباره آن‌ها را بازسازی می‌کند.</string>
     <string name="settings_log">خروج</string>
     <string name="settings_log_telegram">از Telegram خارج می‌شوید؟</string>
+    <string name="settings_logging_out">در حال خروج…</string>
     <string name="settings_reading_channel">در حال خواندن کانال ذخیره‌سازی</string>
     <string name="settings_rebuild_index_telegram">بازسازی فهرست از Telegram</string>
     <string name="settings_removes_session_stored_api">نشست و اطلاعات API ذخیره‌شده را حذف می‌کند</string>

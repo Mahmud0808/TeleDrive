@@ -684,6 +684,7 @@
     <string name="settings_files_stay_telegram_channel">File Anda tetap aman di channel Telegram. Perangkat ini hanya akan membuang indeks, thumbnail, dan cache lokalnya, serta menyusunnya kembali saat Anda login ulang.</string>
     <string name="settings_log">Keluar akun</string>
     <string name="settings_log_telegram">Keluar dari Telegram?</string>
+    <string name="settings_logging_out">Sedang keluar…</string>
     <string name="settings_reading_channel">Membaca channel penyimpanan Anda</string>
     <string name="settings_rebuild_index_telegram">Bangun ulang indeks dari Telegram</string>
     <string name="settings_removes_session_stored_api">Hapus sesi dan kredensial API yang tersimpan</string>
