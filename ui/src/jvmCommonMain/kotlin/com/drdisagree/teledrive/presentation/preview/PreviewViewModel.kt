@@ -140,8 +140,15 @@ class PreviewViewModel(
                     sortDirection = prefs.sortDirection
                 )
             }
-            val siblings = fileRepository.observeFiles(spec).first()
-            val files = if (siblings.any { it.id == target.id }) siblings else listOf(target)
+            val ids = fileRepository.fileIds(spec)
+            val position = ids.indexOf(target.id)
+            val files = if (position < 0) {
+                listOf(target)
+            } else {
+                val opened = PageWindow(ids, position, PAGE_WINDOW)
+                window = opened
+                filesFor(opened.initial)
+            }
             _uiState.update {
                 it.copy(
                     files = files,
@@ -150,6 +157,37 @@ class PreviewViewModel(
                     ready = true
                 )
             }
+        }
+    }
+
+    private var window: PageWindow? = null
+    private var extending = false
+
+    private suspend fun filesFor(ids: List<String>): List<DriveFile> {
+        val byId = fileRepository.getFiles(ids).associateBy { it.id }
+        return ids.mapNotNull { id -> byId[id]?.takeIf { it.id !in removedHere } }
+    }
+
+    fun onPageShown(fileId: String) {
+        val window = window ?: return
+        if (extending) return
+        val files = _uiState.value.files
+        val index = files.indexOfFirst { it.id == fileId }
+        if (index < 0) return
+        val forward = index >= files.size - PAGE_MARGIN && window.hasAfter
+        val backward = index < PAGE_MARGIN && window.hasBefore
+        if (!forward && !backward) return
+        extending = true
+        viewModelScope.launch {
+            if (forward) {
+                val more = filesFor(window.after())
+                _uiState.update { state -> state.copy(files = state.files + more) }
+            }
+            if (backward) {
+                val more = filesFor(window.before())
+                _uiState.update { state -> state.copy(files = more + state.files) }
+            }
+            extending = false
         }
     }
 
@@ -396,4 +434,9 @@ class PreviewViewModel(
     }
 
     fun dismissInfo() = _infoTarget.update { null }
+
+    companion object {
+        private const val PAGE_WINDOW = 100
+        private const val PAGE_MARGIN = 20
+    }
 }

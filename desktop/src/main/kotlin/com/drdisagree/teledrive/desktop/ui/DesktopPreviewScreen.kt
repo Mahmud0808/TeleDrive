@@ -30,8 +30,10 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -100,10 +102,20 @@ fun DesktopPreviewScreen(
     val state by viewModel.uiState.collectAsState()
     LaunchedEffect(state.closed) { if (state.closed) onBack() }
 
-    var index by remember(state.ready) { mutableStateOf(state.initialIndex) }
-    val pagedFile = state.files.getOrNull(
-        index.coerceIn(0, (state.files.size - 1).coerceAtLeast(0))
-    )
+    var currentId by remember(state.ready) { mutableStateOf(state.files.getOrNull(state.initialIndex)?.id) }
+    var lastIndex by remember(state.ready) { mutableIntStateOf(state.initialIndex) }
+    val index = state.files.indexOfFirst { it.id == currentId }
+        .takeIf { it >= 0 }
+        ?: lastIndex.coerceIn(0, (state.files.size - 1).coerceAtLeast(0))
+    val pagedFile = state.files.getOrNull(index)
+    SideEffect {
+        lastIndex = index
+        currentId = pagedFile?.id
+    }
+    LaunchedEffect(pagedFile?.id) { pagedFile?.let { viewModel.onPageShown(it.id) } }
+    fun showPage(target: Int) {
+        state.files.getOrNull(target)?.let { currentId = it.id }
+    }
     val liveFile by remember(pagedFile?.id) {
         pagedFile?.let { viewModel.observeFile(it.id) } ?: flowOf(null)
     }.collectAsState(initial = pagedFile)
@@ -232,8 +244,8 @@ fun DesktopPreviewScreen(
                                 Key.PageUp -> false
                                 else -> (event.key == Key.DirectionRight) != rtl
                             }
-                            if (next && index < state.files.lastIndex) index++
-                            if (!next && index > 0) index--
+                            if (next && index < state.files.lastIndex) showPage(index + 1)
+                            if (!next && index > 0) showPage(index - 1)
                             true
                         }
 
@@ -287,14 +299,14 @@ fun DesktopPreviewScreen(
                     icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                     contentDescription = stringResource(Res.string.preview_previous),
                     enabled = index > 0,
-                    onClick = { index-- },
+                    onClick = { showPage(index - 1) },
                     modifier = Modifier.align(Alignment.CenterStart).padding(start = 16.dp)
                 )
                 PreviewPagerButton(
                     icon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = stringResource(Res.string.preview_next),
                     enabled = index < state.files.lastIndex,
-                    onClick = { index++ },
+                    onClick = { showPage(index + 1) },
                     modifier = Modifier.align(Alignment.CenterEnd).padding(end = 16.dp)
                 )
             }

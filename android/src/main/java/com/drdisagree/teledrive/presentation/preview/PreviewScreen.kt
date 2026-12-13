@@ -192,6 +192,7 @@ fun PreviewScreen(
         pageCount = { state.files.size }
     )
     val pagedFile = state.files[pagerState.currentPage.coerceAtMost(state.files.lastIndex)]
+    LaunchedEffect(pagedFile.id) { viewModel.onPageShown(pagedFile.id) }
     // The pager holds a snapshot, so the open row is read live and edits made elsewhere show at
     // once.
     val liveFile by remember(pagedFile.id) { viewModel.observeFile(pagedFile.id) }
