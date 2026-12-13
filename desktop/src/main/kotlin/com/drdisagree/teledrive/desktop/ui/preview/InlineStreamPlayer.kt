@@ -1,8 +1,15 @@
 package com.drdisagree.teledrive.desktop.ui.preview
 
 import com.drdisagree.teledrive.core.crypto.DriveKeys
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularWavyProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.media.PartedMediaByteSource
 import com.drdisagree.teledrive.core.media.TelegramMediaByteSource
@@ -11,8 +18,11 @@ import com.drdisagree.teledrive.desktop.media.MediaStreamServer
 import com.drdisagree.teledrive.desktop.media.player.DesktopMediaPlayer
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.presentation.preview.PreviewContent
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun InlineStreamPlayer(
     file: DriveFile,
@@ -29,27 +39,34 @@ internal fun InlineStreamPlayer(
     val telegramClient = koinInject<TelegramClient>()
     val streamCrypto = koinInject<StreamCrypto>()
     val driveKeys = koinInject<DriveKeys>()
-    val url = remember(file.id) {
-        streamServer.serve(file.name, file.mimeType) {
-            if (content.parts.isEmpty()) {
-                TelegramMediaByteSource(telegramClient, content.remoteFileId)
-            } else {
-                PartedMediaByteSource(
-                    telegramClient = telegramClient,
-                    streamCrypto = streamCrypto,
-                    parts = content.parts,
-                    encrypted = content.encrypted,
-                    contentKey = if (content.encrypted) {
-                        driveKeys.get(file.chatId)
-                    } else {
-                        null
-                    }
-                )
+    val url by produceState<String?>(null, file.id) {
+        val served = withContext(Dispatchers.IO) {
+            val contentKey = if (content.encrypted) driveKeys.get(file.chatId) else null
+            streamServer.serve(file.name, file.mimeType) {
+                if (content.parts.isEmpty()) {
+                    TelegramMediaByteSource(telegramClient, content.remoteFileId)
+                } else {
+                    PartedMediaByteSource(
+                        telegramClient = telegramClient,
+                        streamCrypto = streamCrypto,
+                        parts = content.parts,
+                        encrypted = content.encrypted,
+                        contentKey = contentKey
+                    )
+                }
             }
         }
+        value = served
+        awaitDispose { streamServer.release(served) }
+    }
+    val mrl = url ?: run {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularWavyProgressIndicator()
+        }
+        return
     }
     DesktopMediaPlayer(
-        mrl = url,
+        mrl = mrl,
         isAudio = content.isAudio,
         preferredAudioLanguage = preferredAudioLanguage,
         preferredSubtitleLanguage = preferredSubtitleLanguage,

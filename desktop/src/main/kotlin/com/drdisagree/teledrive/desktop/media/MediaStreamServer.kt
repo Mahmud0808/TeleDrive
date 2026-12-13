@@ -45,6 +45,14 @@ class MediaStreamServer(private val responseLimit: Long? = null) {
     }
 
     @Synchronized
+    fun release(url: String) {
+        val stream = active ?: return
+        if (!url.contains("$CONTEXT/${stream.token}/")) return
+        stream.shutdown()
+        active = null
+    }
+
+    @Synchronized
     fun stop() {
         active?.shutdown()
         active = null

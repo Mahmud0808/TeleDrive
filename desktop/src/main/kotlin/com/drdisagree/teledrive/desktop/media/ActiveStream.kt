@@ -1,6 +1,8 @@
 package com.drdisagree.teledrive.desktop.media
 
 import com.drdisagree.teledrive.core.media.MediaByteSource
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -21,6 +23,12 @@ internal class ActiveStream(
     fun shutdown() {
         closed = true
         scope.cancel()
-        runCatching { source.close() }
+        closer.execute { runCatching { source.close() } }
+    }
+
+    private companion object {
+        val closer: ExecutorService = Executors.newSingleThreadExecutor { task ->
+            Thread(task, "media-stream-close").apply { isDaemon = true }
+        }
     }
 }
