@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Deselect
 import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.SelectAll
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -69,6 +70,7 @@ import com.drdisagree.teledrive.resources.common_move_trash
 import com.drdisagree.teledrive.resources.common_restore_trash_emptied
 import com.drdisagree.teledrive.resources.common_select_all
 import com.drdisagree.teledrive.resources.common_selection_count
+import com.drdisagree.teledrive.resources.files_unhide
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -183,14 +185,23 @@ fun CollectionScreen(
                                             }
                                         )
                                     }
-                                    IconButton(onClick = viewModel::removeFromCollection) {
-                                        Icon(
-                                            Icons.Filled.RemoveCircleOutline,
-                                            contentDescription = stringResource(
-                                                Res.string.collection_remove_from,
-                                                stringResource(viewModel.type.titleRes)
+                                    if (viewModel.type == CollectionType.HIDDEN) {
+                                        IconButton(onClick = viewModel::removeFromCollection) {
+                                            Icon(
+                                                Icons.Filled.Visibility,
+                                                contentDescription = stringResource(Res.string.files_unhide)
                                             )
-                                        )
+                                        }
+                                    } else {
+                                        IconButton(onClick = viewModel::removeFromCollection) {
+                                            Icon(
+                                                Icons.Filled.RemoveCircleOutline,
+                                                contentDescription = stringResource(
+                                                    Res.string.collection_remove_from,
+                                                    stringResource(viewModel.type.titleRes)
+                                                )
+                                            )
+                                        }
                                     }
                                     IconButton(onClick = { confirmTrash = true }) {
                                         Icon(
