@@ -198,6 +198,26 @@ class BackupScanTest {
         assertEquals(old.id, database.fileDao().byLocalPath(path.absolutePath, TEST_CHAT)!!.id)
     }
 
+    @Test
+    fun `a touched file whose record lacks a hash is not uploaded again`() = runBlocking {
+        val path = File(media, "big.mkv").apply { writeText("same bytes") }
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+        val old = database.fileDao().byLocalPath(path.absolutePath, TEST_CHAT)!!
+        markBackedUp(old.id, path)
+        database.fileDao().setContentHash(old.id, Hashing.sha256(path)!!)
+        val record = database.backupDao().recordByPath(path.absolutePath, TEST_CHAT)!!
+        database.backupDao().upsertRecord(record.copy(contentHash = null))
+        path.setLastModified(path.lastModified() + 60_000)
+
+        assertEquals(
+            AppResult.Success(null),
+            backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+        )
+        val refreshed = database.backupDao().recordByPath(path.absolutePath, TEST_CHAT)!!
+        assertEquals(path.lastModified(), refreshed.modifiedAt)
+        assertNotNull(refreshed.contentHash)
+    }
+
     private suspend fun markBackedUp(fileId: String, source: File) {
         database.backupDao().activeSession()?.let {
             database.backupDao().setSessionStatus(it.id, BackupSessionStatus.COMPLETED, 1)

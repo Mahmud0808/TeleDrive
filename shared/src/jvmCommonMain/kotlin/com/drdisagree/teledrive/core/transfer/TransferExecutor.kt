@@ -435,7 +435,7 @@ class TransferExecutor(
                                         fileId = entity.id,
                                         sizeBytes = manifest.sizeBytes,
                                         modifiedAt = sourceFile.lastModified(),
-                                        contentHash = contentHash,
+                                        contentHash = event.contentHash ?: contentHash,
                                         backedUpAt = System.currentTimeMillis(),
                                         chatId = first.chatId
                                     )

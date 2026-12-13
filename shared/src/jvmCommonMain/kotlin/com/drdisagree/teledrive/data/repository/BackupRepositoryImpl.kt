@@ -141,6 +141,8 @@ class BackupRepositoryImpl(
                 continue
             }
             val record = backupDao.recordByPath(candidate.absolutePath, chatId)
+            val knownHash = record?.contentHash ?: record?.fileId?.let { fileDao.byId(it)?.contentHash }
+            var currentHash: String? = null
             val mime = MimeTypes.fromFileName(candidate.name)
             val decision = decideBackupAction(
                 candidate = ExclusionCandidate(
@@ -152,13 +154,19 @@ class BackupRepositoryImpl(
                 modifiedAt = candidate.lastModified(),
                 existingRecord = record?.let {
                     ExistingBackupRecord(
-                        it.sizeBytes, it.modifiedAt, it.contentHash
+                        it.sizeBytes, it.modifiedAt, knownHash
                     )
                 },
                 exclusions = exclusions,
                 maxFileSizeBytes = maxSizeBytes,
-                contentHashProvider = { Hashing.sha256(candidate) }
+                contentHashProvider = { Hashing.sha256(candidate).also { hash -> currentHash = hash } }
             )
+            val hashed = currentHash
+            if (decision == BackupDecision.SKIP_UNCHANGED && record != null && hashed != null) {
+                backupDao.upsertRecord(
+                    record.copy(modifiedAt = candidate.lastModified(), contentHash = hashed)
+                )
+            }
             if (decision == BackupDecision.BACKUP) {
                 toBackup.add(entry)
                 totalBytes += candidate.length()
