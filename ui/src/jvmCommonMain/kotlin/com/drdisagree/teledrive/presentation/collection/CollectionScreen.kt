@@ -46,6 +46,7 @@ import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderRow
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -132,19 +133,24 @@ fun CollectionScreen(
                 },
                 navigationIcon = {
                     GlassToolbarItem {
-                        IconButton(
-                            onClick = { if (selectionMode) viewModel.clearSelection() else onBack() }
-                        ) {
-                            Icon(
-                                imageVector = if (selectionMode) {
-                                    Icons.Filled.Close
-                                } else {
-                                    Icons.AutoMirrored.Filled.ArrowBack
-                                },
-                                contentDescription = if (selectionMode) stringResource(Res.string.common_clear_selection) else stringResource(
-                                    Res.string.common_back
+                        val navigationLabel = if (selectionMode) {
+                            stringResource(Res.string.common_clear_selection)
+                        } else {
+                            stringResource(Res.string.common_back)
+                        }
+                        IconTooltip(label = navigationLabel) {
+                            IconButton(
+                                onClick = { if (selectionMode) viewModel.clearSelection() else onBack() }
+                            ) {
+                                Icon(
+                                    imageVector = if (selectionMode) {
+                                        Icons.Filled.Close
+                                    } else {
+                                        Icons.AutoMirrored.Filled.ArrowBack
+                                    },
+                                    contentDescription = navigationLabel
                                 )
-                            )
+                            }
                         }
                     }
                 },
@@ -157,57 +163,69 @@ fun CollectionScreen(
                                     enter = fadeIn() + scaleIn(),
                                     exit = fadeOut() + scaleOut()
                                 ) {
-                                    IconButton(onClick = viewModel::downloadMissing) {
-                                        Icon(
-                                            Icons.Filled.CloudDownload,
-                                            contentDescription = stringResource(
-                                                Res.string.collection_offline_download_missing
-                                            )
-                                        )
-                                    }
-                                }
-                                if (selectionMode) {
-                                    IconButton(
-                                        onClick = {
-                                            if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
-                                        }
-                                    ) {
-                                        Icon(
-                                            imageVector = if (allSelected) {
-                                                Icons.Filled.Deselect
-                                            } else {
-                                                Icons.Filled.SelectAll
-                                            },
-                                            contentDescription = if (allSelected) {
-                                                stringResource(Res.string.common_deselect_all)
-                                            } else {
-                                                stringResource(Res.string.common_select_all)
-                                            }
-                                        )
-                                    }
-                                    if (viewModel.type == CollectionType.HIDDEN) {
-                                        IconButton(onClick = viewModel::removeFromCollection) {
+                                    IconTooltip(label = stringResource(Res.string.collection_offline_download_missing)) {
+                                        IconButton(onClick = viewModel::downloadMissing) {
                                             Icon(
-                                                Icons.Filled.Visibility,
-                                                contentDescription = stringResource(Res.string.files_unhide)
-                                            )
-                                        }
-                                    } else {
-                                        IconButton(onClick = viewModel::removeFromCollection) {
-                                            Icon(
-                                                Icons.Filled.RemoveCircleOutline,
+                                                Icons.Filled.CloudDownload,
                                                 contentDescription = stringResource(
-                                                    Res.string.collection_remove_from,
-                                                    stringResource(viewModel.type.titleRes)
+                                                    Res.string.collection_offline_download_missing
                                                 )
                                             )
                                         }
                                     }
-                                    IconButton(onClick = { confirmTrash = true }) {
-                                        Icon(
-                                            Icons.Filled.Delete,
-                                            contentDescription = stringResource(Res.string.common_move_trash)
+                                }
+                                if (selectionMode) {
+                                    val selectAllLabel = if (allSelected) {
+                                        stringResource(Res.string.common_deselect_all)
+                                    } else {
+                                        stringResource(Res.string.common_select_all)
+                                    }
+                                    IconTooltip(label = selectAllLabel) {
+                                        IconButton(
+                                            onClick = {
+                                                if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
+                                            }
+                                        ) {
+                                            Icon(
+                                                imageVector = if (allSelected) {
+                                                    Icons.Filled.Deselect
+                                                } else {
+                                                    Icons.Filled.SelectAll
+                                                },
+                                                contentDescription = selectAllLabel
+                                            )
+                                        }
+                                    }
+                                    if (viewModel.type == CollectionType.HIDDEN) {
+                                        IconTooltip(label = stringResource(Res.string.files_unhide)) {
+                                            IconButton(onClick = viewModel::removeFromCollection) {
+                                                Icon(
+                                                    Icons.Filled.Visibility,
+                                                    contentDescription = stringResource(Res.string.files_unhide)
+                                                )
+                                            }
+                                        }
+                                    } else {
+                                        val removeLabel = stringResource(
+                                            Res.string.collection_remove_from,
+                                            stringResource(viewModel.type.titleRes)
                                         )
+                                        IconTooltip(label = removeLabel) {
+                                            IconButton(onClick = viewModel::removeFromCollection) {
+                                                Icon(
+                                                    Icons.Filled.RemoveCircleOutline,
+                                                    contentDescription = removeLabel
+                                                )
+                                            }
+                                        }
+                                    }
+                                    IconTooltip(label = stringResource(Res.string.common_move_trash)) {
+                                        IconButton(onClick = { confirmTrash = true }) {
+                                            Icon(
+                                                Icons.Filled.Delete,
+                                                contentDescription = stringResource(Res.string.common_move_trash)
+                                            )
+                                        }
                                     }
                                 }
                             }

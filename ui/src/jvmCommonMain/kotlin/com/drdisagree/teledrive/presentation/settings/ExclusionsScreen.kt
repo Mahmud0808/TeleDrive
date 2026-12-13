@@ -47,6 +47,7 @@ import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -106,22 +107,26 @@ fun ExclusionsScreen(
                 },
                 navigationIcon = {
                     GlassToolbarItem {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(Res.string.common_back)
-                            )
+                        IconTooltip(label = stringResource(Res.string.common_back)) {
+                            IconButton(onClick = onBack) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = stringResource(Res.string.common_back)
+                                )
+                            }
                         }
                     }
                 }
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { showAddDialog = true }) {
-                Icon(
-                    Icons.Filled.Add,
-                    contentDescription = stringResource(Res.string.settings_add_exclusion)
-                )
+            IconTooltip(label = stringResource(Res.string.settings_add_exclusion)) {
+                FloatingActionButton(onClick = { showAddDialog = true }) {
+                    Icon(
+                        Icons.Filled.Add,
+                        contentDescription = stringResource(Res.string.settings_add_exclusion)
+                    )
+                }
             }
         }
     ) { padding ->
@@ -183,11 +188,13 @@ fun ExclusionsScreen(
                             onCheckedChange = { viewModel.setEnabled(exclusion.id, it) },
                             modifier = actions.semantics { contentDescription = exclusionLabel }
                         )
-                        IconButton(onClick = { exclusionToRemove = exclusion }, modifier = actions) {
-                            Icon(
-                                Icons.Filled.Delete,
-                                contentDescription = stringResource(Res.string.settings_remove)
-                            )
+                        IconTooltip(label = stringResource(Res.string.settings_remove)) {
+                            IconButton(onClick = { exclusionToRemove = exclusion }, modifier = actions) {
+                                Icon(
+                                    Icons.Filled.Delete,
+                                    contentDescription = stringResource(Res.string.settings_remove)
+                                )
+                            }
                         }
                     }
                 }

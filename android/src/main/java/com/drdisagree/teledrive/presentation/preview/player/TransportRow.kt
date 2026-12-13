@@ -24,6 +24,7 @@ import androidx.compose.ui.focus.FocusRequester
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.Player
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.player_pause
 import com.drdisagree.teledrive.resources.player_play
@@ -47,84 +48,91 @@ internal fun TransportRow(
         horizontalArrangement = Arrangement.spacedBy(24.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IconButton(
-            onClick = {
-                onInteraction()
-                player.seekTo((player.currentPosition - SEEK_STEP_MS).coerceAtLeast(0))
-            },
-            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                containerColor = playerSurfaceColor().copy(alpha = TRANSPORT_ALPHA),
-                contentColor = playerContentColor()
-            )
-        ) {
-            Icon(
-                Icons.Filled.Replay10,
-                contentDescription = stringResource(Res.string.preview_back_10_seconds)
-            )
-        }
-        FilledIconButton(
-            onClick = {
-                onInteraction()
-                when {
-                    ended -> {
-                        player.seekTo(0)
-                        player.play()
-                    }
-
-                    player.isPlaying -> player.pause()
-                    else -> player.play()
-                }
-            },
-            colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = playerSurfaceColor().copy(alpha = TRANSPORT_ALPHA),
-                contentColor = playerContentColor()
-            ),
-            modifier = Modifier
-                .size(PLAY_BUTTON_SIZE)
-                .then(
-                    if (playFocusRequester != null) {
-                        Modifier.focusRequester(playFocusRequester)
-                    } else {
-                        Modifier
-                    }
+        IconTooltip(label = stringResource(Res.string.preview_back_10_seconds)) {
+            IconButton(
+                onClick = {
+                    onInteraction()
+                    player.seekTo((player.currentPosition - SEEK_STEP_MS).coerceAtLeast(0))
+                },
+                colors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = playerSurfaceColor().copy(alpha = TRANSPORT_ALPHA),
+                    contentColor = playerContentColor()
                 )
-        ) {
-            if (waiting) {
-                LoadingIndicator(
-                    color = LocalContentColor.current,
-                    modifier = Modifier.size(PLAY_ICON_SIZE)
-                )
-            } else {
+            ) {
                 Icon(
-                    imageVector = when {
-                        ended -> Icons.Filled.Replay
-                        playing -> Icons.Filled.Pause
-                        else -> Icons.Filled.PlayArrow
-                    },
-                    contentDescription = when {
-                        ended -> stringResource(Res.string.player_replay)
-                        playing -> stringResource(Res.string.player_pause)
-                        else -> stringResource(Res.string.player_play)
-                    },
-                    modifier = Modifier.size(PLAY_ICON_SIZE)
+                    Icons.Filled.Replay10,
+                    contentDescription = stringResource(Res.string.preview_back_10_seconds)
                 )
             }
         }
-        IconButton(
-            onClick = {
-                onInteraction()
-                val limit = player.duration.coerceAtLeast(0)
-                player.seekTo((player.currentPosition + SEEK_STEP_MS).coerceAtMost(limit))
-            },
-            colors = IconButtonDefaults.filledTonalIconButtonColors(
-                containerColor = playerSurfaceColor().copy(alpha = TRANSPORT_ALPHA),
-                contentColor = playerContentColor()
-            )
-        ) {
-            Icon(
-                Icons.Filled.Forward10,
-                contentDescription = stringResource(Res.string.preview_forward_10_seconds)
-            )
+        val playLabel = when {
+            ended -> stringResource(Res.string.player_replay)
+            playing -> stringResource(Res.string.player_pause)
+            else -> stringResource(Res.string.player_play)
+        }
+        IconTooltip(label = playLabel) {
+            FilledIconButton(
+                onClick = {
+                    onInteraction()
+                    when {
+                        ended -> {
+                            player.seekTo(0)
+                            player.play()
+                        }
+
+                        player.isPlaying -> player.pause()
+                        else -> player.play()
+                    }
+                },
+                colors = IconButtonDefaults.filledIconButtonColors(
+                    containerColor = playerSurfaceColor().copy(alpha = TRANSPORT_ALPHA),
+                    contentColor = playerContentColor()
+                ),
+                modifier = Modifier
+                    .size(PLAY_BUTTON_SIZE)
+                    .then(
+                        if (playFocusRequester != null) {
+                            Modifier.focusRequester(playFocusRequester)
+                        } else {
+                            Modifier
+                        }
+                    )
+            ) {
+                if (waiting) {
+                    LoadingIndicator(
+                        color = LocalContentColor.current,
+                        modifier = Modifier.size(PLAY_ICON_SIZE)
+                    )
+                } else {
+                    Icon(
+                        imageVector = when {
+                            ended -> Icons.Filled.Replay
+                            playing -> Icons.Filled.Pause
+                            else -> Icons.Filled.PlayArrow
+                        },
+                        contentDescription = playLabel,
+                        modifier = Modifier.size(PLAY_ICON_SIZE)
+                    )
+                }
+            }
+        }
+        IconTooltip(label = stringResource(Res.string.preview_forward_10_seconds)) {
+            IconButton(
+                onClick = {
+                    onInteraction()
+                    val limit = player.duration.coerceAtLeast(0)
+                    player.seekTo((player.currentPosition + SEEK_STEP_MS).coerceAtMost(limit))
+                },
+                colors = IconButtonDefaults.filledTonalIconButtonColors(
+                    containerColor = playerSurfaceColor().copy(alpha = TRANSPORT_ALPHA),
+                    contentColor = playerContentColor()
+                )
+            ) {
+                Icon(
+                    Icons.Filled.Forward10,
+                    contentDescription = stringResource(Res.string.preview_forward_10_seconds)
+                )
+            }
         }
     }
 }

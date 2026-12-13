@@ -66,6 +66,7 @@ import com.drdisagree.teledrive.presentation.components.DriveAvatarSwitcher
 import com.drdisagree.teledrive.presentation.components.FileThumbnail
 import com.drdisagree.teledrive.presentation.components.FolderGlyph
 import com.drdisagree.teledrive.presentation.components.HorizontalScrollbar
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.PermissionWarningCard
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
@@ -193,29 +194,33 @@ fun HomeScreen(
                 actions = {
                     if (state.appLockEnabled) {
                         GlassToolbarItem {
-                            IconButton(onClick = viewModel::lockNow) {
-                                Icon(
-                                    Icons.Filled.Lock,
-                                    contentDescription = stringResource(Res.string.home_lock_app)
-                                )
+                            IconTooltip(label = stringResource(Res.string.home_lock_app)) {
+                                IconButton(onClick = viewModel::lockNow) {
+                                    Icon(
+                                        Icons.Filled.Lock,
+                                        contentDescription = stringResource(Res.string.home_lock_app)
+                                    )
+                                }
                             }
                         }
                     }
                     state.activeChannel?.let { channel ->
                         val driveCount by viewModel.driveCount.collectAsStateWithLifecycle()
-                        IconButton(
-                            onClick = onOpenChannels,
-                            modifier = Modifier.padding(end = 8.dp)
-                        ) {
-                            DriveAvatarSwitcher(
-                                channel = channel,
-                                canCycle = driveCount > 1,
-                                onCycle = viewModel::cycleDrive,
-                                size = AVATAR_SIZE,
-                                contentDescription = stringResource(
-                                    Res.string.home_open_drives
+                        IconTooltip(label = stringResource(Res.string.home_open_drives)) {
+                            IconButton(
+                                onClick = onOpenChannels,
+                                modifier = Modifier.padding(end = 8.dp)
+                            ) {
+                                DriveAvatarSwitcher(
+                                    channel = channel,
+                                    canCycle = driveCount > 1,
+                                    onCycle = viewModel::cycleDrive,
+                                    size = AVATAR_SIZE,
+                                    contentDescription = stringResource(
+                                        Res.string.home_open_drives
+                                    )
                                 )
-                            )
+                            }
                         }
                     }
                 },

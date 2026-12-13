@@ -24,6 +24,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
+import com.drdisagree.teledrive.presentation.components.IconTooltip
+import com.drdisagree.teledrive.resources.Res
+import com.drdisagree.teledrive.resources.common_dismiss
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun GlassSnackbarHost(
@@ -58,8 +62,13 @@ private fun GlassSnackbar(data: SnackbarData, backdrop: GlassBackdrop) {
 
     val dismissAction: (@Composable () -> Unit)? = if (data.visuals.withDismissAction) {
         {
-            IconButton(onClick = data::dismiss) {
-                Icon(Icons.Filled.Close, contentDescription = null)
+            IconTooltip(label = stringResource(Res.string.common_dismiss)) {
+                IconButton(onClick = data::dismiss) {
+                    Icon(
+                        Icons.Filled.Close,
+                        contentDescription = stringResource(Res.string.common_dismiss)
+                    )
+                }
             }
         }
     } else {

@@ -44,6 +44,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.desktop.ui.LocalFullscreenController
 import com.drdisagree.teledrive.presentation.common.Formatters
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.player_audio_track
 import com.drdisagree.teledrive.resources.player_exit_full_screen
@@ -137,45 +138,52 @@ internal fun PlayerControlsBar(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(onClick = {
-                onInteraction()
-                onSeekTo((timeMs - SKIP_MS).coerceAtLeast(0))
-            }) {
-                Icon(
-                    Icons.Filled.Replay10,
-                    contentDescription = stringResource(Res.string.player_skip_back),
-                    tint = Color.White
-                )
+            IconTooltip(label = stringResource(Res.string.player_skip_back)) {
+                IconButton(onClick = {
+                    onInteraction()
+                    onSeekTo((timeMs - SKIP_MS).coerceAtLeast(0))
+                }) {
+                    Icon(
+                        Icons.Filled.Replay10,
+                        contentDescription = stringResource(Res.string.player_skip_back),
+                        tint = Color.White
+                    )
+                }
             }
-            IconButton(onClick = {
-                onInteraction()
-                onPlayPause()
-            }) {
-                Icon(
-                    imageVector = when {
-                        finished -> Icons.Filled.Replay
-                        playing -> Icons.Filled.Pause
-                        else -> Icons.Filled.PlayArrow
-                    },
-                    contentDescription = stringResource(
-                        when {
-                            finished -> Res.string.player_replay
-                            playing -> Res.string.player_pause
-                            else -> Res.string.player_play
-                        }
-                    ),
-                    tint = Color.White
-                )
+            val playPauseLabel = stringResource(
+                when {
+                    finished -> Res.string.player_replay
+                    playing -> Res.string.player_pause
+                    else -> Res.string.player_play
+                }
+            )
+            IconTooltip(label = playPauseLabel) {
+                IconButton(onClick = {
+                    onInteraction()
+                    onPlayPause()
+                }) {
+                    Icon(
+                        imageVector = when {
+                            finished -> Icons.Filled.Replay
+                            playing -> Icons.Filled.Pause
+                            else -> Icons.Filled.PlayArrow
+                        },
+                        contentDescription = playPauseLabel,
+                        tint = Color.White
+                    )
+                }
             }
-            IconButton(onClick = {
-                onInteraction()
-                onSeekTo((timeMs + SKIP_MS).coerceAtMost(durationMs))
-            }) {
-                Icon(
-                    Icons.Filled.Forward10,
-                    contentDescription = stringResource(Res.string.player_skip_forward),
-                    tint = Color.White
-                )
+            IconTooltip(label = stringResource(Res.string.player_skip_forward)) {
+                IconButton(onClick = {
+                    onInteraction()
+                    onSeekTo((timeMs + SKIP_MS).coerceAtMost(durationMs))
+                }) {
+                    Icon(
+                        Icons.Filled.Forward10,
+                        contentDescription = stringResource(Res.string.player_skip_forward),
+                        tint = Color.White
+                    )
+                }
             }
             Text(
                 text = Formatters.duration(scrubTarget?.toLong() ?: timeMs) +
@@ -206,46 +214,52 @@ internal fun PlayerControlsBar(
                     }
                 }
             }
-            IconButton(onClick = {
-                onInteraction()
-                onToggleRepeat()
-            }) {
-                Icon(
-                    imageVector = if (repeatOne) Icons.Filled.RepeatOne else Icons.Filled.Repeat,
-                    contentDescription = stringResource(
-                        if (repeatOne) Res.string.player_repeat_one else Res.string.player_repeat_off
-                    ),
-                    tint = if (repeatOne) MaterialTheme.colorScheme.primary else Color.White
-                )
+            val repeatLabel = stringResource(
+                if (repeatOne) Res.string.player_repeat_one else Res.string.player_repeat_off
+            )
+            IconTooltip(label = repeatLabel) {
+                IconButton(onClick = {
+                    onInteraction()
+                    onToggleRepeat()
+                }) {
+                    Icon(
+                        imageVector = if (repeatOne) Icons.Filled.RepeatOne else Icons.Filled.Repeat,
+                        contentDescription = repeatLabel,
+                        tint = if (repeatOne) MaterialTheme.colorScheme.primary else Color.White
+                    )
+                }
             }
             if (!isAudio) {
                 Box {
-                    IconButton(
-                        onClick = {
-                            onInteraction()
-                            showSubtitleMenu = true
-                        },
-                        enabled = textTracks.isNotEmpty()
-                    ) {
-                        Icon(
-                            imageVector = if (subtitlesOn) {
-                                Icons.Filled.Subtitles
-                            } else {
-                                Icons.Filled.SubtitlesOff
+                    val subtitlesLabel = stringResource(
+                        if (subtitlesOn) {
+                            Res.string.player_hide_subtitles
+                        } else {
+                            Res.string.player_show_subtitles
+                        }
+                    )
+                    IconTooltip(label = subtitlesLabel) {
+                        IconButton(
+                            onClick = {
+                                onInteraction()
+                                showSubtitleMenu = true
                             },
-                            contentDescription = stringResource(
-                                if (subtitlesOn) {
-                                    Res.string.player_hide_subtitles
+                            enabled = textTracks.isNotEmpty()
+                        ) {
+                            Icon(
+                                imageVector = if (subtitlesOn) {
+                                    Icons.Filled.Subtitles
                                 } else {
-                                    Res.string.player_show_subtitles
+                                    Icons.Filled.SubtitlesOff
+                                },
+                                contentDescription = subtitlesLabel,
+                                tint = if (textTracks.isEmpty()) {
+                                    Color.White.copy(alpha = 0.4f)
+                                } else {
+                                    Color.White
                                 }
-                            ),
-                            tint = if (textTracks.isEmpty()) {
-                                Color.White.copy(alpha = 0.4f)
-                            } else {
-                                Color.White
-                            }
-                        )
+                            )
+                        }
                     }
                     GlassDropdownMenu(
                         expanded = showSubtitleMenu,
@@ -273,22 +287,24 @@ internal fun PlayerControlsBar(
                 }
             }
             Box {
-                IconButton(
-                    onClick = {
-                        onInteraction()
-                        showAudioMenu = true
-                    },
-                    enabled = audioTracks.isNotEmpty()
-                ) {
-                    Icon(
-                        Icons.Filled.Audiotrack,
-                        contentDescription = stringResource(Res.string.player_audio_track),
-                        tint = if (audioTracks.isEmpty()) {
-                            Color.White.copy(alpha = 0.4f)
-                        } else {
-                            Color.White
-                        }
-                    )
+                IconTooltip(label = stringResource(Res.string.player_audio_track)) {
+                    IconButton(
+                        onClick = {
+                            onInteraction()
+                            showAudioMenu = true
+                        },
+                        enabled = audioTracks.isNotEmpty()
+                    ) {
+                        Icon(
+                            Icons.Filled.Audiotrack,
+                            contentDescription = stringResource(Res.string.player_audio_track),
+                            tint = if (audioTracks.isEmpty()) {
+                                Color.White.copy(alpha = 0.4f)
+                            } else {
+                                Color.White
+                            }
+                        )
+                    }
                 }
                 GlassDropdownMenu(
                     expanded = showAudioMenu,
@@ -307,57 +323,65 @@ internal fun PlayerControlsBar(
                 }
             }
             if (!isAudio) {
+                IconTooltip(label = stringResource(Res.string.player_scaling)) {
+                    IconButton(onClick = {
+                        onInteraction()
+                        onScaling(scaling.next())
+                    }) {
+                        Icon(
+                            imageVector = when (scaling) {
+                                VideoScaling.FIT -> Icons.Filled.FitScreen
+                                VideoScaling.ZOOM -> Icons.Filled.ZoomOutMap
+                                VideoScaling.FILL -> Icons.Filled.Fullscreen
+                            },
+                            contentDescription = stringResource(Res.string.player_scaling),
+                            tint = Color.White
+                        )
+                    }
+                }
+            }
+            val muteLabel = stringResource(
+                if (muted) Res.string.player_unmute else Res.string.player_mute
+            )
+            IconTooltip(label = muteLabel) {
                 IconButton(onClick = {
                     onInteraction()
-                    onScaling(scaling.next())
+                    onToggleMute()
                 }) {
                     Icon(
-                        imageVector = when (scaling) {
-                            VideoScaling.FIT -> Icons.Filled.FitScreen
-                            VideoScaling.ZOOM -> Icons.Filled.ZoomOutMap
-                            VideoScaling.FILL -> Icons.Filled.Fullscreen
+                        imageVector = if (muted) {
+                            Icons.AutoMirrored.Filled.VolumeOff
+                        } else {
+                            Icons.AutoMirrored.Filled.VolumeUp
                         },
-                        contentDescription = stringResource(Res.string.player_scaling),
+                        contentDescription = muteLabel,
                         tint = Color.White
                     )
                 }
             }
-            IconButton(onClick = {
-                onInteraction()
-                onToggleMute()
-            }) {
-                Icon(
-                    imageVector = if (muted) {
-                        Icons.AutoMirrored.Filled.VolumeOff
-                    } else {
-                        Icons.AutoMirrored.Filled.VolumeUp
-                    },
-                    contentDescription = stringResource(
-                        if (muted) Res.string.player_unmute else Res.string.player_mute
-                    ),
-                    tint = Color.White
-                )
-            }
             fullscreen?.let { controller ->
-                IconButton(onClick = {
-                    onInteraction()
-                    controller.toggle()
-                }) {
-                    Icon(
-                        imageVector = if (controller.isFullscreen()) {
-                            Icons.Filled.FullscreenExit
-                        } else {
-                            Icons.Filled.Fullscreen
-                        },
-                        contentDescription = stringResource(
-                            if (controller.isFullscreen()) {
-                                Res.string.player_exit_full_screen
+                val fullscreenLabel = stringResource(
+                    if (controller.isFullscreen()) {
+                        Res.string.player_exit_full_screen
+                    } else {
+                        Res.string.player_full_screen
+                    }
+                )
+                IconTooltip(label = fullscreenLabel) {
+                    IconButton(onClick = {
+                        onInteraction()
+                        controller.toggle()
+                    }) {
+                        Icon(
+                            imageVector = if (controller.isFullscreen()) {
+                                Icons.Filled.FullscreenExit
                             } else {
-                                Res.string.player_full_screen
-                            }
-                        ),
-                        tint = Color.White
-                    )
+                                Icons.Filled.Fullscreen
+                            },
+                            contentDescription = fullscreenLabel,
+                            tint = Color.White
+                        )
+                    }
                 }
             }
         }

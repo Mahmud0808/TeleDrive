@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.domain.model.ProxyServer
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import com.drdisagree.teledrive.presentation.proxy.ProxyReachability
 import com.drdisagree.teledrive.resources.Res
@@ -116,14 +117,16 @@ internal fun ProxyCard(
             }
             Spacer(Modifier.width(8.dp))
             Box {
-                IconButton(
-                    onClick = { menuOpen = true },
-                    modifier = Modifier.focusProperties { canFocus = actionsFocusable }
-                ) {
-                    Icon(
-                        Icons.Filled.MoreVert,
-                        contentDescription = stringResource(Res.string.common_actions)
-                    )
+                IconTooltip(label = stringResource(Res.string.common_actions)) {
+                    IconButton(
+                        onClick = { menuOpen = true },
+                        modifier = Modifier.focusProperties { canFocus = actionsFocusable }
+                    ) {
+                        Icon(
+                            Icons.Filled.MoreVert,
+                            contentDescription = stringResource(Res.string.common_actions)
+                        )
+                    }
                 }
                 GlassDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     FocusRingHost {

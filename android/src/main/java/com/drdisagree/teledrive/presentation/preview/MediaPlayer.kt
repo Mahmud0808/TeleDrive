@@ -87,6 +87,7 @@ import android.content.Context
 import android.view.LayoutInflater
 import androidx.compose.runtime.key
 import com.drdisagree.teledrive.R
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.glass.LocalLiquidGlass
 import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
@@ -523,21 +524,23 @@ fun MediaPlayer(
                     .navigationBarsPadding()
                     .padding(start = 24.dp)
             ) {
-                FilledIconButton(
-                    onClick = {
-                        locked = false
-                        lockHintVisible = false
-                        notifyControls(true)
-                    },
-                    colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = ComposeColor.Black.copy(alpha = LOCK_ALPHA),
-                        contentColor = ComposeColor.White
-                    )
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.LockOpen,
-                        contentDescription = stringResource(Res.string.player_unlock_controls)
-                    )
+                IconTooltip(label = stringResource(Res.string.player_unlock_controls)) {
+                    FilledIconButton(
+                        onClick = {
+                            locked = false
+                            lockHintVisible = false
+                            notifyControls(true)
+                        },
+                        colors = IconButtonDefaults.filledIconButtonColors(
+                            containerColor = ComposeColor.Black.copy(alpha = LOCK_ALPHA),
+                            contentColor = ComposeColor.White
+                        )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.LockOpen,
+                            contentDescription = stringResource(Res.string.player_unlock_controls)
+                        )
+                    }
                 }
             }
         }

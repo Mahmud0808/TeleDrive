@@ -35,6 +35,7 @@ import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferTask
 import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.presentation.common.Formatters
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.transfers.TransferThumbnail
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_cancel
@@ -107,20 +108,25 @@ internal fun TransferRow(
                     )
                 }
                 if (primaryIcon != null && onPrimary != null) {
-                    IconButton(onClick = onPrimary, modifier = actions) {
-                        Icon(primaryIcon, contentDescription = primaryLabel)
+                    IconTooltip(label = primaryLabel.orEmpty()) {
+                        IconButton(onClick = onPrimary, modifier = actions) {
+                            Icon(primaryIcon, contentDescription = primaryLabel)
+                        }
                     }
                 }
                 if (onCancel != null) {
-                    IconButton(onClick = onCancel, modifier = actions) {
-                        Icon(
-                            imageVector = Icons.Filled.Cancel,
-                            contentDescription = if (transfer.state.isTerminal) {
-                                stringResource(Res.string.common_dismiss)
-                            } else {
-                                stringResource(Res.string.common_cancel)
-                            }
-                        )
+                    val cancelLabel = if (transfer.state.isTerminal) {
+                        stringResource(Res.string.common_dismiss)
+                    } else {
+                        stringResource(Res.string.common_cancel)
+                    }
+                    IconTooltip(label = cancelLabel) {
+                        IconButton(onClick = onCancel, modifier = actions) {
+                            Icon(
+                                imageVector = Icons.Filled.Cancel,
+                                contentDescription = cancelLabel
+                            )
+                        }
                     }
                 }
             }

@@ -43,6 +43,7 @@ import com.drdisagree.teledrive.domain.model.DriveChannel
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.components.ChannelAvatar
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.channels_backup_paused
 import com.drdisagree.teledrive.resources.channels_change_picture
@@ -156,14 +157,16 @@ internal fun ChannelRow(
             )
         }
         Box {
-            IconButton(
-                onClick = { showMenu = true },
-                modifier = Modifier.focusProperties { canFocus = actionsFocusable }
-            ) {
-                Icon(
-                    Icons.Filled.MoreVert,
-                    contentDescription = stringResource(Res.string.channels_drive_actions)
-                )
+            IconTooltip(label = stringResource(Res.string.channels_drive_actions)) {
+                IconButton(
+                    onClick = { showMenu = true },
+                    modifier = Modifier.focusProperties { canFocus = actionsFocusable }
+                ) {
+                    Icon(
+                        Icons.Filled.MoreVert,
+                        contentDescription = stringResource(Res.string.channels_drive_actions)
+                    )
+                }
             }
             GlassDropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                 FocusRingHost {

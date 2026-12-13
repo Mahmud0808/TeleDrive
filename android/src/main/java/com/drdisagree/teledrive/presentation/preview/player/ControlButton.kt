@@ -6,6 +6,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 
 @Composable
 internal fun ControlButton(
@@ -15,19 +16,21 @@ internal fun ControlButton(
     active: Boolean = false,
     enabled: Boolean = true
 ) {
-    IconButton(
-        onClick = onClick,
-        enabled = enabled,
-        colors = IconButtonDefaults.filledTonalIconButtonColors(
-            containerColor = if (active) {
-                MaterialTheme.colorScheme.primary.copy(alpha = SURFACE_ALPHA)
-            } else {
-                playerSurfaceColor().copy(alpha = SURFACE_ALPHA)
-            },
-            contentColor = playerContentColor()
-        )
-    ) {
-        Icon(imageVector = icon, contentDescription = description)
+    IconTooltip(label = description) {
+        IconButton(
+            onClick = onClick,
+            enabled = enabled,
+            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                containerColor = if (active) {
+                    MaterialTheme.colorScheme.primary.copy(alpha = SURFACE_ALPHA)
+                } else {
+                    playerSurfaceColor().copy(alpha = SURFACE_ALPHA)
+                },
+                contentColor = playerContentColor()
+            )
+        ) {
+            Icon(imageVector = icon, contentDescription = description)
+        }
     }
 }
 

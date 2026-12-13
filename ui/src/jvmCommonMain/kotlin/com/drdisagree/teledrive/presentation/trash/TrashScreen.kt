@@ -63,6 +63,7 @@ import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileThumbnail
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -174,46 +175,55 @@ fun TrashScreen(
                     },
                     navigationIcon = {
                         GlassToolbarItem {
-                            IconButton(onClick = viewModel::clearSelection) {
-                                Icon(
-                                    Icons.Filled.Close,
-                                    contentDescription = stringResource(Res.string.common_clear_selection)
-                                )
+                            IconTooltip(label = stringResource(Res.string.common_clear_selection)) {
+                                IconButton(onClick = viewModel::clearSelection) {
+                                    Icon(
+                                        Icons.Filled.Close,
+                                        contentDescription = stringResource(Res.string.common_clear_selection)
+                                    )
+                                }
                             }
                         }
                     },
                     actions = {
                         GlassToolbarItem {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                IconButton(
-                                    onClick = {
-                                        if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
-                                    }
-                                ) {
-                                    Icon(
-                                        imageVector = if (allSelected) {
-                                            Icons.Filled.Deselect
-                                        } else {
-                                            Icons.Filled.SelectAll
-                                        },
-                                        contentDescription = if (allSelected) {
-                                            stringResource(Res.string.common_deselect_all)
-                                        } else {
-                                            stringResource(Res.string.common_select_all)
+                                val selectAllLabel = if (allSelected) {
+                                    stringResource(Res.string.common_deselect_all)
+                                } else {
+                                    stringResource(Res.string.common_select_all)
+                                }
+                                IconTooltip(label = selectAllLabel) {
+                                    IconButton(
+                                        onClick = {
+                                            if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
                                         }
-                                    )
+                                    ) {
+                                        Icon(
+                                            imageVector = if (allSelected) {
+                                                Icons.Filled.Deselect
+                                            } else {
+                                                Icons.Filled.SelectAll
+                                            },
+                                            contentDescription = selectAllLabel
+                                        )
+                                    }
                                 }
-                                IconButton(onClick = viewModel::restoreSelected) {
-                                    Icon(
-                                        Icons.Filled.RestoreFromTrash,
-                                        contentDescription = stringResource(Res.string.common_restore)
-                                    )
+                                IconTooltip(label = stringResource(Res.string.common_restore)) {
+                                    IconButton(onClick = viewModel::restoreSelected) {
+                                        Icon(
+                                            Icons.Filled.RestoreFromTrash,
+                                            contentDescription = stringResource(Res.string.common_restore)
+                                        )
+                                    }
                                 }
-                                IconButton(onClick = { confirmDeleteSelected = true }) {
-                                    Icon(
-                                        Icons.Filled.DeleteForever,
-                                        contentDescription = stringResource(Res.string.common_delete_forever)
-                                    )
+                                IconTooltip(label = stringResource(Res.string.common_delete_forever)) {
+                                    IconButton(onClick = { confirmDeleteSelected = true }) {
+                                        Icon(
+                                            Icons.Filled.DeleteForever,
+                                            contentDescription = stringResource(Res.string.common_delete_forever)
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -227,11 +237,13 @@ fun TrashScreen(
                     },
                     navigationIcon = {
                         GlassToolbarItem {
-                            IconButton(onClick = onBack) {
-                                Icon(
-                                    Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = stringResource(Res.string.common_back)
-                                )
+                            IconTooltip(label = stringResource(Res.string.common_back)) {
+                                IconButton(onClick = onBack) {
+                                    Icon(
+                                        Icons.AutoMirrored.Filled.ArrowBack,
+                                        contentDescription = stringResource(Res.string.common_back)
+                                    )
+                                }
                             }
                         }
                     },
@@ -239,11 +251,13 @@ fun TrashScreen(
                         if (state.items.isNotEmpty()) {
                             GlassToolbarItem {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    IconButton(onClick = { confirmEmpty = true }) {
-                                        Icon(
-                                            Icons.Filled.DeleteForever,
-                                            contentDescription = stringResource(Res.string.trash_empty_trash_action)
-                                        )
+                                    IconTooltip(label = stringResource(Res.string.trash_empty_trash_action)) {
+                                        IconButton(onClick = { confirmEmpty = true }) {
+                                            Icon(
+                                                Icons.Filled.DeleteForever,
+                                                contentDescription = stringResource(Res.string.trash_empty_trash_action)
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -368,18 +382,21 @@ fun TrashScreen(
                             )
                         }
                         if (row.expandable) {
-                            IconButton(
-                                onClick = { viewModel.toggleExpanded(item.id) },
-                                modifier = Modifier.focusProperties { canFocus = false }
-                            ) {
-                                Icon(
-                                    imageVector = if (row.expanded) {
-                                        Icons.Filled.ExpandLess
-                                    } else {
-                                        Icons.Filled.ExpandMore
-                                    },
-                                    contentDescription = if (row.expanded) collapseLabel else expandLabel
-                                )
+                            val toggleLabel = if (row.expanded) collapseLabel else expandLabel
+                            IconTooltip(label = toggleLabel) {
+                                IconButton(
+                                    onClick = { viewModel.toggleExpanded(item.id) },
+                                    modifier = Modifier.focusProperties { canFocus = false }
+                                ) {
+                                    Icon(
+                                        imageVector = if (row.expanded) {
+                                            Icons.Filled.ExpandLess
+                                        } else {
+                                            Icons.Filled.ExpandMore
+                                        },
+                                        contentDescription = toggleLabel
+                                    )
+                                }
                             }
                         }
                     }

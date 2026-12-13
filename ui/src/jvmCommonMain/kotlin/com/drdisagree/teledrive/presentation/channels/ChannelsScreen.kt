@@ -40,6 +40,7 @@ import com.drdisagree.teledrive.presentation.common.resolve
 import com.drdisagree.teledrive.presentation.components.BlockingProgressDialog
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.EmptyState
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -173,22 +174,26 @@ fun ChannelsScreen(
                 },
                 navigationIcon = {
                     GlassToolbarItem {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(Res.string.common_back)
-                            )
+                        IconTooltip(label = stringResource(Res.string.common_back)) {
+                            IconButton(onClick = onBack) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = stringResource(Res.string.common_back)
+                                )
+                            }
                         }
                     }
                 },
                 actions = {
                     GlassToolbarItem {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(onClick = viewModel::refresh) {
-                                Icon(
-                                    Icons.Filled.Refresh,
-                                    contentDescription = stringResource(Res.string.channels_look_drives)
-                                )
+                            IconTooltip(label = stringResource(Res.string.channels_look_drives)) {
+                                IconButton(onClick = viewModel::refresh) {
+                                    Icon(
+                                        Icons.Filled.Refresh,
+                                        contentDescription = stringResource(Res.string.channels_look_drives)
+                                    )
+                                }
                             }
                         }
                     }

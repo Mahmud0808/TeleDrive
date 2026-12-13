@@ -105,6 +105,7 @@ import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.FolderIconDialog
 import com.drdisagree.teledrive.presentation.components.FolderInfoSheet
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.MenuAction
 import com.drdisagree.teledrive.presentation.components.PointerMenu
 import com.drdisagree.teledrive.presentation.components.RefreshAction
@@ -567,47 +568,56 @@ fun FilesScreen(
                                 },
                                 navigationIcon = {
                                     GlassToolbarItem {
-                                        IconButton(onClick = viewModel::clearSelection) {
-                                            Icon(
-                                                Icons.Filled.Close,
-                                                contentDescription = stringResource(Res.string.common_clear_selection)
-                                            )
+                                        IconTooltip(label = stringResource(Res.string.common_clear_selection)) {
+                                            IconButton(onClick = viewModel::clearSelection) {
+                                                Icon(
+                                                    Icons.Filled.Close,
+                                                    contentDescription = stringResource(Res.string.common_clear_selection)
+                                                )
+                                            }
                                         }
                                     }
                                 },
                                 actions = {
                                     GlassToolbarItem {
                                         Row(verticalAlignment = Alignment.CenterVertically) {
-                                            IconButton(
-                                                onClick = {
-                                                    if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
-                                                }
-                                            ) {
-                                                Icon(
-                                                    imageVector = if (allSelected) {
-                                                        Icons.Filled.Deselect
-                                                    } else {
-                                                        Icons.Filled.SelectAll
-                                                    },
-                                                    contentDescription = if (allSelected) {
-                                                        stringResource(Res.string.common_deselect_all)
-                                                    } else {
-                                                        stringResource(Res.string.common_select_all)
-                                                    }
-                                                )
+                                            val selectAllLabel = if (allSelected) {
+                                                stringResource(Res.string.common_deselect_all)
+                                            } else {
+                                                stringResource(Res.string.common_select_all)
                                             }
-                                            IconButton(onClick = { showMovePicker = true }) {
-                                                Icon(
-                                                    Icons.AutoMirrored.Filled.DriveFileMove,
-                                                    contentDescription = stringResource(Res.string.files_move)
-                                                )
+                                            IconTooltip(label = selectAllLabel) {
+                                                IconButton(
+                                                    onClick = {
+                                                        if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
+                                                    }
+                                                ) {
+                                                    Icon(
+                                                        imageVector = if (allSelected) {
+                                                            Icons.Filled.Deselect
+                                                        } else {
+                                                            Icons.Filled.SelectAll
+                                                        },
+                                                        contentDescription = selectAllLabel
+                                                    )
+                                                }
+                                            }
+                                            IconTooltip(label = stringResource(Res.string.files_move)) {
+                                                IconButton(onClick = { showMovePicker = true }) {
+                                                    Icon(
+                                                        Icons.AutoMirrored.Filled.DriveFileMove,
+                                                        contentDescription = stringResource(Res.string.files_move)
+                                                    )
+                                                }
                                             }
                                             Box {
-                                                IconButton(onClick = { showSelectionOverflow = true }) {
-                                                    Icon(
-                                                        Icons.Filled.MoreVert,
-                                                        contentDescription = stringResource(Res.string.common_actions)
-                                                    )
+                                                IconTooltip(label = stringResource(Res.string.common_actions)) {
+                                                    IconButton(onClick = { showSelectionOverflow = true }) {
+                                                        Icon(
+                                                            Icons.Filled.MoreVert,
+                                                            contentDescription = stringResource(Res.string.common_actions)
+                                                        )
+                                                    }
                                                 }
                                                 ActionMenu(
                                                     expanded = showSelectionOverflow,
@@ -628,11 +638,13 @@ fun FilesScreen(
                                 navigationIcon = {
                                     onBack?.let {
                                         GlassToolbarItem {
-                                            IconButton(onClick = it) {
-                                                Icon(
-                                                    Icons.AutoMirrored.Filled.ArrowBack,
-                                                    contentDescription = stringResource(Res.string.common_back)
-                                                )
+                                            IconTooltip(label = stringResource(Res.string.common_back)) {
+                                                IconButton(onClick = it) {
+                                                    Icon(
+                                                        Icons.AutoMirrored.Filled.ArrowBack,
+                                                        contentDescription = stringResource(Res.string.common_back)
+                                                    )
+                                                }
                                             }
                                         }
                                     }
@@ -644,24 +656,30 @@ fun FilesScreen(
                                                 refreshing = refreshing,
                                                 onRefresh = viewModel::refresh
                                             )
-                                            IconButton(onClick = onOpenSearch) {
-                                                Icon(
-                                                    Icons.Filled.Search,
-                                                    contentDescription = stringResource(Res.string.files_search)
-                                                )
+                                            IconTooltip(label = stringResource(Res.string.files_search)) {
+                                                IconButton(onClick = onOpenSearch) {
+                                                    Icon(
+                                                        Icons.Filled.Search,
+                                                        contentDescription = stringResource(Res.string.files_search)
+                                                    )
+                                                }
                                             }
-                                            IconButton(onClick = { showCreateFolder = true }) {
-                                                Icon(
-                                                    Icons.Filled.CreateNewFolder,
-                                                    contentDescription = stringResource(Res.string.files_new_folder)
-                                                )
+                                            IconTooltip(label = stringResource(Res.string.files_new_folder)) {
+                                                IconButton(onClick = { showCreateFolder = true }) {
+                                                    Icon(
+                                                        Icons.Filled.CreateNewFolder,
+                                                        contentDescription = stringResource(Res.string.files_new_folder)
+                                                    )
+                                                }
                                             }
                                             Box {
-                                                IconButton(onClick = { showSortMenu = true }) {
-                                                    Icon(
-                                                        Icons.AutoMirrored.Filled.Sort,
-                                                        contentDescription = stringResource(Res.string.files_sort)
-                                                    )
+                                                IconTooltip(label = stringResource(Res.string.files_sort)) {
+                                                    IconButton(onClick = { showSortMenu = true }) {
+                                                        Icon(
+                                                            Icons.AutoMirrored.Filled.Sort,
+                                                            contentDescription = stringResource(Res.string.files_sort)
+                                                        )
+                                                    }
                                                 }
                                                 SortMenu(
                                                     expanded = showSortMenu,
@@ -703,23 +721,25 @@ fun FilesScreen(
                                 }
                             ),
                             button = {
-                                ToggleFloatingActionButton(
-                                    checked = showAddMenu,
-                                    onCheckedChange = { showAddMenu = it }
-                                ) {
-                                    Icon(
-                                        imageVector = if (showAddMenu) {
-                                            Icons.Filled.Close
-                                        } else {
-                                            Icons.Filled.Add
-                                        },
-                                        contentDescription = stringResource(Res.string.common_add),
-                                        tint = if (showAddMenu) {
-                                            MaterialTheme.colorScheme.onPrimary
-                                        } else {
-                                            MaterialTheme.colorScheme.onPrimaryContainer
-                                        }
-                                    )
+                                IconTooltip(label = stringResource(Res.string.common_add)) {
+                                    ToggleFloatingActionButton(
+                                        checked = showAddMenu,
+                                        onCheckedChange = { showAddMenu = it }
+                                    ) {
+                                        Icon(
+                                            imageVector = if (showAddMenu) {
+                                                Icons.Filled.Close
+                                            } else {
+                                                Icons.Filled.Add
+                                            },
+                                            contentDescription = stringResource(Res.string.common_add),
+                                            tint = if (showAddMenu) {
+                                                MaterialTheme.colorScheme.onPrimary
+                                            } else {
+                                                MaterialTheme.colorScheme.onPrimaryContainer
+                                            }
+                                        )
+                                    }
                                 }
                             }
                         ) {

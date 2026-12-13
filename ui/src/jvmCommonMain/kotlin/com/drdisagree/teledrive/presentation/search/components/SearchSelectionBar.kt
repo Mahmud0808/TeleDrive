@@ -15,6 +15,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import com.drdisagree.teledrive.presentation.components.ActionMenu
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.MenuAction
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
@@ -46,35 +47,43 @@ internal fun SearchSelectionBar(
         },
         navigationIcon = {
             GlassToolbarItem {
-                IconButton(onClick = viewModel::clearSelection) {
-                    Icon(
-                        Icons.Filled.Close,
-                        contentDescription = stringResource(Res.string.common_clear)
-                    )
+                IconTooltip(label = stringResource(Res.string.common_clear)) {
+                    IconButton(onClick = viewModel::clearSelection) {
+                        Icon(
+                            Icons.Filled.Close,
+                            contentDescription = stringResource(Res.string.common_clear)
+                        )
+                    }
                 }
             }
         },
         actions = {
             GlassToolbarItem {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = viewModel::selectAll) {
-                        Icon(
-                            Icons.Filled.SelectAll,
-                            contentDescription = stringResource(Res.string.common_select_all)
-                        )
+                    IconTooltip(label = stringResource(Res.string.common_select_all)) {
+                        IconButton(onClick = viewModel::selectAll) {
+                            Icon(
+                                Icons.Filled.SelectAll,
+                                contentDescription = stringResource(Res.string.common_select_all)
+                            )
+                        }
                     }
-                    IconButton(onClick = onMove) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.DriveFileMove,
-                            contentDescription = stringResource(Res.string.files_move)
-                        )
+                    IconTooltip(label = stringResource(Res.string.files_move)) {
+                        IconButton(onClick = onMove) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.DriveFileMove,
+                                contentDescription = stringResource(Res.string.files_move)
+                            )
+                        }
                     }
                     Box {
-                        IconButton(onClick = { onMenuExpandedChange(true) }) {
-                            Icon(
-                                Icons.Filled.MoreVert,
-                                contentDescription = stringResource(Res.string.common_actions)
-                            )
+                        IconTooltip(label = stringResource(Res.string.common_actions)) {
+                            IconButton(onClick = { onMenuExpandedChange(true) }) {
+                                Icon(
+                                    Icons.Filled.MoreVert,
+                                    contentDescription = stringResource(Res.string.common_actions)
+                                )
+                            }
                         }
                         ActionMenu(
                             expanded = menuExpanded,

@@ -92,6 +92,7 @@ import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.components.RenameDialog
 import com.drdisagree.teledrive.presentation.platform.LocalImageClipboard
@@ -360,14 +361,16 @@ fun PreviewScreen(
                         },
                         navigationIcon = {
                             GlassToolbarItem {
-                                IconButton(
-                                    onClick = onBack,
-                                    modifier = Modifier.focusRequester(backFocus)
-                                ) {
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.ArrowBack,
-                                        contentDescription = stringResource(Res.string.common_back)
-                                    )
+                                IconTooltip(label = stringResource(Res.string.common_back)) {
+                                    IconButton(
+                                        onClick = onBack,
+                                        modifier = Modifier.focusRequester(backFocus)
+                                    ) {
+                                        Icon(
+                                            Icons.AutoMirrored.Filled.ArrowBack,
+                                            contentDescription = stringResource(Res.string.common_back)
+                                        )
+                                    }
                                 }
                             }
                         },
@@ -375,32 +378,38 @@ fun PreviewScreen(
                             GlassToolbarItem {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     if (MimeTypes.isText(currentFile.mimeType)) {
-                                        IconButton(
-                                            onClick = {
-                                                onEditNote(
-                                                    currentFile.id,
-                                                    currentFile.name.substringBeforeLast('.')
+                                        IconTooltip(label = stringResource(Res.string.note_edit_action)) {
+                                            IconButton(
+                                                onClick = {
+                                                    onEditNote(
+                                                        currentFile.id,
+                                                        currentFile.name.substringBeforeLast('.')
+                                                    )
+                                                }
+                                            ) {
+                                                Icon(
+                                                    Icons.Filled.Edit,
+                                                    contentDescription = stringResource(Res.string.note_edit_action)
                                                 )
                                             }
-                                        ) {
+                                        }
+                                    }
+                                    IconTooltip(label = stringResource(Res.string.preview_file_info)) {
+                                        IconButton(onClick = { viewModel.showInfo(currentFile) }) {
                                             Icon(
-                                                Icons.Filled.Edit,
-                                                contentDescription = stringResource(Res.string.note_edit_action)
+                                                Icons.Filled.Info,
+                                                contentDescription = stringResource(Res.string.preview_file_info)
                                             )
                                         }
                                     }
-                                    IconButton(onClick = { viewModel.showInfo(currentFile) }) {
-                                        Icon(
-                                            Icons.Filled.Info,
-                                            contentDescription = stringResource(Res.string.preview_file_info)
-                                        )
-                                    }
                                     Box {
-                                        IconButton(onClick = { showOverflow = true }) {
-                                            Icon(
-                                                Icons.Filled.MoreVert,
-                                                contentDescription = stringResource(Res.string.common_actions)
-                                            )
+                                        IconTooltip(label = stringResource(Res.string.common_actions)) {
+                                            IconButton(onClick = { showOverflow = true }) {
+                                                Icon(
+                                                    Icons.Filled.MoreVert,
+                                                    contentDescription = stringResource(Res.string.common_actions)
+                                                )
+                                            }
                                         }
                                         GlassDropdownMenu(
                                             expanded = showOverflow,

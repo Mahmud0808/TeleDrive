@@ -37,6 +37,7 @@ import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
@@ -127,11 +128,13 @@ fun TransfersScreen(
                 },
                 navigationIcon = {
                     GlassToolbarItem {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(Res.string.common_back)
-                            )
+                        IconTooltip(label = stringResource(Res.string.common_back)) {
+                            IconButton(onClick = onBack) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = stringResource(Res.string.common_back)
+                                )
+                            }
                         }
                     }
                 },
@@ -139,25 +142,31 @@ fun TransfersScreen(
                     GlassToolbarItem {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (state.active.isNotEmpty()) {
-                                IconButton(onClick = viewModel::pauseAll) {
-                                    Icon(
-                                        Icons.Filled.Pause,
-                                        contentDescription = stringResource(Res.string.transfers_pause)
-                                    )
+                                IconTooltip(label = stringResource(Res.string.transfers_pause)) {
+                                    IconButton(onClick = viewModel::pauseAll) {
+                                        Icon(
+                                            Icons.Filled.Pause,
+                                            contentDescription = stringResource(Res.string.transfers_pause)
+                                        )
+                                    }
                                 }
                             } else if (state.paused.isNotEmpty()) {
-                                IconButton(onClick = viewModel::resumeAll) {
-                                    Icon(
-                                        Icons.Filled.PlayArrow,
-                                        contentDescription = stringResource(Res.string.transfers_resume)
-                                    )
+                                IconTooltip(label = stringResource(Res.string.transfers_resume)) {
+                                    IconButton(onClick = viewModel::resumeAll) {
+                                        Icon(
+                                            Icons.Filled.PlayArrow,
+                                            contentDescription = stringResource(Res.string.transfers_resume)
+                                        )
+                                    }
                                 }
                             }
-                            IconButton(onClick = { showMenu = true }) {
-                                Icon(
-                                    Icons.Filled.MoreVert,
-                                    contentDescription = stringResource(Res.string.common_actions)
-                                )
+                            IconTooltip(label = stringResource(Res.string.common_actions)) {
+                                IconButton(onClick = { showMenu = true }) {
+                                    Icon(
+                                        Icons.Filled.MoreVert,
+                                        contentDescription = stringResource(Res.string.common_actions)
+                                    )
+                                }
                             }
                             GlassDropdownMenu(
                                 expanded = showMenu,

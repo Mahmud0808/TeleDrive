@@ -57,6 +57,7 @@ import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.presentation.common.load
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.components.RenameDialog
 import com.drdisagree.teledrive.presentation.platform.LocalImageClipboard
@@ -166,27 +167,33 @@ fun DesktopPreviewScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(Res.string.common_back)
-                        )
+                    IconTooltip(label = stringResource(Res.string.common_back)) {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(Res.string.common_back)
+                            )
+                        }
                     }
                 },
                 actions = {
                     file?.let { currentFile ->
-                        IconButton(onClick = { viewModel.showInfo(currentFile) }) {
-                            Icon(
-                                Icons.Filled.Info,
-                                contentDescription = stringResource(Res.string.preview_file_info)
-                            )
+                        IconTooltip(label = stringResource(Res.string.preview_file_info)) {
+                            IconButton(onClick = { viewModel.showInfo(currentFile) }) {
+                                Icon(
+                                    Icons.Filled.Info,
+                                    contentDescription = stringResource(Res.string.preview_file_info)
+                                )
+                            }
                         }
                         Box {
-                            IconButton(onClick = { showOverflow = true }) {
-                                Icon(
-                                    Icons.Filled.MoreVert,
-                                    contentDescription = stringResource(Res.string.common_actions)
-                                )
+                            IconTooltip(label = stringResource(Res.string.common_actions)) {
+                                IconButton(onClick = { showOverflow = true }) {
+                                    Icon(
+                                        Icons.Filled.MoreVert,
+                                        contentDescription = stringResource(Res.string.common_actions)
+                                    )
+                                }
                             }
                             PreviewOverflowMenu(
                                 expanded = showOverflow,

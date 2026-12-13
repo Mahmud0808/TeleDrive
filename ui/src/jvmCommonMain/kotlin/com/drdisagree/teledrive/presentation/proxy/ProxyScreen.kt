@@ -39,6 +39,7 @@ import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassSnackbarHost
@@ -95,22 +96,26 @@ fun ProxyScreen(
                 },
                 navigationIcon = {
                     GlassToolbarItem {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(Res.string.common_back)
-                            )
+                        IconTooltip(label = stringResource(Res.string.common_back)) {
+                            IconButton(onClick = onBack) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = stringResource(Res.string.common_back)
+                                )
+                            }
                         }
                     }
                 },
                 actions = {
                     GlassToolbarItem {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            IconButton(onClick = { importOpen = true }) {
-                                Icon(
-                                    Icons.Filled.ContentPaste,
-                                    contentDescription = stringResource(Res.string.proxy_paste_link)
-                                )
+                            IconTooltip(label = stringResource(Res.string.proxy_paste_link)) {
+                                IconButton(onClick = { importOpen = true }) {
+                                    Icon(
+                                        Icons.Filled.ContentPaste,
+                                        contentDescription = stringResource(Res.string.proxy_paste_link)
+                                    )
+                                }
                             }
                         }
                     }
@@ -118,13 +123,15 @@ fun ProxyScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(
-                onClick = {
-                    editing = null
-                    editorOpen = true
+            IconTooltip(label = stringResource(Res.string.proxy_add)) {
+                FloatingActionButton(
+                    onClick = {
+                        editing = null
+                        editorOpen = true
+                    }
+                ) {
+                    Icon(Icons.Filled.Add, contentDescription = stringResource(Res.string.proxy_add))
                 }
-            ) {
-                Icon(Icons.Filled.Add, contentDescription = stringResource(Res.string.proxy_add))
             }
         }
     ) { padding ->

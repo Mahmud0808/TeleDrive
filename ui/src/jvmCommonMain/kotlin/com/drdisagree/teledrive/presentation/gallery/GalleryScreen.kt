@@ -88,6 +88,7 @@ import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderInfoSheet
 import com.drdisagree.teledrive.presentation.components.GALLERY_SORT_FIELDS
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
 import com.drdisagree.teledrive.presentation.components.LineModel
 import com.drdisagree.teledrive.presentation.components.MenuAction
@@ -548,22 +549,26 @@ fun GalleryScreen(
                             },
                             navigationIcon = {
                                 GlassToolbarItem {
-                                    IconButton(onClick = viewModel::dismissAlbumMenu) {
-                                        Icon(
-                                            Icons.Filled.Close,
-                                            contentDescription = stringResource(Res.string.common_clear_selection)
-                                        )
+                                    IconTooltip(label = stringResource(Res.string.common_clear_selection)) {
+                                        IconButton(onClick = viewModel::dismissAlbumMenu) {
+                                            Icon(
+                                                Icons.Filled.Close,
+                                                contentDescription = stringResource(Res.string.common_clear_selection)
+                                            )
+                                        }
                                     }
                                 }
                             },
                             actions = {
                                 GlassToolbarItem {
                                     Box {
-                                        IconButton(onClick = { showAlbumOverflow = true }) {
-                                            Icon(
-                                                Icons.Filled.MoreVert,
-                                                contentDescription = stringResource(Res.string.common_actions)
-                                            )
+                                        IconTooltip(label = stringResource(Res.string.common_actions)) {
+                                            IconButton(onClick = { showAlbumOverflow = true }) {
+                                                Icon(
+                                                    Icons.Filled.MoreVert,
+                                                    contentDescription = stringResource(Res.string.common_actions)
+                                                )
+                                            }
                                         }
                                         ActionMenu(
                                             expanded = showAlbumOverflow,
@@ -593,41 +598,48 @@ fun GalleryScreen(
                             },
                             navigationIcon = {
                                 GlassToolbarItem {
-                                    IconButton(onClick = viewModel::clearSelection) {
-                                        Icon(
-                                            Icons.Filled.Close,
-                                            contentDescription = stringResource(Res.string.common_clear_selection)
-                                        )
+                                    IconTooltip(label = stringResource(Res.string.common_clear_selection)) {
+                                        IconButton(onClick = viewModel::clearSelection) {
+                                            Icon(
+                                                Icons.Filled.Close,
+                                                contentDescription = stringResource(Res.string.common_clear_selection)
+                                            )
+                                        }
                                     }
                                 }
                             },
                             actions = {
                                 GlassToolbarItem {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
-                                        IconButton(
-                                            onClick = {
-                                                if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
-                                            }
-                                        ) {
-                                            Icon(
-                                                imageVector = if (allSelected) {
-                                                    Icons.Filled.Deselect
-                                                } else {
-                                                    Icons.Filled.SelectAll
-                                                },
-                                                contentDescription = if (allSelected) {
-                                                    stringResource(Res.string.common_deselect_all)
-                                                } else {
-                                                    stringResource(Res.string.common_select_all)
+                                        val selectAllLabel = if (allSelected) {
+                                            stringResource(Res.string.common_deselect_all)
+                                        } else {
+                                            stringResource(Res.string.common_select_all)
+                                        }
+                                        IconTooltip(label = selectAllLabel) {
+                                            IconButton(
+                                                onClick = {
+                                                    if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
                                                 }
-                                            )
+                                            ) {
+                                                Icon(
+                                                    imageVector = if (allSelected) {
+                                                        Icons.Filled.Deselect
+                                                    } else {
+                                                        Icons.Filled.SelectAll
+                                                    },
+                                                    contentDescription = selectAllLabel
+                                                )
+                                            }
                                         }
                                         Box {
-                                            IconButton(onClick = { showSelectionOverflow = true }) {
-                                                Icon(
-                                                    Icons.Filled.MoreVert,
-                                                    contentDescription = stringResource(Res.string.common_actions)
-                                                )
+                                            IconTooltip(label = stringResource(Res.string.common_actions)) {
+                                                IconButton(onClick = { showSelectionOverflow = true }) {
+                                                    Icon(
+                                                        Icons.Filled.MoreVert,
+                                                        contentDescription = stringResource(Res.string.common_actions)
+                                                    )
+                                                }
                                             }
                                             ActionMenu(
                                                 expanded = showSelectionOverflow,
@@ -650,11 +662,13 @@ fun GalleryScreen(
                             navigationIcon = {
                                 onBack?.let {
                                     GlassToolbarItem {
-                                        IconButton(onClick = it) {
-                                            Icon(
-                                                Icons.AutoMirrored.Filled.ArrowBack,
-                                                contentDescription = stringResource(Res.string.common_back)
-                                            )
+                                        IconTooltip(label = stringResource(Res.string.common_back)) {
+                                            IconButton(onClick = it) {
+                                                Icon(
+                                                    Icons.AutoMirrored.Filled.ArrowBack,
+                                                    contentDescription = stringResource(Res.string.common_back)
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -669,11 +683,13 @@ fun GalleryScreen(
                                             if (showSort) {
                                                 var showSortMenu by remember { mutableStateOf(false) }
                                                 Box {
-                                                    IconButton(onClick = { showSortMenu = true }) {
-                                                        Icon(
-                                                            Icons.AutoMirrored.Filled.Sort,
-                                                            contentDescription = stringResource(Res.string.files_sort)
-                                                        )
+                                                    IconTooltip(label = stringResource(Res.string.files_sort)) {
+                                                        IconButton(onClick = { showSortMenu = true }) {
+                                                            Icon(
+                                                                Icons.AutoMirrored.Filled.Sort,
+                                                                contentDescription = stringResource(Res.string.files_sort)
+                                                            )
+                                                        }
                                                     }
                                                     SortMenu(
                                                         expanded = showSortMenu,

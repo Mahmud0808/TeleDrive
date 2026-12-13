@@ -39,6 +39,7 @@ import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderRow
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
 import com.drdisagree.teledrive.presentation.components.PointerMenu
 import com.drdisagree.teledrive.presentation.components.RenameDialog
@@ -239,11 +240,13 @@ fun SearchScreen(
                                     modifier = Modifier.fillMaxWidth().dpadExit(),
                                     trailingIcon = {
                                         if (state.query.isNotEmpty()) {
-                                            IconButton(onClick = { viewModel.setQuery("") }) {
-                                                Icon(
-                                                    Icons.Filled.Close,
-                                                    contentDescription = stringResource(Res.string.common_clear)
-                                                )
+                                            IconTooltip(label = stringResource(Res.string.common_clear)) {
+                                                IconButton(onClick = { viewModel.setQuery("") }) {
+                                                    Icon(
+                                                        Icons.Filled.Close,
+                                                        contentDescription = stringResource(Res.string.common_clear)
+                                                    )
+                                                }
                                             }
                                         }
                                     }
@@ -252,11 +255,13 @@ fun SearchScreen(
                         },
                         navigationIcon = {
                             GlassToolbarItem {
-                                IconButton(onClick = onBack) {
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.ArrowBack,
-                                        contentDescription = stringResource(Res.string.common_back)
-                                    )
+                                IconTooltip(label = stringResource(Res.string.common_back)) {
+                                    IconButton(onClick = onBack) {
+                                        Icon(
+                                            Icons.AutoMirrored.Filled.ArrowBack,
+                                            contentDescription = stringResource(Res.string.common_back)
+                                        )
+                                    }
                                 }
                             }
                         }
