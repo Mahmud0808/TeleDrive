@@ -264,12 +264,15 @@ class SettingsViewModel(
         val chatId = currentDrive.value?.chatId ?: return
         _keyBackupWorking.value = true
         viewModelScope.launch {
-            val result = keyBackupRepository.createBackup(
-                chatId,
-                passphrase.toCharArray(),
-                hint.takeIf { it.isNotBlank() }
-            )
-            _keyBackupWorking.value = false
+            val result = try {
+                keyBackupRepository.createBackup(
+                    chatId,
+                    passphrase.toCharArray(),
+                    hint.takeIf { it.isNotBlank() }
+                )
+            } finally {
+                _keyBackupWorking.value = false
+            }
             when (result) {
                 is AppResult.Success -> {
                     if (enableEncryption) channelRepository.setEncryptUploads(chatId, true)
@@ -311,8 +314,11 @@ class SettingsViewModel(
         val chatId = currentDrive.value?.chatId ?: return
         _keyBackupWorking.value = true
         viewModelScope.launch {
-            val result = keyBackupRepository.restore(chatId, passphrase.toCharArray())
-            _keyBackupWorking.value = false
+            val result = try {
+                keyBackupRepository.restore(chatId, passphrase.toCharArray())
+            } finally {
+                _keyBackupWorking.value = false
+            }
             when (result) {
                 is AppResult.Success -> {
                     if (result.value) {

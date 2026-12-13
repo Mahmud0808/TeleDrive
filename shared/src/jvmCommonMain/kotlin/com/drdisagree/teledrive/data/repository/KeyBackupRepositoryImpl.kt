@@ -3,6 +3,7 @@ package com.drdisagree.teledrive.data.repository
 import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.common.AppResult
+import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.crypto.CryptoKeys
 import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.KeyBackupCodec
@@ -17,6 +18,7 @@ import com.drdisagree.teledrive.data.local.dao.StorageChannelDao
 import com.drdisagree.teledrive.domain.repository.KeyBackupRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import java.io.File
+import kotlinx.coroutines.CancellationException
 
 class KeyBackupRepositoryImpl(
     private val storagePaths: AppStoragePaths,
@@ -199,9 +201,15 @@ class KeyBackupRepositoryImpl(
         )
     } catch (_: KeyUnavailableException) {
         AppResult.Failure(AppError.KeyUnreadable)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        SafeLog.w(TAG, "Key backup failed", e)
+        AppResult.Failure(AppError.Unknown(e.message))
     }
 
     companion object {
+        private const val TAG = "KeyBackupRepository"
         const val BACKUP_MARKER = "#teledrive-keybackup"
         const val OWN_KEY_MARKER = "#drivekey"
         private const val PAGE_SIZE = 100
