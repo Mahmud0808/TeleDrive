@@ -62,7 +62,6 @@ import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.collection_empty_title
 import com.drdisagree.teledrive.resources.collection_offline_download_missing
 import com.drdisagree.teledrive.resources.collection_remove_from
-import com.drdisagree.teledrive.resources.collection_unhide
 import com.drdisagree.teledrive.resources.common_back
 import com.drdisagree.teledrive.resources.common_clear_selection
 import com.drdisagree.teledrive.resources.common_confirm_trash_count_title
@@ -71,6 +70,7 @@ import com.drdisagree.teledrive.resources.common_move_trash
 import com.drdisagree.teledrive.resources.common_restore_trash_emptied
 import com.drdisagree.teledrive.resources.common_select_all
 import com.drdisagree.teledrive.resources.common_selection_count
+import com.drdisagree.teledrive.resources.files_unhide
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -187,7 +187,7 @@ fun CollectionScreen(
                                     }
                                     if (viewModel.type == CollectionType.HIDDEN) {
                                         TextButton(onClick = viewModel::removeFromCollection) {
-                                            Text(stringResource(Res.string.collection_unhide))
+                                            Text(stringResource(Res.string.files_unhide))
                                         }
                                     } else {
                                         IconButton(onClick = viewModel::removeFromCollection) {

@@ -19,7 +19,7 @@ import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.PlatformCapabilities
 import com.drdisagree.teledrive.resources.Res
-import com.drdisagree.teledrive.resources.collection_unhide
+import com.drdisagree.teledrive.resources.files_unhide
 import com.drdisagree.teledrive.testing.unused
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -75,7 +75,7 @@ class UnhideActionTest {
             SavedStateHandle(mapOf("type" to CollectionType.HIDDEN.name)),
             files, unused(), unused(), MakeAvailableOfflineUseCase(files, unused())
         )
-        val label = runBlocking { getString(Res.string.collection_unhide) }
+        val label = runBlocking { getString(Res.string.files_unhide) }
         rule.setContent {
             CompositionLocalProvider(LocalPlatformCapabilities provides FakeCapabilities) {
                 CollectionScreen({}, { _, _ -> }, {}, model)
