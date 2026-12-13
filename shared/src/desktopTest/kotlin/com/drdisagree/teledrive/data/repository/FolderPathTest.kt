@@ -68,6 +68,19 @@ class FolderPathTest {
         assertEquals(listOf("y"), matches.map { it.folder.id })
     }
 
+    @Test
+    fun `storage skips files inside hidden and archived folders`() = runBlocking {
+        folders.upsert(FolderEntity("h", TEST_CHAT, null, "H", isHidden = true, createdAt = 1, modifiedAt = 1))
+        folders.upsert(FolderEntity("hc", TEST_CHAT, "h", "HC", createdAt = 1, modifiedAt = 1))
+        folders.upsert(FolderEntity("a", TEST_CHAT, null, "A", isArchived = true, createdAt = 1, modifiedAt = 1))
+        folders.upsert(FolderEntity("v", TEST_CHAT, null, "V", createdAt = 1, modifiedAt = 1))
+        files.upsert(file("hidden", "hc"))
+        files.upsert(file("archived", "a"))
+        files.upsert(file("visible", "v"))
+        val usage = files.observeUsageByCategory(TEST_CHAT).first()
+        assertEquals(1, usage.sumOf { it.fileCount })
+    }
+
     private fun file(id: String, folderId: String) = FileEntity(
         id = id,
         folderId = folderId,
