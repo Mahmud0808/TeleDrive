@@ -20,11 +20,13 @@ internal fun composeVideoSurface(onFrame: (ImageBitmap) -> Unit): CallbackVideoS
     var width = 0
     var height = 0
     var pixels = ByteArray(0)
+    var info = ImageInfo(0, 0, ColorType.BGRA_8888, ColorAlphaType.OPAQUE)
 
     val bufferFormat = object : BufferFormatCallbackAdapter() {
         override fun getBufferFormat(sourceWidth: Int, sourceHeight: Int): BufferFormat {
             width = sourceWidth
             height = sourceHeight
+            info = ImageInfo(sourceWidth, sourceHeight, ColorType.BGRA_8888, ColorAlphaType.OPAQUE)
             pixels = ByteArray(sourceWidth * sourceHeight * 4)
             return RV32BufferFormat(sourceWidth, sourceHeight)
         }
@@ -47,9 +49,11 @@ internal fun composeVideoSurface(onFrame: (ImageBitmap) -> Unit): CallbackVideoS
             source.rewind()
             source.get(pixels, 0, minOf(pixels.size, source.remaining()))
             val bitmap = Bitmap()
-            val info = ImageInfo(width, height, ColorType.BGRA_8888, ColorAlphaType.OPAQUE)
-            bitmap.allocPixels(info)
-            bitmap.installPixels(info, pixels, width * 4)
+            if (!bitmap.installPixels(info, pixels, width * 4)) {
+                bitmap.close()
+                return
+            }
+            bitmap.setImmutable()
             onFrame(bitmap.asComposeImageBitmap())
         }
     }
