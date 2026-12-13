@@ -291,7 +291,7 @@ TDLib et tdlight.
 | Sur l'appareil | Base de données TDLib, identifiants Telegram et identifiants de proxy enregistrés, scellés avec une clé aléatoire protégée par la plateforme (Android Keystore, Windows DPAPI, ou une clé dans un fichier local sous Linux et macOS). Miniatures chiffrées en AES-GCM par défaut. L'index Room (noms de fichiers, arborescence, chemins locaux et hashs) est une base SQLite en clair, protégée par le bac à sable de l'application Android ou par les permissions de votre compte sur ordinateur ; quelqu'un qui copie les données de l'application peut donc lire ces métadonnées. |
 | Dans Telegram | Avec le chiffrement activé, le canal ne contient que des octets scellés, des noms de fichiers aléatoires, des légendes chiffrées et une arborescence chiffrée. |
 | Garde des clés | Les clés de contenu sont aléatoires, protégées par la clé maîtresse de la plateforme, et ne quittent jamais l'appareil en clair. |
-| Récupération | La clé de contenu est sauvegardée dans votre canal, scellée avec votre phrase secrète (PBKDF2, 310k itérations). La restaurer sur un nouvel appareil déverrouille tout. |
+| Récupération | La clé de contenu est sauvegardée dans votre canal, scellée avec votre phrase secrète (PBKDF2, 600k itérations). La restaurer sur un nouvel appareil déverrouille tout. |
 
 Quelqu'un qui lit le canal sans votre clé n'apprend que le nombre de fichiers,
 leurs tailles et leurs horodatages. La phrase secrète ne peut pas être

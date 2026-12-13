@@ -276,7 +276,7 @@ TDLib and tdlight.
 | On device | TDLib database, Telegram credentials and saved proxy credentials sealed with a random, platform-wrapped key (Android Keystore, Windows DPAPI, or a local file key on Linux and macOS). Thumbnails AES-GCM encrypted by default. The Room index (file names, folder structure, local paths and hashes) is plaintext SQLite, protected by the Android app sandbox or your desktop account permissions, so someone who copies the app data can read that metadata. |
 | In Telegram | With encryption on, the channel holds only sealed bytes, random file names, encrypted captions and an encrypted folder tree. |
 | Key custody | Content keys are random, wrapped by the platform master key, and never leave the device unwrapped. |
-| Recovery | The content key is backed up to your channel, sealed with your passphrase (PBKDF2, 310k iterations). Restoring it on a new device unlocks everything. |
+| Recovery | The content key is backed up to your channel, sealed with your passphrase (PBKDF2, 600k iterations). Restoring it on a new device unlocks everything. |
 
 Someone who reads the channel without your key learns only the file count,
 sizes and timestamps. The passphrase has no reset path, which is the point, so

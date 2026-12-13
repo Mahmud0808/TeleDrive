@@ -282,7 +282,7 @@ TDLib i tdlight.
 | Na urządzeniu | Baza danych TDLib, dane logowania Telegrama i zapisane dane proxy są zabezpieczone losowym kluczem opakowanym przez platformę (Android Keystore, Windows DPAPI lub lokalny klucz w pliku na Linuksie i macOS). Miniatury są domyślnie szyfrowane AES-GCM. Indeks Room (nazwy plików, struktura folderów, ścieżki lokalne i hashe) to niezaszyfrowany SQLite, chroniony przez piaskownicę aplikacji na Androidzie lub uprawnienia konta na desktopie, więc ktoś, kto skopiuje dane aplikacji, może odczytać te metadane. |
 | W Telegramie | Przy włączonym szyfrowaniu kanał zawiera tylko zaszyfrowane dane, losowe nazwy plików, zaszyfrowane podpisy i zaszyfrowane drzewo folderów. |
 | Przechowywanie kluczy | Klucze treści są losowe, opakowane głównym kluczem platformy i nigdy nie opuszczają urządzenia w postaci nieopakowanej. |
-| Odzyskiwanie | Klucz treści jest kopiowany do Twojego kanału, zabezpieczony Twoim hasłem (PBKDF2, 310 tys. iteracji). Przywrócenie go na nowym urządzeniu odblokowuje wszystko. |
+| Odzyskiwanie | Klucz treści jest kopiowany do Twojego kanału, zabezpieczony Twoim hasłem (PBKDF2, 600 tys. iteracji). Przywrócenie go na nowym urządzeniu odblokowuje wszystko. |
 
 Ktoś, kto czyta kanał bez Twojego klucza, pozna tylko liczbę plików, ich rozmiary
 i znaczniki czasu. Hasła nie da się zresetować i właśnie o to chodzi, więc przy

@@ -290,7 +290,7 @@ TDLib und tdlight.
 | Auf dem Gerät | TDLib-Datenbank, Telegram-Zugangsdaten und gespeicherte Proxy-Zugangsdaten, verschlüsselt mit einem zufälligen, plattformgeschützten Schlüssel (Android Keystore, Windows DPAPI oder ein lokaler Dateischlüssel unter Linux und macOS). Miniaturansichten standardmäßig mit AES-GCM verschlüsselt. Der Room-Index (Dateinamen, Ordnerstruktur, lokale Pfade und Hashes) ist unverschlüsseltes SQLite, geschützt durch die Android-App-Sandbox oder die Rechte Ihres Desktop-Kontos; wer die App-Daten kopiert, kann diese Metadaten also lesen. |
 | In Telegram | Bei aktiver Verschlüsselung enthält der Kanal nur verschlüsselte Bytes, zufällige Dateinamen, verschlüsselte Beschriftungen und einen verschlüsselten Ordnerbaum. |
 | Schlüsselverwahrung | Inhaltsschlüssel sind zufällig, mit dem Hauptschlüssel der Plattform geschützt und verlassen das Gerät nie ungeschützt. |
-| Wiederherstellung | Der Inhaltsschlüssel wird in Ihrem Kanal gesichert, verschlüsselt mit Ihrer Passphrase (PBKDF2, 310.000 Iterationen). Wird er auf einem neuen Gerät wiederhergestellt, ist alles entsperrt. |
+| Wiederherstellung | Der Inhaltsschlüssel wird in Ihrem Kanal gesichert, verschlüsselt mit Ihrer Passphrase (PBKDF2, 600.000 Iterationen). Wird er auf einem neuen Gerät wiederhergestellt, ist alles entsperrt. |
 
 Wer den Kanal ohne Ihren Schlüssel liest, erfährt nur Anzahl, Größe und
 Zeitstempel der Dateien. Die Passphrase lässt sich nicht zurücksetzen, und genau
