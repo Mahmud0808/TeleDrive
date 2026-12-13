@@ -274,7 +274,7 @@ TDLib dan tdlight.
 
 | Lapisan | Yang dilindungi |
 | --- | --- |
-| Di perangkat | Database Room dan TDLib disegel dengan kunci acak yang dibungkus platform (Android Keystore, Windows DPAPI, atau kunci file lokal di Linux dan macOS). Thumbnail dan cache terenkripsi AES-GCM secara default. |
+| Di perangkat | Database TDLib, kredensial Telegram dan kredensial proxy tersimpan disegel dengan kunci acak yang dibungkus platform (Android Keystore, Windows DPAPI, atau kunci file lokal di Linux dan macOS). Thumbnail terenkripsi AES-GCM secara default. Indeks Room (nama file, struktur folder, path lokal dan hash) adalah SQLite plaintext, dilindungi sandbox aplikasi Android atau izin akun desktop Anda, jadi siapa pun yang menyalin data aplikasi dapat membaca metadata tersebut. |
 | Di Telegram | Dengan enkripsi aktif, channel hanya berisi byte tersegel, nama file acak, keterangan terenkripsi dan struktur folder terenkripsi. |
 | Penjagaan kunci | Kunci konten bersifat acak, dibungkus dengan kunci utama platform, dan tidak pernah meninggalkan perangkat dalam keadaan tidak terbungkus. |
 | Pemulihan | Kunci konten dicadangkan ke channel Anda, disegel dengan frasa sandi Anda (PBKDF2, 310 ribu iterasi). Memulihkannya di perangkat baru membuka semuanya. |

@@ -34,6 +34,9 @@ interface ThumbnailDao {
     )
     suspend fun textFileThumbnails(): List<ThumbnailEntity>
 
+    @Query("SELECT * FROM thumbnails WHERE encrypted = 0")
+    suspend fun plaintext(): List<ThumbnailEntity>
+
     @Query("DELETE FROM thumbnails WHERE fileId = :fileId")
     suspend fun delete(fileId: String)
 

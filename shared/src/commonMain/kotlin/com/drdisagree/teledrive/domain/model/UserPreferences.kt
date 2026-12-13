@@ -23,7 +23,7 @@ data class UserPreferences(
     val autoLockTimeoutMinutes: Int = 5,
     val encryptFiles: Boolean = false,
     val deleteAfterUpload: Boolean = false,
-    val encryptThumbnails: Boolean = false,
+    val encryptThumbnails: Boolean = true,
     val keyBackupCreated: Boolean = false,
     val folderOwnershipRepaired: Boolean = false,
 
