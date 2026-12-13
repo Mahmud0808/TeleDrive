@@ -372,6 +372,7 @@
     <string name="home_scanning">جارٍ الفحص…</string>
     <string name="home_sync_now">مزامنة الآن</string>
     <string name="home_section_favorites">المفضلة</string>
+    <string name="home_see_all">عرض الكل</string>
     <string name="home_section_recent">الأخيرة</string>
     <string name="home_section_storage">التخزين</string>
     <plurals name="home_session_progress">

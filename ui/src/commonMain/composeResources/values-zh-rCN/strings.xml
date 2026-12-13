@@ -287,6 +287,7 @@
     <string name="home_scanning">正在扫描…</string>
     <string name="home_sync_now">立即同步</string>
     <string name="home_section_favorites">收藏</string>
+    <string name="home_see_all">查看全部</string>
     <string name="home_section_recent">最近</string>
     <string name="home_section_storage">存储</string>
     <plurals name="home_session_progress">

@@ -304,6 +304,7 @@
     <string name="home_scanning">स्कैन हो रहा है…</string>
     <string name="home_sync_now">अभी सिंक करें</string>
     <string name="home_section_favorites">पसंदीदा</string>
+    <string name="home_see_all">सभी देखें</string>
     <string name="home_section_recent">हाल ही के</string>
     <string name="home_section_storage">स्टोरेज</string>
     <plurals name="home_session_progress">

@@ -95,6 +95,7 @@ import com.drdisagree.teledrive.resources.home_queued_uploads_discarded_files
 import com.drdisagree.teledrive.resources.home_section_favorites
 import com.drdisagree.teledrive.resources.home_section_recent
 import com.drdisagree.teledrive.resources.home_section_storage
+import com.drdisagree.teledrive.resources.home_see_all
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -306,8 +307,12 @@ fun HomeScreen(
                 if (state.favoriteFolders.isNotEmpty()) {
                     item(key = "favorites") {
                         Column(Modifier.animateItem()) {
-                            SectionHeader(stringResource(Res.string.home_section_favorites))
-                            Spacer(Modifier.height(8.dp))
+                            SectionHeader(
+                                title = stringResource(Res.string.home_section_favorites),
+                                actionLabel = stringResource(Res.string.home_see_all),
+                                onAction = { onOpenCollection(CollectionType.FAVORITES) }
+                            )
+                            Spacer(Modifier.height(4.dp))
                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 state.favoriteFolders.take(5).forEach { folder ->
                                     Row(

@@ -302,6 +302,7 @@
     <string name="home_scanning">Memindai…</string>
     <string name="home_sync_now">Sinkronkan sekarang</string>
     <string name="home_section_favorites">Favorit</string>
+    <string name="home_see_all">Lihat semua</string>
     <string name="home_section_recent">Terbaru</string>
     <string name="home_section_storage">Penyimpanan</string>
     <plurals name="home_session_progress">

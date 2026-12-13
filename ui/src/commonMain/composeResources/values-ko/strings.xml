@@ -287,6 +287,7 @@
     <string name="home_scanning">스캔 중…</string>
     <string name="home_sync_now">지금 동기화</string>
     <string name="home_section_favorites">즐겨찾기</string>
+    <string name="home_see_all">모두 보기</string>
     <string name="home_section_recent">최근</string>
     <string name="home_section_storage">저장 공간</string>
     <plurals name="home_session_progress">

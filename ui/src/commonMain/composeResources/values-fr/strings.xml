@@ -321,6 +321,7 @@
     <string name="home_scanning">Analyse…</string>
     <string name="home_sync_now">Synchroniser</string>
     <string name="home_section_favorites">Favoris</string>
+    <string name="home_see_all">Tout voir</string>
     <string name="home_section_recent">Récents</string>
     <string name="home_section_storage">Stockage</string>
     <plurals name="home_session_progress">

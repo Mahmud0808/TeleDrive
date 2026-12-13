@@ -287,6 +287,7 @@
     <string name="home_scanning">スキャン中…</string>
     <string name="home_sync_now">今すぐ同期</string>
     <string name="home_section_favorites">お気に入り</string>
+    <string name="home_see_all">すべて表示</string>
     <string name="home_section_recent">最近</string>
     <string name="home_section_storage">ストレージ</string>
     <plurals name="home_session_progress">

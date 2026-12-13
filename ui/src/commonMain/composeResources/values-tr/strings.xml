@@ -304,6 +304,7 @@
     <string name="home_scanning">Taranıyor…</string>
     <string name="home_sync_now">Şimdi senkronize et</string>
     <string name="home_section_favorites">Favoriler</string>
+    <string name="home_see_all">Tümünü gör</string>
     <string name="home_section_recent">Son eklenenler</string>
     <string name="home_section_storage">Depolama</string>
     <plurals name="home_session_progress">

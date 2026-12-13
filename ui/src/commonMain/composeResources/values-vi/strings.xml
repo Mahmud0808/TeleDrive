@@ -287,6 +287,7 @@
     <string name="home_scanning">Đang quét…</string>
     <string name="home_sync_now">Đồng bộ ngay</string>
     <string name="home_section_favorites">Mục yêu thích</string>
+    <string name="home_see_all">Xem tất cả</string>
     <string name="home_section_recent">Gần đây</string>
     <string name="home_section_storage">Bộ nhớ</string>
     <plurals name="home_session_progress">

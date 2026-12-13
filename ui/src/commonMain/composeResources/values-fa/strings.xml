@@ -304,6 +304,7 @@
     <string name="home_scanning">در حال اسکن…</string>
     <string name="home_sync_now">همگام‌سازی اکنون</string>
     <string name="home_section_favorites">علاقه‌مندی‌ها</string>
+    <string name="home_see_all">مشاهده همه</string>
     <string name="home_section_recent">اخیر</string>
     <string name="home_section_storage">فضای ذخیره‌سازی</string>
     <plurals name="home_session_progress">

@@ -304,6 +304,7 @@
     <string name="home_scanning">Verificando…</string>
     <string name="home_sync_now">Sincronizar agora</string>
     <string name="home_section_favorites">Favoritos</string>
+    <string name="home_see_all">Ver tudo</string>
     <string name="home_section_recent">Recentes</string>
     <string name="home_section_storage">Armazenamento</string>
     <plurals name="home_session_progress">

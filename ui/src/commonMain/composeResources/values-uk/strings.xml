@@ -338,6 +338,7 @@
     <string name="home_scanning">Сканування…</string>
     <string name="home_sync_now">Синхронізувати</string>
     <string name="home_section_favorites">Обране</string>
+    <string name="home_see_all">Показати всі</string>
     <string name="home_section_recent">Нещодавні</string>
     <string name="home_section_storage">Сховище</string>
     <plurals name="home_session_progress">
