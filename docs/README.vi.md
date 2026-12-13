@@ -269,7 +269,7 @@ TDLib và tdlight.
 | Trên thiết bị | Cơ sở dữ liệu TDLib, thông tin đăng nhập Telegram và thông tin proxy đã lưu được niêm phong bằng một khóa ngẫu nhiên do nền tảng bảo vệ (Android Keystore, Windows DPAPI, hoặc khóa tệp cục bộ trên Linux và macOS). Hình thu nhỏ được mã hóa AES-GCM theo mặc định. Chỉ mục Room (tên tệp, cấu trúc thư mục, đường dẫn cục bộ và mã hash) là SQLite dạng văn bản thuần, được bảo vệ bởi sandbox ứng dụng Android hoặc quyền tài khoản trên máy tính, nên ai sao chép dữ liệu ứng dụng có thể đọc siêu dữ liệu đó. |
 | Trong Telegram | Khi bật mã hóa, kênh chỉ chứa dữ liệu đã niêm phong, tên tệp ngẫu nhiên, chú thích được mã hóa và cây thư mục được mã hóa. |
 | Quản lý khóa | Khóa nội dung là ngẫu nhiên, được bảo vệ bằng khóa chính của nền tảng, và không bao giờ rời thiết bị ở dạng không được bảo vệ. |
-| Khôi phục | Khóa nội dung được sao lưu vào kênh của bạn, niêm phong bằng cụm mật khẩu (PBKDF2, 310k vòng lặp). Khôi phục nó trên thiết bị mới sẽ mở khóa mọi thứ. |
+| Khôi phục | Khóa nội dung được sao lưu vào kênh của bạn, niêm phong bằng cụm mật khẩu (PBKDF2, 600k vòng lặp). Khôi phục nó trên thiết bị mới sẽ mở khóa mọi thứ. |
 
 Người đọc kênh mà không có khóa của bạn chỉ biết được số lượng tệp, kích thước và
 dấu thời gian. Cụm mật khẩu không có cách đặt lại, và đó chính là mục đích, nên

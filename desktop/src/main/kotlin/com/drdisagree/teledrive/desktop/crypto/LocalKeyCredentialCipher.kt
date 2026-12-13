@@ -4,6 +4,10 @@ import com.drdisagree.teledrive.core.crypto.CredentialCipher
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import java.io.File
 import java.nio.ByteBuffer
+import java.nio.file.FileSystems
+import java.nio.file.Files
+import java.nio.file.attribute.PosixFilePermission
+import java.nio.file.attribute.PosixFilePermissions
 import java.security.SecureRandom
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec
@@ -19,6 +23,7 @@ class LocalKeyCredentialCipher(
 
     private val random = SecureRandom()
     private val keyFile = File(File(storagePaths.filesDir, "keys"), "master.key")
+    private val posix = "posix" in FileSystems.getDefault().supportedFileAttributeViews()
 
     /**
      * Read the key on every use instead of caching it: signing out wipes the
@@ -29,11 +34,30 @@ class LocalKeyCredentialCipher(
     @Synchronized
     private fun masterKey(): ByteArray {
         val stored = if (keyFile.exists()) keyFile.readBytes() else null
-        if (stored != null && stored.size == KEY_SIZE) return stored
+        if (stored != null && stored.size == KEY_SIZE) {
+            restrictPermissions()
+            return stored
+        }
         val fresh = ByteArray(KEY_SIZE).also(random::nextBytes)
         keyFile.parentFile?.mkdirs()
-        keyFile.writeBytes(fresh)
+        restrictPermissions()
+        val path = keyFile.toPath()
+        Files.deleteIfExists(path)
+        if (posix) {
+            Files.createFile(path, PosixFilePermissions.asFileAttribute(FILE_PERMISSIONS))
+        } else {
+            Files.createFile(path)
+        }
+        Files.write(path, fresh)
         return fresh
+    }
+
+    private fun restrictPermissions() {
+        if (!posix) return
+        runCatching {
+            keyFile.parentFile?.let { Files.setPosixFilePermissions(it.toPath(), DIRECTORY_PERMISSIONS) }
+            if (keyFile.exists()) Files.setPosixFilePermissions(keyFile.toPath(), FILE_PERMISSIONS)
+        }
     }
 
     override fun encrypt(plaintext: ByteArray): ByteArray {
@@ -66,5 +90,11 @@ class LocalKeyCredentialCipher(
         const val KEY_SIZE = 32
         const val NONCE_SIZE = 12
         const val TAG_BITS = 128
+        val FILE_PERMISSIONS = setOf(PosixFilePermission.OWNER_READ, PosixFilePermission.OWNER_WRITE)
+        val DIRECTORY_PERMISSIONS = setOf(
+            PosixFilePermission.OWNER_READ,
+            PosixFilePermission.OWNER_WRITE,
+            PosixFilePermission.OWNER_EXECUTE
+        )
     }
 }

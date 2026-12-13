@@ -21,7 +21,7 @@ class PassphraseKdf {
 
     companion object {
         private const val ALGORITHM = "PBKDF2WithHmacSHA256"
-        const val ITERATIONS = 310_000
+        const val ITERATIONS = 600_000
         private const val SALT_LENGTH = 16
         private const val KEY_BITS = 256
     }
