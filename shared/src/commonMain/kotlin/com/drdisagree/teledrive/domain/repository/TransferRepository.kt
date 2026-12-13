@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.domain.repository
 
 import com.drdisagree.teledrive.core.common.AppResult
+import com.drdisagree.teledrive.domain.model.TransferProgress
 import com.drdisagree.teledrive.domain.model.TransferTask
 import com.drdisagree.teledrive.domain.model.TransferSection
 import kotlinx.coroutines.flow.Flow
@@ -17,6 +18,8 @@ interface TransferRepository {
     fun observeSectionCount(section: TransferSection, chatId: Long? = null): Flow<Int>
 
     fun observeActiveCount(chatId: Long? = null): Flow<Int>
+
+    fun observeActiveProgress(chatId: Long? = null): Flow<TransferProgress>
 
     fun observeActiveForFile(fileId: String): Flow<TransferTask?>
 
@@ -43,6 +46,8 @@ interface TransferRepository {
     suspend fun cancelForFiles(fileIds: List<String>)
 
     suspend fun retry(id: String)
+
+    suspend fun retryFailed(chatId: Long? = null)
 
     suspend fun pauseAll(chatId: Long? = null)
 

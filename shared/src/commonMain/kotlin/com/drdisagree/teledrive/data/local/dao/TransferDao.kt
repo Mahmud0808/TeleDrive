@@ -176,6 +176,20 @@ interface TransferDao {
     )
     suspend fun cancelAll(now: Long, chatId: Long?): Int
 
+    @Query(
+        """SELECT COUNT(*) AS count, COALESCE(SUM(sizeBytes), 0) AS totalBytes,
+                  COALESCE(SUM(MIN(transferredBytes, sizeBytes)), 0) AS doneBytes
+             FROM transfers
+            WHERE state IN ('QUEUED', 'RUNNING') AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)"""
+    )
+    fun observeActiveTotals(chatId: Long?): Flow<TransferTotals>
+
+    @Query(
+        """UPDATE transfers SET state = 'QUEUED', transferredBytes = 0, errorMessage = NULL, updatedAt = :now
+           WHERE state = 'FAILED' AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)"""
+    )
+    suspend fun retryFailed(now: Long, chatId: Long?): Int
+
     @Query("SELECT * FROM transfers WHERE backupSessionId = :sessionId")
     suspend fun bySession(sessionId: String): List<TransferEntity>
 }

@@ -80,6 +80,7 @@ import com.drdisagree.teledrive.presentation.home.components.CollectionLinks
 import com.drdisagree.teledrive.presentation.home.components.PendingSyncCard
 import com.drdisagree.teledrive.presentation.home.components.SectionHeader
 import com.drdisagree.teledrive.presentation.home.components.StorageCard
+import com.drdisagree.teledrive.presentation.home.components.TransfersCard
 import com.drdisagree.teledrive.presentation.navigation.LocalBottomBarInset
 import com.drdisagree.teledrive.presentation.platform.LocalPermissionRequester
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
@@ -263,6 +264,18 @@ fun HomeScreen(
                                         viewModel.refreshPermissions()
                                     }
                                 }
+                            )
+                        }
+                    }
+                }
+                if (state.transferProgress.count > 0 || state.failedTransferCount > 0) {
+                    item(key = "transfers") {
+                        Column(Modifier.animateItem()) {
+                            TransfersCard(
+                                progress = state.transferProgress,
+                                failedCount = state.failedTransferCount,
+                                onOpenTransfers = onOpenTransfers,
+                                onRetryFailed = viewModel::retryFailedTransfers
                             )
                         }
                     }

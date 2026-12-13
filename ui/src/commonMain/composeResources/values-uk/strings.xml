@@ -90,6 +90,20 @@
         <item quantity="many">%1$d файлів у черзі</item>
         <item quantity="other">%1$d файлу в черзі</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="one">%1$d передавання триває</item>
+        <item quantity="few">%1$d передавання тривають</item>
+        <item quantity="many">%1$d передавань триває</item>
+        <item quantity="other">%1$d передавання тривають</item>
+    </plurals>
+    <string name="home_transfers_done">Готово %1$s · %2$s з %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="one">%1$d передавання не вдалося</item>
+        <item quantity="few">%1$d передавання не вдалися</item>
+        <item quantity="many">%1$d передавань не вдалося</item>
+        <item quantity="other">%1$d передавання не вдалися</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">Відкрийте «Передавання», щоб дізнатися причину</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">Ще %1$d не показано</item>
         <item quantity="few">Ще %1$d не показано</item>

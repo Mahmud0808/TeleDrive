@@ -64,6 +64,16 @@
         <item quantity="one">%1$d file queued</item>
         <item quantity="other">%1$d files queued</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="one">%1$d transfer in progress</item>
+        <item quantity="other">%1$d transfers in progress</item>
+    </plurals>
+    <string name="home_transfers_done">%1$s done · %2$s of %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="one">%1$d transfer failed</item>
+        <item quantity="other">%1$d transfers failed</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">Open Transfers to see why</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d more not shown</item>
         <item quantity="other">%1$d more not shown</item>

@@ -77,6 +77,18 @@
         <item quantity="many">%1$d fichiers en attente</item>
         <item quantity="other">%1$d fichiers en attente</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="one">%1$d transfert en cours</item>
+        <item quantity="many">%1$d transferts en cours</item>
+        <item quantity="other">%1$d transferts en cours</item>
+    </plurals>
+    <string name="home_transfers_done">%1$s terminé · %2$s sur %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="one">%1$d transfert a échoué</item>
+        <item quantity="many">%1$d transferts ont échoué</item>
+        <item quantity="other">%1$d transferts ont échoué</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">Ouvrez Transferts pour voir pourquoi</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d autre non affiché</item>
         <item quantity="many">%1$d autres non affichés</item>

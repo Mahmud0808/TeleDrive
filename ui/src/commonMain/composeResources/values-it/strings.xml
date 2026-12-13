@@ -64,6 +64,16 @@
         <item quantity="one">%1$d file in coda</item>
         <item quantity="other">%1$d file in coda</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="one">%1$d trasferimento in corso</item>
+        <item quantity="other">%1$d trasferimenti in corso</item>
+    </plurals>
+    <string name="home_transfers_done">%1$s completato · %2$s di %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="one">%1$d trasferimento non riuscito</item>
+        <item quantity="other">%1$d trasferimenti non riusciti</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">Apri Trasferimenti per vedere il motivo</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">Altro %1$d non mostrato</item>
         <item quantity="other">Altri %1$d non mostrati</item>

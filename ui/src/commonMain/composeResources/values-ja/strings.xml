@@ -51,6 +51,14 @@
     <plurals name="home_queued_files">
         <item quantity="other">%1$d 個のファイルが待機中</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="other">%1$d 件の転送を実行中</item>
+    </plurals>
+    <string name="home_transfers_done">%1$s 完了 · %2$s / %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="other">%1$d 件の転送に失敗しました</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">「転送」を開いて理由を確認</string>
     <plurals name="transfers_more_queued">
         <item quantity="other">ほか %1$d 件</item>
     </plurals>

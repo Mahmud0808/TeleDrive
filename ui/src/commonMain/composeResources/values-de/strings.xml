@@ -64,6 +64,16 @@
         <item quantity="one">%1$d Datei in der Warteschlange</item>
         <item quantity="other">%1$d Dateien in der Warteschlange</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="one">%1$d Übertragung läuft</item>
+        <item quantity="other">%1$d Übertragungen laufen</item>
+    </plurals>
+    <string name="home_transfers_done">%1$s erledigt · %2$s von %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="one">%1$d Übertragung fehlgeschlagen</item>
+        <item quantity="other">%1$d Übertragungen fehlgeschlagen</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">Öffne Übertragungen, um den Grund zu sehen</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d weitere nicht angezeigt</item>
         <item quantity="other">%1$d weitere nicht angezeigt</item>

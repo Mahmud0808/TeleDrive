@@ -51,6 +51,14 @@
     <plurals name="home_queued_files">
         <item quantity="other">%1$d 个文件已排队</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="other">%1$d 个传输进行中</item>
+    </plurals>
+    <string name="home_transfers_done">已完成 %1$s · %2$s / %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="other">%1$d 个传输失败</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">打开“传输”查看原因</string>
     <plurals name="transfers_more_queued">
         <item quantity="other">还有 %1$d 项未显示</item>
     </plurals>

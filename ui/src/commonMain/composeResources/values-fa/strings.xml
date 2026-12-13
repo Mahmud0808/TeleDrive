@@ -64,6 +64,16 @@
         <item quantity="one">%1$d فایل در صف</item>
         <item quantity="other">%1$d فایل در صف</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="one">%1$d انتقال در جریان است</item>
+        <item quantity="other">%1$d انتقال در جریان است</item>
+    </plurals>
+    <string name="home_transfers_done">%1$s انجام شد · %2$s از %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="one">%1$d انتقال ناموفق بود</item>
+        <item quantity="other">%1$d انتقال ناموفق بود</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">برای دیدن علت، انتقال‌ها را باز کنید</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d مورد دیگر نشان داده نشده</item>
         <item quantity="other">%1$d مورد دیگر نشان داده نشده</item>

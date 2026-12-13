@@ -90,6 +90,20 @@
         <item quantity="many">%1$d plików w kolejce</item>
         <item quantity="other">%1$d pliku w kolejce</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="one">%1$d transfer w toku</item>
+        <item quantity="few">%1$d transfery w toku</item>
+        <item quantity="many">%1$d transferów w toku</item>
+        <item quantity="other">%1$d transferu w toku</item>
+    </plurals>
+    <string name="home_transfers_done">Ukończono %1$s · %2$s z %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="one">%1$d transfer nie powiódł się</item>
+        <item quantity="few">%1$d transfery nie powiodły się</item>
+        <item quantity="many">%1$d transferów nie powiodło się</item>
+        <item quantity="other">%1$d transferu nie powiodło się</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">Otwórz Transfery, aby zobaczyć przyczynę</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">Nie pokazano jeszcze %1$d</item>
         <item quantity="few">Nie pokazano jeszcze %1$d</item>

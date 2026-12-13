@@ -51,6 +51,14 @@
     <plurals name="home_queued_files">
         <item quantity="other">%1$d tệp đang chờ</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="other">%1$d lượt truyền đang chạy</item>
+    </plurals>
+    <string name="home_transfers_done">Đã xong %1$s · %2$s / %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="other">%1$d lượt truyền bị lỗi</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">Mở Truyền tải để xem lý do</string>
     <plurals name="transfers_more_queued">
         <item quantity="other">Còn %1$d mục không hiển thị</item>
     </plurals>

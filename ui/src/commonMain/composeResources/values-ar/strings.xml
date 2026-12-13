@@ -116,6 +116,24 @@
         <item quantity="many">%1$d ملفًا في قائمة الانتظار</item>
         <item quantity="other">%1$d ملف في قائمة الانتظار</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="zero">لا توجد عمليات نقل جارية</item>
+        <item quantity="one">عملية نقل واحدة جارية</item>
+        <item quantity="two">عمليتا نقل جاريتان</item>
+        <item quantity="few">%1$d عمليات نقل جارية</item>
+        <item quantity="many">%1$d عملية نقل جارية</item>
+        <item quantity="other">%1$d عملية نقل جارية</item>
+    </plurals>
+    <string name="home_transfers_done">اكتمل %1$s · %2$s من %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="zero">لم تفشل أي عملية نقل</item>
+        <item quantity="one">فشلت عملية نقل واحدة</item>
+        <item quantity="two">فشلت عمليتا نقل</item>
+        <item quantity="few">فشلت %1$d عمليات نقل</item>
+        <item quantity="many">فشلت %1$d عملية نقل</item>
+        <item quantity="other">فشلت %1$d عملية نقل</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">افتح عمليات النقل لمعرفة السبب</string>
     <plurals name="transfers_more_queued">
         <item quantity="zero">%1$d آخر غير معروض</item>
         <item quantity="one">%1$d آخر غير معروض</item>

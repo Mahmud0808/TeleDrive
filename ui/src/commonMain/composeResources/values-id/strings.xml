@@ -62,6 +62,16 @@
         <item quantity="one">%1$d file dalam antrean</item>
         <item quantity="other">%1$d file dalam antrean</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="one">%1$d transfer sedang berjalan</item>
+        <item quantity="other">%1$d transfer sedang berjalan</item>
+    </plurals>
+    <string name="home_transfers_done">%1$s selesai · %2$s dari %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="one">%1$d transfer gagal</item>
+        <item quantity="other">%1$d transfer gagal</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">Buka Transfer untuk melihat penyebabnya</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d lagi disembunyikan</item>
         <item quantity="other">%1$d lagi disembunyikan</item>

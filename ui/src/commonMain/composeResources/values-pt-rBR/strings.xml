@@ -64,6 +64,16 @@
         <item quantity="one">%1$d arquivo na fila</item>
         <item quantity="other">%1$d arquivos na fila</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="one">%1$d transferência em andamento</item>
+        <item quantity="other">%1$d transferências em andamento</item>
+    </plurals>
+    <string name="home_transfers_done">%1$s concluído · %2$s de %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="one">%1$d transferência falhou</item>
+        <item quantity="other">%1$d transferências falharam</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">Abra Transferências para ver o motivo</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">mais %1$d não exibido</item>
         <item quantity="other">mais %1$d não exibidos</item>

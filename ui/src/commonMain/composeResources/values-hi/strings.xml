@@ -64,6 +64,16 @@
         <item quantity="one">%1$d फ़ाइल कतार में</item>
         <item quantity="other">%1$d फ़ाइलें कतार में</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="one">%1$d ट्रांसफ़र जारी है</item>
+        <item quantity="other">%1$d ट्रांसफ़र जारी हैं</item>
+    </plurals>
+    <string name="home_transfers_done">%1$s पूरा · %3$s में से %2$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="one">%1$d ट्रांसफ़र विफल रहा</item>
+        <item quantity="other">%1$d ट्रांसफ़र विफल रहे</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">वजह देखने के लिए ट्रांसफ़र खोलें</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d और नहीं दिखाई गई</item>
         <item quantity="other">%1$d और नहीं दिखाई गईं</item>

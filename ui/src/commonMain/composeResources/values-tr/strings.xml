@@ -64,6 +64,16 @@
         <item quantity="one">%1$d dosya sırada</item>
         <item quantity="other">%1$d dosya sırada</item>
     </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="one">%1$d aktarım sürüyor</item>
+        <item quantity="other">%1$d aktarım sürüyor</item>
+    </plurals>
+    <string name="home_transfers_done">%1$s tamamlandı · %2$s / %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="one">%1$d aktarım başarısız oldu</item>
+        <item quantity="other">%1$d aktarım başarısız oldu</item>
+    </plurals>
+    <string name="home_transfers_failed_hint">Nedenini görmek için Aktarımlar'ı açın</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d tane daha gösterilmiyor</item>
         <item quantity="other">%1$d tane daha gösterilmiyor</item>
