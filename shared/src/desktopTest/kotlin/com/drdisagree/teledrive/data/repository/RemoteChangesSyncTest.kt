@@ -52,6 +52,17 @@ class RemoteChangesSyncTest {
     }
 
     @Test
+    fun `synced files are dated by their upload, not the sync`() = runBlocking {
+        telegram.documents = listOf(document(20, harness.caption(manifest("f1", "a.jpg"))))
+        harness.newSync().syncOnStart()
+        assertEquals(100_000L, database.fileDao().byId("f1")!!.addedAt)
+
+        database.fileDao().upsert(database.fileDao().byId("f1")!!.copy(addedAt = 9_000_000))
+        harness.newSync().fullResync()
+        assertEquals(100_000L, database.fileDao().byId("f1")!!.addedAt)
+    }
+
+    @Test
     fun `catch up is throttled and skipped while another sync runs`() = runBlocking {
         telegram.documents = listOf(document(20, harness.caption(manifest("f1", "a.jpg"))))
         val sync = harness.newSync()

@@ -123,7 +123,7 @@ interface FileDao {
            WHERE trashedAt IS NULL AND chatId IS :chatId AND isHidden = 0 AND isArchived = 0
              AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM hidden_folders))
              AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM archived_folders))
-           ORDER BY addedAt DESC LIMIT :limit"""
+           ORDER BY addedAt DESC, id ASC LIMIT :limit"""
     )
     fun observeRecent(limit: Int, chatId: Long?): Flow<List<FileEntity>>
 

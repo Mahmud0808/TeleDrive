@@ -534,6 +534,7 @@ class SyncRepositoryImpl(
         }
 
         val now = System.currentTimeMillis()
+        val sentAt = (document.dateSeconds * 1000L).takeIf { it > 0 }
         val trashedAt = when {
             local != null && choice.keepsLocal { it.trashedAt } -> local.trashedAt
             manifest != null && choice.remoteChanged { it.trashedAt } ->
@@ -580,7 +581,7 @@ class SyncRepositoryImpl(
                 local?.modifiedAt ?: Long.MIN_VALUE,
                 manifest?.modifiedAt ?: existing?.modifiedAt ?: (document.dateSeconds * 1000L)
             ),
-            addedAt = existing?.addedAt ?: now,
+            addedAt = listOfNotNull(existing?.addedAt, sentAt).minOrNull() ?: now,
             partCount = damagedSplitCount ?: manifest?.partCount ?: existing?.partCount ?: 0,
             iconFileId = manifest?.iconFileId ?: existing?.iconFileId,
             manifestExtra = if (manifest != null) {
