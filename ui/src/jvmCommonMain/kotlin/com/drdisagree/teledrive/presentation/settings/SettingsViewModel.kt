@@ -51,6 +51,7 @@ import com.drdisagree.teledrive.resources.settings_free_up_space_started
 import com.drdisagree.teledrive.resources.settings_nothing_to_remove
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -297,11 +298,13 @@ class SettingsViewModel(
 
     private val _keyHint = MutableStateFlow<KeyHint>(KeyHint.Unknown)
     val keyHint: StateFlow<KeyHint> = _keyHint.asStateFlow()
+    private var keyHintJob: Job? = null
 
     fun loadKeyHint() {
         val chatId = currentDrive.value?.chatId ?: return
+        keyHintJob?.cancel()
         _keyHint.value = KeyHint.Loading
-        viewModelScope.launch {
+        keyHintJob = viewModelScope.launch {
             _keyHint.value = when (val result = keyBackupRepository.backupHint(chatId)) {
                 is AppResult.Success -> KeyHint.Loaded(result.value)
                 is AppResult.Failure -> {
