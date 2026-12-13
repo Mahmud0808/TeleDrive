@@ -13,29 +13,35 @@ import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.repository.FileRepository
+import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
 import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class CollectionViewModel(
     savedStateHandle: SavedStateHandle,
     private val fileRepository: FileRepository,
     private val trashRepository: TrashRepository,
     private val transferRepository: TransferRepository,
-    private val makeAvailableOffline: MakeAvailableOfflineUseCase
+    private val makeAvailableOffline: MakeAvailableOfflineUseCase,
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
 
     val type: CollectionType = runCatching {
@@ -71,17 +77,48 @@ class CollectionViewModel(
         sortDirection = SortDirection.DESCENDING
     )
 
-    val previewSequence = PreviewSequence(
-        favoritesOnly = type == CollectionType.FAVORITES,
-        availableOfflineOnly = type == CollectionType.AVAILABLE_OFFLINE,
-        hiddenOnly = type == CollectionType.HIDDEN,
-        archivedOnly = type == CollectionType.ARCHIVED,
-        sortField = FileSortField.DATE_ADDED,
-        sortDirection = SortDirection.DESCENDING
-    )
+    val sort: StateFlow<Pair<FileSortField, SortDirection>> = settingsRepository.preferences
+        .map { it.collectionSortField to it.collectionSortDirection }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, spec.sortField to spec.sortDirection)
 
-    val files: Flow<PagingData<DriveFile>> = fileRepository.pagedFiles(spec)
+    val previewSequence: StateFlow<PreviewSequence> = sort
+        .map { (field, direction) ->
+            PreviewSequence(
+                favoritesOnly = type == CollectionType.FAVORITES,
+                availableOfflineOnly = type == CollectionType.AVAILABLE_OFFLINE,
+                hiddenOnly = type == CollectionType.HIDDEN,
+                archivedOnly = type == CollectionType.ARCHIVED,
+                sortField = field,
+                sortDirection = direction
+            )
+        }
+        .stateIn(
+            viewModelScope,
+            SharingStarted.Eagerly,
+            PreviewSequence(
+                favoritesOnly = type == CollectionType.FAVORITES,
+                availableOfflineOnly = type == CollectionType.AVAILABLE_OFFLINE,
+                hiddenOnly = type == CollectionType.HIDDEN,
+                archivedOnly = type == CollectionType.ARCHIVED,
+                sortField = spec.sortField,
+                sortDirection = spec.sortDirection
+            )
+        )
+
+    val files: Flow<PagingData<DriveFile>> = sort
+        .flatMapLatest { (field, direction) ->
+            fileRepository.pagedFiles(spec.copy(sortField = field, sortDirection = direction))
+        }
         .cachedIn(viewModelScope)
+
+    fun setSort(field: FileSortField, direction: SortDirection) {
+        viewModelScope.launch {
+            settingsRepository.update {
+                it.copy(collectionSortField = field, collectionSortDirection = direction)
+            }
+        }
+    }
 
     /** Files on their way down, keyed by id; a null progress means not started yet. */
     val downloads: StateFlow<Map<String, Float?>> =
