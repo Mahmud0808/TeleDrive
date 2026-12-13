@@ -141,6 +141,18 @@ class CrossDriveFolderTest {
         publishScheduler = harness.scheduler
     )
 
+    @Test
+    fun `emptying trash of the last folder still publishes its deletion`() = runBlocking {
+        folders.upsert(folder("only", "Backup", TEST_CHAT).copy(trashedAt = 2_000))
+        assertEquals(0, folders.pendingPublishCount())
+
+        trash().emptyTrash()
+
+        assertNull(folders.byId("only"))
+        assertEquals(1, folders.pendingPublishCount())
+        assertEquals(listOf("only"), database.folderTombstoneDao().pendingIds())
+    }
+
     private fun trash() = TrashRepositoryImpl(
         storagePaths = harness.storagePaths,
         fileDao = files,

@@ -7,6 +7,14 @@ import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.domain.model.FileCategory
 
+val MIGRATION_28_29 = object : Migration(28, 29) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            "ALTER TABLE `folder_tombstones` ADD COLUMN `pendingPublish` INTEGER NOT NULL DEFAULT 0"
+        )
+    }
+}
+
 val MIGRATION_27_28 = object : Migration(27, 28) {
     override fun migrate(connection: SQLiteConnection) {
         connection.execSQL("ALTER TABLE `files` ADD COLUMN `nameKey` TEXT NOT NULL DEFAULT ''")

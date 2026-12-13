@@ -23,7 +23,10 @@ interface FolderDao {
     @Query("UPDATE folders SET pendingPublish = 0")
     suspend fun clearPendingPublish()
 
-    @Query("SELECT COUNT(*) FROM folders WHERE pendingPublish = 1")
+    @Query(
+        """SELECT (SELECT COUNT(*) FROM folders WHERE pendingPublish = 1) +
+                  (SELECT COUNT(*) FROM folder_tombstones WHERE pendingPublish = 1)"""
+    )
     suspend fun pendingPublishCount(): Int
 
     @Query("UPDATE folders SET parentId = :to, changedAt = :changedAt WHERE parentId = :from")
@@ -35,7 +38,10 @@ interface FolderDao {
     )
     suspend fun retargetTrashedChildren(from: String, to: String, changedAt: Long)
 
-    @Query("SELECT COUNT(*) FROM folders WHERE pendingPublish = 1")
+    @Query(
+        """SELECT (SELECT COUNT(*) FROM folders WHERE pendingPublish = 1) +
+                  (SELECT COUNT(*) FROM folder_tombstones WHERE pendingPublish = 1)"""
+    )
     fun observePendingPublishCount(): Flow<Int>
 
     @Query("SELECT * FROM folders WHERE id = :id")

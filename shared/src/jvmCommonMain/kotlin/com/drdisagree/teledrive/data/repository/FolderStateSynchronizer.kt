@@ -218,8 +218,11 @@ class FolderStateSynchronizer(
         tombstoneDao.inChat(chatId).map { it.id }.filterNot { it in keep }
             .chunked(SQL_BATCH)
             .forEach { tombstoneDao.delete(chatId, it) }
+        val pending = tombstoneDao.pendingIds().toSet()
         tombstoneDao.upsert(
-            state.deleted.map { FolderTombstoneEntity(it.id, chatId, it.deletedAt, it.mergedInto) }
+            state.deleted.map {
+                FolderTombstoneEntity(it.id, chatId, it.deletedAt, it.mergedInto, pendingPublish = it.id in pending)
+            }
         )
         changed += folderMerger.mergeDuplicates(chatId)
         val all = folderDao.allFolders(chatId)

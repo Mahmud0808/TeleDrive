@@ -83,7 +83,10 @@ class PublishOutboxDrainer(
                 .isSuccess
             if (!pushed) return false
             database.inImmediateTransaction {
-                if (folderSnapshot() == before) folderDao.clearPendingPublish()
+                if (folderSnapshot() == before) {
+                    folderDao.clearPendingPublish()
+                    tombstoneDao.clearPendingPublish()
+                }
             }
         }
         return folderDao.pendingPublishCount() == 0
@@ -123,7 +126,7 @@ class PublishOutboxDrainer(
 
     private suspend fun folderSnapshot() = Pair(
         folderDao.allFoldersAnyOwner().map { it.copy(pendingPublish = false) }.sortedBy { it.id },
-        tombstoneDao.all().sortedBy { it.id }
+        tombstoneDao.all().map { it.copy(pendingPublish = false) }.sortedBy { it.id }
     )
 
     /**

@@ -71,7 +71,7 @@ class FolderOwnershipRepair(
             while (cursor != null && guard++ < MAX_DEPTH) {
                 val folder = folderDao.byId(cursor) ?: break
                 if (folderDao.childCount(folder.id) > 0 || fileDao.countInFolder(folder.id) > 0) break
-                tombstoneDao.upsert(listOf(FolderTombstoneEntity(folder.id, folder.chatId, deletedAt)))
+                tombstoneDao.upsert(listOf(FolderTombstoneEntity(folder.id, folder.chatId, deletedAt, pendingPublish = true)))
                 folderDao.delete(folder.id)
                 removed++
                 cursor = folder.parentId ?: folder.preTrashParentId

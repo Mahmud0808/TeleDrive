@@ -54,7 +54,7 @@ class FolderMerger(
                     folderDao.reparentChildren(loser.id, survivor.id, now)
                     folderDao.retargetTrashedChildren(loser.id, survivor.id, now)
                     tombstoneDao.upsert(
-                        listOf(FolderTombstoneEntity(loser.id, chatId, now, mergedInto = survivor.id))
+                        listOf(FolderTombstoneEntity(loser.id, chatId, now, mergedInto = survivor.id, pendingPublish = true))
                     )
                     folderDao.delete(loser.id)
                     mergedFolders.record(loser.id, survivor.id)
