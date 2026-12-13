@@ -222,8 +222,8 @@ class FileRepositoryImpl(
         }
 
     /**
-     * Folders carry no size, type or backup state, so those fields fall back to
-     * the name while still honouring the chosen direction.
+     * Folders carry no size, type or backup state. Size sorts them by item count,
+     * and type or backup status keep them in name order.
      */
     private fun List<DriveFolder>.sortedBy(
         field: FileSortField,
@@ -231,10 +231,11 @@ class FileRepositoryImpl(
     ): List<DriveFolder> {
         val byName = compareBy<DriveFolder> { NameSortKey.of(it.name) }.thenBy { it.id }
         val primary: Comparator<DriveFolder> = when (field) {
+            FileSortField.NAME -> byName
             FileSortField.DATE_MODIFIED -> compareBy { it.modifiedAt }
-            FileSortField.DATE_ADDED -> compareBy { it.createdAt }
+            FileSortField.DATE_TAKEN, FileSortField.DATE_ADDED -> compareBy { it.createdAt }
             FileSortField.SIZE -> compareBy { it.fileCount + it.folderCount }
-            else -> byName
+            FileSortField.TYPE, FileSortField.BACKUP_STATUS -> return sortedWith(byName)
         }
         val directed = if (direction == SortDirection.ASCENDING) primary else primary.reversed()
         return sortedWith(directed.then(byName))
