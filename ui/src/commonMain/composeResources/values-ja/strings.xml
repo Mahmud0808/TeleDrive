@@ -938,6 +938,7 @@
     <string name="about_donate">コーヒーをおごる</string>
     <string name="about_donate_summary">アプリの開発を支援する</string>
     <string name="about_no_update">最新バージョンです</string>
+    <string name="about_update_check_failed">アップデートを確認できませんでした</string>
     <string name="about_section_project">プロジェクト</string>
     <string name="about_section_updates">アップデート</string>
     <string name="about_source_code">ソースコード</string>

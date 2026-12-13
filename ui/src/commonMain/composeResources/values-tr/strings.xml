@@ -956,6 +956,7 @@
     <string name="about_donate">Bana bir kahve ısmarla</string>
     <string name="about_donate_summary">Uygulamanın arkasındaki emeği destekleyin</string>
     <string name="about_no_update">En son sürümü kullanıyorsunuz</string>
+    <string name="about_update_check_failed">Güncellemeler denetlenemedi</string>
     <string name="about_section_project">Proje</string>
     <string name="about_section_updates">Güncellemeler</string>
     <string name="about_source_code">Kaynak kodu</string>

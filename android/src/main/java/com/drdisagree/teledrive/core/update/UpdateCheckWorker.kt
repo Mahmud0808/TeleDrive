@@ -24,7 +24,7 @@ class UpdateCheckWorker(
         val prefs = settingsRepository.preferences.first()
         if (!prefs.onboardingComplete || !prefs.updateCheckEnabled) return Result.success()
 
-        val release = updateChecker.newerRelease()
+        val release = updateChecker.newerRelease().getOrElse { return Result.success() }
         settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }
         if (release == null) return Result.success()
         if (release.version == prefs.notifiedUpdateVersion) return Result.success()

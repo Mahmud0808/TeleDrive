@@ -186,8 +186,8 @@ class AppViewModel(
             val elapsed = System.currentTimeMillis() - prefs.lastUpdateCheckAt
             if (!force && elapsed < UPDATE_CHECK_INTERVAL_MS) return@launch
 
+            val release = updateChecker.newerRelease().getOrElse { return@launch }
             settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }
-            val release = updateChecker.newerRelease()
             if (!force && release?.version == prefs.skippedUpdateVersion) return@launch
             _pendingUpdate.value = release
         }

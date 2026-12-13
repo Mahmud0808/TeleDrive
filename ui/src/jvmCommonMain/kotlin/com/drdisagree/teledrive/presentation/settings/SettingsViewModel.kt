@@ -35,6 +35,7 @@ import com.drdisagree.teledrive.presentation.common.toUiText
 import com.drdisagree.teledrive.presentation.files.ShareRequest
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.about_no_update
+import com.drdisagree.teledrive.resources.about_update_check_failed
 import com.drdisagree.teledrive.resources.files_removed_local_copies
 import com.drdisagree.teledrive.resources.message_backing_up_new_folder
 import com.drdisagree.teledrive.resources.message_cache_cleared
@@ -397,7 +398,11 @@ class SettingsViewModel(
         if (_updateState.value is UpdateState.Checking) return
         viewModelScope.launch {
             _updateState.value = UpdateState.Checking
-            val release = updateChecker.newerRelease()
+            val release = updateChecker.newerRelease().getOrElse {
+                _messages.tryEmit(UiText.Resource(Res.string.about_update_check_failed))
+                _updateState.value = UpdateState.Idle
+                return@launch
+            }
             settingsRepository.update { it.copy(notifiedUpdateVersion = release?.version ?: "") }
             settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }
             _updateState.value = if (release == null) {

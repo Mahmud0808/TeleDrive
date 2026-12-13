@@ -70,8 +70,10 @@ class DesktopMaintenanceScheduler(
         val elapsed = System.currentTimeMillis() - prefs.lastUpdateCheckAt
         if (elapsed < UPDATE_INTERVAL_HOURS.hours.inWholeMilliseconds) return
 
+        val result = updateChecker.newerRelease()
+        if (result.isFailure) return
         settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }
-        val release = updateChecker.newerRelease() ?: return
+        val release = result.getOrNull() ?: return
         if (release.version == prefs.notifiedUpdateVersion) return
         if (release.version == prefs.skippedUpdateVersion) return
         settingsRepository.update { it.copy(notifiedUpdateVersion = release.version) }

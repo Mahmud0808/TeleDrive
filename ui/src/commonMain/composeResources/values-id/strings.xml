@@ -960,6 +960,7 @@
     <string name="about_donate">Traktir saya Kopi</string>
     <string name="about_donate_summary">Dukung pengembangan aplikasi ini</string>
     <string name="about_no_update">Aplikasi Anda sudah dalam versi terbaru</string>
+    <string name="about_update_check_failed">Tidak dapat memeriksa pembaruan</string>
     <string name="about_section_project">Proyek</string>
     <string name="about_section_updates">Pembaruan</string>
     <string name="about_source_code">Kode Sumber (Source Code)</string>

@@ -956,6 +956,7 @@
     <string name="about_donate">Buy me a coffee</string>
     <string name="about_donate_summary">Support the work behind the app</string>
     <string name="about_no_update">You are on the latest version</string>
+    <string name="about_update_check_failed">Couldn't check for updates</string>
     <string name="about_section_project">Project</string>
     <string name="about_section_updates">Updates</string>
     <string name="about_source_code">Source code</string>

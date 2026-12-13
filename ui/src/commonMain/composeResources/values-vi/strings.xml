@@ -938,6 +938,7 @@
     <string name="about_donate">Mời tôi một ly cà phê</string>
     <string name="about_donate_summary">Ủng hộ công sức phát triển ứng dụng</string>
     <string name="about_no_update">Bạn đang dùng phiên bản mới nhất</string>
+    <string name="about_update_check_failed">Không thể kiểm tra bản cập nhật</string>
     <string name="about_section_project">Dự án</string>
     <string name="about_section_updates">Cập nhật</string>
     <string name="about_source_code">Mã nguồn</string>

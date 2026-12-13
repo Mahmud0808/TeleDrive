@@ -1028,6 +1028,7 @@
     <string name="about_donate">اشترِ لي قهوة</string>
     <string name="about_donate_summary">ادعم العمل وراء التطبيق</string>
     <string name="about_no_update">لديك أحدث إصدار</string>
+    <string name="about_update_check_failed">تعذّر التحقق من التحديثات</string>
     <string name="about_section_project">المشروع</string>
     <string name="about_section_updates">التحديثات</string>
     <string name="about_source_code">الكود المصدري</string>

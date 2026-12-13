@@ -938,6 +938,7 @@
     <string name="about_donate">커피 한 잔 후원하기</string>
     <string name="about_donate_summary">앱 개발을 후원하세요</string>
     <string name="about_no_update">최신 버전을 사용 중입니다</string>
+    <string name="about_update_check_failed">업데이트를 확인할 수 없습니다</string>
     <string name="about_section_project">프로젝트</string>
     <string name="about_section_updates">업데이트</string>
     <string name="about_source_code">소스 코드</string>

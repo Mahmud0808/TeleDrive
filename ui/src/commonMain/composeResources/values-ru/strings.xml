@@ -992,6 +992,7 @@
     <string name="about_donate">Угостить разработчика кофе</string>
     <string name="about_donate_summary">Поддержать разработку приложения</string>
     <string name="about_no_update">У вас установлена последняя версия</string>
+    <string name="about_update_check_failed">Не удалось проверить обновления</string>
     <string name="about_section_project">Проект</string>
     <string name="about_section_updates">Обновления</string>
     <string name="about_source_code">Исходный код</string>

@@ -992,6 +992,7 @@
     <string name="about_donate">Postaw mi kawę</string>
     <string name="about_donate_summary">Wesprzyj pracę nad aplikacją</string>
     <string name="about_no_update">Masz najnowszą wersję</string>
+    <string name="about_update_check_failed">Nie udało się sprawdzić aktualizacji</string>
     <string name="about_section_project">Projekt</string>
     <string name="about_section_updates">Aktualizacje</string>
     <string name="about_source_code">Kod źródłowy</string>

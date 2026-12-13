@@ -956,6 +956,7 @@
     <string name="about_donate">برایم یک قهوه بخرید</string>
     <string name="about_donate_summary">از کار پشت این برنامه حمایت کنید</string>
     <string name="about_no_update">آخرین نسخه را دارید</string>
+    <string name="about_update_check_failed">بررسی به‌روزرسانی ممکن نشد</string>
     <string name="about_section_project">پروژه</string>
     <string name="about_section_updates">به‌روزرسانی‌ها</string>
     <string name="about_source_code">کد منبع</string>

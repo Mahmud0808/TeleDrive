@@ -992,6 +992,7 @@
     <string name="about_donate">Пригостіть мене кавою</string>
     <string name="about_donate_summary">Підтримайте роботу над застосунком</string>
     <string name="about_no_update">У вас остання версія</string>
+    <string name="about_update_check_failed">Не вдалося перевірити оновлення</string>
     <string name="about_section_project">Проєкт</string>
     <string name="about_section_updates">Оновлення</string>
     <string name="about_source_code">Вихідний код</string>

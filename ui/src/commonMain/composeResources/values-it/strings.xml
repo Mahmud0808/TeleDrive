@@ -956,6 +956,7 @@
     <string name="about_donate">Offrimi un caffè</string>
     <string name="about_donate_summary">Sostieni il lavoro dietro l'app</string>
     <string name="about_no_update">Stai utilizzando l'ultima versione</string>
+    <string name="about_update_check_failed">Impossibile verificare gli aggiornamenti</string>
     <string name="about_section_project">Progetto</string>
     <string name="about_section_updates">Aggiornamenti</string>
     <string name="about_source_code">Codice sorgente</string>

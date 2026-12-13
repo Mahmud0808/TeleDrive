@@ -17,24 +17,24 @@ class UpdateChecker(
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    suspend fun newerRelease(): AppRelease? = withContext(Dispatchers.IO) {
-        val payload = runCatching { fetchLatest() }
-            .onFailure { SafeLog.w(TAG, "Update check failed", it) }
-            .getOrNull()
-            ?: return@withContext null
-
+    suspend fun newerRelease(): Result<AppRelease?> = withContext(Dispatchers.IO) {
         val release = runCatching {
-            json.decodeFromString(GitHubRelease.serializer(), payload)
-        }.getOrNull() ?: return@withContext null
+            json.decodeFromString(GitHubRelease.serializer(), fetchLatest())
+        }.getOrElse {
+            SafeLog.w(TAG, "Update check failed", it)
+            return@withContext Result.failure(it)
+        }
 
-        if (release.draft || release.preRelease) return@withContext null
+        if (release.draft || release.preRelease) return@withContext Result.success(null)
         val latest = release.tag.removePrefix("v").trim()
-        if (!isNewer(latest, currentVersion)) return@withContext null
+        if (!isNewer(latest, currentVersion)) return@withContext Result.success(null)
 
-        AppRelease(
-            version = latest,
-            notes = release.body.orEmpty().trim(),
-            pageUrl = release.pageUrl
+        Result.success(
+            AppRelease(
+                version = latest,
+                notes = release.body.orEmpty().trim(),
+                pageUrl = release.pageUrl
+            )
         )
     }
 
