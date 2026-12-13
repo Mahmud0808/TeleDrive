@@ -54,6 +54,7 @@ import com.drdisagree.teledrive.desktop.ui.FullscreenController
 import com.drdisagree.teledrive.desktop.ui.LocalFullscreenController
 import com.drdisagree.teledrive.desktop.ui.ProvideDesktopPlatformActions
 import com.drdisagree.teledrive.desktop.ui.drawable
+import com.drdisagree.teledrive.desktop.window.WindowsFullscreen
 import com.drdisagree.teledrive.desktop.window.WindowsTitleBar
 import com.drdisagree.teledrive.domain.model.AppTheme
 import com.drdisagree.teledrive.domain.model.BackupTrigger
@@ -67,6 +68,7 @@ import com.drdisagree.teledrive.presentation.TeleDriveApp
 import com.drdisagree.teledrive.presentation.theme.systemDarkTheme
 import com.drdisagree.teledrive.resources.Res as SharedRes
 import com.drdisagree.teledrive.resources.app_name
+import com.sun.jna.Platform
 import java.awt.Dimension
 import java.awt.Taskbar
 import javax.swing.JOptionPane
@@ -203,19 +205,6 @@ fun main(args: Array<String>) {
                 }
             )
         }
-        val fullscreenController = remember {
-            FullscreenController(
-                isFullscreen = { windowState.placement == WindowPlacement.Fullscreen },
-                toggle = {
-                    windowState.placement =
-                        if (windowState.placement == WindowPlacement.Fullscreen) {
-                            WindowPlacement.Floating
-                        } else {
-                            WindowPlacement.Fullscreen
-                        }
-                }
-            )
-        }
         Window(
             onCloseRequest = {
                 if (keepRunning == true) {
@@ -233,6 +222,27 @@ fun main(args: Array<String>) {
             state = windowState
         ) {
             window.minimumSize = Dimension(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)
+            val fullscreenController = remember(window) {
+                if (Platform.isWindows()) {
+                    val windowsFullscreen = WindowsFullscreen(window)
+                    FullscreenController(
+                        isFullscreen = { windowsFullscreen.isActive },
+                        toggle = windowsFullscreen::toggle
+                    )
+                } else {
+                    FullscreenController(
+                        isFullscreen = { windowState.placement == WindowPlacement.Fullscreen },
+                        toggle = {
+                            windowState.placement =
+                                if (windowState.placement == WindowPlacement.Fullscreen) {
+                                    WindowPlacement.Floating
+                                } else {
+                                    WindowPlacement.Fullscreen
+                                }
+                        }
+                    )
+                }
+            }
             LaunchedEffect(focusRequests) {
                 if (focusRequests > 0) window.toFront()
             }
