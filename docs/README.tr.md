@@ -273,7 +273,7 @@ TDLib ve tdlight.
 | Cihazda | TDLib veritabanı, Telegram kimlik bilgileri ve kayıtlı proxy kimlik bilgileri, platform tarafından sarmalanmış rastgele bir anahtarla şifrelenir (Android Keystore, Windows DPAPI veya Linux ve macOS'ta yerel bir dosya anahtarı). Küçük resimler varsayılan olarak AES-GCM ile şifrelenir. Room dizini (dosya adları, klasör yapısı, yerel yollar ve hash değerleri) düz metin SQLite'tır; Android uygulama sanal alanı veya masaüstü hesap izinlerinizle korunur, bu yüzden uygulama verilerini kopyalayan biri bu meta verileri okuyabilir. |
 | Telegram'da | Şifreleme açıkken kanal yalnızca şifreli baytlar, rastgele dosya adları, şifreli açıklamalar ve şifreli bir klasör ağacı içerir. |
 | Anahtar saklama | İçerik anahtarları rastgeledir, platform ana anahtarıyla sarmalanır ve sarmalanmamış halde cihazdan asla çıkmaz. |
-| Kurtarma | İçerik anahtarı, parolanızla şifrelenerek (PBKDF2, 310 bin yineleme) kanalınıza yedeklenir. Yeni bir cihazda geri yüklemek her şeyin kilidini açar. |
+| Kurtarma | İçerik anahtarı, parolanızla şifrelenerek (PBKDF2, 600 bin yineleme) kanalınıza yedeklenir. Yeni bir cihazda geri yüklemek her şeyin kilidini açar. |
 
 Anahtarınız olmadan kanalı okuyan biri yalnızca dosya sayısını, boyutlarını ve
 zaman damgalarını öğrenir. Parolanın sıfırlama yolu yoktur, amaç da budur; bu

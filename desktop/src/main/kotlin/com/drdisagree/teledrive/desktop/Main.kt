@@ -110,9 +110,10 @@ fun main(args: Array<String>) {
         settingsRepository.preferences.first().let { it.onboardingComplete && it.autoBackupEnabled }
     }
     val backgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    getKoin().get<DebugLogController>().start(backgroundScope, // Debug logging is opt-in via settings, like Android. TELEDRIVE_DEBUG=1
-        // keeps the old always-on behaviour for local troubleshooting.
-        alwaysVerbose = System.getenv("TELEDRIVE_DEBUG") == "1")
+    getKoin().get<DebugLogController>().start(
+        backgroundScope,
+        alwaysVerbose = System.getenv("TELEDRIVE_DEBUG") == "1"
+    )
     backgroundScope.launch {
         runCatching { getKoin().get<TransferRepository>().recoverOrphanedTransfers() }
         runCatching { getKoin().get<FileRepository>().sweepImportOrphans() }
