@@ -244,4 +244,3 @@ private val THUMB_WIDTH = 6.dp
 private val THUMB_WIDTH_ACTIVE = 10.dp
 private val THUMB_HEIGHT = 56.dp
 private val BUBBLE_GAP = 4.dp
-val FastScrollerGutter = 16.dp

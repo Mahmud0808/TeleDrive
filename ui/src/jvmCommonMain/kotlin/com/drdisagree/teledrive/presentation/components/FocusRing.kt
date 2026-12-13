@@ -1,21 +1,16 @@
 package com.drdisagree.teledrive.presentation.components
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.onFocusedBoundsChanged
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.focus.FocusDirection
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -23,19 +18,9 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
-
-val LocalFocusRing = staticCompositionLocalOf { false }
-
-val LocalAppHasFocus = staticCompositionLocalOf<State<Boolean>> { mutableStateOf(false) }
 
 @Composable
 fun FocusRingHost(
@@ -95,33 +80,3 @@ private val RING_WIDTH = 3.dp
 private val EDGE_WIDTH = 1.5.dp
 private val RING_GAP = 2.dp
 private val MAX_RADIUS = 20.dp
-
-@Composable
-fun Modifier.dpadExit(): Modifier {
-    if (!LocalFocusRing.current) return this
-    val focusManager = LocalFocusManager.current
-    return onPreviewKeyEvent { event ->
-        if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-        val direction = when (event.key) {
-            Key.DirectionUp -> FocusDirection.Up
-            Key.DirectionDown -> FocusDirection.Down
-            else -> return@onPreviewKeyEvent false
-        }
-        focusManager.moveFocus(direction)
-    }
-}
-
-@Composable
-fun Modifier.enterFromSideOnly(): Modifier {
-    if (!LocalFocusRing.current) return this
-    val appHasFocus = LocalAppHasFocus.current
-    return focusProperties {
-        onEnter = {
-            val vertical = requestedFocusDirection == FocusDirection.Up ||
-                    requestedFocusDirection == FocusDirection.Down
-            if (vertical && appHasFocus.value) {
-                cancelFocusChange()
-            }
-        }
-    }.focusGroup()
-}

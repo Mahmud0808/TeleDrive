@@ -1,6 +1,5 @@
 package com.drdisagree.teledrive.presentation.platform
 
-import android.content.pm.PackageManager
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.ripple.RippleAlpha
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -12,7 +11,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.platform.LocalContext
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.LocalAppHasFocus
 import com.drdisagree.teledrive.presentation.components.LocalFocusRing
@@ -37,14 +35,6 @@ fun ProvideTvFocus(content: @Composable () -> Unit) {
         ) {
             content()
         }
-    }
-}
-
-@Composable
-fun rememberIsTv(): Boolean {
-    val context = LocalContext.current
-    return remember(context) {
-        context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
     }
 }
 

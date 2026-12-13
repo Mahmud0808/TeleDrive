@@ -9,25 +9,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeDown
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.BrightnessHigh
-import androidx.compose.material.icons.filled.BrightnessLow
-import androidx.compose.material.icons.filled.BrightnessMedium
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,16 +21,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
+import com.drdisagree.teledrive.presentation.preview.player.AdjustmentHud
 import com.drdisagree.teledrive.resources.Res
-import com.drdisagree.teledrive.resources.player_brightness
 import com.drdisagree.teledrive.resources.player_toggle_controls
-import com.drdisagree.teledrive.resources.player_volume
 import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
@@ -151,55 +131,6 @@ fun PlayerGestureArea(
     }
 }
 
-@Composable
-private fun AdjustmentHud(adjustment: AdjustmentLevel) {
-    val brightnessLabel = stringResource(Res.string.player_brightness)
-    val volumeLabel = stringResource(Res.string.player_volume)
-    val label = when (adjustment.kind) {
-        Adjustment.BRIGHTNESS -> brightnessLabel
-        Adjustment.VOLUME -> volumeLabel
-    }
-    val icon = when (adjustment.kind) {
-        Adjustment.BRIGHTNESS -> when {
-            adjustment.level <= MIN_BRIGHTNESS -> Icons.Filled.BrightnessLow
-            adjustment.level <= HALF -> Icons.Filled.BrightnessMedium
-            else -> Icons.Filled.BrightnessHigh
-        }
-
-        Adjustment.VOLUME -> when {
-            adjustment.level <= 0f -> Icons.AutoMirrored.Filled.VolumeOff
-            adjustment.level <= HALF -> Icons.AutoMirrored.Filled.VolumeDown
-            else -> Icons.AutoMirrored.Filled.VolumeUp
-        }
-    }
-
-    Surface(
-        shape = MaterialTheme.shapes.extraLarge,
-        color = Color.Black.copy(alpha = HUD_ALPHA),
-        contentColor = Color.White
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                modifier = Modifier.size(24.dp)
-            )
-            LinearProgressIndicator(
-                progress = { adjustment.level },
-                modifier = Modifier.width(HUD_BAR_WIDTH)
-            )
-            Text(
-                text = "${(adjustment.level * 100).roundToInt()}%",
-                style = MaterialTheme.typography.labelLarge
-            )
-        }
-    }
-}
-
 private fun currentVolume(audioManager: AudioManager?, maxVolume: Int): Float {
     val current = audioManager?.getStreamVolume(AudioManager.STREAM_MUSIC) ?: 0
     return (current.toFloat() / maxVolume).coerceIn(0f, 1f)
@@ -221,10 +152,6 @@ private fun applyBrightness(activity: Activity?, value: Float) {
 }
 
 private const val DRAG_RANGE = 0.7f
-private const val MIN_BRIGHTNESS = 0.01f
 private const val DEFAULT_BRIGHTNESS = 0.5f
 private const val MAX_SYSTEM_BRIGHTNESS = 255f
-private const val HALF = 0.5f
-private const val HUD_ALPHA = 0.85f
 private const val HUD_TIMEOUT_MS = 900L
-private val HUD_BAR_WIDTH = 120.dp

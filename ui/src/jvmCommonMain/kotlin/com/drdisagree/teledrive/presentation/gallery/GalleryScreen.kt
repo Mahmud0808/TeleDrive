@@ -5,14 +5,12 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -20,9 +18,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.itemsIndexed
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.DriveFileMove
@@ -45,24 +40,13 @@ import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Photo
-import androidx.compose.material.icons.outlined.PhotoLibrary
-import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.ToggleButtonColors
-import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -73,28 +57,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
 import androidx.paging.compose.itemKey
-import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.MediaAlbum
 import com.drdisagree.teledrive.domain.model.ViewMode
 import com.drdisagree.teledrive.presentation.common.AppBackHandler
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
-import com.drdisagree.teledrive.presentation.common.DayBucket
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.common.isInitialLoad
@@ -107,8 +84,8 @@ import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FastScroller
 import com.drdisagree.teledrive.presentation.components.FastScrollerGutter
 import com.drdisagree.teledrive.presentation.components.FileGridItem
-import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
+import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderInfoSheet
 import com.drdisagree.teledrive.presentation.components.GALLERY_SORT_FIELDS
 import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
@@ -119,20 +96,14 @@ import com.drdisagree.teledrive.presentation.components.RefreshAction
 import com.drdisagree.teledrive.presentation.components.RefreshableContent
 import com.drdisagree.teledrive.presentation.components.RenameDialog
 import com.drdisagree.teledrive.presentation.components.SortMenu
-import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
-import com.drdisagree.teledrive.presentation.components.glass.GlassBackdrop
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
-import com.drdisagree.teledrive.presentation.components.glass.GlassStyles
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
-import com.drdisagree.teledrive.presentation.components.glass.LocalGlassBackdrop
-import com.drdisagree.teledrive.presentation.components.glass.liquidGlass
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
 import com.drdisagree.teledrive.presentation.components.pinchZoom
 import com.drdisagree.teledrive.presentation.components.pointerBackground
-import com.drdisagree.teledrive.presentation.components.pointerSelection
 import com.drdisagree.teledrive.presentation.components.rememberDragSelect
 import com.drdisagree.teledrive.presentation.components.rememberKeyboardCollection
 import com.drdisagree.teledrive.presentation.components.rememberPointerItems
@@ -142,6 +113,9 @@ import com.drdisagree.teledrive.presentation.components.skeleton.GridItemSkeleto
 import com.drdisagree.teledrive.presentation.components.skeleton.ListItemSkeleton
 import com.drdisagree.teledrive.presentation.components.skeleton.rememberShimmerBrush
 import com.drdisagree.teledrive.presentation.files.FolderPickerHost
+import com.drdisagree.teledrive.presentation.gallery.components.AlbumGrid
+import com.drdisagree.teledrive.presentation.gallery.components.DayHeaderRow
+import com.drdisagree.teledrive.presentation.gallery.components.GalleryTabSelector
 import com.drdisagree.teledrive.presentation.navigation.LocalBottomBarInset
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
@@ -164,17 +138,12 @@ import com.drdisagree.teledrive.resources.common_select_all
 import com.drdisagree.teledrive.resources.common_selection_count
 import com.drdisagree.teledrive.resources.common_storage_actions
 import com.drdisagree.teledrive.resources.common_upload
-import com.drdisagree.teledrive.resources.date_days_ago
-import com.drdisagree.teledrive.resources.date_today
-import com.drdisagree.teledrive.resources.date_yesterday
 import com.drdisagree.teledrive.resources.files_archive
 import com.drdisagree.teledrive.resources.files_hide
 import com.drdisagree.teledrive.resources.files_move_here
 import com.drdisagree.teledrive.resources.files_move_to
 import com.drdisagree.teledrive.resources.files_rename_folder
 import com.drdisagree.teledrive.resources.files_sort
-import com.drdisagree.teledrive.resources.gallery_albums_appear_organise_media
-import com.drdisagree.teledrive.resources.gallery_no_albums
 import com.drdisagree.teledrive.resources.gallery_no_media
 import com.drdisagree.teledrive.resources.gallery_photos_videos_appear_here
 import com.drdisagree.teledrive.resources.gallery_title
@@ -184,233 +153,6 @@ import com.drdisagree.teledrive.resources.preview_remove_favorites
 import com.drdisagree.teledrive.resources.search_open_folder
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-
-@Composable
-private fun DayHeaderRow(dayStartMillis: Long, modifier: Modifier = Modifier) {
-    Text(
-        text = when (val bucket = Formatters.dayBucket(dayStartMillis)) {
-            DayBucket.Today -> stringResource(Res.string.date_today)
-            DayBucket.Yesterday -> stringResource(Res.string.date_yesterday)
-            is DayBucket.DaysAgo -> stringResource(Res.string.date_days_ago, bucket.days)
-            is DayBucket.Absolute -> bucket.text
-        },
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = modifier
-            .semantics { heading() }
-            .padding(start = 4.dp, top = 12.dp, bottom = 4.dp)
-    )
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun GalleryTabSelector(
-    selected: GalleryTab,
-    onSelect: (GalleryTab) -> Unit
-) {
-    val backdrop = LocalGlassBackdrop.current
-    val compact = LocalPlatformCapabilities.current.usesPointerSelection
-    Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        if (backdrop != null) {
-            GlassToolbarItem(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp)
-            ) {
-                TabButtons(selected, onSelect, backdrop, compact)
-            }
-        } else {
-            Box(
-                modifier = Modifier
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
-                    .background(MaterialTheme.colorScheme.surfaceContainer, CircleShape)
-                    .padding(horizontal = 6.dp, vertical = 4.dp)
-            ) {
-                TabButtons(selected, onSelect, null, compact)
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun translucentToggleColors(): ToggleButtonColors {
-    val colors = ToggleButtonDefaults.toggleButtonColors()
-    return colors.copy(
-        containerColor = colors.containerColor.copy(alpha = TAB_ALPHA),
-        checkedContainerColor = Color.Transparent,
-        checkedContentColor = MaterialTheme.colorScheme.onSecondaryContainer
-    )
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun TabButtons(
-    selected: GalleryTab,
-    onSelect: (GalleryTab) -> Unit,
-    backdrop: GlassBackdrop?,
-    compact: Boolean
-) {
-    if (backdrop == null) {
-        TabButtonRow(selected, onSelect, null, compact)
-        return
-    }
-    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
-        TabButtonRow(selected, onSelect, backdrop, compact)
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun TabButtonRow(
-    selected: GalleryTab,
-    onSelect: (GalleryTab) -> Unit,
-    backdrop: GlassBackdrop?,
-    compact: Boolean
-) {
-    Row(
-        modifier = if (compact) Modifier else Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)
-    ) {
-        GalleryTab.entries.forEachIndexed { index, tab ->
-            val checked = tab == selected
-            ToggleButton(
-                checked = checked,
-                onCheckedChange = { onSelect(tab) },
-                shapes = when (index) {
-                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                    GalleryTab.entries.lastIndex ->
-                        ButtonGroupDefaults.connectedTrailingButtonShapes()
-
-                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                },
-                contentPadding = PaddingValues(
-                    horizontal = if (compact) COMPACT_TAB_PADDING else 4.dp,
-                    vertical = 10.dp
-                ),
-                colors = if (backdrop != null) {
-                    translucentToggleColors()
-                } else {
-                    ToggleButtonDefaults.toggleButtonColors()
-                },
-                modifier = (if (compact) Modifier else Modifier.weight(1f)).then(
-                    if (backdrop != null && checked) {
-                        Modifier.liquidGlass(
-                            backdrop,
-                            GlassStyles.indicator(MaterialTheme.colorScheme.secondaryContainer)
-                        )
-                    } else {
-                        Modifier
-                    }
-                )
-            ) {
-                Text(
-                    text = stringResource(tab.labelRes),
-                    style = MaterialTheme.typography.labelLarge,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun AlbumGrid(
-    albums: List<MediaAlbum>,
-    columns: Int,
-    topPadding: Dp,
-    bottomPadding: Dp,
-    onOpenAlbum: (MediaAlbum) -> Unit,
-    onAlbumMenu: (MediaAlbum, Offset) -> Unit,
-    selectedAlbumId: String?,
-    onAlbumLongPress: (MediaAlbum) -> Unit,
-    onAlbumDeselect: () -> Unit,
-    onZoomIn: () -> Unit,
-    onZoomOut: () -> Unit
-) {
-    if (albums.isEmpty()) {
-        EmptyState(
-            icon = Icons.Outlined.PhotoLibrary,
-            title = stringResource(Res.string.gallery_no_albums),
-            description = stringResource(Res.string.gallery_albums_appear_organise_media),
-            modifier = Modifier.padding(top = topPadding)
-        )
-        return
-    }
-    val gridState = rememberLazyGridState()
-    val keyboard = rememberKeyboardCollection(gridState, columns)
-    val pointer = LocalPlatformCapabilities.current.usesPointerSelection
-    var highlighted by remember { mutableStateOf<String?>(null) }
-    Box {
-        LazyVerticalGrid(
-            state = gridState,
-            columns = GridCells.Fixed(columns),
-            modifier = Modifier
-                .fillMaxSize()
-                .keyboardCollection(keyboard, albums.size)
-                .pinchZoom(onZoomIn = onZoomIn, onZoomOut = onZoomOut)
-                .pointerBackground(
-                    enabled = pointer,
-                    onClick = { highlighted = null },
-                    onContextMenu = {},
-                    onBack = null
-                ),
-            contentPadding = PaddingValues(
-                start = 12.dp,
-                end = 12.dp,
-                top = 12.dp + topPadding,
-                bottom = 12.dp + bottomPadding
-            ),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            itemsIndexed(
-                albums,
-                key = { _, album -> album.folderId ?: UNFILED_ALBUM_KEY }
-            ) { index, album ->
-                val key = album.folderId ?: UNFILED_ALBUM_KEY
-                AlbumCard(
-                    album = album,
-                    onClick = {
-                        when {
-                            pointer || selectedAlbumId == null -> onOpenAlbum(album)
-                            album.folderId == selectedAlbumId -> onAlbumDeselect()
-                            album.folderId != null -> onAlbumLongPress(album)
-                        }
-                    },
-                    selected = (pointer && highlighted == key) ||
-                            (album.folderId != null && album.folderId == selectedAlbumId),
-                    onLongClick = if (!pointer && album.folderId != null) {
-                        { onAlbumLongPress(album) }
-                    } else {
-                        null
-                    },
-                    modifier = Modifier
-                        .pointerSelection(
-                            enabled = pointer,
-                            onClick = { highlighted = key },
-                            onOpen = {
-                                highlighted = null
-                                onOpenAlbum(album)
-                            },
-                            onDrag = {},
-                            onContextMenu = { at ->
-                                if (album.folderId != null) {
-                                    highlighted = key
-                                    onAlbumMenu(album, at)
-                                }
-                            }
-                        )
-                        .keyboardCollectionItem(keyboard, index)
-                        .animateItem()
-                )
-            }
-        }
-        VerticalScrollbar(gridState, PaddingValues(top = topPadding, bottom = bottomPadding))
-    }
-}
-
-private const val UNFILED_ALBUM_KEY = "__unfiled__"
 
 private fun MenuAction.thenRun(after: () -> Unit): MenuAction = copy(
     children = children.map { it.thenRun(after) },
@@ -1309,6 +1051,3 @@ fun GalleryScreen(
 }
 
 private const val TAB_SCROLL_THRESHOLD = 6f
-
-private val COMPACT_TAB_PADDING = 24.dp
-private const val TAB_ALPHA = 0.4f
