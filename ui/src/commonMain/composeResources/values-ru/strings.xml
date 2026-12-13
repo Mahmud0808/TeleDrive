@@ -403,6 +403,8 @@
     <string name="files_copied_all">Скопировано %1$d</string>
     <string name="files_copied_partial">Скопировано %1$d из %2$d</string>
     <string name="files_cut_count">Вырезано: %1$d. Откройте папку и нажмите Ctrl+V, чтобы переместить их туда</string>
+    <string name="files_cut">Вырезать</string>
+    <string name="files_paste">Вставить</string>
     <string name="files_moving_to_trash">Перемещение %1$d в корзину…</string>
     <string name="files_queued_for_download">В очереди на скачивание: %1$d</string>
     <string name="files_queued_for_upload">В очереди на загрузку: %1$d</string>

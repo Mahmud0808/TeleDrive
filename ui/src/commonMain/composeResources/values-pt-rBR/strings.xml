@@ -375,6 +375,8 @@
     <string name="files_copied_all">%1$d copiados</string>
     <string name="files_copied_partial">%1$d de %2$d copiados</string>
     <string name="files_cut_count">%1$d recortados. Abra uma pasta e pressione Ctrl+V para movê-los para lá</string>
+    <string name="files_cut">Recortar</string>
+    <string name="files_paste">Colar</string>
     <string name="files_moving_to_trash">Movendo %1$d para a lixeira…</string>
     <string name="files_queued_for_download">%1$d na fila para download</string>
     <string name="files_queued_for_upload">%1$d na fila para envio</string>

@@ -26,6 +26,8 @@ import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.ContentCut
+import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Deselect
@@ -165,6 +167,7 @@ import com.drdisagree.teledrive.resources.files_change_icon
 import com.drdisagree.teledrive.resources.files_copy
 import com.drdisagree.teledrive.resources.files_copy_here
 import com.drdisagree.teledrive.resources.files_copy_to
+import com.drdisagree.teledrive.resources.files_cut
 import com.drdisagree.teledrive.resources.files_delete_local
 import com.drdisagree.teledrive.resources.files_delete_local_copies
 import com.drdisagree.teledrive.resources.files_file_exists_message
@@ -186,6 +189,7 @@ import com.drdisagree.teledrive.resources.files_move_to
 import com.drdisagree.teledrive.resources.files_new_folder
 import com.drdisagree.teledrive.resources.files_nothing_here_yet
 import com.drdisagree.teledrive.resources.files_only_files_verified_telegram
+import com.drdisagree.teledrive.resources.files_paste
 import com.drdisagree.teledrive.resources.files_rename_file
 import com.drdisagree.teledrive.resources.files_rename_folder
 import com.drdisagree.teledrive.resources.files_search
@@ -450,7 +454,17 @@ fun FilesScreen(
     var backgroundMenuAt by remember { mutableStateOf<Offset?>(null) }
     var screenOrigin by remember { mutableStateOf(Offset.Zero) }
     var contextCreatedSelection by remember { mutableStateOf(false) }
-    val backgroundActions = listOf(
+    val canPaste by viewModel.canPaste.collectAsStateWithLifecycle()
+    val pasteAction = MenuAction(
+        label = stringResource(Res.string.files_paste),
+        icon = Icons.Filled.ContentPaste
+    ) { viewModel.paste() }
+    val cutAction = MenuAction(
+        label = stringResource(Res.string.files_cut),
+        icon = Icons.Filled.ContentCut
+    ) { viewModel.cutSelected() }
+    val backgroundActions = listOfNotNull(
+        pasteAction.takeIf { canPaste },
         MenuAction(
             label = stringResource(Res.string.files_new_folder),
             icon = Icons.Filled.CreateNewFolder
@@ -535,7 +549,7 @@ fun FilesScreen(
         ) {
             PointerMenu(
                 at = contextMenuAt?.minus(screenOrigin),
-                actions = selectionActions,
+                actions = listOf(cutAction) + selectionActions,
                 onDismiss = { acted ->
                     contextMenuAt = null
                     if (!acted && contextCreatedSelection) viewModel.clearSelection()
@@ -808,35 +822,44 @@ fun FilesScreen(
                                 horizontalSpacing = 10.dp,
                                 verticalSpacing = 10.dp
                             )
-                        } else if (isEmpty) {
-                            EmptyState(
-                                icon = Icons.Outlined.FolderOff,
-                                title = stringResource(Res.string.files_nothing_here_yet),
-                                description = stringResource(Res.string.files_back_import_appear),
-                                modifier = Modifier.padding(top = contentTop)
-                            )
                         } else {
-                            FilesContent(
-                                onContextMenu = { at, created ->
-                                    contextMenuAt = at
-                                    contextCreatedSelection = created
-                                },
-                                onBackgroundMenu = { backgroundMenuAt = it },
-                                highlightedFileId = highlightedFileId,
-                                gridState = gridState,
-                                state = state,
-                                files = files,
-                                padding = PaddingValues(
-                                    top = contentTop,
-                                    bottom = padding.calculateBottomPadding() +
-                                            LocalBottomBarInset.current
-                                ),
-                                onOpenFolder = onOpenFolder,
-                                onOpenFile = onOpenFile,
-                                onRequestTrash = { confirmTrash = true },
-                                onBack = onBack,
-                                viewModel = viewModel
-                            )
+                            Box(modifier = Modifier.fillMaxSize()) {
+                                FilesContent(
+                                    onContextMenu = { at, created ->
+                                        contextMenuAt = at
+                                        contextCreatedSelection = created
+                                    },
+                                    onBackgroundMenu = { backgroundMenuAt = it },
+                                    highlightedFileId = highlightedFileId,
+                                    gridState = gridState,
+                                    state = state,
+                                    files = files,
+                                    padding = PaddingValues(
+                                        top = contentTop,
+                                        bottom = padding.calculateBottomPadding() +
+                                                LocalBottomBarInset.current
+                                    ),
+                                    onOpenFolder = onOpenFolder,
+                                    onOpenFile = onOpenFile,
+                                    onRequestTrash = { confirmTrash = true },
+                                    onBack = onBack,
+                                    viewModel = viewModel
+                                )
+                                if (isEmpty) {
+                                    EmptyState(
+                                        icon = Icons.Outlined.FolderOff,
+                                        title = stringResource(Res.string.files_nothing_here_yet),
+                                        description = if (state.folderId == null) {
+                                            stringResource(Res.string.files_back_import_appear)
+                                        } else {
+                                            null
+                                        },
+                                        modifier = Modifier.padding(top = contentTop),
+                                        actionLabel = stringResource(Res.string.files_add_files),
+                                        onAction = onPickUploads
+                                    )
+                                }
+                            }
                         }
                     }
                 }

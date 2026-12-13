@@ -559,6 +559,10 @@ class FilesViewModel(
         _messages.tryEmit(UiText.Resource(Res.string.files_cut_count, total))
     }
 
+    val canPaste: StateFlow<Boolean> = clipboard.items
+        .map { it != null }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
     fun paste() {
         val items = clipboard.take() ?: return
         move(items.fileIds, items.folderIds, folderId)

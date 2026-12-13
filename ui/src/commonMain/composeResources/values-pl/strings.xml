@@ -403,6 +403,8 @@
     <string name="files_copied_all">Skopiowano: %1$d</string>
     <string name="files_copied_partial">Skopiowano %1$d z %2$d</string>
     <string name="files_cut_count">Wycięto: %1$d. Otwórz folder i naciśnij Ctrl+V, aby je tam przenieść</string>
+    <string name="files_cut">Wytnij</string>
+    <string name="files_paste">Wklej</string>
     <string name="files_moving_to_trash">Przenoszenie do kosza: %1$d…</string>
     <string name="files_queued_for_download">W kolejce do pobrania: %1$d</string>
     <string name="files_queued_for_upload">W kolejce do przesłania: %1$d</string>

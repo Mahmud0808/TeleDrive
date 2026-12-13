@@ -389,6 +389,8 @@
     <string name="files_copied_all">%1$d copié(s)</string>
     <string name="files_copied_partial">%1$d copié(s) sur %2$d</string>
     <string name="files_cut_count">%1$d coupé(s). Ouvrez un dossier et appuyez sur Ctrl+V pour les y déplacer</string>
+    <string name="files_cut">Couper</string>
+    <string name="files_paste">Coller</string>
     <string name="files_moving_to_trash">Déplacement de %1$d dans la corbeille…</string>
     <string name="files_queued_for_download">%1$d en attente de téléchargement</string>
     <string name="files_queued_for_upload">%1$d en attente d'importation</string>

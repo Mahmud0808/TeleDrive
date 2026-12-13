@@ -361,6 +361,8 @@
     <string name="files_copied_all">%1$d개 복사됨</string>
     <string name="files_copied_partial">%2$d개 중 %1$d개 복사됨</string>
     <string name="files_cut_count">%1$d개 잘라냄. 폴더를 열고 Ctrl+V를 눌러 이동하세요</string>
+    <string name="files_cut">잘라내기</string>
+    <string name="files_paste">붙여넣기</string>
     <string name="files_moving_to_trash">%1$d개를 휴지통으로 이동 중…</string>
     <string name="files_queued_for_download">%1$d개 다운로드 대기 중</string>
     <string name="files_queued_for_upload">%1$d개 업로드 대기 중</string>

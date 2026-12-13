@@ -375,6 +375,8 @@
     <string name="files_copied_all">%1$d कॉपी की गईं</string>
     <string name="files_copied_partial">%2$d में से %1$d कॉपी की गईं</string>
     <string name="files_cut_count">%1$d कट की गईं। किसी फ़ोल्डर को खोलें और उन्हें वहां मूव करने के लिए Ctrl+V दबाएं</string>
+    <string name="files_cut">कट करें</string>
+    <string name="files_paste">पेस्ट करें</string>
     <string name="files_moving_to_trash">%1$d ट्रैश में ले जाई जा रही हैं…</string>
     <string name="files_queued_for_download">%1$d डाउनलोड की कतार में</string>
     <string name="files_queued_for_upload">%1$d अपलोड की कतार में</string>

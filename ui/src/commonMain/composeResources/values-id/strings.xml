@@ -373,6 +373,8 @@
     <string name="files_copied_all">%1$d disalin</string>
     <string name="files_copied_partial">%1$d dari %2$d disalin</string>
     <string name="files_cut_count">%1$d dipotong. Buka folder dan tekan Ctrl+V untuk menempelkannya.</string>
+    <string name="files_cut">Potong</string>
+    <string name="files_paste">Tempel</string>
     <string name="files_moving_to_trash">Memindahkan %1$d ke tempat sampah…</string>
     <string name="files_queued_for_download">%1$d dalam antrean unduhan</string>
     <string name="files_queued_for_upload">%1$d dalam antrean unggahan</string>

@@ -375,6 +375,8 @@
     <string name="files_copied_all">%1$d kopiert</string>
     <string name="files_copied_partial">%1$d von %2$d kopiert</string>
     <string name="files_cut_count">%1$d ausgeschnitten. Öffnen Sie einen Ordner und drücken Sie Strg+V, um sie dorthin zu verschieben</string>
+    <string name="files_cut">Ausschneiden</string>
+    <string name="files_paste">Einfügen</string>
     <string name="files_moving_to_trash">%1$d werden in den Papierkorb verschoben…</string>
     <string name="files_queued_for_download">%1$d zum Herunterladen in der Warteschlange</string>
     <string name="files_queued_for_upload">%1$d zum Hochladen in der Warteschlange</string>

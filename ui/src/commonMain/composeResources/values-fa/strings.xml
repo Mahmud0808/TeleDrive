@@ -375,6 +375,8 @@
     <string name="files_copied_all">%1$d مورد کپی شد</string>
     <string name="files_copied_partial">%1$d از %2$d مورد کپی شد</string>
     <string name="files_cut_count">%1$d مورد بریده شد. یک پوشه را باز کنید و Ctrl+V را بزنید تا به آنجا منتقل شوند</string>
+    <string name="files_cut">برش</string>
+    <string name="files_paste">چسباندن</string>
     <string name="files_moving_to_trash">در حال انتقال %1$d مورد به سطل زباله…</string>
     <string name="files_queued_for_download">%1$d مورد در صف بارگیری</string>
     <string name="files_queued_for_upload">%1$d مورد در صف بارگذاری</string>

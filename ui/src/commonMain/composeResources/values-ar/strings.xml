@@ -431,6 +431,8 @@
     <string name="files_copied_all">تم نسخ %1$d</string>
     <string name="files_copied_partial">تم نسخ %1$d من %2$d</string>
     <string name="files_cut_count">تم قص %1$d. افتح مجلدًا واضغط Ctrl+V لنقلها إليه</string>
+    <string name="files_cut">قص</string>
+    <string name="files_paste">لصق</string>
     <string name="files_moving_to_trash">جارٍ نقل %1$d إلى سلة المهملات…</string>
     <string name="files_queued_for_download">%1$d في قائمة انتظار التنزيل</string>
     <string name="files_queued_for_upload">%1$d في قائمة انتظار الرفع</string>

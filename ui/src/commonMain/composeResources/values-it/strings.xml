@@ -375,6 +375,8 @@
     <string name="files_copied_all">Copiati %1$d elementi</string>
     <string name="files_copied_partial">Copiati %1$d di %2$d elementi</string>
     <string name="files_cut_count">%1$d elementi tagliati. Apri una cartella e premi Ctrl+V per spostarli</string>
+    <string name="files_cut">Taglia</string>
+    <string name="files_paste">Incolla</string>
     <string name="files_moving_to_trash">Spostamento di %1$d elementi nel cestino…</string>
     <string name="files_queued_for_download">%1$d elementi in coda per il download</string>
     <string name="files_queued_for_upload">%1$d elementi in coda per il caricamento</string>

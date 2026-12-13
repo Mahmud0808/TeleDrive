@@ -375,6 +375,8 @@
     <string name="files_copied_all">Se copiaron %1$d</string>
     <string name="files_copied_partial">Se copiaron %1$d de %2$d</string>
     <string name="files_cut_count">Se cortaron %1$d. Abre una carpeta y pulsa Ctrl+V para moverlos allí</string>
+    <string name="files_cut">Cortar</string>
+    <string name="files_paste">Pegar</string>
     <string name="files_moving_to_trash">Moviendo %1$d a la papelera…</string>
     <string name="files_queued_for_download">%1$d en cola para descargar</string>
     <string name="files_queued_for_upload">%1$d en cola para subir</string>

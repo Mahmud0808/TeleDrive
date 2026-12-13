@@ -375,6 +375,8 @@
     <string name="files_copied_all">%1$d öğe kopyalandı</string>
     <string name="files_copied_partial">%1$d / %2$d öğe kopyalandı</string>
     <string name="files_cut_count">%1$d öğe kesildi. Oraya taşımak için bir klasör açıp Ctrl+V'ye basın</string>
+    <string name="files_cut">Kes</string>
+    <string name="files_paste">Yapıştır</string>
     <string name="files_moving_to_trash">%1$d öğe çöp kutusuna taşınıyor…</string>
     <string name="files_queued_for_download">%1$d öğe indirme için sırada</string>
     <string name="files_queued_for_upload">%1$d öğe yükleme için sırada</string>

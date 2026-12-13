@@ -375,6 +375,8 @@
     <string name="files_copied_all">Copied %1$d</string>
     <string name="files_copied_partial">Copied %1$d of %2$d</string>
     <string name="files_cut_count">Cut %1$d. Open a folder and press Ctrl+V to move them there</string>
+    <string name="files_cut">Cut</string>
+    <string name="files_paste">Paste</string>
     <string name="files_moving_to_trash">Moving %1$d to trash…</string>
     <string name="files_queued_for_download">%1$d queued for download</string>
     <string name="files_queued_for_upload">%1$d queued for upload</string>

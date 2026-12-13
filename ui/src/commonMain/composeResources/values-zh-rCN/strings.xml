@@ -361,6 +361,8 @@
     <string name="files_copied_all">已复制 %1$d 个</string>
     <string name="files_copied_partial">已复制 %1$d 个，共 %2$d 个</string>
     <string name="files_cut_count">已剪切 %1$d 项，打开文件夹后按 Ctrl+V 即可移动到该处</string>
+    <string name="files_cut">剪切</string>
+    <string name="files_paste">粘贴</string>
     <string name="files_moving_to_trash">正在将 %1$d 项移入回收站…</string>
     <string name="files_queued_for_download">%1$d 个已排队下载</string>
     <string name="files_queued_for_upload">%1$d 个已排队上传</string>
