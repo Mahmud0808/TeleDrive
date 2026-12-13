@@ -103,43 +103,25 @@ class PreviewViewModel(
                 .orEmpty()
             val sortField = route.sortField
                 ?.let { name -> runCatching { FileSortField.valueOf(name) }.getOrNull() }
-            val spec = when {
-                sortField != null -> FileQuerySpec(
-                    folderId = route.folderId,
-                    filterByFolder = route.filterByFolder,
-                    categories = categories,
-                    nameQuery = route.nameQuery,
-                    favoritesOnly = route.favoritesOnly,
-                    availableOfflineOnly = route.availableOfflineOnly,
-                    hiddenOnly = route.hiddenOnly,
-                    archivedOnly = route.archivedOnly,
-                    showHidden = route.hiddenOnly || route.showHidden || target.isHidden,
-                    showArchived = route.archivedOnly || route.showArchived || target.isArchived,
-                    sortField = sortField,
-                    sortDirection = if (route.sortDescending) {
-                        SortDirection.DESCENDING
-                    } else {
-                        SortDirection.ASCENDING
-                    }
-                )
-
-                route.mediaOnly -> FileQuerySpec(
-                    categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO),
-                    showHidden = target.isHidden,
-                    showArchived = target.isArchived,
-                    sortField = prefs.sortField,
-                    sortDirection = prefs.sortDirection
-                )
-
-                else -> FileQuerySpec(
-                    folderId = target.folderId,
-                    filterByFolder = true,
-                    showHidden = target.isHidden,
-                    showArchived = target.isArchived,
-                    sortField = prefs.sortField,
-                    sortDirection = prefs.sortDirection
-                )
-            }
+                ?: prefs.sortField
+            val spec = FileQuerySpec(
+                folderId = route.folderId,
+                filterByFolder = route.filterByFolder,
+                categories = categories,
+                nameQuery = route.nameQuery,
+                favoritesOnly = route.favoritesOnly,
+                availableOfflineOnly = route.availableOfflineOnly,
+                hiddenOnly = route.hiddenOnly,
+                archivedOnly = route.archivedOnly,
+                showHidden = route.hiddenOnly || route.showHidden || target.isHidden,
+                showArchived = route.archivedOnly || route.showArchived || target.isArchived,
+                sortField = sortField,
+                sortDirection = if (route.sortDescending) {
+                    SortDirection.DESCENDING
+                } else {
+                    SortDirection.ASCENDING
+                }
+            )
             val ids = fileRepository.fileIds(spec)
             val position = ids.indexOf(target.id)
             val files = if (position < 0) {

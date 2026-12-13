@@ -225,7 +225,7 @@ class FilesViewModel(
         settingsRepository.preferences,
         selectionCapabilities,
         folderSelection,
-        currentFolder,
+        combine(currentFolder, folderPath) { folder, path -> folder to path },
         combine(settingsRepository.preferences, insideHidden, insideArchived) { prefs, hidden, archived ->
             Triple(prefs, hidden, archived)
         }.flatMapLatest { (prefs, hidden, archived) ->
@@ -237,14 +237,15 @@ class FilesViewModel(
                 sortDirection = prefs.sortDirection
             ).map { folders -> Triple(folders, hidden, archived) }
         }
-    ) { prefs: UserPreferences, selectionState, selectedFolders, folder, listing ->
+    ) { prefs: UserPreferences, selectionState, selectedFolders, location, listing ->
+        val (folder, path) = location
         val (selected, capabilities) = selectionState
         val (folders, hidden, archived) = listing
         FilesUiState(
             folderId = folderId,
             folderName = folder?.name?.let(UiText::Plain)
                 ?: UiText.Resource(Res.string.files_root_name),
-            breadcrumbs = breadcrumbsFor(folder),
+            breadcrumbs = breadcrumbsFor(path),
             folders = folders,
             selection = selected,
             folderSelection = selectedFolders,
@@ -282,17 +283,9 @@ class FilesViewModel(
         folderId?.let { fileRepository.observeFolder(it) }
             ?: MutableStateFlow<DriveFolder?>(null)
 
-    private suspend fun breadcrumbsFor(folder: DriveFolder?): List<FolderCrumb> {
-        val trail = ArrayDeque<FolderCrumb>()
-        var current = folder
-        var guard = 0
-        while (current != null && guard++ < MAX_BREADCRUMB_DEPTH) {
-            trail.addFirst(FolderCrumb(current.id, UiText.Plain(current.name)))
-            current = current.parentId?.let { fileRepository.getFolder(it) }
-        }
-        trail.addFirst(FolderCrumb(null, UiText.Resource(Res.string.files_root_name)))
-        return trail.toList()
-    }
+    private fun breadcrumbsFor(path: List<DriveFolder>): List<FolderCrumb> =
+        listOf(FolderCrumb(null, UiText.Resource(Res.string.files_root_name))) +
+                path.map { FolderCrumb(it.id, UiText.Plain(it.name)) }
 
     fun toggleSelection(fileId: String) {
         _allSelected.update { false }
@@ -968,6 +961,5 @@ class FilesViewModel(
 
     companion object {
         private const val MIN_REFRESH_VISIBLE_MS = 700L
-        private const val MAX_BREADCRUMB_DEPTH = 64
     }
 }
