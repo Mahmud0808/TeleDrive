@@ -2,6 +2,9 @@ package com.drdisagree.teledrive.presentation.common
 
 import com.drdisagree.teledrive.domain.model.AppLanguage
 import java.text.DateFormat
+import java.time.Instant
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
@@ -52,7 +55,11 @@ object Formatters {
     }.timeInMillis
 
     fun dayBucket(dayStartMillis: Long, now: Long = System.currentTimeMillis()): DayBucket {
-        val days = ((dayStart(now) - dayStartMillis) / DAY_MILLIS).toInt()
+        val zone = ZoneId.systemDefault()
+        val days = ChronoUnit.DAYS.between(
+            Instant.ofEpochMilli(dayStartMillis).atZone(zone).toLocalDate(),
+            Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
+        ).toInt()
         return when {
             days <= 0 -> DayBucket.Today
             days == 1 -> DayBucket.Yesterday
@@ -78,7 +85,6 @@ object Formatters {
     }
 
     private const val MAX_BADGE_COUNT = 99
-    private const val DAY_MILLIS = 24L * 60 * 60 * 1000
 
     fun relativeAge(epochMillis: Long, now: Long = System.currentTimeMillis()): AgeBucket {
         val elapsed = (now - epochMillis).coerceAtLeast(0L)
