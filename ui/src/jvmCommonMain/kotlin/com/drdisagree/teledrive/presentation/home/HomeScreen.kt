@@ -75,6 +75,8 @@ import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glassAwareTopAppBarColors
+import com.drdisagree.teledrive.presentation.components.horizontalBleed
+import com.drdisagree.teledrive.presentation.components.horizontalFadingEdges
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.rememberKeyboardCollection
@@ -344,15 +346,18 @@ fun HomeScreen(
                             Spacer(Modifier.height(8.dp))
                             val recentState = rememberLazyListState()
                             val recentKeyboard = rememberKeyboardCollection(recentState, horizontal = true)
-                            Column {
+                            Column(Modifier.horizontalBleed(16.dp)) {
                                 LazyRow(
                                     state = recentState,
                                     horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                    modifier = Modifier.keyboardCollection(
-                                        recentKeyboard,
-                                        state.recentFiles.size,
-                                        label = stringResource(Res.string.home_section_recent)
-                                    )
+                                    contentPadding = PaddingValues(horizontal = 16.dp),
+                                    modifier = Modifier
+                                        .horizontalFadingEdges(recentState, 24.dp)
+                                        .keyboardCollection(
+                                            recentKeyboard,
+                                            state.recentFiles.size,
+                                            label = stringResource(Res.string.home_section_recent)
+                                        )
                                 ) {
                                     itemsIndexed(state.recentFiles, key = { _, it -> it.id }) { index, file ->
                                         Column(
@@ -390,7 +395,10 @@ fun HomeScreen(
                                         }
                                     }
                                 }
-                                HorizontalScrollbar(recentState, Modifier.padding(top = 6.dp))
+                                HorizontalScrollbar(
+                                    recentState,
+                                    Modifier.padding(start = 16.dp, top = 6.dp, end = 16.dp)
+                                )
                             }
                         }
                     }
