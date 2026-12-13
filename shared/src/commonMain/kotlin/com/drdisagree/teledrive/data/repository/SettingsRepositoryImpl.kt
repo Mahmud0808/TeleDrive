@@ -161,6 +161,14 @@ class SettingsRepositoryImpl(
                 this[PreferenceKeys.GALLERY_SORT_DIRECTION],
                 defaults.gallerySortDirection
             ),
+            albumSortField = enumOrDefault(
+                this[PreferenceKeys.ALBUM_SORT_FIELD],
+                defaults.albumSortField
+            ),
+            albumSortDirection = enumOrDefault(
+                this[PreferenceKeys.ALBUM_SORT_DIRECTION],
+                defaults.albumSortDirection
+            ),
             collectionSortField = enumOrDefault(
                 this[PreferenceKeys.COLLECTION_SORT_FIELD],
                 defaults.collectionSortField
@@ -252,6 +260,8 @@ class SettingsRepositoryImpl(
         this[PreferenceKeys.SORT_DIRECTION] = prefs.sortDirection.name
         this[PreferenceKeys.GALLERY_SORT_FIELD] = prefs.gallerySortField.name
         this[PreferenceKeys.GALLERY_SORT_DIRECTION] = prefs.gallerySortDirection.name
+        this[PreferenceKeys.ALBUM_SORT_FIELD] = prefs.albumSortField.name
+        this[PreferenceKeys.ALBUM_SORT_DIRECTION] = prefs.albumSortDirection.name
         this[PreferenceKeys.COLLECTION_SORT_FIELD] = prefs.collectionSortField.name
         this[PreferenceKeys.COLLECTION_SORT_DIRECTION] = prefs.collectionSortDirection.name
         this[PreferenceKeys.BACKGROUND_PLAYBACK] = prefs.backgroundPlayback

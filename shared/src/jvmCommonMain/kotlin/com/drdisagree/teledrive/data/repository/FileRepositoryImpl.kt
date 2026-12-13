@@ -137,14 +137,20 @@ class FileRepositoryImpl(
             }
         }
 
-    override fun observeAlbums(sortField: FileSortField): Flow<List<MediaAlbum>> =
-        observeMediaAlbums { chatId -> FileQueryBuilder.buildAlbums(chatId, sortField) }
+    override fun observeAlbums(sortField: FileSortField, direction: SortDirection): Flow<List<MediaAlbum>> =
+        observeMediaAlbums { chatId -> FileQueryBuilder.buildAlbums(chatId, sortField, direction) }
 
-    override fun observeHiddenAlbums(sortField: FileSortField): Flow<List<MediaAlbum>> =
-        observeMediaAlbums { chatId -> FileQueryBuilder.buildHiddenAlbums(chatId, sortField) }
+    override fun observeHiddenAlbums(
+        sortField: FileSortField,
+        direction: SortDirection
+    ): Flow<List<MediaAlbum>> =
+        observeMediaAlbums { chatId -> FileQueryBuilder.buildHiddenAlbums(chatId, sortField, direction) }
 
-    override fun observeArchivedAlbums(sortField: FileSortField): Flow<List<MediaAlbum>> =
-        observeMediaAlbums { chatId -> FileQueryBuilder.buildArchivedAlbums(chatId, sortField) }
+    override fun observeArchivedAlbums(
+        sortField: FileSortField,
+        direction: SortDirection
+    ): Flow<List<MediaAlbum>> =
+        observeMediaAlbums { chatId -> FileQueryBuilder.buildArchivedAlbums(chatId, sortField, direction) }
 
     override fun observeFavoritesAlbum(sortField: FileSortField): Flow<MediaAlbum?> =
         observeMediaAlbums { chatId -> FileQueryBuilder.buildFavoritesAlbum(chatId, sortField) }

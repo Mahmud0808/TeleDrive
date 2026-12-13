@@ -76,7 +76,7 @@ class GalleryQueryTest {
         val hidden = spec(SortDirection.DESCENDING).copy(hiddenOnly = true, showHidden = true)
         assertEquals(emptyList<String>(), files.idList(FileQueryBuilder.buildIds(hidden.copy(chatId = null))))
         val album = hidden.copy(folderId = "b", filterByFolder = true)
-        val albums = files.observeMediaAlbums(FileQueryBuilder.buildHiddenAlbums(TEST_CHAT, FileSortField.DATE_TAKEN))
+        val albums = files.observeMediaAlbums(FileQueryBuilder.buildHiddenAlbums(TEST_CHAT, FileSortField.DATE_TAKEN, SortDirection.DESCENDING))
         suspend fun ids(query: FileQuerySpec) = files.idList(FileQueryBuilder.buildIds(query))
         assertEquals(listOf("loose", "private", "nested"), ids(hidden))
         assertEquals(listOf("private", "nested"), ids(album))
@@ -104,7 +104,7 @@ class GalleryQueryTest {
         files.upsert(photo("secret", 3).copy(isArchived = true, isHidden = true))
         files.upsert(photo("normal", 4))
         val archived = spec(SortDirection.DESCENDING).copy(archivedOnly = true, showArchived = true)
-        val albums = files.observeMediaAlbums(FileQueryBuilder.buildArchivedAlbums(TEST_CHAT, FileSortField.DATE_TAKEN)).first()
+        val albums = files.observeMediaAlbums(FileQueryBuilder.buildArchivedAlbums(TEST_CHAT, FileSortField.DATE_TAKEN, SortDirection.DESCENDING)).first()
         assertEquals(listOf("loose", "nested"), files.idList(FileQueryBuilder.buildIds(archived)))
         assertEquals(listOf("loose", "nested"), albums.map { it.coverFileId })
         assertEquals(listOf("normal"), files.idList(FileQueryBuilder.buildIds(spec(SortDirection.DESCENDING))))
@@ -125,7 +125,7 @@ class GalleryQueryTest {
         files.upsert(photo("other", 9).copy(chatId = TEST_CHAT + 1))
         files.upsert(photo("loose", 1))
         val recent = files.observeRecent(2, TEST_CHAT)
-        val albums = files.observeMediaAlbums(FileQueryBuilder.buildAlbums(TEST_CHAT, FileSortField.DATE_TAKEN))
+        val albums = files.observeMediaAlbums(FileQueryBuilder.buildAlbums(TEST_CHAT, FileSortField.DATE_TAKEN, SortDirection.DESCENDING))
         val matches = folders.observeMatchingWithCountsScoped("%", TEST_CHAT, false, false, 10)
         assertEquals(listOf("visible", "loose"), recent.first().map { it.id })
         assertEquals(listOf("visible", "loose"), albums.first().map { it.coverFileId })
@@ -151,6 +151,23 @@ class GalleryQueryTest {
         val favorites = spec(SortDirection.DESCENDING).copy(favoritesOnly = true)
         assertEquals(listOf(2 to "loose"), album.first().map { it.itemCount to it.coverFileId })
         assertEquals(listOf("loose", "inside"), files.idList(FileQueryBuilder.buildIds(favorites)))
+    }
+
+    @Test
+    fun `albums sort by name with loose media last`() = runBlocking {
+        val folders = harness.database.folderDao()
+        folders.upsert(FolderEntity("b", TEST_CHAT, null, "beach", createdAt = 1, modifiedAt = 1))
+        folders.upsert(FolderEntity("a", TEST_CHAT, null, "Alps", createdAt = 1, modifiedAt = 1))
+        files.upsert(photo("one", 3).copy(folderId = "b"))
+        files.upsert(photo("two", 2).copy(folderId = "a"))
+        files.upsert(photo("three", 4))
+        suspend fun order(field: FileSortField, direction: SortDirection) = files
+            .observeMediaAlbums(FileQueryBuilder.buildAlbums(TEST_CHAT, field, direction)).first()
+            .map { it.folderId }
+        assertEquals(listOf("a", "b", null), order(FileSortField.NAME, SortDirection.ASCENDING))
+        assertEquals(listOf("b", "a", null), order(FileSortField.NAME, SortDirection.DESCENDING))
+        assertEquals(listOf("a", "b", null), order(FileSortField.DATE_TAKEN, SortDirection.ASCENDING))
+        assertEquals(listOf(null, "b", "a"), order(FileSortField.DATE_TAKEN, SortDirection.DESCENDING))
     }
 
     private fun spec(direction: SortDirection) = FileQuerySpec(

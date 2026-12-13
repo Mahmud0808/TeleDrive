@@ -42,17 +42,30 @@ object FileQueryBuilder {
 
     fun buildIds(spec: FileQuerySpec): RoomRawQuery = query("id", spec)
 
-    fun buildAlbums(chatId: Long?, sortField: FileSortField): RoomRawQuery = buildMediaAlbums(
-        FileQuerySpec(chatId = chatId, sortField = sortField)
-    )
+    fun buildAlbums(chatId: Long?, sortField: FileSortField, direction: SortDirection): RoomRawQuery =
+        buildMediaAlbums(FileQuerySpec(chatId = chatId, sortField = sortField, sortDirection = direction))
 
-    fun buildHiddenAlbums(chatId: Long?, sortField: FileSortField): RoomRawQuery = buildMediaAlbums(
-        FileQuerySpec(chatId = chatId, hiddenOnly = true, showHidden = true, sortField = sortField)
-    )
+    fun buildHiddenAlbums(chatId: Long?, sortField: FileSortField, direction: SortDirection): RoomRawQuery =
+        buildMediaAlbums(
+            FileQuerySpec(
+                chatId = chatId,
+                hiddenOnly = true,
+                showHidden = true,
+                sortField = sortField,
+                sortDirection = direction
+            )
+        )
 
-    fun buildArchivedAlbums(chatId: Long?, sortField: FileSortField): RoomRawQuery = buildMediaAlbums(
-        FileQuerySpec(chatId = chatId, archivedOnly = true, showArchived = true, sortField = sortField)
-    )
+    fun buildArchivedAlbums(chatId: Long?, sortField: FileSortField, direction: SortDirection): RoomRawQuery =
+        buildMediaAlbums(
+            FileQuerySpec(
+                chatId = chatId,
+                archivedOnly = true,
+                showArchived = true,
+                sortField = sortField,
+                sortDirection = direction
+            )
+        )
 
     fun buildFavoritesAlbum(chatId: Long?, sortField: FileSortField): RoomRawQuery {
         val spec = FileQuerySpec(chatId = chatId, favoritesOnly = true, sortField = sortField)
@@ -82,7 +95,7 @@ object FileQueryBuilder {
                    (SELECT c.id FROM media c WHERE c.folderId IS m.folderId
                     ORDER BY c.sortValue DESC, c.id LIMIT 1) AS coverFileId
               FROM media m LEFT JOIN folders f ON f.id = m.folderId
-             GROUP BY m.folderId ORDER BY latestAt DESC"""
+             GROUP BY m.folderId ORDER BY ${albumOrder(spec)}"""
         return raw(sql, filters.args)
     }
 
@@ -92,6 +105,15 @@ object FileQueryBuilder {
         val sql = "WITH RECURSIVE ${tables.joinToString(", ")} " +
                 "SELECT day, COUNT(*) AS count FROM base GROUP BY day ORDER BY day ${directionOf(spec)}"
         return raw(sql, filters.args)
+    }
+
+    private fun albumOrder(spec: FileQuerySpec): String {
+        val direction = directionOf(spec)
+        return if (spec.sortField == FileSortField.NAME) {
+            "m.folderId IS NULL, f.name COLLATE NOCASE $direction, m.folderId"
+        } else {
+            "latestAt $direction, f.name COLLATE NOCASE ASC, m.folderId"
+        }
     }
 
     private fun dateColumn(spec: FileQuerySpec): String =

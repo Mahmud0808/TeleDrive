@@ -18,6 +18,8 @@ data class GalleryUiState(
     val capabilities: SelectionCapabilities = SelectionCapabilities(),
     val sortField: FileSortField = FileSortField.DATE_TAKEN,
     val sortDirection: SortDirection = SortDirection.DESCENDING,
+    val albumSortField: FileSortField = FileSortField.DATE_TAKEN,
+    val albumSortDirection: SortDirection = SortDirection.DESCENDING,
     val selection: Set<String> = emptySet()
 ) {
     val selectionMode: Boolean get() = selection.isNotEmpty()

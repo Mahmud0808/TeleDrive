@@ -77,6 +77,7 @@ import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.common.isInitialLoad
 import com.drdisagree.teledrive.presentation.common.rememberPosition
+import com.drdisagree.teledrive.presentation.components.ALBUM_SORT_FIELDS
 import com.drdisagree.teledrive.presentation.components.ActionMenu
 import com.drdisagree.teledrive.presentation.components.BottomBarSnackbarHost
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
@@ -703,36 +704,39 @@ fun GalleryScreen(
                                         }
                                     }
                                 }
-                                val showSort = state.isAlbumView || state.tab != GalleryTab.ALBUMS
-                                val showRefresh = !LocalPlatformCapabilities.current.supportsPullToRefresh
-                                if (showRefresh || showSort) {
-                                    GlassToolbarItem {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            RefreshAction(refreshing = refreshing, onRefresh = viewModel::refresh)
-                                            if (showSort) {
-                                                var showSortMenu by remember { mutableStateOf(false) }
-                                                Box {
-                                                    IconTooltip(label = stringResource(Res.string.files_sort)) {
-                                                        IconButton(onClick = { showSortMenu = true }) {
-                                                            Icon(
-                                                                Icons.AutoMirrored.Filled.Sort,
-                                                                contentDescription = stringResource(Res.string.files_sort)
-                                                            )
-                                                        }
-                                                    }
-                                                    SortMenu(
-                                                        expanded = showSortMenu,
-                                                        current = state.sortField,
-                                                        direction = state.sortDirection,
-                                                        onDismiss = { showSortMenu = false },
-                                                        onSelect = { field, direction ->
-                                                            showSortMenu = false
-                                                            viewModel.setSort(field, direction)
-                                                        },
-                                                        fields = GALLERY_SORT_FIELDS
+                                val albumsShown = !state.isAlbumView && state.tab == GalleryTab.ALBUMS
+                                GlassToolbarItem {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        RefreshAction(refreshing = refreshing, onRefresh = viewModel::refresh)
+                                        var showSortMenu by remember { mutableStateOf(false) }
+                                        Box {
+                                            IconTooltip(label = stringResource(Res.string.files_sort)) {
+                                                IconButton(onClick = { showSortMenu = true }) {
+                                                    Icon(
+                                                        Icons.AutoMirrored.Filled.Sort,
+                                                        contentDescription = stringResource(Res.string.files_sort)
                                                     )
                                                 }
                                             }
+                                            SortMenu(
+                                                expanded = showSortMenu,
+                                                current = if (albumsShown) state.albumSortField else state.sortField,
+                                                direction = if (albumsShown) {
+                                                    state.albumSortDirection
+                                                } else {
+                                                    state.sortDirection
+                                                },
+                                                onDismiss = { showSortMenu = false },
+                                                onSelect = { field, direction ->
+                                                    showSortMenu = false
+                                                    if (albumsShown) {
+                                                        viewModel.setAlbumSort(field, direction)
+                                                    } else {
+                                                        viewModel.setSort(field, direction)
+                                                    }
+                                                },
+                                                fields = if (albumsShown) ALBUM_SORT_FIELDS else GALLERY_SORT_FIELDS
+                                            )
                                         }
                                     }
                                 }

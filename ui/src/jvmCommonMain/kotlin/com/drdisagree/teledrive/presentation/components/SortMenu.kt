@@ -90,6 +90,12 @@ internal fun SortMenu(
 
 internal val FILE_SORT_FIELDS = FileSortField.entries - FileSortField.DATE_TAKEN
 
+internal val ALBUM_SORT_FIELDS = listOf(
+    FileSortField.DATE_TAKEN,
+    FileSortField.DATE_ADDED,
+    FileSortField.NAME
+)
+
 internal val GALLERY_SORT_FIELDS = listOf(
     FileSortField.DATE_TAKEN,
     FileSortField.DATE_ADDED,

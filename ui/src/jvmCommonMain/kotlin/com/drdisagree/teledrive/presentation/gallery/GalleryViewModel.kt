@@ -33,6 +33,7 @@ import com.drdisagree.teledrive.presentation.common.toUiText
 import com.drdisagree.teledrive.presentation.components.GridZoomLevel
 import com.drdisagree.teledrive.presentation.components.MAX_GRID_COLUMNS
 import com.drdisagree.teledrive.presentation.components.MIN_GRID_COLUMNS
+import com.drdisagree.teledrive.presentation.components.ALBUM_SORT_FIELDS
 import com.drdisagree.teledrive.presentation.components.FileInfoTarget
 import com.drdisagree.teledrive.presentation.components.GALLERY_SORT_FIELDS
 import com.drdisagree.teledrive.presentation.components.SelectionCapabilities
@@ -150,16 +151,21 @@ class GalleryViewModel(
         )
     }.distinctUntilChanged()
 
-    private val albums: Flow<List<MediaAlbum>> = sort
-        .map { (field, _) -> field }
+    private val albumSort = settingsRepository.preferences
+        .map { prefs ->
+            val field = prefs.albumSortField.takeIf { it in ALBUM_SORT_FIELDS } ?: FileSortField.DATE_TAKEN
+            field to prefs.albumSortDirection
+        }
         .distinctUntilChanged()
-        .flatMapLatest { sortField ->
+
+    private val albums: Flow<List<MediaAlbum>> = albumSort
+        .flatMapLatest { (field, direction) ->
             if (isAlbumView) flowOf(emptyList())
-            else if (hidden) fileRepository.observeHiddenAlbums(sortField)
-            else if (archived) fileRepository.observeArchivedAlbums(sortField)
+            else if (hidden) fileRepository.observeHiddenAlbums(field, direction)
+            else if (archived) fileRepository.observeArchivedAlbums(field, direction)
             else combine(
-                fileRepository.observeFavoritesAlbum(sortField),
-                fileRepository.observeAlbums(sortField)
+                fileRepository.observeFavoritesAlbum(field),
+                fileRepository.observeAlbums(field, direction)
             ) { favoritesAlbum, folders -> listOfNotNull(favoritesAlbum) + folders }
         }
 
@@ -207,11 +213,12 @@ class GalleryViewModel(
             .distinctUntilChanged(),
         combine(
             albums,
-            settingsRepository.preferences.map { it.galleryViewMode }.distinctUntilChanged()
-        ) { albumList, mode -> albumList to mode }
+            settingsRepository.preferences.map { it.galleryViewMode }.distinctUntilChanged(),
+            albumSort
+        ) { albumList, mode, order -> Triple(albumList, mode, order) }
     ) { currentTab, (field, direction), selectionState, sizes, extras ->
         val (selected, capabilities) = selectionState
-        val (albumList, mode) = extras
+        val (albumList, mode, albumOrder) = extras
         val (gridSize, albumGridSize) = sizes
         GalleryUiState(
             tab = currentTab,
@@ -223,6 +230,8 @@ class GalleryViewModel(
             albumGridSize = albumGridSize,
             sortField = field,
             sortDirection = direction,
+            albumSortField = albumOrder.first,
+            albumSortDirection = albumOrder.second,
             selection = selected,
             capabilities = capabilities,
             loaded = true
@@ -288,6 +297,12 @@ class GalleryViewModel(
             settingsRepository.update {
                 it.copy(gallerySortField = field, gallerySortDirection = direction)
             }
+        }
+    }
+
+    fun setAlbumSort(field: FileSortField, direction: SortDirection) {
+        viewModelScope.launch {
+            settingsRepository.update { it.copy(albumSortField = field, albumSortDirection = direction) }
         }
     }
 

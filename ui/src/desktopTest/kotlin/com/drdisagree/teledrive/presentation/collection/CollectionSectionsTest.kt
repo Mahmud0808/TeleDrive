@@ -22,6 +22,7 @@ import com.drdisagree.teledrive.domain.model.GalleryDay
 import com.drdisagree.teledrive.domain.model.GalleryEntry
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.MediaAlbum
+import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.model.UserPreferences
 import com.drdisagree.teledrive.domain.model.ViewMode
 import com.drdisagree.teledrive.domain.repository.FileRepository
@@ -81,7 +82,7 @@ class CollectionSectionsTest {
     )
 
     private val files = object : FileRepository by unused() {
-        override fun observeHiddenAlbums(sortField: FileSortField) =
+        override fun observeHiddenAlbums(sortField: FileSortField, direction: SortDirection) =
             flowOf(listOf(MediaAlbum("folder", "Fixture", 1, null, 1)))
         override fun galleryDays(spec: FileQuerySpec) = flowOf(emptyList<GalleryDay>())
         override suspend fun getFiles(ids: List<String>) = emptyList<DriveFile>()
