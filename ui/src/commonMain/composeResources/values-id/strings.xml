@@ -41,6 +41,15 @@
         <item quantity="one">%1$d file terenkripsi dilewati. Pulihkan kunci Anda untuk mengindeksnya.</item>
         <item quantity="other">%1$d file terenkripsi dilewati. Pulihkan kunci Anda untuk mengindeksnya.</item>
     </plurals>
+    <plurals name="home_encrypted_message">
+        <item quantity="other">%1$d file di drive ini terenkripsi. Pulihkan kunci enkripsi Anda untuk melihatnya.</item>
+    </plurals>
+    <plurals name="channels_encrypted_files">
+        <item quantity="other">%1$d file terenkripsi</item>
+    </plurals>
+    <string name="home_encrypted_title">File terenkripsi ditemukan</string>
+    <string name="home_encrypted_open_settings">Buka pengaturan</string>
+    <string name="home_encrypted_later">Nanti</string>
     <plurals name="home_saving_changes_left">
         <item quantity="one">Tersisa %1$d file</item>
         <item quantity="other">Tersisa %1$d file</item>
@@ -440,7 +449,7 @@
     <string name="preview_archive_failed">Gagal membuka arsip</string>
     <string name="preview_archive_format_title">Arsip %1$s</string>
     <string name="preview_archive_packed_summary">%1$s dikompres dari %2$s</string>
-    <string name="preview_archive_packed_summary_saved">%1$s dikompres dari %2$s, lebih hemat %3$d%%</string>
+    <string name="preview_archive_packed_summary_saved">%1$s dikompres dari %2$s, lebih hemat %3$d%</string>
     <string name="preview_archived">Diarsipkan</string>
     <string name="preview_back_10_seconds">Mundur 10 detik</string>
     <string name="preview_chevron">chevron</string>
