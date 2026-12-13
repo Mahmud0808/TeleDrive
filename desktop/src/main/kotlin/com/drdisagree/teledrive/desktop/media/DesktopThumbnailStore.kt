@@ -36,8 +36,8 @@ import org.apache.pdfbox.rendering.PDFRenderer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
@@ -61,8 +61,6 @@ class DesktopThumbnailStore(
     private val generationSemaphore = Semaphore(3)
 
     init {
-        // Thumbnails cached before encryption defaulted on sit in plaintext. Seal them in
-        // place once, unless the user has explicitly turned thumbnail encryption off.
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             runCatching { migratePlaintextThumbnails() }
         }
@@ -81,7 +79,6 @@ class DesktopThumbnailStore(
     }
 
     private suspend fun sealInPlace(cached: ThumbnailEntity, plain: ByteArray) {
-        // Skip if a fresh thumbnail replaced this row while the sweep was running.
         if (thumbnailDao.byFileId(cached.fileId) != cached) return
         val sealed = streamCrypto.encryptBytes(thumbnailKey(), plain)
         val file = File(cached.path)
@@ -91,6 +88,7 @@ class DesktopThumbnailStore(
             )
         }
     }
+
     private val videoSemaphore = Semaphore(2)
     private val streamServer = MediaStreamServer(responseLimit = STREAM_RESPONSE_BYTES)
 
@@ -115,13 +113,9 @@ class DesktopThumbnailStore(
         }
         thumbnailDao.touch(fileId, System.currentTimeMillis())
         val raw = file.readBytes()
-        if (cached.encrypted) {
-            return runCatching { streamCrypto.decryptBytes(thumbnailKey(), raw) }.getOrNull()
-        }
-        if (settingsRepository.preferences.first().encryptThumbnails) {
-            sealInPlace(cached, raw)
-        }
-        return raw
+        return if (cached.encrypted) {
+            runCatching { streamCrypto.decryptBytes(thumbnailKey(), raw) }.getOrNull()
+        } else raw
     }
 
     override suspend fun telegramThumbnailFile(fileId: String): File? {

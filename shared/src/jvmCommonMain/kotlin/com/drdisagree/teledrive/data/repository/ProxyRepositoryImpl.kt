@@ -19,10 +19,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 /**
  * Kept here, not in TDLib: an auth reset deletes the session database along with the only working
@@ -37,8 +37,6 @@ class ProxyRepositoryImpl(
 ) : ProxyRepository {
 
     init {
-        // Rows saved before credentials were sealed hold plaintext. Rewrite them in place;
-        // reads treat an unprefixed value as legacy plaintext until this sweep reaches it.
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             runCatching { migrateLegacyCredentials() }
                 .onFailure { SafeLog.w(TAG, "Could not migrate saved proxy credentials", it) }
@@ -52,7 +50,6 @@ class ProxyRepositoryImpl(
                 password = entity.password?.let(::sealLegacy),
                 secret = entity.secret?.let(::sealLegacy)
             )
-            // Re-read before writing so a save that landed during the sweep is not clobbered.
             if (migrated != entity && proxyDao.byId(entity.id) == entity) {
                 proxyDao.upsert(migrated)
             }

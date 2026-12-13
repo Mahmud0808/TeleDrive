@@ -196,7 +196,7 @@ desktop/              # Desktop shell: window, tray, ciphers, schedulers, packag
 
 | 层级 | 保护内容 |
 | --- | --- |
-| 设备上 | Room 和 TDLib 数据库用随机密钥封存，该密钥由平台封装（Android Keystore、Windows DPAPI，或 Linux 和 macOS 上的本地文件密钥）。缩略图和缓存默认使用 AES-GCM 加密。 |
+| 设备上 | TDLib 数据库、Telegram 凭据和已保存的代理凭据用随机密钥封存，该密钥由平台封装（Android Keystore、Windows DPAPI，或 Linux 和 macOS 上的本地文件密钥）。缩略图默认使用 AES-GCM 加密。Room 索引（文件名、文件夹结构、本地路径和哈希）是未加密的 SQLite，由 Android 应用沙盒或桌面账户权限保护，因此复制应用数据的人可以读取这些元数据。 |
 | Telegram 中 | 开启加密后，频道里只有封存的字节、随机文件名、加密的说明文字和加密的文件夹树。 |
 | 密钥保管 | 内容密钥是随机生成的，由平台主密钥封装，不会以未封装的形式离开设备。 |
 | 恢复 | 内容密钥备份在你的频道中，用你的口令封存（PBKDF2，31 万次迭代）。在新设备上恢复它即可解锁一切。 |

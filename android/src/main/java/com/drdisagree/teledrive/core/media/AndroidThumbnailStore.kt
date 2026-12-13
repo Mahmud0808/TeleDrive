@@ -29,8 +29,8 @@ import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
@@ -56,8 +56,6 @@ class AndroidThumbnailStore(
     private val generationSemaphore = Semaphore(3)
 
     init {
-        // Thumbnails cached before encryption defaulted on sit in plaintext. Seal them in
-        // place once, unless the user has explicitly turned thumbnail encryption off.
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             runCatching { migratePlaintextThumbnails() }
         }
@@ -76,7 +74,6 @@ class AndroidThumbnailStore(
     }
 
     private suspend fun sealInPlace(cached: ThumbnailEntity, plain: ByteArray) {
-        // Skip if a fresh thumbnail replaced this row while the sweep was running.
         if (thumbnailDao.byFileId(cached.fileId) != cached) return
         val sealed = streamCrypto.encryptBytes(thumbnailKey(), plain)
         val file = File(cached.path)
@@ -97,15 +94,11 @@ class AndroidThumbnailStore(
             if (file.exists()) {
                 thumbnailDao.touch(fileId, System.currentTimeMillis())
                 val raw = file.readBytes()
-                if (cached.encrypted) {
-                    return runCatching {
+                return if (cached.encrypted) {
+                    runCatching {
                         streamCrypto.decryptBytes(thumbnailKey(), raw)
                     }.getOrNull()
-                }
-                if (settingsRepository.preferences.first().encryptThumbnails) {
-                    sealInPlace(cached, raw)
-                }
-                return raw
+                } else raw
             }
             thumbnailDao.delete(fileId)
         }
