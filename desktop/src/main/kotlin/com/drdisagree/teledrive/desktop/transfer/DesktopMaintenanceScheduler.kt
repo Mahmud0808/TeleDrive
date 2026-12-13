@@ -7,9 +7,11 @@ import com.drdisagree.teledrive.core.update.UpdateChecker
 import com.drdisagree.teledrive.core.update.UpdateNotices
 import com.drdisagree.teledrive.domain.model.BackupTrigger
 import com.drdisagree.teledrive.domain.repository.BackupRepository
+import com.drdisagree.teledrive.domain.repository.CacheRepository
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.TelegramAuthRepository
+import com.drdisagree.teledrive.domain.repository.TrashRepository
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -38,6 +40,8 @@ class DesktopMaintenanceScheduler(
     private val folderWatcher: DesktopFolderWatcher,
     private val updateChecker: UpdateChecker,
     private val updateNotices: UpdateNotices,
+    private val cacheRepository: CacheRepository,
+    private val trashRepository: TrashRepository,
     dispatchers: DispatcherProvider
 ) : MaintenanceScheduler {
 
@@ -45,6 +49,7 @@ class DesktopMaintenanceScheduler(
     private val jobs = mutableListOf<Job>()
     private var updateJob: Job? = null
     private var scheduled: List<Any>? = null
+    private var housekeepingJob: Job? = null
 
     @Synchronized
     override fun scheduleUpdateCheck(enabled: Boolean) {
@@ -83,6 +88,15 @@ class DesktopMaintenanceScheduler(
         updateChecks: Boolean
     ) {
         if (updateChecks != (updateJob != null)) scheduleUpdateCheck(updateChecks)
+        if (housekeepingJob == null) {
+            housekeepingJob = scope.launch {
+                while (isActive) {
+                    delay(HOUSEKEEPING_DELAY_MINUTES.minutes)
+                    runCatching { keepHouse() }
+                    delay(HOUSEKEEPING_INTERVAL_HOURS.hours - HOUSEKEEPING_DELAY_MINUTES.minutes)
+                }
+            }
+        }
         val params = listOf(backupEnabled, backupIntervalHours, instantBackup)
         if (params == scheduled) return
         scheduled = params
@@ -113,6 +127,16 @@ class DesktopMaintenanceScheduler(
         }
     }
 
+    private suspend fun keepHouse() {
+        val prefs = settingsRepository.preferences.first()
+        cacheRepository.enforceLimit(prefs.maxCacheSizeMb.toLong() * 1024 * 1024)
+        if (!prefs.onboardingComplete || prefs.trashAutoClearDays <= 0) return
+        val ready = withTimeoutOrNull(AUTH_TIMEOUT_SECONDS.seconds) {
+            telegramAuthRepository.authState.first { it == TelegramAuthState.Ready }
+        } != null
+        if (ready) trashRepository.clearExpired(prefs.trashAutoClearDays)
+    }
+
     private fun backupFolders(): Flow<Set<String>> = channelRepository.observeChannels()
         .map { channels -> channels.flatMapTo(HashSet()) { it.backingUpFolders } }
         .distinctUntilChanged()
@@ -133,5 +157,7 @@ class DesktopMaintenanceScheduler(
         const val AUTH_TIMEOUT_SECONDS = 45
         const val UPDATE_POLL_MINUTES = 60
         const val UPDATE_INTERVAL_HOURS = 24
+        const val HOUSEKEEPING_DELAY_MINUTES = 5
+        const val HOUSEKEEPING_INTERVAL_HOURS = 24
     }
 }
