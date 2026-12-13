@@ -69,6 +69,7 @@
         <item quantity="other">%1$d Übertragungen laufen</item>
     </plurals>
     <string name="home_transfers_done">%1$s erledigt · %2$s von %3$s</string>
+    <string name="home_session_detail">%1$s · %2$s von %3$s</string>
     <plurals name="home_transfers_failed">
         <item quantity="one">%1$d Übertragung fehlgeschlagen</item>
         <item quantity="other">%1$d Übertragungen fehlgeschlagen</item>

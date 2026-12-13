@@ -75,6 +75,7 @@ import com.drdisagree.teledrive.resources.home_failed_count
 import com.drdisagree.teledrive.resources.home_not_backed_up_count
 import com.drdisagree.teledrive.resources.home_scan_now
 import com.drdisagree.teledrive.resources.home_scanning
+import com.drdisagree.teledrive.resources.home_session_detail
 import com.drdisagree.teledrive.resources.home_session_progress
 import com.drdisagree.teledrive.resources.home_status_rebuilding
 import com.drdisagree.teledrive.resources.home_transfers_done
@@ -207,11 +208,16 @@ internal fun BackupCard(
                     val session = state.activeBackup
                     Text(
                         text = when {
-                            session != null -> pluralStringResource(
-                                Res.plurals.home_session_progress,
-                                session.totalFiles,
-                                session.completedFiles,
-                                session.totalFiles
+                            session != null -> stringResource(
+                                Res.string.home_session_detail,
+                                pluralStringResource(
+                                    Res.plurals.home_session_progress,
+                                    session.totalFiles,
+                                    session.completedFiles,
+                                    session.totalFiles
+                                ),
+                                Formatters.bytes(session.transferredBytes),
+                                Formatters.bytes(session.totalBytes)
                             )
 
                             transfersRunning -> stringResource(

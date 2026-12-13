@@ -55,6 +55,7 @@
         <item quantity="other">전송 %1$d개 진행 중</item>
     </plurals>
     <string name="home_transfers_done">%1$s 완료 · %2$s / %3$s</string>
+    <string name="home_session_detail">%1$s · %2$s / %3$s</string>
     <plurals name="home_transfers_failed">
         <item quantity="other">전송 %1$d개 실패</item>
     </plurals>
