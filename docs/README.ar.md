@@ -71,7 +71,7 @@
 
 ### Windows
 
-نزّل `TeleDrive-<version>.msi` من [صفحة الإصدارات](../../../releases) وشغّله.
+نزّل `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` من [صفحة الإصدارات](../../../releases) وشغّله.
 يُثبَّت لكل مستخدم دون طلب صلاحيات المسؤول، ويضيف اختصارات في قائمة Start وسطح المكتب،
 ويمكن إلغاء تثبيته من إعدادات Windows. تُحفظ جلستك وإعداداتك
 في `%APPDATA%\TeleDrive` وتبقى بعد إعادة التثبيت.
@@ -92,6 +92,12 @@
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 ثم افتح TeleDrive من قائمة التطبيقات.
@@ -185,7 +191,9 @@ AAR من [`tdlibx/td`](https://github.com/tdlibx/td) عبر JitPack على Andro
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer (.exe)
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder

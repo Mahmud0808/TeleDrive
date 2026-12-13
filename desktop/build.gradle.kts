@@ -136,6 +136,7 @@ if (System.getProperty("os.name").lowercase().contains("win")) {
             "run",
             "hotRun",
             "packageMsi",
+            "packageExe",
             "packageDeb",
             "packageDmg",
             "createDistributable",
@@ -278,7 +279,7 @@ compose.desktop {
         providers.gradleProperty("desktopJavaHome").orNull?.let { javaHome = it }
 
         nativeDistributions {
-            targetFormats(TargetFormat.Msi, TargetFormat.Deb, TargetFormat.Dmg)
+            targetFormats(TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb, TargetFormat.Dmg)
             appResourcesRootDir.set(layout.buildDirectory.dir("appResources"))
             packageName = if (ciBuild) "TeleDrive CI" else "TeleDrive"
             packageVersion = libs.versions.appVersion.get()
@@ -396,6 +397,51 @@ val packageDebUser = tasks.register("packageDebUser") {
             commandLine("dpkg-deb", "--build", work.absolutePath, debFile.get().asFile.absolutePath)
         }.result.get()
         work.deleteRecursively()
+    }
+}
+
+val RPM_DEPENDS = listOf(
+    "libssl.so.3()(64bit)",
+    "libcrypto.so.3()(64bit)",
+    "libz.so.1()(64bit)",
+    "libstdc++.so.6()(64bit)",
+    "vlc-libs",
+    "vlc-plugins-base",
+    "vlc-plugins-video-out",
+    "vlc-plugin-ffmpeg"
+).joinToString(", ")
+
+val packageRpmUser = tasks.register("packageRpmUser") {
+    description = "Builds an installable .rpm with declared system dependencies via jpackage"
+    group = "distribution"
+    dependsOn("createDistributable")
+    notCompatibleWithConfigurationCache("runs jpackage from a doLast closure")
+    val appImage = layout.buildDirectory.dir("compose/binaries/main/app/TeleDrive")
+    val destDir = layout.buildDirectory.dir("rpm")
+    val javaHome = providers.gradleProperty("desktopJavaHome").orNull
+    val jpackage = javaHome?.let { File(it, "bin/jpackage") }
+        ?: File(System.getProperty("java.home"), "bin/jpackage")
+    inputs.dir(appImage)
+    outputs.dir(destDir)
+    doLast {
+        destDir.get().asFile.deleteRecursively()
+        providers.exec {
+            commandLine(
+                jpackage.absolutePath,
+                "--type", "rpm",
+                "--app-image", appImage.get().asFile.absolutePath,
+                "--name", "TeleDrive",
+                "--app-version", debVersion,
+                "--vendor", "DrDisagree",
+                "--linux-package-name", "teledrive",
+                "--linux-package-deps", RPM_DEPENDS,
+                "--linux-rpm-license-type", "Apache-2.0",
+                "--linux-shortcut",
+                "--linux-app-category", "Network",
+                "--linux-menu-group", "Network",
+                "--dest", destDir.get().asFile.absolutePath
+            )
+        }.result.get()
     }
 }
 

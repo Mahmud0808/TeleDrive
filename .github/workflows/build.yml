@@ -82,13 +82,15 @@ jobs:
           path: desktop/build/vlc
           key: vlc-natives-${{ hashFiles('desktop/build.gradle.kts') }}
 
-      - name: Package installer
-        run: ./gradlew :desktop:packageMsi -PciBuild
+      - name: Package installers
+        run: ./gradlew :desktop:packageMsi :desktop:packageExe -PciBuild
 
       - uses: actions/upload-artifact@v7
         with:
           name: TeleDrive-windows
-          path: desktop/build/compose/binaries/main/msi/*.msi
+          path: |
+            desktop/build/compose/binaries/main/msi/*.msi
+            desktop/build/compose/binaries/main/exe/*.exe
           if-no-files-found: error
 
   linux:
@@ -115,10 +117,22 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ./desktop/build/deb/*.deb
 
+      - name: Package .rpm
+        run: |
+          sudo apt-get install -y rpm
+          ./gradlew :desktop:packageRpmUser
+
+      - name: Verify the .rpm installs on Fedora
+        run: |
+          docker run --rm -v "$PWD/desktop/build/rpm:/rpm" fedora:latest \
+            sh -c 'dnf install -y /rpm/*.rpm'
+
       - uses: actions/upload-artifact@v7
         with:
           name: TeleDrive-linux
-          path: desktop/build/deb/*.deb
+          path: |
+            desktop/build/deb/*.deb
+            desktop/build/rpm/*.rpm
           if-no-files-found: error
 
   appimage:

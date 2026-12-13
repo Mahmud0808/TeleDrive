@@ -70,7 +70,7 @@ szyfrowanie, transfery i całą warstwę UI, a wszystkie przeglądają ten sam d
 
 ### Windows
 
-Pobierz `TeleDrive-<version>.msi` ze [strony wydań](../../../releases) i
+Pobierz `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` ze [strony wydań](../../../releases) i
 uruchom go. Instaluje się dla bieżącego użytkownika bez pytania o uprawnienia
 administratora, dodaje skróty w menu Start i na pulpicie, a odinstalować go można
 w Ustawieniach Windows. Sesja i ustawienia są w `%APPDATA%\TeleDrive` i przetrwają
@@ -92,6 +92,12 @@ trzeba niczego doinstalowywać.
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 Następnie otwórz TeleDrive z menu aplikacji.
@@ -191,7 +197,9 @@ Android Studio. Wskaż buildowi pełne JDK właściwością `desktopJavaHome` w 
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer (.exe)
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder

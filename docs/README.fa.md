@@ -71,7 +71,7 @@ Windows، Linux x86_64 و macOS را می‌سازد. همه آن‌ها موت�
 
 ### Windows
 
-فایل `TeleDrive-<version>.msi` را از [صفحه انتشارها](../../../releases) بارگیری و
+فایل `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` را از [صفحه انتشارها](../../../releases) بارگیری و
 اجرا کنید. برای هر کاربر جداگانه و بدون درخواست دسترسی مدیر نصب می‌شود، میانبرهای منوی Start و دسکتاپ
 را اضافه می‌کند و از تنظیمات Windows حذف می‌شود. نشست و تنظیمات شما
 در `%APPDATA%\TeleDrive` ذخیره می‌شوند و پس از نصب دوباره باقی می‌مانند.
@@ -92,6 +92,12 @@ Windows، Linux x86_64 و macOS را می‌سازد. همه آن‌ها موت�
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 سپس TeleDrive را از منوی برنامه‌ها باز کنید.
@@ -186,7 +192,9 @@ Linux و macOS روی Apple Silicon)، پس به ابزار ساخت بومی ن
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer (.exe)
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder

@@ -69,7 +69,7 @@ exploran la misma unidad.
 
 ### Windows
 
-Descarga `TeleDrive-<version>.msi` desde la [página de releases](../../../releases) y
+Descarga `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` desde la [página de releases](../../../releases) y
 ejecútalo. Se instala por usuario sin pedir permisos de administrador, agrega
 accesos directos al menú Inicio y al escritorio, y se desinstala desde
 Configuración de Windows. Tu sesión y tus ajustes viven en `%APPDATA%\TeleDrive`
@@ -91,6 +91,12 @@ no hay nada más que instalar.
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 Luego abre TeleDrive desde el menú de aplicaciones.
@@ -192,7 +198,9 @@ tu `~/.gradle/gradle.properties` global, y luego:
 
 ```bash
 ./gradlew :desktop:packageMsi           # instalador de Windows
+./gradlew :desktop:packageExe           # instalador de Windows (.exe)
 ./gradlew :desktop:packageDebUser       # .deb de Linux con dependencias del sistema
+./gradlew :desktop:packageRpmUser       # .rpm de Linux con dependencias del sistema
 ./gradlew :desktop:packageAppImage      # AppImage de Linux, para cualquier distro
 ./gradlew :desktop:packageDmg           # imagen de disco de macOS
 ./gradlew :desktop:createDistributable  # carpeta de app portable

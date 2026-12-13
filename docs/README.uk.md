@@ -70,7 +70,7 @@ TeleDrive зберігає ваші файли в приватному кана�
 
 ### Windows
 
-Завантажте `TeleDrive-<version>.msi` зі [сторінки релізів](../../../releases) і
+Завантажте `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` зі [сторінки релізів](../../../releases) і
 запустіть його. Він встановлюється для поточного користувача без запиту прав
 адміністратора, додає ярлики в меню «Пуск» і на робочий стіл, а видаляється через
 Параметри Windows. Ваш сеанс і налаштування зберігаються в `%APPDATA%\TeleDrive`
@@ -92,6 +92,12 @@ TeleDrive зберігає ваші файли в приватному кана�
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 Потім відкрийте TeleDrive з меню застосунків.
@@ -192,7 +198,9 @@ macOS на Apple Silicon), тож нативний тулчейн не потр�
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer (.exe)
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder

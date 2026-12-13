@@ -70,7 +70,7 @@ stesso drive.
 
 ### Windows
 
-Scarica `TeleDrive-<version>.msi` dalla [pagina delle release](../../../releases) ed
+Scarica `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` dalla [pagina delle release](../../../releases) ed
 eseguilo. Si installa per utente senza richiedere i permessi di amministratore,
 aggiunge collegamenti al menu Start e sul desktop e si disinstalla da
 Impostazioni di Windows. La tua sessione e le impostazioni si trovano in
@@ -92,6 +92,12 @@ non devi installare nient'altro.
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 Poi apri TeleDrive dal menu delle applicazioni.
@@ -194,7 +200,9 @@ Indica alla build un JDK completo con una proprietà `desktopJavaHome` nel tuo
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer (.exe)
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder

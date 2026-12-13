@@ -64,7 +64,7 @@ TeleDrive 把你的文件存放在你自己账号下的私有 Telegram 频道里
 
 ### Windows
 
-从[发布页](../../../releases)下载 `TeleDrive-<version>.msi` 并运行。它按用户安装，无需管理员权限，会添加开始菜单和桌面快捷方式，并可在 Windows 设置中卸载。你的会话和设置保存在 `%APPDATA%\TeleDrive`，重新安装后依然保留。
+从[发布页](../../../releases)下载 `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` 并运行。它按用户安装，无需管理员权限，会添加开始菜单和桌面快捷方式，并可在 Windows 设置中卸载。你的会话和设置保存在 `%APPDATA%\TeleDrive`，重新安装后依然保留。
 
 ### Linux (x86_64)
 
@@ -80,6 +80,12 @@ TeleDrive 把你的文件存放在你自己账号下的私有 Telegram 频道里
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 然后从应用程序菜单打开 TeleDrive。
@@ -148,7 +154,9 @@ TDLib 原生库在所有平台上都是预编译的：Android 上通过 JitPack 
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer (.exe)
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder

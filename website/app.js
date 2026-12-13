@@ -15,8 +15,8 @@
 
   const PLATFORMS = {
     android: { label: "Android", pick: /-arm64-v8a-release\.apk$/i, family: /\.apk$/i },
-    windows: { label: "Windows", pick: /\.msi$/i, family: /\.msi$/i },
-    linux: { label: "Linux", pick: /-x86_64\.AppImage$/i, fallback: /_amd64\.deb$/i, family: /\.(AppImage|deb)$/i },
+    windows: { label: "Windows", pick: /\.msi$/i, family: /\.(msi|exe)$/i },
+    linux: { label: "Linux", pick: /-x86_64\.AppImage$/i, fallback: /_amd64\.deb$/i, family: /\.(AppImage|deb|rpm)$/i },
     macos: { label: "macOS", pick: /\.dmg$/i, family: /\.dmg$/i },
   };
 
@@ -298,6 +298,9 @@
     const debCommand = item.querySelector('[data-slot="deb-command"]');
     const deb = debCommand && newestAsset(releases, /_amd64\.deb$/i);
     if (deb) swapText(debCommand, `sudo apt install ./${deb.asset.name}`);
+    const rpmCommand = item.querySelector('[data-slot="rpm-command"]');
+    const rpm = rpmCommand && newestAsset(releases, /\.x86_64\.rpm$/i);
+    if (rpm) swapText(rpmCommand, `sudo dnf install ./${rpm.asset.name}`);
 
     const list = item.querySelector('[data-slot="variants"]');
     if (list) renderVariants(list, found.release);

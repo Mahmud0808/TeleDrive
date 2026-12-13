@@ -68,7 +68,7 @@ macOS 데스크톱 앱을 만듭니다. 모두 저장 엔진, 암호화, 전송,
 
 ### Windows
 
-[릴리스 페이지](../../../releases)에서 `TeleDrive-<version>.msi`를 다운로드하여
+[릴리스 페이지](../../../releases)에서 `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe`를 다운로드하여
 실행하세요. 관리자 권한 요청 없이 사용자별로 설치되고, 시작 메뉴와 바탕 화면
 바로가기를 추가하며, Windows 설정에서 제거할 수 있습니다. 세션과 설정은
 `%APPDATA%\TeleDrive`에 저장되며 다시 설치해도 유지됩니다.
@@ -89,6 +89,12 @@ macOS 데스크톱 앱을 만듭니다. 모두 저장 엔진, 암호화, 전송,
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 그런 다음 애플리케이션 메뉴에서 TeleDrive를 여세요.
@@ -183,7 +189,9 @@ JitPack을 통한 [`tdlibx/td`](https://github.com/tdlibx/td) AAR을, 데스크�
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer (.exe)
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder

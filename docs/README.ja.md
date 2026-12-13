@@ -69,7 +69,7 @@ Compose Multiplatform のコードベースから提供されます。ストレ�
 
 ### Windows
 
-[リリースページ](../../../releases)から `TeleDrive-<version>.msi` をダウンロードして
+[リリースページ](../../../releases)から `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` をダウンロードして
 実行します。管理者の確認なしでユーザーごとにインストールされ、スタートメニューと
 デスクトップにショートカットが追加されます。アンインストールは Windows の設定から行えます。
 セッションと設定は `%APPDATA%\TeleDrive` に保存され、再インストール後も残ります。
@@ -90,6 +90,12 @@ Compose Multiplatform のコードベースから提供されます。ストレ�
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 その後、アプリケーションメニューから TeleDrive を開きます。
@@ -185,7 +191,9 @@ Android では JitPack 経由の [`tdlibx/td`](https://github.com/tdlibx/td) AAR
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer (.exe)
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder

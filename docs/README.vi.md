@@ -69,7 +69,7 @@ hóa, truyền tải và toàn bộ lớp giao diện, và tất cả đều duy
 
 ### Windows
 
-Tải `TeleDrive-<version>.msi` từ [trang phát hành](../../../releases) và chạy
+Tải `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` từ [trang phát hành](../../../releases) và chạy
 nó. Ứng dụng được cài cho từng người dùng, không hỏi quyền quản trị, thêm lối tắt
 vào menu Start và màn hình nền, và gỡ cài đặt được từ Windows Settings. Phiên và
 cài đặt của bạn nằm trong `%APPDATA%\TeleDrive` và được giữ lại khi cài lại.
@@ -90,6 +90,12 @@ không cần cài thêm gì.
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 Sau đó mở TeleDrive từ menu ứng dụng.
@@ -186,7 +192,9 @@ Trỏ bản dựng đến một JDK đầy đủ bằng thuộc tính `desktopJa
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer (.exe)
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder

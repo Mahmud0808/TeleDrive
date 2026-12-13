@@ -68,7 +68,7 @@ macOS डेस्कटॉप ऐप बनते हैं। इनमें 
 
 ### Windows
 
-[रिलीज़ पेज](../../../releases) से `TeleDrive-<version>.msi` डाउनलोड करें और उसे
+[रिलीज़ पेज](../../../releases) से `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` डाउनलोड करें और उसे
 चलाएं। यह एडमिन प्रॉम्प्ट के बिना मौजूदा यूज़र के लिए इंस्टॉल होता है, Start मेन्यू और
 डेस्कटॉप पर शॉर्टकट जोड़ता है, और Windows Settings से अनइंस्टॉल होता है। आपका सेशन
 और सेटिंग्स `%APPDATA%\TeleDrive` में रहती हैं और दोबारा इंस्टॉल करने पर भी बनी
@@ -90,6 +90,12 @@ macOS डेस्कटॉप ऐप बनते हैं। इनमें 
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 फिर ऐप्लिकेशन मेन्यू से TeleDrive खोलें।
@@ -186,7 +192,9 @@ Linux और Apple Silicon macOS) पर [tdlight](https://github.com/tdlight-te
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer (.exe)
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder

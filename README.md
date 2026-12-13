@@ -68,10 +68,11 @@ transfers and the entire UI layer, and all of them browse the same drive.
 
 ### Windows
 
-Download `TeleDrive-<version>.msi` from the [releases page](../../releases) and
-run it. It installs per user with no admin prompt, adds Start menu and desktop
-shortcuts, and uninstalls from Windows Settings. Your session and settings live
-in `%APPDATA%\TeleDrive` and survive reinstalls.
+Download `TeleDrive-<version>.msi` (or `TeleDrive-<version>.exe`) from the
+[releases page](../../releases) and run it. It installs per user with no admin
+prompt, adds Start menu and desktop shortcuts, and uninstalls from Windows
+Settings. Your session and settings live in `%APPDATA%\TeleDrive` and survive
+reinstalls.
 
 ### Linux (x86_64)
 
@@ -89,6 +90,12 @@ there is nothing else to install.
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 Then open TeleDrive from the applications menu.
@@ -184,7 +191,9 @@ Point the build at a full JDK with a `desktopJavaHome` property in your global
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer as .exe
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder

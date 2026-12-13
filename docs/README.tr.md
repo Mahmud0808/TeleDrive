@@ -68,7 +68,7 @@ x86_64 ve macOS masaüstü uygulamalarını oluşturur. Hepsi depolama motorunu,
 
 ### Windows
 
-[Sürümler sayfasından](../../../releases) `TeleDrive-<version>.msi` dosyasını
+[Sürümler sayfasından](../../../releases) `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` dosyasını
 indirip çalıştırın. Yönetici izni istemeden kullanıcı bazında kurulur, Başlat
 menüsüne ve masaüstüne kısayol ekler ve Windows Ayarları'ndan kaldırılır.
 Oturumunuz ve ayarlarınız `%APPDATA%\TeleDrive` içinde durur ve yeniden
@@ -90,6 +90,12 @@ kurulumlarda korunur.
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 Ardından TeleDrive'ı uygulamalar menüsünden açın.
@@ -188,7 +194,9 @@ derlemeyi tam bir JDK'ya yönlendirin, ardından:
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer (.exe)
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder

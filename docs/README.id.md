@@ -70,7 +70,7 @@ drive yang sama.
 
 ### Windows
 
-Unduh `TeleDrive-<version>.msi` dari [halaman rilis](../../../releases) lalu
+Unduh `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` dari [halaman rilis](../../../releases) lalu
 jalankan. Instalasi per pengguna tanpa permintaan admin, menambahkan pintasan di
 menu Start dan desktop, dan bisa dihapus dari Pengaturan Windows. Sesi dan
 pengaturan Anda disimpan di `%APPDATA%\TeleDrive` dan tetap ada setelah instal
@@ -92,6 +92,12 @@ tidak ada lagi yang perlu diinstal.
 
 ```bash
 sudo apt install ./teledrive_<version>_amd64.deb
+```
+
+**.rpm** (Fedora)
+
+```bash
+sudo dnf install ./teledrive-<version>-1.x86_64.rpm
 ```
 
 Lalu buka TeleDrive dari menu aplikasi.
@@ -192,7 +198,9 @@ di `~/.gradle/gradle.properties` global Anda, lalu:
 
 ```bash
 ./gradlew :desktop:packageMsi           # Windows installer
+./gradlew :desktop:packageExe           # Windows installer (.exe)
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
+./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
 ./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
 ./gradlew :desktop:packageDmg           # macOS disk image
 ./gradlew :desktop:createDistributable  # portable app folder
