@@ -67,7 +67,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class GalleryViewModel(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val fileRepository: FileRepository,
     private val trashRepository: TrashRepository,
     private val transferRepository: TransferRepository,
@@ -103,9 +103,18 @@ class GalleryViewModel(
     private val isAlbumView = route != null || collectionRoute?.overview == false
 
     private val tab = MutableStateFlow(GalleryTab.ALL)
-    private val sort = settingsRepository.preferences
-        .map { it.gallerySortField to it.gallerySortDirection }
-        .distinctUntilChanged()
+    private val ownSort = route != null || collectionRoute != null
+    private val sort = combine(
+        settingsRepository.preferences.map { it.gallerySortField to it.gallerySortDirection },
+        savedStateHandle.getStateFlow<String?>(LOCAL_SORT_FIELD, null),
+        savedStateHandle.getStateFlow<String?>(LOCAL_SORT_DIRECTION, null)
+    ) { global, field, direction ->
+        if (field != null && direction != null) {
+            FileSortField.valueOf(field) to SortDirection.valueOf(direction)
+        } else {
+            global
+        }
+    }.distinctUntilChanged()
 
     val listPosition = ListPosition(savedStateHandle)
 
@@ -139,8 +148,8 @@ class GalleryViewModel(
         )
     }.distinctUntilChanged()
 
-    private val albums: Flow<List<MediaAlbum>> = settingsRepository.preferences
-        .map { it.gallerySortField }
+    private val albums: Flow<List<MediaAlbum>> = sort
+        .map { (field, _) -> field }
         .distinctUntilChanged()
         .flatMapLatest { sortField ->
             if (isAlbumView) flowOf(emptyList())
@@ -268,6 +277,11 @@ class GalleryViewModel(
     }
 
     fun setSort(field: FileSortField, direction: SortDirection) {
+        if (ownSort) {
+            savedStateHandle[LOCAL_SORT_FIELD] = field.name
+            savedStateHandle[LOCAL_SORT_DIRECTION] = direction.name
+            return
+        }
         viewModelScope.launch {
             settingsRepository.update {
                 it.copy(gallerySortField = field, gallerySortDirection = direction)
@@ -545,5 +559,7 @@ class GalleryViewModel(
 
     companion object {
         private const val MIN_REFRESH_VISIBLE_MS = 700L
+        private const val LOCAL_SORT_FIELD = "localSortField"
+        private const val LOCAL_SORT_DIRECTION = "localSortDirection"
     }
 }
