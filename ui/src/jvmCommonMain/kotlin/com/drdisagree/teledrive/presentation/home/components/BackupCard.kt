@@ -90,7 +90,9 @@ internal fun BackupCard(
     onBackUpPending: () -> Unit,
     onPause: (String) -> Unit,
     onResume: (String) -> Unit,
-    onCancel: (String) -> Unit
+    onCancel: (String) -> Unit,
+    onOpenTransfers: () -> Unit,
+    onRetryFailedTransfers: () -> Unit
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -184,6 +186,13 @@ internal fun BackupCard(
                     )
                 }
             }
+            HeroTransfers(
+                progress = state.transferProgress,
+                showProgress = state.activeBackup == null,
+                failedCount = state.failedTransferCount,
+                onOpenTransfers = onOpenTransfers,
+                onRetryFailed = onRetryFailedTransfers
+            )
             var lastSession by remember { mutableStateOf(state.activeBackup) }
             state.activeBackup?.let { lastSession = it }
             AnimatedVisibility(

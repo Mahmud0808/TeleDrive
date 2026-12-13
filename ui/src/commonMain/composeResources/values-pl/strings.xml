@@ -103,7 +103,6 @@
         <item quantity="many">%1$d transferów nie powiodło się</item>
         <item quantity="other">%1$d transferu nie powiodło się</item>
     </plurals>
-    <string name="home_transfers_failed_hint">Otwórz Transfery, aby zobaczyć przyczynę</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">Nie pokazano jeszcze %1$d</item>
         <item quantity="few">Nie pokazano jeszcze %1$d</item>

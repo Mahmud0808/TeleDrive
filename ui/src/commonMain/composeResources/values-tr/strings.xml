@@ -73,7 +73,6 @@
         <item quantity="one">%1$d aktarım başarısız oldu</item>
         <item quantity="other">%1$d aktarım başarısız oldu</item>
     </plurals>
-    <string name="home_transfers_failed_hint">Nedenini görmek için Aktarımlar'ı açın</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d tane daha gösterilmiyor</item>
         <item quantity="other">%1$d tane daha gösterilmiyor</item>

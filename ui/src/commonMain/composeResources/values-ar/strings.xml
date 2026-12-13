@@ -133,7 +133,6 @@
         <item quantity="many">فشلت %1$d عملية نقل</item>
         <item quantity="other">فشلت %1$d عملية نقل</item>
     </plurals>
-    <string name="home_transfers_failed_hint">افتح عمليات النقل لمعرفة السبب</string>
     <plurals name="transfers_more_queued">
         <item quantity="zero">%1$d آخر غير معروض</item>
         <item quantity="one">%1$d آخر غير معروض</item>

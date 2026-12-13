@@ -103,7 +103,6 @@
         <item quantity="many">%1$d передач не удалось</item>
         <item quantity="other">%1$d передачи не удались</item>
     </plurals>
-    <string name="home_transfers_failed_hint">Откройте «Передачи», чтобы узнать причину</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">Ещё %1$d скрыт</item>
         <item quantity="few">Ещё %1$d скрыто</item>

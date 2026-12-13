@@ -71,7 +71,6 @@
         <item quantity="one">%1$d transfer gagal</item>
         <item quantity="other">%1$d transfer gagal</item>
     </plurals>
-    <string name="home_transfers_failed_hint">Buka Transfer untuk melihat penyebabnya</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d lagi disembunyikan</item>
         <item quantity="other">%1$d lagi disembunyikan</item>

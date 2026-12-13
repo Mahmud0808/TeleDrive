@@ -73,7 +73,6 @@
         <item quantity="one">%1$d ट्रांसफ़र विफल रहा</item>
         <item quantity="other">%1$d ट्रांसफ़र विफल रहे</item>
     </plurals>
-    <string name="home_transfers_failed_hint">वजह देखने के लिए ट्रांसफ़र खोलें</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d और नहीं दिखाई गई</item>
         <item quantity="other">%1$d और नहीं दिखाई गईं</item>

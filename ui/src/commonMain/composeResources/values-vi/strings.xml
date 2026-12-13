@@ -58,7 +58,6 @@
     <plurals name="home_transfers_failed">
         <item quantity="other">%1$d lượt truyền bị lỗi</item>
     </plurals>
-    <string name="home_transfers_failed_hint">Mở Truyền tải để xem lý do</string>
     <plurals name="transfers_more_queued">
         <item quantity="other">Còn %1$d mục không hiển thị</item>
     </plurals>

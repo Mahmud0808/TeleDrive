@@ -73,7 +73,6 @@
         <item quantity="one">%1$d Übertragung fehlgeschlagen</item>
         <item quantity="other">%1$d Übertragungen fehlgeschlagen</item>
     </plurals>
-    <string name="home_transfers_failed_hint">Öffne Übertragungen, um den Grund zu sehen</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d weitere nicht angezeigt</item>
         <item quantity="other">%1$d weitere nicht angezeigt</item>

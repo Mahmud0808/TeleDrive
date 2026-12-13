@@ -73,7 +73,6 @@
         <item quantity="one">%1$d transferencia falló</item>
         <item quantity="other">%1$d transferencias fallaron</item>
     </plurals>
-    <string name="home_transfers_failed_hint">Abre Transferencias para ver el motivo</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d más sin mostrar</item>
         <item quantity="other">%1$d más sin mostrar</item>

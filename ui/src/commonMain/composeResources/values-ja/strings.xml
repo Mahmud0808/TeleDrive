@@ -58,7 +58,6 @@
     <plurals name="home_transfers_failed">
         <item quantity="other">%1$d 件の転送に失敗しました</item>
     </plurals>
-    <string name="home_transfers_failed_hint">「転送」を開いて理由を確認</string>
     <plurals name="transfers_more_queued">
         <item quantity="other">ほか %1$d 件</item>
     </plurals>

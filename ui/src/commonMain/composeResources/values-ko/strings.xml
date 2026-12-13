@@ -58,7 +58,6 @@
     <plurals name="home_transfers_failed">
         <item quantity="other">전송 %1$d개 실패</item>
     </plurals>
-    <string name="home_transfers_failed_hint">전송을 열어 이유를 확인하세요</string>
     <plurals name="transfers_more_queued">
         <item quantity="other">%1$d개 더 있음</item>
     </plurals>

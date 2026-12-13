@@ -73,7 +73,6 @@
         <item quantity="one">%1$d انتقال ناموفق بود</item>
         <item quantity="other">%1$d انتقال ناموفق بود</item>
     </plurals>
-    <string name="home_transfers_failed_hint">برای دیدن علت، انتقال‌ها را باز کنید</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d مورد دیگر نشان داده نشده</item>
         <item quantity="other">%1$d مورد دیگر نشان داده نشده</item>

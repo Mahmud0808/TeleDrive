@@ -88,7 +88,6 @@
         <item quantity="many">%1$d transferts ont échoué</item>
         <item quantity="other">%1$d transferts ont échoué</item>
     </plurals>
-    <string name="home_transfers_failed_hint">Ouvrez Transferts pour voir pourquoi</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d autre non affiché</item>
         <item quantity="many">%1$d autres non affichés</item>

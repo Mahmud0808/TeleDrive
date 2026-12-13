@@ -73,7 +73,6 @@
         <item quantity="one">%1$d transfer failed</item>
         <item quantity="other">%1$d transfers failed</item>
     </plurals>
-    <string name="home_transfers_failed_hint">Open Transfers to see why</string>
     <plurals name="transfers_more_queued">
         <item quantity="one">%1$d more not shown</item>
         <item quantity="other">%1$d more not shown</item>
