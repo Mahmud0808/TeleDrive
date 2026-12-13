@@ -1,14 +1,15 @@
 package com.drdisagree.teledrive.data.repository
 
 import com.drdisagree.teledrive.core.common.AppError
-import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.crypto.SecureFileDeleter
+import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.transfer.PreviewUploader
+import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.data.local.dao.BackupDao
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.FilePartDao
@@ -17,17 +18,17 @@ import com.drdisagree.teledrive.data.local.dao.FolderTombstoneDao
 import com.drdisagree.teledrive.data.local.dao.PendingDeleteDao
 import com.drdisagree.teledrive.data.local.dao.ThumbnailDao
 import com.drdisagree.teledrive.data.local.entity.FileEntity
-import com.drdisagree.teledrive.data.local.entity.PendingDeleteEntity
 import com.drdisagree.teledrive.data.local.entity.FolderTombstoneEntity
+import com.drdisagree.teledrive.data.local.entity.PendingDeleteEntity
 import com.drdisagree.teledrive.data.mapper.toDomain
 import com.drdisagree.teledrive.domain.model.TrashItem
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
+import java.io.File
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
-import java.io.File
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TrashRepositoryImpl(
@@ -147,7 +148,7 @@ class TrashRepositoryImpl(
         val now = System.currentTimeMillis()
         ids.chunked(SQL_BATCH).flatMap { fileDao.byIds(it) }.forEach { restored ->
             val free = fileDao.freeNameIn(restored.folderId, restored.name, restored.id)
-            if (free != restored.name) fileDao.rename(restored.id, free, now)
+            if (free != restored.name) fileDao.rename(restored.id, free, NameSortKey.of(free), now)
         }
     }
 

@@ -48,7 +48,7 @@ import com.drdisagree.teledrive.data.local.entity.TransferEntity
         FolderTombstoneEntity::class,
         PlaybackPositionEntity::class
     ],
-    version = 27,
+    version = 28,
     exportSchema = true
 )
 @ConstructedBy(TeleDriveDatabaseConstructor::class)

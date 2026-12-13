@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.data.repository
 
+import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFolderState
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -36,7 +37,7 @@ class UnknownFieldsTest {
         telegram.documents = listOf(document(20, NEWER_CAPTION))
         harness.newSync().fullResync()
         val dao = database.fileDao()
-        dao.rename("f1", "b.jpg", 3_000)
+        dao.rename("f1", "b.jpg", NameSortKey.of("b.jpg"), 3_000)
 
         publisher().publish(dao.byId("f1")!!)
 

@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.data.repository
 
 import com.drdisagree.teledrive.core.publish.PublishOutboxDrainer
+import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.data.local.entity.FolderEntity
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -23,11 +24,11 @@ class PublishDuringEditTest {
     fun `a rename made while the caption is being written is published too`() = runBlocking {
         telegram.documents = listOf(document(20, harness.caption(manifest("f1", "a.jpg"))))
         harness.newSync().fullResync()
-        files.rename("f1", "b.jpg", 5_000)
+        files.rename("f1", "b.jpg", NameSortKey.of("b.jpg"), 5_000)
         files.markPendingPublish(listOf("f1"))
         telegram.onEditCaption = {
             telegram.onEditCaption = {}
-            files.rename("f1", "c.jpg", 6_000)
+            files.rename("f1", "c.jpg", NameSortKey.of("c.jpg"), 6_000)
         }
 
         drainer().drain(isStopped = { false })

@@ -1,9 +1,11 @@
 package com.drdisagree.teledrive.data.local.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.FileCategory
 
@@ -61,4 +63,7 @@ data class FileEntity(
     val addedAt: Long,
     val manifestExtra: String? = null,
     val remoteBase: String? = null
-)
+) {
+    @ColumnInfo(defaultValue = "")
+    var nameKey: String = NameSortKey.of(name)
+}

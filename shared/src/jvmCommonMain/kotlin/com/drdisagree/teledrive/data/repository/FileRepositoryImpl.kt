@@ -25,6 +25,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.transfer.PreviewUploader
 import com.drdisagree.teledrive.data.local.FileQueryBuilder
+import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.data.local.OffsetRefreshPagingSource
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.FolderDao
@@ -232,7 +233,7 @@ class FileRepositoryImpl(
             FileSortField.DATE_MODIFIED -> sortedBy { it.modifiedAt }
             FileSortField.DATE_ADDED -> sortedBy { it.createdAt }
             FileSortField.SIZE -> sortedBy { it.fileCount + it.folderCount }
-            else -> sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
+            else -> sortedBy { NameSortKey.of(it.name) }
         }
         return if (direction == SortDirection.ASCENDING) ordered else ordered.reversed()
     }
@@ -328,7 +329,7 @@ class FileRepositoryImpl(
         }
         if (unique == file.name) return AppResult.Success(Unit)
         val now = System.currentTimeMillis()
-        fileDao.rename(id, unique, now)
+        fileDao.rename(id, unique, NameSortKey.of(unique), now)
         fileDao.setCategory(id, FileCategory.fromMimeType(file.mimeType, unique))
 
         file.localPath?.let { path ->

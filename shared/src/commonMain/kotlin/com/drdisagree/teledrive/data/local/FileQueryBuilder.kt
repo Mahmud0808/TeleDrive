@@ -145,7 +145,7 @@ object FileQueryBuilder {
     private fun query(projection: String, spec: FileQuerySpec): RoomRawQuery {
         val filters = filters(spec)
         val orderColumn = when (spec.sortField) {
-            FileSortField.NAME -> "name COLLATE NOCASE"
+            FileSortField.NAME -> "nameKey"
             FileSortField.SIZE -> "sizeBytes"
             FileSortField.DATE_MODIFIED -> "modifiedAt"
             FileSortField.DATE_TAKEN -> "createdAt"

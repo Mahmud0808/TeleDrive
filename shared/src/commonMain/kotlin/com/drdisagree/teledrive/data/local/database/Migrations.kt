@@ -4,7 +4,25 @@ import androidx.room.migration.Migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 import com.drdisagree.teledrive.core.files.MimeTypes
+import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.domain.model.FileCategory
+
+val MIGRATION_27_28 = object : Migration(27, 28) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE `files` ADD COLUMN `nameKey` TEXT NOT NULL DEFAULT ''")
+        val names = connection.prepare("SELECT id, name FROM files").use { statement ->
+            buildList { while (statement.step()) add(statement.getText(0) to statement.getText(1)) }
+        }
+        connection.prepare("UPDATE files SET nameKey = ? WHERE id = ?").use { statement ->
+            names.forEach { (id, name) ->
+                statement.bindText(1, NameSortKey.of(name))
+                statement.bindText(2, id)
+                statement.step()
+                statement.reset()
+            }
+        }
+    }
+}
 
 val MIGRATION_26_27 = object : Migration(26, 27) {
     override fun migrate(connection: SQLiteConnection) {

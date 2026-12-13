@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.data.repository
 
 import com.drdisagree.teledrive.core.publish.PublishOutboxDrainer
+import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -36,7 +37,7 @@ class FieldMergeTest {
     @Test
     fun `a waiting rename survives a favorite set on another device`() = runBlocking {
         syncRemote(manifest("f1", "a.jpg"))
-        files.rename("f1", "mine.jpg", 2_500)
+        files.rename("f1", "mine.jpg", NameSortKey.of("mine.jpg"), 2_500)
         files.markPendingPublish(listOf("f1"))
 
         syncRemote(manifest("f1", "a.jpg", modifiedAt = 3_000).copy(favorite = true))
@@ -49,12 +50,12 @@ class FieldMergeTest {
     @Test
     fun `when both sides rename the newer edit wins`() = runBlocking {
         syncRemote(manifest("f1", "a.jpg"))
-        files.rename("f1", "mine.jpg", 5_000)
+        files.rename("f1", "mine.jpg", NameSortKey.of("mine.jpg"), 5_000)
         files.markPendingPublish(listOf("f1"))
         syncRemote(manifest("f1", "theirs.jpg", modifiedAt = 3_000))
         assertEquals("mine.jpg", files.byId("f1")!!.name)
 
-        files.rename("f1", "mine2.jpg", 5_500)
+        files.rename("f1", "mine2.jpg", NameSortKey.of("mine2.jpg"), 5_500)
         syncRemote(manifest("f1", "theirs2.jpg", modifiedAt = 9_000))
         assertEquals("theirs2.jpg", files.byId("f1")!!.name)
     }
@@ -91,7 +92,7 @@ class FieldMergeTest {
     @Test
     fun `a published edit becomes the base for the next merge`() = runBlocking {
         syncRemote(manifest("f1", "a.jpg"))
-        files.rename("f1", "mine.jpg", 2_500)
+        files.rename("f1", "mine.jpg", NameSortKey.of("mine.jpg"), 2_500)
         files.markPendingPublish(listOf("f1"))
 
         assertTrue(drainer().drain(isStopped = { false }))
