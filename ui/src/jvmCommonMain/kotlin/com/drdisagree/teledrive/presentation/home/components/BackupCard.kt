@@ -242,7 +242,7 @@ internal fun BackupCard(
             HeroTransfers(
                 progress = state.transferProgress,
                 showProgress = transfersRunning,
-                failedCount = if (transfersFailedOnly) 0 else state.failedTransferCount,
+                failedCount = if (idle && !transfersFailedOnly) state.failedTransferCount else 0,
                 onOpenTransfers = onOpenTransfers,
                 onRetryFailed = onRetryFailedTransfers
             )
@@ -262,6 +262,13 @@ internal fun BackupCard(
                                 if (session.status == BackupSessionStatus.RUNNING) 1f else 0f
                             },
                             modifier = Modifier.fillMaxWidth()
+                        )
+                        HeroTransfers(
+                            progress = state.transferProgress,
+                            showProgress = false,
+                            failedCount = state.failedTransferCount,
+                            onOpenTransfers = onOpenTransfers,
+                            onRetryFailed = onRetryFailedTransfers
                         )
                         Spacer(Modifier.height(16.dp))
                         Row(
