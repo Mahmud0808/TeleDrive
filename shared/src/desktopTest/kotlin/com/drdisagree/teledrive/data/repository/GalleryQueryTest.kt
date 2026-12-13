@@ -76,7 +76,7 @@ class GalleryQueryTest {
         val hidden = spec(SortDirection.DESCENDING).copy(hiddenOnly = true, showHidden = true)
         assertEquals(emptyList<String>(), files.idList(FileQueryBuilder.buildIds(hidden.copy(chatId = null))))
         val album = hidden.copy(folderId = "b", filterByFolder = true)
-        val albums = files.observeHiddenAlbums(FileQueryBuilder.buildHiddenAlbums(TEST_CHAT))
+        val albums = files.observeMediaAlbums(FileQueryBuilder.buildHiddenAlbums(TEST_CHAT))
         suspend fun ids(query: FileQuerySpec) = files.idList(FileQueryBuilder.buildIds(query))
         assertEquals(listOf("loose", "private", "nested"), ids(hidden))
         assertEquals(listOf("private", "nested"), ids(album))
@@ -93,6 +93,21 @@ class GalleryQueryTest {
         assertEquals(emptyList<String>(), ids(album))
         assertEquals(listOf("loose"), albums.first().map { it.coverFileId })
         assertEquals(1, days.first().sumOf { it.count })
+    }
+
+    @Test
+    fun `archived gallery flattens archived trees and keeps hidden out`() = runBlocking {
+        val folders = harness.database.folderDao()
+        folders.upsert(FolderEntity("a", TEST_CHAT, null, "A", isArchived = true, createdAt = 1, modifiedAt = 1))
+        files.upsert(photo("nested", 1).copy(folderId = "a"))
+        files.upsert(photo("loose", 2).copy(isArchived = true))
+        files.upsert(photo("secret", 3).copy(isArchived = true, isHidden = true))
+        files.upsert(photo("normal", 4))
+        val archived = spec(SortDirection.DESCENDING).copy(archivedOnly = true, showArchived = true)
+        val albums = files.observeMediaAlbums(FileQueryBuilder.buildArchivedAlbums(TEST_CHAT)).first()
+        assertEquals(listOf("loose", "nested"), files.idList(FileQueryBuilder.buildIds(archived)))
+        assertEquals(listOf("loose", "nested"), albums.map { it.coverFileId })
+        assertEquals(listOf("normal"), files.idList(FileQueryBuilder.buildIds(spec(SortDirection.DESCENDING))))
     }
 
     private fun spec(direction: SortDirection) = FileQuerySpec(

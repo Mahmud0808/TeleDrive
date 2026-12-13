@@ -24,7 +24,7 @@ import com.drdisagree.teledrive.domain.repository.SyncRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
-import com.drdisagree.teledrive.presentation.collection.HiddenGalleryRoute
+import com.drdisagree.teledrive.presentation.collection.CollectionGalleryRoute
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.ListPosition
 import com.drdisagree.teledrive.presentation.common.UiText
@@ -88,16 +88,18 @@ class GalleryViewModel(
         if (this is AppResult.Failure) report(error)
     }
 
-    private val hiddenRoute = if (savedStateHandle.contains("overview")) {
-        savedStateHandle.toRoute<HiddenGalleryRoute>()
+    private val collectionRoute = if (savedStateHandle.contains("overview")) {
+        savedStateHandle.toRoute<CollectionGalleryRoute>()
     } else null
-    private val route = if (hiddenRoute == null && savedStateHandle.contains("title")) {
+    private val route = if (collectionRoute == null && savedStateHandle.contains("title")) {
         savedStateHandle.toRoute<Route.GalleryAlbum>()
     } else null
 
-    private val albumFolderId = hiddenRoute?.folderId ?: route?.folderId
-    val hidden = hiddenRoute != null
-    private val isAlbumView = route != null || hiddenRoute?.overview == false
+    private val albumFolderId = collectionRoute?.folderId ?: route?.folderId
+    val archived = collectionRoute?.archived == true
+    val hidden = collectionRoute != null && !archived
+    val inCollection = collectionRoute != null
+    private val isAlbumView = route != null || collectionRoute?.overview == false
 
     private val tab = MutableStateFlow(GalleryTab.ALL)
     private val sort = settingsRepository.preferences
@@ -127,8 +129,9 @@ class GalleryViewModel(
                 else -> listOf(FileCategory.IMAGE, FileCategory.VIDEO)
             },
             hiddenOnly = hidden,
+            archivedOnly = archived,
             showHidden = hidden,
-            showArchived = false,
+            showArchived = archived,
             sortField = field,
             sortDirection = direction
         )
@@ -140,12 +143,14 @@ class GalleryViewModel(
         .flatMapLatest {
             if (isAlbumView) flowOf(emptyList())
             else if (hidden) fileRepository.observeHiddenAlbums()
+            else if (archived) fileRepository.observeArchivedAlbums()
             else fileRepository.observeAlbums(showHidden = false, showArchived = false)
         }
 
     val previewSequence: StateFlow<PreviewSequence?> = spec.map { query ->
         PreviewSequence(
             hiddenOnly = query.hiddenOnly,
+            archivedOnly = query.archivedOnly,
             folderId = query.folderId,
             filterByFolder = query.filterByFolder,
             categories = query.categories,
@@ -162,7 +167,7 @@ class GalleryViewModel(
 
     private val selectionCapabilities: Flow<Pair<Set<String>, SelectionCapabilities>> = selection
         .flatMapLatest { ids ->
-            if (hidden && ids.isNotEmpty()) {
+            if (inCollection && ids.isNotEmpty()) {
                 spec.flatMapLatest { fileRepository.observeFiles(it) }.map { media ->
                     val selected = media.filter { it.id in ids }
                     val valid = selected.map { it.id }.toSet()
@@ -194,7 +199,7 @@ class GalleryViewModel(
         GalleryUiState(
             tab = currentTab,
             albums = albumList,
-            albumTitle = hiddenRoute?.title ?: route?.title,
+            albumTitle = collectionRoute?.title ?: route?.title,
             viewMode = mode,
             isAlbumView = isAlbumView,
             gridSize = gridSize,
@@ -427,7 +432,7 @@ class GalleryViewModel(
     val albumInfo: StateFlow<DriveFolder?> = _albumInfo.asStateFlow()
 
     fun openAlbumMenu(folderId: String) {
-        if (hidden) return
+        if (inCollection) return
         viewModelScope.launch { _albumFolder.value = fileRepository.getFolder(folderId) }
     }
 

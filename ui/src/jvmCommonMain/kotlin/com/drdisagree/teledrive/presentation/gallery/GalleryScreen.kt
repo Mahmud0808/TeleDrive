@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarOutline
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Unarchive
 import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.Info
@@ -152,6 +153,7 @@ import com.drdisagree.teledrive.resources.gallery_title
 import com.drdisagree.teledrive.resources.info_details
 import com.drdisagree.teledrive.resources.nav_gallery
 import com.drdisagree.teledrive.resources.preview_remove_favorites
+import com.drdisagree.teledrive.resources.preview_unarchive
 import com.drdisagree.teledrive.resources.search_open_folder
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -292,7 +294,14 @@ fun GalleryScreen(
                     icon = Icons.Filled.OfflinePin
                 ) { viewModel.setSelectedAvailableOffline(!state.allSelectedAvailableOffline) }
             )
-            if (!viewModel.hidden) {
+            if (viewModel.archived) {
+                add(
+                    MenuAction(
+                        label = stringResource(Res.string.preview_unarchive),
+                        icon = Icons.Filled.Unarchive
+                    ) { viewModel.archiveSelected(false) }
+                )
+            } else if (!viewModel.hidden) {
                 add(
                     MenuAction(
                         label = stringResource(Res.string.files_hide),
@@ -316,7 +325,7 @@ fun GalleryScreen(
                     ) { viewModel.requestRenameSelected() }
                 )
             }
-            if (!viewModel.hidden) {
+            if (!viewModel.inCollection) {
                 add(
                     MenuAction(
                         label = stringResource(Res.string.files_move_to),
@@ -777,14 +786,14 @@ fun GalleryScreen(
                         bottomPadding = padding.calculateBottomPadding() + LocalBottomBarInset.current,
                         onOpenAlbum = onOpenAlbum,
                         onAlbumMenu = { album, at ->
-                            album.folderId?.takeUnless { viewModel.hidden }?.let { id ->
+                            album.folderId?.takeUnless { viewModel.inCollection }?.let { id ->
                                 viewModel.openAlbumMenu(id)
                                 albumMenuAt = at
                             }
                         },
                         selectedAlbumId = selectedAlbum?.id,
                         onAlbumLongPress = { album ->
-                            album.folderId?.takeUnless { viewModel.hidden }?.let(viewModel::openAlbumMenu)
+                            album.folderId?.takeUnless { viewModel.inCollection }?.let(viewModel::openAlbumMenu)
                         },
                         onAlbumDeselect = viewModel::dismissAlbumMenu,
                         onZoomIn = viewModel::zoomAlbumsIn,
@@ -885,7 +894,7 @@ fun GalleryScreen(
                         if (viewModel.hasSelection()) confirmTrash = true
                     },
                     onRename = { index -> mediaIdAt(index)?.let(viewModel::requestRename) },
-                    onCut = if (viewModel.hidden) null else { index ->
+                    onCut = if (viewModel.inCollection) null else { index ->
                         selectIfNone(index)
                         viewModel.cutSelected()
                     },

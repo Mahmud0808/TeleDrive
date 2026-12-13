@@ -4,6 +4,7 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
+import androidx.room.RoomRawQuery
 import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.crypto.DriveKeys
@@ -136,9 +137,14 @@ class FileRepositoryImpl(
         }
 
     override fun observeHiddenAlbums(): Flow<List<MediaAlbum>> =
+        observeMediaAlbums(FileQueryBuilder::buildHiddenAlbums)
+
+    override fun observeArchivedAlbums(): Flow<List<MediaAlbum>> =
+        observeMediaAlbums(FileQueryBuilder::buildArchivedAlbums)
+
+    private fun observeMediaAlbums(query: (Long?) -> RoomRawQuery): Flow<List<MediaAlbum>> =
         activeChannel.observe().flatMapLatest { chatId ->
-            fileDao.observeHiddenAlbums(FileQueryBuilder.buildHiddenAlbums(chatId))
-                .map { rows -> rows.map { it.toDomain() } }
+            fileDao.observeMediaAlbums(query(chatId)).map { rows -> rows.map { it.toDomain() } }
         }
 
     override fun galleryDays(spec: FileQuerySpec): Flow<List<GalleryDay>> =

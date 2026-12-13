@@ -57,7 +57,7 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class HiddenSectionsTest {
+class CollectionSectionsTest {
     companion object {
         @JvmStatic
         @BeforeClass
@@ -118,7 +118,7 @@ class HiddenSectionsTest {
                 LocalPlatformCapabilities provides FakeCapabilities,
                 LocalViewModelStoreOwner provides owner
             ) {
-                HiddenSections({}, { id, sequence -> preview = sequence.routeFor(id) }) { onShowGallery ->
+                CollectionSections(false, {}, { id, sequence -> preview = sequence.routeFor(id) }) { onShowGallery ->
                     Text("files fixture", Modifier.clickable(onClick = onShowGallery))
                 }
             }

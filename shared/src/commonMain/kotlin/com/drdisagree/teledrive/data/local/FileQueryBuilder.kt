@@ -14,10 +14,13 @@ object FileQueryBuilder {
     private val FileQuerySpec.hiddenMedia: Boolean
         get() = hiddenOnly && categories.isNotEmpty()
 
+    private val FileQuerySpec.archivedMedia: Boolean
+        get() = archivedOnly && categories.isNotEmpty()
+
     private fun coveringColumn(spec: FileQuerySpec): String? = when {
         spec.favoritesOnly -> "isFavorite"
         spec.availableOfflineOnly -> "isAvailableOffline"
-        spec.archivedOnly -> "isArchived"
+        spec.archivedOnly && !spec.archivedMedia -> "isArchived"
         spec.hiddenOnly && !spec.hiddenMedia -> "isHidden"
         else -> null
     }
@@ -36,15 +39,16 @@ object FileQueryBuilder {
 
     fun buildIds(spec: FileQuerySpec): RoomRawQuery = query("id", spec)
 
-    fun buildHiddenAlbums(chatId: Long?): RoomRawQuery {
-        val filters = filters(
-            FileQuerySpec(
-                chatId = chatId,
-                hiddenOnly = true,
-                showHidden = true,
-                categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO)
-            )
-        )
+    fun buildHiddenAlbums(chatId: Long?): RoomRawQuery = buildMediaAlbums(
+        FileQuerySpec(chatId = chatId, hiddenOnly = true, showHidden = true)
+    )
+
+    fun buildArchivedAlbums(chatId: Long?): RoomRawQuery = buildMediaAlbums(
+        FileQuerySpec(chatId = chatId, archivedOnly = true, showArchived = true)
+    )
+
+    private fun buildMediaAlbums(spec: FileQuerySpec): RoomRawQuery {
+        val filters = filters(spec.copy(categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO)))
         val sql = """WITH RECURSIVE ${filters.trees.joinToString(", ")},
             media AS (
                 SELECT id, folderId, modifiedAt FROM files WHERE ${filters.where}
@@ -135,7 +139,7 @@ object FileQueryBuilder {
         if (chatId != null) {
             where.append(" AND chatId = ?")
             args.add(chatId)
-        } else if (spec.hiddenMedia) {
+        } else if (spec.hiddenMedia || spec.archivedMedia) {
             where.append(" AND chatId IS NULL")
         }
 
@@ -186,7 +190,12 @@ object FileQueryBuilder {
         } else if (spec.hiddenOnly) {
             where.append(" AND isHidden = 1")
         }
-        if (spec.archivedOnly) where.append(" AND isArchived = 1")
+        if (spec.archivedMedia) {
+            trees += folderTree("archived_media_folders", "isArchived")
+            where.append(" AND (isArchived = 1 OR folderId IN (SELECT id FROM archived_media_folders))")
+        } else if (spec.archivedOnly) {
+            where.append(" AND isArchived = 1")
+        }
         coveringColumn(spec)?.let { column ->
             trees += folderTree("covering_folders", column)
             where.append(notUnder("covering_folders"))

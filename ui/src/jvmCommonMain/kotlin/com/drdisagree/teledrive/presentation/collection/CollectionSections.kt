@@ -14,12 +14,14 @@ import com.drdisagree.teledrive.presentation.gallery.GalleryScreen
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.album_not_in_folder
+import com.drdisagree.teledrive.resources.collection_archived_title
 import com.drdisagree.teledrive.resources.collection_hidden_title
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun HiddenSections(
+internal fun CollectionSections(
+    archived: Boolean,
     onBack: () -> Unit,
     onOpenFile: (String, PreviewSequence) -> Unit,
     files: @Composable (onShowGallery: () -> Unit) -> Unit
@@ -28,7 +30,7 @@ internal fun HiddenSections(
     val sections = rememberSaveableStateHolder()
     sections.SaveableStateProvider(if (gallery) "gallery" else "files") {
         if (gallery) {
-            HiddenGallery(onBack, onOpenFile, onShowFiles = { gallery = false })
+            CollectionGallery(archived, onBack, onOpenFile, onShowFiles = { gallery = false })
         } else {
             files { gallery = true }
         }
@@ -36,30 +38,40 @@ internal fun HiddenSections(
 }
 
 @Serializable
-internal data class HiddenGalleryRoute(val folderId: String?, val title: String, val overview: Boolean)
+internal data class CollectionGalleryRoute(
+    val archived: Boolean,
+    val folderId: String?,
+    val title: String,
+    val overview: Boolean
+)
 
 /** Keep album navigation inside the collection, with its own GalleryViewModel per entry. */
 @Composable
-private fun HiddenGallery(
+private fun CollectionGallery(
+    archived: Boolean,
     onBack: () -> Unit,
     onOpenFile: (String, PreviewSequence) -> Unit,
     onShowFiles: () -> Unit
 ) {
     val albums = rememberNavController()
-    val title = stringResource(Res.string.collection_hidden_title)
+    val title = stringResource(
+        if (archived) Res.string.collection_archived_title else Res.string.collection_hidden_title
+    )
     val unfiled = stringResource(Res.string.album_not_in_folder)
-    NavHost(albums, startDestination = HiddenGalleryRoute(null, title, overview = true)) {
-        composable<HiddenGalleryRoute> { entry ->
+    NavHost(albums, startDestination = CollectionGalleryRoute(archived, null, title, overview = true)) {
+        composable<CollectionGalleryRoute> { entry ->
             GalleryScreen(
                 onOpenFile = onOpenFile,
                 onOpenAlbum = { album ->
-                    albums.navigate(HiddenGalleryRoute(album.folderId, album.name ?: unfiled, overview = false))
+                    albums.navigate(
+                        CollectionGalleryRoute(archived, album.folderId, album.name ?: unfiled, overview = false)
+                    )
                 },
                 onOpenFolder = null,
                 onBack = {
                     if (albums.previousBackStackEntry == null) onBack() else albums.popBackStack()
                 },
-                onShowFiles = onShowFiles.takeIf { entry.toRoute<HiddenGalleryRoute>().overview }
+                onShowFiles = onShowFiles.takeIf { entry.toRoute<CollectionGalleryRoute>().overview }
             )
         }
     }

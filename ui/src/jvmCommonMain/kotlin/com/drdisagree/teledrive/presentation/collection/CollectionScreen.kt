@@ -87,8 +87,8 @@ fun CollectionScreen(
     onOpenFolder: (String) -> Unit,
     viewModel: CollectionViewModel = koinViewModel()
 ) {
-    if (viewModel.type == CollectionType.HIDDEN) {
-        HiddenSections(onBack, onOpenFile) { onShowGallery ->
+    if (viewModel.type == CollectionType.HIDDEN || viewModel.type == CollectionType.ARCHIVED) {
+        CollectionSections(viewModel.type == CollectionType.ARCHIVED, onBack, onOpenFile) { onShowGallery ->
             CollectionFiles(onBack, onOpenFile, onOpenFolder, viewModel, onShowGallery)
         }
     } else {
