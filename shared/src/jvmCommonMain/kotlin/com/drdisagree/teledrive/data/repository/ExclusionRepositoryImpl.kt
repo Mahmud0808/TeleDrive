@@ -39,8 +39,8 @@ class ExclusionRepositoryImpl(
         SafeLog.d(TAG, "Seeded the default hidden-file exclusion")
     }
 
-    override suspend fun getEnabled(): List<Exclusion> =
-        exclusionDao.enabled(activeChannel.id()).map { it.toDomain() }
+    override suspend fun getEnabled(chatId: Long): List<Exclusion> =
+        exclusionDao.enabled(chatId).map { it.toDomain() }
 
     override suspend fun add(type: ExclusionType, value: String): Exclusion {
         val entity = ExclusionEntity(

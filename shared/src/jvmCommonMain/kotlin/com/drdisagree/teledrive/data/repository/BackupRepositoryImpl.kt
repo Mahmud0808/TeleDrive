@@ -92,14 +92,15 @@ class BackupRepositoryImpl(
         }
 
         backupDao.deleteOrphanedRecords()
-        val exclusions = exclusionRepository.getEnabled()
+        val exclusionsByChat = channels.associate { it.chatId to exclusionRepository.getEnabled(it.chatId) }
         val maxSizeBytes = prefs.backupMaxFileSizeMb.toLong() * 1024 * 1024
-        val skipHidden = exclusions.any { it.type == ExclusionType.HIDDEN }
 
         val candidates = mutableListOf<Pair<File, Long>>()
         val replacingCandidates = mutableSetOf<Pair<File, Long>>()
         var unreadable = 0
         for (channel in channels) {
+            val skipHidden = exclusionsByChat[channel.chatId].orEmpty()
+                .any { it.type == ExclusionType.HIDDEN }
             for (folderPath in channel.backingUpFolders) {
                 val root = File(folderPath)
                 if (!root.exists()) continue
@@ -157,7 +158,7 @@ class BackupRepositoryImpl(
                         it.sizeBytes, it.modifiedAt, knownHash
                     )
                 },
-                exclusions = exclusions,
+                exclusions = exclusionsByChat[chatId].orEmpty(),
                 maxFileSizeBytes = maxSizeBytes,
                 contentHashProvider = { Hashing.sha256(candidate).also { hash -> currentHash = hash } }
             )

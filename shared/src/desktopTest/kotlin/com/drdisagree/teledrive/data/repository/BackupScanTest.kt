@@ -108,6 +108,17 @@ class BackupScanTest {
     }
 
     @Test
+    fun `a drive's exclusions do not apply to another drive's folders`() = runBlocking {
+        val photos = File(root, "DCIM/Camera").apply { mkdirs() }
+        val photo = File(photos, "p.jpg").apply { writeText("p") }
+
+        backups(exclude = photos.absolutePath, otherFolders = mapOf(OTHER_CHAT to photos))
+            .startBackup(BackupTrigger.MANUAL)
+
+        assertNotNull(database.fileDao().byLocalPath(photo.absolutePath, OTHER_CHAT))
+    }
+
+    @Test
     fun `a paused drive is skipped and keeps its folders`() = runBlocking {
         val photos = File(root, "DCIM/Camera").apply { mkdirs() }
         val photo = File(photos, "p.jpg").apply { writeText("p") }
@@ -353,8 +364,9 @@ class BackupScanTest {
             database.backupDao()
         ),
         exclusionRepository = object : ExclusionRepository by unused() {
-            override suspend fun getEnabled() = listOfNotNull(
-                exclude?.let { Exclusion("x", ExclusionType.FOLDER_PATH, it, true, 1) }
+            override suspend fun getEnabled(chatId: Long) = listOfNotNull(
+                exclude?.takeIf { chatId == TEST_CHAT }
+                    ?.let { Exclusion("x", ExclusionType.FOLDER_PATH, it, true, 1) }
             )
         },
         settingsRepository = harness.settings,
