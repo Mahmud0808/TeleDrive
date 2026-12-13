@@ -45,15 +45,16 @@ fun IconTooltip(
     }
     val state = rememberTooltipState()
     val haptics = LocalHapticFeedback.current
-    TooltipBox(
-        positionProvider = rememberBelowSystemBarsPosition(),
-        tooltip = { PlainTooltip { Text(label) } },
-        state = state,
-        focusable = false,
-        enableUserInput = false,
-        modifier = modifier
-    ) {
-        Box(Modifier.longPressOrHoverShows(state, haptics)) { content() }
+    Box(modifier) {
+        TooltipBox(
+            positionProvider = rememberBelowSystemBarsPosition(),
+            tooltip = { PlainTooltip { Text(label) } },
+            state = state,
+            focusable = false,
+            enableUserInput = false
+        ) {
+            Box(Modifier.longPressOrHoverShows(state, haptics)) { content() }
+        }
     }
 }
 
