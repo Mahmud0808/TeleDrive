@@ -6,6 +6,8 @@ import com.drdisagree.teledrive.data.local.entity.FolderEntity
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
+import com.drdisagree.teledrive.domain.model.FileSortField
+import com.drdisagree.teledrive.domain.model.SortDirection
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -36,6 +38,20 @@ class FolderPathTest {
             showArchived = path.any { it.isArchived }
         )
         assertEquals(listOf("inside"), files.idList(FileQueryBuilder.buildIds(spec)))
+    }
+
+    @Test
+    fun `equal sizes fall back to name order`() = runBlocking {
+        folders.upsert(FolderEntity("y", TEST_CHAT, null, "Y", createdAt = 1, modifiedAt = 1))
+        listOf("b10", "b2", "a").forEach { files.upsert(file(it, "y")) }
+        val spec = FileQuerySpec(
+            chatId = TEST_CHAT,
+            folderId = "y",
+            filterByFolder = true,
+            sortField = FileSortField.SIZE,
+            sortDirection = SortDirection.DESCENDING
+        )
+        assertEquals(listOf("a", "b2", "b10"), files.idList(FileQueryBuilder.buildIds(spec)))
     }
 
     private fun file(id: String, folderId: String) = FileEntity(

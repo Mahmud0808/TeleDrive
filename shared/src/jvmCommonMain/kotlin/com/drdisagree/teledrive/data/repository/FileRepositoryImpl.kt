@@ -229,13 +229,15 @@ class FileRepositoryImpl(
         field: FileSortField,
         direction: SortDirection
     ): List<DriveFolder> {
-        val ordered = when (field) {
-            FileSortField.DATE_MODIFIED -> sortedBy { it.modifiedAt }
-            FileSortField.DATE_ADDED -> sortedBy { it.createdAt }
-            FileSortField.SIZE -> sortedBy { it.fileCount + it.folderCount }
-            else -> sortedBy { NameSortKey.of(it.name) }
+        val byName = compareBy<DriveFolder> { NameSortKey.of(it.name) }.thenBy { it.id }
+        val primary: Comparator<DriveFolder> = when (field) {
+            FileSortField.DATE_MODIFIED -> compareBy { it.modifiedAt }
+            FileSortField.DATE_ADDED -> compareBy { it.createdAt }
+            FileSortField.SIZE -> compareBy { it.fileCount + it.folderCount }
+            else -> byName
         }
-        return if (direction == SortDirection.ASCENDING) ordered else ordered.reversed()
+        val directed = if (direction == SortDirection.ASCENDING) primary else primary.reversed()
+        return sortedWith(directed.then(byName))
     }
 
     override fun searchFolders(
