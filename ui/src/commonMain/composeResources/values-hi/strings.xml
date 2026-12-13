@@ -703,7 +703,7 @@
     <string name="settings_back_new_media_instantly">नए मीडिया का तुरंत बैकअप लें</string>
     <string name="settings_back_new_files_instantly">नई फ़ाइलों का तुरंत बैकअप लें</string>
     <string name="settings_backup_folders_title">बैकअप फ़ोल्डर</string>
-    <string name="settings_group_style">स्टाइल</string>
+    <string name="settings_group_display">डिस्प्ले</string>
     <string name="settings_group_layout">लेआउट</string>
     <string name="settings_group_content">कंटेंट</string>
     <string name="settings_group_files">फ़ाइलें</string>
@@ -815,7 +815,7 @@
     <string name="settings_theme">थीम</string>
     <string name="settings_language">भाषा</string>
     <string name="settings_app_icon">ऐप आइकन</string>
-    <string name="settings_theme_color">थीम का रंग</string>
+    <string name="settings_group_colors">रंग</string>
     <string name="settings_color_style">रंग स्टाइल</string>
     <string name="settings_color_style_system">सिस्टम के रंगों के हिसाब से</string>
     <string name="settings_pure_black">पूरा काला</string>

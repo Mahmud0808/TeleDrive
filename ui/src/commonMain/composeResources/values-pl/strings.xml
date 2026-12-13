@@ -743,7 +743,7 @@
     <string name="settings_back_new_media_instantly">Twórz kopię zapasową nowych multimediów od razu</string>
     <string name="settings_back_new_files_instantly">Twórz kopię zapasową nowych plików od razu</string>
     <string name="settings_backup_folders_title">Foldery kopii zapasowej</string>
-    <string name="settings_group_style">Styl</string>
+    <string name="settings_group_display">Wyświetlanie</string>
     <string name="settings_group_layout">Układ</string>
     <string name="settings_group_content">Zawartość</string>
     <string name="settings_group_files">Pliki</string>
@@ -855,7 +855,7 @@
     <string name="settings_theme">Motyw</string>
     <string name="settings_language">Język</string>
     <string name="settings_app_icon">Ikona aplikacji</string>
-    <string name="settings_theme_color">Kolor motywu</string>
+    <string name="settings_group_colors">Kolory</string>
     <string name="settings_color_style">Styl kolorów</string>
     <string name="settings_color_style_system">Zgodnie z kolorami systemu</string>
     <string name="settings_pure_black">Czysta czerń</string>

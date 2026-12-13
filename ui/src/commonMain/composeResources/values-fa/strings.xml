@@ -703,7 +703,7 @@
     <string name="settings_back_new_media_instantly">پشتیبان‌گیری فوری از رسانه‌های جدید</string>
     <string name="settings_back_new_files_instantly">پشتیبان‌گیری فوری از فایل‌های جدید</string>
     <string name="settings_backup_folders_title">پوشه‌های پشتیبان‌گیری</string>
-    <string name="settings_group_style">سبک</string>
+    <string name="settings_group_display">نمایش</string>
     <string name="settings_group_layout">چیدمان</string>
     <string name="settings_group_content">محتوا</string>
     <string name="settings_group_files">فایل‌ها</string>
@@ -815,7 +815,7 @@
     <string name="settings_theme">پوسته</string>
     <string name="settings_language">زبان</string>
     <string name="settings_app_icon">نماد برنامه</string>
-    <string name="settings_theme_color">رنگ پوسته</string>
+    <string name="settings_group_colors">رنگ‌ها</string>
     <string name="settings_color_style">سبک رنگ</string>
     <string name="settings_color_style_system">از رنگ‌های سیستم پیروی می‌کند</string>
     <string name="settings_pure_black">مشکی خالص</string>

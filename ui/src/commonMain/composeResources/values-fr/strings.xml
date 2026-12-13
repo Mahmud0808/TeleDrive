@@ -723,7 +723,7 @@
     <string name="settings_back_new_media_instantly">Sauvegarder les nouveaux médias immédiatement</string>
     <string name="settings_back_new_files_instantly">Sauvegarder les nouveaux fichiers immédiatement</string>
     <string name="settings_backup_folders_title">Dossiers sauvegardés</string>
-    <string name="settings_group_style">Style</string>
+    <string name="settings_group_display">Affichage</string>
     <string name="settings_group_layout">Disposition</string>
     <string name="settings_group_content">Contenu</string>
     <string name="settings_group_files">Fichiers</string>
@@ -835,7 +835,7 @@
     <string name="settings_theme">Thème</string>
     <string name="settings_language">Langue</string>
     <string name="settings_app_icon">Icône de l'application</string>
-    <string name="settings_theme_color">Couleur du thème</string>
+    <string name="settings_group_colors">Couleurs</string>
     <string name="settings_color_style">Style de couleur</string>
     <string name="settings_color_style_system">Suit les couleurs du système</string>
     <string name="settings_pure_black">Noir pur</string>

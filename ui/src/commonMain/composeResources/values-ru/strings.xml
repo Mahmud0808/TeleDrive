@@ -743,7 +743,7 @@
     <string name="settings_back_new_media_instantly">Мгновенный бэкап новых медиафайлов</string>
     <string name="settings_back_new_files_instantly">Сразу сохранять новые файлы</string>
     <string name="settings_backup_folders_title">Папки для копирования</string>
-    <string name="settings_group_style">Оформление</string>
+    <string name="settings_group_display">Отображение</string>
     <string name="settings_group_layout">Макет</string>
     <string name="settings_group_content">Контент</string>
     <string name="settings_group_files">Файлы</string>
@@ -855,7 +855,7 @@
     <string name="settings_theme">Тема оформления</string>
     <string name="settings_language">Язык приложения</string>
     <string name="settings_app_icon">Значок приложения</string>
-    <string name="settings_theme_color">Цвет темы</string>
+    <string name="settings_group_colors">Цвета</string>
     <string name="settings_color_style">Стиль цвета</string>
     <string name="settings_color_style_system">Следует системным цветам</string>
     <string name="settings_pure_black">Чисто чёрный</string>

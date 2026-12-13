@@ -705,7 +705,7 @@
     <string name="settings_back_new_media_instantly">Cadangkan file media baru secara instan</string>
     <string name="settings_back_new_files_instantly">Cadangkan file baru seketika</string>
     <string name="settings_backup_folders_title">Folder pencadangan</string>
-    <string name="settings_group_style">Gaya</string>
+    <string name="settings_group_display">Tampilan</string>
     <string name="settings_group_layout">Tata letak</string>
     <string name="settings_group_content">Konten</string>
     <string name="settings_group_files">File</string>
@@ -817,7 +817,7 @@
     <string name="settings_theme">Tema</string>
     <string name="settings_language">Bahasa</string>
     <string name="settings_app_icon">Ikon aplikasi</string>
-    <string name="settings_theme_color">Warna tema</string>
+    <string name="settings_group_colors">Warna</string>
     <string name="settings_color_style">Gaya warna</string>
     <string name="settings_color_style_system">Mengikuti warna sistem</string>
     <string name="settings_pure_black">Hitam pekat</string>

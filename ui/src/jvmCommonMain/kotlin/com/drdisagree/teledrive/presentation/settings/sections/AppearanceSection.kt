@@ -52,9 +52,10 @@ import com.drdisagree.teledrive.resources.settings_gallery_grid_columns
 import com.drdisagree.teledrive.resources.settings_gallery_grid_view
 import com.drdisagree.teledrive.resources.settings_grid_columns
 import com.drdisagree.teledrive.resources.settings_grid_view
+import com.drdisagree.teledrive.resources.settings_group_colors
 import com.drdisagree.teledrive.resources.settings_group_content
+import com.drdisagree.teledrive.resources.settings_group_display
 import com.drdisagree.teledrive.resources.settings_group_layout
-import com.drdisagree.teledrive.resources.settings_group_style
 import com.drdisagree.teledrive.resources.settings_hidden_shortcut
 import com.drdisagree.teledrive.resources.settings_language
 import com.drdisagree.teledrive.resources.settings_link_previews
@@ -70,7 +71,6 @@ import com.drdisagree.teledrive.resources.settings_recent_files_subtitle
 import com.drdisagree.teledrive.resources.settings_shows_archived_collection_home
 import com.drdisagree.teledrive.resources.settings_shows_hidden_collection_home
 import com.drdisagree.teledrive.resources.settings_theme
-import com.drdisagree.teledrive.resources.settings_theme_color
 import com.drdisagree.teledrive.resources.settings_tighter_list_rows_without
 import com.drdisagree.teledrive.resources.theme_color_labels
 import com.drdisagree.teledrive.resources.theme_dark
@@ -143,7 +143,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
         )
     }
 
-    SettingsGroup(stringResource(Res.string.settings_language)) {
+    SettingsGroup {
         add {
             SettingsClickRow(
                 icon = Icons.Filled.Language,
@@ -165,7 +165,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
             }
         }
     }
-    SettingsGroup(stringResource(Res.string.settings_theme_color)) {
+    SettingsGroup(stringResource(Res.string.settings_group_colors)) {
         add {
             ThemeColorPicker(
                 colors = themeColors,
@@ -189,7 +189,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
             )
         }
     }
-    SettingsGroup(stringResource(Res.string.settings_group_style)) {
+    SettingsGroup(stringResource(Res.string.settings_group_display)) {
         add {
             SettingsClickRow(
                 icon = Icons.Filled.Brightness6,

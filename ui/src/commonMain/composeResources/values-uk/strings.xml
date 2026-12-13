@@ -743,7 +743,7 @@
     <string name="settings_back_new_media_instantly">Одразу копіювати нові медіа</string>
     <string name="settings_back_new_files_instantly">Одразу копіювати нові файли</string>
     <string name="settings_backup_folders_title">Папки для копіювання</string>
-    <string name="settings_group_style">Стиль</string>
+    <string name="settings_group_display">Відображення</string>
     <string name="settings_group_layout">Макет</string>
     <string name="settings_group_content">Вміст</string>
     <string name="settings_group_files">Файли</string>
@@ -855,7 +855,7 @@
     <string name="settings_theme">Тема</string>
     <string name="settings_language">Мова</string>
     <string name="settings_app_icon">Значок застосунку</string>
-    <string name="settings_theme_color">Колір теми</string>
+    <string name="settings_group_colors">Кольори</string>
     <string name="settings_color_style">Стиль кольорів</string>
     <string name="settings_color_style_system">Системні кольори</string>
     <string name="settings_pure_black">Чистий чорний</string>

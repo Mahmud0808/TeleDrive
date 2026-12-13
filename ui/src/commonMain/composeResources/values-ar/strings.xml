@@ -783,7 +783,7 @@
     <string name="settings_back_new_media_instantly">نسخ الوسائط الجديدة احتياطيًا فورًا</string>
     <string name="settings_back_new_files_instantly">نسخ الملفات الجديدة احتياطيًا فورًا</string>
     <string name="settings_backup_folders_title">مجلدات النسخ الاحتياطي</string>
-    <string name="settings_group_style">النمط</string>
+    <string name="settings_group_display">العرض</string>
     <string name="settings_group_layout">التخطيط</string>
     <string name="settings_group_content">المحتوى</string>
     <string name="settings_group_files">الملفات</string>
@@ -895,7 +895,7 @@
     <string name="settings_theme">السمة</string>
     <string name="settings_language">اللغة</string>
     <string name="settings_app_icon">أيقونة التطبيق</string>
-    <string name="settings_theme_color">لون السمة</string>
+    <string name="settings_group_colors">الألوان</string>
     <string name="settings_color_style">نمط الألوان</string>
     <string name="settings_color_style_system">يتبع ألوان النظام</string>
     <string name="settings_pure_black">أسود خالص</string>

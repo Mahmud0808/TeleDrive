@@ -703,7 +703,7 @@
     <string name="settings_back_new_media_instantly">Yeni medyayı anında yedekle</string>
     <string name="settings_back_new_files_instantly">Yeni dosyaları anında yedekle</string>
     <string name="settings_backup_folders_title">Yedekleme klasörleri</string>
-    <string name="settings_group_style">Stil</string>
+    <string name="settings_group_display">Görünüm</string>
     <string name="settings_group_layout">Düzen</string>
     <string name="settings_group_content">İçerik</string>
     <string name="settings_group_files">Dosyalar</string>
@@ -815,7 +815,7 @@
     <string name="settings_theme">Tema</string>
     <string name="settings_language">Dil</string>
     <string name="settings_app_icon">Uygulama simgesi</string>
-    <string name="settings_theme_color">Tema rengi</string>
+    <string name="settings_group_colors">Renkler</string>
     <string name="settings_color_style">Renk stili</string>
     <string name="settings_color_style_system">Sistem renklerini izler</string>
     <string name="settings_pure_black">Saf siyah</string>

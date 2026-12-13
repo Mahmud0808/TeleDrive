@@ -683,7 +683,7 @@
     <string name="settings_back_new_media_instantly">新しいメディアをすぐにバックアップ</string>
     <string name="settings_back_new_files_instantly">新しいファイルをすぐにバックアップ</string>
     <string name="settings_backup_folders_title">バックアップするフォルダ</string>
-    <string name="settings_group_style">スタイル</string>
+    <string name="settings_group_display">表示</string>
     <string name="settings_group_layout">レイアウト</string>
     <string name="settings_group_content">コンテンツ</string>
     <string name="settings_group_files">ファイル</string>
@@ -795,7 +795,7 @@
     <string name="settings_theme">テーマ</string>
     <string name="settings_language">言語</string>
     <string name="settings_app_icon">アプリアイコン</string>
-    <string name="settings_theme_color">テーマカラー</string>
+    <string name="settings_group_colors">カラー</string>
     <string name="settings_color_style">カラースタイル</string>
     <string name="settings_color_style_system">システムの色に合わせる</string>
     <string name="settings_pure_black">ピュアブラック</string>

@@ -703,7 +703,7 @@
     <string name="settings_back_new_media_instantly">Back up new media instantly</string>
     <string name="settings_back_new_files_instantly">Back up new files instantly</string>
     <string name="settings_backup_folders_title">Backup folders</string>
-    <string name="settings_group_style">Style</string>
+    <string name="settings_group_display">Display</string>
     <string name="settings_group_layout">Layout</string>
     <string name="settings_group_content">Content</string>
     <string name="settings_group_files">Files</string>
@@ -815,7 +815,7 @@
     <string name="settings_theme">Theme</string>
     <string name="settings_language">Language</string>
     <string name="settings_app_icon">App icon</string>
-    <string name="settings_theme_color">Theme color</string>
+    <string name="settings_group_colors">Colors</string>
     <string name="settings_color_style">Color style</string>
     <string name="settings_color_style_system">Follows system colors</string>
     <string name="settings_pure_black">Pure black</string>

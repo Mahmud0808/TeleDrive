@@ -703,7 +703,7 @@
     <string name="settings_back_new_media_instantly">Respaldar archivos multimedia nuevos al instante</string>
     <string name="settings_back_new_files_instantly">Hacer copia de archivos nuevos al instante</string>
     <string name="settings_backup_folders_title">Carpetas de respaldo</string>
-    <string name="settings_group_style">Estilo</string>
+    <string name="settings_group_display">Pantalla</string>
     <string name="settings_group_layout">Diseño</string>
     <string name="settings_group_content">Contenido</string>
     <string name="settings_group_files">Archivos</string>
@@ -815,7 +815,7 @@
     <string name="settings_theme">Tema</string>
     <string name="settings_language">Idioma</string>
     <string name="settings_app_icon">Icono de la app</string>
-    <string name="settings_theme_color">Color del tema</string>
+    <string name="settings_group_colors">Colores</string>
     <string name="settings_color_style">Estilo de color</string>
     <string name="settings_color_style_system">Sigue los colores del sistema</string>
     <string name="settings_pure_black">Negro puro</string>

@@ -683,7 +683,7 @@
     <string name="settings_back_new_media_instantly">Sao lưu phương tiện mới ngay lập tức</string>
     <string name="settings_back_new_files_instantly">Sao lưu tệp mới ngay lập tức</string>
     <string name="settings_backup_folders_title">Thư mục sao lưu</string>
-    <string name="settings_group_style">Kiểu</string>
+    <string name="settings_group_display">Hiển thị</string>
     <string name="settings_group_layout">Bố cục</string>
     <string name="settings_group_content">Nội dung</string>
     <string name="settings_group_files">Tệp</string>
@@ -795,7 +795,7 @@
     <string name="settings_theme">Chủ đề</string>
     <string name="settings_language">Ngôn ngữ</string>
     <string name="settings_app_icon">Biểu tượng ứng dụng</string>
-    <string name="settings_theme_color">Màu chủ đề</string>
+    <string name="settings_group_colors">Màu sắc</string>
     <string name="settings_color_style">Kiểu màu</string>
     <string name="settings_color_style_system">Theo màu hệ thống</string>
     <string name="settings_pure_black">Đen tuyền</string>

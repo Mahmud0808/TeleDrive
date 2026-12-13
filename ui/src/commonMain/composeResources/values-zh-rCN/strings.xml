@@ -683,7 +683,7 @@
     <string name="settings_back_new_media_instantly">立即备份新的媒体文件</string>
     <string name="settings_back_new_files_instantly">立即备份新文件</string>
     <string name="settings_backup_folders_title">备份文件夹</string>
-    <string name="settings_group_style">风格</string>
+    <string name="settings_group_display">显示</string>
     <string name="settings_group_layout">布局</string>
     <string name="settings_group_content">内容</string>
     <string name="settings_group_files">文件</string>
@@ -795,7 +795,7 @@
     <string name="settings_theme">主题</string>
     <string name="settings_language">语言</string>
     <string name="settings_app_icon">应用图标</string>
-    <string name="settings_theme_color">主题颜色</string>
+    <string name="settings_group_colors">颜色</string>
     <string name="settings_color_style">配色风格</string>
     <string name="settings_color_style_system">跟随系统颜色</string>
     <string name="settings_pure_black">纯黑</string>
