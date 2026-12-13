@@ -17,6 +17,7 @@ import com.drdisagree.teledrive.core.files.LocalCopyDeleter
 import com.drdisagree.teledrive.core.files.Markdown
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.files.NoteStore
+import com.drdisagree.teledrive.core.media.CaptureTime
 import com.drdisagree.teledrive.core.media.MediaMetadataExtractor
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.TelegramClient
@@ -608,7 +609,7 @@ class FileRepositoryImpl(
             remoteFileId = null,
             remoteUniqueId = null,
             backupState = BackupState.NONE,
-            createdAt = capturedAt ?: source.lastModified().takeIf { it > 0 } ?: now,
+            createdAt = capturedAt ?: CaptureTime.plausible(source.lastModified()) ?: now,
             modifiedAt = source.lastModified().takeIf { it > 0 } ?: now,
             addedAt = now
         )

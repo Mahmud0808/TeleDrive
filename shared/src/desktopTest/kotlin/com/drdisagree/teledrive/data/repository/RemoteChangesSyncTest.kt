@@ -63,6 +63,14 @@ class RemoteChangesSyncTest {
     }
 
     @Test
+    fun `an impossible capture date falls back to the upload date`() = runBlocking {
+        val future = manifest("f1", "a.jpg").copy(createdAt = 4_000_000_000_000)
+        telegram.documents = listOf(document(20, harness.caption(future)).copy(dateSeconds = 1_700_000_000))
+        harness.newSync().syncOnStart()
+        assertEquals(1_700_000_000_000L, database.fileDao().byId("f1")!!.createdAt)
+    }
+
+    @Test
     fun `catch up is throttled and skipped while another sync runs`() = runBlocking {
         telegram.documents = listOf(document(20, harness.caption(manifest("f1", "a.jpg"))))
         val sync = harness.newSync()

@@ -7,6 +7,7 @@ import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.KeyBackupCodec
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.files.NoteStore
+import com.drdisagree.teledrive.core.media.CaptureTime
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.telegram.TelegramClient
@@ -575,8 +576,8 @@ class SyncRepositoryImpl(
                 existing?.preTrashFolderId
             },
             pendingPublish = existing?.pendingPublish == true || queueCaptionRepair,
-            createdAt = manifest?.createdAt ?: existing?.createdAt
-            ?: (document.dateSeconds * 1000L),
+            createdAt = listOf(manifest?.createdAt, existing?.createdAt, sentAt)
+                .firstNotNullOfOrNull { CaptureTime.plausible(it, now) } ?: now,
             modifiedAt = maxOf(
                 local?.modifiedAt ?: Long.MIN_VALUE,
                 manifest?.modifiedAt ?: existing?.modifiedAt ?: (document.dateSeconds * 1000L)

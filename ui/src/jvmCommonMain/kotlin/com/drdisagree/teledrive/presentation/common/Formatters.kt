@@ -61,7 +61,8 @@ object Formatters {
             Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
         ).toInt()
         return when {
-            days <= 0 -> DayBucket.Today
+            days < 0 -> DayBucket.Absolute(date(dayStartMillis))
+            days == 0 -> DayBucket.Today
             days == 1 -> DayBucket.Yesterday
             days <= 7 -> DayBucket.DaysAgo(days)
             else -> DayBucket.Absolute(date(dayStartMillis))

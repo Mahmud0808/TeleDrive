@@ -26,6 +26,12 @@ class DayBucketTest {
         assertEquals(DayBucket.DaysAgo(2), Formatters.dayBucket(Formatters.dayStart(at(2026, 3, 28, 12)), now))
     }
 
+    @Test
+    fun `future days show their date`() {
+        val tomorrow = Formatters.dayStart(at(2026, 3, 31, 12))
+        assertEquals(DayBucket.Absolute(Formatters.date(tomorrow)), Formatters.dayBucket(tomorrow, at(2026, 3, 30, 12)))
+    }
+
     private fun at(year: Int, month: Int, day: Int, hour: Int): Long =
         LocalDateTime.of(year, month, day, hour, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
 }

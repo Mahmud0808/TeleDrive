@@ -8,6 +8,7 @@ import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.DriveFolderMapper
 import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.MimeTypes
+import com.drdisagree.teledrive.core.media.CaptureTime
 import com.drdisagree.teledrive.core.media.MediaMetadataExtractor
 import com.drdisagree.teledrive.core.transfer.BackupSessionTracker
 import com.drdisagree.teledrive.data.local.dao.BackupDao
@@ -347,7 +348,7 @@ class BackupRepositoryImpl(
             width = media.width,
             height = media.height,
             durationMs = media.durationMs,
-            createdAt = media.capturedAt ?: source.lastModified().takeIf { it > 0 } ?: now,
+            createdAt = media.capturedAt ?: CaptureTime.plausible(source.lastModified()) ?: now,
             modifiedAt = source.lastModified().takeIf { it > 0 } ?: now,
             addedAt = now
         )
