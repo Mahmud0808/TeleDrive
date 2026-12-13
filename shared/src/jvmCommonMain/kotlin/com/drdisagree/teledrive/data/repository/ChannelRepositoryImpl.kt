@@ -260,6 +260,7 @@ class ChannelRepositoryImpl(
         val legacy = settingsRepository.preferences.first().backupFolders
         if (legacy.isEmpty()) return emptySet()
         setBackupFolders(chatId, legacy)
+        settingsRepository.update { it.copy(backupFolders = emptySet()) }
         SafeLog.d(TAG, "Adopted ${legacy.size} backup folders from device settings")
         return legacy
     }
