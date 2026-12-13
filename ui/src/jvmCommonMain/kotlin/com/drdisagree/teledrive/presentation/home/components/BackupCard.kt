@@ -114,6 +114,7 @@ internal fun BackupCard(
             transfersFailedOnly -> Icons.Outlined.ErrorOutline
             state.failedCount > 0 -> Icons.Outlined.ErrorOutline
             state.activeBackup?.status == BackupSessionStatus.PAUSED -> Icons.Filled.CloudSync
+            state.activeBackup?.status == BackupSessionStatus.RUNNING -> Icons.Filled.CloudUpload
             state.pendingCount > 0 -> Icons.Filled.CloudUpload
             state.offline -> Icons.Filled.CloudOff
             else -> Icons.Filled.CloudDone
