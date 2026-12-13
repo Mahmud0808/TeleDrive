@@ -58,6 +58,7 @@ import com.drdisagree.teledrive.presentation.components.rememberDragSelect
 import com.drdisagree.teledrive.presentation.components.rememberKeyboardCollection
 import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.components.skeleton.CollectionSkeleton
+import com.drdisagree.teledrive.presentation.navigation.TopLevelDestination
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.collection_empty_title
@@ -84,8 +85,8 @@ fun CollectionScreen(
     viewModel: CollectionViewModel = koinViewModel()
 ) {
     if (viewModel.type == CollectionType.HIDDEN) {
-        HiddenSections(onBack, onOpenFile) {
-            CollectionFiles(onBack, onOpenFile, onOpenFolder, viewModel)
+        HiddenSections(onBack, onOpenFile) { onShowGallery ->
+            CollectionFiles(onBack, onOpenFile, onOpenFolder, viewModel, onShowGallery)
         }
     } else {
         CollectionFiles(onBack, onOpenFile, onOpenFolder, viewModel)
@@ -98,7 +99,8 @@ private fun CollectionFiles(
     onBack: () -> Unit,
     onOpenFile: (String, PreviewSequence) -> Unit,
     onOpenFolder: (String) -> Unit,
-    viewModel: CollectionViewModel
+    viewModel: CollectionViewModel,
+    onShowGallery: (() -> Unit)? = null
 ) {
     val files = viewModel.files.collectAsLazyPagingItems()
     val folders by viewModel.folders.collectAsStateWithLifecycle()
@@ -172,6 +174,19 @@ private fun CollectionFiles(
                     }
                 },
                 actions = {
+                    if (!selectionMode && onShowGallery != null) {
+                        GlassToolbarItem {
+                            val galleryLabel = stringResource(TopLevelDestination.GALLERY.labelRes)
+                            IconTooltip(label = galleryLabel) {
+                                IconButton(onClick = onShowGallery) {
+                                    Icon(
+                                        TopLevelDestination.GALLERY.selectedIcon,
+                                        contentDescription = galleryLabel
+                                    )
+                                }
+                            }
+                        }
+                    }
                     if (selectionMode || missingCount > 0) {
                         GlassToolbarItem {
                             Row(verticalAlignment = Alignment.CenterVertically) {

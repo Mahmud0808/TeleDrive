@@ -118,6 +118,7 @@ import com.drdisagree.teledrive.presentation.gallery.components.AlbumGrid
 import com.drdisagree.teledrive.presentation.gallery.components.DayHeaderRow
 import com.drdisagree.teledrive.presentation.gallery.components.GalleryTabSelector
 import com.drdisagree.teledrive.presentation.navigation.LocalBottomBarInset
+import com.drdisagree.teledrive.presentation.navigation.TopLevelDestination
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
 import com.drdisagree.teledrive.resources.Res
@@ -170,6 +171,7 @@ fun GalleryScreen(
     onOpenAlbum: (MediaAlbum) -> Unit = {},
     onOpenFolder: ((String, String) -> Unit)?,
     onBack: (() -> Unit)? = null,
+    onShowFiles: (() -> Unit)? = null,
     viewModel: GalleryViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -679,6 +681,19 @@ fun GalleryScreen(
                                 }
                             },
                             actions = {
+                                onShowFiles?.let {
+                                    GlassToolbarItem {
+                                        val filesLabel = stringResource(TopLevelDestination.FILES.labelRes)
+                                        IconTooltip(label = filesLabel) {
+                                            IconButton(onClick = it) {
+                                                Icon(
+                                                    TopLevelDestination.FILES.selectedIcon,
+                                                    contentDescription = filesLabel
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
                                 val showSort = state.isAlbumView || state.tab != GalleryTab.ALBUMS
                                 val showRefresh = !LocalPlatformCapabilities.current.supportsPullToRefresh
                                 if (showRefresh || showSort) {

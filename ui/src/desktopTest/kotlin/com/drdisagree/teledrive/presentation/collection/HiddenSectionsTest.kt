@@ -1,9 +1,13 @@
 package com.drdisagree.teledrive.presentation.collection
 
+import androidx.compose.foundation.clickable
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.ViewModelStore
@@ -28,23 +32,23 @@ import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.PlatformCapabilities
 import com.drdisagree.teledrive.resources.Res
+import com.drdisagree.teledrive.resources.common_back
 import com.drdisagree.teledrive.resources.gallery_tab_albums
 import com.drdisagree.teledrive.resources.nav_files
-import com.drdisagree.teledrive.resources.nav_gallery
 import com.drdisagree.teledrive.testing.unused
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
-import org.junit.BeforeClass
-import org.junit.AfterClass
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import org.junit.After
+import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
 import org.koin.core.context.startKoin
@@ -114,8 +118,8 @@ class HiddenSectionsTest {
                 LocalPlatformCapabilities provides FakeCapabilities,
                 LocalViewModelStoreOwner provides owner
             ) {
-                HiddenSections({}, { id, sequence -> preview = sequence.routeFor(id) }) {
-                    Text("files fixture")
+                HiddenSections({}, { id, sequence -> preview = sequence.routeFor(id) }) { onShowGallery ->
+                    Text("files fixture", Modifier.clickable(onClick = onShowGallery))
                 }
             }
         }
@@ -124,9 +128,14 @@ class HiddenSectionsTest {
             rule.onNodeWithText(text).performClick()
         }
         fun label(res: StringResource) = runBlocking { getString(res) }
+        fun tap(description: String) {
+            rule.waitUntil(5000) {
+                rule.onAllNodesWithContentDescription(description).fetchSemanticsNodes().isNotEmpty()
+            }
+            rule.onNodeWithContentDescription(description).performClick()
+        }
 
-        rule.onNodeWithText("files fixture").assertExists()
-        click(label(Res.string.nav_gallery))
+        click("files fixture")
         click(label(Res.string.gallery_tab_albums))
         click("Fixture")
         click(photo.name)
@@ -136,7 +145,8 @@ class HiddenSectionsTest {
             assertEquals("folder", route.folderId)
             assertEquals(photo.id, route.fileId)
         }
-        click(label(Res.string.nav_files))
+        tap(label(Res.string.common_back))
+        tap(label(Res.string.nav_files))
         rule.onNodeWithText("files fixture").assertExists()
     }
 
