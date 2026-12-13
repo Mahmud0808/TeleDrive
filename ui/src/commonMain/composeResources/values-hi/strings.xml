@@ -685,6 +685,7 @@
     <string name="settings_state_connecting">कनेक्ट हो रहा है</string>
     <string name="settings_state_syncing">सिंक हो रहा है</string>
     <string name="settings_state_waiting_network">नेटवर्क का इंतज़ार है</string>
+    <string name="settings_account_premium">Premium (4 GB अपलोड)</string>
     <string name="settings_switch_drives_create_another">ड्राइव बदलें, नई बनाएं, या कोई हटाएं</string>
     <string name="settings_telegram_account">Telegram अकाउंट</string>
 
@@ -762,6 +763,8 @@
     <string name="settings_hint_optional">संकेत (ज़रूरी नहीं)</string>
     <string name="settings_key_backup_stored">की का बैकअप आपके Telegram चैनल में सेव है</string>
     <string name="settings_no_key_backup_found">आपके स्टोरेज चैनल में की का कोई बैकअप नहीं मिला।</string>
+    <string name="settings_key_hint">संकेत: %1$s</string>
+    <string name="settings_key_no_hint">इस बैकअप के साथ कोई संकेत सहेजा नहीं गया।</string>
     <string name="settings_no_recovery_passphrase">कोई रिकवरी पासफ़्रेज़ नहीं</string>
     <string name="settings_passphrase">पासफ़्रेज़</string>
     <string name="settings_passphrase_min_length">कम से कम %1$d अक्षर</string>

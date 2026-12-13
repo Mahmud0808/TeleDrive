@@ -757,6 +757,7 @@
     <string name="settings_state_connecting">جارٍ الاتصال</string>
     <string name="settings_state_syncing">جارٍ المزامنة</string>
     <string name="settings_state_waiting_network">في انتظار الشبكة</string>
+    <string name="settings_account_premium">Premium (رفع حتى 4 غيغابايت)</string>
     <string name="settings_switch_drives_create_another">بدّل محركات الأقراص أو أنشئ واحدًا آخر أو أزل أحدها</string>
     <string name="settings_telegram_account">حساب Telegram</string>
 
@@ -834,6 +835,8 @@
     <string name="settings_hint_optional">تلميح (اختياري)</string>
     <string name="settings_key_backup_stored">النسخة الاحتياطية للمفتاح محفوظة في قناة Telegram</string>
     <string name="settings_no_key_backup_found">لم يتم العثور على نسخة احتياطية للمفتاح في قناة التخزين.</string>
+    <string name="settings_key_hint">تلميح: %1$s</string>
+    <string name="settings_key_no_hint">لم يُحفظ أي تلميح مع هذه النسخة الاحتياطية.</string>
     <string name="settings_no_recovery_passphrase">لا توجد عبارة مرور للاسترداد</string>
     <string name="settings_passphrase">عبارة المرور</string>
     <string name="settings_passphrase_min_length">%1$d أحرف على الأقل</string>

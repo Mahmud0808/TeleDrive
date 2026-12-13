@@ -20,6 +20,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.dpadExit
+import com.drdisagree.teledrive.resources.settings_key_hint
+import com.drdisagree.teledrive.resources.settings_key_no_hint
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -69,8 +71,8 @@ fun KeyRestoreDialog(
                         )
 
                         is KeyHint.Loaded -> Text(
-                            text = hint.text?.let { saved -> "Hint: $saved" }
-                                ?: "No hint was saved with this backup.",
+                            text = hint.text?.let { saved -> stringResource(Res.string.settings_key_hint, saved) }
+                                ?: stringResource(Res.string.settings_key_no_hint),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface
                         )

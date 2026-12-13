@@ -667,6 +667,7 @@
     <string name="settings_state_connecting">正在连接</string>
     <string name="settings_state_syncing">正在同步</string>
     <string name="settings_state_waiting_network">等待网络</string>
+    <string name="settings_account_premium">Premium（4 GB 上传）</string>
     <string name="settings_switch_drives_create_another">切换云端硬盘、创建新的或删除</string>
     <string name="settings_telegram_account">Telegram 账号</string>
 
@@ -744,6 +745,8 @@
     <string name="settings_hint_optional">提示（可选）</string>
     <string name="settings_key_backup_stored">密钥备份已存储在你的 Telegram 频道中</string>
     <string name="settings_no_key_backup_found">在你的存储频道中未找到密钥备份。</string>
+    <string name="settings_key_hint">提示：%1$s</string>
+    <string name="settings_key_no_hint">此备份未保存提示。</string>
     <string name="settings_no_recovery_passphrase">未设置恢复口令</string>
     <string name="settings_passphrase">口令</string>
     <string name="settings_passphrase_min_length">至少 %1$d 个字符</string>

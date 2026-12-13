@@ -685,6 +685,7 @@
     <string name="settings_state_connecting">Verbindung wird hergestellt</string>
     <string name="settings_state_syncing">Wird synchronisiert</string>
     <string name="settings_state_waiting_network">Warten auf Netzwerk</string>
+    <string name="settings_account_premium">Premium (4-GB-Uploads)</string>
     <string name="settings_switch_drives_create_another">Laufwerk wechseln, ein weiteres erstellen oder eines entfernen</string>
     <string name="settings_telegram_account">Telegram-Konto</string>
 
@@ -762,6 +763,8 @@
     <string name="settings_hint_optional">Hinweis (optional)</string>
     <string name="settings_key_backup_stored">Die Schlüsselsicherung ist in Ihrem Telegram-Kanal gespeichert</string>
     <string name="settings_no_key_backup_found">In Ihrem Speicherkanal wurde keine Schlüsselsicherung gefunden.</string>
+    <string name="settings_key_hint">Hinweis: %1$s</string>
+    <string name="settings_key_no_hint">Mit dieser Sicherung wurde kein Hinweis gespeichert.</string>
     <string name="settings_no_recovery_passphrase">Keine Wiederherstellungs-Passphrase</string>
     <string name="settings_passphrase">Passphrase</string>
     <string name="settings_passphrase_min_length">Mindestens %1$d Zeichen</string>

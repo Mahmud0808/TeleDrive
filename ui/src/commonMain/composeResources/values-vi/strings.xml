@@ -667,6 +667,7 @@
     <string name="settings_state_connecting">Đang kết nối</string>
     <string name="settings_state_syncing">Đang đồng bộ</string>
     <string name="settings_state_waiting_network">Đang chờ mạng</string>
+    <string name="settings_account_premium">Premium (tải lên 4 GB)</string>
     <string name="settings_switch_drives_create_another">Chuyển ổ đĩa, tạo thêm hoặc xóa bớt</string>
     <string name="settings_telegram_account">Tài khoản Telegram</string>
 
@@ -744,6 +745,8 @@
     <string name="settings_hint_optional">Gợi ý (không bắt buộc)</string>
     <string name="settings_key_backup_stored">Bản sao lưu khóa được lưu trong kênh Telegram của bạn</string>
     <string name="settings_no_key_backup_found">Không tìm thấy bản sao lưu khóa trong kênh lưu trữ của bạn.</string>
+    <string name="settings_key_hint">Gợi ý: %1$s</string>
+    <string name="settings_key_no_hint">Không có gợi ý nào được lưu cùng bản sao lưu này.</string>
     <string name="settings_no_recovery_passphrase">Chưa có cụm mật khẩu khôi phục</string>
     <string name="settings_passphrase">Cụm mật khẩu</string>
     <string name="settings_passphrase_min_length">Ít nhất %1$d ký tự</string>

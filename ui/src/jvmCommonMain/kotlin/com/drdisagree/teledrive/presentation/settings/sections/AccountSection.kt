@@ -22,6 +22,7 @@ import com.drdisagree.teledrive.presentation.settings.components.AccountHeader
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_storage_channels
 import com.drdisagree.teledrive.resources.rebuild_indexed_files
+import com.drdisagree.teledrive.resources.settings_account_premium
 import com.drdisagree.teledrive.resources.settings_log
 import com.drdisagree.teledrive.resources.settings_reading_channel
 import com.drdisagree.teledrive.resources.settings_rebuild_index_telegram
@@ -62,7 +63,10 @@ internal fun AccountSection(
                         stringResource(Res.string.settings_state_waiting_network)
                 }
             )
-            if (state.user?.isPremium == true) append(" · Premium (4 GB uploads)")
+            if (state.user?.isPremium == true) {
+                append(" · ")
+                append(stringResource(Res.string.settings_account_premium))
+            }
         }
     )
 

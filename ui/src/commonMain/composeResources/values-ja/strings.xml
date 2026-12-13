@@ -667,6 +667,7 @@
     <string name="settings_state_connecting">接続中</string>
     <string name="settings_state_syncing">同期中</string>
     <string name="settings_state_waiting_network">ネットワークを待っています</string>
+    <string name="settings_account_premium">Premium（4 GB アップロード）</string>
     <string name="settings_switch_drives_create_another">ドライブの切り替え、作成、削除</string>
     <string name="settings_telegram_account">Telegram アカウント</string>
 
@@ -744,6 +745,8 @@
     <string name="settings_hint_optional">ヒント (任意)</string>
     <string name="settings_key_backup_stored">キーのバックアップは Telegram チャンネルに保存されています</string>
     <string name="settings_no_key_backup_found">保存用チャンネルにキーのバックアップが見つかりませんでした。</string>
+    <string name="settings_key_hint">ヒント: %1$s</string>
+    <string name="settings_key_no_hint">このバックアップにはヒントが保存されていません。</string>
     <string name="settings_no_recovery_passphrase">復元用パスフレーズなし</string>
     <string name="settings_passphrase">パスフレーズ</string>
     <string name="settings_passphrase_min_length">%1$d 文字以上</string>

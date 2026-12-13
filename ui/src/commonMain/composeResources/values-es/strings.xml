@@ -685,6 +685,7 @@
     <string name="settings_state_connecting">Conectando</string>
     <string name="settings_state_syncing">Sincronizando</string>
     <string name="settings_state_waiting_network">Esperando la red</string>
+    <string name="settings_account_premium">Premium (subidas de 4 GB)</string>
     <string name="settings_switch_drives_create_another">Cambia de unidad, crea otra o quita una</string>
     <string name="settings_telegram_account">Cuenta de Telegram</string>
 
@@ -762,6 +763,8 @@
     <string name="settings_hint_optional">Pista (opcional)</string>
     <string name="settings_key_backup_stored">El respaldo de la clave está guardado en tu canal de Telegram</string>
     <string name="settings_no_key_backup_found">No se encontró ningún respaldo de la clave en tu canal de almacenamiento.</string>
+    <string name="settings_key_hint">Pista: %1$s</string>
+    <string name="settings_key_no_hint">No se guardó ninguna pista con esta copia.</string>
     <string name="settings_no_recovery_passphrase">Sin frase de contraseña de recuperación</string>
     <string name="settings_passphrase">Frase de contraseña</string>
     <string name="settings_passphrase_min_length">Al menos %1$d caracteres</string>

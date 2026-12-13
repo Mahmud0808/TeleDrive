@@ -721,6 +721,7 @@
     <string name="settings_state_connecting">Łączenie</string>
     <string name="settings_state_syncing">Synchronizacja</string>
     <string name="settings_state_waiting_network">Czekam na sieć</string>
+    <string name="settings_account_premium">Premium (przesyłanie do 4 GB)</string>
     <string name="settings_switch_drives_create_another">Przełącz dysk, utwórz nowy lub usuń istniejący</string>
     <string name="settings_telegram_account">Konto Telegram</string>
 
@@ -798,6 +799,8 @@
     <string name="settings_hint_optional">Podpowiedź (opcjonalnie)</string>
     <string name="settings_key_backup_stored">Kopia zapasowa klucza jest w Twoim kanale Telegram</string>
     <string name="settings_no_key_backup_found">W kanale przechowywania nie znaleziono kopii zapasowej klucza.</string>
+    <string name="settings_key_hint">Podpowiedź: %1$s</string>
+    <string name="settings_key_no_hint">Z tą kopią nie zapisano podpowiedzi.</string>
     <string name="settings_no_recovery_passphrase">Brak hasła odzyskiwania</string>
     <string name="settings_passphrase">Hasło</string>
     <string name="settings_passphrase_min_length">Co najmniej %1$d znaków</string>

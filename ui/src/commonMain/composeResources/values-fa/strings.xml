@@ -685,6 +685,7 @@
     <string name="settings_state_connecting">در حال اتصال</string>
     <string name="settings_state_syncing">در حال همگام‌سازی</string>
     <string name="settings_state_waiting_network">در انتظار شبکه</string>
+    <string name="settings_account_premium">Premium (بارگذاری ۴ گیگابایت)</string>
     <string name="settings_switch_drives_create_another">تغییر درایو، ساختن درایو دیگر یا حذف یکی</string>
     <string name="settings_telegram_account">حساب Telegram</string>
 
@@ -762,6 +763,8 @@
     <string name="settings_hint_optional">راهنما (اختیاری)</string>
     <string name="settings_key_backup_stored">پشتیبان کلید در کانال Telegram شما ذخیره شده است</string>
     <string name="settings_no_key_backup_found">هیچ پشتیبان کلیدی در کانال ذخیره‌سازی شما پیدا نشد.</string>
+    <string name="settings_key_hint">راهنما: %1$s</string>
+    <string name="settings_key_no_hint">هیچ راهنمایی همراه این پشتیبان ذخیره نشده است.</string>
     <string name="settings_no_recovery_passphrase">عبارت عبور بازیابی تنظیم نشده</string>
     <string name="settings_passphrase">عبارت عبور</string>
     <string name="settings_passphrase_min_length">حداقل %1$d نویسه</string>

@@ -689,6 +689,7 @@
     <string name="settings_state_connecting">Menghubungkan</string>
     <string name="settings_state_syncing">Menyinkronkan</string>
     <string name="settings_state_waiting_network">Menunggu jaringan</string>
+    <string name="settings_account_premium">Premium (unggahan 4 GB)</string>
     <string name="settings_switch_drives_create_another">Beralih drive, buat yang baru, atau hapus</string>
     <string name="settings_telegram_account">Akun Telegram</string>
 
@@ -766,6 +767,8 @@
     <string name="settings_hint_optional">Petunjuk (opsional)</string>
     <string name="settings_key_backup_stored">Cadangan kunci Anda telah disimpan di channel Telegram Anda</string>
     <string name="settings_no_key_backup_found">Tidak ditemukan cadangan kunci di channel penyimpanan Anda.</string>
+    <string name="settings_key_hint">Petunjuk: %1$s</string>
+    <string name="settings_key_no_hint">Tidak ada petunjuk yang disimpan dengan cadangan ini.</string>
     <string name="settings_no_recovery_passphrase">Tidak ada frasa sandi pemulihan</string>
     <string name="settings_passphrase">Frasa sandi (Passphrase)</string>
     <string name="settings_passphrase_min_length">Setidaknya %1$d karakter</string>

@@ -703,6 +703,7 @@
     <string name="settings_state_connecting">Connexion</string>
     <string name="settings_state_syncing">Synchronisation</string>
     <string name="settings_state_waiting_network">En attente du réseau</string>
+    <string name="settings_account_premium">Premium (envois de 4 Go)</string>
     <string name="settings_switch_drives_create_another">Changer de Drive, en créer un autre ou en supprimer un</string>
     <string name="settings_telegram_account">Compte Telegram</string>
 
@@ -780,6 +781,8 @@
     <string name="settings_hint_optional">Indice (facultatif)</string>
     <string name="settings_key_backup_stored">La sauvegarde de la clé est stockée dans votre canal Telegram</string>
     <string name="settings_no_key_backup_found">Aucune sauvegarde de clé trouvée dans votre canal de stockage.</string>
+    <string name="settings_key_hint">Indice : %1$s</string>
+    <string name="settings_key_no_hint">Aucun indice n'a été enregistré avec cette sauvegarde.</string>
     <string name="settings_no_recovery_passphrase">Aucune phrase secrète de récupération</string>
     <string name="settings_passphrase">Phrase secrète</string>
     <string name="settings_passphrase_min_length">Au moins %1$d caractères</string>

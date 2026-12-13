@@ -685,6 +685,7 @@
     <string name="settings_state_connecting">Conectando</string>
     <string name="settings_state_syncing">Sincronizando</string>
     <string name="settings_state_waiting_network">Aguardando rede</string>
+    <string name="settings_account_premium">Premium (envios de 4 GB)</string>
     <string name="settings_switch_drives_create_another">Alterne entre drives, crie outro ou remova um</string>
     <string name="settings_telegram_account">Conta do Telegram</string>
 
@@ -762,6 +763,8 @@
     <string name="settings_hint_optional">Dica (opcional)</string>
     <string name="settings_key_backup_stored">O backup da chave fica armazenado no seu canal do Telegram</string>
     <string name="settings_no_key_backup_found">Nenhum backup de chave foi encontrado no seu canal de armazenamento.</string>
+    <string name="settings_key_hint">Dica: %1$s</string>
+    <string name="settings_key_no_hint">Nenhuma dica foi salva com este backup.</string>
     <string name="settings_no_recovery_passphrase">Nenhuma frase de recuperação</string>
     <string name="settings_passphrase">Frase de recuperação</string>
     <string name="settings_passphrase_min_length">Pelo menos %1$d caracteres</string>

@@ -721,6 +721,7 @@
     <string name="settings_state_connecting">Підключення</string>
     <string name="settings_state_syncing">Синхронізація</string>
     <string name="settings_state_waiting_network">Очікування мережі</string>
+    <string name="settings_account_premium">Premium (завантаження до 4 ГБ)</string>
     <string name="settings_switch_drives_create_another">Змінити диск, створити новий або видалити</string>
     <string name="settings_telegram_account">Акаунт Telegram</string>
 
@@ -798,6 +799,8 @@
     <string name="settings_hint_optional">Підказка (необов'язково)</string>
     <string name="settings_key_backup_stored">Резервна копія ключа зберігається у вашому каналі Telegram</string>
     <string name="settings_no_key_backup_found">У каналі сховища не знайдено резервної копії ключа.</string>
+    <string name="settings_key_hint">Підказка: %1$s</string>
+    <string name="settings_key_no_hint">З цією копією не збережено підказку.</string>
     <string name="settings_no_recovery_passphrase">Немає парольної фрази відновлення</string>
     <string name="settings_passphrase">Парольна фраза</string>
     <string name="settings_passphrase_min_length">Щонайменше %1$d символів</string>

@@ -685,6 +685,7 @@
     <string name="settings_state_connecting">Bağlanıyor</string>
     <string name="settings_state_syncing">Senkronize ediliyor</string>
     <string name="settings_state_waiting_network">Ağ bekleniyor</string>
+    <string name="settings_account_premium">Premium (4 GB yükleme)</string>
     <string name="settings_switch_drives_create_another">Sürücü değiştirin, yenisini oluşturun veya birini kaldırın</string>
     <string name="settings_telegram_account">Telegram hesabı</string>
 
@@ -762,6 +763,8 @@
     <string name="settings_hint_optional">İpucu (isteğe bağlı)</string>
     <string name="settings_key_backup_stored">Anahtar yedeği Telegram kanalınızda saklanıyor</string>
     <string name="settings_no_key_backup_found">Depolama kanalınızda anahtar yedeği bulunamadı.</string>
+    <string name="settings_key_hint">İpucu: %1$s</string>
+    <string name="settings_key_no_hint">Bu yedekle bir ipucu kaydedilmedi.</string>
     <string name="settings_no_recovery_passphrase">Kurtarma parolası yok</string>
     <string name="settings_passphrase">Parola</string>
     <string name="settings_passphrase_min_length">En az %1$d karakter</string>

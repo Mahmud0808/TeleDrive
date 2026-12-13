@@ -685,6 +685,7 @@
     <string name="settings_state_connecting">Connecting</string>
     <string name="settings_state_syncing">Syncing</string>
     <string name="settings_state_waiting_network">Waiting for network</string>
+    <string name="settings_account_premium">Premium (4 GB uploads)</string>
     <string name="settings_switch_drives_create_another">Switch drives, create another, or remove one</string>
     <string name="settings_telegram_account">Telegram account</string>
 
@@ -762,6 +763,8 @@
     <string name="settings_hint_optional">Hint (optional)</string>
     <string name="settings_key_backup_stored">Key backup is stored in your Telegram channel</string>
     <string name="settings_no_key_backup_found">No key backup was found in your storage channel.</string>
+    <string name="settings_key_hint">Hint: %1$s</string>
+    <string name="settings_key_no_hint">No hint was saved with this backup.</string>
     <string name="settings_no_recovery_passphrase">No recovery passphrase</string>
     <string name="settings_passphrase">Passphrase</string>
     <string name="settings_passphrase_min_length">At least %1$d characters</string>
