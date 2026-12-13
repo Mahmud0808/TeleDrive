@@ -525,35 +525,6 @@ interface FileDao {
     )
     suspend fun queuedWithoutTransferFileIds(chatId: Long?): List<String>
 
-    @Query(
-        """WITH RECURSIVE $HIDDEN_TREE, $ARCHIVED_TREE,
-           media AS (
-               SELECT id, folderId, modifiedAt FROM files
-                WHERE trashedAt IS NULL AND chatId IS :chatId
-                  AND category IN ('IMAGE', 'VIDEO')
-                  AND (:showHidden = 1 OR (isHidden = 0
-                       AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM hidden_folders))))
-                  AND (:showArchived = 1 OR (isArchived = 0
-                       AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM archived_folders))))
-           )
-           SELECT f.folderId AS folderId,
-                  fo.name AS name,
-                  COUNT(*) AS itemCount,
-                  MAX(f.modifiedAt) AS latestAt,
-                  (SELECT c.id FROM media c
-                     WHERE c.folderId IS f.folderId
-                     ORDER BY c.modifiedAt DESC, c.id LIMIT 1) AS coverFileId
-           FROM media f
-           LEFT JOIN folders fo ON fo.id = f.folderId
-           GROUP BY f.folderId
-           ORDER BY latestAt DESC"""
-    )
-    fun observeAlbumsScoped(
-        showHidden: Boolean,
-        showArchived: Boolean,
-        chatId: Long?
-    ): Flow<List<AlbumSummary>>
-
     @Query("SELECT name FROM files WHERE folderId IS :folderId AND trashedAt IS NULL")
     suspend fun namesInFolder(folderId: String?): List<String>
 

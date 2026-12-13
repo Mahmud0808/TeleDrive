@@ -39,24 +39,29 @@ object FileQueryBuilder {
 
     fun buildIds(spec: FileQuerySpec): RoomRawQuery = query("id", spec)
 
-    fun buildHiddenAlbums(chatId: Long?): RoomRawQuery = buildMediaAlbums(
-        FileQuerySpec(chatId = chatId, hiddenOnly = true, showHidden = true)
+    fun buildAlbums(chatId: Long?, sortField: FileSortField): RoomRawQuery = buildMediaAlbums(
+        FileQuerySpec(chatId = chatId, sortField = sortField)
     )
 
-    fun buildArchivedAlbums(chatId: Long?): RoomRawQuery = buildMediaAlbums(
-        FileQuerySpec(chatId = chatId, archivedOnly = true, showArchived = true)
+    fun buildHiddenAlbums(chatId: Long?, sortField: FileSortField): RoomRawQuery = buildMediaAlbums(
+        FileQuerySpec(chatId = chatId, hiddenOnly = true, showHidden = true, sortField = sortField)
+    )
+
+    fun buildArchivedAlbums(chatId: Long?, sortField: FileSortField): RoomRawQuery = buildMediaAlbums(
+        FileQuerySpec(chatId = chatId, archivedOnly = true, showArchived = true, sortField = sortField)
     )
 
     private fun buildMediaAlbums(spec: FileQuerySpec): RoomRawQuery {
         val filters = filters(spec.copy(categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO)))
+        val scope = if (spec.chatId == null) " AND chatId IS NULL" else ""
         val sql = """WITH RECURSIVE ${filters.trees.joinToString(", ")},
             media AS (
-                SELECT id, folderId, modifiedAt FROM files WHERE ${filters.where}
+                SELECT id, folderId, ${dateColumn(spec)} AS sortValue FROM files WHERE ${filters.where}$scope
             )
             SELECT m.folderId AS folderId, f.name AS name, COUNT(*) AS itemCount,
-                   MAX(m.modifiedAt) AS latestAt,
+                   MAX(m.sortValue) AS latestAt,
                    (SELECT c.id FROM media c WHERE c.folderId IS m.folderId
-                    ORDER BY c.modifiedAt DESC, c.id LIMIT 1) AS coverFileId
+                    ORDER BY c.sortValue DESC, c.id LIMIT 1) AS coverFileId
               FROM media m LEFT JOIN folders f ON f.id = m.folderId
              GROUP BY m.folderId ORDER BY latestAt DESC"""
         return raw(sql, filters.args)
@@ -70,8 +75,11 @@ object FileQueryBuilder {
         return raw(sql, filters.args)
     }
 
+    private fun dateColumn(spec: FileQuerySpec): String =
+        if (spec.sortField == FileSortField.DATE_ADDED) "addedAt" else "createdAt"
+
     private fun galleryBase(spec: FileQuerySpec, filters: QueryFilters): String {
-        val column = if (spec.sortField == FileSortField.DATE_ADDED) "addedAt" else "createdAt"
+        val column = dateColumn(spec)
         val day = "date($column / 1000, 'unixepoch', 'localtime')"
         return "base AS (SELECT id, $column AS sortValue, $day AS day " +
                 "FROM files WHERE ${filters.where})"

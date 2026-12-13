@@ -136,11 +136,14 @@ class FileRepositoryImpl(
             }
         }
 
-    override fun observeHiddenAlbums(): Flow<List<MediaAlbum>> =
-        observeMediaAlbums(FileQueryBuilder::buildHiddenAlbums)
+    override fun observeAlbums(sortField: FileSortField): Flow<List<MediaAlbum>> =
+        observeMediaAlbums { chatId -> FileQueryBuilder.buildAlbums(chatId, sortField) }
 
-    override fun observeArchivedAlbums(): Flow<List<MediaAlbum>> =
-        observeMediaAlbums(FileQueryBuilder::buildArchivedAlbums)
+    override fun observeHiddenAlbums(sortField: FileSortField): Flow<List<MediaAlbum>> =
+        observeMediaAlbums { chatId -> FileQueryBuilder.buildHiddenAlbums(chatId, sortField) }
+
+    override fun observeArchivedAlbums(sortField: FileSortField): Flow<List<MediaAlbum>> =
+        observeMediaAlbums { chatId -> FileQueryBuilder.buildArchivedAlbums(chatId, sortField) }
 
     private fun observeMediaAlbums(query: (Long?) -> RoomRawQuery): Flow<List<MediaAlbum>> =
         activeChannel.observe().flatMapLatest { chatId ->
@@ -192,16 +195,6 @@ class FileRepositoryImpl(
     override fun observeRecent(limit: Int): Flow<List<DriveFile>> =
         activeChannel.observe().flatMapLatest { chatId ->
             fileDao.observeRecent(limit, chatId).map { list -> list.map { it.toDomain() } }
-        }
-
-    override fun observeAlbums(
-        showHidden: Boolean,
-        showArchived: Boolean
-    ): Flow<List<MediaAlbum>> =
-        activeChannel.observe().flatMapLatest { chatId ->
-            fileDao.observeAlbumsScoped(showHidden, showArchived, chatId).map { list ->
-                list.map { it.toDomain() }
-            }
         }
 
     override fun observeFolders(

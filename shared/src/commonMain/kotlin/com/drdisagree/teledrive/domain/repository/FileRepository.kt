@@ -21,9 +21,9 @@ interface FileRepository {
 
     fun pagedGallery(spec: FileQuerySpec): Flow<PagingData<GalleryEntry>>
 
-    fun observeHiddenAlbums(): Flow<List<MediaAlbum>>
+    fun observeHiddenAlbums(sortField: FileSortField): Flow<List<MediaAlbum>>
 
-    fun observeArchivedAlbums(): Flow<List<MediaAlbum>>
+    fun observeArchivedAlbums(sortField: FileSortField): Flow<List<MediaAlbum>>
 
     fun galleryDays(spec: FileQuerySpec): Flow<List<GalleryDay>>
 
@@ -42,7 +42,7 @@ interface FileRepository {
 
     fun observeRecent(limit: Int): Flow<List<DriveFile>>
 
-    fun observeAlbums(showHidden: Boolean, showArchived: Boolean): Flow<List<MediaAlbum>>
+    fun observeAlbums(sortField: FileSortField): Flow<List<MediaAlbum>>
 
     fun observeFolders(
         parentId: String?,

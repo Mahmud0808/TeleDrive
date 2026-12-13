@@ -138,13 +138,13 @@ class GalleryViewModel(
     }.distinctUntilChanged()
 
     private val albums: Flow<List<MediaAlbum>> = settingsRepository.preferences
-        .map { it.showHiddenFiles to it.showArchivedFiles }
+        .map { it.gallerySortField }
         .distinctUntilChanged()
-        .flatMapLatest {
+        .flatMapLatest { sortField ->
             if (isAlbumView) flowOf(emptyList())
-            else if (hidden) fileRepository.observeHiddenAlbums()
-            else if (archived) fileRepository.observeArchivedAlbums()
-            else fileRepository.observeAlbums(showHidden = false, showArchived = false)
+            else if (hidden) fileRepository.observeHiddenAlbums(sortField)
+            else if (archived) fileRepository.observeArchivedAlbums(sortField)
+            else fileRepository.observeAlbums(sortField)
         }
 
     val previewSequence: StateFlow<PreviewSequence?> = spec.map { query ->
