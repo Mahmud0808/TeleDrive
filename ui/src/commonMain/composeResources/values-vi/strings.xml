@@ -639,23 +639,23 @@
     <string name="settings">Cài đặt</string>
     <string name="settings_section_about_subtitle">Phiên bản, liên kết và cập nhật</string>
     <string name="settings_section_about_title">Giới thiệu</string>
-    <string name="settings_section_account_subtitle">Phiên Telegram, đồng bộ, đăng xuất</string>
+    <string name="settings_section_account_subtitle">Ổ, chỉ mục, đăng xuất</string>
     <string name="settings_section_account_title">Tài khoản</string>
-    <string name="settings_section_advanced_subtitle">Truyền tải, thử lại, proxy, nhật ký</string>
+    <string name="settings_section_advanced_subtitle">Proxy, truyền tải, gỡ lỗi</string>
     <string name="settings_section_advanced_title">Nâng cao</string>
     <string name="settings_section_appearance_subtitle">Chủ đề, lưới, bố cục</string>
     <string name="settings_section_appearance_title">Giao diện</string>
-    <string name="settings_section_backup_subtitle">Thư mục, lịch, mạng</string>
+    <string name="settings_section_backup_subtitle">Thư mục, lịch, quy tắc</string>
     <string name="settings_section_backup_title">Sao lưu</string>
-    <string name="settings_section_notifications_subtitle">Cảnh báo tiến trình và lỗi</string>
+    <string name="settings_section_notifications_subtitle">Kết quả sao lưu và lỗi</string>
     <string name="settings_section_notifications_title">Thông báo</string>
-    <string name="settings_section_permissions_subtitle">Truy cập phương tiện, thông báo</string>
+    <string name="settings_section_permissions_subtitle">Bộ nhớ, thông báo, pin</string>
     <string name="settings_section_permissions_title">Quyền</string>
-    <string name="settings_section_playback_subtitle">Phát trực tuyến, âm thanh nền</string>
+    <string name="settings_section_playback_subtitle">Phát trực tuyến, phát tiếp</string>
     <string name="settings_section_playback_title">Phát lại</string>
-    <string name="settings_section_security_subtitle">Khóa ứng dụng, mã hóa</string>
+    <string name="settings_section_security_subtitle">Quyền riêng tư, mã hóa</string>
     <string name="settings_section_security_title">Bảo mật</string>
-    <string name="settings_section_storage_subtitle">Bộ nhớ đệm, tự dọn thùng rác</string>
+    <string name="settings_section_storage_subtitle">Tải xuống, bộ nhớ đệm, thùng rác</string>
     <string name="settings_section_storage_title">Bộ nhớ</string>
 
     <!-- Settings: account -->

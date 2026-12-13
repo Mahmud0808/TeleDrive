@@ -659,23 +659,23 @@
     <string name="settings">Ayarlar</string>
     <string name="settings_section_about_subtitle">Sürüm, bağlantılar ve güncellemeler</string>
     <string name="settings_section_about_title">Hakkında</string>
-    <string name="settings_section_account_subtitle">Telegram oturumu, senkronizasyon, çıkış</string>
+    <string name="settings_section_account_subtitle">Sürücüler, dizin, çıkış</string>
     <string name="settings_section_account_title">Hesap</string>
-    <string name="settings_section_advanced_subtitle">Aktarımlar, yeniden denemeler, proxy, günlük kaydı</string>
+    <string name="settings_section_advanced_subtitle">Proxy, aktarımlar, hata ayıklama</string>
     <string name="settings_section_advanced_title">Gelişmiş</string>
     <string name="settings_section_appearance_subtitle">Tema, ızgara, düzen</string>
     <string name="settings_section_appearance_title">Görünüm</string>
-    <string name="settings_section_backup_subtitle">Klasörler, zamanlama, ağ</string>
+    <string name="settings_section_backup_subtitle">Klasörler, zamanlama, kurallar</string>
     <string name="settings_section_backup_title">Yedekleme</string>
-    <string name="settings_section_notifications_subtitle">İlerleme ve hata uyarıları</string>
+    <string name="settings_section_notifications_subtitle">Yedekleme sonuçları ve hatalar</string>
     <string name="settings_section_notifications_title">Bildirimler</string>
-    <string name="settings_section_permissions_subtitle">Medya erişimi, bildirimler</string>
+    <string name="settings_section_permissions_subtitle">Depolama, bildirimler, pil</string>
     <string name="settings_section_permissions_title">İzinler</string>
-    <string name="settings_section_playback_subtitle">Akış, arka planda ses</string>
+    <string name="settings_section_playback_subtitle">Akış, kaldığı yerden oynatma</string>
     <string name="settings_section_playback_title">Oynatma</string>
-    <string name="settings_section_security_subtitle">Uygulama kilidi, şifreleme</string>
+    <string name="settings_section_security_subtitle">Gizlilik, şifreleme</string>
     <string name="settings_section_security_title">Güvenlik</string>
-    <string name="settings_section_storage_subtitle">Önbellek, çöp kutusunu otomatik temizleme</string>
+    <string name="settings_section_storage_subtitle">İndirmeler, önbellek, çöp kutusu</string>
     <string name="settings_section_storage_title">Depolama</string>
 
     <!-- Settings: account -->

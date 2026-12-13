@@ -699,23 +699,23 @@
     <string name="settings">Налаштування</string>
     <string name="settings_section_about_subtitle">Версія, посилання та оновлення</string>
     <string name="settings_section_about_title">Про застосунок</string>
-    <string name="settings_section_account_subtitle">Сеанс Telegram, синхронізація, вихід</string>
+    <string name="settings_section_account_subtitle">Диски, індекс, вихід</string>
     <string name="settings_section_account_title">Акаунт</string>
-    <string name="settings_section_advanced_subtitle">Передавання, повтори, проксі, журнал</string>
+    <string name="settings_section_advanced_subtitle">Проксі, передавання, налагодження</string>
     <string name="settings_section_advanced_title">Додатково</string>
     <string name="settings_section_appearance_subtitle">Тема, сітка, макет</string>
     <string name="settings_section_appearance_title">Оформлення</string>
-    <string name="settings_section_backup_subtitle">Папки, розклад, мережа</string>
+    <string name="settings_section_backup_subtitle">Теки, розклад, правила</string>
     <string name="settings_section_backup_title">Резервне копіювання</string>
-    <string name="settings_section_notifications_subtitle">Сповіщення про хід і помилки</string>
+    <string name="settings_section_notifications_subtitle">Підсумки копіювання та помилки</string>
     <string name="settings_section_notifications_title">Сповіщення</string>
-    <string name="settings_section_permissions_subtitle">Доступ до медіа, сповіщення</string>
+    <string name="settings_section_permissions_subtitle">Сховище, сповіщення, батарея</string>
     <string name="settings_section_permissions_title">Дозволи</string>
-    <string name="settings_section_playback_subtitle">Потокове відтворення, фонове аудіо</string>
+    <string name="settings_section_playback_subtitle">Потокове відтворення, продовження</string>
     <string name="settings_section_playback_title">Відтворення</string>
-    <string name="settings_section_security_subtitle">Блокування, шифрування</string>
+    <string name="settings_section_security_subtitle">Конфіденційність, шифрування</string>
     <string name="settings_section_security_title">Безпека</string>
-    <string name="settings_section_storage_subtitle">Кеш, автоочищення кошика</string>
+    <string name="settings_section_storage_subtitle">Завантаження, кеш, кошик</string>
     <string name="settings_section_storage_title">Сховище</string>
 
     <!-- Settings: account -->

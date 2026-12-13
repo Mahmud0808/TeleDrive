@@ -639,23 +639,23 @@
     <string name="settings">設定</string>
     <string name="settings_section_about_subtitle">バージョン、リンク、アップデート</string>
     <string name="settings_section_about_title">アプリについて</string>
-    <string name="settings_section_account_subtitle">Telegram セッション、同期、ログアウト</string>
+    <string name="settings_section_account_subtitle">ドライブ、インデックス、ログアウト</string>
     <string name="settings_section_account_title">アカウント</string>
-    <string name="settings_section_advanced_subtitle">転送、再試行、プロキシ、ログ</string>
+    <string name="settings_section_advanced_subtitle">プロキシ、転送、デバッグ</string>
     <string name="settings_section_advanced_title">詳細設定</string>
     <string name="settings_section_appearance_subtitle">テーマ、グリッド、レイアウト</string>
     <string name="settings_section_appearance_title">表示</string>
-    <string name="settings_section_backup_subtitle">フォルダ、スケジュール、ネットワーク</string>
+    <string name="settings_section_backup_subtitle">フォルダ、スケジュール、ルール</string>
     <string name="settings_section_backup_title">バックアップ</string>
-    <string name="settings_section_notifications_subtitle">進行状況とエラーの通知</string>
+    <string name="settings_section_notifications_subtitle">バックアップ結果と失敗</string>
     <string name="settings_section_notifications_title">通知</string>
-    <string name="settings_section_permissions_subtitle">メディアへのアクセス、通知</string>
+    <string name="settings_section_permissions_subtitle">ストレージ、通知、バッテリー</string>
     <string name="settings_section_permissions_title">権限</string>
-    <string name="settings_section_playback_subtitle">ストリーミング、バックグラウンド再生</string>
+    <string name="settings_section_playback_subtitle">ストリーミング、続きから再生</string>
     <string name="settings_section_playback_title">再生</string>
-    <string name="settings_section_security_subtitle">アプリのロック、暗号化</string>
+    <string name="settings_section_security_subtitle">プライバシー、暗号化</string>
     <string name="settings_section_security_title">セキュリティ</string>
-    <string name="settings_section_storage_subtitle">キャッシュ、ゴミ箱の自動消去</string>
+    <string name="settings_section_storage_subtitle">ダウンロード、キャッシュ、ゴミ箱</string>
     <string name="settings_section_storage_title">ストレージ</string>
 
     <!-- Settings: account -->

@@ -699,23 +699,23 @@
     <string name="settings">Настройки</string>
     <string name="settings_section_about_subtitle">Версия, ссылки и обновления</string>
     <string name="settings_section_about_title">О приложении</string>
-    <string name="settings_section_account_subtitle">Сессия Telegram, синхронизация, выход</string>
+    <string name="settings_section_account_subtitle">Диски, индекс, выход</string>
     <string name="settings_section_account_title">Аккаунт</string>
-    <string name="settings_section_advanced_subtitle">Передачи, повторы, прокси, логгирование</string>
+    <string name="settings_section_advanced_subtitle">Прокси, передачи, отладка</string>
     <string name="settings_section_advanced_title">Дополнительно</string>
     <string name="settings_section_appearance_subtitle">Тема, язык, сетка, интерфейс</string>
     <string name="settings_section_appearance_title">Внешний вид</string>
-    <string name="settings_section_backup_subtitle">Папки, расписание, сеть</string>
+    <string name="settings_section_backup_subtitle">Папки, расписание, правила</string>
     <string name="settings_section_backup_title">Резервное копирование</string>
-    <string name="settings_section_notifications_subtitle">Оповещения о прогрессе и ошибках</string>
+    <string name="settings_section_notifications_subtitle">Итоги копирования и ошибки</string>
     <string name="settings_section_notifications_title">Уведомления</string>
-    <string name="settings_section_permissions_subtitle">Доступ к медиафайлам, уведомления</string>
+    <string name="settings_section_permissions_subtitle">Хранилище, уведомления, батарея</string>
     <string name="settings_section_permissions_title">Разрешения</string>
-    <string name="settings_section_playback_subtitle">Стриминг, фоновый звук</string>
+    <string name="settings_section_playback_subtitle">Потоковое воспроизведение, продолжение</string>
     <string name="settings_section_playback_title">Воспроизведение</string>
-    <string name="settings_section_security_subtitle">Блокировка приложения, шифрование</string>
+    <string name="settings_section_security_subtitle">Конфиденциальность, шифрование</string>
     <string name="settings_section_security_title">Безопасность</string>
-    <string name="settings_section_storage_subtitle">Кэш, автоочистка корзины</string>
+    <string name="settings_section_storage_subtitle">Загрузки, кэш, корзина</string>
     <string name="settings_section_storage_title">Хранилище</string>
 
     <!-- Settings: account -->

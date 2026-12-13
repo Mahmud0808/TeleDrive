@@ -639,23 +639,23 @@
     <string name="settings">설정</string>
     <string name="settings_section_about_subtitle">버전, 링크, 업데이트</string>
     <string name="settings_section_about_title">정보</string>
-    <string name="settings_section_account_subtitle">Telegram 세션, 동기화, 로그아웃</string>
+    <string name="settings_section_account_subtitle">드라이브, 색인, 로그아웃</string>
     <string name="settings_section_account_title">계정</string>
-    <string name="settings_section_advanced_subtitle">전송, 재시도, 프록시, 로그</string>
+    <string name="settings_section_advanced_subtitle">프록시, 전송, 디버깅</string>
     <string name="settings_section_advanced_title">고급</string>
     <string name="settings_section_appearance_subtitle">테마, 그리드, 레이아웃</string>
     <string name="settings_section_appearance_title">화면</string>
-    <string name="settings_section_backup_subtitle">폴더, 일정, 네트워크</string>
+    <string name="settings_section_backup_subtitle">폴더, 일정, 규칙</string>
     <string name="settings_section_backup_title">백업</string>
-    <string name="settings_section_notifications_subtitle">진행 및 실패 알림</string>
+    <string name="settings_section_notifications_subtitle">백업 결과 및 실패</string>
     <string name="settings_section_notifications_title">알림</string>
-    <string name="settings_section_permissions_subtitle">미디어 접근, 알림</string>
+    <string name="settings_section_permissions_subtitle">저장공간, 알림, 배터리</string>
     <string name="settings_section_permissions_title">권한</string>
-    <string name="settings_section_playback_subtitle">스트리밍, 백그라운드 오디오</string>
+    <string name="settings_section_playback_subtitle">스트리밍, 이어서 재생</string>
     <string name="settings_section_playback_title">재생</string>
-    <string name="settings_section_security_subtitle">앱 잠금, 암호화</string>
+    <string name="settings_section_security_subtitle">개인정보, 암호화</string>
     <string name="settings_section_security_title">보안</string>
-    <string name="settings_section_storage_subtitle">캐시, 휴지통 자동 비우기</string>
+    <string name="settings_section_storage_subtitle">다운로드, 캐시, 휴지통</string>
     <string name="settings_section_storage_title">저장 공간</string>
 
     <!-- Settings: account -->

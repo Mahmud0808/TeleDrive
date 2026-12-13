@@ -639,23 +639,23 @@
     <string name="settings">设置</string>
     <string name="settings_section_about_subtitle">版本、链接与更新</string>
     <string name="settings_section_about_title">关于</string>
-    <string name="settings_section_account_subtitle">Telegram 会话、同步、退出登录</string>
+    <string name="settings_section_account_subtitle">云盘、索引、退出登录</string>
     <string name="settings_section_account_title">账号</string>
-    <string name="settings_section_advanced_subtitle">传输、重试、代理、日志</string>
+    <string name="settings_section_advanced_subtitle">代理、传输、调试</string>
     <string name="settings_section_advanced_title">高级</string>
     <string name="settings_section_appearance_subtitle">主题、网格、布局</string>
     <string name="settings_section_appearance_title">外观</string>
-    <string name="settings_section_backup_subtitle">文件夹、计划、网络</string>
+    <string name="settings_section_backup_subtitle">文件夹、计划、规则</string>
     <string name="settings_section_backup_title">备份</string>
-    <string name="settings_section_notifications_subtitle">进度与失败提醒</string>
+    <string name="settings_section_notifications_subtitle">备份结果和失败</string>
     <string name="settings_section_notifications_title">通知</string>
-    <string name="settings_section_permissions_subtitle">媒体访问、通知</string>
+    <string name="settings_section_permissions_subtitle">存储、通知、电池</string>
     <string name="settings_section_permissions_title">权限</string>
-    <string name="settings_section_playback_subtitle">串流、后台播放</string>
+    <string name="settings_section_playback_subtitle">流式播放、继续播放</string>
     <string name="settings_section_playback_title">播放</string>
-    <string name="settings_section_security_subtitle">应用锁、加密</string>
+    <string name="settings_section_security_subtitle">隐私、加密</string>
     <string name="settings_section_security_title">安全</string>
-    <string name="settings_section_storage_subtitle">缓存、回收站自动清理</string>
+    <string name="settings_section_storage_subtitle">下载、缓存、回收站</string>
     <string name="settings_section_storage_title">存储</string>
 
     <!-- Settings: account -->

@@ -659,23 +659,23 @@
     <string name="settings">सेटिंग्स</string>
     <string name="settings_section_about_subtitle">वर्शन, लिंक और अपडेट</string>
     <string name="settings_section_about_title">ऐप के बारे में</string>
-    <string name="settings_section_account_subtitle">Telegram सेशन, सिंक, लॉग आउट</string>
+    <string name="settings_section_account_subtitle">ड्राइव, इंडेक्स, लॉग आउट</string>
     <string name="settings_section_account_title">अकाउंट</string>
-    <string name="settings_section_advanced_subtitle">ट्रांसफ़र, दोबारा कोशिश, प्रॉक्सी, लॉगिंग</string>
+    <string name="settings_section_advanced_subtitle">प्रॉक्सी, ट्रांसफ़र, डीबगिंग</string>
     <string name="settings_section_advanced_title">एडवांस्ड</string>
     <string name="settings_section_appearance_subtitle">थीम, ग्रिड, लेआउट</string>
     <string name="settings_section_appearance_title">दिखावट</string>
-    <string name="settings_section_backup_subtitle">फ़ोल्डर, शेड्यूल, नेटवर्क</string>
+    <string name="settings_section_backup_subtitle">फ़ोल्डर, शेड्यूल, नियम</string>
     <string name="settings_section_backup_title">बैकअप</string>
-    <string name="settings_section_notifications_subtitle">प्रगति और गड़बड़ी के अलर्ट</string>
+    <string name="settings_section_notifications_subtitle">बैकअप नतीजे और विफलताएँ</string>
     <string name="settings_section_notifications_title">नोटिफ़िकेशन</string>
-    <string name="settings_section_permissions_subtitle">मीडिया एक्सेस, नोटिफ़िकेशन</string>
+    <string name="settings_section_permissions_subtitle">स्टोरेज, सूचनाएँ, बैटरी</string>
     <string name="settings_section_permissions_title">अनुमतियां</string>
-    <string name="settings_section_playback_subtitle">स्ट्रीमिंग, बैकग्राउंड ऑडियो</string>
+    <string name="settings_section_playback_subtitle">स्ट्रीमिंग, आगे से चलाएँ</string>
     <string name="settings_section_playback_title">प्लेबैक</string>
-    <string name="settings_section_security_subtitle">ऐप लॉक, एन्क्रिप्शन</string>
+    <string name="settings_section_security_subtitle">निजता, एन्क्रिप्शन</string>
     <string name="settings_section_security_title">सुरक्षा</string>
-    <string name="settings_section_storage_subtitle">कैश, ट्रैश अपने-आप खाली करना</string>
+    <string name="settings_section_storage_subtitle">डाउनलोड, कैश, ट्रैश</string>
     <string name="settings_section_storage_title">स्टोरेज</string>
 
     <!-- Settings: account -->

@@ -659,23 +659,23 @@
     <string name="settings">Ajustes</string>
     <string name="settings_section_about_subtitle">Versión, enlaces y actualizaciones</string>
     <string name="settings_section_about_title">Acerca de</string>
-    <string name="settings_section_account_subtitle">Sesión de Telegram, sincronización, cerrar sesión</string>
+    <string name="settings_section_account_subtitle">Unidades, índice, cerrar sesión</string>
     <string name="settings_section_account_title">Cuenta</string>
-    <string name="settings_section_advanced_subtitle">Transferencias, reintentos, proxy, registros</string>
+    <string name="settings_section_advanced_subtitle">Proxy, transferencias, depuración</string>
     <string name="settings_section_advanced_title">Avanzado</string>
     <string name="settings_section_appearance_subtitle">Tema, cuadrícula, diseño</string>
     <string name="settings_section_appearance_title">Apariencia</string>
-    <string name="settings_section_backup_subtitle">Carpetas, programación, red</string>
+    <string name="settings_section_backup_subtitle">Carpetas, programación, reglas</string>
     <string name="settings_section_backup_title">Respaldo</string>
-    <string name="settings_section_notifications_subtitle">Alertas de progreso y de fallos</string>
+    <string name="settings_section_notifications_subtitle">Resultados de copia y fallos</string>
     <string name="settings_section_notifications_title">Notificaciones</string>
-    <string name="settings_section_permissions_subtitle">Acceso a multimedia, notificaciones</string>
+    <string name="settings_section_permissions_subtitle">Almacenamiento, notificaciones, batería</string>
     <string name="settings_section_permissions_title">Permisos</string>
-    <string name="settings_section_playback_subtitle">Transmisión, audio en segundo plano</string>
+    <string name="settings_section_playback_subtitle">Streaming, reanudar reproducción</string>
     <string name="settings_section_playback_title">Reproducción</string>
-    <string name="settings_section_security_subtitle">Bloqueo de la app, cifrado</string>
+    <string name="settings_section_security_subtitle">Privacidad, cifrado</string>
     <string name="settings_section_security_title">Seguridad</string>
-    <string name="settings_section_storage_subtitle">Caché, vaciado automático de la papelera</string>
+    <string name="settings_section_storage_subtitle">Descargas, caché, papelera</string>
     <string name="settings_section_storage_title">Almacenamiento</string>
 
     <!-- Settings: account -->

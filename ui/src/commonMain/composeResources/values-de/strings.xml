@@ -659,23 +659,23 @@
     <string name="settings">Einstellungen</string>
     <string name="settings_section_about_subtitle">Version, Links und Updates</string>
     <string name="settings_section_about_title">Über</string>
-    <string name="settings_section_account_subtitle">Telegram-Sitzung, Synchronisierung, Abmelden</string>
+    <string name="settings_section_account_subtitle">Drives, Index, Abmelden</string>
     <string name="settings_section_account_title">Konto</string>
-    <string name="settings_section_advanced_subtitle">Übertragungen, Wiederholungen, Proxy, Protokollierung</string>
+    <string name="settings_section_advanced_subtitle">Proxy, Übertragungen, Fehlersuche</string>
     <string name="settings_section_advanced_title">Erweitert</string>
     <string name="settings_section_appearance_subtitle">Design, Raster, Layout</string>
     <string name="settings_section_appearance_title">Darstellung</string>
-    <string name="settings_section_backup_subtitle">Ordner, Zeitplan, Netzwerk</string>
+    <string name="settings_section_backup_subtitle">Ordner, Zeitplan, Regeln</string>
     <string name="settings_section_backup_title">Sicherung</string>
-    <string name="settings_section_notifications_subtitle">Fortschritts- und Fehlermeldungen</string>
+    <string name="settings_section_notifications_subtitle">Sicherungsergebnisse und Fehler</string>
     <string name="settings_section_notifications_title">Benachrichtigungen</string>
-    <string name="settings_section_permissions_subtitle">Medienzugriff, Benachrichtigungen</string>
+    <string name="settings_section_permissions_subtitle">Speicher, Benachrichtigungen, Akku</string>
     <string name="settings_section_permissions_title">Berechtigungen</string>
-    <string name="settings_section_playback_subtitle">Streaming, Audio im Hintergrund</string>
+    <string name="settings_section_playback_subtitle">Streaming, Wiedergabe fortsetzen</string>
     <string name="settings_section_playback_title">Wiedergabe</string>
-    <string name="settings_section_security_subtitle">App-Sperre, Verschlüsselung</string>
+    <string name="settings_section_security_subtitle">Datenschutz, Verschlüsselung</string>
     <string name="settings_section_security_title">Sicherheit</string>
-    <string name="settings_section_storage_subtitle">Cache, Papierkorb automatisch leeren</string>
+    <string name="settings_section_storage_subtitle">Downloads, Cache, Papierkorb</string>
     <string name="settings_section_storage_title">Speicher</string>
 
     <!-- Settings: account -->

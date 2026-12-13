@@ -739,23 +739,23 @@
     <string name="settings">الإعدادات</string>
     <string name="settings_section_about_subtitle">الإصدار والروابط والتحديثات</string>
     <string name="settings_section_about_title">حول</string>
-    <string name="settings_section_account_subtitle">جلسة Telegram، المزامنة، تسجيل الخروج</string>
+    <string name="settings_section_account_subtitle">محركات الأقراص، الفهرس، تسجيل الخروج</string>
     <string name="settings_section_account_title">الحساب</string>
-    <string name="settings_section_advanced_subtitle">النقل، إعادة المحاولة، البروكسي، السجلات</string>
+    <string name="settings_section_advanced_subtitle">الوكيل، عمليات النقل، تصحيح الأخطاء</string>
     <string name="settings_section_advanced_title">متقدم</string>
     <string name="settings_section_appearance_subtitle">السمة، الشبكة، التخطيط</string>
     <string name="settings_section_appearance_title">المظهر</string>
-    <string name="settings_section_backup_subtitle">المجلدات، الجدولة، الشبكة</string>
+    <string name="settings_section_backup_subtitle">المجلدات، الجدولة، القواعد</string>
     <string name="settings_section_backup_title">النسخ الاحتياطي</string>
-    <string name="settings_section_notifications_subtitle">تنبيهات التقدم والفشل</string>
+    <string name="settings_section_notifications_subtitle">نتائج النسخ الاحتياطي وحالات الفشل</string>
     <string name="settings_section_notifications_title">الإشعارات</string>
-    <string name="settings_section_permissions_subtitle">الوصول إلى الوسائط، الإشعارات</string>
+    <string name="settings_section_permissions_subtitle">التخزين، الإشعارات، البطارية</string>
     <string name="settings_section_permissions_title">الأذونات</string>
-    <string name="settings_section_playback_subtitle">البث، الصوت في الخلفية</string>
+    <string name="settings_section_playback_subtitle">البث، استئناف التشغيل</string>
     <string name="settings_section_playback_title">التشغيل</string>
-    <string name="settings_section_security_subtitle">قفل التطبيق، التشفير</string>
+    <string name="settings_section_security_subtitle">الخصوصية، التشفير</string>
     <string name="settings_section_security_title">الأمان</string>
-    <string name="settings_section_storage_subtitle">ذاكرة التخزين المؤقت، الإفراغ التلقائي لسلة المهملات</string>
+    <string name="settings_section_storage_subtitle">التنزيلات، ذاكرة التخزين المؤقت، سلة المهملات</string>
     <string name="settings_section_storage_title">التخزين</string>
 
     <!-- Settings: account -->

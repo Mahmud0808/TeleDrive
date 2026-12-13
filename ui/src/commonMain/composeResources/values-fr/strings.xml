@@ -679,23 +679,23 @@
     <string name="settings">Paramètres</string>
     <string name="settings_section_about_subtitle">Version, liens et mises à jour</string>
     <string name="settings_section_about_title">À propos</string>
-    <string name="settings_section_account_subtitle">Session Telegram, synchronisation, déconnexion</string>
+    <string name="settings_section_account_subtitle">Drives, index, déconnexion</string>
     <string name="settings_section_account_title">Compte</string>
-    <string name="settings_section_advanced_subtitle">Transferts, nouvelles tentatives, proxy, journaux</string>
+    <string name="settings_section_advanced_subtitle">Proxy, transferts, débogage</string>
     <string name="settings_section_advanced_title">Avancé</string>
     <string name="settings_section_appearance_subtitle">Thème, grille, disposition</string>
     <string name="settings_section_appearance_title">Apparence</string>
-    <string name="settings_section_backup_subtitle">Dossiers, planification, réseau</string>
+    <string name="settings_section_backup_subtitle">Dossiers, planification, règles</string>
     <string name="settings_section_backup_title">Sauvegarde</string>
-    <string name="settings_section_notifications_subtitle">Alertes de progression et d'échec</string>
+    <string name="settings_section_notifications_subtitle">Résultats de sauvegarde et échecs</string>
     <string name="settings_section_notifications_title">Notifications</string>
-    <string name="settings_section_permissions_subtitle">Accès aux médias, notifications</string>
+    <string name="settings_section_permissions_subtitle">Stockage, notifications, batterie</string>
     <string name="settings_section_permissions_title">Autorisations</string>
-    <string name="settings_section_playback_subtitle">Streaming, audio en arrière-plan</string>
+    <string name="settings_section_playback_subtitle">Streaming, reprise de lecture</string>
     <string name="settings_section_playback_title">Lecture</string>
-    <string name="settings_section_security_subtitle">Verrouillage, chiffrement</string>
+    <string name="settings_section_security_subtitle">Confidentialité, chiffrement</string>
     <string name="settings_section_security_title">Sécurité</string>
-    <string name="settings_section_storage_subtitle">Cache, vidage auto de la corbeille</string>
+    <string name="settings_section_storage_subtitle">Téléchargements, cache, corbeille</string>
     <string name="settings_section_storage_title">Stockage</string>
 
     <!-- Settings: account -->

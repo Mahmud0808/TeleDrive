@@ -659,23 +659,23 @@
     <string name="settings">تنظیمات</string>
     <string name="settings_section_about_subtitle">نسخه، پیوندها و به‌روزرسانی‌ها</string>
     <string name="settings_section_about_title">درباره</string>
-    <string name="settings_section_account_subtitle">نشست Telegram، همگام‌سازی، خروج</string>
+    <string name="settings_section_account_subtitle">درایوها، نمایه، خروج</string>
     <string name="settings_section_account_title">حساب</string>
-    <string name="settings_section_advanced_subtitle">انتقال‌ها، تلاش‌های دوباره، پروکسی، گزارش‌ها</string>
+    <string name="settings_section_advanced_subtitle">پروکسی، انتقال‌ها، اشکال‌زدایی</string>
     <string name="settings_section_advanced_title">پیشرفته</string>
     <string name="settings_section_appearance_subtitle">پوسته، شبکه‌بندی، چیدمان</string>
     <string name="settings_section_appearance_title">ظاهر</string>
-    <string name="settings_section_backup_subtitle">پوشه‌ها، زمان‌بندی، شبکه</string>
+    <string name="settings_section_backup_subtitle">پوشه‌ها، زمان‌بندی، قواعد</string>
     <string name="settings_section_backup_title">پشتیبان‌گیری</string>
-    <string name="settings_section_notifications_subtitle">هشدارهای پیشرفت و خطا</string>
+    <string name="settings_section_notifications_subtitle">نتایج پشتیبان‌گیری و خطاها</string>
     <string name="settings_section_notifications_title">اعلان‌ها</string>
-    <string name="settings_section_permissions_subtitle">دسترسی به رسانه‌ها، اعلان‌ها</string>
+    <string name="settings_section_permissions_subtitle">حافظه، اعلان‌ها، باتری</string>
     <string name="settings_section_permissions_title">مجوزها</string>
-    <string name="settings_section_playback_subtitle">پخش آنلاین، صدا در پس‌زمینه</string>
+    <string name="settings_section_playback_subtitle">پخش جریانی، ادامهٔ پخش</string>
     <string name="settings_section_playback_title">پخش</string>
-    <string name="settings_section_security_subtitle">قفل برنامه، رمزگذاری</string>
+    <string name="settings_section_security_subtitle">حریم خصوصی، رمزگذاری</string>
     <string name="settings_section_security_title">امنیت</string>
-    <string name="settings_section_storage_subtitle">حافظه پنهان، خالی شدن خودکار سطل زباله</string>
+    <string name="settings_section_storage_subtitle">دانلودها، حافظهٔ پنهان، سطل زباله</string>
     <string name="settings_section_storage_title">فضای ذخیره‌سازی</string>
 
     <!-- Settings: account -->

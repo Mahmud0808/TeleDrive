@@ -699,23 +699,23 @@
     <string name="settings">Ustawienia</string>
     <string name="settings_section_about_subtitle">Wersja, linki i aktualizacje</string>
     <string name="settings_section_about_title">O aplikacji</string>
-    <string name="settings_section_account_subtitle">Sesja Telegram, synchronizacja, wylogowanie</string>
+    <string name="settings_section_account_subtitle">Dyski, indeks, wylogowanie</string>
     <string name="settings_section_account_title">Konto</string>
-    <string name="settings_section_advanced_subtitle">Transfery, ponowne próby, proxy, logi</string>
+    <string name="settings_section_advanced_subtitle">Proxy, transfery, debugowanie</string>
     <string name="settings_section_advanced_title">Zaawansowane</string>
     <string name="settings_section_appearance_subtitle">Motyw, siatka, układ</string>
     <string name="settings_section_appearance_title">Wygląd</string>
-    <string name="settings_section_backup_subtitle">Foldery, harmonogram, sieć</string>
+    <string name="settings_section_backup_subtitle">Foldery, harmonogram, reguły</string>
     <string name="settings_section_backup_title">Kopia zapasowa</string>
-    <string name="settings_section_notifications_subtitle">Powiadomienia o postępie i błędach</string>
+    <string name="settings_section_notifications_subtitle">Wyniki kopii i błędy</string>
     <string name="settings_section_notifications_title">Powiadomienia</string>
-    <string name="settings_section_permissions_subtitle">Dostęp do multimediów, powiadomienia</string>
+    <string name="settings_section_permissions_subtitle">Pamięć, powiadomienia, bateria</string>
     <string name="settings_section_permissions_title">Uprawnienia</string>
-    <string name="settings_section_playback_subtitle">Strumieniowanie, dźwięk w tle</string>
+    <string name="settings_section_playback_subtitle">Strumieniowanie, wznawianie odtwarzania</string>
     <string name="settings_section_playback_title">Odtwarzanie</string>
-    <string name="settings_section_security_subtitle">Blokada aplikacji, szyfrowanie</string>
+    <string name="settings_section_security_subtitle">Prywatność, szyfrowanie</string>
     <string name="settings_section_security_title">Bezpieczeństwo</string>
-    <string name="settings_section_storage_subtitle">Pamięć podręczna, automatyczne czyszczenie kosza</string>
+    <string name="settings_section_storage_subtitle">Pobrane, pamięć podręczna, kosz</string>
     <string name="settings_section_storage_title">Pamięć</string>
 
     <!-- Settings: account -->

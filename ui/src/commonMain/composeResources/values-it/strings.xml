@@ -659,23 +659,23 @@
     <string name="settings">Impostazioni</string>
     <string name="settings_section_about_subtitle">Versione, link e aggiornamenti</string>
     <string name="settings_section_about_title">Informazioni</string>
-    <string name="settings_section_account_subtitle">Sessione Telegram, sincronizzazione, disconnessione</string>
+    <string name="settings_section_account_subtitle">Drive, indice, esci</string>
     <string name="settings_section_account_title">Account</string>
-    <string name="settings_section_advanced_subtitle">Trasferimenti, tentativi, proxy, log</string>
+    <string name="settings_section_advanced_subtitle">Proxy, trasferimenti, debug</string>
     <string name="settings_section_advanced_title">Avanzate</string>
     <string name="settings_section_appearance_subtitle">Tema, griglia, layout</string>
     <string name="settings_section_appearance_title">Aspetto</string>
-    <string name="settings_section_backup_subtitle">Cartelle, pianificazione, rete</string>
+    <string name="settings_section_backup_subtitle">Cartelle, pianificazione, regole</string>
     <string name="settings_section_backup_title">Backup</string>
-    <string name="settings_section_notifications_subtitle">Avvisi su avanzamento ed errori</string>
+    <string name="settings_section_notifications_subtitle">Esiti dei backup ed errori</string>
     <string name="settings_section_notifications_title">Notifiche</string>
-    <string name="settings_section_permissions_subtitle">Accesso ai file multimediali, notifiche</string>
+    <string name="settings_section_permissions_subtitle">Archiviazione, notifiche, batteria</string>
     <string name="settings_section_permissions_title">Autorizzazioni</string>
-    <string name="settings_section_playback_subtitle">Streaming, audio in background</string>
+    <string name="settings_section_playback_subtitle">Streaming, riprendi riproduzione</string>
     <string name="settings_section_playback_title">Riproduzione</string>
-    <string name="settings_section_security_subtitle">Blocco app, crittografia</string>
+    <string name="settings_section_security_subtitle">Privacy, crittografia</string>
     <string name="settings_section_security_title">Sicurezza</string>
-    <string name="settings_section_storage_subtitle">Cache, svuotamento automatico del cestino</string>
+    <string name="settings_section_storage_subtitle">Download, cache, cestino</string>
     <string name="settings_section_storage_title">Archiviazione</string>
 
     <!-- Settings: account -->
