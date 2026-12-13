@@ -799,6 +799,7 @@
     <string name="settings_block_screenshots">Blokuj zrzuty ekranu</string>
     <string name="settings_block_screenshots_app_lock">Zawsze włączone przy blokadzie aplikacji</string>
     <string name="settings_change_passphrase">Zmień hasło odzyskiwania</string>
+    <string name="settings_change_passphrase_action">Zmień</string>
     <string name="settings_confirm_removing_lock">Potwierdź swoją tożsamość przed usunięciem blokady</string>
     <string name="settings_encrypt_thumbnails">Szyfruj miniatury</string>
     <string name="settings_encrypt_uploads">Szyfruj przesyłane pliki</string>

@@ -799,6 +799,7 @@
     <string name="settings_block_screenshots">Блокувати знімки екрана</string>
     <string name="settings_block_screenshots_app_lock">Завжди ввімкнено, коли ввімкнено блокування застосунку</string>
     <string name="settings_change_passphrase">Змінити парольну фразу відновлення</string>
+    <string name="settings_change_passphrase_action">Змінити</string>
     <string name="settings_confirm_removing_lock">Підтвердьте, що це ви, перш ніж вимкнути блокування</string>
     <string name="settings_encrypt_thumbnails">Шифрувати мініатюри</string>
     <string name="settings_encrypt_uploads">Шифрувати вивантаження</string>

@@ -761,6 +761,7 @@
     <string name="settings_block_screenshots">Blokir tangkapan layar</string>
     <string name="settings_block_screenshots_app_lock">Selalu aktif saat Kunci aplikasi aktif</string>
     <string name="settings_change_passphrase">Ubah frasa sandi (passphrase) pemulihan</string>
+    <string name="settings_change_passphrase_action">Ubah</string>
     <string name="settings_confirm_removing_lock">Konfirmasikan bahwa ini adalah Anda sebelum mematikan kunci aplikasi</string>
     <string name="settings_encrypt_thumbnails">Enkripsi thumbnail</string>
     <string name="settings_encrypt_uploads">Enkripsi unggahan</string>

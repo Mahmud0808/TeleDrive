@@ -759,6 +759,7 @@
     <string name="settings_block_screenshots">Blocca screenshot</string>
     <string name="settings_block_screenshots_app_lock">Sempre attivo quando il Blocco app è attivo</string>
     <string name="settings_change_passphrase">Modifica passphrase di ripristino</string>
+    <string name="settings_change_passphrase_action">Cambia</string>
     <string name="settings_confirm_removing_lock">Conferma la tua identità prima di rimuovere il blocco</string>
     <string name="settings_encrypt_thumbnails">Crittografa miniature</string>
     <string name="settings_encrypt_uploads">Crittografa caricamenti</string>

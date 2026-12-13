@@ -739,6 +739,7 @@
     <string name="settings_block_screenshots">Chặn chụp màn hình</string>
     <string name="settings_block_screenshots_app_lock">Luôn bật khi Khóa ứng dụng đang bật</string>
     <string name="settings_change_passphrase">Đổi cụm mật khẩu khôi phục</string>
+    <string name="settings_change_passphrase_action">Đổi</string>
     <string name="settings_confirm_removing_lock">Xác nhận danh tính trước khi gỡ khóa</string>
     <string name="settings_encrypt_thumbnails">Mã hóa hình thu nhỏ</string>
     <string name="settings_encrypt_uploads">Mã hóa tệp tải lên</string>

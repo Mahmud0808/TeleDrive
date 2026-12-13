@@ -759,6 +759,7 @@
     <string name="settings_block_screenshots">स्क्रीनशॉट ब्लॉक करें</string>
     <string name="settings_block_screenshots_app_lock">ऐप लॉक चालू रहने पर हमेशा चालू</string>
     <string name="settings_change_passphrase">रिकवरी पासफ़्रेज़ बदलें</string>
+    <string name="settings_change_passphrase_action">बदलें</string>
     <string name="settings_confirm_removing_lock">लॉक हटाने से पहले पुष्टि करें कि यह आप ही हैं</string>
     <string name="settings_encrypt_thumbnails">थंबनेल एन्क्रिप्ट करें</string>
     <string name="settings_encrypt_uploads">अपलोड एन्क्रिप्ट करें</string>

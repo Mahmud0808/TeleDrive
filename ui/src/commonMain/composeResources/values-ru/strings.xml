@@ -799,6 +799,7 @@
     <string name="settings_block_screenshots">Запрет скриншотов</string>
     <string name="settings_block_screenshots_app_lock">Всегда включено, пока включена Блокировка приложения</string>
     <string name="settings_change_passphrase">Сменить кодовую фразу</string>
+    <string name="settings_change_passphrase_action">Изменить</string>
     <string name="settings_confirm_removing_lock">Подтвердите личность перед снятием блокировки</string>
     <string name="settings_encrypt_thumbnails">Шифровать миниатюры</string>
     <string name="settings_encrypt_uploads">Шифровать загружаемое</string>

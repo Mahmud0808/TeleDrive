@@ -779,6 +779,7 @@
     <string name="settings_block_screenshots">Bloquer les captures d'écran</string>
     <string name="settings_block_screenshots_app_lock">Toujours actif quand le verrouillage de l'application est activé</string>
     <string name="settings_change_passphrase">Changer la phrase secrète de récupération</string>
+    <string name="settings_change_passphrase_action">Modifier</string>
     <string name="settings_confirm_removing_lock">Confirmez votre identité avant de retirer le verrouillage</string>
     <string name="settings_encrypt_thumbnails">Chiffrer les miniatures</string>
     <string name="settings_encrypt_uploads">Chiffrer les importations</string>

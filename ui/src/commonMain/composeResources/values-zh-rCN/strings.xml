@@ -739,6 +739,7 @@
     <string name="settings_block_screenshots">禁止截屏</string>
     <string name="settings_block_screenshots_app_lock">开启应用锁时始终启用</string>
     <string name="settings_change_passphrase">更改恢复口令</string>
+    <string name="settings_change_passphrase_action">更改</string>
     <string name="settings_confirm_removing_lock">关闭应用锁前请先验证身份</string>
     <string name="settings_encrypt_thumbnails">加密缩略图</string>
     <string name="settings_encrypt_uploads">加密上传</string>

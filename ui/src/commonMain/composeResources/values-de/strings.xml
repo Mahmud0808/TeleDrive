@@ -759,6 +759,7 @@
     <string name="settings_block_screenshots">Screenshots blockieren</string>
     <string name="settings_block_screenshots_app_lock">Immer aktiv, solange die App-Sperre an ist</string>
     <string name="settings_change_passphrase">Wiederherstellungs-Passphrase ändern</string>
+    <string name="settings_change_passphrase_action">Ändern</string>
     <string name="settings_confirm_removing_lock">Bestätigen Sie Ihre Identität, bevor die Sperre entfernt wird</string>
     <string name="settings_encrypt_thumbnails">Miniaturansichten verschlüsseln</string>
     <string name="settings_encrypt_uploads">Uploads verschlüsseln</string>

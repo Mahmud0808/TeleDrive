@@ -739,6 +739,7 @@
     <string name="settings_block_screenshots">스크린샷 차단</string>
     <string name="settings_block_screenshots_app_lock">앱 잠금이 켜져 있는 동안 항상 켜짐</string>
     <string name="settings_change_passphrase">복구 암호 문구 변경</string>
+    <string name="settings_change_passphrase_action">변경</string>
     <string name="settings_confirm_removing_lock">잠금을 끄기 전에 본인 확인</string>
     <string name="settings_encrypt_thumbnails">썸네일 암호화</string>
     <string name="settings_encrypt_uploads">업로드 암호화</string>

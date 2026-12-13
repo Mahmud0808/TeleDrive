@@ -759,6 +759,7 @@
     <string name="settings_block_screenshots">جلوگیری از اسکرین‌شات</string>
     <string name="settings_block_screenshots_app_lock">تا وقتی قفل برنامه روشن است همیشه روشن است</string>
     <string name="settings_change_passphrase">تغییر عبارت عبور بازیابی</string>
+    <string name="settings_change_passphrase_action">تغییر</string>
     <string name="settings_confirm_removing_lock">پیش از برداشتن قفل، هویت خود را تأیید کنید</string>
     <string name="settings_encrypt_thumbnails">رمزگذاری تصاویر کوچک</string>
     <string name="settings_encrypt_uploads">رمزگذاری بارگذاری‌ها</string>

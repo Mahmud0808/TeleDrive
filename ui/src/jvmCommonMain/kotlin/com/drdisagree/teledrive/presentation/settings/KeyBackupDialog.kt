@@ -20,6 +20,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.dpadExit
+import com.drdisagree.teledrive.resources.settings_change_passphrase
+import com.drdisagree.teledrive.resources.settings_change_passphrase_action
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -42,7 +44,8 @@ import com.drdisagree.teledrive.resources.settings_stored_unencrypted_never_put
 fun KeyBackupDialog(
     working: Boolean,
     onConfirm: (passphrase: String, hint: String) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    changing: Boolean = false
 ) {
     var passphrase by remember { mutableStateOf("") }
     var repeated by remember { mutableStateOf("") }
@@ -52,7 +55,13 @@ fun KeyBackupDialog(
 
     GlassAlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.settings_back_encryption_key)) },
+        title = {
+            Text(
+                stringResource(
+                    if (changing) Res.string.settings_change_passphrase else Res.string.settings_back_encryption_key
+                )
+            )
+        },
         text = {
             FocusRingHost {
                 Column {
@@ -114,7 +123,13 @@ fun KeyBackupDialog(
                     onClick = { onConfirm(passphrase, hint.trim()) },
                     shapes = ButtonDefaults.shapes(),
                     enabled = !working && passphrase.length >= MIN_LENGTH && passphrase == repeated
-                ) { Text(stringResource(Res.string.settings_save_backup)) }
+                ) {
+                    Text(
+                        stringResource(
+                            if (changing) Res.string.settings_change_passphrase_action else Res.string.settings_save_backup
+                        )
+                    )
+                }
             }
         },
         dismissButton = {

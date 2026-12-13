@@ -839,6 +839,7 @@
     <string name="settings_block_screenshots">منع لقطات الشاشة</string>
     <string name="settings_block_screenshots_app_lock">مفعّل دائمًا أثناء تفعيل قفل التطبيق</string>
     <string name="settings_change_passphrase">تغيير عبارة المرور للاسترداد</string>
+    <string name="settings_change_passphrase_action">تغيير</string>
     <string name="settings_confirm_removing_lock">أكّد هويتك قبل إزالة القفل</string>
     <string name="settings_encrypt_thumbnails">تشفير الصور المصغرة</string>
     <string name="settings_encrypt_uploads">تشفير الملفات المرفوعة</string>

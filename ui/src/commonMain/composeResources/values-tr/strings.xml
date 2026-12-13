@@ -759,6 +759,7 @@
     <string name="settings_block_screenshots">Ekran görüntülerini engelle</string>
     <string name="settings_block_screenshots_app_lock">Uygulama kilidi açıkken her zaman açık</string>
     <string name="settings_change_passphrase">Kurtarma parolasını değiştir</string>
+    <string name="settings_change_passphrase_action">Değiştir</string>
     <string name="settings_confirm_removing_lock">Kilidi kaldırmadan önce kimliğinizi doğrulayın</string>
     <string name="settings_encrypt_thumbnails">Küçük resimleri şifrele</string>
     <string name="settings_encrypt_uploads">Yüklemeleri şifrele</string>

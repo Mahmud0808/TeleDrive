@@ -109,6 +109,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
     if (showKeyBackupDialog) {
         KeyBackupDialog(
             working = keyBackupWorking,
+            changing = keyReady,
             onConfirm = { passphrase, hint ->
                 showKeyBackupDialog = false
                 viewModel.backUpEncryptionKey(passphrase, hint, enablingEncryption)

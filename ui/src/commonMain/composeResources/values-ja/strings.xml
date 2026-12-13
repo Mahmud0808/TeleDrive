@@ -739,6 +739,7 @@
     <string name="settings_block_screenshots">スクリーンショットをブロック</string>
     <string name="settings_block_screenshots_app_lock">アプリのロックがオンの間は常にオン</string>
     <string name="settings_change_passphrase">復元用パスフレーズを変更</string>
+    <string name="settings_change_passphrase_action">変更</string>
     <string name="settings_confirm_removing_lock">ロックを解除する前に本人確認を行います</string>
     <string name="settings_encrypt_thumbnails">サムネイルを暗号化</string>
     <string name="settings_encrypt_uploads">アップロードを暗号化</string>
