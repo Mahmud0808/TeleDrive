@@ -56,7 +56,7 @@ fun FileGridItem(
             .clip(MaterialTheme.shapes.large)
             .background(
                 if (selected) MaterialTheme.colorScheme.secondaryContainer
-                else MaterialTheme.colorScheme.surfaceContainerLow
+                else MaterialTheme.colorScheme.surfaceContainer
             )
             .combinedClickable(
                 onLongClickLabel = stringResource(Res.string.common_select),

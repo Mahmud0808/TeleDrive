@@ -21,7 +21,7 @@ fun AlbumCardSkeleton(brush: Brush, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(6.dp)
     ) {
         SkeletonBlock(

@@ -87,7 +87,7 @@ internal fun ChannelSelectStep(
                         if (selected) {
                             MaterialTheme.colorScheme.secondaryContainer
                         } else {
-                            MaterialTheme.colorScheme.surfaceContainerLow
+                            MaterialTheme.colorScheme.surfaceContainer
                         }
                     )
                     .selectable(

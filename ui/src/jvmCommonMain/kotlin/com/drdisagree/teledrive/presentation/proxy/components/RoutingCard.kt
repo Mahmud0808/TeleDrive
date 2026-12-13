@@ -39,7 +39,7 @@ internal fun RoutingCard(
         targetValue = if (enabled) {
             MaterialTheme.colorScheme.primaryContainer
         } else {
-            MaterialTheme.colorScheme.surfaceContainerHigh
+            MaterialTheme.colorScheme.surfaceContainer
         },
         animationSpec = ColorSpec,
         label = COLOR_LABEL

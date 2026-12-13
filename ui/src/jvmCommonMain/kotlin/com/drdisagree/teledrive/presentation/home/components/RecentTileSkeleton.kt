@@ -22,7 +22,7 @@ internal fun RecentTileSkeleton(brush: Brush) {
         modifier = Modifier
             .width(112.dp)
             .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
             .padding(6.dp)
     ) {
         SkeletonBlock(brush, Modifier.size(100.dp), MaterialTheme.shapes.medium)

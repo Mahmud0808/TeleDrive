@@ -68,7 +68,7 @@ internal fun ProxyCard(
         targetValue = if (inUse) {
             MaterialTheme.colorScheme.secondaryContainer
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
+            MaterialTheme.colorScheme.surfaceContainer
         },
         animationSpec = ColorSpec,
         label = COLOR_LABEL

@@ -38,7 +38,7 @@ internal fun BlockedNetworkCard(onOpenProxy: () -> Unit) {
     val shape = MaterialTheme.shapes.extraLarge
     Surface(
         shape = shape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)

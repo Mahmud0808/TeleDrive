@@ -365,7 +365,7 @@ fun HomeScreen(
                                                 .keyboardCollectionItem(recentKeyboard, index)
                                                 .width(112.dp)
                                                 .clip(MaterialTheme.shapes.large)
-                                                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                                                .background(MaterialTheme.colorScheme.surfaceContainer)
                                                 .clickable(role = Role.Button) {
                                                     onOpenFile(
                                                         file.id,

@@ -25,7 +25,7 @@ import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 internal fun InstructionCard(number: Int, content: @Composable () -> Unit) {
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 5.dp)

@@ -83,7 +83,7 @@ internal fun ChannelRow(
         targetValue = if (channel.isActive) {
             MaterialTheme.colorScheme.secondaryContainer
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLow
+            MaterialTheme.colorScheme.surfaceContainer
         },
         animationSpec = tween(CONTAINER_FADE_MS),
         label = stringResource(Res.string.channels_channel_container)

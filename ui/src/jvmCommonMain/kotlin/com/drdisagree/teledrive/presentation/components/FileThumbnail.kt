@@ -42,7 +42,7 @@ fun FileThumbnail(
     var failed by remember(file.id) { mutableStateOf(false) }
 
     BoxWithConstraints(
-        modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh),
+        modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest),
         contentAlignment = Alignment.Center
     ) {
         val shortestSide = minOf(maxWidth, maxHeight)

@@ -25,7 +25,7 @@ internal fun ToggleCard(label: String, checked: Boolean, onChange: (Boolean) -> 
         color = if (checked) {
             MaterialTheme.colorScheme.secondaryContainer
         } else {
-            MaterialTheme.colorScheme.surfaceContainerHigh
+            MaterialTheme.colorScheme.surfaceContainer
         },
         modifier = Modifier
             .fillMaxWidth()

@@ -50,7 +50,7 @@ fun FolderGridItem(
             .clip(MaterialTheme.shapes.large)
             .background(
                 if (selected) MaterialTheme.colorScheme.secondaryContainer
-                else MaterialTheme.colorScheme.surfaceContainerLow
+                else MaterialTheme.colorScheme.surfaceContainer
             )
             .semantics { if (selected) this.selected = true }
             .combinedClickable(

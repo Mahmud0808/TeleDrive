@@ -25,7 +25,7 @@ fun GridItemSkeleton(
     Column(
         modifier = modifier
             .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
     ) {
         SkeletonBlock(
             brush = brush,
