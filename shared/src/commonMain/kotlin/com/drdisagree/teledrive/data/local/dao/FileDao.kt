@@ -70,8 +70,8 @@ interface FileDao {
     @Query("UPDATE files SET preTrashFolderId = :to WHERE preTrashFolderId = :from")
     suspend fun retargetTrashedBetweenFolders(from: String, to: String)
 
-    @Query("SELECT COUNT(*) FROM files WHERE pendingPublish = 1")
-    fun observePendingPublishCount(): Flow<Int>
+    @Query("SELECT COUNT(*) FROM files WHERE pendingPublish = 1 AND chatId IS :chatId")
+    fun observePendingPublishCount(chatId: Long?): Flow<Int>
 
     @Query("SELECT * FROM files WHERE pendingPublish = 1 LIMIT :limit")
     suspend fun pendingPublish(limit: Int): List<FileEntity>

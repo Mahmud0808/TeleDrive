@@ -234,10 +234,13 @@ class HomeViewModel(
         }
     }
 
-    val pendingSync: StateFlow<PendingSync> = combine(
-        fileDao.observePendingPublishCount(),
-        folderDao.observePendingPublishCount()
-    ) { files, folders -> PendingSync(files, folders > 0) }
+    val pendingSync: StateFlow<PendingSync> = activeChannel.observe()
+        .flatMapLatest { chatId ->
+            combine(
+                fileDao.observePendingPublishCount(chatId),
+                folderDao.observePendingPublishCount(chatId)
+            ) { files, folders -> PendingSync(files, folders > 0) }
+        }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PendingSync())
 
     fun syncNow() = publishScheduler.kick()

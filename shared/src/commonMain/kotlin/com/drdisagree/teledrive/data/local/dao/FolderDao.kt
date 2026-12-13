@@ -39,10 +39,10 @@ interface FolderDao {
     suspend fun retargetTrashedChildren(from: String, to: String, changedAt: Long)
 
     @Query(
-        """SELECT (SELECT COUNT(*) FROM folders WHERE pendingPublish = 1) +
-                  (SELECT COUNT(*) FROM folder_tombstones WHERE pendingPublish = 1)"""
+        """SELECT (SELECT COUNT(*) FROM folders WHERE pendingPublish = 1 AND chatId IS :chatId) +
+                  (SELECT COUNT(*) FROM folder_tombstones WHERE pendingPublish = 1 AND chatId IS :chatId)"""
     )
-    fun observePendingPublishCount(): Flow<Int>
+    fun observePendingPublishCount(chatId: Long?): Flow<Int>
 
     @Query("SELECT * FROM folders WHERE id = :id")
     suspend fun byId(id: String): FolderEntity?
