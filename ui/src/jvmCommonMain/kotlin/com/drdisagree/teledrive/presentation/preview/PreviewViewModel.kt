@@ -113,8 +113,8 @@ class PreviewViewModel(
                     availableOfflineOnly = route.availableOfflineOnly,
                     hiddenOnly = route.hiddenOnly,
                     archivedOnly = route.archivedOnly,
-                    showHidden = route.hiddenOnly || target.isHidden,
-                    showArchived = route.archivedOnly || target.isArchived,
+                    showHidden = route.hiddenOnly || route.showHidden || target.isHidden,
+                    showArchived = route.archivedOnly || route.showArchived || target.isArchived,
                     sortField = sortField,
                     sortDirection = if (route.sortDescending) {
                         SortDirection.DESCENDING

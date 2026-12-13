@@ -15,6 +15,8 @@ data class PreviewSequence(
     val availableOfflineOnly: Boolean = false,
     val hiddenOnly: Boolean = false,
     val archivedOnly: Boolean = false,
+    val showHidden: Boolean = false,
+    val showArchived: Boolean = false,
     val sortField: FileSortField = FileSortField.NAME,
     val sortDirection: SortDirection = SortDirection.ASCENDING
 ) {
@@ -30,6 +32,8 @@ data class PreviewSequence(
         availableOfflineOnly = availableOfflineOnly,
         hiddenOnly = hiddenOnly,
         archivedOnly = archivedOnly,
+        showHidden = showHidden,
+        showArchived = showArchived,
         sortField = sortField.name,
         sortDescending = sortDirection == SortDirection.DESCENDING
     )

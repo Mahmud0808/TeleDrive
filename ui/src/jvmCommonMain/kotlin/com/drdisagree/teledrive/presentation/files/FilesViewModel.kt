@@ -234,10 +234,11 @@ class FilesViewModel(
                 showArchived = archived,
                 sortField = prefs.sortField,
                 sortDirection = prefs.sortDirection
-            )
+            ).map { folders -> Triple(folders, hidden, archived) }
         }
-    ) { prefs: UserPreferences, selectionState, selectedFolders, folder, folders ->
+    ) { prefs: UserPreferences, selectionState, selectedFolders, folder, listing ->
         val (selected, capabilities) = selectionState
+        val (folders, hidden, archived) = listing
         FilesUiState(
             folderId = folderId,
             folderName = folder?.name?.let(UiText::Plain)
@@ -250,7 +251,8 @@ class FilesViewModel(
             gridSize = prefs.gridSize,
             sortField = prefs.sortField,
             sortDirection = prefs.sortDirection,
-            showHidden = prefs.showHiddenFiles,
+            showHidden = hidden,
+            showArchived = archived,
             loaded = true,
             folderGone = folderId != null && (folder == null || folder.isTrashed),
             capabilities = capabilities

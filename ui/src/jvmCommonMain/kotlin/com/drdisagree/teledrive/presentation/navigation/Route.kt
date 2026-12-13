@@ -42,6 +42,8 @@ sealed interface Route {
         val availableOfflineOnly: Boolean = false,
         val hiddenOnly: Boolean = false,
         val archivedOnly: Boolean = false,
+        val showHidden: Boolean = false,
+        val showArchived: Boolean = false,
         val sortField: String? = null,
         val sortDescending: Boolean = false
     ) : Route

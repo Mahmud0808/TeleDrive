@@ -91,12 +91,7 @@ internal fun FilesContent(
             files.peek(index - state.folders.size)?.let { file ->
                 onOpenFile(
                     file.id,
-                    PreviewSequence(
-                        folderId = state.folderId,
-                        filterByFolder = true,
-                        sortField = state.sortField,
-                        sortDirection = state.sortDirection
-                    )
+                    state.previewSequence
                 )
             }
         }
@@ -292,12 +287,7 @@ internal fun FilesContent(
                             if (state.selectionMode && !pointer) viewModel.toggleSelection(file.id)
                             else onOpenFile(
                                 file.id,
-                                PreviewSequence(
-                                    folderId = state.folderId,
-                                    filterByFolder = true,
-                                    sortField = state.sortField,
-                                    sortDirection = state.sortDirection
-                                )
+                                state.previewSequence
                             )
                         },
                         onLongClick = { viewModel.toggleSelection(file.id) },
@@ -317,12 +307,7 @@ internal fun FilesContent(
                             if (state.selectionMode && !pointer) viewModel.toggleSelection(file.id)
                             else onOpenFile(
                                 file.id,
-                                PreviewSequence(
-                                    folderId = state.folderId,
-                                    filterByFolder = true,
-                                    sortField = state.sortField,
-                                    sortDirection = state.sortDirection
-                                )
+                                state.previewSequence
                             )
                         },
                         onLongClick = { viewModel.toggleSelection(file.id) },
