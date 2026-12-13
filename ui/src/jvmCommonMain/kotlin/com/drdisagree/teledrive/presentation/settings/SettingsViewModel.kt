@@ -142,9 +142,17 @@ class SettingsViewModel(
                 maintenanceScheduler.scheduleUpdateCheck(current.updateCheckEnabled)
             }
             backupRepository.syncActiveSessionWithSelection()
-            rescheduleWork()
+            if (current.scheduleKey() != previous.scheduleKey()) rescheduleWork()
         }
     }
+
+    private fun UserPreferences.scheduleKey() = listOf(
+        autoBackupEnabled,
+        backupIntervalHours,
+        backupWifiOnly,
+        backupChargingOnly,
+        instantBackupEnabled
+    )
 
     private suspend fun scanForNewBackupWork() {
         when (val result = backupRepository.startBackup(BackupTrigger.MANUAL)) {
