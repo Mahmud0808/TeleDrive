@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -63,6 +64,7 @@ import com.drdisagree.teledrive.presentation.components.BottomBarSnackbarHost
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.ConnectionDot
 import com.drdisagree.teledrive.presentation.components.DriveAvatarSwitcher
+import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileThumbnail
 import com.drdisagree.teledrive.presentation.components.FolderGlyph
 import com.drdisagree.teledrive.presentation.components.HorizontalScrollbar
@@ -87,6 +89,9 @@ import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.app_name
+import com.drdisagree.teledrive.resources.files_add_files
+import com.drdisagree.teledrive.resources.files_back_import_appear
+import com.drdisagree.teledrive.resources.files_nothing_here_yet
 import com.drdisagree.teledrive.resources.home_cancel_backup_action
 import com.drdisagree.teledrive.resources.home_cancel_backup_title
 import com.drdisagree.teledrive.resources.home_lock_app
@@ -395,7 +400,7 @@ fun HomeScreen(
                         }
                     }
                 }
-                if (state.storage.isNotEmpty()) {
+                if (state.storage.any { it.totalBytes > 0 }) {
                     item(key = "storage") {
                         Column(Modifier.animateItem()) {
                             SectionHeader(stringResource(Res.string.home_section_storage))
@@ -407,6 +412,19 @@ fun HomeScreen(
                                 modifier = Modifier.focusable(
                                     enabled = LocalPlatformCapabilities.current.usesRemoteControl
                                 )
+                            )
+                        }
+                    }
+                }
+                if (state.totalFiles == 0 && !state.rebuilding && state.favoriteFolders.isEmpty()) {
+                    item(key = "empty") {
+                        Column(Modifier.animateItem()) {
+                            EmptyState(
+                                icon = Icons.Outlined.FolderOff,
+                                title = stringResource(Res.string.files_nothing_here_yet),
+                                description = stringResource(Res.string.files_back_import_appear),
+                                actionLabel = stringResource(Res.string.files_add_files),
+                                onAction = onOpenAllFiles
                             )
                         }
                     }
