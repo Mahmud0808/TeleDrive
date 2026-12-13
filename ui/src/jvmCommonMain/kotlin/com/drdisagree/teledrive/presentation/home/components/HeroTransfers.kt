@@ -12,12 +12,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -38,10 +36,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.domain.model.TransferProgress
-import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_retry
-import com.drdisagree.teledrive.resources.home_transfers_done
 import com.drdisagree.teledrive.resources.home_transfers_failed
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -56,7 +52,6 @@ internal fun HeroTransfers(
     onRetryFailed: () -> Unit
 ) {
     val content = MaterialTheme.colorScheme.onPrimaryContainer
-    val muted = content.copy(alpha = 0.8f)
     var lastProgress by remember { mutableStateOf(progress) }
     if (progress.count > 0) lastProgress = progress
     var lastFailed by remember { mutableStateOf(failedCount) }
@@ -69,41 +64,12 @@ internal fun HeroTransfers(
             exit = fadeOut() + shrinkVertically()
         ) {
             val fraction by animateFloatAsState(lastProgress.fraction)
-            Column(
+            LinearWavyProgressIndicator(
+                progress = { fraction },
                 modifier = Modifier
                     .padding(top = 16.dp)
                     .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.medium)
-                    .clickable(role = Role.Button, onClick = onOpenTransfers)
-                    .padding(vertical = 4.dp)
-            ) {
-                LinearWavyProgressIndicator(
-                    progress = { fraction },
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Spacer(Modifier.height(6.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = stringResource(
-                            Res.string.home_transfers_done,
-                            Formatters.percent(lastProgress.fraction),
-                            Formatters.bytes(lastProgress.doneBytes),
-                            Formatters.bytes(lastProgress.totalBytes)
-                        ),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = muted,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = muted,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-            }
+            )
         }
         AnimatedVisibility(
             visible = failedCount > 0,
@@ -112,7 +78,7 @@ internal fun HeroTransfers(
         ) {
             Row(
                 modifier = Modifier
-                    .padding(top = 8.dp)
+                    .padding(top = 12.dp)
                     .fillMaxWidth()
                     .clip(MaterialTheme.shapes.medium)
                     .clickable(role = Role.Button, onClick = onOpenTransfers),

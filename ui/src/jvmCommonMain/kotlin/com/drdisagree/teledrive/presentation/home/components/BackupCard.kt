@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -45,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.domain.model.BackupHold
 import com.drdisagree.teledrive.domain.model.BackupSessionStatus
@@ -78,6 +80,7 @@ import com.drdisagree.teledrive.resources.home_scan_now
 import com.drdisagree.teledrive.resources.home_scanning
 import com.drdisagree.teledrive.resources.home_session_progress
 import com.drdisagree.teledrive.resources.home_status_rebuilding
+import com.drdisagree.teledrive.resources.home_transfers_done
 import com.drdisagree.teledrive.resources.home_transfers_failed
 import com.drdisagree.teledrive.resources.home_transfers_in_progress
 import com.drdisagree.teledrive.resources.home_waiting_count
@@ -128,6 +131,13 @@ internal fun BackupCard(
                             MaterialTheme.colorScheme.secondaryContainer
                         )
                     )
+                )
+                .then(
+                    if (transfersRunning) {
+                        Modifier.clickable(role = Role.Button, onClick = onOpenTransfers)
+                    } else {
+                        Modifier
+                    }
                 )
                 .padding(20.dp)
         ) {
@@ -195,13 +205,30 @@ internal fun BackupCard(
                         style = MaterialTheme.typography.titleLargeEmphasized,
                         color = MaterialTheme.colorScheme.onPrimaryContainer
                     )
+                    val session = state.activeBackup
                     Text(
-                        text = backupFreshnessLabel(
-                            autoBackupEnabled = state.autoBackupEnabled,
-                            lastBackupAt = state.lastBackupAt,
-                            totalFiles = state.totalFiles,
-                            backedUpCount = state.backedUpCount
-                        ),
+                        text = when {
+                            session != null -> pluralStringResource(
+                                Res.plurals.home_session_progress,
+                                session.totalFiles,
+                                session.completedFiles,
+                                session.totalFiles
+                            )
+
+                            transfersRunning -> stringResource(
+                                Res.string.home_transfers_done,
+                                Formatters.percent(state.transferProgress.fraction),
+                                Formatters.bytes(state.transferProgress.doneBytes),
+                                Formatters.bytes(state.transferProgress.totalBytes)
+                            )
+
+                            else -> backupFreshnessLabel(
+                                autoBackupEnabled = state.autoBackupEnabled,
+                                lastBackupAt = state.lastBackupAt,
+                                totalFiles = state.totalFiles,
+                                backedUpCount = state.backedUpCount
+                            )
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                     )
@@ -223,7 +250,15 @@ internal fun BackupCard(
             ) {
                 lastSession?.let { session ->
                     Column {
-                        Spacer(Modifier.height(12.dp))
+                        Spacer(Modifier.height(16.dp))
+                        LinearWavyProgressIndicator(
+                            progress = { session.progress },
+                            amplitude = {
+                                if (session.status == BackupSessionStatus.RUNNING) 1f else 0f
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Spacer(Modifier.height(16.dp))
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -258,25 +293,6 @@ internal fun BackupCard(
                                 )
                             ) { Text(stringResource(Res.string.common_cancel)) }
                         }
-                        Spacer(Modifier.height(12.dp))
-                        LinearWavyProgressIndicator(
-                            progress = { session.progress },
-                            amplitude = {
-                                if (session.status == BackupSessionStatus.RUNNING) 1f else 0f
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                        Spacer(Modifier.height(6.dp))
-                        Text(
-                            text = pluralStringResource(
-                                Res.plurals.home_session_progress,
-                                session.totalFiles,
-                                session.completedFiles,
-                                session.totalFiles
-                            ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
-                        )
                     }
                 }
             }
@@ -291,7 +307,7 @@ internal fun BackupCard(
                 }
             }
             AnimatedVisibility(
-                visible = state.activeBackup == null,
+                visible = state.activeBackup == null && !transfersRunning,
                 enter = fadeIn() + expandVertically(),
                 exit = fadeOut() + shrinkVertically()
             ) {
