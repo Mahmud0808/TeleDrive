@@ -41,6 +41,14 @@
         <item quantity="one">%1$d file crittografato ignorato. Ripristina il backup della tua chiave per indicizzarlo.</item>
         <item quantity="other">%1$d file crittografati ignorati. Ripristina il backup della tua chiave per indicizzarli.</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="one">Rimossa %1$d copia locale</item>
+        <item quantity="other">Rimosse %1$d copie locali</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="one">Mantenuto %1$d file disponibile offline</item>
+        <item quantity="other">Mantenuti %1$d file disponibili offline</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="one">%1$d file su questa unità è crittografato. Ripristina la tua chiave di crittografia per visualizzarlo.</item>
         <item quantity="other">%1$d file su questa unità sono crittografati. Ripristina la tua chiave di crittografia per visualizzarli.</item>
@@ -398,8 +406,6 @@
     <string name="files_queued_for_download">%1$d elementi in coda per il download</string>
     <string name="files_queued_for_upload">%1$d elementi in coda per il caricamento</string>
     <string name="files_queued_partial">%1$d elementi in coda, %2$d non riusciti</string>
-    <string name="files_removed_local_copies">Rimosse %1$d copie locali</string>
-    <string name="files_kept_offline_copies">Mantenuti %1$d file disponibili offline</string>
     <string name="files_sync_result">%1$d nuovi, %2$d aggiornati</string>
     <string name="upload_damaged_title">Caricamento danneggiato</string>
     <string name="upload_damaged_message_one">“%1$s” non è stato caricato correttamente, quindi la copia danneggiata è stata rimossa. Il file su questo dispositivo è stato conservato. Riprova da Trasferimenti.</string>

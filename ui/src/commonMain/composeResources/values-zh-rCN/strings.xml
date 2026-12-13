@@ -33,6 +33,12 @@
     <plurals name="rebuild_locked_files">
         <item quantity="other">跳过 %1$d 个加密文件。恢复密钥备份后即可为其建立索引。</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="other">已移除 %1$d 个本地副本</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="other">已保留 %1$d 个离线可用的文件</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="other">此存储空间中有 %1$d 个加密文件。恢复加密密钥后即可查看。</item>
     </plurals>
@@ -380,8 +386,6 @@
     <string name="files_queued_for_download">%1$d 个已排队下载</string>
     <string name="files_queued_for_upload">%1$d 个已排队上传</string>
     <string name="files_queued_partial">%1$d 个已排队，%2$d 个失败</string>
-    <string name="files_removed_local_copies">已移除 %1$d 个本地副本</string>
-    <string name="files_kept_offline_copies">已保留 %1$d 个离线可用的文件</string>
     <string name="files_sync_result">%1$d 个新增，%2$d 个更新</string>
     <string name="upload_damaged_title">上传已损坏</string>
     <string name="upload_damaged_message_one">“%1$s”未正确上传，已删除损坏的副本。此设备上的文件已保留。请在“传输”中重试。</string>

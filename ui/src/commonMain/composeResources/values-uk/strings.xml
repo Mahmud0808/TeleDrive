@@ -57,6 +57,18 @@
         <item quantity="many">Пропущено %1$d зашифрованих файлів. Відновіть резервну копію ключа, щоб проіндексувати їх.</item>
         <item quantity="other">Пропущено %1$d зашифрованого файлу. Відновіть резервну копію ключа, щоб проіндексувати їх.</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="one">Видалено локальних копій: %1$d</item>
+        <item quantity="few">Видалено локальних копій: %1$d</item>
+        <item quantity="many">Видалено локальних копій: %1$d</item>
+        <item quantity="other">Видалено локальних копій: %1$d</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="one">Залишено файлів, доступних офлайн: %1$d</item>
+        <item quantity="few">Залишено файлів, доступних офлайн: %1$d</item>
+        <item quantity="many">Залишено файлів, доступних офлайн: %1$d</item>
+        <item quantity="other">Залишено файлів, доступних офлайн: %1$d</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="one">%1$d файл на цьому диску зашифровано. Відновіть ключ шифрування, щоб побачити його.</item>
         <item quantity="few">%1$d файли на цьому диску зашифровано. Відновіть ключ шифрування, щоб побачити їх.</item>
@@ -434,8 +446,6 @@
     <string name="files_queued_for_download">У черзі на завантаження: %1$d</string>
     <string name="files_queued_for_upload">У черзі на вивантаження: %1$d</string>
     <string name="files_queued_partial">У черзі: %1$d, помилок: %2$d</string>
-    <string name="files_removed_local_copies">Видалено локальних копій: %1$d</string>
-    <string name="files_kept_offline_copies">Залишено файлів, доступних офлайн: %1$d</string>
     <string name="files_sync_result">Нових: %1$d, оновлено: %2$d</string>
     <string name="upload_damaged_title">Вивантаження пошкоджено</string>
     <string name="upload_damaged_message_one">«%1$s» вивантажено неправильно, тому пошкоджену копію видалено. Файл на цьому пристрої збережено. Повторіть спробу в розділі «Передавання».</string>

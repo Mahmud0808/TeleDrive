@@ -41,6 +41,14 @@
         <item quantity="one">%1$d فایل رمزگذاری‌شده رد شد. برای فهرست کردن آن، پشتیبان کلید را بازیابی کنید.</item>
         <item quantity="other">%1$d فایل رمزگذاری‌شده رد شد. برای فهرست کردن آن‌ها، پشتیبان کلید را بازیابی کنید.</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="one">%1$d نسخه محلی حذف شد</item>
+        <item quantity="other">%1$d نسخه محلی حذف شد</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="one">%1$d فایل که به‌صورت آفلاین در دسترس است نگه داشته شد</item>
+        <item quantity="other">%1$d فایل که به‌صورت آفلاین در دسترس است نگه داشته شد</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="one">%1$d فایل در این درایو رمزگذاری شده است. برای دیدن آن، کلید رمزگذاری را بازیابی کنید.</item>
         <item quantity="other">%1$d فایل در این درایو رمزگذاری شده‌اند. برای دیدن آن‌ها، کلید رمزگذاری را بازیابی کنید.</item>
@@ -398,8 +406,6 @@
     <string name="files_queued_for_download">%1$d مورد در صف بارگیری</string>
     <string name="files_queued_for_upload">%1$d مورد در صف بارگذاری</string>
     <string name="files_queued_partial">%1$d مورد در صف، %2$d مورد ناموفق</string>
-    <string name="files_removed_local_copies">%1$d نسخه محلی حذف شد</string>
-    <string name="files_kept_offline_copies">%1$d فایل که به‌صورت آفلاین در دسترس است نگه داشته شد</string>
     <string name="files_sync_result">%1$d جدید، %2$d به‌روزشده</string>
     <string name="upload_damaged_title">بارگذاری خراب شد</string>
     <string name="upload_damaged_message_one">«%1$s» درست بارگذاری نشد، برای همین نسخه خراب حذف شد. فایل روی این دستگاه نگه داشته شد. از بخش انتقال‌ها دوباره امتحان کنید.</string>

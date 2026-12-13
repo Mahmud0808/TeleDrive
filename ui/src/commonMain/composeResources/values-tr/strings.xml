@@ -41,6 +41,14 @@
         <item quantity="one">%1$d şifreli dosya atlandı. Dizine eklemek için anahtar yedeğinizi geri yükleyin.</item>
         <item quantity="other">%1$d şifreli dosya atlandı. Dizine eklemek için anahtar yedeğinizi geri yükleyin.</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="one">%1$d yerel kopya kaldırıldı</item>
+        <item quantity="other">%1$d yerel kopya kaldırıldı</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="one">Çevrimdışı kullanılabilir %1$d dosya tutuldu</item>
+        <item quantity="other">Çevrimdışı kullanılabilir %1$d dosya tutuldu</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="one">Bu sürücüde %1$d dosya şifreli. Görmek için şifreleme anahtarınızı geri yükleyin.</item>
         <item quantity="other">Bu sürücüde %1$d dosya şifreli. Görmek için şifreleme anahtarınızı geri yükleyin.</item>
@@ -398,8 +406,6 @@
     <string name="files_queued_for_download">%1$d öğe indirme için sırada</string>
     <string name="files_queued_for_upload">%1$d öğe yükleme için sırada</string>
     <string name="files_queued_partial">%1$d sırada, %2$d başarısız</string>
-    <string name="files_removed_local_copies">%1$d yerel kopya kaldırıldı</string>
-    <string name="files_kept_offline_copies">Çevrimdışı kullanılabilir %1$d dosya tutuldu</string>
     <string name="files_sync_result">%1$d yeni, %2$d güncellendi</string>
     <string name="upload_damaged_title">Yükleme bozuk</string>
     <string name="upload_damaged_message_one">“%1$s” düzgün yüklenmedi, bu yüzden bozuk kopya kaldırıldı. Bu cihazdaki dosya tutuldu. Aktarımlar'dan yeniden deneyin.</string>

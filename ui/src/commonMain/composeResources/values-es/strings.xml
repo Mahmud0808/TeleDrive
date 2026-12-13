@@ -41,6 +41,14 @@
         <item quantity="one">%1$d archivo cifrado omitido. Restaura el respaldo de tu clave para indexarlo.</item>
         <item quantity="other">%1$d archivos cifrados omitidos. Restaura el respaldo de tu clave para indexarlos.</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="one">Se quitó %1$d copia local</item>
+        <item quantity="other">Se quitaron %1$d copias locales</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="one">Se conservó %1$d archivo disponible sin conexión</item>
+        <item quantity="other">Se conservaron %1$d archivos disponibles sin conexión</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="one">%1$d archivo de esta unidad está cifrado. Restaura tu clave de cifrado para verlo.</item>
         <item quantity="other">%1$d archivos de esta unidad están cifrados. Restaura tu clave de cifrado para verlos.</item>
@@ -398,8 +406,6 @@
     <string name="files_queued_for_download">%1$d en cola para descargar</string>
     <string name="files_queued_for_upload">%1$d en cola para subir</string>
     <string name="files_queued_partial">%1$d en cola, %2$d con error</string>
-    <string name="files_removed_local_copies">Se quitaron %1$d copias locales</string>
-    <string name="files_kept_offline_copies">Se conservaron %1$d archivo(s) disponible(s) sin conexión</string>
     <string name="files_sync_result">%1$d nuevos, %2$d actualizados</string>
     <string name="upload_damaged_title">Subida dañada</string>
     <string name="upload_damaged_message_one">“%1$s” no se subió correctamente, así que se eliminó la copia dañada. El archivo de este dispositivo se conservó. Reinténtalo desde Transferencias.</string>

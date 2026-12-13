@@ -57,6 +57,18 @@
         <item quantity="many">Pominięto %1$d zaszyfrowanych plików. Przywróć kopię zapasową klucza, aby je zindeksować.</item>
         <item quantity="other">Pominięto %1$d zaszyfrowanego pliku. Przywróć kopię zapasową klucza, aby je zindeksować.</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="one">Usunięto kopie lokalne: %1$d</item>
+        <item quantity="few">Usunięto kopie lokalne: %1$d</item>
+        <item quantity="many">Usunięto kopie lokalne: %1$d</item>
+        <item quantity="other">Usunięto kopie lokalne: %1$d</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="one">Zachowano pliki dostępne offline: %1$d</item>
+        <item quantity="few">Zachowano pliki dostępne offline: %1$d</item>
+        <item quantity="many">Zachowano pliki dostępne offline: %1$d</item>
+        <item quantity="other">Zachowano pliki dostępne offline: %1$d</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="one">%1$d plik na tym dysku jest zaszyfrowany. Przywróć klucz szyfrowania, aby go zobaczyć.</item>
         <item quantity="few">%1$d pliki na tym dysku są zaszyfrowane. Przywróć klucz szyfrowania, aby je zobaczyć.</item>
@@ -434,8 +446,6 @@
     <string name="files_queued_for_download">W kolejce do pobrania: %1$d</string>
     <string name="files_queued_for_upload">W kolejce do przesłania: %1$d</string>
     <string name="files_queued_partial">W kolejce: %1$d, nieudane: %2$d</string>
-    <string name="files_removed_local_copies">Usunięto kopie lokalne: %1$d</string>
-    <string name="files_kept_offline_copies">Zachowano pliki dostępne offline: %1$d</string>
     <string name="files_sync_result">Nowe: %1$d, zaktualizowane: %2$d</string>
     <string name="upload_damaged_title">Przesłany plik jest uszkodzony</string>
     <string name="upload_damaged_message_one">Pliku „%1$s” nie przesłano poprawnie, więc uszkodzoną kopię usunięto. Plik na tym urządzeniu zachowano. Ponów z poziomu Transferów.</string>

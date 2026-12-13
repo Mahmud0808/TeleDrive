@@ -41,6 +41,14 @@
         <item quantity="one">%1$d एन्क्रिप्टेड फ़ाइल छोड़ी गई। इसे इंडेक्स करने के लिए अपना की बैकअप रीस्टोर करें।</item>
         <item quantity="other">%1$d एन्क्रिप्टेड फ़ाइलें छोड़ी गईं। इन्हें इंडेक्स करने के लिए अपना की बैकअप रीस्टोर करें।</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="one">%1$d लोकल कॉपी हटाई गई</item>
+        <item quantity="other">%1$d लोकल कॉपी हटाई गईं</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="one">ऑफ़लाइन उपलब्ध %1$d फ़ाइल रखी गई</item>
+        <item quantity="other">ऑफ़लाइन उपलब्ध %1$d फ़ाइलें रखी गईं</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="one">इस ड्राइव पर %1$d फ़ाइल एन्क्रिप्टेड है। इसे देखने के लिए अपनी एन्क्रिप्शन की रीस्टोर करें।</item>
         <item quantity="other">इस ड्राइव पर %1$d फ़ाइलें एन्क्रिप्टेड हैं। इन्हें देखने के लिए अपनी एन्क्रिप्शन की रीस्टोर करें।</item>
@@ -398,8 +406,6 @@
     <string name="files_queued_for_download">%1$d डाउनलोड की कतार में</string>
     <string name="files_queued_for_upload">%1$d अपलोड की कतार में</string>
     <string name="files_queued_partial">%1$d कतार में, %2$d नहीं हो सकीं</string>
-    <string name="files_removed_local_copies">%1$d लोकल कॉपी हटाई गईं</string>
-    <string name="files_kept_offline_copies">ऑफ़लाइन उपलब्ध %1$d फ़ाइलें रखी गईं</string>
     <string name="files_sync_result">%1$d नई, %2$d अपडेट हुईं</string>
     <string name="upload_damaged_title">अपलोड खराब हो गया</string>
     <string name="upload_damaged_message_one">“%1$s” ठीक से अपलोड नहीं हुई, इसलिए खराब कॉपी हटा दी गई। इस डिवाइस पर फ़ाइल रखी गई है। ट्रांसफ़र से फिर कोशिश करें।</string>

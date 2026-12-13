@@ -49,6 +49,16 @@
         <item quantity="many">%1$d fichiers chiffrés ignorés. Restaurez la sauvegarde de votre clé pour les indexer.</item>
         <item quantity="other">%1$d fichiers chiffrés ignorés. Restaurez la sauvegarde de votre clé pour les indexer.</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="one">%1$d copie locale supprimée</item>
+        <item quantity="many">%1$d copies locales supprimées</item>
+        <item quantity="other">%1$d copies locales supprimées</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="one">%1$d fichier disponible hors connexion conservé</item>
+        <item quantity="many">%1$d fichiers disponibles hors connexion conservés</item>
+        <item quantity="other">%1$d fichiers disponibles hors connexion conservés</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="one">%1$d fichier de ce Drive est chiffré. Restaurez votre clé de chiffrement pour le voir.</item>
         <item quantity="many">%1$d fichiers de ce Drive sont chiffrés. Restaurez votre clé de chiffrement pour les voir.</item>
@@ -416,8 +426,6 @@
     <string name="files_queued_for_download">%1$d en attente de téléchargement</string>
     <string name="files_queued_for_upload">%1$d en attente d'importation</string>
     <string name="files_queued_partial">%1$d en attente, %2$d en échec</string>
-    <string name="files_removed_local_copies">%1$d copies locales supprimées</string>
-    <string name="files_kept_offline_copies">%1$d fichier(s) disponible(s) hors connexion conservé(s)</string>
     <string name="files_sync_result">%1$d nouveau(x), %2$d mis à jour</string>
     <string name="upload_damaged_title">Importation endommagée</string>
     <string name="upload_damaged_message_one">« %1$s » n'a pas été importé correctement, la copie endommagée a donc été supprimée. Le fichier sur cet appareil a été conservé. Réessayez depuis Transferts.</string>

@@ -41,6 +41,12 @@
         <item quantity="one">%1$d file terenkripsi dilewati. Pulihkan kunci Anda untuk mengindeksnya.</item>
         <item quantity="other">%1$d file terenkripsi dilewati. Pulihkan kunci Anda untuk mengindeksnya.</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="other">%1$d salinan lokal dihapus</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="other">%1$d file tetap dipertahankan tersedia offline</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="other">%1$d file di drive ini terenkripsi. Pulihkan kunci enkripsi Anda untuk melihatnya.</item>
     </plurals>
@@ -396,8 +402,6 @@
     <string name="files_queued_for_download">%1$d dalam antrean unduhan</string>
     <string name="files_queued_for_upload">%1$d dalam antrean unggahan</string>
     <string name="files_queued_partial">%1$d dalam antrean, %2$d gagal</string>
-    <string name="files_removed_local_copies">%1$d salinan lokal dihapus</string>
-    <string name="files_kept_offline_copies">%1$d file tetap dipertahankan tersedia offline</string>
     <string name="files_sync_result">%1$d baru, %2$d diperbarui</string>
     <string name="upload_damaged_title">Unggahan rusak</string>
     <string name="upload_damaged_message_one">"%1$s" tidak terunggah dengan benar, jadi salinan yang rusak dihapus. File di perangkat ini tetap disimpan. Coba lagi dari Transfer.</string>

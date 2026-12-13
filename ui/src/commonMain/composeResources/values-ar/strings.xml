@@ -73,6 +73,22 @@
         <item quantity="many">تم تخطي %1$d ملفًا مشفرًا. استعد النسخة الاحتياطية للمفتاح لفهرستها.</item>
         <item quantity="other">تم تخطي %1$d ملف مشفر. استعد النسخة الاحتياطية للمفتاح لفهرستها.</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="zero">تمت إزالة %1$d من النسخ المحلية</item>
+        <item quantity="one">تمت إزالة %1$d من النسخ المحلية</item>
+        <item quantity="two">تمت إزالة %1$d من النسخ المحلية</item>
+        <item quantity="few">تمت إزالة %1$d من النسخ المحلية</item>
+        <item quantity="many">تمت إزالة %1$d من النسخ المحلية</item>
+        <item quantity="other">تمت إزالة %1$d من النسخ المحلية</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="zero">تم الإبقاء على %1$d ملف متاح بلا إنترنت</item>
+        <item quantity="one">تم الإبقاء على %1$d ملف متاح بلا إنترنت</item>
+        <item quantity="two">تم الإبقاء على %1$d ملف متاح بلا إنترنت</item>
+        <item quantity="few">تم الإبقاء على %1$d ملف متاح بلا إنترنت</item>
+        <item quantity="many">تم الإبقاء على %1$d ملف متاح بلا إنترنت</item>
+        <item quantity="other">تم الإبقاء على %1$d ملف متاح بلا إنترنت</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="zero">%1$d ملف على محرك الأقراص هذا مشفر. استعد مفتاح التشفير لرؤيته.</item>
         <item quantity="one">ملف واحد على محرك الأقراص هذا مشفر. استعد مفتاح التشفير لرؤيته.</item>
@@ -470,8 +486,6 @@
     <string name="files_queued_for_download">%1$d في قائمة انتظار التنزيل</string>
     <string name="files_queued_for_upload">%1$d في قائمة انتظار الرفع</string>
     <string name="files_queued_partial">%1$d في قائمة الانتظار، وفشل %2$d</string>
-    <string name="files_removed_local_copies">تمت إزالة %1$d من النسخ المحلية</string>
-    <string name="files_kept_offline_copies">تم الإبقاء على %1$d ملف متاح بلا إنترنت</string>
     <string name="files_sync_result">%1$d جديد، و%2$d محدّث</string>
     <string name="upload_damaged_title">الرفع تالف</string>
     <string name="upload_damaged_message_one">لم يُرفع «%1$s» بشكل صحيح، لذا أُزيلت النسخة التالفة. تم الإبقاء على الملف الموجود على هذا الجهاز. أعد المحاولة من عمليات النقل.</string>

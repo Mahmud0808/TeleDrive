@@ -41,6 +41,14 @@
         <item quantity="one">%1$d arquivo criptografado ignorado. Restaure o backup da chave para indexá-lo.</item>
         <item quantity="other">%1$d arquivos criptografados ignorados. Restaure o backup da chave para indexá-los.</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="one">%1$d cópia local removida</item>
+        <item quantity="other">%1$d cópias locais removidas</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="one">Mantido %1$d arquivo disponível off-line</item>
+        <item quantity="other">Mantidos %1$d arquivos disponíveis off-line</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="one">%1$d arquivo nesta unidade está criptografado. Restaure sua chave de criptografia para vê-lo.</item>
         <item quantity="other">%1$d arquivos nesta unidade estão criptografados. Restaure sua chave de criptografia para vê-los.</item>
@@ -398,8 +406,6 @@
     <string name="files_queued_for_download">%1$d na fila para download</string>
     <string name="files_queued_for_upload">%1$d na fila para envio</string>
     <string name="files_queued_partial">%1$d na fila, %2$d com falha</string>
-    <string name="files_removed_local_copies">%1$d cópias locais removidas</string>
-    <string name="files_kept_offline_copies">Mantidos %1$d arquivo(s) disponíveis off-line</string>
     <string name="files_sync_result">%1$d novos, %2$d atualizados</string>
     <string name="upload_damaged_title">Envio danificado</string>
     <string name="upload_damaged_message_one">“%1$s” não foi enviado corretamente, então a cópia danificada foi removida. O arquivo neste dispositivo foi mantido. Tente novamente em Transferências.</string>

@@ -57,6 +57,18 @@
         <item quantity="many">Пропущено %1$d зашифрованных файлов. Восстановите резервную копию ключа для индексации.</item>
         <item quantity="other">Пропущено %1$d зашифрованных файлов. Восстановите резервную копию ключа для индексации.</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="one">Удалено локальных копий: %1$d</item>
+        <item quantity="few">Удалено локальных копий: %1$d</item>
+        <item quantity="many">Удалено локальных копий: %1$d</item>
+        <item quantity="other">Удалено локальных копий: %1$d</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="one">Сохранено файлов, доступных офлайн: %1$d</item>
+        <item quantity="few">Сохранено файлов, доступных офлайн: %1$d</item>
+        <item quantity="many">Сохранено файлов, доступных офлайн: %1$d</item>
+        <item quantity="other">Сохранено файлов, доступных офлайн: %1$d</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="one">%1$d файл на этом диске зашифрован. Восстановите ключ шифрования, чтобы увидеть его.</item>
         <item quantity="few">%1$d файла на этом диске зашифрованы. Восстановите ключ шифрования, чтобы увидеть их.</item>
@@ -434,8 +446,6 @@
     <string name="files_queued_for_download">В очереди на скачивание: %1$d</string>
     <string name="files_queued_for_upload">В очереди на загрузку: %1$d</string>
     <string name="files_queued_partial">В очереди: %1$d, ошибок: %2$d</string>
-    <string name="files_removed_local_copies">Удалено локальных копий: %1$d</string>
-    <string name="files_kept_offline_copies">Сохранено файлов, доступных офлайн: %1$d</string>
     <string name="files_sync_result">Новых: %1$d, обновлено: %2$d</string>
     <string name="upload_damaged_title">Загрузка повреждена</string>
     <string name="upload_damaged_message_one">«%1$s» загрузился с ошибкой, поэтому повреждённая копия удалена. Файл на этом устройстве сохранён. Повторите загрузку в разделе «Передачи».</string>

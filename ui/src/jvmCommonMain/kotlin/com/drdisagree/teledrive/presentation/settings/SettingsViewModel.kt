@@ -377,8 +377,9 @@ class SettingsViewModel(
                             if (result.value.deletedCount == 0) {
                                 UiText.Resource(Res.string.settings_nothing_to_remove)
                             } else {
-                                UiText.Resource(
-                                    Res.string.files_removed_local_copies,
+                                UiText.PluralResource(
+                                    Res.plurals.files_removed_local_copies,
+                                    result.value.deletedCount,
                                     result.value.deletedCount
                                 )
                             }

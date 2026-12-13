@@ -33,6 +33,12 @@
     <plurals name="rebuild_locked_files">
         <item quantity="other">Đã bỏ qua %1$d tệp được mã hóa. Khôi phục bản sao lưu khóa để lập chỉ mục chúng.</item>
     </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="other">Đã xóa %1$d tệp khỏi thiết bị</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="other">Đã giữ lại %1$d tệp dùng khi không có mạng</item>
+    </plurals>
     <plurals name="home_encrypted_message">
         <item quantity="other">%1$d tệp trên ổ đĩa này được mã hóa. Khôi phục khóa mã hóa để xem chúng.</item>
     </plurals>
@@ -380,8 +386,6 @@
     <string name="files_queued_for_download">%1$d đang chờ tải xuống</string>
     <string name="files_queued_for_upload">%1$d đang chờ tải lên</string>
     <string name="files_queued_partial">%1$d đang chờ, %2$d thất bại</string>
-    <string name="files_removed_local_copies">Đã xóa %1$d tệp khỏi thiết bị</string>
-    <string name="files_kept_offline_copies">Đã giữ lại %1$d tệp dùng khi không có mạng</string>
     <string name="files_sync_result">%1$d mới, %2$d đã cập nhật</string>
     <string name="upload_damaged_title">Tải lên bị hỏng</string>
     <string name="upload_damaged_message_one">“%1$s” chưa được tải lên đúng cách, nên bản bị hỏng đã bị xóa. Tệp trên thiết bị này vẫn được giữ lại. Hãy thử lại từ Truyền tải.</string>

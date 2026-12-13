@@ -669,10 +669,11 @@ class FilesViewModel(
                         val kept = result.value.keptOffline
                         _messages.tryEmit(
                             if (kept > 0 && result.value.deletedCount == 0) {
-                                UiText.Resource(Res.string.files_kept_offline_copies, kept)
+                                UiText.PluralResource(Res.plurals.files_kept_offline_copies, kept, kept)
                             } else {
-                                UiText.Resource(
-                                    Res.string.files_removed_local_copies,
+                                UiText.PluralResource(
+                                    Res.plurals.files_removed_local_copies,
+                                    result.value.deletedCount,
                                     result.value.deletedCount
                                 )
                             }
