@@ -83,7 +83,8 @@ interface FolderDao {
     ): Flow<List<FolderWithCount>>
 
     @Query(
-        """SELECT folders.*,
+        """WITH RECURSIVE $HIDDEN_TREE, $ARCHIVED_TREE
+           SELECT folders.*,
                   (SELECT COUNT(*) FROM files
                     WHERE files.folderId = folders.id AND files.trashedAt IS NULL
                       AND files.chatId IS :chatId
@@ -97,8 +98,8 @@ interface FolderDao {
              FROM folders
             WHERE chatId IS :chatId AND trashedAt IS NULL
               AND name LIKE :pattern ESCAPE '\'
-              AND (:showHidden = 1 OR isHidden = 0)
-              AND (:showArchived = 1 OR isArchived = 0)
+              AND (:showHidden = 1 OR id NOT IN (SELECT id FROM hidden_folders))
+              AND (:showArchived = 1 OR id NOT IN (SELECT id FROM archived_folders))
             ORDER BY name COLLATE NOCASE ASC
             LIMIT :limit"""
     )
@@ -125,7 +126,7 @@ interface FolderDao {
                UNION
                SELECT folders.id FROM folders
                JOIN covering_folders ON folders.parentId = covering_folders.id
-           )
+           ), $HIDDEN_TREE, $ARCHIVED_TREE
            SELECT folders.*,
                   (SELECT COUNT(*) FROM files
                     WHERE files.folderId = folders.id AND files.trashedAt IS NULL
@@ -135,6 +136,8 @@ interface FolderDao {
              FROM folders
             WHERE trashedAt IS NULL AND isFavorite = 1 AND chatId IS :chatId
               AND (parentId IS NULL OR parentId NOT IN (SELECT id FROM covering_folders))
+              AND id NOT IN (SELECT id FROM hidden_folders)
+              AND id NOT IN (SELECT id FROM archived_folders)
             ORDER BY name COLLATE NOCASE ASC"""
     )
     fun observeFavorites(chatId: Long?): Flow<List<FolderWithCount>>
@@ -145,7 +148,7 @@ interface FolderDao {
                UNION
                SELECT folders.id FROM folders
                JOIN covering_folders ON folders.parentId = covering_folders.id
-           )
+           ), $HIDDEN_TREE, $ARCHIVED_TREE
            SELECT folders.*,
                   (SELECT COUNT(*) FROM files
                     WHERE files.folderId = folders.id AND files.trashedAt IS NULL
@@ -155,6 +158,8 @@ interface FolderDao {
              FROM folders
             WHERE trashedAt IS NULL AND isAvailableOffline = 1 AND chatId IS :chatId
               AND (parentId IS NULL OR parentId NOT IN (SELECT id FROM covering_folders))
+              AND id NOT IN (SELECT id FROM hidden_folders)
+              AND id NOT IN (SELECT id FROM archived_folders)
             ORDER BY name COLLATE NOCASE ASC"""
     )
     fun observeAvailableOffline(chatId: Long?): Flow<List<FolderWithCount>>
@@ -164,7 +169,7 @@ interface FolderDao {
                UNION
                SELECT folders.id FROM folders
                JOIN covering_folders ON folders.parentId = covering_folders.id
-           )
+           ), $HIDDEN_TREE
            SELECT folders.*,
                   (SELECT COUNT(*) FROM files
                     WHERE files.folderId = folders.id AND files.trashedAt IS NULL) AS fileCount,
@@ -173,6 +178,7 @@ interface FolderDao {
              FROM folders
             WHERE trashedAt IS NULL AND isArchived = 1 AND chatId IS :chatId
               AND (parentId IS NULL OR parentId NOT IN (SELECT id FROM covering_folders))
+              AND id NOT IN (SELECT id FROM hidden_folders)
             ORDER BY name COLLATE NOCASE ASC"""
     )
     fun observeArchived(chatId: Long?): Flow<List<FolderWithCount>>

@@ -110,6 +110,33 @@ class GalleryQueryTest {
         assertEquals(listOf("normal"), files.idList(FileQueryBuilder.buildIds(spec(SortDirection.DESCENDING))))
     }
 
+    @Test
+    fun `normal views skip hidden trees and other drives`() = runBlocking {
+        val folders = harness.database.folderDao()
+        folders.upsert(FolderEntity("secret", TEST_CHAT, null, "Secret", isHidden = true, createdAt = 1, modifiedAt = 1))
+        folders.upsert(FolderEntity("child", TEST_CHAT, "secret", "Child", isFavorite = true, createdAt = 1, modifiedAt = 1))
+        folders.upsert(FolderEntity("vault", TEST_CHAT, null, "Vault", isArchived = true, createdAt = 1, modifiedAt = 1))
+        folders.upsert(FolderEntity("old", TEST_CHAT, "vault", "Old", createdAt = 1, modifiedAt = 1))
+        folders.upsert(FolderEntity("mixed", TEST_CHAT, null, "Mixed", isFavorite = true, createdAt = 1, modifiedAt = 1))
+        files.upsert(photo("nested", 5).copy(folderId = "child"))
+        files.upsert(photo("stored", 4).copy(folderId = "old"))
+        files.upsert(photo("hidden", 3).copy(folderId = "mixed", isHidden = true))
+        files.upsert(photo("visible", 2).copy(folderId = "mixed"))
+        files.upsert(photo("other", 9).copy(chatId = TEST_CHAT + 1))
+        files.upsert(photo("loose", 1))
+        val recent = files.observeRecent(2, TEST_CHAT)
+        val albums = files.observeAlbumsScoped(showHidden = false, showArchived = false, chatId = TEST_CHAT)
+        val matches = folders.observeMatchingWithCountsScoped("%", TEST_CHAT, false, false, 10)
+        assertEquals(listOf("visible", "loose"), recent.first().map { it.id })
+        assertEquals(listOf("visible", "loose"), albums.first().map { it.coverFileId })
+        assertEquals(listOf("mixed"), folders.observeFavorites(TEST_CHAT).first().map { it.folder.id })
+        assertEquals(listOf("mixed"), matches.first().map { it.folder.id })
+        folders.setHidden("secret", false, 9)
+        assertEquals("nested", recent.first().first().id)
+        assertEquals(3, albums.first().size)
+        assertEquals(listOf("child", "mixed"), folders.observeFavorites(TEST_CHAT).first().map { it.folder.id })
+    }
+
     private fun spec(direction: SortDirection) = FileQuerySpec(
         categories = listOf(FileCategory.IMAGE),
         sortField = FileSortField.DATE_TAKEN,

@@ -118,8 +118,11 @@ interface FileDao {
     suspend fun idList(query: RoomRawQuery): List<String>
 
     @Query(
-        """SELECT * FROM files
+        """WITH RECURSIVE $HIDDEN_TREE, $ARCHIVED_TREE
+           SELECT * FROM files
            WHERE trashedAt IS NULL AND chatId IS :chatId AND isHidden = 0 AND isArchived = 0
+             AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM hidden_folders))
+             AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM archived_folders))
            ORDER BY addedAt DESC LIMIT :limit"""
     )
     fun observeRecent(limit: Int, chatId: Long?): Flow<List<FileEntity>>
@@ -523,23 +526,25 @@ interface FileDao {
     suspend fun queuedWithoutTransferFileIds(chatId: Long?): List<String>
 
     @Query(
-        """SELECT f.folderId AS folderId,
+        """WITH RECURSIVE $HIDDEN_TREE, $ARCHIVED_TREE,
+           media AS (
+               SELECT id, folderId, modifiedAt FROM files
+                WHERE trashedAt IS NULL AND chatId IS :chatId
+                  AND category IN ('IMAGE', 'VIDEO')
+                  AND (:showHidden = 1 OR (isHidden = 0
+                       AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM hidden_folders))))
+                  AND (:showArchived = 1 OR (isArchived = 0
+                       AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM archived_folders))))
+           )
+           SELECT f.folderId AS folderId,
                   fo.name AS name,
                   COUNT(*) AS itemCount,
                   MAX(f.modifiedAt) AS latestAt,
-                  (SELECT c.id FROM files c
+                  (SELECT c.id FROM media c
                      WHERE c.folderId IS f.folderId
-                       AND c.trashedAt IS NULL
-                       AND c.category IN ('IMAGE', 'VIDEO')
-                       AND (:showHidden = 1 OR c.isHidden = 0)
-                       AND (:showArchived = 1 OR c.isArchived = 0)
-                     ORDER BY c.modifiedAt DESC LIMIT 1) AS coverFileId
-           FROM files f
+                     ORDER BY c.modifiedAt DESC, c.id LIMIT 1) AS coverFileId
+           FROM media f
            LEFT JOIN folders fo ON fo.id = f.folderId
-           WHERE f.trashedAt IS NULL AND f.chatId IS :chatId
-             AND f.category IN ('IMAGE', 'VIDEO')
-             AND (:showHidden = 1 OR f.isHidden = 0)
-             AND (:showArchived = 1 OR f.isArchived = 0)
            GROUP BY f.folderId
            ORDER BY latestAt DESC"""
     )
