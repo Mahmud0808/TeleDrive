@@ -5,7 +5,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -32,11 +31,9 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,8 +41,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.domain.model.BackupHold
@@ -104,7 +101,7 @@ internal fun BackupCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer
+            containerColor = MaterialTheme.colorScheme.surfaceContainer
         ),
         shape = MaterialTheme.shapes.extraLarge
     ) {
@@ -121,14 +118,18 @@ internal fun BackupCard(
             state.offline -> Icons.Filled.CloudOff
             else -> Icons.Filled.CloudDone
         }
+        val alert = transfersFailedOnly || (idle && state.failedCount > 0)
+        val accent = if (alert) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+        val surface = MaterialTheme.colorScheme.surfaceContainer
+        val tint = MaterialTheme.colorScheme.primary
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
                     Brush.linearGradient(
                         listOf(
-                            MaterialTheme.colorScheme.primaryContainer,
-                            MaterialTheme.colorScheme.secondaryContainer
+                            tint.copy(alpha = 0.18f).compositeOver(surface),
+                            tint.copy(alpha = 0.05f).compositeOver(surface)
                         )
                     )
                 )
@@ -146,15 +147,12 @@ internal fun BackupCard(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier
                         .size(48.dp)
-                        .clip(MaterialShapes.Cookie9Sided.toShape())
-                        .background(
-                            MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f)
-                        )
+                        .background(accent.copy(alpha = 0.16f), MaterialTheme.shapes.medium)
                 ) {
                     Icon(
                         imageVector = statusIcon,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        tint = accent
                     )
                 }
                 Spacer(Modifier.width(16.dp))
@@ -202,8 +200,8 @@ internal fun BackupCard(
 
                             else -> stringResource(Res.string.app_backed_up)
                         },
-                        style = MaterialTheme.typography.titleLargeEmphasized,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                     val session = state.activeBackup
                     Text(
@@ -230,7 +228,7 @@ internal fun BackupCard(
                             )
                         },
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -263,34 +261,20 @@ internal fun BackupCard(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            val sessionButtonColors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                contentColor = MaterialTheme.colorScheme.primaryContainer
-                            )
                             if (session.status == BackupSessionStatus.PAUSED) {
                                 Button(
                                     onClick = { onResume(session.id) },
-                                    shapes = ButtonDefaults.shapes(),
-                                    colors = sessionButtonColors
+                                    shapes = ButtonDefaults.shapes()
                                 ) { Text(stringResource(Res.string.common_resume)) }
                             } else {
                                 Button(
                                     onClick = { onPause(session.id) },
-                                    shapes = ButtonDefaults.shapes(),
-                                    colors = sessionButtonColors
+                                    shapes = ButtonDefaults.shapes()
                                 ) { Text(stringResource(Res.string.common_pause)) }
                             }
                             OutlinedButton(
                                 onClick = { onCancel(session.id) },
-                                shapes = ButtonDefaults.shapes(),
-                                colors = ButtonDefaults.outlinedButtonColors(
-                                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                                ),
-                                border = BorderStroke(
-                                    width = 1.dp,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                                        .copy(alpha = 0.5f)
-                                )
+                                shapes = ButtonDefaults.shapes()
                             ) { Text(stringResource(Res.string.common_cancel)) }
                         }
                     }
@@ -326,11 +310,7 @@ internal fun BackupCard(
                                 else -> onChooseFolders
                             },
                             shapes = ButtonDefaults.shapes(),
-                            enabled = !scanning,
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                contentColor = MaterialTheme.colorScheme.primaryContainer
-                            )
+                            enabled = !scanning
                         ) {
                             Text(
                                 when {
@@ -349,15 +329,7 @@ internal fun BackupCard(
                         if (transfersFailedOnly) {
                             OutlinedButton(
                                 onClick = onRetryFailedTransfers,
-                                shapes = ButtonDefaults.shapes(),
-                                colors = ButtonDefaults.outlinedButtonColors(
-                                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                                ),
-                                border = BorderStroke(
-                                    width = 1.dp,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer
-                                        .copy(alpha = 0.5f)
-                                )
+                                shapes = ButtonDefaults.shapes()
                             ) { Text(stringResource(Res.string.common_retry)) }
                         }
                     }
