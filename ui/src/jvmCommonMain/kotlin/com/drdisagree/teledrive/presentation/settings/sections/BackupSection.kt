@@ -344,11 +344,12 @@ internal fun BackupSection(
                     onClick = if (selected) {
                         { folderToEdit = folder.path }
                     } else {
-                        null
+                        { addFolder(folder.path) }
                     },
                     trailing = {
                         DividedSwitch(
                             checked = selected,
+                            contentDescription = stringResource(folder.label),
                             onCheckedChange = { checked ->
                                 if (checked) {
                                     addFolder(folder.path)
@@ -371,6 +372,7 @@ internal fun BackupSection(
                     trailing = {
                         DividedSwitch(
                             checked = folder !in pausedFolders,
+                            contentDescription = folderName(folder),
                             onCheckedChange = { on ->
                                 viewModel.setBackupFolderPaused(folder, paused = !on)
                             }

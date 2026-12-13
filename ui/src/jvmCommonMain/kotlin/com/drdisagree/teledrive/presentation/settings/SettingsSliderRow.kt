@@ -11,6 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -46,7 +48,8 @@ fun SettingsSliderRow(
                 value = value.toFloat(),
                 onValueChange = { onChange(it.toInt()) },
                 valueRange = range.first.toFloat()..range.last.toFloat(),
-                steps = (range.last - range.first - 1).coerceAtLeast(0)
+                steps = (range.last - range.first - 1).coerceAtLeast(0),
+                modifier = Modifier.semantics { contentDescription = title }
             )
         }
     }

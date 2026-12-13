@@ -1,7 +1,5 @@
 package com.drdisagree.teledrive.presentation.settings
 
-import androidx.compose.foundation.focusable
-import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
@@ -36,8 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -164,9 +162,13 @@ fun ExclusionsScreen(
                             .keyboardCollectionItem(keyboard, index)
                             .animateItem()
                             .fillMaxWidth()
-                            .semantics(mergeDescendants = true) {}
-                            .indication(interactionSource, ripple())
-                            .focusable(interactionSource = interactionSource)
+                            .toggleable(
+                                value = exclusion.enabled,
+                                interactionSource = interactionSource,
+                                indication = ripple(),
+                                role = Role.Switch,
+                                onValueChange = { viewModel.setEnabled(exclusion.id, it) }
+                            )
                             .padding(horizontal = 16.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -183,11 +185,9 @@ fun ExclusionsScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        val exclusionLabel = displayValue(exclusion)
                         Switch(
                             checked = exclusion.enabled,
-                            onCheckedChange = { viewModel.setEnabled(exclusion.id, it) },
-                            modifier = actions.semantics { contentDescription = exclusionLabel }
+                            onCheckedChange = null
                         )
                         IconTooltip(label = stringResource(Res.string.settings_remove)) {
                             IconButton(onClick = { exclusionToRemove = exclusion }, modifier = actions) {
