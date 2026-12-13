@@ -1,6 +1,5 @@
 package com.drdisagree.teledrive.presentation.files
 
-import com.drdisagree.teledrive.core.files.MergedFolders
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -12,6 +11,7 @@ import com.drdisagree.teledrive.core.files.DeleteConsentRequest
 import com.drdisagree.teledrive.core.files.FileImporter
 import com.drdisagree.teledrive.core.files.ImportSource
 import com.drdisagree.teledrive.core.files.ImportedFile
+import com.drdisagree.teledrive.core.files.MergedFolders
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.files.PendingShare
 import com.drdisagree.teledrive.domain.model.DriveFile
@@ -51,11 +51,11 @@ import com.drdisagree.teledrive.resources.files_import_uploading_copied
 import com.drdisagree.teledrive.resources.files_import_uploading_duplicates
 import com.drdisagree.teledrive.resources.files_import_uploading_failed
 import com.drdisagree.teledrive.resources.files_import_uploading_restored
+import com.drdisagree.teledrive.resources.files_kept_offline_copies
 import com.drdisagree.teledrive.resources.files_moving_to_trash
 import com.drdisagree.teledrive.resources.files_queued_for_download
 import com.drdisagree.teledrive.resources.files_queued_for_upload
 import com.drdisagree.teledrive.resources.files_queued_partial
-import com.drdisagree.teledrive.resources.files_kept_offline_copies
 import com.drdisagree.teledrive.resources.files_removed_local_copies
 import com.drdisagree.teledrive.resources.files_root_name
 import com.drdisagree.teledrive.resources.files_share_needs_local
@@ -66,9 +66,11 @@ import com.drdisagree.teledrive.resources.message_moved_count
 import com.drdisagree.teledrive.resources.message_moved_to_trash_count
 import com.drdisagree.teledrive.resources.message_nothing_to_download
 import com.drdisagree.teledrive.resources.note_not_editable
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
@@ -92,7 +94,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class FilesViewModel(
@@ -333,6 +334,7 @@ class FilesViewModel(
     }
 
     fun selectRange(fileIds: List<String>, folderIds: List<String>) {
+        rangeJob?.cancel()
         _allSelected.update { false }
         _clickSelection.update { false }
         selection.update { fileIds.toSet() }
@@ -345,6 +347,7 @@ class FilesViewModel(
 
     fun extendRangeSelection(fileIds: List<String>, folderIds: List<String>) {
         val base = rangeBase ?: return
+        rangeJob?.cancel()
         _allSelected.update { false }
         _clickSelection.update { false }
         selection.update { base.first + fileIds }
@@ -353,6 +356,28 @@ class FilesViewModel(
 
     fun endRangeSelection() {
         rangeBase = null
+    }
+
+    private var rangeJob: Job? = null
+
+    fun selectPositions(positions: IntRange, folders: List<DriveFolder>, extend: Boolean) {
+        val base = if (extend) rangeBase ?: return else null
+        val folderIds = positions.filter { it in folders.indices }.map { folders[it].id }
+        val from = (positions.first - folders.size).coerceAtLeast(0)
+        val to = positions.last - folders.size + 1
+        rangeJob?.cancel()
+        rangeJob = viewModelScope.launch {
+            val all = fileRepository.fileIds(querySpec.first())
+            val fileIds = if (to <= from) {
+                emptyList()
+            } else {
+                all.subList(from.coerceAtMost(all.size), to.coerceAtMost(all.size))
+            }
+            _allSelected.update { false }
+            _clickSelection.update { false }
+            selection.update { base?.first.orEmpty() + fileIds }
+            folderSelection.update { base?.second.orEmpty() + folderIds }
+        }
     }
 
     fun zoomIn() = applyZoom(GridZoomLevel::zoomedIn)

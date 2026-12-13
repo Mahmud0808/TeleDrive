@@ -113,6 +113,22 @@ internal fun FilesContent(
             }
         }
     }
+
+    fun loadedIdsIn(range: IntRange): Pair<List<String>, List<String>>? {
+        val folderIds = mutableListOf<String>()
+        val fileIds = mutableListOf<String>()
+        for (position in range) {
+            if (position < state.folders.size) {
+                folderIds += state.folders[position].id
+            } else {
+                val fileIndex = position - state.folders.size
+                if (fileIndex >= files.itemCount) continue
+                fileIds += files.peek(fileIndex)?.id ?: return null
+            }
+        }
+        return fileIds to folderIds
+    }
+
     val locator = remember { LazyIndexLocator() }
     val clickSelection by viewModel.clickSelection.collectAsStateWithLifecycle()
     val pointerItems = rememberPointerItems(
@@ -124,16 +140,8 @@ internal fun FilesContent(
         selectOnly = selectOnlyAt,
         toggle = toggleAt,
         selectRange = { range ->
-            val folderIds = mutableListOf<String>()
-            val fileIds = mutableListOf<String>()
-            for (position in range) {
-                if (position < state.folders.size) {
-                    folderIds += state.folders[position].id
-                } else {
-                    files.peek(position - state.folders.size)?.let { fileIds += it.id }
-                }
-            }
-            viewModel.selectRange(fileIds, folderIds)
+            loadedIdsIn(range)?.let { (fileIds, folderIds) -> viewModel.selectRange(fileIds, folderIds) }
+                ?: viewModel.selectPositions(range, state.folders, extend = false)
         },
         open = openAt,
         isSelectable = { it < state.folders.size + files.itemCount },
@@ -168,19 +176,8 @@ internal fun FilesContent(
         gridState = gridState,
         onStart = viewModel::startRangeSelection,
         onRange = { range ->
-            val folderIds = mutableListOf<String>()
-            val fileIds = mutableListOf<String>()
-            for (index in range) {
-                if (index < state.folders.size) {
-                    folderIds += state.folders[index].id
-                } else {
-                    val fileIndex = index - state.folders.size
-                    if (fileIndex < files.itemCount) {
-                        files.peek(fileIndex)?.let { fileIds += it.id }
-                    }
-                }
-            }
-            viewModel.extendRangeSelection(fileIds, folderIds)
+            loadedIdsIn(range)?.let { (fileIds, folderIds) -> viewModel.extendRangeSelection(fileIds, folderIds) }
+                ?: viewModel.selectPositions(range, state.folders, extend = true)
         },
         onEnd = viewModel::endRangeSelection
     )
