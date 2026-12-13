@@ -40,7 +40,7 @@ interface FileDao {
         """WITH RECURSIVE $HIDDEN_TREE, $ARCHIVED_TREE
            SELECT category, COUNT(*) AS fileCount, SUM(sizeBytes) AS totalBytes
              FROM files
-            WHERE chatId IS :chatId AND trashedAt IS NULL
+            WHERE chatId IS :chatId AND trashedAt IS NULL AND messageId IS NOT NULL
               AND isHidden = 0 AND isArchived = 0
               AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM hidden_folders))
               AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM archived_folders))

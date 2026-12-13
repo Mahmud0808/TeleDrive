@@ -69,7 +69,7 @@ class FolderPathTest {
     }
 
     @Test
-    fun `storage skips files inside hidden and archived folders`() = runBlocking {
+    fun `storage counts only uploaded files outside hidden and archived folders`() = runBlocking {
         folders.upsert(FolderEntity("h", TEST_CHAT, null, "H", isHidden = true, createdAt = 1, modifiedAt = 1))
         folders.upsert(FolderEntity("hc", TEST_CHAT, "h", "HC", createdAt = 1, modifiedAt = 1))
         folders.upsert(FolderEntity("a", TEST_CHAT, null, "A", isArchived = true, createdAt = 1, modifiedAt = 1))
@@ -77,6 +77,7 @@ class FolderPathTest {
         files.upsert(file("hidden", "hc"))
         files.upsert(file("archived", "a"))
         files.upsert(file("visible", "v"))
+        files.upsert(file("queued", "v").copy(messageId = null))
         val usage = files.observeUsageByCategory(TEST_CHAT).first()
         assertEquals(1, usage.sumOf { it.fileCount })
     }
@@ -91,7 +92,7 @@ class FolderPathTest {
         localPath = null,
         contentHash = null,
         chatId = TEST_CHAT,
-        messageId = null,
+        messageId = 1,
         remoteFileId = null,
         remoteUniqueId = null,
         backupState = BackupState.NONE,
