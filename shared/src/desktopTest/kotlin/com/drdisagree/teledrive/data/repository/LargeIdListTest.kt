@@ -27,10 +27,11 @@ class LargeIdListTest {
     @Test
     fun `sync drops more files deleted elsewhere than one statement can bind`() = runBlocking {
         insertAll()
+        harness.telegram.documents = listOf(document(1_000_000, harness.caption(manifest("kept", "a.jpg"))))
 
         harness.newSync().fullResync()
 
-        assertEquals(0, database.fileDao().fileCount(TEST_CHAT))
+        assertEquals(1, database.fileDao().fileCount(TEST_CHAT))
     }
 
     @Test

@@ -133,6 +133,20 @@ class RemoteChangesSyncTest {
     }
 
     @Test
+    fun `a scan that returns no messages keeps uploaded files linked`() = runBlocking {
+        telegram.documents = listOf(document(20, harness.caption(manifest("f1", "a.jpg"))))
+        val sync = harness.newSync()
+        sync.fullResync()
+        database.fileDao().upsert(localFile("kept", messageId = 25))
+
+        telegram.documents = emptyList()
+        sync.fullResync()
+
+        assertEquals(25L, database.fileDao().byId("kept")!!.messageId)
+        assertNotNull(database.fileDao().byId("f1"))
+    }
+
+    @Test
     fun `a folder flag changed on another device is applied and local offline access survives`() =
         runBlocking {
             database.folderDao().upsert(

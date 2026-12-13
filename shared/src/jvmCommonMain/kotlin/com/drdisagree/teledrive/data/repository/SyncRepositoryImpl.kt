@@ -174,6 +174,7 @@ class SyncRepositoryImpl(
         val snapshots = mutableListOf<RemoteDocument>()
         var fromMessageId = 0L
         var pages = 0
+        var reachedEnd = false
 
         while (pages++ < MAX_PAGES) {
             val page = try {
@@ -186,7 +187,10 @@ class SyncRepositoryImpl(
                 throw e
             }
             SafeLog.d(TAG, "Sync page ${page.documents.size} documents")
-            if (page.documents.isEmpty() && page.nextFromMessageId == 0L) break
+            if (page.documents.isEmpty() && page.nextFromMessageId == 0L) {
+                reachedEnd = true
+                break
+            }
 
             var reachedKnown = false
             val known = existingForPage(page.documents)
@@ -225,16 +229,20 @@ class SyncRepositoryImpl(
                     partial = true
                 )
             }
-            if (page.nextFromMessageId == 0L) break
+            if (page.nextFromMessageId == 0L) {
+                reachedEnd = true
+                break
+            }
             fromMessageId = page.nextFromMessageId
         }
 
         if (captionRepairsQueued.size > repairsBefore) publishScheduler.kick()
+        val complete = reachedEnd && seenMessageIds.isNotEmpty()
         val result = finishSync(
             chatId, seenMessageIds, mappedBeforeScan, inserted, updated, locked,
-            partial = incremental
+            partial = incremental || !complete
         )
-        if (!incremental) {
+        if (!incremental && complete) {
             runCatching { indexSnapshot.refresh(chatId, channelDocuments, snapshots) }
                 .onFailure { SafeLog.w(TAG, "Index snapshot refresh failed", it) }
         }
