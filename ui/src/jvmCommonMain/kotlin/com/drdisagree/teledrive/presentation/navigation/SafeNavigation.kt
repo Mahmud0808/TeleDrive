@@ -9,8 +9,12 @@ import androidx.navigation.NavOptionsBuilder
  * destination twice.
  */
 internal val NavHostController.isReadyForNavigation: Boolean
-    get() = currentBackStackEntry?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED)
-        ?: false
+    get() {
+        val entry = currentBackStackEntry ?: return false
+        val state = entry.lifecycle.currentState
+        if (state.isAtLeast(Lifecycle.State.RESUMED)) return true
+        return state.isAtLeast(Lifecycle.State.STARTED) && visibleEntries.value.singleOrNull() == entry
+    }
 
 fun NavHostController.navigateOnce(route: Route) {
     if (isReadyForNavigation) navigate(route)
