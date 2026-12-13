@@ -3,6 +3,8 @@ package com.drdisagree.teledrive.core.files
 import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
+import android.provider.DocumentsContract
+import android.provider.MediaStore
 import android.provider.OpenableColumns
 import androidx.core.net.toUri
 import com.drdisagree.teledrive.core.common.SafeLog
@@ -39,11 +41,11 @@ class AndroidFileImporter(
             SafeLog.w(TAG, "Import failed: the provider returned no metadata")
             return null
         }
-        val displayName = FileNameUtils.sanitize(metadata.first)
+        val displayName = FileNameUtils.sanitize(metadata.name)
         val targetDir = File(context.filesDir, IMPORT_DIR).apply { mkdirs() }
 
         val staged = File(targetDir, displayName)
-        if (staged.isFile && staged.length() == metadata.second && metadata.second > 0) {
+        if (staged.isFile && staged.length() == metadata.size && metadata.size > 0) {
             return ImportedFile(staged.absolutePath, displayName, staged.length())
         }
 
@@ -58,6 +60,7 @@ class AndroidFileImporter(
                 SafeLog.w(TAG, "Import failed: the provider refused to open the document")
                 return null
             }
+            metadata.modifiedAt?.let(target::setLastModified)
             ImportedFile(target.absolutePath, displayName, target.length())
         }.getOrElse {
             SafeLog.w(TAG, "Import failed", it)
@@ -91,18 +94,28 @@ class AndroidFileImporter(
         return file.takeIf { it.isFile && it.canRead() && it.length() > 0 }
     }
 
-    private fun queryMetadata(uri: Uri): Pair<String, Long>? =
+    private fun queryMetadata(uri: Uri): ProviderMetadata? =
         context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
             if (!cursor.moveToFirst()) return@use null
+            fun long(column: String): Long? = cursor.getColumnIndex(column)
+                .takeIf { it >= 0 && !cursor.isNull(it) }
+                ?.let(cursor::getLong)
+                ?.takeIf { it > 0 }
             val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-            val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
             val name = if (nameIndex >= 0) cursor.getString(nameIndex) else null
-            val size = if (sizeIndex >= 0) cursor.getLong(sizeIndex) else 0L
-            (name ?: uri.lastPathSegment ?: "file") to size
+            ProviderMetadata(
+                name = name ?: uri.lastPathSegment ?: "file",
+                size = long(OpenableColumns.SIZE) ?: 0L,
+                modifiedAt = long(MediaStore.Images.ImageColumns.DATE_TAKEN)
+                    ?: long(PICKER_DATE_TAKEN)
+                    ?: long(DocumentsContract.Document.COLUMN_LAST_MODIFIED)
+                    ?: long(MediaStore.MediaColumns.DATE_MODIFIED)?.times(1000)
+            )
         }
 
     companion object {
         private const val TAG = "FileImporter"
         private const val IMPORT_DIR = "imports"
+        private const val PICKER_DATE_TAKEN = "date_taken_ms"
     }
 }
