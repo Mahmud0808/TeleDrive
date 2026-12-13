@@ -68,6 +68,20 @@ class BackupScanTest {
     }
 
     @Test
+    fun `canceling a backup removes the empty folders it created`() = runBlocking {
+        File(media, "Images").mkdirs()
+        File(media, "Images/a.jpg").writeText("a")
+        val repository = backups(exclude = null)
+        val sessionId = (repository.startBackup(BackupTrigger.MANUAL) as AppResult.Success).value!!
+        assertTrue(database.folderDao().allFolders(TEST_CHAT).isNotEmpty())
+
+        repository.cancelBackup(sessionId)
+
+        assertTrue(database.folderDao().allFolders(TEST_CHAT).isEmpty())
+        assertTrue(database.folderDao().pendingPublishCount() > 0)
+    }
+
+    @Test
     fun `a scan backs up the folders of drives that are not selected`() = runBlocking {
         val photos = File(root, "DCIM/Camera").apply { mkdirs() }
         val photo = File(photos, "p.jpg").apply { writeText("p") }
@@ -281,7 +295,13 @@ class BackupScanTest {
             override val main = Dispatchers.Unconfined
             override val io = Dispatchers.IO
             override val default = Dispatchers.Default
-        }
+        },
+        emptyBackupFolders = EmptyBackupFolders(
+            database.folderDao(),
+            database.fileDao(),
+            database.folderTombstoneDao(),
+            harness.scheduler
+        )
     )
 
     private fun channel(chatId: Long, folder: File, replacing: Boolean) = DriveChannel(

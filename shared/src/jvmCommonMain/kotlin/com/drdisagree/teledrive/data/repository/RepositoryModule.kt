@@ -29,6 +29,7 @@ val repositoryModule = module {
     singleOf(::FolderOwnershipRepair)
     singleOf(::FileManifestPublisher)
     singleOf(::FolderPathResolver)
+    singleOf(::EmptyBackupFolders)
     singleOf(::MergedFolders)
     singleOf(::FolderMerger)
     singleOf(::IndexSnapshot)

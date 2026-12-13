@@ -60,7 +60,8 @@ class BackupRepositoryImpl(
     private val trashRepository: TrashRepository,
     private val channelRepository: ChannelRepository,
     private val storagePaths: AppStoragePaths,
-    private val dispatchers: DispatcherProvider
+    private val dispatchers: DispatcherProvider,
+    private val emptyBackupFolders: EmptyBackupFolders
 ) : BackupRepository {
 
     private val scanLock = Mutex()
@@ -374,7 +375,7 @@ class BackupRepositoryImpl(
                 cancelTransfer(transfer)
             }
         }
-        fileDao.deleteCancelledBackupEntries()
+        dropCancelledEntries(backupDao.sessionById(sessionId)?.startedAt)
         backupDao.setSessionStatus(
             sessionId,
             BackupSessionStatus.CANCELLED,
@@ -399,9 +400,15 @@ class BackupRepositoryImpl(
             }
         }
         if (dropped > 0) {
-            fileDao.deleteCancelledBackupEntries()
+            dropCancelledEntries(session.startedAt)
             backupSessionTracker.refresh(session.id)
         }
+    }
+
+    private suspend fun dropCancelledEntries(sessionStartedAt: Long?) {
+        val folderIds = fileDao.cancelledBackupFolderIds()
+        fileDao.deleteCancelledBackupEntries()
+        if (sessionStartedAt != null) emptyBackupFolders.remove(folderIds, createdSince = sessionStartedAt)
     }
 
     private suspend fun cancelTransfer(transfer: TransferEntity) {

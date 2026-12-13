@@ -328,6 +328,22 @@ interface FileDao {
     suspend fun clearStaleFailedStates(): Int
 
     @Query(
+        """SELECT DISTINCT folderId FROM files
+           WHERE folderId IS NOT NULL AND messageId IS NULL AND trashedAt IS NULL
+             AND id IN (
+                 SELECT fileId FROM transfers
+                  WHERE fileId IS NOT NULL
+                    AND backupSessionId IS NOT NULL
+                    AND state = 'CANCELLED'
+             )
+             AND id NOT IN (
+                 SELECT fileId FROM transfers
+                  WHERE fileId IS NOT NULL AND state != 'CANCELLED'
+             )"""
+    )
+    suspend fun cancelledBackupFolderIds(): List<String>
+
+    @Query(
         """DELETE FROM files
            WHERE messageId IS NULL AND trashedAt IS NULL
              AND id IN (
