@@ -33,7 +33,11 @@ fun SettingsSliderRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 6.dp),
+            .padding(
+                start = SettingsRowHorizontalPadding,
+                end = SettingsRowHorizontalPadding,
+                top = SettingsRowVerticalPadding
+            ),
         verticalAlignment = Alignment.CenterVertically
     ) {
         RowIcon(icon)

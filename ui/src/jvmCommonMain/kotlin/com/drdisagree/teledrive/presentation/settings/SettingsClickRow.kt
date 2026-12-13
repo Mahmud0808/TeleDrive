@@ -35,7 +35,7 @@ fun SettingsClickRow(
                 onClick?.invoke()
             }
             .alpha(if (enabled) 1f else 0.38f)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = SettingsRowHorizontalPadding, vertical = SettingsRowVerticalPadding),
         verticalAlignment = Alignment.CenterVertically
     ) {
         RowIcon(icon, titleColor)

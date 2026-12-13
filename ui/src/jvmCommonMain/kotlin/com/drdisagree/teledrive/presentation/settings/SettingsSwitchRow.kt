@@ -35,7 +35,7 @@ fun SettingsSwitchRow(
                 role = Role.Switch,
                 onValueChange = onChange
             )
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = SettingsRowHorizontalPadding, vertical = SettingsRowVerticalPadding),
         verticalAlignment = Alignment.CenterVertically
     ) {
         RowIcon(icon)
