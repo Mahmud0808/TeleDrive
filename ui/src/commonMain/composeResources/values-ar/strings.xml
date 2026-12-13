@@ -812,6 +812,8 @@
     <string name="settings_keep_folder_structure_summary">يعيد إنشاء مجلدات TeleDrive عند التنزيل. عند إيقافه، تُحفظ الملفات مباشرةً في مجلد TeleDrive.</string>
     <string name="settings_delete_after_upload">حذف النسخة المحلية بعد النسخ الاحتياطي</string>
     <string name="settings_delete_after_upload_summary">يزيل الملف من هذا الجهاز بعد حفظه في القناة وتطابق التجزئة. لا تُزال الملفات المتاحة بلا إنترنت أبدًا.</string>
+    <string name="settings_delete_after_upload_confirm">حذف النسخ المحلية بعد النسخ الاحتياطي؟</string>
+    <string name="settings_delete_after_upload_turn_on">تشغيل</string>
     <string name="settings_gallery_previews_regenerated_browse">ستُعاد إنشاء معاينات المعرض أثناء التصفح. لن تتأثر ملفاتك.</string>
     <string name="settings_local_copies_files_already">ستُحذف من هذا الجهاز النسخ المحلية للملفات المنسوخة احتياطيًا إلى Telegram. تبقى في قناة Telegram ويمكن تنزيلها مجددًا.</string>
 

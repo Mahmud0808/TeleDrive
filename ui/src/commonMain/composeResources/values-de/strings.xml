@@ -740,6 +740,8 @@
     <string name="settings_keep_folder_structure_summary">Erstellt beim Herunterladen Ihre TeleDrive-Ordner neu. Wenn aus, werden Dateien direkt im TeleDrive-Ordner gespeichert.</string>
     <string name="settings_delete_after_upload">Lokale Kopie nach der Sicherung löschen</string>
     <string name="settings_delete_after_upload_summary">Entfernt die Datei von diesem Gerät, sobald sie im Kanal gespeichert ist und ihr Hash noch übereinstimmt. Offline verfügbare Dateien werden nie entfernt.</string>
+    <string name="settings_delete_after_upload_confirm">Lokale Kopien nach der Sicherung löschen?</string>
+    <string name="settings_delete_after_upload_turn_on">Einschalten</string>
     <string name="settings_gallery_previews_regenerated_browse">Galerievorschauen werden beim Durchsuchen neu erstellt. Ihre Dateien sind nicht betroffen.</string>
     <string name="settings_local_copies_files_already">Lokale Kopien von bereits in Telegram gesicherten Dateien werden von diesem Gerät gelöscht. Sie bleiben in Ihrem Telegram-Kanal und können erneut heruntergeladen werden.</string>
 

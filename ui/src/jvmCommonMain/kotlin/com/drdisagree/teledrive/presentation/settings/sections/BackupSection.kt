@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.DataUsage
+import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.PowerSettingsNew
 import androidx.compose.material.icons.filled.Schedule
@@ -56,6 +57,10 @@ import com.drdisagree.teledrive.resources.settings_back_new_media_instantly
 import com.drdisagree.teledrive.resources.settings_backup_folders_title
 import com.drdisagree.teledrive.resources.settings_backup_interval
 import com.drdisagree.teledrive.resources.settings_choose_folder_device
+import com.drdisagree.teledrive.resources.settings_delete_after_upload
+import com.drdisagree.teledrive.resources.settings_delete_after_upload_confirm
+import com.drdisagree.teledrive.resources.settings_delete_after_upload_summary
+import com.drdisagree.teledrive.resources.settings_delete_after_upload_turn_on
 import com.drdisagree.teledrive.resources.settings_exclusions
 import com.drdisagree.teledrive.resources.settings_files_folders_skipped_backup
 import com.drdisagree.teledrive.resources.settings_folder_unreadable
@@ -103,6 +108,7 @@ internal fun BackupSection(
     }
     var showIntervalDialog by remember { mutableStateOf(false) }
     var showSizeLimitDialog by remember { mutableStateOf(false) }
+    var confirmDeleteAfterUpload by remember { mutableStateOf(false) }
 
     if (showIntervalDialog) {
         ChoiceDialog(
@@ -126,6 +132,20 @@ internal fun BackupSection(
                 viewModel.update { it.copy(backupMaxFileSizeMb = limit) }
             },
             onDismiss = { showSizeLimitDialog = false }
+        )
+    }
+
+    if (confirmDeleteAfterUpload) {
+        ConfirmDialog(
+            title = stringResource(Res.string.settings_delete_after_upload_confirm),
+            message = stringResource(Res.string.settings_delete_after_upload_summary),
+            confirmLabel = stringResource(Res.string.settings_delete_after_upload_turn_on),
+            onConfirm = {
+                confirmDeleteAfterUpload = false
+                viewModel.update { it.copy(deleteAfterUpload = true) }
+            },
+            onDismiss = { confirmDeleteAfterUpload = false },
+            destructive = true
         )
     }
 
@@ -257,6 +277,21 @@ internal fun BackupSection(
                 title = stringResource(Res.string.settings_skip_files_larger_than),
                 subtitle = sizeLimitLabel(prefs.backupMaxFileSizeMb),
                 onClick = { showSizeLimitDialog = true }
+            )
+        }
+        add {
+            SettingsSwitchRow(
+                icon = Icons.Filled.DeleteSweep,
+                title = stringResource(Res.string.settings_delete_after_upload),
+                subtitle = stringResource(Res.string.settings_delete_after_upload_summary),
+                checked = prefs.deleteAfterUpload,
+                onChange = { value ->
+                    if (value) {
+                        confirmDeleteAfterUpload = true
+                    } else {
+                        viewModel.update { it.copy(deleteAfterUpload = false) }
+                    }
+                }
             )
         }
         add {

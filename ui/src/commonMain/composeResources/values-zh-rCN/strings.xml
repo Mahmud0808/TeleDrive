@@ -722,6 +722,8 @@
     <string name="settings_keep_folder_structure_summary">下载时重建 TeleDrive 中的文件夹。关闭后，文件直接保存到 TeleDrive 文件夹。</string>
     <string name="settings_delete_after_upload">备份后删除本地副本</string>
     <string name="settings_delete_after_upload_summary">文件存入频道且哈希仍匹配后，将从本设备移除。离线可用的文件不会被移除。</string>
+    <string name="settings_delete_after_upload_confirm">备份后删除本地副本？</string>
+    <string name="settings_delete_after_upload_turn_on">开启</string>
     <string name="settings_gallery_previews_regenerated_browse">浏览时会重新生成图库预览，你的文件不受影响。</string>
     <string name="settings_local_copies_files_already">已备份到 Telegram 的文件的本地副本将从本设备删除。它们仍保留在你的 Telegram 频道中，可以重新下载。</string>
 

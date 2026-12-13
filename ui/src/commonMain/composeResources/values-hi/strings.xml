@@ -740,6 +740,8 @@
     <string name="settings_keep_folder_structure_summary">डाउनलोड करते समय आपके TeleDrive फ़ोल्डर दोबारा बनाता है। बंद होने पर फ़ाइलें सीधे TeleDrive फ़ोल्डर में सेव होती हैं।</string>
     <string name="settings_delete_after_upload">बैकअप के बाद लोकल कॉपी डिलीट करें</string>
     <string name="settings_delete_after_upload_summary">फ़ाइल चैनल में सेव होने और उसका हैश मैच होने के बाद उसे इस डिवाइस से हटा देता है। ऑफ़लाइन उपलब्ध फ़ाइलें कभी नहीं हटाई जातीं।</string>
+    <string name="settings_delete_after_upload_confirm">बैकअप के बाद स्थानीय कॉपी हटाएँ?</string>
+    <string name="settings_delete_after_upload_turn_on">चालू करें</string>
     <string name="settings_gallery_previews_regenerated_browse">ब्राउज़ करते समय गैलरी प्रीव्यू दोबारा बनेंगे। आपकी फ़ाइलों पर कोई असर नहीं होगा।</string>
     <string name="settings_local_copies_files_already">Telegram में बैकअप हो चुकी फ़ाइलों की लोकल कॉपी इस डिवाइस से डिलीट हो जाएंगी। वे आपके Telegram चैनल में रहेंगी और फिर से डाउनलोड की जा सकती हैं।</string>
 

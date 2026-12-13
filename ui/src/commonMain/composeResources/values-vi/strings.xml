@@ -722,6 +722,8 @@
     <string name="settings_keep_folder_structure_summary">Tạo lại các thư mục TeleDrive khi tải xuống. Khi tắt, tệp được lưu trực tiếp vào thư mục TeleDrive.</string>
     <string name="settings_delete_after_upload">Xóa khỏi thiết bị sau khi sao lưu</string>
     <string name="settings_delete_after_upload_summary">Xóa tệp khỏi thiết bị này khi tệp đã được lưu trong kênh và mã hash vẫn khớp. Tệp dùng khi không có mạng không bao giờ bị xóa.</string>
+    <string name="settings_delete_after_upload_confirm">Xóa bản sao cục bộ sau khi sao lưu?</string>
+    <string name="settings_delete_after_upload_turn_on">Bật</string>
     <string name="settings_gallery_previews_regenerated_browse">Bản xem trước trong thư viện sẽ được tạo lại khi bạn duyệt. Tệp của bạn không bị ảnh hưởng.</string>
     <string name="settings_local_copies_files_already">Các tệp đã sao lưu lên Telegram sẽ bị xóa khỏi thiết bị này. Chúng vẫn ở trong kênh Telegram và có thể tải xuống lại.</string>
 

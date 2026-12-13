@@ -740,6 +740,8 @@
     <string name="settings_keep_folder_structure_summary">هنگام بارگیری، پوشه‌های TeleDrive شما را دوباره می‌سازد. اگر خاموش باشد، فایل‌ها مستقیماً در پوشه TeleDrive ذخیره می‌شوند.</string>
     <string name="settings_delete_after_upload">حذف نسخه محلی پس از پشتیبان‌گیری</string>
     <string name="settings_delete_after_upload_summary">وقتی فایل در کانال ذخیره شد و هش آن هنوز مطابقت داشت، آن را از این دستگاه حذف می‌کند. فایل‌های آفلاین هرگز حذف نمی‌شوند.</string>
+    <string name="settings_delete_after_upload_confirm">نسخه‌های محلی پس از پشتیبان‌گیری حذف شوند؟</string>
+    <string name="settings_delete_after_upload_turn_on">روشن کردن</string>
     <string name="settings_gallery_previews_regenerated_browse">پیش‌نمایش‌های گالری هنگام مرور دوباره ساخته می‌شوند. فایل‌های شما تغییری نمی‌کنند.</string>
     <string name="settings_local_copies_files_already">نسخه‌های محلی فایل‌هایی که در Telegram پشتیبان‌گیری شده‌اند از این دستگاه حذف می‌شوند. آن‌ها در کانال Telegram شما می‌مانند و می‌توان دوباره بارگیری‌شان کرد.</string>
 

@@ -740,6 +740,8 @@
     <string name="settings_keep_folder_structure_summary">Ricrea le cartelle di TeleDrive durante il download. Se disattivato, i file vengono salvati direttamente nella cartella TeleDrive.</string>
     <string name="settings_delete_after_upload">Elimina copia locale dopo il backup</string>
     <string name="settings_delete_after_upload_summary">Rimuove il file dal dispositivo una volta archiviato nel canale, a condizione che l'hash corrisponda ancora. I file disponibili offline non vengono mai rimossi.</string>
+    <string name="settings_delete_after_upload_confirm">Eliminare le copie locali dopo il backup?</string>
+    <string name="settings_delete_after_upload_turn_on">Attiva</string>
     <string name="settings_gallery_previews_regenerated_browse">Le anteprime nella galleria verranno rigenerate durante la navigazione. I tuoi file non verranno toccati.</string>
     <string name="settings_local_copies_files_already">Le copie locali dei file già salvati su Telegram verranno eliminate dal dispositivo. Rimarranno nel tuo canale Telegram e potranno essere scaricate nuovamente.</string>
 

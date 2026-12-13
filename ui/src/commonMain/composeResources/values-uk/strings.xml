@@ -776,6 +776,8 @@
     <string name="settings_keep_folder_structure_summary">Відтворює папки TeleDrive під час завантаження. Якщо вимкнено, файли зберігаються просто в папці TeleDrive.</string>
     <string name="settings_delete_after_upload">Видаляти локальну копію після копіювання</string>
     <string name="settings_delete_after_upload_summary">Видаляє файл із цього пристрою, щойно він збережений у каналі і його хеш збігається. Файли, доступні офлайн, ніколи не видаляються.</string>
+    <string name="settings_delete_after_upload_confirm">Видаляти локальні копії після резервного копіювання?</string>
+    <string name="settings_delete_after_upload_turn_on">Увімкнути</string>
     <string name="settings_gallery_previews_regenerated_browse">Попередні перегляди в галереї створяться знову під час перегляду. Ваші файли це не зачепить.</string>
     <string name="settings_local_copies_files_already">Локальні копії файлів, які вже збережено в Telegram, буде видалено з цього пристрою. Вони залишаться у вашому каналі Telegram, і їх можна буде завантажити знову.</string>
 

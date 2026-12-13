@@ -740,6 +740,8 @@
     <string name="settings_keep_folder_structure_summary">İndirirken TeleDrive klasörlerinizi yeniden oluşturur. Kapalıyken dosyalar doğrudan TeleDrive klasörüne kaydedilir.</string>
     <string name="settings_delete_after_upload">Yedeklemeden sonra yerel kopyayı sil</string>
     <string name="settings_delete_after_upload_summary">Dosya kanalda saklandıktan ve hash değeri hâlâ eşleştikten sonra onu bu cihazdan kaldırır. Çevrimdışı kullanılabilir dosyalar asla kaldırılmaz.</string>
+    <string name="settings_delete_after_upload_confirm">Yedeklemeden sonra yerel kopyalar silinsin mi?</string>
+    <string name="settings_delete_after_upload_turn_on">Aç</string>
     <string name="settings_gallery_previews_regenerated_browse">Galeri önizlemeleri siz göz attıkça yeniden oluşturulur. Dosyalarınız etkilenmez.</string>
     <string name="settings_local_copies_files_already">Telegram'a zaten yedeklenmiş dosyaların yerel kopyaları bu cihazdan silinecek. Telegram kanalınızda kalırlar ve yeniden indirilebilirler.</string>
 

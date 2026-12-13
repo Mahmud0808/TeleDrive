@@ -740,6 +740,8 @@
     <string name="settings_keep_folder_structure_summary">Recreates your TeleDrive folders when downloading. When off, files are saved directly in the TeleDrive folder.</string>
     <string name="settings_delete_after_upload">Delete local copy after backup</string>
     <string name="settings_delete_after_upload_summary">Removes the file from this device once it is stored in the channel and its hash still matches. Files available offline are never removed.</string>
+    <string name="settings_delete_after_upload_confirm">Delete local copies after backup?</string>
+    <string name="settings_delete_after_upload_turn_on">Turn on</string>
     <string name="settings_gallery_previews_regenerated_browse">Gallery previews will be regenerated as you browse. Your files are not affected.</string>
     <string name="settings_local_copies_files_already">Local copies of files already backed up to Telegram will be deleted from this device. They stay in your Telegram channel and can be downloaded again.</string>
 

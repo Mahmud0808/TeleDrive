@@ -5,7 +5,6 @@ import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.AutoDelete
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.ClearAll
-import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.HideImage
 import androidx.compose.material.icons.filled.RestartAlt
@@ -37,8 +36,6 @@ import com.drdisagree.teledrive.resources.settings_cache_limit
 import com.drdisagree.teledrive.resources.settings_clear_cache_action
 import com.drdisagree.teledrive.resources.settings_clear_thumbnails_action
 import com.drdisagree.teledrive.resources.settings_clear_thumbnails_title
-import com.drdisagree.teledrive.resources.settings_delete_after_upload
-import com.drdisagree.teledrive.resources.settings_delete_after_upload_summary
 import com.drdisagree.teledrive.resources.settings_download_location
 import com.drdisagree.teledrive.resources.settings_download_location_default
 import com.drdisagree.teledrive.resources.settings_download_location_reset
@@ -143,17 +140,6 @@ internal fun StorageSection(
                 checked = prefs.keepFolderStructure,
                 onChange = { value ->
                     viewModel.update { it.copy(keepFolderStructure = value) }
-                }
-            )
-        }
-        add {
-            SettingsSwitchRow(
-                icon = Icons.Filled.DeleteSweep,
-                title = stringResource(Res.string.settings_delete_after_upload),
-                subtitle = stringResource(Res.string.settings_delete_after_upload_summary),
-                checked = prefs.deleteAfterUpload,
-                onChange = { value ->
-                    viewModel.update { it.copy(deleteAfterUpload = value) }
                 }
             )
         }

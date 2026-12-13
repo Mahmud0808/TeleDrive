@@ -758,6 +758,8 @@
     <string name="settings_keep_folder_structure_summary">Recrée vos dossiers TeleDrive lors du téléchargement. Si désactivé, les fichiers sont enregistrés directement dans le dossier TeleDrive.</string>
     <string name="settings_delete_after_upload">Supprimer la copie locale après la sauvegarde</string>
     <string name="settings_delete_after_upload_summary">Supprime le fichier de cet appareil une fois qu'il est stocké dans le canal et que son hash correspond toujours. Les fichiers disponibles hors connexion ne sont jamais supprimés.</string>
+    <string name="settings_delete_after_upload_confirm">Supprimer les copies locales après la sauvegarde ?</string>
+    <string name="settings_delete_after_upload_turn_on">Activer</string>
     <string name="settings_gallery_previews_regenerated_browse">Les aperçus de la galerie seront régénérés pendant la navigation. Vos fichiers ne sont pas affectés.</string>
     <string name="settings_local_copies_files_already">Les copies locales des fichiers déjà sauvegardés dans Telegram seront supprimées de cet appareil. Ils restent dans votre canal Telegram et peuvent être téléchargés à nouveau.</string>
 
