@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -237,22 +238,27 @@ fun HomeScreen(
         }
     ) { padding ->
         if (state.loading) {
-            HomeSkeleton(
-                sections = sections,
-                showBackupCard = capabilities.supportsAutoBackup,
-                contentPadding = padding.add(
-                    horizontal = 16.dp,
-                    top = 8.dp,
-                    bottom = 24.dp + LocalBottomBarInset.current
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                HomeSkeleton(
+                    sections = sections,
+                    showBackupCard = capabilities.supportsAutoBackup,
+                    contentPadding = padding.add(
+                        horizontal = 16.dp,
+                        top = 8.dp,
+                        bottom = 24.dp + LocalBottomBarInset.current
+                    ),
+                    modifier = Modifier.widthIn(max = MAX_CONTENT_WIDTH)
                 )
-            )
+            }
             return@GlassScaffold
         }
-        Box {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             val homeListState = rememberLazyListState()
             LazyColumn(
                 state = homeListState,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .widthIn(max = MAX_CONTENT_WIDTH)
+                    .fillMaxSize(),
                 contentPadding = padding.add(
                     horizontal = 16.dp,
                     top = 8.dp,
@@ -449,3 +455,4 @@ fun HomeScreen(
 }
 
 private val AVATAR_SIZE = 32.dp
+private val MAX_CONTENT_WIDTH = 840.dp
