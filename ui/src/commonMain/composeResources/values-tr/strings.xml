@@ -273,7 +273,10 @@
     <string name="onboarding_toggle_wifi_only">Yalnızca Wi-Fi</string>
 
     <!-- Home -->
-    <string name="home_active_transfers">%1$d etkin aktarım</string>
+    <plurals name="home_active_transfers">
+        <item quantity="one">%1$d etkin aktarım</item>
+        <item quantity="other">%1$d etkin aktarım</item>
+    </plurals>
     <string name="home_backing_up">Yedekleniyor…</string>
     <string name="home_backup_waiting_charger">Şarj cihazı bekleniyor</string>
     <string name="home_backup_waiting_wifi">Wi-Fi bekleniyor</string>
@@ -303,7 +306,10 @@
     <string name="home_section_favorites">Favoriler</string>
     <string name="home_section_recent">Son eklenenler</string>
     <string name="home_section_storage">Depolama</string>
-    <string name="home_session_progress">%1$d / %2$d dosya</string>
+    <plurals name="home_session_progress">
+        <item quantity="one">%1$d / %2$d dosya</item>
+        <item quantity="other">%1$d / %2$d dosya</item>
+    </plurals>
     <string name="home_status_connected">Bağlandı</string>
     <string name="home_status_connecting">Bağlanıyor…</string>
     <string name="home_status_offline">Çevrimdışı</string>

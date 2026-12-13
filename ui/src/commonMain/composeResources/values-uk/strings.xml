@@ -305,7 +305,12 @@
     <string name="onboarding_toggle_wifi_only">Лише через Wi-Fi</string>
 
     <!-- Home -->
-    <string name="home_active_transfers">Активних передавань: %1$d</string>
+    <plurals name="home_active_transfers">
+        <item quantity="one">Активних передавань: %1$d</item>
+        <item quantity="few">Активних передавань: %1$d</item>
+        <item quantity="many">Активних передавань: %1$d</item>
+        <item quantity="other">Активних передавань: %1$d</item>
+    </plurals>
     <string name="home_backing_up">Резервне копіювання…</string>
     <string name="home_backup_waiting_charger">Очікування зарядного пристрою</string>
     <string name="home_backup_waiting_wifi">Очікування Wi-Fi</string>
@@ -335,7 +340,12 @@
     <string name="home_section_favorites">Обране</string>
     <string name="home_section_recent">Нещодавні</string>
     <string name="home_section_storage">Сховище</string>
-    <string name="home_session_progress">%1$d з %2$d файлів</string>
+    <plurals name="home_session_progress">
+        <item quantity="one">%1$d з %2$d файлу</item>
+        <item quantity="few">%1$d з %2$d файлів</item>
+        <item quantity="many">%1$d з %2$d файлів</item>
+        <item quantity="other">%1$d з %2$d файлу</item>
+    </plurals>
     <string name="home_status_connected">Підключено</string>
     <string name="home_status_connecting">Підключення…</string>
     <string name="home_status_offline">Офлайн</string>

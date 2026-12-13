@@ -273,7 +273,10 @@
     <string name="onboarding_toggle_wifi_only">Solo Wi-Fi</string>
 
     <!-- Home -->
-    <string name="home_active_transfers">%1$d transferencias activas</string>
+    <plurals name="home_active_transfers">
+        <item quantity="one">%1$d transferencia activa</item>
+        <item quantity="other">%1$d transferencias activas</item>
+    </plurals>
     <string name="home_backing_up">Respaldando…</string>
     <string name="home_backup_waiting_charger">Esperando el cargador</string>
     <string name="home_backup_waiting_wifi">Esperando Wi-Fi</string>
@@ -303,7 +306,10 @@
     <string name="home_section_favorites">Favoritos</string>
     <string name="home_section_recent">Recientes</string>
     <string name="home_section_storage">Almacenamiento</string>
-    <string name="home_session_progress">%1$d de %2$d archivos</string>
+    <plurals name="home_session_progress">
+        <item quantity="one">%1$d de %2$d archivo</item>
+        <item quantity="other">%1$d de %2$d archivos</item>
+    </plurals>
     <string name="home_status_connected">Conectado</string>
     <string name="home_status_connecting">Conectando…</string>
     <string name="home_status_offline">Sin conexión</string>

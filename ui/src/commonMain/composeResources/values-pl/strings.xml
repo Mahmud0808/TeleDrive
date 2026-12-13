@@ -305,7 +305,12 @@
     <string name="onboarding_toggle_wifi_only">Tylko Wi-Fi</string>
 
     <!-- Home -->
-    <string name="home_active_transfers">Aktywne transfery: %1$d</string>
+    <plurals name="home_active_transfers">
+        <item quantity="one">Aktywne transfery: %1$d</item>
+        <item quantity="few">Aktywne transfery: %1$d</item>
+        <item quantity="many">Aktywne transfery: %1$d</item>
+        <item quantity="other">Aktywne transfery: %1$d</item>
+    </plurals>
     <string name="home_backing_up">Tworzenie kopii zapasowej…</string>
     <string name="home_backup_waiting_charger">Czekam na ładowarkę</string>
     <string name="home_backup_waiting_wifi">Czekam na Wi-Fi</string>
@@ -335,7 +340,12 @@
     <string name="home_section_favorites">Ulubione</string>
     <string name="home_section_recent">Ostatnie</string>
     <string name="home_section_storage">Pamięć</string>
-    <string name="home_session_progress">%1$d z %2$d plików</string>
+    <plurals name="home_session_progress">
+        <item quantity="one">%1$d z %2$d pliku</item>
+        <item quantity="few">%1$d z %2$d plików</item>
+        <item quantity="many">%1$d z %2$d plików</item>
+        <item quantity="other">%1$d z %2$d pliku</item>
+    </plurals>
     <string name="home_status_connected">Połączono</string>
     <string name="home_status_connecting">Łączenie…</string>
     <string name="home_status_offline">Offline</string>

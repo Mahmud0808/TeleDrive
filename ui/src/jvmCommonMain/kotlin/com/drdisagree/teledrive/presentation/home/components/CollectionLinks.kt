@@ -16,6 +16,7 @@ import com.drdisagree.teledrive.resources.home_deleted_files_kept_removal
 import com.drdisagree.teledrive.resources.home_transfer_history
 import com.drdisagree.teledrive.resources.home_transfer_history_subtitle
 import com.drdisagree.teledrive.resources.trash
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -58,7 +59,11 @@ internal fun CollectionLinks(
                 icon = Icons.Filled.SwapVert,
                 title = stringResource(Res.string.home_transfer_history),
                 subtitle = if (activeTransferCount > 0) {
-                    stringResource(Res.string.home_active_transfers, activeTransferCount)
+                    pluralStringResource(
+                        Res.plurals.home_active_transfers,
+                        activeTransferCount,
+                        activeTransferCount
+                    )
                 } else {
                     stringResource(Res.string.home_transfer_history_subtitle)
                 },

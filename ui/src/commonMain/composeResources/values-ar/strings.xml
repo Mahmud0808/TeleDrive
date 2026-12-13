@@ -337,7 +337,14 @@
     <string name="onboarding_toggle_wifi_only">Wi-Fi فقط</string>
 
     <!-- Home -->
-    <string name="home_active_transfers">%1$d عمليات نقل نشطة</string>
+    <plurals name="home_active_transfers">
+        <item quantity="zero">لا توجد عمليات نقل نشطة</item>
+        <item quantity="one">عملية نقل نشطة واحدة</item>
+        <item quantity="two">عمليتا نقل نشطتان</item>
+        <item quantity="few">%1$d عمليات نقل نشطة</item>
+        <item quantity="many">%1$d عملية نقل نشطة</item>
+        <item quantity="other">%1$d عملية نقل نشطة</item>
+    </plurals>
     <string name="home_backing_up">جارٍ النسخ الاحتياطي…</string>
     <string name="home_backup_waiting_charger">في انتظار الشاحن</string>
     <string name="home_backup_waiting_wifi">في انتظار Wi-Fi</string>
@@ -367,7 +374,14 @@
     <string name="home_section_favorites">المفضلة</string>
     <string name="home_section_recent">الأخيرة</string>
     <string name="home_section_storage">التخزين</string>
-    <string name="home_session_progress">%1$d من %2$d ملف</string>
+    <plurals name="home_session_progress">
+        <item quantity="zero">%1$d من %2$d ملف</item>
+        <item quantity="one">%1$d من ملف واحد</item>
+        <item quantity="two">%1$d من ملفين</item>
+        <item quantity="few">%1$d من %2$d ملفات</item>
+        <item quantity="many">%1$d من %2$d ملفًا</item>
+        <item quantity="other">%1$d من %2$d ملف</item>
+    </plurals>
     <string name="home_status_connected">متصل</string>
     <string name="home_status_connecting">جارٍ الاتصال…</string>
     <string name="home_status_offline">غير متصل</string>

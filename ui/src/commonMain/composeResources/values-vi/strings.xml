@@ -257,7 +257,9 @@
     <string name="onboarding_toggle_wifi_only">Chỉ qua Wi-Fi</string>
 
     <!-- Home -->
-    <string name="home_active_transfers">%1$d tệp đang truyền</string>
+    <plurals name="home_active_transfers">
+        <item quantity="other">%1$d tệp đang truyền</item>
+    </plurals>
     <string name="home_backing_up">Đang sao lưu…</string>
     <string name="home_backup_waiting_charger">Đang chờ sạc</string>
     <string name="home_backup_waiting_wifi">Đang chờ Wi-Fi</string>
@@ -287,7 +289,9 @@
     <string name="home_section_favorites">Mục yêu thích</string>
     <string name="home_section_recent">Gần đây</string>
     <string name="home_section_storage">Bộ nhớ</string>
-    <string name="home_session_progress">%1$d/%2$d tệp</string>
+    <plurals name="home_session_progress">
+        <item quantity="other">%1$d/%2$d tệp</item>
+    </plurals>
     <string name="home_status_connected">Đã kết nối</string>
     <string name="home_status_connecting">Đang kết nối…</string>
     <string name="home_status_offline">Ngoại tuyến</string>

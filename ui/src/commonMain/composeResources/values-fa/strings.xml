@@ -273,7 +273,10 @@
     <string name="onboarding_toggle_wifi_only">فقط Wi-Fi</string>
 
     <!-- Home -->
-    <string name="home_active_transfers">%1$d انتقال فعال</string>
+    <plurals name="home_active_transfers">
+        <item quantity="one">%1$d انتقال فعال</item>
+        <item quantity="other">%1$d انتقال فعال</item>
+    </plurals>
     <string name="home_backing_up">در حال پشتیبان‌گیری…</string>
     <string name="home_backup_waiting_charger">در انتظار شارژر</string>
     <string name="home_backup_waiting_wifi">در انتظار Wi-Fi</string>
@@ -303,7 +306,10 @@
     <string name="home_section_favorites">علاقه‌مندی‌ها</string>
     <string name="home_section_recent">اخیر</string>
     <string name="home_section_storage">فضای ذخیره‌سازی</string>
-    <string name="home_session_progress">%1$d از %2$d فایل</string>
+    <plurals name="home_session_progress">
+        <item quantity="one">%1$d از %2$d فایل</item>
+        <item quantity="other">%1$d از %2$d فایل</item>
+    </plurals>
     <string name="home_status_connected">متصل</string>
     <string name="home_status_connecting">در حال اتصال…</string>
     <string name="home_status_offline">آفلاین</string>

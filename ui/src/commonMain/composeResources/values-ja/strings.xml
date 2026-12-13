@@ -257,7 +257,9 @@
     <string name="onboarding_toggle_wifi_only">Wi-Fi のみ</string>
 
     <!-- Home -->
-    <string name="home_active_transfers">転送中: %1$d 件</string>
+    <plurals name="home_active_transfers">
+        <item quantity="other">転送中: %1$d 件</item>
+    </plurals>
     <string name="home_backing_up">バックアップ中…</string>
     <string name="home_backup_waiting_charger">充電器の接続待ち</string>
     <string name="home_backup_waiting_wifi">Wi-Fi 接続待ち</string>
@@ -287,7 +289,9 @@
     <string name="home_section_favorites">お気に入り</string>
     <string name="home_section_recent">最近</string>
     <string name="home_section_storage">ストレージ</string>
-    <string name="home_session_progress">%1$d / %2$d ファイル</string>
+    <plurals name="home_session_progress">
+        <item quantity="other">%1$d / %2$d ファイル</item>
+    </plurals>
     <string name="home_status_connected">接続済み</string>
     <string name="home_status_connecting">接続中…</string>
     <string name="home_status_offline">オフライン</string>

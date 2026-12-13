@@ -257,7 +257,9 @@
     <string name="onboarding_toggle_wifi_only">Wi-Fi에서만</string>
 
     <!-- Home -->
-    <string name="home_active_transfers">진행 중인 전송 %1$d개</string>
+    <plurals name="home_active_transfers">
+        <item quantity="other">진행 중인 전송 %1$d개</item>
+    </plurals>
     <string name="home_backing_up">백업 중…</string>
     <string name="home_backup_waiting_charger">충전기 연결 대기 중</string>
     <string name="home_backup_waiting_wifi">Wi-Fi 대기 중</string>
@@ -287,7 +289,9 @@
     <string name="home_section_favorites">즐겨찾기</string>
     <string name="home_section_recent">최근</string>
     <string name="home_section_storage">저장 공간</string>
-    <string name="home_session_progress">파일 %2$d개 중 %1$d개</string>
+    <plurals name="home_session_progress">
+        <item quantity="other">파일 %2$d개 중 %1$d개</item>
+    </plurals>
     <string name="home_status_connected">연결됨</string>
     <string name="home_status_connecting">연결 중…</string>
     <string name="home_status_offline">오프라인</string>

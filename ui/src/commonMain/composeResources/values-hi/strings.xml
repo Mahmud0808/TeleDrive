@@ -273,7 +273,10 @@
     <string name="onboarding_toggle_wifi_only">सिर्फ़ Wi-Fi</string>
 
     <!-- Home -->
-    <string name="home_active_transfers">%1$d ट्रांसफ़र चालू</string>
+    <plurals name="home_active_transfers">
+        <item quantity="one">%1$d ट्रांसफ़र चालू</item>
+        <item quantity="other">%1$d ट्रांसफ़र चालू</item>
+    </plurals>
     <string name="home_backing_up">बैकअप हो रहा है…</string>
     <string name="home_backup_waiting_charger">चार्जर का इंतज़ार है</string>
     <string name="home_backup_waiting_wifi">Wi-Fi का इंतज़ार है</string>
@@ -303,7 +306,10 @@
     <string name="home_section_favorites">पसंदीदा</string>
     <string name="home_section_recent">हाल ही के</string>
     <string name="home_section_storage">स्टोरेज</string>
-    <string name="home_session_progress">%2$d में से %1$d फ़ाइलें</string>
+    <plurals name="home_session_progress">
+        <item quantity="one">%2$d में से %1$d फ़ाइल</item>
+        <item quantity="other">%2$d में से %1$d फ़ाइलें</item>
+    </plurals>
     <string name="home_status_connected">कनेक्ट है</string>
     <string name="home_status_connecting">कनेक्ट हो रहा है…</string>
     <string name="home_status_offline">ऑफ़लाइन</string>

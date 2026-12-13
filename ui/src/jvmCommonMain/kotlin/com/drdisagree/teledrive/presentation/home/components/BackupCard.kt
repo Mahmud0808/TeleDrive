@@ -238,8 +238,9 @@ internal fun BackupCard(
                         )
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            text = stringResource(
-                                Res.string.home_session_progress,
+                            text = pluralStringResource(
+                                Res.plurals.home_session_progress,
+                                session.totalFiles,
                                 session.completedFiles,
                                 session.totalFiles
                             ),
