@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Deselect
 import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.SelectAll
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -45,6 +46,7 @@ import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderRow
+import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -69,6 +71,7 @@ import com.drdisagree.teledrive.resources.common_move_trash
 import com.drdisagree.teledrive.resources.common_restore_trash_emptied
 import com.drdisagree.teledrive.resources.common_select_all
 import com.drdisagree.teledrive.resources.common_selection_count
+import com.drdisagree.teledrive.resources.files_unhide
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -147,19 +150,24 @@ private fun CollectionFiles(
                 },
                 navigationIcon = {
                     GlassToolbarItem {
-                        IconButton(
-                            onClick = { if (selectionMode) viewModel.clearSelection() else onBack() }
-                        ) {
-                            Icon(
-                                imageVector = if (selectionMode) {
-                                    Icons.Filled.Close
-                                } else {
-                                    Icons.AutoMirrored.Filled.ArrowBack
-                                },
-                                contentDescription = if (selectionMode) stringResource(Res.string.common_clear_selection) else stringResource(
-                                    Res.string.common_back
+                        val navigationLabel = if (selectionMode) {
+                            stringResource(Res.string.common_clear_selection)
+                        } else {
+                            stringResource(Res.string.common_back)
+                        }
+                        IconTooltip(label = navigationLabel) {
+                            IconButton(
+                                onClick = { if (selectionMode) viewModel.clearSelection() else onBack() }
+                            ) {
+                                Icon(
+                                    imageVector = if (selectionMode) {
+                                        Icons.Filled.Close
+                                    } else {
+                                        Icons.AutoMirrored.Filled.ArrowBack
+                                    },
+                                    contentDescription = navigationLabel
                                 )
-                            )
+                            }
                         }
                     }
                 },
@@ -172,48 +180,69 @@ private fun CollectionFiles(
                                     enter = fadeIn() + scaleIn(),
                                     exit = fadeOut() + scaleOut()
                                 ) {
-                                    IconButton(onClick = viewModel::downloadMissing) {
-                                        Icon(
-                                            Icons.Filled.CloudDownload,
-                                            contentDescription = stringResource(
-                                                Res.string.collection_offline_download_missing
+                                    IconTooltip(label = stringResource(Res.string.collection_offline_download_missing)) {
+                                        IconButton(onClick = viewModel::downloadMissing) {
+                                            Icon(
+                                                Icons.Filled.CloudDownload,
+                                                contentDescription = stringResource(
+                                                    Res.string.collection_offline_download_missing
+                                                )
                                             )
-                                        )
+                                        }
                                     }
                                 }
                                 if (selectionMode) {
-                                    IconButton(
-                                        onClick = {
-                                            if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
-                                        }
-                                    ) {
-                                        Icon(
-                                            imageVector = if (allSelected) {
-                                                Icons.Filled.Deselect
-                                            } else {
-                                                Icons.Filled.SelectAll
-                                            },
-                                            contentDescription = if (allSelected) {
-                                                stringResource(Res.string.common_deselect_all)
-                                            } else {
-                                                stringResource(Res.string.common_select_all)
+                                    val selectAllLabel = if (allSelected) {
+                                        stringResource(Res.string.common_deselect_all)
+                                    } else {
+                                        stringResource(Res.string.common_select_all)
+                                    }
+                                    IconTooltip(label = selectAllLabel) {
+                                        IconButton(
+                                            onClick = {
+                                                if (allSelected) viewModel.clearSelection() else viewModel.selectAll()
                                             }
-                                        )
-                                    }
-                                    IconButton(onClick = viewModel::removeFromCollection) {
-                                        Icon(
-                                            Icons.Filled.RemoveCircleOutline,
-                                            contentDescription = stringResource(
-                                                Res.string.collection_remove_from,
-                                                stringResource(viewModel.type.titleRes)
+                                        ) {
+                                            Icon(
+                                                imageVector = if (allSelected) {
+                                                    Icons.Filled.Deselect
+                                                } else {
+                                                    Icons.Filled.SelectAll
+                                                },
+                                                contentDescription = selectAllLabel
                                             )
-                                        )
+                                        }
                                     }
-                                    IconButton(onClick = { confirmTrash = true }) {
-                                        Icon(
-                                            Icons.Filled.Delete,
-                                            contentDescription = stringResource(Res.string.common_move_trash)
+                                    if (viewModel.type == CollectionType.HIDDEN) {
+                                        IconTooltip(label = stringResource(Res.string.files_unhide)) {
+                                            IconButton(onClick = viewModel::removeFromCollection) {
+                                                Icon(
+                                                    Icons.Filled.Visibility,
+                                                    contentDescription = stringResource(Res.string.files_unhide)
+                                                )
+                                            }
+                                        }
+                                    } else {
+                                        val removeLabel = stringResource(
+                                            Res.string.collection_remove_from,
+                                            stringResource(viewModel.type.titleRes)
                                         )
+                                        IconTooltip(label = removeLabel) {
+                                            IconButton(onClick = viewModel::removeFromCollection) {
+                                                Icon(
+                                                    Icons.Filled.RemoveCircleOutline,
+                                                    contentDescription = removeLabel
+                                                )
+                                            }
+                                        }
+                                    }
+                                    IconTooltip(label = stringResource(Res.string.common_move_trash)) {
+                                        IconButton(onClick = { confirmTrash = true }) {
+                                            Icon(
+                                                Icons.Filled.Delete,
+                                                contentDescription = stringResource(Res.string.common_move_trash)
+                                            )
+                                        }
                                     }
                                 }
                             }

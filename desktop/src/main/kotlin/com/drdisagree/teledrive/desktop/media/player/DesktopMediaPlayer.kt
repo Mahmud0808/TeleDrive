@@ -1,7 +1,6 @@
 package com.drdisagree.teledrive.desktop.media.player
 
 import com.drdisagree.teledrive.core.common.SafeLog
-import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -9,40 +8,14 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.VolumeOff
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Audiotrack
-import androidx.compose.material.icons.filled.FitScreen
-import androidx.compose.material.icons.filled.Forward10
-import androidx.compose.material.icons.filled.Fullscreen
-import androidx.compose.material.icons.filled.FullscreenExit
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Repeat
-import androidx.compose.material.icons.filled.RepeatOne
-import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.Replay10
-import androidx.compose.material.icons.filled.Subtitles
-import androidx.compose.material.icons.filled.SubtitlesOff
-import androidx.compose.material.icons.filled.ZoomOutMap
 import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -71,25 +44,8 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.desktop.ui.LocalFullscreenController
-import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.resources.Res
-import com.drdisagree.teledrive.resources.player_audio_track
-import com.drdisagree.teledrive.resources.player_exit_full_screen
-import com.drdisagree.teledrive.resources.player_full_screen
-import com.drdisagree.teledrive.resources.player_hide_subtitles
-import com.drdisagree.teledrive.resources.player_mute
-import com.drdisagree.teledrive.resources.player_pause
-import com.drdisagree.teledrive.resources.player_play
-import com.drdisagree.teledrive.resources.player_repeat_off
-import com.drdisagree.teledrive.resources.player_repeat_one
-import com.drdisagree.teledrive.resources.player_replay
-import com.drdisagree.teledrive.resources.player_scaling
-import com.drdisagree.teledrive.resources.player_show_subtitles
-import com.drdisagree.teledrive.resources.player_skip_back
-import com.drdisagree.teledrive.resources.player_skip_forward
-import com.drdisagree.teledrive.resources.player_subtitles_off
 import com.drdisagree.teledrive.resources.player_track
-import com.drdisagree.teledrive.resources.player_unmute
 import java.awt.Point
 import java.awt.Toolkit
 import java.awt.image.BufferedImage
@@ -99,6 +55,7 @@ import org.jetbrains.compose.resources.stringResource
 import uk.co.caprica.vlcj.media.TrackType
 import uk.co.caprica.vlcj.player.base.MediaPlayer
 import uk.co.caprica.vlcj.player.base.MediaPlayerEventAdapter
+import com.drdisagree.teledrive.desktop.media.player.controls.PlayerControlsBar
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -429,314 +386,8 @@ fun DesktopMediaPlayer(
     }
 }
 
-@Composable
-private fun PlayerControlsBar(
-    player: MediaPlayer,
-    isAudio: Boolean,
-    playing: Boolean,
-    finished: Boolean,
-    timeMs: Long,
-    durationMs: Long,
-    muted: Boolean,
-    rate: Float,
-    repeatOne: Boolean,
-    trackTick: Int,
-    scaling: VideoScaling,
-    onInteraction: () -> Unit,
-    onPlayPause: () -> Unit,
-    onSeekTo: (Long) -> Unit,
-    onToggleMute: () -> Unit,
-    onRate: (Float) -> Unit,
-    onToggleRepeat: () -> Unit,
-    onSelectAudioTrack: (VlcTrack) -> Unit,
-    onSelectTextTrack: (VlcTrack?) -> Unit,
-    onScaling: (VideoScaling) -> Unit
-) {
-    var showRateMenu by remember { mutableStateOf(false) }
-    var showAudioMenu by remember { mutableStateOf(false) }
-    var showSubtitleMenu by remember { mutableStateOf(false) }
-    var scrubTarget by remember { mutableStateOf<Float?>(null) }
-    val fullscreen = LocalFullscreenController.current
-    val trackWord = stringResource(Res.string.player_track)
-    val audioTracks = remember(player, trackTick) { player.audioTracks(trackWord) }
-    val textTracks = remember(player, trackTick) { player.textTracks(trackWord) }
-    val subtitlesOn = textTracks.any { it.selected }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(Color.Black.copy(alpha = 0.55f))
-            .padding(horizontal = 12.dp, vertical = 4.dp)
-    ) {
-        Slider(
-            value = scrubTarget ?: if (durationMs > 0) timeMs.toFloat() else 0f,
-            onValueChange = { value ->
-                onInteraction()
-                scrubTarget = value
-            },
-            onValueChangeFinished = {
-                scrubTarget?.let { target -> onSeekTo(target.toLong()) }
-                scrubTarget = null
-            },
-            valueRange = 0f..durationMs.coerceAtLeast(1).toFloat(),
-            thumb = {
-                Box(
-                    modifier = Modifier
-                        .size(width = THUMB_WIDTH, height = THUMB_HEIGHT)
-                        .background(
-                            color = MaterialTheme.colorScheme.primary,
-                            shape = CircleShape
-                        )
-                )
-            },
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(onClick = {
-                onInteraction()
-                onSeekTo((timeMs - SKIP_MS).coerceAtLeast(0))
-            }) {
-                Icon(
-                    Icons.Filled.Replay10,
-                    contentDescription = stringResource(Res.string.player_skip_back),
-                    tint = Color.White
-                )
-            }
-            IconButton(onClick = {
-                onInteraction()
-                onPlayPause()
-            }) {
-                Icon(
-                    imageVector = when {
-                        finished -> Icons.Filled.Replay
-                        playing -> Icons.Filled.Pause
-                        else -> Icons.Filled.PlayArrow
-                    },
-                    contentDescription = stringResource(
-                        when {
-                            finished -> Res.string.player_replay
-                            playing -> Res.string.player_pause
-                            else -> Res.string.player_play
-                        }
-                    ),
-                    tint = Color.White
-                )
-            }
-            IconButton(onClick = {
-                onInteraction()
-                onSeekTo((timeMs + SKIP_MS).coerceAtMost(durationMs))
-            }) {
-                Icon(
-                    Icons.Filled.Forward10,
-                    contentDescription = stringResource(Res.string.player_skip_forward),
-                    tint = Color.White
-                )
-            }
-            Text(
-                text = Formatters.duration(scrubTarget?.toLong() ?: timeMs) +
-                        " / " + Formatters.duration(durationMs),
-                style = MaterialTheme.typography.labelMedium,
-                color = Color.White
-            )
-            Box(modifier = Modifier.weight(1f))
-            Box {
-                TextButton(onClick = {
-                    onInteraction()
-                    showRateMenu = true
-                }) {
-                    Text(text = "${rate}x", color = Color.White)
-                }
-                GlassDropdownMenu(
-                    expanded = showRateMenu,
-                    onDismissRequest = { showRateMenu = false }
-                ) {
-                    listOf(0.5f, 0.75f, 1.0f, 1.25f, 1.5f, 2.0f).forEach { value ->
-                        DropdownMenuItem(
-                            text = { Text("${value}x") },
-                            onClick = {
-                                showRateMenu = false
-                                onRate(value)
-                            }
-                        )
-                    }
-                }
-            }
-            IconButton(onClick = {
-                onInteraction()
-                onToggleRepeat()
-            }) {
-                Icon(
-                    imageVector = if (repeatOne) Icons.Filled.RepeatOne else Icons.Filled.Repeat,
-                    contentDescription = stringResource(
-                        if (repeatOne) Res.string.player_repeat_one else Res.string.player_repeat_off
-                    ),
-                    tint = if (repeatOne) MaterialTheme.colorScheme.primary else Color.White
-                )
-            }
-            if (!isAudio) {
-                Box {
-                    IconButton(
-                        onClick = {
-                            onInteraction()
-                            showSubtitleMenu = true
-                        },
-                        enabled = textTracks.isNotEmpty()
-                    ) {
-                        Icon(
-                            imageVector = if (subtitlesOn) {
-                                Icons.Filled.Subtitles
-                            } else {
-                                Icons.Filled.SubtitlesOff
-                            },
-                            contentDescription = stringResource(
-                                if (subtitlesOn) {
-                                    Res.string.player_hide_subtitles
-                                } else {
-                                    Res.string.player_show_subtitles
-                                }
-                            ),
-                            tint = if (textTracks.isEmpty()) {
-                                Color.White.copy(alpha = 0.4f)
-                            } else {
-                                Color.White
-                            }
-                        )
-                    }
-                    GlassDropdownMenu(
-                        expanded = showSubtitleMenu,
-                        onDismissRequest = { showSubtitleMenu = false }
-                    ) {
-                        TrackMenuItem(
-                            label = stringResource(Res.string.player_subtitles_off),
-                            selected = !subtitlesOn,
-                            onClick = {
-                                showSubtitleMenu = false
-                                onSelectTextTrack(null)
-                            }
-                        )
-                        textTracks.forEach { track ->
-                            TrackMenuItem(
-                                label = track.label,
-                                selected = track.selected,
-                                onClick = {
-                                    showSubtitleMenu = false
-                                    onSelectTextTrack(track)
-                                }
-                            )
-                        }
-                    }
-                }
-            }
-            Box {
-                IconButton(
-                    onClick = {
-                        onInteraction()
-                        showAudioMenu = true
-                    },
-                    enabled = audioTracks.isNotEmpty()
-                ) {
-                    Icon(
-                        Icons.Filled.Audiotrack,
-                        contentDescription = stringResource(Res.string.player_audio_track),
-                        tint = if (audioTracks.isEmpty()) {
-                            Color.White.copy(alpha = 0.4f)
-                        } else {
-                            Color.White
-                        }
-                    )
-                }
-                GlassDropdownMenu(
-                    expanded = showAudioMenu,
-                    onDismissRequest = { showAudioMenu = false }
-                ) {
-                    audioTracks.forEach { track ->
-                        TrackMenuItem(
-                            label = track.label,
-                            selected = track.selected,
-                            onClick = {
-                                showAudioMenu = false
-                                onSelectAudioTrack(track)
-                            }
-                        )
-                    }
-                }
-            }
-            if (!isAudio) {
-                IconButton(onClick = {
-                    onInteraction()
-                    onScaling(scaling.next())
-                }) {
-                    Icon(
-                        imageVector = when (scaling) {
-                            VideoScaling.FIT -> Icons.Filled.FitScreen
-                            VideoScaling.ZOOM -> Icons.Filled.ZoomOutMap
-                            VideoScaling.FILL -> Icons.Filled.Fullscreen
-                        },
-                        contentDescription = stringResource(Res.string.player_scaling),
-                        tint = Color.White
-                    )
-                }
-            }
-            IconButton(onClick = {
-                onInteraction()
-                onToggleMute()
-            }) {
-                Icon(
-                    imageVector = if (muted) {
-                        Icons.AutoMirrored.Filled.VolumeOff
-                    } else {
-                        Icons.AutoMirrored.Filled.VolumeUp
-                    },
-                    contentDescription = stringResource(
-                        if (muted) Res.string.player_unmute else Res.string.player_mute
-                    ),
-                    tint = Color.White
-                )
-            }
-            fullscreen?.let { controller ->
-                IconButton(onClick = {
-                    onInteraction()
-                    controller.toggle()
-                }) {
-                    Icon(
-                        imageVector = if (controller.isFullscreen()) {
-                            Icons.Filled.FullscreenExit
-                        } else {
-                            Icons.Filled.Fullscreen
-                        },
-                        contentDescription = stringResource(
-                            if (controller.isFullscreen()) {
-                                Res.string.player_exit_full_screen
-                            } else {
-                                Res.string.player_full_screen
-                            }
-                        ),
-                        tint = Color.White
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun TrackMenuItem(label: String, selected: Boolean, onClick: () -> Unit) {
-    DropdownMenuItem(
-        text = { Text(label) },
-        leadingIcon = { RadioButton(selected = selected, onClick = null) },
-        onClick = onClick
-    )
-}
-
 private const val TAG = "DesktopMediaPlayer"
 private const val VOLUME_STEP = 10
 private const val MAX_VOLUME = 200
 private const val CONTROLS_HIDE_DELAY_MS = 3_000L
 private const val MOVE_THRESHOLD_PX = 4f
-private const val SKIP_MS = 10_000L
-private val THUMB_WIDTH = 5.dp
-private val THUMB_HEIGHT = 26.dp

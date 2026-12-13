@@ -72,21 +72,25 @@ fun FolderPickerDialog(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (currentId != null) {
-                    IconButton(onClick = { currentId = parentOf(currentId!!) }) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(Res.string.common_one_level)
-                        )
+                    IconTooltip(label = stringResource(Res.string.common_one_level)) {
+                        IconButton(onClick = { currentId = parentOf(currentId!!) }) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(Res.string.common_one_level)
+                            )
+                        }
                     }
                     Spacer(Modifier.width(4.dp))
                 }
                 Text(title, modifier = Modifier.weight(1f))
                 if (onCreateFolder != null) {
-                    IconButton(onClick = { naming = true }) {
-                        Icon(
-                            Icons.Filled.CreateNewFolder,
-                            contentDescription = stringResource(Res.string.files_new_folder)
-                        )
+                    IconTooltip(label = stringResource(Res.string.files_new_folder)) {
+                        IconButton(onClick = { naming = true }) {
+                            Icon(
+                                Icons.Filled.CreateNewFolder,
+                                contentDescription = stringResource(Res.string.files_new_folder)
+                            )
+                        }
                     }
                 }
             }

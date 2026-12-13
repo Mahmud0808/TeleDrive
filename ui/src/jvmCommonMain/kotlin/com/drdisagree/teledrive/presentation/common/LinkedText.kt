@@ -15,12 +15,6 @@ import com.drdisagree.teledrive.core.files.Urls
 
 private val URL_PATTERN = Urls.PATTERN
 
-const val URL_TAG = "url"
-
-fun urlsIn(text: String): List<String> = Urls.all(text)
-
-fun soleUrlOf(text: String): String? = Urls.sole(text)
-
 @Composable
 fun LinkedText(
     text: String,
@@ -57,5 +51,3 @@ private fun annotateLinks(text: String, linkColor: Color): AnnotatedString = bui
     }
     append(text.substring(cursor))
 }
-
-fun normalizeUrl(url: String): String = Urls.normalize(url)

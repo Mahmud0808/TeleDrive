@@ -131,11 +131,13 @@ fun FileSystemFolderPickerDialog(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (parentPath != null) {
-                    IconButton(onClick = { currentPath = parentPath }) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(Res.string.common_one_level)
-                        )
+                    IconTooltip(label = stringResource(Res.string.common_one_level)) {
+                        IconButton(onClick = { currentPath = parentPath }) {
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = stringResource(Res.string.common_one_level)
+                            )
+                        }
                     }
                     Spacer(Modifier.width(4.dp))
                 }
@@ -144,11 +146,13 @@ fun FileSystemFolderPickerDialog(
                     modifier = Modifier.weight(1f)
                 )
                 if (createSubfolder != null && resultState is FolderListResult.Success) {
-                    IconButton(onClick = { naming = true }) {
-                        Icon(
-                            Icons.Filled.CreateNewFolder,
-                            contentDescription = stringResource(Res.string.files_new_folder)
-                        )
+                    IconTooltip(label = stringResource(Res.string.files_new_folder)) {
+                        IconButton(onClick = { naming = true }) {
+                            Icon(
+                                Icons.Filled.CreateNewFolder,
+                                contentDescription = stringResource(Res.string.files_new_folder)
+                            )
+                        }
                     }
                 }
             }

@@ -257,11 +257,13 @@ de la app.
 shared/               # KMP: motor de almacenamiento, crypto, sync, transferencias
 ├── commonMain/           # core, data, domain
 ├── jvmCommonMain/        # piezas JVM que las dos apps usan
-├── androidMain/          # registro, tipos MIME e iconos de APK de Android
-└── desktopMain/          # cliente tdlight
+├── androidMain/          # registro, tipos MIME, consentimiento de borrado e iconos de APK de Android
+└── desktopMain/          # cliente tdlight y equivalentes de escritorio
 ui/                   # KMP: todas las pantallas, el tema y los recursos de texto
 ├── commonMain/           # compose resources
-└── jvmCommonMain/        # toda la capa de presentación
+├── jvmCommonMain/        # pantallas, view models, componentes
+├── androidMain/          # barras de desplazamiento, cristal, colores del tema e insets de Android
+└── desktopMain/          # barras de desplazamiento, cristal, colores del tema y arrastrar archivos en escritorio
 android/              # shell de Android: Keystore, MediaStore, workers, reproductor media3
 desktop/              # shell de escritorio: ventana, bandeja, cifrado, schedulers, empaquetado
 ```

@@ -2,8 +2,6 @@ package com.drdisagree.teledrive.presentation.preview
 
 import android.view.KeyEvent
 
-enum class RemoteAction { TOGGLE_PLAY, PLAY, PAUSE, SEEK_BACK, SEEK_FORWARD, SHOW_CONTROLS }
-
 object RemoteKeys {
 
     fun playerAction(keyCode: Int, controlsVisible: Boolean): RemoteAction? =
