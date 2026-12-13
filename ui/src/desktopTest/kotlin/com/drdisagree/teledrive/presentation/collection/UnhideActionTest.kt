@@ -100,6 +100,7 @@ class UnhideActionTest {
         override val supportsAutoBackup = false
         override val supportsBackupConditions = false
         override val supportsNotificationSettings = false
+        override val detectsMeteredNetworks = false
         override val supportsBackgroundPlayback = false
         override val supportsStartWithComputer = false
         override val requiresPermissions = false

@@ -12,6 +12,8 @@ class AndroidPlatformCapabilities(context: Context) : PlatformCapabilities {
 
     override val supportsNotificationSettings: Boolean = true
 
+    override val detectsMeteredNetworks: Boolean = true
+
     override val supportsBackgroundPlayback: Boolean = true
 
     override val supportsStartWithComputer: Boolean = false

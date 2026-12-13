@@ -10,6 +10,8 @@ interface PlatformCapabilities {
 
     val supportsNotificationSettings: Boolean
 
+    val detectsMeteredNetworks: Boolean
+
     val supportsBackgroundPlayback: Boolean
 
     val supportsStartWithComputer: Boolean

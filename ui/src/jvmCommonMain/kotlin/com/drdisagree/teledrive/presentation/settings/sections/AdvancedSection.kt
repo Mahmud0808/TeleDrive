@@ -52,7 +52,7 @@ internal fun AdvancedSection(
                 onClick = onOpenProxy
             )
         }
-        add(visible = capabilities.supportsBackupConditions) {
+        add(visible = capabilities.detectsMeteredNetworks) {
             SettingsSwitchRow(
                 icon = Icons.Filled.NetworkWifi,
                 title = stringResource(Res.string.settings_transfers_wi_fi_only),
