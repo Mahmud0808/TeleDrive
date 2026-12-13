@@ -21,11 +21,11 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Deselect
 import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.SelectAll
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -186,8 +186,11 @@ fun CollectionScreen(
                                         )
                                     }
                                     if (viewModel.type == CollectionType.HIDDEN) {
-                                        TextButton(onClick = viewModel::removeFromCollection) {
-                                            Text(stringResource(Res.string.files_unhide))
+                                        IconButton(onClick = viewModel::removeFromCollection) {
+                                            Icon(
+                                                Icons.Filled.Visibility,
+                                                contentDescription = stringResource(Res.string.files_unhide)
+                                            )
                                         }
                                     } else {
                                         IconButton(onClick = viewModel::removeFromCollection) {

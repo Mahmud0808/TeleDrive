@@ -4,6 +4,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
@@ -84,7 +85,7 @@ class UnhideActionTest {
         rule.waitUntil(5000) { rule.onAllNodes(hasText("b.txt")).fetchSemanticsNodes().isNotEmpty() }
         rule.onNodeWithText("a.txt").performSemanticsAction(SemanticsActions.OnLongClick)
         rule.onNodeWithText("b.txt").performClick()
-        rule.onNodeWithText(label).performClick()
+        rule.onNodeWithContentDescription(label).performClick()
         rule.waitUntil(5000) { rule.onAllNodes(hasText("a.txt")).fetchSemanticsNodes().isEmpty() }
         rule.onNodeWithText("b.txt").assertDoesNotExist()
         assertEquals(listOf("a", "b"), rows.value.filterNot { it.isHidden }.map { it.id })
