@@ -167,6 +167,15 @@ interface TransferDao {
     @Query("DELETE FROM transfers WHERE id IN (:ids)")
     suspend fun deleteByIds(ids: List<String>)
 
+    @Query("DELETE FROM transfers WHERE fileId IN (:fileIds)")
+    suspend fun deleteForFiles(fileIds: List<String>)
+
+    @Query(
+        """SELECT DISTINCT backupSessionId FROM transfers
+           WHERE fileId IN (:fileIds) AND backupSessionId IS NOT NULL"""
+    )
+    suspend fun sessionsForFiles(fileIds: List<String>): List<String>
+
     @Query("DELETE FROM transfers WHERE state IN ('COMPLETED', 'CANCELLED') AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)")
     suspend fun clearFinished(chatId: Long?)
 

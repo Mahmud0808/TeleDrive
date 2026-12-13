@@ -175,7 +175,7 @@ class SplitReuploadCancelTest {
             filePartDao = database.filePartDao(),
             partUploader = PartUploader(
                 paths, telegram, database.filePartDao(), codec, StreamCrypto(), testDriveKeys(),
-                thumbnails, dispatchers
+                thumbnails, dispatchers, database.pendingDeleteDao(), unused()
             ),
             partDownloader = PartDownloader(
                 telegram, database.filePartDao(), StreamCrypto(), testDriveKeys(), dispatchers

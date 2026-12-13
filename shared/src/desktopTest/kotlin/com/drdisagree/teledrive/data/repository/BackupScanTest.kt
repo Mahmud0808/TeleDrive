@@ -9,10 +9,15 @@ import com.drdisagree.teledrive.core.media.MediaInfo
 import com.drdisagree.teledrive.core.media.MediaMetadataExtractor
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramLimits
+import com.drdisagree.teledrive.core.crypto.SecureFileDeleter
+import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.transfer.CountingBackupSessionTracker
+import com.drdisagree.teledrive.core.transfer.MissingSourceCleaner
+import com.drdisagree.teledrive.core.transfer.PartUploader
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
 import com.drdisagree.teledrive.data.local.entity.BackupRecordEntity
 import com.drdisagree.teledrive.data.local.entity.FileEntity
+import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.domain.model.BackupSessionStatus
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.BackupTrigger
@@ -28,6 +33,7 @@ import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.DecideBackupActionUseCase
 import com.drdisagree.teledrive.domain.usecase.EvaluateExclusionsUseCase
 import com.drdisagree.teledrive.domain.usecase.ValidateUploadUseCase
+import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import java.nio.file.Files
@@ -136,6 +142,34 @@ class BackupScanTest {
         val states = database.transferDao().bySession(sessionId).associate { it.displayName to it.state }
         assertEquals(TransferState.CANCELLED, states["b.jpg"])
         assertEquals(TransferState.QUEUED, states["a.jpg"])
+    }
+
+    @Test
+    fun `a queued backup whose file was deleted is removed with its transfer`() = runBlocking {
+        val gone = File(media, "gone.jpg").apply { writeText("g") }
+        File(media, "kept.jpg").writeText("k")
+        val sessionId = (backups(exclude = null).startBackup(BackupTrigger.MANUAL) as AppResult.Success).value!!
+        val goneId = database.fileDao().byLocalPath(gone.absolutePath, TEST_CHAT)!!.id
+        gone.delete()
+
+        transfers().enqueuePendingUploads()
+
+        assertNull(database.fileDao().byId(goneId))
+        val names = database.transferDao().bySession(sessionId).map { it.displayName }
+        assertEquals(listOf("kept.jpg"), names)
+    }
+
+    @Test
+    fun `a file on a folder that is no longer there is kept`() = runBlocking {
+        val drive = File(media, "USB").apply { mkdirs() }
+        val photo = File(drive, "p.jpg").apply { writeText("p") }
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+        val fileId = database.fileDao().byLocalPath(photo.absolutePath, TEST_CHAT)!!.id
+        drive.deleteRecursively()
+
+        transfers().enqueuePendingUploads()
+
+        assertNotNull(database.fileDao().byId(fileId))
     }
 
     @Test
@@ -360,6 +394,29 @@ class BackupScanTest {
         backupSessionTracker = CountingBackupSessionTracker(
             database.transferDao(),
             database.backupDao()
+        ),
+        missingSourceCleaner = MissingSourceCleaner(
+            fileDao = database.fileDao(),
+            transferDao = database.transferDao(),
+            backupDao = database.backupDao(),
+            partUploader = PartUploader(
+                storagePaths = unused(),
+                telegramClient = unused(),
+                filePartDao = database.filePartDao(),
+                manifestCodec = ManifestCodec(StreamCrypto(), testDriveKeys()),
+                streamCrypto = StreamCrypto(),
+                driveKeys = testDriveKeys(),
+                thumbnailStore = unused(),
+                dispatchers = unused(),
+                pendingDeleteDao = database.pendingDeleteDao(),
+                publishScheduler = unused()
+            ),
+            thumbnailDao = database.thumbnailDao(),
+            secureFileDeleter = SecureFileDeleter(),
+            backupSessionTracker = CountingBackupSessionTracker(
+                database.transferDao(),
+                database.backupDao()
+            )
         )
     )
 

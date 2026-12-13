@@ -8,4 +8,8 @@ data class PendingDeleteEntity(
     val chatId: Long,
     val messageId: Long,
     val fileId: String
-)
+) {
+    companion object {
+        const val NO_FILE = ""
+    }
+}

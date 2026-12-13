@@ -35,7 +35,8 @@ class TransferQueueDrainer(
     private val networkMonitor: NetworkMonitor,
     private val powerMonitor: PowerMonitor,
     private val backupResumeScheduler: BackupResumeScheduler,
-    private val damagedUploadNotifier: DamagedUploadNotifier
+    private val damagedUploadNotifier: DamagedUploadNotifier,
+    private val missingSourceCleaner: MissingSourceCleaner
 ) {
 
     private val claimLock = Mutex()
@@ -194,6 +195,13 @@ class TransferQueueDrainer(
                 is TransferOutcome.Canceled -> {
                     markState(transferId, TransferState.CANCELLED)
                     refreshSession(current.backupSessionId)
+                    return
+                }
+
+                is TransferOutcome.SourceGone -> {
+                    current.fileId?.let { fileId ->
+                        withContext(NonCancellable) { missingSourceCleaner.purge(listOf(fileId)) }
+                    }
                     return
                 }
 

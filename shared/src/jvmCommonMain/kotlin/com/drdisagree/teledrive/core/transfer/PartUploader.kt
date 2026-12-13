@@ -7,15 +7,19 @@ import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.HashAccumulator
 import com.drdisagree.teledrive.core.media.ThumbnailStore
+import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramUploadEvent
 import com.drdisagree.teledrive.data.local.dao.FilePartDao
+import com.drdisagree.teledrive.data.local.dao.PendingDeleteDao
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.FilePartEntity
+import com.drdisagree.teledrive.data.local.entity.PendingDeleteEntity
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
 import java.io.File
 import java.io.InputStream
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -33,7 +37,9 @@ class PartUploader(
     private val streamCrypto: StreamCrypto,
     private val driveKeys: DriveKeys,
     private val thumbnailStore: ThumbnailStore,
-    private val dispatchers: DispatcherProvider
+    private val dispatchers: DispatcherProvider,
+    private val pendingDeleteDao: PendingDeleteDao,
+    private val publishScheduler: PublishScheduler
 ) {
 
     fun upload(
@@ -134,15 +140,25 @@ class PartUploader(
     }
 
     suspend fun discardParts(fileId: String) {
-        val parts = filePartDao.partsOf(fileId)
-        for ((chatId, group) in parts.groupBy { it.chatId }) {
-            if (chatId == null) continue
-            val messageIds = group.mapNotNull { it.messageId }
-            if (messageIds.isEmpty()) continue
-            runCatching { telegramClient.deleteMessages(chatId, messageIds) }
-                .onFailure { SafeLog.w(TAG, "Could not drop ${messageIds.size} orphan parts", it) }
+        val sent = filePartDao.partsOf(fileId).mapNotNull { part ->
+            val chatId = part.chatId ?: return@mapNotNull null
+            val messageId = part.messageId ?: return@mapNotNull null
+            PendingDeleteEntity(chatId, messageId, PendingDeleteEntity.NO_FILE)
         }
+        if (sent.isNotEmpty()) pendingDeleteDao.upsertAll(sent)
         filePartDao.deleteFor(listOf(fileId))
+        for ((chatId, group) in sent.groupBy { it.chatId }) {
+            val messageIds = group.map { it.messageId }
+            try {
+                telegramClient.deleteMessages(chatId, messageIds)
+                pendingDeleteDao.clear(chatId, messageIds)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                SafeLog.w(TAG, "Deleting ${messageIds.size} orphan parts later", e)
+                publishScheduler.kick()
+            }
+        }
     }
 
     private fun writePart(

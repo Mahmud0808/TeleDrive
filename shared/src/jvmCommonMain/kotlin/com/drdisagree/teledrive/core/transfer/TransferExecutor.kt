@@ -102,18 +102,34 @@ class TransferExecutor(
         }
     }
 
-    suspend fun execute(transfer: TransferEntity): TransferOutcome = try {
-        when (transfer.type) {
-            TransferType.UPLOAD, TransferType.BACKUP -> executeUpload(transfer)
-            TransferType.DOWNLOAD, TransferType.RESTORE -> executeDownload(transfer)
+    suspend fun execute(transfer: TransferEntity): TransferOutcome {
+        val outcome = try {
+            when (transfer.type) {
+                TransferType.UPLOAD, TransferType.BACKUP -> executeUpload(transfer)
+                TransferType.DOWNLOAD, TransferType.RESTORE -> executeDownload(transfer)
+            }
+        } catch (_: KeyUnavailableException) {
+            TransferOutcome.Failed(messages.keyMissing)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Throwable) {
+            SafeLog.w(TAG, "Transfer ${transfer.id} failed unexpectedly", e)
+            TransferOutcome.Failed(messages.unexpected)
         }
-    } catch (_: KeyUnavailableException) {
-        TransferOutcome.Failed(messages.keyMissing)
-    } catch (e: CancellationException) {
-        throw e
-    } catch (e: Throwable) {
-        SafeLog.w(TAG, "Transfer ${transfer.id} failed unexpectedly", e)
-        TransferOutcome.Failed(messages.unexpected)
+        return if (outcome is TransferOutcome.Failed && sourceGone(transfer)) {
+            TransferOutcome.SourceGone
+        } else {
+            outcome
+        }
+    }
+
+    private suspend fun sourceGone(transfer: TransferEntity): Boolean {
+        if (transfer.type != TransferType.UPLOAD && transfer.type != TransferType.BACKUP) return false
+        val entity = transfer.fileId?.let { fileDao.byId(it) } ?: return false
+        val localPath = entity.localPath ?: return false
+        return entity.messageId == null &&
+                entity.remoteFileId == null &&
+                MissingSourceCleaner.isGone(File(localPath))
     }
 
     private suspend fun executeUpload(transfer: TransferEntity): TransferOutcome {

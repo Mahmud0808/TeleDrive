@@ -15,6 +15,7 @@ val transferEngineModule = module {
     singleOf(::LocalStreamServer)
     singleOf(::MediaSourceFactory)
     singleOf(::StreamedFrameSource)
+    singleOf(::MissingSourceCleaner)
     singleOf(::TransferExecutor)
     singleOf(::TransferQueueDrainer)
 }

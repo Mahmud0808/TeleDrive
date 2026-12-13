@@ -532,6 +532,18 @@ interface FileDao {
     suspend fun localOnlyFileIds(chatId: Long?): List<String>
 
     @Query(
+        """SELECT id, localPath FROM files
+           WHERE messageId IS NULL
+             AND remoteFileId IS NULL
+             AND localPath IS NOT NULL
+             AND id NOT IN (
+                 SELECT fileId FROM transfers
+                  WHERE fileId IS NOT NULL AND state = 'RUNNING'
+             )"""
+    )
+    suspend fun unsentLocalCopies(): List<LocalCopyRef>
+
+    @Query(
         """SELECT id FROM files
            WHERE trashedAt IS NULL
              AND messageId IS NULL

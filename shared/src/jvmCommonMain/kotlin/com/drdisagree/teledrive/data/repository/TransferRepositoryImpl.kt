@@ -10,6 +10,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.telegram.TelegramLimits
 import com.drdisagree.teledrive.core.transfer.BackupSessionTracker
 import com.drdisagree.teledrive.core.transfer.FileParts
+import com.drdisagree.teledrive.core.transfer.MissingSourceCleaner
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.TransferDao
@@ -42,7 +43,8 @@ class TransferRepositoryImpl(
     private val validateUpload: ValidateUploadUseCase,
     private val storageInspector: StorageInspector,
     private val backupSessionTracker: BackupSessionTracker,
-    private val driveKeys: DriveKeys
+    private val driveKeys: DriveKeys,
+    private val missingSourceCleaner: MissingSourceCleaner
 ) : TransferRepository {
 
     private val enqueueLock = Mutex()
@@ -89,6 +91,7 @@ class TransferRepositoryImpl(
      * dropped.
      */
     override suspend fun enqueuePendingUploads(): AppResult<Int> {
+        missingSourceCleaner.sweep()
         val chatId = settingsRepository.preferences.first().storageChatId
         val pending = fileDao.localOnlyFileIds(chatId)
         val orphaned = fileDao.queuedWithoutTransferFileIds(chatId)
@@ -383,6 +386,7 @@ class TransferRepositoryImpl(
         fileDao.clearStaleQueuedStates()
         fileDao.clearStaleFailedStates()
         fileDao.deleteCancelledBackupEntries()
+        missingSourceCleaner.sweep()
     }
 
     override suspend fun requeueRunningBackups() {

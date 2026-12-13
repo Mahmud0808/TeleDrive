@@ -2,21 +2,25 @@ package com.drdisagree.teledrive.core.transfer
 
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import com.drdisagree.teledrive.core.crypto.SecureFileDeleter
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
-import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.network.NetworkStatus
 import com.drdisagree.teledrive.data.local.database.TeleDriveDatabase
+import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.TransferEntity
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.repository.ActiveChannel
 import com.drdisagree.teledrive.data.repository.FakeSettings
 import com.drdisagree.teledrive.data.repository.FolderPathResolver
+import com.drdisagree.teledrive.domain.model.BackupState
+import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.model.UserPreferences
 import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 import java.io.File
+import java.nio.file.Files
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -24,6 +28,7 @@ import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -107,6 +112,41 @@ class BackupHoldDrainTest {
     }
 
     @Test
+    fun `an upload whose file was deleted is removed instead of failing`() = runBlocking {
+        val folder = Files.createTempDirectory("drain-source").toFile()
+        try {
+            database.fileDao().upsert(
+                FileEntity(
+                    id = "file",
+                    folderId = null,
+                    name = "gone.jpg",
+                    sizeBytes = 1,
+                    mimeType = "image/jpeg",
+                    category = FileCategory.IMAGE,
+                    localPath = File(folder, "gone.jpg").absolutePath,
+                    contentHash = null,
+                    chatId = null,
+                    messageId = null,
+                    remoteFileId = null,
+                    remoteUniqueId = null,
+                    backupState = BackupState.QUEUED,
+                    createdAt = 1,
+                    modifiedAt = 1,
+                    addedAt = 1
+                )
+            )
+            queue("upload", TransferType.UPLOAD, fileId = "file")
+
+            drainer(UserPreferences(), charging = true).drain(isStopped = { false }, onTerminalFailure = {})
+
+            assertNull(transfers.byId("upload"))
+            assertNull(database.fileDao().byId("file"))
+        } finally {
+            folder.deleteRecursively()
+        }
+    }
+
+    @Test
     fun `holding backups puts running backups back in the queue and leaves other uploads running`() =
         runBlocking {
             queue("backup", TransferType.BACKUP)
@@ -120,12 +160,12 @@ class BackupHoldDrainTest {
             assertEquals(TransferState.RUNNING, transfers.byId("upload")!!.state)
         }
 
-    private suspend fun queue(id: String, type: TransferType) {
+    private suspend fun queue(id: String, type: TransferType, fileId: String? = null) {
         transfers.upsert(
             TransferEntity(
                 id = id,
                 type = type,
-                fileId = null,
+                fileId = fileId,
                 displayName = id,
                 localPath = null,
                 chatId = null,
@@ -146,6 +186,18 @@ class BackupHoldDrainTest {
     ): TransferQueueDrainer {
         val settings = FakeSettings(prefs.copy(transferRetryCount = 0))
         val codec = ManifestCodec(StreamCrypto(), testDriveKeys())
+        val partUploader = PartUploader(
+            storagePaths = unused(),
+            telegramClient = unused(),
+            filePartDao = database.filePartDao(),
+            manifestCodec = codec,
+            streamCrypto = StreamCrypto(),
+            driveKeys = testDriveKeys(),
+            thumbnailStore = unused(),
+            dispatchers = unused(),
+            pendingDeleteDao = database.pendingDeleteDao(),
+            publishScheduler = unused()
+        )
         val executor = TransferExecutor(
             messages = namedErrorMessages(),
             storagePaths = unused(),
@@ -166,10 +218,7 @@ class BackupHoldDrainTest {
             fileImporter = unused(),
             settingsRepository = settings,
             filePartDao = database.filePartDao(),
-            partUploader = PartUploader(
-                unused(), unused(), database.filePartDao(), codec, StreamCrypto(), testDriveKeys(),
-                unused(), unused<DispatcherProvider>()
-            ),
+            partUploader = partUploader,
             partDownloader = PartDownloader(
                 unused(), database.filePartDao(), StreamCrypto(), testDriveKeys(), unused()
             ),
@@ -186,7 +235,16 @@ class BackupHoldDrainTest {
             networkMonitor = FakeNetworkMonitor(network),
             powerMonitor = FakePowerMonitor(charging),
             backupResumeScheduler = resume,
-            damagedUploadNotifier = {}
+            damagedUploadNotifier = {},
+            missingSourceCleaner = MissingSourceCleaner(
+                fileDao = database.fileDao(),
+                transferDao = transfers,
+                backupDao = database.backupDao(),
+                partUploader = partUploader,
+                thumbnailDao = database.thumbnailDao(),
+                secureFileDeleter = SecureFileDeleter(),
+                backupSessionTracker = NoOpBackupSessionTracker()
+            )
         )
     }
 }
