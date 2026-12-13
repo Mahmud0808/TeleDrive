@@ -262,6 +262,9 @@ class FileRepositoryImpl(
     override fun observeFolder(id: String): Flow<DriveFolder?> =
         folderDao.observeById(id).map { it?.toDomain() }
 
+    override fun observeFolderPath(id: String): Flow<List<DriveFolder>> =
+        folderDao.observePath(id).map { path -> path.map { it.toDomain() } }
+
     override suspend fun getFolder(id: String): DriveFolder? = folderDao.byIdWithCount(id)?.toDomain()
 
     override fun observeFavoriteFolders(): Flow<List<DriveFolder>> =

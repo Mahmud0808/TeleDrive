@@ -176,13 +176,22 @@ class FilesViewModel(
 
     private val currentFolder: Flow<DriveFolder?> = folderFlow()
 
+    private val folderPath: Flow<List<DriveFolder>> =
+        folderId?.let(fileRepository::observeFolderPath) ?: flowOf(emptyList())
+
+    private val insideHidden: Flow<Boolean> = folderPath.map { path -> path.any { it.isHidden } }
+        .distinctUntilChanged()
+
+    private val insideArchived: Flow<Boolean> = folderPath.map { path -> path.any { it.isArchived } }
+        .distinctUntilChanged()
+
     private val querySpec: Flow<FileQuerySpec> =
-        combine(settingsRepository.preferences, currentFolder) { prefs, folder ->
+        combine(settingsRepository.preferences, insideHidden, insideArchived) { prefs, hidden, archived ->
             FileQuerySpec(
                 folderId = folderId,
                 filterByFolder = true,
-                showHidden = folder?.isHidden == true,
-                showArchived = folder?.isArchived == true,
+                showHidden = hidden,
+                showArchived = archived,
                 sortField = prefs.sortField,
                 sortDirection = prefs.sortDirection
             )
@@ -216,13 +225,13 @@ class FilesViewModel(
         selectionCapabilities,
         folderSelection,
         currentFolder,
-        combine(settingsRepository.preferences, currentFolder) { prefs, folder ->
-            prefs to folder
-        }.flatMapLatest { (prefs, folder) ->
+        combine(settingsRepository.preferences, insideHidden, insideArchived) { prefs, hidden, archived ->
+            Triple(prefs, hidden, archived)
+        }.flatMapLatest { (prefs, hidden, archived) ->
             fileRepository.observeFolders(
                 parentId = folderId,
-                showHidden = folder?.isHidden == true,
-                showArchived = folder?.isArchived == true,
+                showHidden = hidden,
+                showArchived = archived,
                 sortField = prefs.sortField,
                 sortDirection = prefs.sortDirection
             )

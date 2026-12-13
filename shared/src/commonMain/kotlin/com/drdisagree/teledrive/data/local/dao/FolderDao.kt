@@ -58,6 +58,19 @@ interface FolderDao {
     fun observeById(id: String): Flow<FolderEntity?>
 
     @Query(
+        """WITH RECURSIVE up(id, depth) AS (
+               SELECT id, 0 FROM folders WHERE id = :id
+               UNION ALL
+               SELECT folders.parentId, up.depth + 1 FROM folders
+               JOIN up ON folders.id = up.id
+               WHERE folders.parentId IS NOT NULL AND up.depth < 64
+           )
+           SELECT folders.* FROM folders JOIN up ON folders.id = up.id
+           ORDER BY up.depth DESC"""
+    )
+    fun observePath(id: String): Flow<List<FolderEntity>>
+
+    @Query(
         """SELECT folders.*,
                   (SELECT COUNT(*) FROM files
                     WHERE files.folderId = folders.id AND files.trashedAt IS NULL
