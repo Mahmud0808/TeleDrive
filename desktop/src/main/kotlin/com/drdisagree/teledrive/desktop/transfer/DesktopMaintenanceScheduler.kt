@@ -93,13 +93,13 @@ class DesktopMaintenanceScheduler(
                 backUp(BackupTrigger.SCHEDULED)
             }
         }
-        jobs += scope.launch {
-            while (isActive) {
-                delay(SWEEP_INTERVAL_MINUTES.minutes)
-                backUp(BackupTrigger.AUTOMATIC)
-            }
-        }
         if (instantBackup) {
+            jobs += scope.launch {
+                while (isActive) {
+                    delay(SWEEP_INTERVAL_MINUTES.minutes)
+                    backUp(BackupTrigger.AUTOMATIC)
+                }
+            }
             jobs += scope.launch {
                 backupFolders()
                     .flatMapLatest { folderWatcher.changes(it) }

@@ -49,7 +49,7 @@ class WorkMaintenanceScheduler(
             mediaTriggerScheduler.cancel()
         }
 
-        if (backupEnabled) {
+        if (backupEnabled && instantBackup) {
             workManager.enqueueUniquePeriodicWork(
                 MediaSweepWorker.UNIQUE_NAME,
                 ExistingPeriodicWorkPolicy.UPDATE,
