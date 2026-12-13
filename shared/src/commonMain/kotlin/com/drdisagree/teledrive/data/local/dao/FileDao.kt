@@ -109,6 +109,9 @@ interface FileDao {
     fun observeGalleryDays(query: RoomRawQuery): Flow<List<GalleryDayRow>>
 
     @RawQuery(observedEntities = [FileEntity::class, FolderEntity::class])
+    fun observeHiddenAlbums(query: RoomRawQuery): Flow<List<AlbumSummary>>
+
+    @RawQuery(observedEntities = [FileEntity::class, FolderEntity::class])
     fun observeList(query: RoomRawQuery): Flow<List<FileEntity>>
 
     @RawQuery

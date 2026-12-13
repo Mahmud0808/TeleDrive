@@ -3,6 +3,7 @@ package com.drdisagree.teledrive.data.repository
 import androidx.paging.PagingSource
 import com.drdisagree.teledrive.data.local.FileQueryBuilder
 import com.drdisagree.teledrive.data.local.entity.FileEntity
+import com.drdisagree.teledrive.data.local.entity.FolderEntity
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
@@ -59,6 +60,39 @@ class GalleryQueryTest {
         val days = files.observeGalleryDays(query).first()
 
         assertEquals(listOf("2026-03-02" to 1, "2026-03-01" to 2), days.map { it.day to it.count })
+    }
+
+    @Test
+    fun `hidden grid album days and preview ids agree after restoring a tree`() = runBlocking {
+        val folders = harness.database.folderDao()
+        folders.upsert(FolderEntity("a", TEST_CHAT, null, "A", isHidden = true, createdAt = 1, modifiedAt = 1))
+        folders.upsert(FolderEntity("b", TEST_CHAT, "a", "B", createdAt = 1, modifiedAt = 1))
+        files.upsert(photo("nested", 1).copy(folderId = "b"))
+        files.upsert(photo("private", 2).copy(folderId = "b", isHidden = true))
+        files.upsert(photo("loose", 3).copy(isHidden = true))
+        files.upsert(photo("normal", 4))
+        files.upsert(photo("not-media", 5).copy(isHidden = true, category = FileCategory.AUDIO))
+        files.upsert(photo("other", 6).copy(isHidden = true, chatId = TEST_CHAT + 1))
+        val hidden = spec(SortDirection.DESCENDING).copy(hiddenOnly = true, showHidden = true)
+        assertEquals(emptyList<String>(), files.idList(FileQueryBuilder.buildIds(hidden.copy(chatId = null))))
+        val album = hidden.copy(folderId = "b", filterByFolder = true)
+        val albums = files.observeHiddenAlbums(FileQueryBuilder.buildHiddenAlbums(TEST_CHAT))
+        suspend fun ids(query: FileQuerySpec) = files.idList(FileQueryBuilder.buildIds(query))
+        assertEquals(listOf("loose", "private", "nested"), ids(hidden))
+        assertEquals(listOf("private", "nested"), ids(album))
+        assertEquals(listOf("normal"), ids(spec(SortDirection.DESCENDING)))
+        assertEquals(listOf(1, 2), albums.first().map { it.itemCount })
+        assertEquals(listOf("loose", "private"), albums.first().map { it.coverFileId })
+        val days = files.observeGalleryDays(FileQueryBuilder.buildGalleryDays(hidden))
+        assertEquals(3, days.first().sumOf { it.count })
+        folders.setHidden("a", false, 10)
+        assertEquals(listOf("private"), ids(album))
+        assertEquals(listOf(1, 1), albums.first().map { it.itemCount })
+        assertEquals(listOf("normal", "nested"), ids(spec(SortDirection.DESCENDING)))
+        files.setHidden(listOf("private"), false)
+        assertEquals(emptyList<String>(), ids(album))
+        assertEquals(listOf("loose"), albums.first().map { it.coverFileId })
+        assertEquals(1, days.first().sumOf { it.count })
     }
 
     private fun spec(direction: SortDirection) = FileQuerySpec(

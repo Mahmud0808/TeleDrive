@@ -21,6 +21,8 @@ interface FileRepository {
 
     fun pagedGallery(spec: FileQuerySpec): Flow<PagingData<GalleryEntry>>
 
+    fun observeHiddenAlbums(): Flow<List<MediaAlbum>>
+
     fun galleryDays(spec: FileQuerySpec): Flow<List<GalleryDay>>
 
     fun observeFiles(spec: FileQuerySpec): Flow<List<DriveFile>>

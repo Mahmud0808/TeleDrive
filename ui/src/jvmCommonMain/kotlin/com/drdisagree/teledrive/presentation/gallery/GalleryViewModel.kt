@@ -24,6 +24,7 @@ import com.drdisagree.teledrive.domain.repository.SyncRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
+import com.drdisagree.teledrive.presentation.collection.HiddenGalleryRoute
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.ListPosition
 import com.drdisagree.teledrive.presentation.common.UiText
@@ -87,12 +88,16 @@ class GalleryViewModel(
         if (this is AppResult.Failure) report(error)
     }
 
-    private val route: Route.GalleryAlbum? = runCatching {
+    private val hiddenRoute = if (savedStateHandle.contains("overview")) {
+        savedStateHandle.toRoute<HiddenGalleryRoute>()
+    } else null
+    private val route = if (hiddenRoute == null && savedStateHandle.contains("title")) {
         savedStateHandle.toRoute<Route.GalleryAlbum>()
-    }.getOrNull()
+    } else null
 
-    private val albumFolderId: String? = route?.folderId
-    private val isAlbumView: Boolean = route != null
+    private val albumFolderId = hiddenRoute?.folderId ?: route?.folderId
+    val hidden = hiddenRoute != null
+    private val isAlbumView = route != null || hiddenRoute?.overview == false
 
     private val tab = MutableStateFlow(GalleryTab.ALL)
     private val sort = settingsRepository.preferences
@@ -121,7 +126,8 @@ class GalleryViewModel(
                 GalleryTab.VIDEOS -> listOf(FileCategory.VIDEO)
                 else -> listOf(FileCategory.IMAGE, FileCategory.VIDEO)
             },
-            showHidden = false,
+            hiddenOnly = hidden,
+            showHidden = hidden,
             showArchived = false,
             sortField = field,
             sortDirection = direction
@@ -133,22 +139,20 @@ class GalleryViewModel(
         .distinctUntilChanged()
         .flatMapLatest {
             if (isAlbumView) flowOf(emptyList())
+            else if (hidden) fileRepository.observeHiddenAlbums()
             else fileRepository.observeAlbums(showHidden = false, showArchived = false)
         }
 
-    val previewSequence: StateFlow<PreviewSequence> = combine(tab, sort) { current, (field, dir) ->
+    val previewSequence: StateFlow<PreviewSequence?> = spec.map { query ->
         PreviewSequence(
-            folderId = albumFolderId,
-            filterByFolder = isAlbumView,
-            categories = when (current) {
-                GalleryTab.PHOTOS -> listOf(FileCategory.IMAGE)
-                GalleryTab.VIDEOS -> listOf(FileCategory.VIDEO)
-                else -> listOf(FileCategory.IMAGE, FileCategory.VIDEO)
-            },
-            sortField = field,
-            sortDirection = dir
+            hiddenOnly = query.hiddenOnly,
+            folderId = query.folderId,
+            filterByFolder = query.filterByFolder,
+            categories = query.categories,
+            sortField = query.sortField,
+            sortDirection = query.sortDirection
         )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PreviewSequence())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val pagedMedia: Flow<PagingData<GalleryListItem>> = spec
         .flatMapLatest { current ->
@@ -158,8 +162,17 @@ class GalleryViewModel(
 
     private val selectionCapabilities: Flow<Pair<Set<String>, SelectionCapabilities>> = selection
         .flatMapLatest { ids ->
-            flow {
-                emit(ids to SelectionCapabilities.of(fileRepository.getFiles(ids.toList())))
+            if (hidden && ids.isNotEmpty()) {
+                spec.flatMapLatest { fileRepository.observeFiles(it) }.map { media ->
+                    val selected = media.filter { it.id in ids }
+                    val valid = selected.map { it.id }.toSet()
+                    if (valid != ids) selection.compareAndSet(ids, valid)
+                    valid to SelectionCapabilities.of(selected)
+                }
+            } else {
+                flow {
+                    emit(ids to SelectionCapabilities.of(fileRepository.getFiles(ids.toList())))
+                }
             }
         }
 
@@ -181,7 +194,7 @@ class GalleryViewModel(
         GalleryUiState(
             tab = currentTab,
             albums = albumList,
-            albumTitle = route?.title,
+            albumTitle = hiddenRoute?.title ?: route?.title,
             viewMode = mode,
             isAlbumView = isAlbumView,
             gridSize = gridSize,
@@ -414,6 +427,7 @@ class GalleryViewModel(
     val albumInfo: StateFlow<DriveFolder?> = _albumInfo.asStateFlow()
 
     fun openAlbumMenu(folderId: String) {
+        if (hidden) return
         viewModelScope.launch { _albumFolder.value = fileRepository.getFolder(folderId) }
     }
 

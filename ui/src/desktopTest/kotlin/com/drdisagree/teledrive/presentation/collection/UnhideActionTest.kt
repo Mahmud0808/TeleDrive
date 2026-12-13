@@ -15,26 +15,28 @@ import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
+import com.drdisagree.teledrive.domain.model.UserPreferences
 import com.drdisagree.teledrive.domain.repository.FileRepository
+import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.PlatformCapabilities
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.files_unhide
 import com.drdisagree.teledrive.testing.unused
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
-import org.junit.BeforeClass
-import org.junit.AfterClass
 import org.jetbrains.compose.resources.getString
+import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
 
@@ -74,7 +76,10 @@ class UnhideActionTest {
         }
         val model = CollectionViewModel(
             SavedStateHandle(mapOf("type" to CollectionType.HIDDEN.name)),
-            files, unused(), unused(), MakeAvailableOfflineUseCase(files, unused())
+            files, unused(), unused(), MakeAvailableOfflineUseCase(files, unused()),
+            object : SettingsRepository by unused() {
+                override val preferences = flowOf(UserPreferences())
+            }
         )
         val label = runBlocking { getString(Res.string.files_unhide) }
         rule.setContent {
