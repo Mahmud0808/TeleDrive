@@ -22,6 +22,8 @@ import com.drdisagree.teledrive.core.media.ThumbnailModel
 import com.drdisagree.teledrive.core.media.ThumbnailSupport
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.TransferTask
+import com.drdisagree.teledrive.presentation.components.ICON_CHIP_ALPHA
+import com.drdisagree.teledrive.presentation.components.chartColor
 import com.drdisagree.teledrive.presentation.components.iconFor
 
 /** The category comes from the file name because a transfer can outlive its file record. */
@@ -36,16 +38,21 @@ fun TransferThumbnail(
     val canHaveThumbnail = transfer.fileId != null &&
             ThumbnailSupport.supports(transfer.displayName, MimeTypes.fromFileName(transfer.displayName))
     var failed by remember(transfer.fileId) { mutableStateOf(false) }
+    val fileId = transfer.fileId
+    val showsPreview = canHaveThumbnail && fileId != null && !failed
+    val tint = category.chartColor()
 
     Box(
         modifier = modifier
             .size(44.dp)
             .clip(MaterialTheme.shapes.medium)
-            .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+            .background(
+                if (showsPreview) MaterialTheme.colorScheme.surfaceContainerHighest
+                else tint.copy(alpha = ICON_CHIP_ALPHA)
+            ),
         contentAlignment = Alignment.Center
     ) {
-        val fileId = transfer.fileId
-        if (canHaveThumbnail && fileId != null && !failed) {
+        if (showsPreview && fileId != null) {
             AsyncImage(
                 model = ThumbnailModel(fileId),
                 contentDescription = null,
@@ -58,7 +65,7 @@ fun TransferThumbnail(
                 imageVector = iconFor(transfer.displayName),
                 contentDescription = null,
                 modifier = Modifier.size(22.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
+                tint = tint
             )
         }
     }

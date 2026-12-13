@@ -58,12 +58,20 @@ fun FileThumbnail(
                 onError = { failed = true }
             )
         } else {
-            Icon(
-                imageVector = iconFor(file.name, file.mimeType, file.category),
-                contentDescription = contentDescription,
-                modifier = Modifier.size(28.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            val tint = file.category.chartColor()
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(tint.copy(alpha = ICON_CHIP_ALPHA)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = iconFor(file.name, file.mimeType, file.category),
+                    contentDescription = contentDescription,
+                    modifier = Modifier.size(28.dp),
+                    tint = tint
+                )
+            }
         }
 
         if (file.category == FileCategory.VIDEO) {
@@ -98,4 +106,5 @@ fun FileThumbnail(
 
 private val SCRIM = Color.Black.copy(alpha = 0.45f)
 private const val BADGE_RATIO = 0.34f
+internal const val ICON_CHIP_ALPHA = 0.16f
 private val DURATION_MIN_SIDE = 72.dp
