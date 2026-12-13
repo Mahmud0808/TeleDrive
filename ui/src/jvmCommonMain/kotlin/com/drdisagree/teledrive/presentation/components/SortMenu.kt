@@ -75,10 +75,11 @@ internal fun SortMenu(
                         }
                     } else null,
                     onClick = {
-                        val newDirection = if (selected && ascending) {
-                            SortDirection.DESCENDING
-                        } else {
-                            SortDirection.ASCENDING
+                        val newDirection = when {
+                            selected && ascending -> SortDirection.DESCENDING
+                            selected -> SortDirection.ASCENDING
+                            field in LARGEST_FIRST -> SortDirection.DESCENDING
+                            else -> SortDirection.ASCENDING
                         }
                         onSelect(field, newDirection)
                     }
@@ -89,6 +90,13 @@ internal fun SortMenu(
 }
 
 internal val FILE_SORT_FIELDS = FileSortField.entries - FileSortField.DATE_TAKEN
+
+private val LARGEST_FIRST = setOf(
+    FileSortField.DATE_MODIFIED,
+    FileSortField.DATE_TAKEN,
+    FileSortField.DATE_ADDED,
+    FileSortField.SIZE
+)
 
 internal val ALBUM_SORT_FIELDS = listOf(
     FileSortField.DATE_TAKEN,
