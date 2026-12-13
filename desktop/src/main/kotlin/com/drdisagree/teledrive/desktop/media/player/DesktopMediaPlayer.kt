@@ -87,7 +87,7 @@ fun DesktopMediaPlayer(
     var controlsVisible by remember { mutableStateOf(true) }
     var interactionTick by remember { mutableIntStateOf(0) }
 
-    val player = remember {
+    val player = remember(mrl) {
         factory.mediaPlayers().newEmbeddedMediaPlayer().apply {
             if (!isAudio) videoSurface().set(composeVideoSurface { frame = it })
             events().addMediaPlayerEventListener(object : MediaPlayerEventAdapter() {
@@ -108,7 +108,7 @@ fun DesktopMediaPlayer(
 
                 override fun paused(mediaPlayer: MediaPlayer) {
                     playing = false
-                    savePosition(mediaPlayer.status().time(), mediaPlayer.status().length())
+                    savePosition(timeMs, durationMs)
                 }
 
                 override fun finished(mediaPlayer: MediaPlayer) {
@@ -155,11 +155,8 @@ fun DesktopMediaPlayer(
 
     DisposableEffect(mrl) {
         onDispose {
-            runCatching {
-                savePosition(player.status().time(), player.status().length())
-                player.controls().stop()
-                player.release()
-            }
+            savePosition(timeMs, durationMs)
+            VlcPlayback.releaseInBackground(player)
             fullscreenController?.let { controller ->
                 if (controller.isFullscreen()) controller.toggle()
             }

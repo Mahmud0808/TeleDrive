@@ -3,9 +3,11 @@ package com.drdisagree.teledrive.desktop.media.player
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.sun.jna.NativeLibrary
 import java.io.File
+import java.util.concurrent.Executors
 import uk.co.caprica.vlcj.binding.support.runtime.RuntimeUtil
 import uk.co.caprica.vlcj.factory.MediaPlayerFactory
 import uk.co.caprica.vlcj.factory.discovery.NativeDiscovery
+import uk.co.caprica.vlcj.player.base.MediaPlayer
 
 /**
  * Prefers the bundled libVLC (Windows, macOS, Linux AppImage), then the distro or system VLC;
@@ -20,6 +22,19 @@ object VlcPlayback {
     }
 
     val available: Boolean get() = factory != null
+
+    private val releaser = Executors.newSingleThreadExecutor { task ->
+        Thread(task, "vlc-release").apply { isDaemon = true }
+    }
+
+    fun releaseInBackground(player: MediaPlayer) {
+        releaser.execute {
+            runCatching {
+                player.controls().stop()
+                player.release()
+            }.onFailure { SafeLog.w(TAG, "Releasing a player failed: ${it.message}") }
+        }
+    }
 
     private fun createFactory(): MediaPlayerFactory {
         val bundle = bundled()
