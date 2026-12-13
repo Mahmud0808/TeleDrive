@@ -87,10 +87,14 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: TeleDrive-windows
-          path: |
-            desktop/build/compose/binaries/main/msi/*.msi
-            desktop/build/compose/binaries/main/exe/*.exe
+          name: TeleDrive-windows-msi
+          path: desktop/build/compose/binaries/main/msi/*.msi
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TeleDrive-windows-exe
+          path: desktop/build/compose/binaries/main/exe/*.exe
           if-no-files-found: error
 
   linux:
@@ -129,10 +133,14 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: TeleDrive-linux
-          path: |
-            desktop/build/deb/*.deb
-            desktop/build/rpm/*.rpm
+          name: TeleDrive-linux-deb
+          path: desktop/build/deb/*.deb
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TeleDrive-linux-rpm
+          path: desktop/build/rpm/*.rpm
           if-no-files-found: error
 
   appimage:
