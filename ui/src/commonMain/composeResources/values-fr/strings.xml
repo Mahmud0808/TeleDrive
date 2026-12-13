@@ -846,6 +846,9 @@
     <string name="settings_debug_logging">Journal de débogage</string>
     <string name="settings_share_debug_log">Partager le journal</string>
     <string name="settings_share_debug_log_subtitle">Envoyer le journal de débogage à joindre à un rapport de bug</string>
+    <string name="settings_show_debug_log">Afficher le fichier journal</string>
+    <string name="settings_show_debug_log_subtitle">Ouvrir le journal de débogage pour le joindre à un rapport de bug</string>
+    <string name="settings_debug_log_reveal_failed">Impossible d'ouvrir le dossier du journal</string>
     <string name="settings_debug_log_empty">Rien n'a encore été journalisé. Reproduisez le problème, puis partagez le journal.</string>
     <string name="settings_link_previews">Aperçus des liens</string>
     <string name="settings_link_previews_subtitle">Telegram récupère le titre et l'image des liens enregistrés</string>

@@ -864,6 +864,9 @@
     <string name="settings_debug_logging">Журнал отладки</string>
     <string name="settings_share_debug_log">Поделиться журналом</string>
     <string name="settings_share_debug_log_subtitle">Отправьте журнал отладки, чтобы приложить его к отчёту об ошибке</string>
+    <string name="settings_show_debug_log">Показать файл журнала</string>
+    <string name="settings_show_debug_log_subtitle">Открыть журнал отладки, чтобы приложить к отчёту об ошибке</string>
+    <string name="settings_debug_log_reveal_failed">Не удалось открыть папку журнала</string>
     <string name="settings_debug_log_empty">Пока ничего не записано. Повторите проблему, затем поделитесь журналом.</string>
     <string name="settings_link_previews">Предпросмотр ссылок</string>
     <string name="settings_link_previews_subtitle">Telegram загружает заголовок и картинку для сохраненных ссылок</string>

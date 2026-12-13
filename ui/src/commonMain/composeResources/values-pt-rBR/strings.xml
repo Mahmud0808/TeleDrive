@@ -828,6 +828,9 @@
     <string name="settings_debug_logging">Registro de depuração</string>
     <string name="settings_share_debug_log">Compartilhar registro</string>
     <string name="settings_share_debug_log_subtitle">Envie o registro de depuração para anexar a um relatório de bug</string>
+    <string name="settings_show_debug_log">Mostrar arquivo de log</string>
+    <string name="settings_show_debug_log_subtitle">Abrir o log de depuração para anexar a um relatório de erro</string>
+    <string name="settings_debug_log_reveal_failed">Não foi possível abrir a pasta do log</string>
     <string name="settings_debug_log_empty">Nada registrado ainda. Reproduza o problema e depois compartilhe o registro.</string>
     <string name="settings_link_previews">Pré-visualização de links</string>
     <string name="settings_link_previews_subtitle">O Telegram busca o título e a imagem dos links salvos</string>

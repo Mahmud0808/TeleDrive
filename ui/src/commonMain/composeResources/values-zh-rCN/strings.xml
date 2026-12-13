@@ -810,6 +810,9 @@
     <string name="settings_debug_logging">调试日志</string>
     <string name="settings_share_debug_log">分享日志</string>
     <string name="settings_share_debug_log_subtitle">发送调试日志以附加到错误报告</string>
+    <string name="settings_show_debug_log">显示日志文件</string>
+    <string name="settings_show_debug_log_subtitle">打开调试日志以附加到错误报告</string>
+    <string name="settings_debug_log_reveal_failed">无法打开日志文件夹</string>
     <string name="settings_debug_log_empty">暂无日志。请复现问题，然后分享日志。</string>
     <string name="settings_link_previews">链接预览</string>
     <string name="settings_link_previews_subtitle">Telegram 会获取已保存链接的标题和图片</string>

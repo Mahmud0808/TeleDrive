@@ -900,6 +900,9 @@
     <string name="settings_debug_logging">سجل تصحيح الأخطاء</string>
     <string name="settings_share_debug_log">مشاركة السجل</string>
     <string name="settings_share_debug_log_subtitle">أرسل سجل تصحيح الأخطاء لإرفاقه ببلاغ عن خطأ</string>
+    <string name="settings_show_debug_log">إظهار ملف السجل</string>
+    <string name="settings_show_debug_log_subtitle">افتح سجل التصحيح لإرفاقه بتقرير خطأ</string>
+    <string name="settings_debug_log_reveal_failed">تعذّر فتح مجلد السجل</string>
     <string name="settings_debug_log_empty">لم يُسجَّل شيء بعد. أعد إنتاج المشكلة، ثم شارك السجل.</string>
     <string name="settings_link_previews">معاينات الروابط</string>
     <string name="settings_link_previews_subtitle">يجلب Telegram العنوان والصورة للروابط المحفوظة</string>

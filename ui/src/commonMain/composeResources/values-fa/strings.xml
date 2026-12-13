@@ -828,6 +828,9 @@
     <string name="settings_debug_logging">گزارش اشکال‌زدایی</string>
     <string name="settings_share_debug_log">اشتراک‌گذاری گزارش</string>
     <string name="settings_share_debug_log_subtitle">ارسال گزارش اشکال‌زدایی برای پیوست به گزارش باگ</string>
+    <string name="settings_show_debug_log">نمایش فایل گزارش</string>
+    <string name="settings_show_debug_log_subtitle">گزارش اشکال‌زدایی را باز کنید تا به گزارش خطا پیوست شود</string>
+    <string name="settings_debug_log_reveal_failed">باز کردن پوشهٔ گزارش ممکن نشد</string>
     <string name="settings_debug_log_empty">هنوز چیزی ثبت نشده. مشکل را دوباره ایجاد کنید و سپس گزارش را به اشتراک بگذارید.</string>
     <string name="settings_link_previews">پیش‌نمایش پیوندها</string>
     <string name="settings_link_previews_subtitle">Telegram عنوان و تصویر پیوندهای ذخیره‌شده را دریافت می‌کند</string>

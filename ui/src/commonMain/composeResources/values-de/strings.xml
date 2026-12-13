@@ -828,6 +828,9 @@
     <string name="settings_debug_logging">Debug-Protokollierung</string>
     <string name="settings_share_debug_log">Protokoll teilen</string>
     <string name="settings_share_debug_log_subtitle">Debug-Protokoll senden, um es einem Fehlerbericht beizufügen</string>
+    <string name="settings_show_debug_log">Protokolldatei anzeigen</string>
+    <string name="settings_show_debug_log_subtitle">Debug-Protokoll öffnen, um es einem Fehlerbericht beizufügen</string>
+    <string name="settings_debug_log_reveal_failed">Protokollordner konnte nicht geöffnet werden</string>
     <string name="settings_debug_log_empty">Noch nichts protokolliert. Reproduzieren Sie das Problem und teilen Sie dann das Protokoll.</string>
     <string name="settings_link_previews">Linkvorschauen</string>
     <string name="settings_link_previews_subtitle">Telegram ruft Titel und Bild für gespeicherte Links ab</string>

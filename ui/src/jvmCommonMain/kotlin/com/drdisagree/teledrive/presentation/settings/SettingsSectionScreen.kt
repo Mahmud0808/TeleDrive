@@ -39,6 +39,7 @@ import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
 import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
+import com.drdisagree.teledrive.presentation.platform.LocalFileRevealer
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
 import com.drdisagree.teledrive.presentation.settings.sections.AccountSection
 import com.drdisagree.teledrive.presentation.settings.sections.AdvancedSection
@@ -53,6 +54,7 @@ import com.drdisagree.teledrive.resources.common_back
 import com.drdisagree.teledrive.resources.settings_cached_previews_thumbnails_temporary
 import com.drdisagree.teledrive.resources.settings_clear_cache_action
 import com.drdisagree.teledrive.resources.settings_clear_cache_title
+import com.drdisagree.teledrive.resources.settings_debug_log_reveal_failed
 import com.drdisagree.teledrive.resources.settings_files_stay_telegram_channel
 import com.drdisagree.teledrive.resources.settings_log
 import com.drdisagree.teledrive.resources.settings_log_telegram
@@ -81,10 +83,16 @@ fun SettingsSectionScreen(
 
     CollectSnackbarMessages(viewModel.messages, snackbarHostState)
     val fileSharer = LocalFileSharer.current
+    val fileRevealer = LocalFileRevealer.current
     val logChooserTitle = stringResource(Res.string.settings_share_debug_log)
+    val revealFailed = stringResource(Res.string.settings_debug_log_reveal_failed)
     LaunchedEffect(Unit) {
         viewModel.shareRequests.collect { request ->
-            fileSharer.share(request.paths, request.mimeType, logChooserTitle)
+            if (fileRevealer == null) {
+                fileSharer.share(request.paths, request.mimeType, logChooserTitle)
+            } else if (request.paths.none(fileRevealer::reveal)) {
+                snackbarHostState.showSnackbar(revealFailed)
+            }
         }
     }
     LaunchedEffect(Unit) {

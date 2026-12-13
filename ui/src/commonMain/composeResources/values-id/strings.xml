@@ -832,6 +832,9 @@
     <string name="settings_debug_logging">Log proses debugging</string>
     <string name="settings_share_debug_log">Bagikan log</string>
     <string name="settings_share_debug_log_subtitle">Kirim log debugging untuk dilampirkan pada laporan masalah/bug</string>
+    <string name="settings_show_debug_log">Tampilkan file log</string>
+    <string name="settings_show_debug_log_subtitle">Buka log debug untuk dilampirkan ke laporan bug</string>
+    <string name="settings_debug_log_reveal_failed">Tidak dapat membuka folder log</string>
     <string name="settings_debug_log_empty">Belum ada log. Coba reka ulang masalahnya (reproduce) lalu bagikan log ini.</string>
     <string name="settings_link_previews">Pratinjau tautan</string>
     <string name="settings_link_previews_subtitle">Telegram akan mengambil judul dan gambar pratinjau dari tautan yang disimpan</string>

@@ -864,6 +864,9 @@
     <string name="settings_debug_logging">Logi debugowania</string>
     <string name="settings_share_debug_log">Udostępnij log</string>
     <string name="settings_share_debug_log_subtitle">Wyślij log debugowania, aby dołączyć go do zgłoszenia błędu</string>
+    <string name="settings_show_debug_log">Pokaż plik dziennika</string>
+    <string name="settings_show_debug_log_subtitle">Otwórz dziennik debugowania, aby dołączyć go do zgłoszenia błędu</string>
+    <string name="settings_debug_log_reveal_failed">Nie udało się otworzyć folderu dziennika</string>
     <string name="settings_debug_log_empty">Nic jeszcze nie zapisano. Odtwórz problem, a potem udostępnij log.</string>
     <string name="settings_link_previews">Podglądy linków</string>
     <string name="settings_link_previews_subtitle">Telegram pobiera tytuł i obraz zapisanych linków</string>

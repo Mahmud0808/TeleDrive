@@ -828,6 +828,9 @@
     <string name="settings_debug_logging">Registro de depuración</string>
     <string name="settings_share_debug_log">Compartir registro</string>
     <string name="settings_share_debug_log_subtitle">Envía el registro de depuración para adjuntarlo a un informe de error</string>
+    <string name="settings_show_debug_log">Mostrar archivo de registro</string>
+    <string name="settings_show_debug_log_subtitle">Abre el registro de depuración para adjuntarlo a un informe de error</string>
+    <string name="settings_debug_log_reveal_failed">No se pudo abrir la carpeta del registro</string>
     <string name="settings_debug_log_empty">Aún no hay nada registrado. Reproduce el problema y luego comparte el registro.</string>
     <string name="settings_link_previews">Vistas previas de enlaces</string>
     <string name="settings_link_previews_subtitle">Telegram obtiene el título y la imagen de los enlaces guardados</string>

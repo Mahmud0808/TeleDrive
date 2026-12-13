@@ -828,6 +828,9 @@
     <string name="settings_debug_logging">Log di debug</string>
     <string name="settings_share_debug_log">Condividi log</string>
     <string name="settings_share_debug_log_subtitle">Invia il log di debug da allegare a una segnalazione di bug</string>
+    <string name="settings_show_debug_log">Mostra file di log</string>
+    <string name="settings_show_debug_log_subtitle">Apri il log di debug da allegare a una segnalazione di bug</string>
+    <string name="settings_debug_log_reveal_failed">Impossibile aprire la cartella del log</string>
     <string name="settings_debug_log_empty">Nessun log disponibile. Riproduci il problema, quindi condividi il log.</string>
     <string name="settings_link_previews">Anteprime dei link</string>
     <string name="settings_link_previews_subtitle">Telegram recupera il titolo e l'immagine per i link salvati</string>

@@ -3,11 +3,13 @@ package com.drdisagree.teledrive.presentation.settings.sections
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BugReport
 import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.NetworkWifi
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.runtime.Composable
+import com.drdisagree.teledrive.presentation.platform.LocalFileRevealer
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.settings.SettingsClickRow
 import com.drdisagree.teledrive.presentation.settings.SettingsGroup
@@ -26,6 +28,8 @@ import com.drdisagree.teledrive.resources.settings_proxy_subtitle
 import com.drdisagree.teledrive.resources.settings_retry_attempts
 import com.drdisagree.teledrive.resources.settings_share_debug_log
 import com.drdisagree.teledrive.resources.settings_share_debug_log_subtitle
+import com.drdisagree.teledrive.resources.settings_show_debug_log
+import com.drdisagree.teledrive.resources.settings_show_debug_log_subtitle
 import com.drdisagree.teledrive.resources.settings_transfers_wi_fi_only
 import com.drdisagree.teledrive.resources.settings_transfers_wi_fi_only_summary
 import org.jetbrains.compose.resources.stringResource
@@ -38,6 +42,7 @@ internal fun AdvancedSection(
 ) {
     val prefs = state.preferences
     val capabilities = LocalPlatformCapabilities.current
+    val reveals = LocalFileRevealer.current != null
     SettingsGroup(stringResource(Res.string.settings_group_network)) {
         add {
             SettingsClickRow(
@@ -95,9 +100,17 @@ internal fun AdvancedSection(
         if (prefs.debugLogging) {
             add {
                 SettingsClickRow(
-                    icon = Icons.Filled.Share,
-                    title = stringResource(Res.string.settings_share_debug_log),
-                    subtitle = stringResource(Res.string.settings_share_debug_log_subtitle),
+                    icon = if (reveals) Icons.Filled.FolderOpen else Icons.Filled.Share,
+                    title = stringResource(
+                        if (reveals) Res.string.settings_show_debug_log else Res.string.settings_share_debug_log
+                    ),
+                    subtitle = stringResource(
+                        if (reveals) {
+                            Res.string.settings_show_debug_log_subtitle
+                        } else {
+                            Res.string.settings_share_debug_log_subtitle
+                        }
+                    ),
                     onClick = viewModel::shareDebugLog
                 )
             }

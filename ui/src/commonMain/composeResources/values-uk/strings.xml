@@ -864,6 +864,9 @@
     <string name="settings_debug_logging">Журнал налагодження</string>
     <string name="settings_share_debug_log">Поділитися журналом</string>
     <string name="settings_share_debug_log_subtitle">Надіслати журнал налагодження для звіту про помилку</string>
+    <string name="settings_show_debug_log">Показати файл журналу</string>
+    <string name="settings_show_debug_log_subtitle">Відкрити журнал налагодження, щоб додати до звіту про помилку</string>
+    <string name="settings_debug_log_reveal_failed">Не вдалося відкрити теку журналу</string>
     <string name="settings_debug_log_empty">Журнал порожній. Повторіть проблему, а потім поділіться журналом.</string>
     <string name="settings_link_previews">Попередній перегляд посилань</string>
     <string name="settings_link_previews_subtitle">Telegram отримує назву й зображення для збережених посилань</string>

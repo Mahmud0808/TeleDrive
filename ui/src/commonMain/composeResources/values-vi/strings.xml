@@ -810,6 +810,9 @@
     <string name="settings_debug_logging">Nhật ký gỡ lỗi</string>
     <string name="settings_share_debug_log">Chia sẻ nhật ký</string>
     <string name="settings_share_debug_log_subtitle">Gửi nhật ký gỡ lỗi để đính kèm vào báo cáo lỗi</string>
+    <string name="settings_show_debug_log">Hiện tệp nhật ký</string>
+    <string name="settings_show_debug_log_subtitle">Mở nhật ký gỡ lỗi để đính kèm vào báo cáo lỗi</string>
+    <string name="settings_debug_log_reveal_failed">Không thể mở thư mục nhật ký</string>
     <string name="settings_debug_log_empty">Chưa có nhật ký nào. Hãy tái hiện sự cố, rồi chia sẻ nhật ký.</string>
     <string name="settings_link_previews">Xem trước liên kết</string>
     <string name="settings_link_previews_subtitle">Telegram lấy tiêu đề và hình ảnh cho các liên kết đã lưu</string>

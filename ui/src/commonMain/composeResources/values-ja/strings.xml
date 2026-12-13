@@ -810,6 +810,9 @@
     <string name="settings_debug_logging">デバッグログ</string>
     <string name="settings_share_debug_log">ログを共有</string>
     <string name="settings_share_debug_log_subtitle">不具合報告に添付するデバッグログを送信します</string>
+    <string name="settings_show_debug_log">ログファイルを表示</string>
+    <string name="settings_show_debug_log_subtitle">デバッグログを開いてバグ報告に添付します</string>
+    <string name="settings_debug_log_reveal_failed">ログフォルダを開けませんでした</string>
     <string name="settings_debug_log_empty">まだログはありません。問題を再現してからログを共有してください。</string>
     <string name="settings_link_previews">リンクのプレビュー</string>
     <string name="settings_link_previews_subtitle">保存したリンクのタイトルと画像を Telegram が取得します</string>

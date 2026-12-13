@@ -828,6 +828,9 @@
     <string name="settings_debug_logging">Hata ayıklama günlüğü</string>
     <string name="settings_share_debug_log">Günlüğü paylaş</string>
     <string name="settings_share_debug_log_subtitle">Hata raporuna eklemek için hata ayıklama günlüğünü gönderin</string>
+    <string name="settings_show_debug_log">Günlük dosyasını göster</string>
+    <string name="settings_show_debug_log_subtitle">Hata raporuna eklemek için hata ayıklama günlüğünü aç</string>
+    <string name="settings_debug_log_reveal_failed">Günlük klasörü açılamadı</string>
     <string name="settings_debug_log_empty">Henüz bir şey kaydedilmedi. Sorunu yeniden oluşturun, sonra günlüğü paylaşın.</string>
     <string name="settings_link_previews">Bağlantı önizlemeleri</string>
     <string name="settings_link_previews_subtitle">Telegram, kaydedilen bağlantıların başlığını ve görselini alır</string>

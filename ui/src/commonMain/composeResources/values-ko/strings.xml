@@ -810,6 +810,9 @@
     <string name="settings_debug_logging">디버그 로그</string>
     <string name="settings_share_debug_log">로그 공유</string>
     <string name="settings_share_debug_log_subtitle">버그 신고에 첨부할 디버그 로그를 보냅니다</string>
+    <string name="settings_show_debug_log">로그 파일 보기</string>
+    <string name="settings_show_debug_log_subtitle">버그 신고에 첨부할 디버그 로그를 엽니다</string>
+    <string name="settings_debug_log_reveal_failed">로그 폴더를 열 수 없습니다</string>
     <string name="settings_debug_log_empty">아직 기록된 로그가 없습니다. 문제를 재현한 후 로그를 공유하세요.</string>
     <string name="settings_link_previews">링크 미리보기</string>
     <string name="settings_link_previews_subtitle">Telegram이 저장된 링크의 제목과 이미지를 가져옵니다</string>

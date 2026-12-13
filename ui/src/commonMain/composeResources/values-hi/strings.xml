@@ -828,6 +828,9 @@
     <string name="settings_debug_logging">डीबग लॉगिंग</string>
     <string name="settings_share_debug_log">लॉग शेयर करें</string>
     <string name="settings_share_debug_log_subtitle">बग रिपोर्ट के साथ जोड़ने के लिए डीबग लॉग भेजें</string>
+    <string name="settings_show_debug_log">लॉग फ़ाइल दिखाएँ</string>
+    <string name="settings_show_debug_log_subtitle">बग रिपोर्ट में जोड़ने के लिए डीबग लॉग खोलें</string>
+    <string name="settings_debug_log_reveal_failed">लॉग फ़ोल्डर नहीं खुल सका</string>
     <string name="settings_debug_log_empty">अभी तक कुछ लॉग नहीं हुआ। समस्या दोबारा करें, फिर लॉग शेयर करें।</string>
     <string name="settings_link_previews">लिंक प्रीव्यू</string>
     <string name="settings_link_previews_subtitle">Telegram सेव किए गए लिंक का टाइटल और इमेज लाता है</string>
