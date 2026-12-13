@@ -3,6 +3,7 @@ package com.drdisagree.teledrive.data.repository
 import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.common.SafeLog
+import com.drdisagree.teledrive.core.crypto.CredentialCipher
 import com.drdisagree.teledrive.core.proxy.ProxyProbe
 import com.drdisagree.teledrive.core.proxy.ProxyProbeResult
 import com.drdisagree.teledrive.core.telegram.TelegramClient
@@ -13,10 +14,15 @@ import com.drdisagree.teledrive.data.local.entity.ProxyEntity
 import com.drdisagree.teledrive.domain.model.ProxyServer
 import com.drdisagree.teledrive.domain.repository.ProxyRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
+import kotlin.io.encoding.Base64
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 /**
  * Kept here, not in TDLib: an auth reset deletes the session database along with the only working
@@ -26,8 +32,46 @@ class ProxyRepositoryImpl(
     private val proxyDao: ProxyDao,
     private val settingsRepository: SettingsRepository,
     private val telegramClient: TelegramClient,
-    private val proxyProbe: ProxyProbe
+    private val proxyProbe: ProxyProbe,
+    private val credentialCipher: CredentialCipher
 ) : ProxyRepository {
+
+    init {
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            runCatching { migrateLegacyCredentials() }
+                .onFailure { SafeLog.w(TAG, "Could not migrate saved proxy credentials", it) }
+        }
+    }
+
+    private suspend fun migrateLegacyCredentials() {
+        proxyDao.all().forEach { entity ->
+            val migrated = entity.copy(
+                username = entity.username?.let(::sealLegacy),
+                password = entity.password?.let(::sealLegacy),
+                secret = entity.secret?.let(::sealLegacy)
+            )
+            if (migrated != entity && proxyDao.byId(entity.id) == entity) {
+                proxyDao.upsert(migrated)
+            }
+        }
+    }
+
+    private fun sealLegacy(value: String): String =
+        if (value.startsWith(SEALED_PREFIX)) value else seal(value)
+
+    private fun seal(value: String): String =
+        SEALED_PREFIX + Base64.encode(credentialCipher.encrypt(value.encodeToByteArray()))
+
+    private fun unseal(value: String?): String? {
+        if (value == null) return null
+        if (!value.startsWith(SEALED_PREFIX)) return value
+        return runCatching {
+            credentialCipher.decrypt(Base64.decode(value.removePrefix(SEALED_PREFIX)))
+                .decodeToString()
+        }.onFailure {
+            SafeLog.w(TAG, "Could not decrypt a saved proxy credential", it)
+        }.getOrNull()
+    }
 
     override fun observeProxies(): Flow<List<ProxyServer>> = combine(
         proxyDao.observeAll(),
@@ -144,9 +188,9 @@ class ProxyRepositoryImpl(
         type = type,
         host = host,
         port = port,
-        username = username,
-        password = password,
-        secret = secret,
+        username = unseal(username),
+        password = unseal(password),
+        secret = unseal(secret),
         isActive = isActive
     )
 
@@ -156,9 +200,9 @@ class ProxyRepositoryImpl(
         type = type,
         host = host,
         port = port,
-        username = username?.takeIf { it.isNotBlank() },
-        password = password?.takeIf { it.isNotBlank() },
-        secret = secret?.takeIf { it.isNotBlank() },
+        username = username?.takeIf { it.isNotBlank() }?.let(::seal),
+        password = password?.takeIf { it.isNotBlank() }?.let(::seal),
+        secret = secret?.takeIf { it.isNotBlank() }?.let(::seal),
         addedAt = System.currentTimeMillis()
     )
 
@@ -174,5 +218,6 @@ class ProxyRepositoryImpl(
     private companion object {
         const val TAG = "ProxyRepository"
         const val UNAUTHORIZED = 401
+        const val SEALED_PREFIX = "enc:v1:"
     }
 }

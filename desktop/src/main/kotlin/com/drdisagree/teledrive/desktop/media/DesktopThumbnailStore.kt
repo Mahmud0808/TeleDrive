@@ -33,9 +33,14 @@ import com.drdisagree.teledrive.core.media.ThumbnailSupport
 import org.apache.pdfbox.Loader
 import org.apache.pdfbox.rendering.ImageType
 import org.apache.pdfbox.rendering.PDFRenderer
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 
@@ -56,6 +61,35 @@ class DesktopThumbnailStore(
 ) : ThumbnailStore {
 
     private val generationSemaphore = Semaphore(3)
+    private val sealLocks = Array(SEAL_LOCK_STRIPES) { Mutex() }
+
+    init {
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            runCatching { migratePlaintextThumbnails() }
+        }
+    }
+
+    private suspend fun migratePlaintextThumbnails() {
+        if (!settingsRepository.preferences.first().encryptThumbnails) return
+        thumbnailDao.plaintext().forEach { sealInPlace(it.fileId) }
+    }
+
+    private suspend fun sealInPlace(fileId: String) = sealLock(fileId).withLock {
+        val current = thumbnailDao.byFileId(fileId)?.takeUnless { it.encrypted } ?: return@withLock
+        val file = File(current.path)
+        if (!file.exists()) {
+            thumbnailDao.delete(fileId)
+            return@withLock
+        }
+        val sealed = streamCrypto.encryptBytes(thumbnailKey(), file.readBytes())
+        runCatching { file.writeBytes(sealed) }.onSuccess {
+            thumbnailDao.upsert(current.copy(encrypted = true, sizeBytes = sealed.size.toLong()))
+        }
+    }
+
+    private fun sealLock(fileId: String): Mutex =
+        sealLocks[Math.floorMod(fileId.hashCode(), sealLocks.size)]
+
     private val videoSemaphore = Semaphore(2)
     private val streamServer = MediaStreamServer(responseLimit = STREAM_RESPONSE_BYTES)
 
@@ -72,17 +106,19 @@ class DesktopThumbnailStore(
     }
 
     private suspend fun cachedBytes(fileId: String): ByteArray? {
-        val cached = thumbnailDao.byFileId(fileId) ?: return null
-        val file = File(cached.path)
-        if (!file.exists()) {
-            thumbnailDao.delete(fileId)
-            return null
+        sealLock(fileId).withLock {
+            val cached = thumbnailDao.byFileId(fileId) ?: return null
+            val file = File(cached.path)
+            if (!file.exists()) {
+                thumbnailDao.delete(fileId)
+                return null
+            }
+            thumbnailDao.touch(fileId, System.currentTimeMillis())
+            val raw = file.readBytes()
+            return if (cached.encrypted) {
+                runCatching { streamCrypto.decryptBytes(thumbnailKey(), raw) }.getOrNull()
+            } else raw
         }
-        thumbnailDao.touch(fileId, System.currentTimeMillis())
-        val raw = file.readBytes()
-        return if (cached.encrypted) {
-            runCatching { streamCrypto.decryptBytes(thumbnailKey(), raw) }.getOrNull()
-        } else raw
     }
 
     override suspend fun telegramThumbnailFile(fileId: String): File? {
@@ -314,6 +350,7 @@ class DesktopThumbnailStore(
 
     private companion object {
         const val LINK_NOTE_LIMIT = 8L * 1024
+        const val SEAL_LOCK_STRIPES = 16
         const val MAX_DIMENSION = 512
         const val TELEGRAM_EDGE = 320
         const val TELEGRAM_MAX_BYTES = 200 * 1024
