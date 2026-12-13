@@ -602,6 +602,9 @@
     <string name="transfer_stage_joining">Объединение частей</string>
     <string name="transfer_stage_sealing">Шифрование части</string>
     <string name="transfer_stage_verifying">Проверка файла</string>
+    <string name="transfer_eta_seconds">%1$d с</string>
+    <string name="transfer_eta_minutes">%1$d мин %2$d с</string>
+    <string name="transfer_eta_hours">%1$d ч %2$d мин</string>
     <string name="transfer_type_backup">Бэкап</string>
     <string name="transfer_type_download">Скачивание</string>
     <string name="transfer_type_restore">Восстановление</string>
@@ -815,14 +818,6 @@
     <string name="settings_pure_black_summary">Чёрный фон в тёмной теме.</string>
     <string name="settings_app_icon_note_android">Некоторые лаунчеры удаляют ярлык с главного экрана при смене значка.</string>
     <string name="settings_app_icon_note_desktop">Меняет значок окна и панели задач, пока TeleDrive запущен.</string>
-    <string name="language_system">Системный (по умолчанию)</string>
-    <string name="language_english">English</string>
-    <string name="language_russian">Русский</string>
-    <string name="language_portuguese_br">Português (Brasil)</string>
-    <string name="language_chinese">简体中文</string>
-    <string name="language_spanish">Español</string>
-    <string name="language_indonesian">Bahasa Indonesia</string>
-    <string name="language_italian">Italiano</string>
     <string name="theme_dark">Тёмная</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_system">Системная</string>
@@ -1083,6 +1078,17 @@
         <item>Español</item>
         <item>Bahasa Indonesia</item>
         <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Українська</item>
+        <item>Polski</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Tiếng Việt</item>
+        <item>हिन्दी</item>
+        <item>العربية</item>
+        <item>فارسی</item>
     </string-array>
     <string-array name="launcher_icon_labels">
         <item>Классический</item>

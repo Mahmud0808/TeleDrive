@@ -1,0 +1,1090 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_backed_up">バックアップ済み</string>
+    <string name="app_drive_recreated">ドライブが Telegram で削除されたため、新しい空のドライブを作成しました</string>
+    <string name="app_no_results">結果なし</string>
+    <string name="app_not_backed_up">バックアップされていません</string>
+    <string name="app_nothing_matches_search">検索に一致する項目はありません。</string>
+    <string name="app_search_drive">ドライブを検索</string>
+    <string name="app_search_files">ファイルを検索</string>
+    <string name="app_search_name_filter_type">名前で検索するか、種類やバックアップ状態で絞り込みます。</string>
+    <plurals name="file_count">
+        <item quantity="other">%1$d 個のファイル</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="other">%1$d 個のフォルダ</item>
+    </plurals>
+    <plurals name="backup_age_minutes">
+        <item quantity="other">%1$d 分前</item>
+    </plurals>
+    <plurals name="backup_age_hours">
+        <item quantity="other">%1$d 時間前</item>
+    </plurals>
+    <plurals name="backup_age_days">
+        <item quantity="other">%1$d 日前</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="other">%1$d 個の項目</item>
+    </plurals>
+    <plurals name="rebuild_indexed_files">
+        <item quantity="other">%1$d 個のファイルをインデックスしました</item>
+    </plurals>
+    <plurals name="rebuild_locked_files">
+        <item quantity="other">暗号化されたファイル %1$d 個をスキップしました。インデックスするには鍵のバックアップを復元してください。</item>
+    </plurals>
+    <plurals name="home_encrypted_message">
+        <item quantity="other">このドライブの %1$d 個のファイルは暗号化されています。表示するには暗号化キーを復元してください。</item>
+    </plurals>
+    <plurals name="channels_encrypted_files">
+        <item quantity="other">暗号化されたファイル %1$d 個</item>
+    </plurals>
+    <string name="home_encrypted_title">暗号化されたファイルが見つかりました</string>
+    <string name="home_encrypted_open_settings">設定を開く</string>
+    <string name="home_encrypted_later">後で</string>
+    <plurals name="home_saving_changes_left">
+        <item quantity="other">残り %1$d 個のファイル</item>
+    </plurals>
+    <plurals name="home_back_up_pending">
+        <item quantity="other">%1$d 個のファイルをバックアップ</item>
+    </plurals>
+    <plurals name="home_queued_files">
+        <item quantity="other">%1$d 個のファイルが待機中</item>
+    </plurals>
+    <plurals name="transfers_more_queued">
+        <item quantity="other">ほか %1$d 件</item>
+    </plurals>
+
+    <!-- Bottom navigation -->
+    <string name="nav_files">ファイル</string>
+    <string name="nav_gallery">ギャラリー</string>
+    <string name="nav_home">ホーム</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_loading">読み込み中</string>
+    <string name="common_actions">その他の操作</string>
+    <string name="common_add">追加</string>
+    <string name="common_add_favorites">お気に入りに追加</string>
+    <string name="common_back">戻る</string>
+    <string name="common_backup_failed">バックアップできませんでした</string>
+    <string name="common_backup_not_backed_up">バックアップされていません</string>
+    <string name="common_backup_queued">待機中</string>
+    <string name="common_backup_uploading">アップロード中</string>
+    <string name="common_cancel">キャンセル</string>
+    <string name="common_category_apps">アプリ</string>
+    <string name="common_category_archives">圧縮ファイル</string>
+    <string name="common_category_audio">音声</string>
+    <string name="common_category_books">書籍</string>
+    <string name="common_category_documents">ドキュメント</string>
+    <string name="common_category_other">その他</string>
+    <string name="common_category_photos">写真</string>
+    <string name="common_category_videos">動画</string>
+    <string name="common_clear">クリア</string>
+    <string name="common_clear_selection">選択を解除</string>
+    <string name="common_collapse">折りたたむ</string>
+    <string name="common_confirm_trash_count_title">%1$d 件をゴミ箱に移動しますか？</string>
+    <string name="common_content_description_favorite">お気に入り</string>
+    <string name="common_make_available_offline">オフラインで使用可能にする</string>
+    <string name="common_organize">整理</string>
+    <string name="common_storage_actions">ストレージ</string>
+    <string name="common_remove_from_offline">オフラインから削除</string>
+    <string name="common_content_description_available_offline">オフラインで使用可能</string>
+    <string name="common_content_description_selected">選択済み</string>
+    <string name="common_create">作成</string>
+    <string name="common_delete_forever">完全に削除</string>
+    <string name="common_deselect_all">すべて選択解除</string>
+    <string name="common_dismiss">閉じる</string>
+    <string name="common_download">ダウンロード</string>
+    <string name="common_drive_root">ドライブのルート</string>
+    <string name="common_empty">空</string>
+    <string name="common_expand">展開</string>
+    <string name="common_file_size_and_date">%1$s · %2$s</string>
+    <string name="common_folder_name">フォルダ名</string>
+    <string name="common_free_space">空き容量を増やす</string>
+    <string name="common_grant_permissions">権限を許可</string>
+    <string name="common_move_trash">ゴミ箱に移動</string>
+    <string name="common_name">名前</string>
+    <string name="common_no_subfolders">サブフォルダはありません</string>
+    <string name="common_one_level">1 つ上の階層へ</string>
+    <string name="common_pause">一時停止</string>
+    <string name="common_refresh">更新</string>
+    <string name="common_rename">名前を変更</string>
+    <string name="common_rename_file">ファイル名を変更</string>
+    <string name="common_restore">復元</string>
+    <string name="common_restore_trash_emptied">ゴミ箱を空にするまでは、ゴミ箱から復元できます。</string>
+    <string name="common_resume">再開</string>
+    <string name="common_retry">再試行</string>
+    <string name="common_save">保存</string>
+    <string name="common_select_all">すべて選択</string>
+    <string name="common_open">開く</string>
+    <string name="common_select">選択</string>
+    <string name="common_selection_count">%1$d 件選択中</string>
+    <string name="common_share">共有</string>
+    <string name="common_storage_channels">保存用チャンネル</string>
+    <string name="common_try_again">もう一度試す</string>
+    <string name="common_upload">アップロード</string>
+
+    <!-- Dates -->
+    <string name="date_days_ago">%1$d 日前</string>
+    <string name="date_today">今日</string>
+    <string name="date_yesterday">昨日</string>
+
+    <!-- App lock -->
+    <string name="lock_no_screen_lock">このデバイスでは画面ロックを使用できません。ロックを解除します。</string>
+    <string name="lock_prompt_title">TeleDrive のロックを解除</string>
+    <string name="lock_screen_title">TeleDrive はロックされています</string>
+    <string name="lock_too_many_attempts">試行回数が多すぎます。しばらくしてからもう一度お試しください。</string>
+    <string name="lock_unlock">ロック解除</string>
+    <string name="session_broken_action">再ログイン</string>
+    <string name="session_broken_message">このデバイスは保存された Telegram セッションを読み取れなくなりました。通常、別のデバイスにバックアップを復元したり、画面ロックを変更したりすると発生します。ファイルはチャンネル内で安全に保管されています。再度ログインしてアクセスしてください。</string>
+    <string name="session_broken_title">セッションを読み取れません</string>
+    <string name="session_revoked_message">別の Telegram アプリの「デバイス」などから、Telegram がこのセッションを終了しました。ファイルはチャンネル内で安全に保管されています。再度ログインしてアクセスしてください。</string>
+    <string name="session_revoked_title">Telegram からログアウトしました</string>
+
+    <!-- Onboarding flow -->
+    <string name="onboarding_action_continue">続ける</string>
+    <string name="onboarding_continue">続ける</string>
+    <string name="onboarding_continue_without">使用せずに続ける</string>
+    <string name="onboarding_files_live_own_private">ファイルはあなた専用の非公開 Telegram チャンネルに保存されます。あなたのアカウント、あなたのストレージ、あなたの管理下です。</string>
+    <string name="onboarding_get_started">はじめる</string>
+    <string name="onboarding_got">OK</string>
+    <string name="onboarding_opening">開いています</string>
+    <string name="onboarding_sign">ログイン</string>
+    <string name="onboarding_step">onboarding-step</string>
+    <string name="onboarding_step_counter">ステップ %1$d / %2$d</string>
+    <string name="onboarding_verify">確認</string>
+
+    <!-- Onboarding: API credentials -->
+    <string name="onboarding_api_access">API アクセス</string>
+    <string name="onboarding_api_hash">API ハッシュ</string>
+    <string name="onboarding_api_hash_short">API ハッシュが短すぎるようです</string>
+    <string name="onboarding_api_id">API ID</string>
+    <string name="onboarding_api_id_number">API ID は数値で入力してください</string>
+    <string name="onboarding_choose_api_dev_tools">「API development tools」を選んでアプリを作成します。名前は何でもかまいません。</string>
+    <string name="onboarding_copy_api_keys">api_id と api_hash を TeleDrive にコピーします。</string>
+    <string name="onboarding_get_api_keys">API キーを取得</string>
+    <string name="onboarding_my_telegram_org">my.telegram.org</string>
+    <string name="onboarding_one_time_setup_keys">設定は 1 回だけです。キーは暗号化されてこのデバイスに保存されます。</string>
+    <string name="onboarding_open_dev_page">Telegram の開発者ページを開いてログイン</string>
+    <string name="onboarding_set_up_proxy">プロキシを設定</string>
+    <string name="onboarding_telegram_blocked">このネットワークで Telegram がブロックされていますか？</string>
+    <string name="onboarding_where_i_get_these">どこで取得できますか？</string>
+
+    <!-- Onboarding: phone and code -->
+    <string name="onboarding_choose_country">国を選択</string>
+    <string name="onboarding_code">コード</string>
+    <string name="onboarding_code_sent">確認コードを送信しました。</string>
+    <string name="onboarding_code_via_call">%1$s に電話がかかり、コードが読み上げられます。</string>
+    <string name="onboarding_code_via_email">%1$s にコードを送信しました。</string>
+    <string name="onboarding_code_via_flash_call">Telegram が %1$s に電話をかけ、すぐに切ります。かかってきた番号がコードです。</string>
+    <string name="onboarding_code_via_fragment">%1$s のコードが Fragment に届いています。fragment.com を開いて確認してください。</string>
+    <string name="onboarding_code_via_missed_call">Telegram が %1$s に電話をかけ、すぐに切ります。かかってきた番号の末尾の数字がコードです。</string>
+    <string name="onboarding_code_via_sms">%1$s に SMS でコードを送信しました。</string>
+    <string name="onboarding_code_via_sms_phrase">Telegram が %1$s に SMS でフレーズを送信しました。そのフレーズを入力してください。</string>
+    <string name="onboarding_code_via_sms_word">Telegram が %1$s に SMS で単語を送信しました。その単語を入力してください。</string>
+    <string name="onboarding_code_via_telegram">Telegram がほかのデバイスにコードを送信しました。</string>
+    <string name="onboarding_country">国</string>
+    <string name="onboarding_email_code_title">メールのコードを入力</string>
+    <string name="onboarding_email_continue">コードを送信</string>
+    <string name="onboarding_email_description">このアカウントはメールアドレスでログインします。コードを受け取るメールアドレスを入力してください。</string>
+    <string name="onboarding_email_label">メールアドレス</string>
+    <string name="onboarding_email_title">ログイン用メール</string>
+    <string name="onboarding_enter_code">コードを入力</string>
+    <string name="onboarding_enter_password">Telegram のパスワードを入力してください。</string>
+    <string name="onboarding_enter_phone">電話番号を入力</string>
+    <string name="onboarding_include_country_code_like">+81 や +1 のように国番号を含めてください</string>
+    <string name="onboarding_no_account">この番号には Telegram アカウントがありません。先に公式 Telegram アプリでアカウントを作成してください。</string>
+    <string name="onboarding_no_country_match">検索に一致する国はありません。</string>
+    <string name="onboarding_number">電話番号</string>
+    <string name="onboarding_password">パスワード</string>
+    <string name="onboarding_phone_number">電話番号</string>
+    <string name="onboarding_phone_number_telegram_account">Telegram アカウントの電話番号 (国番号付き)。</string>
+    <string name="onboarding_resend_code">コードを再送信</string>
+    <string name="onboarding_search_country">国を検索</string>
+    <string name="onboarding_send_code">コードを送信</string>
+    <string name="onboarding_two_step_verification">2 段階認証</string>
+
+    <!-- Onboarding: QR sign-in -->
+    <string name="onboarding_qr_code_description">ログイン用 QR コード</string>
+    <string name="onboarding_qr_confirm_instead">このデバイスで確認する</string>
+    <string name="onboarding_qr_description">ログイン済みのデバイスで Telegram を開き、このコードをスキャンしてください。</string>
+    <string name="onboarding_qr_open_failed">このデバイスで Telegram を開けませんでした。</string>
+    <string name="onboarding_qr_open_telegram">Telegram で確認</string>
+    <string name="onboarding_qr_same_device_description">このデバイスには Telegram がインストールされています。ログインを確認すれば完了です。</string>
+    <string name="onboarding_qr_scan_instead">別のデバイスでスキャンする</string>
+    <string name="onboarding_qr_sign_in">QR コードでログイン</string>
+    <string name="onboarding_qr_step_1">別のデバイスで Telegram を開く</string>
+    <string name="onboarding_qr_step_2">「設定」から「デバイス」を開く</string>
+    <string name="onboarding_qr_step_3">「デスクトップデバイスをリンク」をタップしてこのコードをスキャン</string>
+    <string name="onboarding_qr_title">スキャンしてログイン</string>
+    <string name="onboarding_qr_use_phone">電話番号を使用する</string>
+    <string name="onboarding_qr_waiting">スキャンを待っています</string>
+
+    <!-- Onboarding: permissions -->
+    <string name="onboarding_allow_all_files">すべてのファイルへのアクセスを許可</string>
+    <string name="onboarding_allow_media">メディアへのアクセスを許可</string>
+    <string name="onboarding_files_access_covers_documents">すべてのファイルへのアクセスには、ドキュメント、ダウンロード、SD カードのフォルダが含まれます。許可しないと、これらのフォルダはバックアップできません。</string>
+    <string name="onboarding_storage_access">ストレージへのアクセス</string>
+    <string name="onboarding_teledrive_needs_media_files">TeleDrive はバックアップのためにメディアとファイルへのアクセスを、転送の進行状況を表示するために通知を必要とします。</string>
+
+    <!-- Onboarding: drive setup -->
+    <string name="onboarding_channel_files_in_channel">このチャンネルに %1$d 個のファイル</string>
+    <string name="onboarding_choose_drive">ドライブを選択</string>
+    <string name="onboarding_drive_created_desc">アカウントに非公開チャンネルを作成しました。バックアップしたものはすべてここに保存され、あなただけが読み取れます。</string>
+    <string name="onboarding_drive_ready">ドライブの準備ができました</string>
+    <string name="onboarding_looking_for_drives">ドライブを探しています</string>
+    <string name="onboarding_no_drive_yet">ドライブを作成できませんでした</string>
+    <string name="onboarding_pick_drive_desc">アカウントにはすでに TeleDrive チャンネルがあります。このデバイスで開くものを選んでください。切り替えや追加は設定からいつでもできます。</string>
+    <string name="onboarding_single_drive_desc">ファイルはアカウント上のこの非公開チャンネルにバックアップされます。ドライブは後から設定で追加できます。</string>
+
+    <!-- Onboarding: backup setup -->
+    <string name="onboarding_choose_what_back_change">バックアップする対象を選んでください。設定からいつでも変更できます。</string>
+    <string name="onboarding_section_behavior">動作</string>
+    <string name="onboarding_section_folders">フォルダ</string>
+    <string name="onboarding_toggle_auto_backup">自動バックアップ</string>
+    <string name="onboarding_toggle_camera">カメラ (DCIM)</string>
+    <string name="onboarding_toggle_movies">ムービー</string>
+    <string name="onboarding_toggle_pictures">ピクチャ</string>
+    <string name="onboarding_toggle_wifi_only">Wi-Fi のみ</string>
+
+    <!-- Home -->
+    <string name="home_active_transfers">転送中: %1$d 件</string>
+    <string name="home_backing_up">バックアップ中…</string>
+    <string name="home_backup_waiting_charger">充電器の接続待ち</string>
+    <string name="home_backup_waiting_wifi">Wi-Fi 接続待ち</string>
+    <string name="home_backing_up_new_files">新しいファイルをバックアップ中</string>
+    <string name="home_backup_all_in_telegram">すべてのファイルが Telegram にあります</string>
+    <string name="home_backup_at">前回のバックアップ: %1$s</string>
+    <string name="home_backup_auto_off">自動バックアップはオフです</string>
+    <string name="home_backup_just_now">前回のバックアップ: たった今</string>
+    <string name="home_backup_never">まだバックアップしていません</string>
+    <string name="home_backup_nothing_to_back_up">バックアップするファイルはありません</string>
+    <string name="home_backup_paused">バックアップ一時停止中</string>
+    <string name="home_cancel_backup_action">バックアップを中止</string>
+    <string name="home_cancel_backup_title">バックアップを中止しますか？</string>
+    <string name="home_choose_folders">フォルダを選択</string>
+    <string name="home_deleted_files_kept_removal">完全に削除されるまで保管される削除済みファイル</string>
+    <string name="home_failed_count">失敗: %1$d 件</string>
+    <string name="home_lock_app">アプリをロック</string>
+    <string name="home_not_backed_up_count">バックアップされていないファイル: %1$d 件</string>
+    <string name="home_nothing_new_to_back_up">新しくバックアップするファイルはありません</string>
+    <string name="home_open_drives">ドライブを切り替え</string>
+    <string name="home_queued_uploads_discarded_files">待機中のアップロードは破棄されます。アップロード済みのファイルは Telegram に残り、後でバックアップを再開できます。</string>
+    <string name="home_saving_changes">変更を Telegram に保存中</string>
+    <string name="home_saving_folder_changes">フォルダの変更を保存待ち</string>
+    <string name="home_scan_now">今すぐスキャン</string>
+    <string name="home_scanning">スキャン中…</string>
+    <string name="home_sync_now">今すぐ同期</string>
+    <string name="home_section_favorites">お気に入り</string>
+    <string name="home_section_recent">最近</string>
+    <string name="home_section_storage">ストレージ</string>
+    <string name="home_session_progress">%1$d / %2$d ファイル</string>
+    <string name="home_status_connected">接続済み</string>
+    <string name="home_status_connecting">接続中…</string>
+    <string name="home_status_offline">オフライン</string>
+    <string name="home_status_rebuilding">インデックスを再構築中…</string>
+    <string name="home_status_syncing">同期中…</string>
+    <string name="home_switched_drive">%1$s に切り替えました</string>
+    <string name="home_transfer_history">転送履歴</string>
+    <string name="home_transfer_history_subtitle">アップロードとダウンロード</string>
+    <string name="home_waiting_count">待機中: %1$d 件</string>
+
+    <!-- Search -->
+    <string name="search_section_files">ファイル</string>
+    <string name="search_open_folder">保存先フォルダを開く</string>
+    <string name="search_section_folders">フォルダ</string>
+
+    <!-- Files -->
+    <string name="files">ファイル</string>
+    <string name="files_add_files">ファイルをアップロード</string>
+    <string name="files_add_folder">フォルダをアップロード</string>
+    <string name="files_archive">アーカイブ</string>
+    <string name="files_back_import_appear">バックアップまたはインポートしたファイルがここに表示されます。</string>
+    <string name="files_copy">コピー先…</string>
+    <string name="files_change_icon">アイコンを変更</string>
+    <string name="files_default_icon">デフォルト</string>
+    <string name="files_copy_here">ここにコピー</string>
+    <string name="files_copy_to">コピー先</string>
+    <string name="files_delete_local">ローカルから削除</string>
+    <string name="files_delete_local_copies">ローカルコピーを削除しますか？</string>
+    <string name="files_drop_folders_unsupported">フォルダはアップロードできません</string>
+    <string name="files_drop_to_upload">ドロップしてアップロード</string>
+    <string name="files_hide">非表示</string>
+    <string name="files_import_copied">Telegram にある %1$d 件をコピーしました</string>
+    <string name="files_import_duplicates">%1$d 件はすでにドライブにあります</string>
+    <string name="files_import_failed">選択したファイルをインポートできませんでした</string>
+    <string name="files_folder_exists_title">「%1$s」はすでに存在します</string>
+    <string name="files_folders_exist_title">これらのフォルダはすでに存在します</string>
+    <string name="files_folder_exists_message">「統合」では既存のフォルダに新しいファイルを追加します。「両方を残す」では「%1$s」という別のフォルダとしてアップロードします。</string>
+    <string name="files_folders_exist_message">「統合」では既存のフォルダに新しいファイルを追加します。「両方を残す」では名前に番号を付けた別のフォルダとしてアップロードします。</string>
+    <string name="files_folder_merge">統合</string>
+    <string name="files_folder_keep_both">両方を残す</string>
+    <string name="files_files_exist_title">これらのファイルはすでに存在します</string>
+    <string name="files_file_exists_message">「置き換え」では既存のファイルをゴミ箱に移動します。「両方を残す」では名前に番号を付けて新しいファイルをアップロードします。</string>
+    <string name="files_files_exist_message">「置き換え」では既存のファイルをゴミ箱に移動します。「両方を残す」ではそれぞれの名前に番号を付けて新しいファイルをアップロードします。</string>
+    <string name="files_file_replace">置き換え</string>
+    <string name="files_file_keep_both">両方を残す</string>
+    <string name="files_file_skip">スキップ</string>
+    <string name="files_import_preparing">アップロードの準備中…</string>
+    <string name="files_import_restored">ゴミ箱から %1$d 件を復元しました</string>
+    <string name="files_import_uploading">%1$d 件をアップロード中</string>
+    <string name="files_import_uploading_copied">%1$d 件をアップロード中、Telegram にある %2$d 件をコピーしました</string>
+    <string name="files_import_uploading_duplicates">%1$d 件をアップロード中、%2$d 件はすでにドライブにあります</string>
+    <string name="files_import_uploading_failed">%1$d 件をアップロード中、%2$d 件が失敗しました</string>
+    <string name="files_import_uploading_restored">%1$d 件をアップロード中、%2$d 件を復元しました</string>
+    <string name="files_move">移動</string>
+    <string name="files_move_here">ここに移動</string>
+    <string name="files_move_to">移動先</string>
+    <string name="files_new_folder">新しいフォルダ</string>
+    <string name="files_nothing_here_yet">まだ何もありません</string>
+    <string name="files_only_files_verified_telegram">Telegram へのバックアップが確認済みのファイルだけがこのデバイスから削除されます。</string>
+    <string name="files_rename_file">ファイル名を変更</string>
+    <string name="files_rename_folder">フォルダ名を変更</string>
+    <string name="files_root_name">ファイル</string>
+    <string name="files_search">検索</string>
+    <string name="files_share_destination_confirm">ここに保存</string>
+    <string name="files_share_destination_title">共有ファイルの保存先</string>
+    <string name="files_share_needs_local">共有する前にこれらのファイルをダウンロードしてください</string>
+    <string name="files_show_in_file_manager">ファイルマネージャーで表示</string>
+    <string name="files_sort">並べ替え</string>
+    <string name="files_sort_ascending">昇順</string>
+    <string name="files_sort_backup_status">バックアップ状態</string>
+    <string name="files_sort_date_added">追加日</string>
+    <string name="files_sort_date_modified">更新日</string>
+    <string name="files_sort_date_taken">撮影日</string>
+    <string name="files_sort_descending">降順</string>
+    <string name="files_sort_name">名前</string>
+    <string name="files_sort_size">サイズ</string>
+    <string name="files_sort_type">種類</string>
+    <string name="files_unhide">非表示を解除</string>
+    <string name="files_copied_all">%1$d 件をコピーしました</string>
+    <string name="files_copied_partial">%2$d 件中 %1$d 件をコピーしました</string>
+    <string name="files_cut_count">%1$d 件を切り取りました。フォルダを開いて Ctrl+V を押すと移動します</string>
+    <string name="files_moving_to_trash">%1$d 件をゴミ箱に移動中…</string>
+    <string name="files_queued_for_download">%1$d 件がダウンロード待ち</string>
+    <string name="files_queued_for_upload">%1$d 件がアップロード待ち</string>
+    <string name="files_queued_partial">%1$d 件が待機中、%2$d 件が失敗</string>
+    <string name="files_removed_local_copies">%1$d 件のローカルコピーを削除しました</string>
+    <string name="files_kept_offline_copies">オフラインで使用可能な %1$d 件のファイルは残しました</string>
+    <string name="files_sync_result">新規 %1$d 件、更新 %2$d 件</string>
+    <string name="upload_damaged_title">アップロードしたファイルが破損しています</string>
+    <string name="upload_damaged_message_one">「%1$s」は正しくアップロードされなかったため、破損したコピーを削除しました。このデバイス上のファイルは残っています。「転送」から再試行してください。</string>
+    <string name="upload_damaged_message_many">これらのファイルは正しくアップロードされなかったため、破損したコピーを削除しました。このデバイス上のファイルは残っています。「転送」から再試行してください。</string>
+
+    <!-- File and folder info -->
+    <string name="info_added">追加日</string>
+    <string name="info_backup">バックアップ</string>
+    <string name="info_backup_done">Telegram にバックアップ済み</string>
+    <string name="info_backup_failed">失敗</string>
+    <string name="info_backup_none">バックアップされていません</string>
+    <string name="info_backup_queued">待機中</string>
+    <string name="info_backup_uploading">アップロード中</string>
+    <string name="info_contents">内容</string>
+    <string name="info_created">作成日</string>
+    <string name="info_details">詳細</string>
+    <string name="info_duration">長さ</string>
+    <string name="info_encrypted">暗号化</string>
+    <string name="info_extension">拡張子</string>
+    <string name="info_favorite">お気に入り</string>
+    <string name="info_local_copy">ローカルコピー</string>
+    <string name="info_modified">更新日</string>
+    <string name="info_no">いいえ</string>
+    <string name="info_path">パス</string>
+    <string name="info_folder">フォルダ</string>
+    <string name="info_resolution">解像度</string>
+    <string name="info_sha256">SHA-256</string>
+    <string name="info_size">サイズ</string>
+    <string name="info_type">種類</string>
+    <string name="info_yes">はい</string>
+
+    <!-- Notes -->
+    <string name="note_body_hint">テキスト、リンク、またはその両方</string>
+    <string name="note_bold">太字</string>
+    <string name="note_bullet">箇条書き</string>
+    <string name="note_code">コード</string>
+    <string name="note_edit">メモを編集</string>
+    <string name="note_edit_action">テキストを編集</string>
+    <string name="note_heading">見出し</string>
+    <string name="note_italic">斜体</string>
+    <string name="note_link">リンク</string>
+    <string name="note_link_text">テキスト</string>
+    <string name="note_link_url">https://</string>
+    <string name="note_new">新しいメモ</string>
+    <string name="note_not_editable">ここで編集できるのはテキストファイルのみです</string>
+    <string name="note_quote">引用</string>
+    <string name="note_save">保存</string>
+    <string name="note_saved">メモを保存しました</string>
+    <string name="note_strikethrough">取り消し線</string>
+    <string name="note_title_hint">タイトル (任意)</string>
+
+    <!-- Gallery -->
+    <string name="album_not_in_folder">フォルダなし</string>
+    <string name="gallery_albums_appear_organise_media">メディアをフォルダに整理すると、アルバムが表示されます。</string>
+    <string name="gallery_no_albums">アルバムはありません</string>
+    <string name="gallery_no_media">メディアはありません</string>
+    <string name="gallery_photos_videos_appear_here">インポートやバックアップをすると、写真と動画がここに表示されます。</string>
+    <string name="gallery_tab_albums">アルバム</string>
+    <string name="gallery_tab_all">すべて</string>
+    <string name="gallery_tab_photos">写真</string>
+    <string name="gallery_tab_videos">動画</string>
+    <string name="gallery_title">ギャラリー</string>
+
+    <!-- Preview -->
+    <string name="preview_add_favorites">お気に入りに追加</string>
+    <string name="preview_added_favorites">お気に入りに追加しました</string>
+    <string name="preview_archive">アーカイブ</string>
+    <string name="preview_archive_failed">圧縮ファイルを開けませんでした</string>
+    <string name="preview_archive_format_title">%1$s 圧縮ファイル</string>
+    <string name="preview_archive_packed_summary">%2$s を %1$s に圧縮</string>
+    <string name="preview_archive_packed_summary_saved">%2$s を %1$s に圧縮 (%3$d% 削減)</string>
+    <string name="preview_archived">アーカイブしました</string>
+    <string name="preview_back_10_seconds">10 秒戻る</string>
+    <string name="preview_chevron">矢印</string>
+    <string name="preview_confirm_trash_file_message">「%1$s」をゴミ箱に移動します。後で復元できます。</string>
+    <string name="preview_download_view">ダウンロードして表示</string>
+    <string name="preview_extraction_supported_yet_download">展開にはまだ対応していません。圧縮ファイルをダウンロードして開いてください。</string>
+    <string name="preview_fetch_failed">ファイルを取得できませんでした</string>
+    <string name="preview_file_info">ファイル情報</string>
+    <string name="preview_forward_10_seconds">10 秒進む</string>
+    <string name="preview_hidden">非表示にしました</string>
+    <string name="preview_image_undecodable">この画像形式はここでは表示できません。ダウンロードして別のアプリで開いてください。</string>
+    <string name="preview_local_copy_removed">ローカルコピーを削除しました</string>
+    <string name="preview_move_to_trash">ゴミ箱に移動しますか？</string>
+    <string name="preview_next">次のファイル</string>
+    <string name="preview_no_copy_available">ローカルにもリモートにもコピーがありません</string>
+    <string name="preview_no_preview">プレビューなし</string>
+    <string name="preview_no_preview_for_type">この種類のファイルはプレビューできません</string>
+    <string name="preview_nothing_to_remove">削除するものはありません</string>
+    <string name="preview_only_zip">閲覧できるのは ZIP ファイルのみです。</string>
+    <string name="preview_open_link">リンクを開く</string>
+    <string name="preview_page_number">%1$d ページ</string>
+    <string name="preview_pdf_open_failed">PDF を開けませんでした</string>
+    <string name="preview_playback_speed">再生速度</string>
+    <string name="preview_preparing">%1$s を準備中</string>
+    <string name="preview_previous">前のファイル</string>
+    <string name="preview_progress_bytes">%1$s / %2$s</string>
+    <string name="preview_read_failed">ファイルを読み取れませんでした</string>
+    <string name="preview_document_failed">このドキュメントを読み取れませんでした</string>
+    <string name="preview_document_empty">このドキュメントには表示する内容がありません</string>
+    <string name="preview_document_truncated">このドキュメントの最初の部分のみ表示しています</string>
+    <string name="preview_slide">スライド %1$d</string>
+    <string name="preview_remove_favorites">お気に入りから削除</string>
+    <string name="preview_removed_favorites">お気に入りから削除しました</string>
+    <string name="preview_requires_download">このファイル (%1$s) はこのデバイスにダウンロードされていません。</string>
+    <string name="preview_share_chooser_title">共有</string>
+    <string name="preview_share_copy">コピーを共有</string>
+    <string name="preview_copy_image">画像をコピー</string>
+    <string name="preview_image_copied">画像をコピーしました</string>
+    <string name="preview_copy_image_failed">画像をコピーできませんでした</string>
+    <string name="preview_truncated_download_view">\nプレビューは一部のみです。ファイル全体を見るにはダウンロードしてください。</string>
+    <string name="preview_unarchive">アーカイブを解除</string>
+    <string name="preview_unarchived">アーカイブを解除しました</string>
+    <string name="preview_unhidden">非表示を解除しました</string>
+    <string name="preview_play_in_another_app">別のアプリで再生</string>
+    <string name="preview_no_player_app">このデバイスには再生できるアプリがありません</string>
+    <string name="preview_stream_failed">ストリーミングを開始できませんでした</string>
+
+    <!-- Player -->
+    <string name="player_audio_track">音声トラック</string>
+    <string name="player_subtitles">字幕</string>
+    <string name="player_subtitles_off">オフ</string>
+    <string name="player_track">トラック</string>
+    <string name="player_lock_controls">画面をロック</string>
+    <string name="player_unlock_controls">画面のロックを解除</string>
+    <string name="player_brightness">明るさ</string>
+    <string name="player_toggle_controls">ボタンの表示/非表示</string>
+    <string name="player_volume">音量</string>
+    <string name="player_track_unsupported">このデバイスでは非対応</string>
+    <string name="player_codec_unsupported">このデバイスではこの動画をデコードできません。ダウンロードして別のアプリで再生してください。</string>
+    <string name="player_exit_full_screen">全画面表示を終了</string>
+    <string name="player_fewer_controls">表示するボタンを減らす</string>
+    <string name="player_full_screen">全画面表示</string>
+    <string name="player_hide_subtitles">字幕を非表示</string>
+    <string name="player_more_controls">その他のボタン</string>
+    <string name="player_mute">ミュート</string>
+    <string name="player_picture_in_picture">ピクチャー イン ピクチャー</string>
+    <string name="player_pause">一時停止</string>
+    <string name="player_play">再生</string>
+    <string name="player_playback_failed">再生できませんでした</string>
+    <string name="player_repeat_off">リピートオフ</string>
+    <string name="player_repeat_one">1 曲リピート</string>
+    <string name="player_replay">もう一度再生</string>
+    <string name="player_scaling">表示サイズ</string>
+    <string name="player_skip_back">10 秒戻る</string>
+    <string name="player_skip_forward">10 秒進む</string>
+    <string name="player_show_subtitles">字幕を表示</string>
+    <string name="player_unmute">ミュート解除</string>
+
+    <!-- Collections -->
+    <string name="collection_archived_empty">アーカイブしたファイルは目立たなくなりますが、バックアップは保持されます。</string>
+    <string name="collection_archived_subtitle">メインの一覧には表示されません</string>
+    <string name="collection_archived_title">アーカイブ</string>
+    <string name="collection_empty_title">%1$s には何もありません</string>
+    <string name="collection_favorites_empty">ファイルにスターを付けるとここに表示されます。</string>
+    <string name="collection_favorites_subtitle">スターを付けたファイル</string>
+    <string name="collection_favorites_title">お気に入り</string>
+    <string name="collection_hidden_empty">非表示のファイルは一覧やギャラリーに表示されません。</string>
+    <string name="collection_hidden_subtitle">ここにのみ表示</string>
+    <string name="collection_hidden_title">非表示</string>
+    <string name="collection_offline_title">オフラインファイル</string>
+    <string name="collection_offline_subtitle">インターネットなしで開けます</string>
+    <string name="collection_offline_empty">ファイルやフォルダをオフラインで使用可能にすると、インターネットなしで開けます。</string>
+    <string name="collection_offline_on_device">このデバイスに %1$s</string>
+    <string name="collection_offline_downloading">ダウンロード中</string>
+    <string name="collection_offline_not_downloaded">未ダウンロード</string>
+    <string name="collection_offline_download_missing">不足しているファイルをダウンロード</string>
+    <string name="collection_remove_from">%1$s から削除</string>
+
+    <!-- Trash -->
+    <string name="trash">ゴミ箱</string>
+    <string name="trash_auto_clear_after_days">項目は %1$d 日後に完全に削除されます。</string>
+    <string name="trash_delete_permanently">完全に削除しますか？</string>
+    <string name="trash_delete_selected_message">選択したフォルダ内のすべてを含む %1$d 件の項目が、このデバイスと Telegram から完全に削除されます。</string>
+    <string name="trash_empty">ゴミ箱は空です</string>
+    <string name="trash_empty_trash_action">ゴミ箱を空にする</string>
+    <string name="trash_empty_trash_title">ゴミ箱を空にしますか？</string>
+    <string name="trash_items_permanently_deleted_device">すべての項目がこのデバイスと Telegram から完全に削除されます。この操作は取り消せません。</string>
+    <string name="trash_kept_until_removed">削除した項目は、完全に削除するまでここに残ります。</string>
+    <string name="trash_restores_with_folder">フォルダと一緒に復元されます</string>
+    <string name="trash_trashed_at">削除: %1$s</string>
+    <string name="trash_delete_partial">%2$d 件中 %1$d 件を削除できませんでした</string>
+    <string name="trash_deleted_permanently">%1$d 件を完全に削除しました</string>
+    <string name="trash_emptying">ゴミ箱を空にしています…</string>
+    <string name="trash_restored">%1$d 件を復元しました</string>
+    <string name="trash_restored_partial">%1$d 件を復元、%2$d 件が失敗しました</string>
+    <plurals name="trash_deleting_items"><item quantity="other">%1$d 件を削除中…</item></plurals>
+    <plurals name="trash_restoring_items"><item quantity="other">%1$d 件を復元中…</item></plurals>
+
+    <!-- Transfers -->
+    <string name="transfer_stage_joining">パーツを結合中</string>
+    <string name="transfer_stage_sealing">パーツを暗号化中</string>
+    <string name="transfer_stage_verifying">ファイルを確認中</string>
+    <string name="transfer_eta_seconds">%1$d秒</string>
+    <string name="transfer_eta_minutes">%1$d分%2$d秒</string>
+    <string name="transfer_eta_hours">%1$d時間%2$d分</string>
+    <string name="transfer_type_backup">バックアップ</string>
+    <string name="transfer_type_download">ダウンロード</string>
+    <string name="transfer_type_restore">復元</string>
+    <string name="transfer_type_upload">アップロード</string>
+    <string name="transfers">転送</string>
+    <string name="transfers_cancel">すべてキャンセル</string>
+    <string name="transfers_cancel_transfers">すべての転送をキャンセルしますか？</string>
+    <string name="transfers_clear_finished">完了済みを消去</string>
+    <string name="transfers_clear_finished_transfers">完了した転送を消去しますか？</string>
+    <string name="transfers_completed_canceled_entries_removed">完了およびキャンセルした項目がこの一覧から削除されます。ファイルには影響しません。</string>
+    <string name="transfers_failed">失敗</string>
+    <string name="transfers_failed_downloads">失敗したダウンロード</string>
+    <string name="transfers_failed_transfers">失敗した転送</string>
+    <string name="transfers_failed_uploads">失敗したアップロード</string>
+    <string name="transfers_no_transfers">転送はありません</string>
+    <string name="transfers_pause">すべて一時停止</string>
+    <string name="transfers_queued_running_paused_failed">待機中、実行中、一時停止中、失敗した転送はキャンセルされます。アップロード済みのファイルは Telegram に残ります。</string>
+    <string name="transfers_resume">すべて再開</string>
+    <string name="transfers_section_active">実行中</string>
+    <string name="transfers_section_finished">完了</string>
+    <string name="transfers_section_paused">一時停止中</string>
+    <string name="transfers_uploads_downloads_appear_here">アップロードとダウンロードがここに表示されます。</string>
+
+    <!-- Drives and channels -->
+    <string name="channels_channel_container">channel-container</string>
+    <string name="channels_create_one_teledrive_store">作成すると、TeleDrive はその非公開チャンネルにファイルを保存します。</string>
+    <string name="channels_creates_private_channel_account">アカウントに非公開チャンネルを作成します。名前はドライブを見分けるのに役立ちます。</string>
+    <string name="channels_creating_drive">ドライブを作成中</string>
+    <string name="channels_delete_confirm_hint">確認のため %1$s と入力してください</string>
+    <string name="channels_delete_message">チャンネルとその中のすべてのファイル (%1$d 個、%2$s) が Telegram から完全に削除されます。この操作は取り消せません。</string>
+    <string name="channels_delete_telegram">Telegram から削除</string>
+    <string name="channels_delete_title">%1$s を削除しますか？</string>
+    <string name="channels_deleting">チャンネルを削除中</string>
+    <string name="channels_drive_actions">ドライブの操作</string>
+    <string name="channels_drive_name">ドライブ名</string>
+    <string name="channels_look_drives">ドライブを探す</string>
+    <string name="channels_looking_for_drives">ドライブを探しています</string>
+    <string name="channels_new_drive">新しいドライブ</string>
+    <string name="channels_no_drives_yet">ドライブはまだありません</string>
+    <string name="channels_open_drive">ドライブを開く</string>
+    <string name="channels_opening_drive">ドライブを開いています</string>
+    <string name="channels_removed_missing">チャンネルが存在しないドライブを %1$d 件削除しました</string>
+    <string name="channels_rename_drive">ドライブ名を変更</string>
+    <string name="channels_renames_channel_telegram_well">Telegram のチャンネル名も変更されます。</string>
+    <string name="channels_renaming">名前を変更中</string>
+    <string name="channels_change_picture">画像を変更</string>
+    <string name="channels_pause_backup">バックアップを一時停止</string>
+    <string name="channels_resume_backup">バックアップを再開</string>
+    <string name="channels_backup_paused">バックアップ一時停止中</string>
+    <string name="channels_choose_from_device">デバイスから選択</string>
+    <string name="channels_remove_picture">画像を削除</string>
+    <string name="channels_updating_picture">画像を更新中…</string>
+
+    <!-- Settings home -->
+    <string name="settings">設定</string>
+    <string name="settings_section_about_subtitle">バージョン、リンク、アップデート</string>
+    <string name="settings_section_about_title">アプリについて</string>
+    <string name="settings_section_account_subtitle">Telegram セッション、同期、ログアウト</string>
+    <string name="settings_section_account_title">アカウント</string>
+    <string name="settings_section_advanced_subtitle">転送、再試行、プロキシ、ログ</string>
+    <string name="settings_section_advanced_title">詳細設定</string>
+    <string name="settings_section_appearance_subtitle">テーマ、グリッド、レイアウト</string>
+    <string name="settings_section_appearance_title">表示</string>
+    <string name="settings_section_backup_subtitle">フォルダ、スケジュール、ネットワーク</string>
+    <string name="settings_section_backup_title">バックアップ</string>
+    <string name="settings_section_notifications_subtitle">進行状況とエラーの通知</string>
+    <string name="settings_section_notifications_title">通知</string>
+    <string name="settings_section_permissions_subtitle">メディアへのアクセス、通知</string>
+    <string name="settings_section_permissions_title">権限</string>
+    <string name="settings_section_playback_subtitle">ストリーミング、バックグラウンド再生</string>
+    <string name="settings_section_playback_title">再生</string>
+    <string name="settings_section_security_subtitle">アプリのロック、暗号化</string>
+    <string name="settings_section_security_title">セキュリティ</string>
+    <string name="settings_section_storage_subtitle">キャッシュ、ゴミ箱の自動消去</string>
+    <string name="settings_section_storage_title">ストレージ</string>
+
+    <!-- Settings: account -->
+    <string name="settings_files_stay_telegram_channel">ファイルは Telegram チャンネルに残ります。このデバイスのインデックス、サムネイル、キャッシュは削除され、再度ログインすると再構築されます。</string>
+    <string name="settings_log">ログアウト</string>
+    <string name="settings_log_telegram">Telegram からログアウトしますか？</string>
+    <string name="settings_reading_channel">保存用チャンネルを読み込み中</string>
+    <string name="settings_rebuild_index_telegram">Telegram からインデックスを再構築</string>
+    <string name="settings_removes_session_stored_api">セッションと保存された API 認証情報を削除します</string>
+    <string name="settings_restores_file_list">保存用チャンネルからファイル一覧を復元します</string>
+    <string name="settings_shown_channels_private_owned">表示されるのは、あなたが所有する TeleDrive という名前の非公開チャンネルです。</string>
+    <string name="settings_state_connected">接続済み</string>
+    <string name="settings_state_connecting">接続中</string>
+    <string name="settings_state_syncing">同期中</string>
+    <string name="settings_state_waiting_network">ネットワークを待っています</string>
+    <string name="settings_switch_drives_create_another">ドライブの切り替え、作成、削除</string>
+    <string name="settings_telegram_account">Telegram アカウント</string>
+
+    <!-- Settings: backup -->
+    <string name="settings_add">追加</string>
+    <string name="settings_add_another_folder">フォルダを追加</string>
+    <string name="settings_automatic_backup">自動バックアップ</string>
+    <string name="settings_back_new_media_instantly">新しいメディアをすぐにバックアップ</string>
+    <string name="settings_back_new_files_instantly">新しいファイルをすぐにバックアップ</string>
+    <string name="settings_backup_folders_title">バックアップするフォルダ</string>
+    <string name="settings_group_style">スタイル</string>
+    <string name="settings_group_layout">レイアウト</string>
+    <string name="settings_group_content">コンテンツ</string>
+    <string name="settings_group_files">ファイル</string>
+    <string name="settings_group_space">容量</string>
+    <string name="settings_group_privacy">プライバシー</string>
+    <string name="settings_group_encryption">暗号化</string>
+    <string name="settings_group_schedule">スケジュール</string>
+    <string name="settings_group_rules">ルール</string>
+    <string name="settings_group_network">ネットワーク</string>
+    <string name="settings_group_transfers">転送</string>
+    <string name="settings_group_debugging">デバッグ</string>
+    <string name="settings_backup_interval">バックアップの間隔</string>
+    <string name="settings_folder_unreadable">そのフォルダは直接読み取れません</string>
+    <string name="settings_no_folders_selected">フォルダが選択されていないため、フォルダのバックアップは行われません。「ファイル」からの手動アップロードには影響しません。</string>
+    <string name="settings_only_charging">充電中のみ</string>
+    <string name="settings_remove_backup_folder">バックアップフォルダを削除しますか？</string>
+    <string name="settings_skip_files_larger_than">次のサイズを超えるファイルをスキップ</string>
+    <string name="settings_uploads_photos_videos_soon">写真や動画が追加されるとすぐにアップロードします</string>
+    <string name="settings_uploads_new_files_soon">新規または変更されたファイルをすぐにアップロードします</string>
+    <string name="settings_wi_fi_only">Wi-Fi 接続時のみバックアップ</string>
+    <string name="settings_wi_fi_only_summary">自動バックアップは従量制でないネットワークを待ちます</string>
+    <string name="settings_start_with_computer">コンピューターの起動時に開始</string>
+    <string name="settings_start_with_computer_summary">トレイで起動し、バックアップを継続します</string>
+
+    <!-- Settings: storage -->
+    <string name="settings_auto_clear_trash">ゴミ箱を自動で空にする</string>
+    <string name="settings_cache_current_size">現在 %1$s</string>
+    <string name="settings_cache_limit">キャッシュの上限</string>
+    <string name="settings_cached_previews_thumbnails_temporary">キャッシュされたプレビュー、サムネイル、一時ファイルが削除されます。ファイルとバックアップには影響しません。</string>
+    <string name="settings_clear_cache_action">キャッシュを消去</string>
+    <string name="settings_clear_cache_title">キャッシュを消去しますか？</string>
+    <string name="settings_download_location">ダウンロード先</string>
+    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_reset">ダウンロード先をリセット</string>
+    <string name="settings_free_up_subtitle">バックアップ済みファイル %1$s がローカルに保存されています</string>
+    <string name="settings_free_up_none">ローカル容量を使っているバックアップ済みファイルはありません</string>
+    <string name="settings_clear_thumbnails_action">サムネイルを消去</string>
+    <string name="settings_clear_thumbnails_title">サムネイルを消去しますか？</string>
+    <string name="settings_free_up_space_started">バックグラウンドで空き容量を確保しています</string>
+    <string name="settings_free_up_space_title">%1$s を解放しますか？</string>
+    <string name="settings_keep_folder_structure">フォルダ構成を維持</string>
+    <string name="settings_keep_folder_structure_summary">ダウンロード時に TeleDrive のフォルダ構成を再現します。オフにすると、ファイルは TeleDrive フォルダに直接保存されます。</string>
+    <string name="settings_delete_after_upload">バックアップ後にローカルコピーを削除</string>
+    <string name="settings_delete_after_upload_summary">チャンネルに保存され、ハッシュが一致することを確認した後、このデバイスからファイルを削除します。オフラインで使用可能なファイルは削除されません。</string>
+    <string name="settings_gallery_previews_regenerated_browse">ギャラリーのプレビューは閲覧時に再生成されます。ファイルには影響しません。</string>
+    <string name="settings_local_copies_files_already">Telegram にバックアップ済みのファイルのローカルコピーがこのデバイスから削除されます。ファイルは Telegram チャンネルに残り、再度ダウンロードできます。</string>
+
+    <!-- Settings: security -->
+    <string name="settings_app_lock">アプリのロック</string>
+    <string name="settings_auto_lock">自動ロックまでの時間</string>
+    <string name="settings_back_encryption_key">暗号化キーをバックアップ</string>
+    <string name="settings_block_screenshots">スクリーンショットをブロック</string>
+    <string name="settings_block_screenshots_app_lock">アプリのロックがオンの間は常にオン</string>
+    <string name="settings_change_passphrase">復元用パスフレーズを変更</string>
+    <string name="settings_confirm_removing_lock">ロックを解除する前に本人確認を行います</string>
+    <string name="settings_encrypt_thumbnails">サムネイルを暗号化</string>
+    <string name="settings_encrypt_uploads">アップロードを暗号化</string>
+    <string name="settings_encryption_stays_off">パスフレーズを設定するまで暗号化はオフのままです</string>
+    <string name="settings_enter_passphrase_used_backing">キーのバックアップ時に使用したパスフレーズを入力してください。</string>
+    <string name="settings_files_sealed_leaving_device">ファイルはこのデバイスから送信される前に暗号化されます。復元用パスフレーズが必要です。</string>
+    <string name="settings_hides_app_screenshots_screen">スクリーンショット、画面録画、最近使ったアプリのプレビューでアプリを非表示にします</string>
+    <string name="settings_hint_optional">ヒント (任意)</string>
+    <string name="settings_key_backup_stored">キーのバックアップは Telegram チャンネルに保存されています</string>
+    <string name="settings_no_key_backup_found">保存用チャンネルにキーのバックアップが見つかりませんでした。</string>
+    <string name="settings_no_recovery_passphrase">復元用パスフレーズなし</string>
+    <string name="settings_passphrase">パスフレーズ</string>
+    <string name="settings_passphrase_min_length">%1$d 文字以上</string>
+    <string name="settings_passphrases_do_not_match">パスフレーズが一致しません</string>
+    <string name="settings_protects_cached_previews_device">キャッシュされたプレビューをこのデバイス専用のキーで保護します。パスフレーズは不要です。ギャラリーの表示が遅くなります。</string>
+    <string name="settings_looking_for_key_backup">このドライブのキーのバックアップを探しています…</string>
+    <string name="settings_key_backup_check_failed">キーのバックアップを確認できませんでした。タップして再試行してください。</string>
+    <string name="settings_key_on_device">このドライブのキーはすでにこのデバイスにあります</string>
+    <string name="settings_repeat_passphrase">パスフレーズを再入力</string>
+    <string name="settings_require_fingerprint_screen_lock">指紋認証または画面ロックを要求</string>
+    <string name="settings_required_before_encrypt">アップロードを暗号化するには設定が必要です</string>
+    <string name="settings_required_encryption_key_wrapped">暗号化に必要です。キーはこのパスフレーズで保護されて Telegram チャンネルに保存されるため、新しいデバイスでもファイルを復元できます。Telegram がパスフレーズを知ることはありません。</string>
+    <string name="settings_restore_encryption_key">暗号化キーを復元</string>
+    <string name="settings_save_backup">バックアップを保存</string>
+    <string name="settings_set">設定</string>
+    <string name="settings_set_passphrase">復元用パスフレーズを設定</string>
+    <string name="settings_stored_unencrypted_never_put">暗号化されずに保存されます。ここにパスフレーズを入力しないでください。</string>
+    <string name="settings_turn_off_app_lock">アプリのロックをオフにする</string>
+    <string name="settings_unlock_files_encrypted_earlier">以前のパスフレーズで暗号化したファイルを、このデバイスまたは別のデバイスで解除します</string>
+    <string name="settings_uploads_stay_unencrypted_set">設定するまでアップロードは暗号化されません。このデバイスですでに暗号化されたファイルは引き続き対象にできます。</string>
+    <string name="settings_nothing_to_remove">削除するものはありません</string>
+
+    <!-- Settings: appearance -->
+    <string name="settings_archived_shortcut">アーカイブのショートカット</string>
+    <string name="settings_compact_layout">コンパクト表示</string>
+    <string name="settings_tighter_list_rows_without">サイズと日付を表示せず、一覧をコンパクトに表示します</string>
+    <string name="settings_liquid_glass">リキッドグラス</string>
+    <string name="settings_liquid_glass_summary">ナビゲーションバーとツールバーにガラス効果を適用します。</string>
+    <string name="settings_liquid_glass_battery_saver">バッテリーセーバー中はオフ</string>
+    <string name="settings_liquid_glass_battery_saver_summary">バッテリーセーバーがオンの間は不透明なバーを使います。</string>
+    <string name="settings_gallery_grid_columns">ギャラリーのグリッド列数</string>
+    <string name="settings_gallery_grid_view">ギャラリーをグリッド表示</string>
+    <string name="settings_grid_columns">ファイルのグリッド列数</string>
+    <string name="settings_grid_view">ファイルをグリッド表示</string>
+    <string name="settings_hidden_shortcut">非表示のショートカット</string>
+    <string name="settings_recent_files">最近のファイル</string>
+    <string name="settings_recent_files_subtitle">最近追加したファイルをホーム画面に表示します</string>
+    <string name="settings_shows_archived_collection_home">アーカイブをホーム画面に表示します</string>
+    <string name="settings_shows_hidden_collection_home">非表示のコレクションをホーム画面に表示します</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="settings_language">言語</string>
+    <string name="settings_app_icon">アプリアイコン</string>
+    <string name="settings_theme_color">テーマカラー</string>
+    <string name="settings_color_style">カラースタイル</string>
+    <string name="settings_color_style_system">システムの色に合わせる</string>
+    <string name="settings_pure_black">ピュアブラック</string>
+    <string name="settings_pure_black_summary">ダークモードで黒い背景を使用します。</string>
+    <string name="settings_app_icon_note_android">アイコンを変更すると、一部のランチャーではホーム画面のショートカットが削除されます。</string>
+    <string name="settings_app_icon_note_desktop">TeleDrive の実行中、ウィンドウとタスクバーのアイコンを変更します。</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_system">システムに従う</string>
+
+    <!-- Settings: playback -->
+    <string name="settings_background_playback">バックグラウンド再生</string>
+    <string name="settings_resume_playback">続きから再生</string>
+    <string name="settings_resume_playback_summary">動画や音声を前回の位置から再生します</string>
+    <string name="settings_play_videos_load_instead">先にダウンロードせず、読み込みながら動画を再生します</string>
+    <string name="settings_stream_downloading">ダウンロード前にストリーミング</string>
+
+    <!-- Settings: notifications -->
+    <string name="settings_backup_results">バックアップ結果</string>
+    <string name="settings_failures">エラー通知</string>
+
+    <!-- Settings: advanced -->
+    <string name="settings_debug_logging">デバッグログ</string>
+    <string name="settings_share_debug_log">ログを共有</string>
+    <string name="settings_share_debug_log_subtitle">不具合報告に添付するデバッグログを送信します</string>
+    <string name="settings_debug_log_empty">まだログはありません。問題を再現してからログを共有してください。</string>
+    <string name="settings_link_previews">リンクのプレビュー</string>
+    <string name="settings_link_previews_subtitle">保存したリンクのタイトルと画像を Telegram が取得します</string>
+    <string name="settings_parallel_transfers">同時に転送する数</string>
+    <string name="settings_proxy">プロキシ</string>
+    <string name="settings_proxy_subtitle">Telegram がブロックされている環境で接続します</string>
+    <string name="settings_retry_attempts">再試行回数</string>
+    <string name="settings_transfers_wi_fi_only">Wi-Fi 接続時のみ転送</string>
+    <string name="settings_transfers_wi_fi_only_summary">手動で開始したアップロードとダウンロードに適用されます</string>
+
+    <!-- Exclusions -->
+    <string name="exclusions_change_file">ファイルを変更</string>
+    <string name="exclusions_change_folder">フォルダを変更</string>
+    <string name="exclusions_choose_file">ファイルを選択</string>
+    <string name="exclusions_choose_folder">フォルダを選択</string>
+    <string name="exclusions_dot_names">ドットで始まる名前</string>
+    <string name="exclusions_size_in_bytes">サイズ (バイト)</string>
+    <string name="exclusions_type_extension">拡張子</string>
+    <string name="exclusions_type_file">ファイル</string>
+    <string name="exclusions_type_folder">フォルダ</string>
+    <string name="exclusions_type_hidden">隠しファイル</string>
+    <string name="exclusions_type_max_size">最大サイズ</string>
+    <string name="exclusions_type_mime">種類</string>
+    <string name="exclusions_type_pattern">パターン</string>
+    <string name="settings_add_exclusion">除外を追加</string>
+    <string name="settings_choose_folder_device">このデバイス上の任意のフォルダを選択</string>
+    <string name="settings_drive_own_key">このドライブには専用のキーがあります</string>
+    <string name="settings_excluded_files_folders_skipped">除外したファイルとフォルダは自動バックアップでスキップされます。</string>
+    <string name="settings_exclusion_remove_message">「%1$s」は再びバックアップの対象になります。</string>
+    <string name="settings_exclusions">除外</string>
+    <string name="settings_files_folders_skipped_backup">バックアップでスキップするファイルとフォルダ</string>
+    <string name="settings_item_lives_app_cloud">この項目はデバイス上のパスがないアプリまたはクラウドにあります。代わりに「パターン」ルールを追加してください。</string>
+    <string name="settings_no_exclusions">除外はありません</string>
+    <string name="settings_remove">削除</string>
+    <string name="settings_remove_exclusion">除外を削除しますか？</string>
+    <string name="settings_skips_every_file_folder">.thumbnails や .trashed ファイルなど、名前がドットで始まるすべてのファイルとフォルダをスキップします。</string>
+
+    <!-- Proxy -->
+    <string name="proxy_add">プロキシを追加</string>
+    <string name="proxy_add_one_first">オンにする前にプロキシを保存してください</string>
+    <string name="proxy_delete_action">削除</string>
+    <string name="proxy_delete_message">%1$s を一覧から削除します。</string>
+    <string name="proxy_delete_title">このプロキシを削除しますか？</string>
+    <string name="proxy_edit">編集</string>
+    <string name="proxy_endpoint">%1$s \u00b7 %2$s:%3$d</string>
+    <string name="proxy_host">サーバー</string>
+    <string name="proxy_import">インポート</string>
+    <string name="proxy_link">プロキシのリンク</string>
+    <string name="proxy_link_imported">%1$s を保存しました</string>
+    <string name="proxy_link_not_recognised">プロキシのリンクではありません</string>
+    <string name="proxy_name_optional">名前 (任意)</string>
+    <string name="proxy_none_saved">保存されたプロキシはありません</string>
+    <string name="proxy_none_saved_summary">追加するか、共有されたリンクを貼り付けてください</string>
+    <string name="proxy_password_optional">パスワード (任意)</string>
+    <string name="proxy_paste_link">リンクを貼り付け</string>
+    <string name="proxy_paste_link_summary">プロキシは通常 tg:// または t.me のリンクで共有されます。ここに貼り付けると、詳細が自動で入力されます。</string>
+    <string name="proxy_port">ポート</string>
+    <string name="proxy_reachable">Telegram が応答しました</string>
+    <string name="proxy_route_needs_one">オンにするには下でサーバーを保存してください</string>
+    <string name="proxy_route_off_summary">Telegram に直接接続します</string>
+    <string name="proxy_route_on_summary">選択したサーバー経由で Telegram に接続します</string>
+    <string name="proxy_route_through">プロキシ経由で接続</string>
+    <string name="proxy_saved">保存済みサーバー</string>
+    <string name="proxy_secret">シークレット</string>
+    <string name="proxy_test">テスト</string>
+    <string name="proxy_server_reachable">サーバーに接続できます。完全なテストにはログインしてください</string>
+    <string name="proxy_testing">テスト中</string>
+    <string name="proxy_title">プロキシ</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_mtproto">MTProto</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="proxy_unreachable">このサーバー経由では応答がありません</string>
+    <string name="proxy_username_optional">ユーザー名 (任意)</string>
+
+    <!-- Backup folders -->
+    <string name="backup">バックアップ</string>
+    <string name="backup_folder_camera">カメラ (DCIM)</string>
+    <string name="backup_folder_documents">ドキュメント</string>
+    <string name="backup_folder_downloads">ダウンロード</string>
+    <string name="backup_folder_movies">ムービー</string>
+    <string name="backup_folder_pictures">ピクチャ</string>
+    <string name="backup_folder_remove_message">%1$s はバックアップされなくなります。アップロード済みのファイルは Telegram に残ります。</string>
+    <string name="backup_folder_subtitle">%1$s \u00b7 %2$s</string>
+    <string name="backup_folder_when_changed">ファイルが変更されたとき</string>
+    <string name="backup_folder_keep_versions">すべてのバージョンを保持</string>
+    <string name="backup_folder_keep_versions_summary">変更されたファイルを新しいコピーとしてアップロードします</string>
+    <string name="backup_folder_replace">古いコピーを置き換える</string>
+    <string name="backup_folder_replace_summary">以前のバージョンはゴミ箱に移動します</string>
+    <string name="settings_remove_backup_folder_action">フォルダを削除</string>
+    <string name="backup_interval_with_sweep">%1$s \u00b7 取りこぼしチェック</string>
+    <string name="backup_paused">バックアップは一時停止中です</string>
+
+    <!-- Permissions -->
+    <string name="permission_all_files_rationale">ドキュメント、ダウンロード、SD カードのフォルダをバックアップするために必要です</string>
+    <string name="permission_all_files_title">すべてのファイルへのアクセス</string>
+    <string name="permission_battery_rationale">TeleDrive を閉じた後もアップロードと同期を続けます</string>
+    <string name="permission_battery_title">バッテリー使用量の制限なし</string>
+    <string name="permission_missing_message">権限がないため、TeleDrive は%1$sを読み取れません。</string>
+    <string name="permission_not_allowed">許可されていません \u00b7 %1$s</string>
+    <string name="permission_notifications_rationale">転送とバックアップの進行状況を表示します</string>
+    <string name="permission_notifications_title">通知</string>
+    <string name="permission_photos_rationale">写真をバックアップするために必要です</string>
+    <string name="permission_photos_title">写真</string>
+    <string name="permission_separator">と</string>
+    <string name="permission_videos_rationale">動画をバックアップするために必要です</string>
+    <string name="permission_videos_title">動画</string>
+    <string name="permissions_allowed">許可済み</string>
+    <string name="permissions_not_allowed">許可されていません</string>
+    <string name="permissions_not_allowed_optional">許可されていません (任意)</string>
+
+    <!-- Folder Picker -->
+    <string name="picker_folder_create_failed">フォルダを作成できませんでした</string>
+    <string name="picker_folder_unreadable">フォルダの内容を読み取れません</string>
+    <string name="picker_folder_unreadable_hint">設定で「すべてのファイルへのアクセス」を許可するか、下のシステムの SAF ピッカーを使用してください。</string>
+    <string name="picker_internal_storage">内部ストレージ</string>
+    <string name="picker_select_this_folder">このフォルダを選択</string>
+    <string name="picker_title_select_folder">フォルダを選択</string>
+    <string name="picker_use_saf">システムの SAF ピッカーを使用</string>
+
+    <!-- About -->
+    <string name="about_auto_check">自動で確認</string>
+    <string name="about_auto_check_summary">1 日 1 回新しいリリースを確認します</string>
+    <string name="about_check_updates">アップデートを確認</string>
+    <string name="about_check_updates_summary">このビルドを最新リリースと比較します</string>
+    <string name="about_checking">確認中…</string>
+    <string name="about_donate">コーヒーをおごる</string>
+    <string name="about_donate_summary">アプリの開発を支援する</string>
+    <string name="about_no_update">最新バージョンです</string>
+    <string name="about_section_project">プロジェクト</string>
+    <string name="about_section_updates">アップデート</string>
+    <string name="about_source_code">ソースコード</string>
+    <string name="about_source_code_summary">GitHub でプロジェクトを見る</string>
+    <string name="about_tagline">非公開の Telegram チャンネルに保存する、あなただけのクラウドドライブ。</string>
+    <string name="about_telegram">Telegram チャンネル</string>
+    <string name="about_telegram_summary">リリースのお知らせとディスカッション</string>
+    <string name="about_update_download">ダウンロード</string>
+    <string name="about_update_from">インストール済み %1$s、利用可能 %2$s</string>
+    <string name="about_update_later">後で</string>
+    <string name="about_update_ready">バージョン %1$s をダウンロードできます</string>
+    <string name="about_update_title">%1$s にアップデート</string>
+    <string name="about_version">バージョン %1$s</string>
+
+    <!-- Snackbar messages -->
+    <string name="message_backing_up_new_folder">新しいフォルダをバックアップ中</string>
+    <string name="message_cache_cleared">キャッシュを消去しました</string>
+    <string name="message_created_drive">%1$s を作成しました</string>
+    <string name="message_download_queued">ダウンロード待ちに追加しました</string>
+    <string name="message_key_backup_saved">キーのバックアップを Telegram に保存しました</string>
+    <string name="message_key_restored">暗号化キーを復元しました。再インデックス中です</string>
+    <string name="message_moved_count">%1$d 件を移動しました</string>
+    <string name="message_moved_to_trash">ゴミ箱に移動しました</string>
+    <string name="message_folder_deleted">このフォルダは削除されました</string>
+    <string name="message_folder_merged">このフォルダは同じ名前の別のフォルダと統合されました</string>
+    <string name="message_file_deleted">このファイルは削除されました</string>
+    <string name="message_moved_to_trash_count">%1$d 件をゴミ箱に移動しました</string>
+    <string name="message_nothing_to_download">ダウンロードする項目はありません</string>
+    <string name="message_rebuild_done">再構築しました: 追加 %1$d、更新 %2$d、削除 %3$d</string>
+    <string name="message_renamed">名前を変更しました</string>
+    <string name="message_thumbnails_cleared">サムネイルを消去しました</string>
+    <string name="message_trash_emptied">ゴミ箱を空にしました</string>
+    <string name="message_upload_queued">アップロード待ちに追加しました</string>
+    <string name="message_wrong_passphrase">パスフレーズが正しくありません</string>
+
+    <!-- Error messages -->
+    <string name="error_authentication_failed">認証できませんでした</string>
+    <string name="error_backup_running">バックアップはすでに実行中です</string>
+    <string name="error_channel_limit">Telegram アカウントのチャンネルとグループの上限に達しました。Telegram でいくつか退出または削除してから、もう一度お試しください。</string>
+    <string name="error_encryption_failed">暗号化できませんでした</string>
+    <string name="error_file_too_large">ファイルサイズは %1$s です。上限は %2$s です</string>
+    <string name="error_folder_exists">同じ名前のフォルダがすでに存在します</string>
+    <string name="error_folder_into_itself">フォルダをそれ自体の中に移動することはできません</string>
+    <string name="error_incorrect_code">コードが正しくありません</string>
+    <string name="error_incorrect_password">パスワードが正しくありません</string>
+    <string name="error_insufficient_storage">空き容量が不足しています。必要: %1$s、空き: %2$s</string>
+    <string name="error_invalid_api">API ID または API ハッシュが無効です</string>
+    <string name="error_invalid_phone">電話番号が無効です</string>
+    <string name="error_key_unreadable">このデバイスは暗号化キーを読み取れません。先にパスフレーズを使ってキーのバックアップを復元してください。</string>
+    <string name="error_last_drive">これは唯一のドライブです。削除する前に別のドライブを作成してください。</string>
+    <string name="error_no_internet">インターネットに接続されていません</string>
+    <string name="error_no_local_copy">ファイルのローカルコピーがありません</string>
+    <string name="error_no_remote_copy">ファイルのリモートコピーがありません</string>
+    <string name="error_not_found">見つかりません</string>
+    <string name="error_not_supported">サポートされていません</string>
+    <string name="error_backup_folders_unreadable">選択したバックアップフォルダを読み取れません。設定で「すべてのファイルへのアクセス」を許可してください。</string>
+    <string name="error_permission_denied">権限がありません</string>
+    <string name="error_rate_limited">Telegram の利用制限に達しました。%1$ds 後にもう一度お試しください</string>
+    <string name="error_sign_in_required">続けるには Telegram にログインしてください</string>
+    <string name="error_telegram">Telegram エラー: %1$s</string>
+    <string name="error_timed_out">操作がタイムアウトしました</string>
+    <string name="error_transfer_incomplete">転送が完了しませんでした</string>
+    <string name="error_unknown">問題が発生しました</string>
+    <string name="error_image_unreadable">その画像を読み取れませんでした</string>
+
+    <!-- Settings choice labels -->
+    <string-array name="backup_interval_labels">
+        <item>1 時間ごと</item>
+        <item>2 時間ごと</item>
+        <item>4 時間ごと</item>
+        <item>6 時間ごと</item>
+        <item>12 時間ごと</item>
+        <item>毎日</item>
+        <item>2 日ごと</item>
+    </string-array>
+    <string-array name="backup_size_limit_labels">
+        <item>制限なし</item>
+        <item>100 MB</item>
+        <item>500 MB</item>
+        <item>1 GB</item>
+        <item>2 GB</item>
+        <item>4 GB</item>
+    </string-array>
+    <string-array name="lock_timeout_labels">
+        <item>すぐに</item>
+        <item>1 分後</item>
+        <item>5 分後</item>
+        <item>10 分後</item>
+        <item>15 分後</item>
+        <item>30 分後</item>
+    </string-array>
+    <string-array name="trash_clear_labels">
+        <item>しない</item>
+        <item>1 日後</item>
+        <item>1 週間後</item>
+        <item>1 か月後</item>
+        <item>3 か月後</item>
+        <item>1 年後</item>
+    </string-array>
+    <string-array name="theme_labels">
+        <item>ライト</item>
+        <item>ダーク</item>
+        <item>システムに従う</item>
+    </string-array>
+    <string-array name="language_labels">
+        <item>システムのデフォルト</item>
+        <item>English</item>
+        <item>Русский</item>
+        <item>Português (Brasil)</item>
+        <item>简体中文</item>
+        <item>Español</item>
+        <item>Bahasa Indonesia</item>
+        <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Українська</item>
+        <item>Polski</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Tiếng Việt</item>
+        <item>हिन्दी</item>
+        <item>العربية</item>
+        <item>فارسی</item>
+    </string-array>
+    <string-array name="launcher_icon_labels">
+        <item>クラシック</item>
+        <item>ライト</item>
+        <item>ミッドナイト</item>
+        <item>すりガラス</item>
+        <item>クレイ</item>
+        <item>ネオン</item>
+        <item>設計図</item>
+        <item>ペーパークラフト</item>
+        <item>ピクセル</item>
+        <item>夕焼け</item>
+        <item>オーロラ</item>
+        <item>ゴールド</item>
+        <item>モネ</item>
+    </string-array>
+    <string-array name="theme_color_labels">
+        <item>システム</item>
+        <item>ブルー</item>
+        <item>ティール</item>
+        <item>グリーン</item>
+        <item>イエロー</item>
+        <item>オレンジ</item>
+        <item>レッド</item>
+        <item>ピンク</item>
+        <item>パープル</item>
+        <item>インディゴ</item>
+        <item>ブラウン</item>
+    </string-array>
+    <string-array name="theme_style_labels">
+        <item>トーナルスポット</item>
+        <item>ビビッド</item>
+        <item>エクスプレッシブ</item>
+        <item>ニュートラル</item>
+        <item>モノクローム</item>
+        <item>フィデリティ</item>
+        <item>コンテンツ</item>
+        <item>レインボー</item>
+        <item>フルーツサラダ</item>
+    </string-array>
+</resources>

@@ -1,7 +1,7 @@
 package com.drdisagree.teledrive.presentation.common
 
+import com.drdisagree.teledrive.domain.model.AppLanguage
 import java.text.DateFormat
-import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
@@ -12,21 +12,30 @@ import kotlin.math.roundToInt
 object Formatters {
 
     fun bytes(value: Long): String {
-        if (value <= 0) return "0 B"
+        if (value <= 0) return leftToRight("0 B")
         val units = arrayOf("B", "KB", "MB", "GB", "TB")
         val exponent = (ln(value.toDouble()) / ln(1024.0)).toInt().coerceIn(0, units.size - 1)
         val scaled = value / 1024.0.pow(exponent)
-        return if (exponent == 0) {
-            "$value B"
-        } else {
-            String.format(Locale.getDefault(), "%.1f %s", scaled, units[exponent])
-        }
+        return leftToRight(
+            if (exponent == 0) {
+                "$value B"
+            } else {
+                String.format(Locale.getDefault(), "%.1f %s", scaled, units[exponent])
+            }
+        )
     }
+
+    fun leftToRight(text: String): String =
+        if (AppLanguage.fromCode(Locale.getDefault().language).rightToLeft) {
+            "\u2066$text\u2069"
+        } else {
+            text
+        }
 
     fun badgeCount(count: Int): String =
         if (count > MAX_BADGE_COUNT) "$MAX_BADGE_COUNT+" else count.toString()
 
-    fun speed(bytesPerSecond: Long): String = "${bytes(bytesPerSecond)}/s"
+    fun speed(bytesPerSecond: Long): String = leftToRight("${bytes(bytesPerSecond)}/s")
 
     fun percent(fraction: Float): String =
         "${(fraction.coerceIn(0f, 1f) * 100).roundToInt()}%"
@@ -48,9 +57,7 @@ object Formatters {
             days <= 0 -> DayBucket.Today
             days == 1 -> DayBucket.Yesterday
             days <= 7 -> DayBucket.DaysAgo(days)
-            else -> DayBucket.Absolute(
-                SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(Date(dayStartMillis))
-            )
+            else -> DayBucket.Absolute(date(dayStartMillis))
         }
     }
 
@@ -68,12 +75,6 @@ object Formatters {
         } else {
             String.format(Locale.getDefault(), "%d:%02d", minutes, seconds)
         }
-    }
-
-    fun eta(seconds: Long): String = when {
-        seconds < 60 -> "${seconds}s"
-        seconds < 3600 -> "${seconds / 60}m ${seconds % 60}s"
-        else -> "${seconds / 3600}h ${(seconds % 3600) / 60}m"
     }
 
     private const val MAX_BADGE_COUNT = 99

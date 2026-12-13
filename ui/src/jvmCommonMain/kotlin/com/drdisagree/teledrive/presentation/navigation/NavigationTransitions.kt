@@ -24,16 +24,16 @@ object NavigationTransitions {
     private const val ENTER_MS = 400
     private const val EXIT_MS = 200
 
-    fun sharedAxisEnter(forward: Boolean): EnterTransition =
+    fun sharedAxisEnter(forward: Boolean, rtl: Boolean = false): EnterTransition =
         slideInHorizontally(
             animationSpec = tween(ENTER_MS, easing = EmphasizedDecelerate)
-        ) { fullWidth -> if (forward) fullWidth / 4 else -fullWidth / 4 } +
+        ) { fullWidth -> if (forward != rtl) fullWidth / 4 else -fullWidth / 4 } +
                 fadeIn(tween(ENTER_MS / 2, delayMillis = ENTER_MS / 8))
 
-    fun sharedAxisExit(forward: Boolean): ExitTransition =
+    fun sharedAxisExit(forward: Boolean, rtl: Boolean = false): ExitTransition =
         slideOutHorizontally(
             animationSpec = tween(EXIT_MS, easing = EmphasizedAccelerate)
-        ) { fullWidth -> if (forward) -fullWidth / 4 else fullWidth / 4 } +
+        ) { fullWidth -> if (forward != rtl) -fullWidth / 4 else fullWidth / 4 } +
                 fadeOut(tween(EXIT_MS))
 
     fun fadeThroughEnter(): EnterTransition =
@@ -57,16 +57,16 @@ object NavigationTransitions {
         ) { fullHeight -> if (forward) -fullHeight else fullHeight } +
                 fadeOut(tween(ENTER_MS / 2))
 
-    fun tabEnter(forward: Boolean): EnterTransition =
+    fun tabEnter(forward: Boolean, rtl: Boolean = false): EnterTransition =
         slideInHorizontally(
             animationSpec = tween(ENTER_MS, easing = EmphasizedDecelerate)
-        ) { fullWidth -> if (forward) fullWidth else -fullWidth } +
+        ) { fullWidth -> if (forward != rtl) fullWidth else -fullWidth } +
                 fadeIn(tween(ENTER_MS / 2))
 
-    fun tabExit(forward: Boolean): ExitTransition =
+    fun tabExit(forward: Boolean, rtl: Boolean = false): ExitTransition =
         slideOutHorizontally(
             animationSpec = tween(ENTER_MS, easing = EmphasizedDecelerate)
-        ) { fullWidth -> if (forward) -fullWidth else fullWidth } +
+        ) { fullWidth -> if (forward != rtl) -fullWidth else fullWidth } +
                 fadeOut(tween(ENTER_MS / 2))
 
     fun previewEnter(): EnterTransition =

@@ -12,9 +12,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalLocaleList
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -79,14 +81,15 @@ fun TeleDriveApp(
     val targetLocaleList = remember(state.language, systemLocaleList) {
         when (state.language) {
             AppLanguage.SYSTEM -> systemLocaleList
-            AppLanguage.ENGLISH -> LocaleList(Locale("en"))
-            AppLanguage.RUSSIAN -> LocaleList(Locale("ru"))
-            AppLanguage.PORTUGUESE_BR -> LocaleList(Locale("pt-BR"))
-            AppLanguage.CHINESE_SIMPLIFIED -> LocaleList(Locale("zh-CN"))
-            AppLanguage.SPANISH -> LocaleList(Locale("es"))
-            AppLanguage.INDONESIAN -> LocaleList(Locale("id"))
-            AppLanguage.ITALIAN -> LocaleList(Locale("it"))
+            else -> LocaleList(Locale(state.language.code))
         }
+    }
+    val layoutDirection = remember(state.language, targetLocaleList) {
+        val effective = when (state.language) {
+            AppLanguage.SYSTEM -> AppLanguage.fromCode(targetLocaleList.localeList.firstOrNull()?.language)
+            else -> state.language
+        }
+        if (effective.rightToLeft) LayoutDirection.Rtl else LayoutDirection.Ltr
     }
 
     val systemDefault = remember { java.util.Locale.getDefault() }
@@ -95,13 +98,7 @@ fun TeleDriveApp(
         java.util.Locale.setDefault(
             when (state.language) {
                 AppLanguage.SYSTEM -> systemDefault
-                AppLanguage.ENGLISH -> java.util.Locale.forLanguageTag("en")
-                AppLanguage.RUSSIAN -> java.util.Locale.forLanguageTag("ru")
-                AppLanguage.PORTUGUESE_BR -> java.util.Locale.forLanguageTag("pt-BR")
-                AppLanguage.CHINESE_SIMPLIFIED -> java.util.Locale.forLanguageTag("zh-CN")
-                AppLanguage.SPANISH -> java.util.Locale.forLanguageTag("es")
-                AppLanguage.INDONESIAN -> java.util.Locale.forLanguageTag("id")
-                AppLanguage.ITALIAN -> java.util.Locale.forLanguageTag("it")
+                else -> java.util.Locale.forLanguageTag(state.language.code)
             }
         )
         true
@@ -121,6 +118,7 @@ fun TeleDriveApp(
 
         CompositionLocalProvider(
             (LocalLocaleList as ProvidableCompositionLocal<LocaleList>) provides targetLocaleList,
+            LocalLayoutDirection provides layoutDirection,
             LocalCompactLayout provides state.compactLayout,
             LocalLiquidGlass provides liquidGlass,
             LocalGlassDialogBackdrop provides dialogBackdrop

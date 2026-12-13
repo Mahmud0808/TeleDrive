@@ -41,15 +41,7 @@ import com.drdisagree.teledrive.presentation.settings.SettingsUiState
 import com.drdisagree.teledrive.presentation.settings.SettingsViewModel
 import com.drdisagree.teledrive.presentation.settings.ThemeColorPicker
 import com.drdisagree.teledrive.resources.Res
-import com.drdisagree.teledrive.resources.language_chinese
-import com.drdisagree.teledrive.resources.language_english
-import com.drdisagree.teledrive.resources.language_indonesian
-import com.drdisagree.teledrive.resources.language_italian
 import com.drdisagree.teledrive.resources.language_labels
-import com.drdisagree.teledrive.resources.language_portuguese_br
-import com.drdisagree.teledrive.resources.language_russian
-import com.drdisagree.teledrive.resources.language_spanish
-import com.drdisagree.teledrive.resources.language_system
 import com.drdisagree.teledrive.resources.launcher_icon_labels
 import com.drdisagree.teledrive.resources.settings_app_icon
 import com.drdisagree.teledrive.resources.settings_archived_shortcut
@@ -86,6 +78,8 @@ import com.drdisagree.teledrive.resources.theme_labels
 import com.drdisagree.teledrive.resources.theme_light
 import com.drdisagree.teledrive.resources.theme_style_labels
 import com.drdisagree.teledrive.resources.theme_system
+import java.text.Collator
+import java.util.Locale
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -100,6 +94,12 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
     var showStyleDialog by remember { mutableStateOf(false) }
     val colorLabels = ThemeColor.entries.zip(stringArrayResource(Res.array.theme_color_labels)).toMap()
     val styleLabels = ThemeStyle.entries.zip(stringArrayResource(Res.array.theme_style_labels))
+    val languageLabels = stringArrayResource(Res.array.language_labels)
+    val languageOptions = remember(languageLabels) {
+        val collator = Collator.getInstance(Locale.ROOT)
+        val options = AppLanguage.entries.zip(languageLabels)
+        options.take(1) + options.drop(1).sortedWith(compareBy(collator) { it.second })
+    }
     val themeColors = ThemeColor.entries.filter { it != ThemeColor.AUTO || capabilities.supportsDynamicColor }
     val themeColor = prefs.themeColor?.takeIf { it in themeColors }
         ?: if (capabilities.supportsDynamicColor) ThemeColor.AUTO else ThemeColor.BLUE
@@ -120,7 +120,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
     if (showLanguageDialog) {
         ChoiceDialog(
             title = stringResource(Res.string.settings_language),
-            options = AppLanguage.entries.zip(stringArrayResource(Res.array.language_labels)),
+            options = languageOptions,
             selected = prefs.language,
             onSelect = { choice ->
                 showLanguageDialog = false
@@ -148,16 +148,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
             SettingsClickRow(
                 icon = Icons.Filled.Language,
                 title = stringResource(Res.string.settings_language),
-                subtitle = when (prefs.language) {
-                    AppLanguage.SYSTEM -> stringResource(Res.string.language_system)
-                    AppLanguage.ENGLISH -> stringResource(Res.string.language_english)
-                    AppLanguage.RUSSIAN -> stringResource(Res.string.language_russian)
-                    AppLanguage.PORTUGUESE_BR -> stringResource(Res.string.language_portuguese_br)
-                    AppLanguage.CHINESE_SIMPLIFIED -> stringResource(Res.string.language_chinese)
-                    AppLanguage.SPANISH -> stringResource(Res.string.language_spanish)
-                    AppLanguage.INDONESIAN -> stringResource(Res.string.language_indonesian)
-                    AppLanguage.ITALIAN -> stringResource(Res.string.language_italian)
-                },
+                subtitle = languageLabels.getOrNull(prefs.language.ordinal).orEmpty(),
                 onClick = { showLanguageDialog = true }
             )
         }

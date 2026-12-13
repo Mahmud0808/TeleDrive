@@ -574,6 +574,9 @@
     <string name="transfer_stage_joining">Unione delle parti</string>
     <string name="transfer_stage_sealing">Crittografia della parte in corso</string>
     <string name="transfer_stage_verifying">Controllo file</string>
+    <string name="transfer_eta_seconds">%1$d s</string>
+    <string name="transfer_eta_minutes">%1$d min %2$d s</string>
+    <string name="transfer_eta_hours">%1$d h %2$d min</string>
     <string name="transfer_type_backup">Backup</string>
     <string name="transfer_type_download">Download</string>
     <string name="transfer_type_restore">Ripristino</string>
@@ -787,14 +790,6 @@
     <string name="settings_pure_black_summary">Usa uno sfondo nero nel tema scuro.</string>
     <string name="settings_app_icon_note_android">Alcuni launcher rimuovono la scorciatoia dalla schermata Home quando l'icona cambia.</string>
     <string name="settings_app_icon_note_desktop">Cambia l'icona della finestra e della barra delle applicazioni mentre TeleDrive è in esecuzione.</string>
-    <string name="language_system">Predefinito di sistema</string>
-    <string name="language_english">Inglese</string>
-    <string name="language_russian">Russo</string>
-    <string name="language_portuguese_br">Portoghese (Brasile)</string>
-    <string name="language_chinese">Cinese semplificato</string>
-    <string name="language_spanish">Spagnolo</string>
-    <string name="language_indonesian">Indonesiano</string>
-	<string name="language_italian">Italiano</string>
     <string name="theme_dark">Scuro</string>
     <string name="theme_light">Chiaro</string>
     <string name="theme_system">Segui le impostazioni di sistema</string>
@@ -1055,6 +1050,17 @@
         <item>Español</item>
         <item>Bahasa Indonesia</item>
 		<item>Italiano</item>
+        <item>Türkçe</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Українська</item>
+        <item>Polski</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Tiếng Việt</item>
+        <item>हिन्दी</item>
+        <item>العربية</item>
+        <item>فارسی</item>
     </string-array>
     <string-array name="launcher_icon_labels">
         <item>Classica</item>

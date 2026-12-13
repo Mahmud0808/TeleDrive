@@ -1,0 +1,71 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_actions">Plus d\'actions</string>
+    <string name="common_back">Retour</string>
+    <string name="common_download">Télécharger</string>
+    <string name="common_free_space">Libérer de l\'espace</string>
+    <string name="common_move_trash">Placer dans la corbeille</string>
+    <string name="common_rename">Renommer</string>
+    <string name="common_rename_file">Renommer le fichier</string>
+    <string name="common_upload">Importer</string>
+
+    <!-- Notes -->
+    <string name="note_edit_action">Modifier le texte</string>
+
+    <!-- Transfers -->
+    <string name="transfer_error_decryption_failed">Échec du déchiffrement</string>
+    <string name="transfer_error_download_ended">Le téléchargement s\'est arrêté de façon inattendue</string>
+    <string name="transfer_error_download_stalled">Le téléchargement ne répond plus</string>
+    <string name="transfer_error_downloaded_missing">Fichier téléchargé introuvable</string>
+    <string name="transfer_error_file_record_missing">Enregistrement du fichier manquant</string>
+    <string name="transfer_error_key_missing">Clé de chiffrement manquante. Restaurez-la dans les Paramètres.</string>
+    <string name="transfer_error_local_file_gone">Le fichier local a disparu</string>
+    <string name="transfer_error_no_file_reference">Le transfert n\'a pas de référence de fichier</string>
+    <string name="transfer_error_no_local_copy">Aucune copie locale à importer</string>
+    <string name="transfer_error_no_remote_copy">Le fichier n\'a pas de copie distante</string>
+    <string name="transfer_error_save_failed">Impossible d\'enregistrer le téléchargement</string>
+    <string name="transfer_error_verify_failed">Le fichier téléchargé ne correspond pas à l\'original. Essayez de le télécharger à nouveau.</string>
+    <string name="transfer_error_unexpected">Le transfert s\'est arrêté à cause d\'une erreur inattendue. Réessayez.</string>
+    <string name="transfer_error_destination_full">Espace libre insuffisant à l\'emplacement des téléchargements. %1$s nécessaires.</string>
+    <string name="transfer_error_cache_full">Espace libre insuffisant pour les fichiers temporaires de TeleDrive. %1$s nécessaires.</string>
+    <string name="transfer_error_upload_ended">L\'importation s\'est arrêtée de façon inattendue</string>
+    <string name="transfer_error_upload_stalled">L\'importation ne répond plus</string>
+    <string name="transfer_error_upload_damaged">L\'importation ne correspond pas au fichier d\'origine. Réessayez pour l\'importer à nouveau.</string>
+
+    <!-- Notifications -->
+    <string name="notification_backup_complete">Sauvegarde terminée</string>
+    <string name="notification_backup_summary">%1$d fichiers sur %2$d sauvegardés</string>
+    <string name="notification_channel_backup">Sauvegarde</string>
+    <string name="notification_channel_backup_desc">Progression et résultats des sauvegardes</string>
+    <string name="notification_channel_failures">Échecs</string>
+    <string name="notification_channel_failures_desc">Transferts et sauvegardes en échec</string>
+    <string name="notification_channel_transfers">Transferts</string>
+    <string name="notification_channel_transfers_desc">Progression des importations et téléchargements</string>
+    <string name="notification_channel_updates">Mises à jour de l\'application</string>
+    <string name="notification_channel_updates_desc">Vous prévient quand une nouvelle version est disponible</string>
+    <string name="notification_download_failed">Échec du téléchargement</string>
+    <string name="notification_downloading_many">Téléchargement de %1$d fichiers sur %2$d</string>
+    <string name="notification_downloading_one">Téléchargement d\'un fichier</string>
+    <string name="notification_publish_progress">%1$d fichiers sur %2$d mis à jour</string>
+    <string name="notification_publish_waiting">En pause à cause de la limite de Telegram · reprise dans %1$s</string>
+    <string name="notification_free_up_space_title">Libération d\'espace</string>
+    <string name="notification_free_up_space_running">Suppression des copies locales des fichiers sauvegardés</string>
+    <string name="notification_publish_title">Enregistrement des modifications dans Telegram</string>
+    <string name="notification_transfer_and_more">%1$s et %2$d autres</string>
+    <string name="notification_transferring_many">Transfert de %1$d fichiers sur %2$d</string>
+    <string name="notification_transfers_active">Transferts en cours</string>
+    <string name="notification_update_message">%1$s %2$s est prêt à être téléchargé</string>
+    <string name="notification_update_skip">Ignorer cette version</string>
+    <string name="notification_update_title">Mise à jour disponible</string>
+    <string name="notification_upload_failed">Échec de l\'importation</string>
+    <string name="notification_upload_damaged">Importation endommagée</string>
+    <string name="notification_streaming_title">Streaming de %1$s</string>
+    <string name="notification_streaming_stop">Arrêter</string>
+    <string name="notification_channel_streaming">Streaming</string>
+    <string name="notification_channel_streaming_desc">Affichée pendant la lecture d\'une vidéo dans une autre application</string>
+    <string name="notification_uploading_many">Importation de %1$d fichiers sur %2$d</string>
+    <string name="notification_uploading_one">Importation d\'un fichier</string>
+</resources>

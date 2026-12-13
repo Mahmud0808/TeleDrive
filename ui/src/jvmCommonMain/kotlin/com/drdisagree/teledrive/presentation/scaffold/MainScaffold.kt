@@ -40,8 +40,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -139,6 +141,7 @@ internal fun MainScaffold(
     }
 
     val showRail = useRail && isTopLevel
+    val railSide = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1 else -1
     Row(
         modifier = Modifier
             .fillMaxSize()
@@ -147,9 +150,9 @@ internal fun MainScaffold(
         AnimatedVisibility(
             visible = showRail,
             enter = expandHorizontally(railSizeSpec(), expandFrom = Alignment.Start) +
-                    slideInHorizontally(barSlideSpec()) { width -> -width },
+                    slideInHorizontally(barSlideSpec()) { width -> railSide * width },
             exit = shrinkHorizontally(railSizeSpec(), shrinkTowards = Alignment.Start) +
-                    slideOutHorizontally(barSlideSpec()) { width -> -width }
+                    slideOutHorizontally(barSlideSpec()) { width -> railSide * width }
         ) {
             NavigationRail(
                 containerColor = MaterialTheme.colorScheme.surfaceContainer,

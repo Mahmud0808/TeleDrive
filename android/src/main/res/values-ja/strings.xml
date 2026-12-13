@@ -1,0 +1,71 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_actions">その他の操作</string>
+    <string name="common_back">戻る</string>
+    <string name="common_download">ダウンロード</string>
+    <string name="common_free_space">空き容量を増やす</string>
+    <string name="common_move_trash">ゴミ箱に移動</string>
+    <string name="common_rename">名前を変更</string>
+    <string name="common_rename_file">ファイル名を変更</string>
+    <string name="common_upload">アップロード</string>
+
+    <!-- Notes -->
+    <string name="note_edit_action">テキストを編集</string>
+
+    <!-- Transfers -->
+    <string name="transfer_error_decryption_failed">復号できませんでした</string>
+    <string name="transfer_error_download_ended">ダウンロードが予期せず終了しました</string>
+    <string name="transfer_error_download_stalled">ダウンロードが応答しなくなりました</string>
+    <string name="transfer_error_downloaded_missing">ダウンロードしたファイルが見つかりません</string>
+    <string name="transfer_error_file_record_missing">ファイルの記録がありません</string>
+    <string name="transfer_error_key_missing">暗号化キーがありません。設定から復元してください。</string>
+    <string name="transfer_error_local_file_gone">ローカルファイルが見つかりません</string>
+    <string name="transfer_error_no_file_reference">転送にファイル参照がありません</string>
+    <string name="transfer_error_no_local_copy">アップロードするローカルコピーがありません</string>
+    <string name="transfer_error_no_remote_copy">ファイルのリモートコピーがありません</string>
+    <string name="transfer_error_save_failed">ダウンロードを保存できませんでした</string>
+    <string name="transfer_error_verify_failed">ダウンロードしたファイルが元のファイルと一致しません。もう一度ダウンロードしてください。</string>
+    <string name="transfer_error_unexpected">予期しないエラーにより転送が停止しました。もう一度お試しください。</string>
+    <string name="transfer_error_destination_full">ダウンロード先の空き容量が不足しています。%1$s 必要です。</string>
+    <string name="transfer_error_cache_full">TeleDrive の一時ファイル用の空き容量が不足しています。%1$s 必要です。</string>
+    <string name="transfer_error_upload_ended">アップロードが予期せず終了しました</string>
+    <string name="transfer_error_upload_stalled">アップロードが応答しなくなりました</string>
+    <string name="transfer_error_upload_damaged">アップロードされたファイルが元のファイルと一致しません。再試行してもう一度アップロードしてください。</string>
+
+    <!-- Notifications -->
+    <string name="notification_backup_complete">バックアップ完了</string>
+    <string name="notification_backup_summary">%2$d 個中 %1$d 個のファイルをバックアップしました</string>
+    <string name="notification_channel_backup">バックアップ</string>
+    <string name="notification_channel_backup_desc">バックアップの進行状況と結果</string>
+    <string name="notification_channel_failures">エラー通知</string>
+    <string name="notification_channel_failures_desc">失敗した転送とバックアップ</string>
+    <string name="notification_channel_transfers">転送</string>
+    <string name="notification_channel_transfers_desc">アップロードとダウンロードの進行状況</string>
+    <string name="notification_channel_updates">アプリのアップデート</string>
+    <string name="notification_channel_updates_desc">新しいリリースが公開されたときにお知らせします</string>
+    <string name="notification_download_failed">ダウンロードできませんでした</string>
+    <string name="notification_downloading_many">%2$d 個中 %1$d 個のファイルをダウンロード中</string>
+    <string name="notification_downloading_one">ファイルをダウンロード中</string>
+    <string name="notification_publish_progress">%2$d 個中 %1$d 個のファイルを更新しました</string>
+    <string name="notification_publish_waiting">Telegram の制限により一時停止中 · %1$s 後に再開</string>
+    <string name="notification_free_up_space_title">空き容量を確保中</string>
+    <string name="notification_free_up_space_running">バックアップ済みファイルのローカルコピーを削除中</string>
+    <string name="notification_publish_title">変更を Telegram に保存中</string>
+    <string name="notification_transfer_and_more">%1$s ほか %2$d 件</string>
+    <string name="notification_transferring_many">%2$d 個中 %1$d 個のファイルを転送中</string>
+    <string name="notification_transfers_active">転送中</string>
+    <string name="notification_update_message">%1$s %2$s をダウンロードできます</string>
+    <string name="notification_update_skip">このバージョンをスキップ</string>
+    <string name="notification_update_title">アップデートのお知らせ</string>
+    <string name="notification_upload_failed">アップロードできませんでした</string>
+    <string name="notification_upload_damaged">アップロードしたファイルが破損しています</string>
+    <string name="notification_streaming_title">%1$s をストリーミング中</string>
+    <string name="notification_streaming_stop">停止</string>
+    <string name="notification_channel_streaming">ストリーミング</string>
+    <string name="notification_channel_streaming_desc">別のアプリで動画を再生中に表示されます</string>
+    <string name="notification_uploading_many">%2$d 個中 %1$d 個のファイルをアップロード中</string>
+    <string name="notification_uploading_one">ファイルをアップロード中</string>
+</resources>

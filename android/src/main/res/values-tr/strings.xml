@@ -1,0 +1,71 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_actions">Diğer işlemler</string>
+    <string name="common_back">Geri</string>
+    <string name="common_download">İndir</string>
+    <string name="common_free_space">Yer aç</string>
+    <string name="common_move_trash">Çöp kutusuna taşı</string>
+    <string name="common_rename">Yeniden adlandır</string>
+    <string name="common_rename_file">Dosyayı yeniden adlandır</string>
+    <string name="common_upload">Yükle</string>
+
+    <!-- Notes -->
+    <string name="note_edit_action">Metni düzenle</string>
+
+    <!-- Transfers -->
+    <string name="transfer_error_decryption_failed">Şifre çözme başarısız</string>
+    <string name="transfer_error_download_ended">İndirme beklenmedik şekilde sona erdi</string>
+    <string name="transfer_error_download_stalled">İndirme yanıt vermeyi durdurdu</string>
+    <string name="transfer_error_downloaded_missing">İndirilen dosya eksik</string>
+    <string name="transfer_error_file_record_missing">Dosya kaydı eksik</string>
+    <string name="transfer_error_key_missing">Şifreleme anahtarı eksik. Ayarlar\'dan geri yükleyin.</string>
+    <string name="transfer_error_local_file_gone">Yerel dosya artık yok</string>
+    <string name="transfer_error_no_file_reference">Aktarımın dosya referansı yok</string>
+    <string name="transfer_error_no_local_copy">Yüklenecek yerel kopya yok</string>
+    <string name="transfer_error_no_remote_copy">Dosyanın uzak kopyası yok</string>
+    <string name="transfer_error_save_failed">İndirme kaydedilemedi</string>
+    <string name="transfer_error_verify_failed">İndirilen dosya orijinaliyle eşleşmiyor. Tekrar indirmeyi deneyin.</string>
+    <string name="transfer_error_unexpected">Aktarım beklenmedik bir hata nedeniyle durdu. Tekrar deneyin.</string>
+    <string name="transfer_error_destination_full">İndirmelerin kaydedildiği yerde yeterli boş alan yok. %1$s gerekli.</string>
+    <string name="transfer_error_cache_full">TeleDrive\'ın geçici dosyaları için yeterli boş alan yok. %1$s gerekli.</string>
+    <string name="transfer_error_upload_ended">Yükleme beklenmedik şekilde sona erdi</string>
+    <string name="transfer_error_upload_stalled">Yükleme yanıt vermeyi durdurdu</string>
+    <string name="transfer_error_upload_damaged">Yüklenen dosya orijinaliyle eşleşmedi. Yeniden yüklemek için tekrar deneyin.</string>
+
+    <!-- Notifications -->
+    <string name="notification_backup_complete">Yedekleme tamamlandı</string>
+    <string name="notification_backup_summary">%1$d / %2$d dosya yedeklendi</string>
+    <string name="notification_channel_backup">Yedekleme</string>
+    <string name="notification_channel_backup_desc">Yedekleme ilerlemesi ve sonuçları</string>
+    <string name="notification_channel_failures">Hatalar</string>
+    <string name="notification_channel_failures_desc">Başarısız aktarımlar ve yedeklemeler</string>
+    <string name="notification_channel_transfers">Aktarımlar</string>
+    <string name="notification_channel_transfers_desc">Yükleme ve indirme ilerlemesi</string>
+    <string name="notification_channel_updates">Uygulama güncellemeleri</string>
+    <string name="notification_channel_updates_desc">Yeni bir sürüm çıktığında size haber verir</string>
+    <string name="notification_download_failed">İndirme başarısız</string>
+    <string name="notification_downloading_many">%1$d / %2$d dosya indiriliyor</string>
+    <string name="notification_downloading_one">Bir dosya indiriliyor</string>
+    <string name="notification_publish_progress">%1$d / %2$d dosya güncellendi</string>
+    <string name="notification_publish_waiting">Telegram sınırı nedeniyle duraklatıldı · %1$s sonra devam edecek</string>
+    <string name="notification_free_up_space_title">Yer açılıyor</string>
+    <string name="notification_free_up_space_running">Yedeklenmiş dosyaların yerel kopyaları kaldırılıyor</string>
+    <string name="notification_publish_title">Değişiklikler Telegram\'a kaydediliyor</string>
+    <string name="notification_transfer_and_more">%1$s ve %2$d tane daha</string>
+    <string name="notification_transferring_many">%1$d / %2$d dosya aktarılıyor</string>
+    <string name="notification_transfers_active">Aktarımlar sürüyor</string>
+    <string name="notification_update_message">%1$s %2$s indirilmeye hazır</string>
+    <string name="notification_update_skip">Bu sürümü atla</string>
+    <string name="notification_update_title">Güncelleme var</string>
+    <string name="notification_upload_failed">Yükleme başarısız</string>
+    <string name="notification_upload_damaged">Yükleme bozuk</string>
+    <string name="notification_streaming_title">%1$s akışla oynatılıyor</string>
+    <string name="notification_streaming_stop">Durdur</string>
+    <string name="notification_channel_streaming">Akış</string>
+    <string name="notification_channel_streaming_desc">Başka bir uygulamada video oynarken gösterilir</string>
+    <string name="notification_uploading_many">%1$d / %2$d dosya yükleniyor</string>
+    <string name="notification_uploading_one">Bir dosya yükleniyor</string>
+</resources>

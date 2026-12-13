@@ -1,0 +1,71 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_actions">더보기</string>
+    <string name="common_back">뒤로</string>
+    <string name="common_download">다운로드</string>
+    <string name="common_free_space">공간 확보</string>
+    <string name="common_move_trash">휴지통으로 이동</string>
+    <string name="common_rename">이름 변경</string>
+    <string name="common_rename_file">파일 이름 변경</string>
+    <string name="common_upload">업로드</string>
+
+    <!-- Notes -->
+    <string name="note_edit_action">텍스트 편집</string>
+
+    <!-- Transfers -->
+    <string name="transfer_error_decryption_failed">복호화 실패</string>
+    <string name="transfer_error_download_ended">다운로드가 예기치 않게 종료되었습니다</string>
+    <string name="transfer_error_download_stalled">다운로드가 응답하지 않습니다</string>
+    <string name="transfer_error_downloaded_missing">다운로드한 파일을 찾을 수 없습니다</string>
+    <string name="transfer_error_file_record_missing">파일 정보를 찾을 수 없습니다</string>
+    <string name="transfer_error_key_missing">암호화 키가 없습니다. 설정에서 복원하세요.</string>
+    <string name="transfer_error_local_file_gone">기기에서 파일을 찾을 수 없습니다</string>
+    <string name="transfer_error_no_file_reference">전송할 파일 정보가 없습니다</string>
+    <string name="transfer_error_no_local_copy">업로드할 파일이 기기에 없습니다</string>
+    <string name="transfer_error_no_remote_copy">Telegram에 파일이 없습니다</string>
+    <string name="transfer_error_save_failed">다운로드를 저장할 수 없습니다</string>
+    <string name="transfer_error_verify_failed">다운로드한 파일이 원본과 일치하지 않습니다. 다시 다운로드하세요.</string>
+    <string name="transfer_error_unexpected">예기치 않은 오류로 전송이 중단되었습니다. 다시 시도하세요.</string>
+    <string name="transfer_error_destination_full">다운로드 저장 위치의 여유 공간이 부족합니다. %1$s이(가) 필요합니다.</string>
+    <string name="transfer_error_cache_full">TeleDrive 임시 파일을 위한 여유 공간이 부족합니다. %1$s이(가) 필요합니다.</string>
+    <string name="transfer_error_upload_ended">업로드가 예기치 않게 종료되었습니다</string>
+    <string name="transfer_error_upload_stalled">업로드가 응답하지 않습니다</string>
+    <string name="transfer_error_upload_damaged">업로드한 파일이 원본과 일치하지 않습니다. 다시 시도하여 업로드하세요.</string>
+
+    <!-- Notifications -->
+    <string name="notification_backup_complete">백업 완료</string>
+    <string name="notification_backup_summary">파일 %2$d개 중 %1$d개 백업됨</string>
+    <string name="notification_channel_backup">백업</string>
+    <string name="notification_channel_backup_desc">백업 진행 상황 및 결과</string>
+    <string name="notification_channel_failures">실패 알림</string>
+    <string name="notification_channel_failures_desc">실패한 전송 및 백업</string>
+    <string name="notification_channel_transfers">전송</string>
+    <string name="notification_channel_transfers_desc">업로드 및 다운로드 진행 상황</string>
+    <string name="notification_channel_updates">앱 업데이트</string>
+    <string name="notification_channel_updates_desc">새 버전이 출시되면 알려 줍니다</string>
+    <string name="notification_download_failed">다운로드 실패</string>
+    <string name="notification_downloading_many">파일 %2$d개 중 %1$d개 다운로드 중</string>
+    <string name="notification_downloading_one">파일 다운로드 중</string>
+    <string name="notification_publish_progress">파일 %2$d개 중 %1$d개 업데이트됨</string>
+    <string name="notification_publish_waiting">Telegram 한도로 일시정지됨 · %1$s 후 계속</string>
+    <string name="notification_free_up_space_title">공간 확보 중</string>
+    <string name="notification_free_up_space_running">백업된 파일을 기기에서 삭제 중</string>
+    <string name="notification_publish_title">Telegram에 변경 사항 저장 중</string>
+    <string name="notification_transfer_and_more">%1$s 외 %2$d개</string>
+    <string name="notification_transferring_many">파일 %2$d개 중 %1$d개 전송 중</string>
+    <string name="notification_transfers_active">전송 진행 중</string>
+    <string name="notification_update_message">%1$s %2$s을(를) 다운로드할 수 있습니다</string>
+    <string name="notification_update_skip">이 버전 건너뛰기</string>
+    <string name="notification_update_title">업데이트 가능</string>
+    <string name="notification_upload_failed">업로드 실패</string>
+    <string name="notification_upload_damaged">업로드 손상됨</string>
+    <string name="notification_streaming_title">%1$s 스트리밍 중</string>
+    <string name="notification_streaming_stop">중지</string>
+    <string name="notification_channel_streaming">스트리밍</string>
+    <string name="notification_channel_streaming_desc">다른 앱에서 동영상이 재생되는 동안 표시됩니다</string>
+    <string name="notification_uploading_many">파일 %2$d개 중 %1$d개 업로드 중</string>
+    <string name="notification_uploading_one">파일 업로드 중</string>
+</resources>

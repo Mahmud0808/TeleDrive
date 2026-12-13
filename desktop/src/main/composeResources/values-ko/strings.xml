@@ -1,0 +1,86 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_already_running">TeleDrive가 이미 실행 중입니다.</string>
+
+    <!-- Navigation -->
+    <string name="nav_files">파일</string>
+    <string name="nav_gallery">갤러리</string>
+    <string name="nav_transfers">전송</string>
+    <string name="nav_trash">휴지통</string>
+    <string name="nav_channels">드라이브</string>
+    <string name="nav_proxy">프록시</string>
+
+    <!-- Sign in -->
+    <string name="auth_credentials_prompt">my.telegram.org에서 받은 Telegram API 자격 증명을 입력하세요</string>
+    <string name="auth_api_id">API ID</string>
+    <string name="auth_api_hash">API 해시</string>
+    <string name="auth_continue">계속</string>
+    <string name="auth_connecting">Telegram에 연결 중</string>
+    <string name="auth_phone_number">전화번호</string>
+    <string name="auth_send_code">코드 보내기</string>
+    <string name="auth_code_sent_to">%1$s(으)로 보낸 코드를 입력하세요</string>
+    <string name="auth_code">코드</string>
+    <string name="auth_verify">확인</string>
+    <string name="auth_email_address">이메일 주소</string>
+    <string name="auth_password">비밀번호</string>
+    <string name="auth_password_prompt">2단계 인증 비밀번호</string>
+    <string name="auth_password_hint">2단계 인증 비밀번호 (힌트: %1$s)</string>
+    <string name="auth_sign_in">로그인</string>
+    <string name="auth_confirm_other_device">다른 기기에서 확인</string>
+    <string name="auth_registration_required">이 번호로 된 Telegram 계정이 없습니다. 먼저 휴대전화에서 가입하세요.</string>
+    <string name="auth_signed_in_as">%1$s(으)로 로그인됨</string>
+    <string name="auth_signing_out">로그아웃 중</string>
+    <string name="auth_session_closed">세션이 종료되었습니다. 앱을 다시 시작하세요.</string>
+    <string name="auth_failed">로그인 실패: %1$s</string>
+    <string name="auth_your_account">내 계정</string>
+    <string name="auth_sign_out">로그아웃</string>
+
+    <!-- Drive -->
+    <string name="drive_loading">드라이브를 불러오는 중</string>
+    <string name="drive_pick_title">드라이브 선택</string>
+    <string name="drive_pick_subtitle">파일은 비공개 Telegram 채널에 저장됩니다</string>
+    <string name="drive_create">새 드라이브 만들기</string>
+    <string name="drive_open">열기</string>
+    <string name="drive_file_count">파일 %1$d개</string>
+    <string name="drive_syncing">Telegram과 동기화 중</string>
+    <string name="drive_empty">아직 이 드라이브에 파일이 없습니다</string>
+    <string name="drive_sync">동기화</string>
+    <string name="drive_upload">업로드</string>
+    <string name="drive_download">다운로드</string>
+    <string name="drive_downloaded">다운로드됨</string>
+    <string name="drive_queued">대기 중</string>
+    <string name="drive_upload_chooser_title">업로드할 파일 선택</string>
+
+    <!-- Preview -->
+    <string name="preview_open_externally">시스템 앱으로 열기</string>
+    <string name="preview_stream">시스템 플레이어에서 재생</string>
+    <string name="preview_open_failed">시스템 앱으로 파일을 열 수 없습니다</string>
+
+    <!-- Transfer errors -->
+    <string name="transfer_error_key_missing">암호화 키가 없습니다. 설정에서 복원하세요.</string>
+    <string name="transfer_error_no_file_reference">전송할 파일 정보가 없습니다</string>
+    <string name="transfer_error_file_record_missing">파일 정보를 찾을 수 없습니다</string>
+    <string name="transfer_error_no_local_copy">업로드할 파일이 기기에 없습니다</string>
+    <string name="transfer_error_local_file_gone">기기에서 파일을 찾을 수 없습니다</string>
+    <string name="transfer_error_upload_ended">업로드가 예기치 않게 종료되었습니다</string>
+    <string name="transfer_error_upload_stalled">업로드가 응답하지 않습니다</string>
+    <string name="transfer_error_upload_damaged">업로드한 파일이 원본과 일치하지 않습니다. 다시 시도하여 업로드하세요.</string>
+    <string name="transfer_error_download_ended">다운로드가 예기치 않게 종료되었습니다</string>
+    <string name="transfer_error_download_stalled">다운로드가 응답하지 않습니다</string>
+    <string name="transfer_error_downloaded_missing">다운로드한 파일을 찾을 수 없습니다</string>
+    <string name="transfer_error_no_remote_copy">Telegram에 파일이 없습니다</string>
+    <string name="transfer_error_decryption_failed">복호화 실패</string>
+    <string name="transfer_error_save_failed">다운로드를 저장할 수 없습니다</string>
+    <string name="transfer_error_verify_failed">다운로드한 파일이 원본과 일치하지 않습니다. 다시 다운로드하세요.</string>
+    <string name="transfer_error_unexpected">예기치 않은 오류로 전송이 중단되었습니다. 다시 시도하세요.</string>
+    <string name="transfer_error_destination_full">다운로드 저장 위치의 여유 공간이 부족합니다. %1$s이(가) 필요합니다.</string>
+    <string name="transfer_error_cache_full">TeleDrive 임시 파일을 위한 여유 공간이 부족합니다. %1$s이(가) 필요합니다.</string>
+    <string name="tray_open">TeleDrive 열기</string>
+    <string name="tray_back_up_now">지금 백업</string>
+    <string name="tray_quit">종료</string>
+    <string name="tray_running_title">TeleDrive가 계속 실행 중입니다</string>
+    <string name="tray_running_message">백업과 전송은 백그라운드에서 계속됩니다. 트레이 아이콘을 사용해 열거나 종료하세요.</string>
+    <string name="tray_update_message">%1$s %2$s을(를) 다운로드할 수 있습니다</string>
+    <string name="tray_update_title">업데이트 가능</string>
+</resources>

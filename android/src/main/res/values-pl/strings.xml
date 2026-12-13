@@ -1,0 +1,71 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_actions">Więcej opcji</string>
+    <string name="common_back">Wstecz</string>
+    <string name="common_download">Pobierz</string>
+    <string name="common_free_space">Zwolnij miejsce</string>
+    <string name="common_move_trash">Przenieś do kosza</string>
+    <string name="common_rename">Zmień nazwę</string>
+    <string name="common_rename_file">Zmień nazwę pliku</string>
+    <string name="common_upload">Prześlij</string>
+
+    <!-- Notes -->
+    <string name="note_edit_action">Edytuj tekst</string>
+
+    <!-- Transfers -->
+    <string name="transfer_error_decryption_failed">Nie udało się odszyfrować</string>
+    <string name="transfer_error_download_ended">Pobieranie nieoczekiwanie się zakończyło</string>
+    <string name="transfer_error_download_stalled">Pobieranie przestało odpowiadać</string>
+    <string name="transfer_error_downloaded_missing">Brak pobranego pliku</string>
+    <string name="transfer_error_file_record_missing">Brak rekordu pliku</string>
+    <string name="transfer_error_key_missing">Brak klucza szyfrowania. Przywróć go w Ustawieniach.</string>
+    <string name="transfer_error_local_file_gone">Plik lokalny zniknął</string>
+    <string name="transfer_error_no_file_reference">Transfer nie ma odwołania do pliku</string>
+    <string name="transfer_error_no_local_copy">Brak kopii lokalnej do przesłania</string>
+    <string name="transfer_error_no_remote_copy">Plik nie ma kopii zdalnej</string>
+    <string name="transfer_error_save_failed">Nie udało się zapisać pobranego pliku</string>
+    <string name="transfer_error_verify_failed">Pobrany plik nie zgadza się z oryginałem. Spróbuj pobrać go ponownie.</string>
+    <string name="transfer_error_unexpected">Transfer zatrzymał się z powodu nieoczekiwanego błędu. Spróbuj ponownie.</string>
+    <string name="transfer_error_destination_full">Za mało wolnego miejsca w lokalizacji pobierania. Potrzeba %1$s.</string>
+    <string name="transfer_error_cache_full">Za mało wolnego miejsca na pliki tymczasowe TeleDrive. Potrzeba %1$s.</string>
+    <string name="transfer_error_upload_ended">Przesyłanie nieoczekiwanie się zakończyło</string>
+    <string name="transfer_error_upload_stalled">Przesyłanie przestało odpowiadać</string>
+    <string name="transfer_error_upload_damaged">Przesłany plik nie zgadza się z oryginałem. Ponów, aby przesłać go jeszcze raz.</string>
+
+    <!-- Notifications -->
+    <string name="notification_backup_complete">Kopia zapasowa gotowa</string>
+    <string name="notification_backup_summary">Utworzono kopię zapasową %1$d z %2$d plików</string>
+    <string name="notification_channel_backup">Kopia zapasowa</string>
+    <string name="notification_channel_backup_desc">Postęp i wyniki kopii zapasowej</string>
+    <string name="notification_channel_failures">Błędy</string>
+    <string name="notification_channel_failures_desc">Nieudane transfery i kopie zapasowe</string>
+    <string name="notification_channel_transfers">Transfery</string>
+    <string name="notification_channel_transfers_desc">Postęp przesyłania i pobierania</string>
+    <string name="notification_channel_updates">Aktualizacje aplikacji</string>
+    <string name="notification_channel_updates_desc">Informuje o nowej wersji</string>
+    <string name="notification_download_failed">Nie udało się pobrać</string>
+    <string name="notification_downloading_many">Pobieranie %1$d z %2$d plików</string>
+    <string name="notification_downloading_one">Pobieranie pliku</string>
+    <string name="notification_publish_progress">Zaktualizowano %1$d z %2$d plików</string>
+    <string name="notification_publish_waiting">Wstrzymano przez limit Telegrama · wznowienie za %1$s</string>
+    <string name="notification_free_up_space_title">Zwalnianie miejsca</string>
+    <string name="notification_free_up_space_running">Usuwanie kopii lokalnych plików z kopią zapasową</string>
+    <string name="notification_publish_title">Zapisywanie zmian w Telegramie</string>
+    <string name="notification_transfer_and_more">%1$s i %2$d więcej</string>
+    <string name="notification_transferring_many">Transfer %1$d z %2$d plików</string>
+    <string name="notification_transfers_active">Trwają transfery</string>
+    <string name="notification_update_message">%1$s %2$s jest gotowy do pobrania</string>
+    <string name="notification_update_skip">Pomiń tę wersję</string>
+    <string name="notification_update_title">Dostępna aktualizacja</string>
+    <string name="notification_upload_failed">Nie udało się przesłać</string>
+    <string name="notification_upload_damaged">Przesłany plik jest uszkodzony</string>
+    <string name="notification_streaming_title">Strumieniowanie %1$s</string>
+    <string name="notification_streaming_stop">Zatrzymaj</string>
+    <string name="notification_channel_streaming">Strumieniowanie</string>
+    <string name="notification_channel_streaming_desc">Widoczne, gdy film jest odtwarzany w innej aplikacji</string>
+    <string name="notification_uploading_many">Przesyłanie %1$d z %2$d plików</string>
+    <string name="notification_uploading_one">Przesyłanie pliku</string>
+</resources>

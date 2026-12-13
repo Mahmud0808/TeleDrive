@@ -72,7 +72,10 @@ fun FileInfoSheet(
                     InfoRow(stringResource(Res.string.info_extension), it.uppercase(Locale.ROOT))
                 }
                 if (file.width != null && file.height != null) {
-                    InfoRow(stringResource(Res.string.info_resolution), "${file.width} × ${file.height}")
+                    InfoRow(
+                        stringResource(Res.string.info_resolution),
+                        Formatters.leftToRight("${file.width} × ${file.height}")
+                    )
                 }
                 file.durationMs?.let {
                     InfoRow(

@@ -1,0 +1,86 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_already_running">TeleDrive از قبل در حال اجراست.</string>
+
+    <!-- Navigation -->
+    <string name="nav_files">فایل‌ها</string>
+    <string name="nav_gallery">گالری</string>
+    <string name="nav_transfers">انتقال‌ها</string>
+    <string name="nav_trash">سطل زباله</string>
+    <string name="nav_channels">درایوها</string>
+    <string name="nav_proxy">پروکسی</string>
+
+    <!-- Sign in -->
+    <string name="auth_credentials_prompt">اطلاعات API حساب Telegram خود را از my.telegram.org وارد کنید</string>
+    <string name="auth_api_id">API ID</string>
+    <string name="auth_api_hash">API hash</string>
+    <string name="auth_continue">ادامه</string>
+    <string name="auth_connecting">در حال اتصال به Telegram</string>
+    <string name="auth_phone_number">شماره تلفن</string>
+    <string name="auth_send_code">ارسال کد</string>
+    <string name="auth_code_sent_to">کد ارسال‌شده به %1$s را وارد کنید</string>
+    <string name="auth_code">کد</string>
+    <string name="auth_verify">تأیید</string>
+    <string name="auth_email_address">آدرس ایمیل</string>
+    <string name="auth_password">رمز عبور</string>
+    <string name="auth_password_prompt">رمز تأیید دومرحله‌ای</string>
+    <string name="auth_password_hint">رمز تأیید دومرحله‌ای (راهنما: %1$s)</string>
+    <string name="auth_sign_in">ورود</string>
+    <string name="auth_confirm_other_device">تأیید در دستگاه دیگر</string>
+    <string name="auth_registration_required">این شماره حساب Telegram ندارد. ابتدا در یک گوشی ثبت‌نام کنید.</string>
+    <string name="auth_signed_in_as">وارد شده با %1$s</string>
+    <string name="auth_signing_out">در حال خروج</string>
+    <string name="auth_session_closed">نشست بسته شد. برنامه را دوباره اجرا کنید.</string>
+    <string name="auth_failed">ورود ناموفق بود: %1$s</string>
+    <string name="auth_your_account">حساب شما</string>
+    <string name="auth_sign_out">خروج</string>
+
+    <!-- Drive -->
+    <string name="drive_loading">در حال بار کردن درایوهای شما</string>
+    <string name="drive_pick_title">انتخاب درایو</string>
+    <string name="drive_pick_subtitle">فایل‌ها در یک کانال خصوصی Telegram ذخیره می‌شوند</string>
+    <string name="drive_create">ساختن درایو جدید</string>
+    <string name="drive_open">باز کردن</string>
+    <string name="drive_file_count">%1$d فایل</string>
+    <string name="drive_syncing">در حال همگام‌سازی با Telegram</string>
+    <string name="drive_empty">هنوز فایلی در این درایو نیست</string>
+    <string name="drive_sync">همگام‌سازی</string>
+    <string name="drive_upload">بارگذاری</string>
+    <string name="drive_download">بارگیری</string>
+    <string name="drive_downloaded">بارگیری شد</string>
+    <string name="drive_queued">در صف</string>
+    <string name="drive_upload_chooser_title">فایلی برای بارگذاری انتخاب کنید</string>
+
+    <!-- Preview -->
+    <string name="preview_open_externally">باز کردن با برنامه سیستم</string>
+    <string name="preview_stream">پخش در پخش‌کننده سیستم</string>
+    <string name="preview_open_failed">باز کردن فایل با برنامه سیستم ممکن نشد</string>
+
+    <!-- Transfer errors -->
+    <string name="transfer_error_key_missing">کلید رمزگذاری موجود نیست. آن را در تنظیمات بازیابی کنید.</string>
+    <string name="transfer_error_no_file_reference">انتقال مرجع فایل ندارد</string>
+    <string name="transfer_error_file_record_missing">رکورد فایل موجود نیست</string>
+    <string name="transfer_error_no_local_copy">نسخه محلی برای بارگذاری نیست</string>
+    <string name="transfer_error_local_file_gone">فایل محلی دیگر وجود ندارد</string>
+    <string name="transfer_error_upload_ended">بارگذاری به‌طور غیرمنتظره پایان یافت</string>
+    <string name="transfer_error_upload_stalled">بارگذاری دیگر پاسخ نمی‌دهد</string>
+    <string name="transfer_error_upload_damaged">فایل بارگذاری‌شده با فایل اصلی یکسان نبود. برای بارگذاری دوباره، تلاش دوباره را بزنید.</string>
+    <string name="transfer_error_download_ended">بارگیری به‌طور غیرمنتظره پایان یافت</string>
+    <string name="transfer_error_download_stalled">بارگیری دیگر پاسخ نمی‌دهد</string>
+    <string name="transfer_error_downloaded_missing">فایل بارگیری‌شده موجود نیست</string>
+    <string name="transfer_error_no_remote_copy">فایل نسخه راه دور ندارد</string>
+    <string name="transfer_error_decryption_failed">رمزگشایی ناموفق بود</string>
+    <string name="transfer_error_save_failed">ذخیره بارگیری ممکن نشد</string>
+    <string name="transfer_error_verify_failed">فایل بارگیری‌شده با فایل اصلی یکسان نیست. دوباره بارگیری کنید.</string>
+    <string name="transfer_error_unexpected">انتقال به دلیل یک خطای غیرمنتظره متوقف شد. دوباره امتحان کنید.</string>
+    <string name="transfer_error_destination_full">در محل ذخیره بارگیری‌ها فضای کافی نیست. %1$s لازم است.</string>
+    <string name="transfer_error_cache_full">برای فایل‌های موقت TeleDrive فضای کافی نیست. %1$s لازم است.</string>
+    <string name="tray_open">باز کردن TeleDrive</string>
+    <string name="tray_back_up_now">پشتیبان‌گیری اکنون</string>
+    <string name="tray_quit">خروج</string>
+    <string name="tray_running_title">TeleDrive هنوز در حال اجراست</string>
+    <string name="tray_running_message">پشتیبان‌گیری‌ها و انتقال‌ها در پس‌زمینه ادامه دارند. برای باز کردن یا خروج از نماد سینی سیستم استفاده کنید.</string>
+    <string name="tray_update_message">%1$s %2$s آماده بارگیری است</string>
+    <string name="tray_update_title">به‌روزرسانی موجود است</string>
+</resources>

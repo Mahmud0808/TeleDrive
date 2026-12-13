@@ -1,0 +1,1104 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_backed_up">پشتیبان‌گیری شده</string>
+    <string name="app_drive_recreated">درایو شما در Telegram حذف شده بود، برای همین یک درایو خالی جدید ساخته شد</string>
+    <string name="app_no_results">نتیجه‌ای نیست</string>
+    <string name="app_not_backed_up">پشتیبان‌گیری نشده</string>
+    <string name="app_nothing_matches_search">چیزی با جستجوی شما مطابقت ندارد.</string>
+    <string name="app_search_drive">جستجو در درایو</string>
+    <string name="app_search_files">جستجوی فایل‌ها</string>
+    <string name="app_search_name_filter_type">با نام جستجو کنید، یا بر اساس نوع و وضعیت پشتیبان فیلتر کنید.</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d فایل</item>
+        <item quantity="other">%1$d فایل</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%1$d پوشه</item>
+        <item quantity="other">%1$d پوشه</item>
+    </plurals>
+    <plurals name="backup_age_minutes">
+        <item quantity="one">%1$d دقیقه پیش</item>
+        <item quantity="other">%1$d دقیقه پیش</item>
+    </plurals>
+    <plurals name="backup_age_hours">
+        <item quantity="one">%1$d ساعت پیش</item>
+        <item quantity="other">%1$d ساعت پیش</item>
+    </plurals>
+    <plurals name="backup_age_days">
+        <item quantity="one">%1$d روز پیش</item>
+        <item quantity="other">%1$d روز پیش</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d مورد</item>
+        <item quantity="other">%1$d مورد</item>
+    </plurals>
+    <plurals name="rebuild_indexed_files">
+        <item quantity="one">%1$d فایل فهرست شد</item>
+        <item quantity="other">%1$d فایل فهرست شد</item>
+    </plurals>
+    <plurals name="rebuild_locked_files">
+        <item quantity="one">%1$d فایل رمزگذاری‌شده رد شد. برای فهرست کردن آن، پشتیبان کلید را بازیابی کنید.</item>
+        <item quantity="other">%1$d فایل رمزگذاری‌شده رد شد. برای فهرست کردن آن‌ها، پشتیبان کلید را بازیابی کنید.</item>
+    </plurals>
+    <plurals name="home_encrypted_message">
+        <item quantity="one">%1$d فایل در این درایو رمزگذاری شده است. برای دیدن آن، کلید رمزگذاری را بازیابی کنید.</item>
+        <item quantity="other">%1$d فایل در این درایو رمزگذاری شده‌اند. برای دیدن آن‌ها، کلید رمزگذاری را بازیابی کنید.</item>
+    </plurals>
+    <plurals name="channels_encrypted_files">
+        <item quantity="one">%1$d فایل رمزگذاری‌شده</item>
+        <item quantity="other">%1$d فایل رمزگذاری‌شده</item>
+    </plurals>
+    <string name="home_encrypted_title">فایل‌های رمزگذاری‌شده پیدا شد</string>
+    <string name="home_encrypted_open_settings">باز کردن تنظیمات</string>
+    <string name="home_encrypted_later">بعداً</string>
+    <plurals name="home_saving_changes_left">
+        <item quantity="one">%1$d فایل باقی مانده</item>
+        <item quantity="other">%1$d فایل باقی مانده</item>
+    </plurals>
+    <plurals name="home_back_up_pending">
+        <item quantity="one">پشتیبان‌گیری از %1$d فایل</item>
+        <item quantity="other">پشتیبان‌گیری از %1$d فایل</item>
+    </plurals>
+    <plurals name="home_queued_files">
+        <item quantity="one">%1$d فایل در صف</item>
+        <item quantity="other">%1$d فایل در صف</item>
+    </plurals>
+    <plurals name="transfers_more_queued">
+        <item quantity="one">%1$d مورد دیگر نشان داده نشده</item>
+        <item quantity="other">%1$d مورد دیگر نشان داده نشده</item>
+    </plurals>
+
+    <!-- Bottom navigation -->
+    <string name="nav_files">فایل‌ها</string>
+    <string name="nav_gallery">گالری</string>
+    <string name="nav_home">خانه</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_loading">در حال بار کردن</string>
+    <string name="common_actions">کارهای بیشتر</string>
+    <string name="common_add">افزودن</string>
+    <string name="common_add_favorites">افزودن به علاقه‌مندی‌ها</string>
+    <string name="common_back">بازگشت</string>
+    <string name="common_backup_failed">پشتیبان‌گیری ناموفق بود</string>
+    <string name="common_backup_not_backed_up">پشتیبان‌گیری نشده</string>
+    <string name="common_backup_queued">در صف</string>
+    <string name="common_backup_uploading">در حال بارگذاری</string>
+    <string name="common_cancel">لغو</string>
+    <string name="common_category_apps">برنامه‌ها</string>
+    <string name="common_category_archives">آرشیوها</string>
+    <string name="common_category_audio">صوتی</string>
+    <string name="common_category_books">کتاب‌ها</string>
+    <string name="common_category_documents">اسناد</string>
+    <string name="common_category_other">سایر</string>
+    <string name="common_category_photos">عکس‌ها</string>
+    <string name="common_category_videos">ویدیوها</string>
+    <string name="common_clear">پاک کردن</string>
+    <string name="common_clear_selection">لغو انتخاب</string>
+    <string name="common_collapse">جمع کردن</string>
+    <string name="common_confirm_trash_count_title">%1$d مورد به سطل زباله منتقل شود؟</string>
+    <string name="common_content_description_favorite">علاقه‌مندی</string>
+    <string name="common_make_available_offline">در دسترس به‌صورت آفلاین</string>
+    <string name="common_organize">سازماندهی</string>
+    <string name="common_storage_actions">فضای ذخیره‌سازی</string>
+    <string name="common_remove_from_offline">حذف از آفلاین</string>
+    <string name="common_content_description_available_offline">در دسترس آفلاین</string>
+    <string name="common_content_description_selected">انتخاب‌شده</string>
+    <string name="common_create">ساختن</string>
+    <string name="common_delete_forever">حذف برای همیشه</string>
+    <string name="common_deselect_all">لغو انتخاب همه</string>
+    <string name="common_dismiss">بستن</string>
+    <string name="common_download">بارگیری</string>
+    <string name="common_drive_root">ریشه درایو</string>
+    <string name="common_empty">خالی</string>
+    <string name="common_expand">باز کردن</string>
+    <string name="common_file_size_and_date">%1$s · %2$s</string>
+    <string name="common_folder_name">نام پوشه</string>
+    <string name="common_free_space">آزاد کردن فضا</string>
+    <string name="common_grant_permissions">اعطای مجوزها</string>
+    <string name="common_move_trash">انتقال به سطل زباله</string>
+    <string name="common_name">نام</string>
+    <string name="common_no_subfolders">اینجا زیرپوشه‌ای نیست</string>
+    <string name="common_one_level">یک سطح بالاتر</string>
+    <string name="common_pause">توقف</string>
+    <string name="common_refresh">بازخوانی</string>
+    <string name="common_rename">تغییر نام</string>
+    <string name="common_rename_file">تغییر نام فایل</string>
+    <string name="common_restore">بازیابی</string>
+    <string name="common_restore_trash_emptied">تا وقتی سطل زباله خالی نشده، می‌توانید آن‌ها را بازیابی کنید.</string>
+    <string name="common_resume">ادامه</string>
+    <string name="common_retry">تلاش دوباره</string>
+    <string name="common_save">ذخیره</string>
+    <string name="common_select_all">انتخاب همه</string>
+    <string name="common_open">باز کردن</string>
+    <string name="common_select">انتخاب</string>
+    <string name="common_selection_count">%1$d انتخاب‌شده</string>
+    <string name="common_share">اشتراک‌گذاری</string>
+    <string name="common_storage_channels">کانال‌های ذخیره‌سازی</string>
+    <string name="common_try_again">دوباره امتحان کنید</string>
+    <string name="common_upload">بارگذاری</string>
+
+    <!-- Dates -->
+    <string name="date_days_ago">%1$d روز پیش</string>
+    <string name="date_today">امروز</string>
+    <string name="date_yesterday">دیروز</string>
+
+    <!-- App lock -->
+    <string name="lock_no_screen_lock">قفل صفحه در این دستگاه در دسترس نیست. در حال باز کردن قفل.</string>
+    <string name="lock_prompt_title">باز کردن قفل TeleDrive</string>
+    <string name="lock_screen_title">TeleDrive قفل است</string>
+    <string name="lock_too_many_attempts">تلاش‌های زیاد. بعداً دوباره امتحان کنید.</string>
+    <string name="lock_unlock">باز کردن قفل</string>
+    <string name="session_broken_action">ورود دوباره</string>
+    <string name="session_broken_message">این دستگاه دیگر نمی‌تواند نشست ذخیره‌شده Telegram را بخواند. این معمولاً بعد از بازیابی پشتیبان روی دستگاه دیگر یا تغییر قفل صفحه رخ می‌دهد. فایل‌های شما در کانال امن هستند. برای دسترسی به آن‌ها دوباره وارد شوید.</string>
+    <string name="session_broken_title">نشست قابل خواندن نیست</string>
+    <string name="session_revoked_message">Telegram این نشست را پایان داد، مثلاً از بخش دستگاه‌ها در یک برنامه Telegram دیگر. فایل‌های شما در کانال امن هستند. برای دسترسی به آن‌ها دوباره وارد شوید.</string>
+    <string name="session_revoked_title">از Telegram خارج شدید</string>
+
+    <!-- Onboarding flow -->
+    <string name="onboarding_action_continue">ادامه</string>
+    <string name="onboarding_continue">ادامه</string>
+    <string name="onboarding_continue_without">ادامه بدون آن</string>
+    <string name="onboarding_files_live_own_private">فایل‌های شما در کانال خصوصی Telegram خودتان نگهداری می‌شوند. حساب شما، فضای شما، کنترل شما.</string>
+    <string name="onboarding_get_started">شروع کنید</string>
+    <string name="onboarding_got">متوجه شدم</string>
+    <string name="onboarding_opening">در حال باز کردن</string>
+    <string name="onboarding_sign">ورود</string>
+    <string name="onboarding_step">onboarding-step</string>
+    <string name="onboarding_step_counter">مرحله %1$d از %2$d</string>
+    <string name="onboarding_verify">تأیید</string>
+
+    <!-- Onboarding: API credentials -->
+    <string name="onboarding_api_access">دسترسی API</string>
+    <string name="onboarding_api_hash">API hash</string>
+    <string name="onboarding_api_hash_short">API hash خیلی کوتاه به نظر می‌رسد</string>
+    <string name="onboarding_api_id">API ID</string>
+    <string name="onboarding_api_id_number">API ID باید عدد باشد</string>
+    <string name="onboarding_choose_api_dev_tools">گزینه &quot;API development tools&quot; را انتخاب کنید و یک برنامه بسازید. هر نامی قابل قبول است.</string>
+    <string name="onboarding_copy_api_keys">api_id و api_hash را در TeleDrive کپی کنید.</string>
+    <string name="onboarding_get_api_keys">کلیدهای API را بگیرید</string>
+    <string name="onboarding_my_telegram_org">my.telegram.org</string>
+    <string name="onboarding_one_time_setup_keys">راه‌اندازی یک‌باره. کلیدهای شما رمزگذاری‌شده روی همین دستگاه می‌مانند.</string>
+    <string name="onboarding_open_dev_page">صفحه توسعه‌دهندگان Telegram را باز کنید و وارد شوید</string>
+    <string name="onboarding_set_up_proxy">تنظیم پروکسی</string>
+    <string name="onboarding_telegram_blocked">Telegram در این شبکه مسدود است؟</string>
+    <string name="onboarding_where_i_get_these">این‌ها را از کجا بگیرم؟</string>
+
+    <!-- Onboarding: phone and code -->
+    <string name="onboarding_choose_country">انتخاب کشور</string>
+    <string name="onboarding_code">کد</string>
+    <string name="onboarding_code_sent">کد تأیید ارسال شد.</string>
+    <string name="onboarding_code_via_call">تماسی به %1$s گرفته می‌شود که کد را می‌خواند.</string>
+    <string name="onboarding_code_via_email">کدی به %1$s ارسال شد.</string>
+    <string name="onboarding_code_via_flash_call">Telegram با %1$s تماس می‌گیرد و قطع می‌کند. کد همان شماره‌ای است که با شما تماس می‌گیرد.</string>
+    <string name="onboarding_code_via_fragment">کد شما برای %1$s در Fragment منتظر است. برای خواندن آن fragment.com را باز کنید.</string>
+    <string name="onboarding_code_via_missed_call">Telegram با %1$s تماس می‌گیرد و قطع می‌کند. کد، رقم‌های آخر شماره تماس‌گیرنده است.</string>
+    <string name="onboarding_code_via_sms">کدی با پیامک به %1$s ارسال شد.</string>
+    <string name="onboarding_code_via_sms_phrase">Telegram یک عبارت با پیامک به %1$s فرستاد. عبارت را وارد کنید.</string>
+    <string name="onboarding_code_via_sms_word">Telegram یک کلمه با پیامک به %1$s فرستاد. کلمه را وارد کنید.</string>
+    <string name="onboarding_code_via_telegram">Telegram کدی به دستگاه‌های دیگر شما فرستاد.</string>
+    <string name="onboarding_country">کشور</string>
+    <string name="onboarding_email_code_title">کد ایمیل را وارد کنید</string>
+    <string name="onboarding_email_continue">ارسال کد</string>
+    <string name="onboarding_email_description">این حساب با آدرس ایمیل وارد می‌شود. برای دریافت کد آن را وارد کنید.</string>
+    <string name="onboarding_email_label">آدرس ایمیل</string>
+    <string name="onboarding_email_title">ایمیل ورود</string>
+    <string name="onboarding_enter_code">کد را وارد کنید</string>
+    <string name="onboarding_enter_password">رمز عبور Telegram خود را وارد کنید.</string>
+    <string name="onboarding_enter_phone">شماره تلفن خود را وارد کنید</string>
+    <string name="onboarding_include_country_code_like">کد کشور را هم وارد کنید، مثل +1 یا +49</string>
+    <string name="onboarding_no_account">این شماره حساب Telegram ندارد. ابتدا در برنامه رسمی Telegram یک حساب بسازید.</string>
+    <string name="onboarding_no_country_match">هیچ کشوری با این جستجو مطابقت ندارد.</string>
+    <string name="onboarding_number">شماره شما</string>
+    <string name="onboarding_password">رمز عبور</string>
+    <string name="onboarding_phone_number">شماره تلفن</string>
+    <string name="onboarding_phone_number_telegram_account">شماره تلفن حساب Telegram شما، همراه با کد کشور.</string>
+    <string name="onboarding_resend_code">ارسال دوباره کد</string>
+    <string name="onboarding_search_country">جستجوی کشور</string>
+    <string name="onboarding_send_code">ارسال کد</string>
+    <string name="onboarding_two_step_verification">تأیید دومرحله‌ای</string>
+
+    <!-- Onboarding: QR sign-in -->
+    <string name="onboarding_qr_code_description">کد QR ورود</string>
+    <string name="onboarding_qr_confirm_instead">به‌جای آن در همین گوشی تأیید کنید</string>
+    <string name="onboarding_qr_description">Telegram را در دستگاهی که در آن وارد شده‌اید باز کنید، سپس این کد را اسکن کنید.</string>
+    <string name="onboarding_qr_open_failed">باز کردن Telegram در این دستگاه ممکن نشد.</string>
+    <string name="onboarding_qr_open_telegram">تأیید در Telegram</string>
+    <string name="onboarding_qr_same_device_description">Telegram اینجا نصب است. ورود را تأیید کنید و تمام.</string>
+    <string name="onboarding_qr_scan_instead">به‌جای آن از دستگاه دیگر اسکن کنید</string>
+    <string name="onboarding_qr_sign_in">ورود با کد QR</string>
+    <string name="onboarding_qr_step_1">Telegram را در دستگاه دیگرتان باز کنید</string>
+    <string name="onboarding_qr_step_2">به تنظیمات و سپس دستگاه‌ها بروید</string>
+    <string name="onboarding_qr_step_3">روی اتصال دستگاه دسکتاپ بزنید و این کد را اسکن کنید</string>
+    <string name="onboarding_qr_title">برای ورود اسکن کنید</string>
+    <string name="onboarding_qr_use_phone">به‌جای آن از شماره تلفن استفاده کنید</string>
+    <string name="onboarding_qr_waiting">در انتظار اسکن</string>
+
+    <!-- Onboarding: permissions -->
+    <string name="onboarding_allow_all_files">اجازه دسترسی به همه فایل‌ها</string>
+    <string name="onboarding_allow_media">اجازه دسترسی به رسانه‌ها</string>
+    <string name="onboarding_files_access_covers_documents">دسترسی به همه فایل‌ها شامل اسناد، بارگیری‌ها و پوشه‌های کارت SD است. بدون آن نمی‌توان از این پوشه‌ها پشتیبان گرفت.</string>
+    <string name="onboarding_storage_access">دسترسی به حافظه</string>
+    <string name="onboarding_teledrive_needs_media_files">TeleDrive برای پشتیبان‌گیری به رسانه‌ها و فایل‌های شما، و برای نمایش پیشرفت انتقال به اعلان‌ها نیاز دارد.</string>
+
+    <!-- Onboarding: drive setup -->
+    <string name="onboarding_channel_files_in_channel">%1$d فایل در این کانال</string>
+    <string name="onboarding_choose_drive">انتخاب درایو</string>
+    <string name="onboarding_drive_created_desc">یک کانال خصوصی در حساب شما ساخته شد. هر چیزی که پشتیبان بگیرید آنجا می‌رود و فقط شما می‌توانید آن را بخوانید.</string>
+    <string name="onboarding_drive_ready">درایو شما آماده است</string>
+    <string name="onboarding_looking_for_drives">در حال جستجوی درایوهای شما</string>
+    <string name="onboarding_no_drive_yet">ساختن درایو ممکن نشد</string>
+    <string name="onboarding_pick_drive_desc">حساب شما از قبل کانال‌های TeleDrive دارد. کانالی را که می‌خواهید در این دستگاه باز شود انتخاب کنید؛ بعداً می‌توانید در تنظیمات آن را عوض کنید یا درایو اضافه کنید.</string>
+    <string name="onboarding_single_drive_desc">فایل‌ها در این کانال خصوصی حساب شما پشتیبان‌گیری می‌شوند. بعداً می‌توانید در تنظیمات درایوهای بیشتری اضافه کنید.</string>
+
+    <!-- Onboarding: backup setup -->
+    <string name="onboarding_choose_what_back_change">انتخاب کنید از چه چیزی پشتیبان گرفته شود. هر زمان می‌توانید این را در تنظیمات تغییر دهید.</string>
+    <string name="onboarding_section_behavior">رفتار</string>
+    <string name="onboarding_section_folders">پوشه‌ها</string>
+    <string name="onboarding_toggle_auto_backup">پشتیبان‌گیری خودکار</string>
+    <string name="onboarding_toggle_camera">دوربین (DCIM)</string>
+    <string name="onboarding_toggle_movies">فیلم‌ها</string>
+    <string name="onboarding_toggle_pictures">تصاویر</string>
+    <string name="onboarding_toggle_wifi_only">فقط Wi-Fi</string>
+
+    <!-- Home -->
+    <string name="home_active_transfers">%1$d انتقال فعال</string>
+    <string name="home_backing_up">در حال پشتیبان‌گیری…</string>
+    <string name="home_backup_waiting_charger">در انتظار شارژر</string>
+    <string name="home_backup_waiting_wifi">در انتظار Wi-Fi</string>
+    <string name="home_backing_up_new_files">در حال پشتیبان‌گیری از فایل‌های جدید</string>
+    <string name="home_backup_all_in_telegram">همه فایل‌ها در Telegram هستند</string>
+    <string name="home_backup_at">آخرین پشتیبان‌گیری %1$s</string>
+    <string name="home_backup_auto_off">پشتیبان‌گیری خودکار خاموش است</string>
+    <string name="home_backup_just_now">آخرین پشتیبان‌گیری همین حالا</string>
+    <string name="home_backup_never">هنوز پشتیبانی گرفته نشده</string>
+    <string name="home_backup_nothing_to_back_up">چیزی برای پشتیبان‌گیری نیست</string>
+    <string name="home_backup_paused">پشتیبان‌گیری متوقف شده</string>
+    <string name="home_cancel_backup_action">لغو پشتیبان‌گیری</string>
+    <string name="home_cancel_backup_title">پشتیبان‌گیری لغو شود؟</string>
+    <string name="home_choose_folders">انتخاب پوشه‌ها</string>
+    <string name="home_deleted_files_kept_removal">فایل‌های حذف‌شده که پیش از پاک شدن نگه داشته می‌شوند</string>
+    <string name="home_failed_count">%1$d ناموفق</string>
+    <string name="home_lock_app">قفل برنامه</string>
+    <string name="home_not_backed_up_count">%1$d پشتیبان‌گیری نشده</string>
+    <string name="home_nothing_new_to_back_up">چیز جدیدی برای پشتیبان‌گیری نیست</string>
+    <string name="home_open_drives">تغییر درایو</string>
+    <string name="home_queued_uploads_discarded_files">بارگذاری‌های در صف کنار گذاشته می‌شوند. فایل‌هایی که بارگذاری شده‌اند در Telegram می‌مانند و بعداً می‌توانید پشتیبان‌گیری را دوباره شروع کنید.</string>
+    <string name="home_saving_changes">در حال ذخیره تغییرات در Telegram</string>
+    <string name="home_saving_folder_changes">تغییرات پوشه در انتظار</string>
+    <string name="home_scan_now">اسکن اکنون</string>
+    <string name="home_scanning">در حال اسکن…</string>
+    <string name="home_sync_now">همگام‌سازی اکنون</string>
+    <string name="home_section_favorites">علاقه‌مندی‌ها</string>
+    <string name="home_section_recent">اخیر</string>
+    <string name="home_section_storage">فضای ذخیره‌سازی</string>
+    <string name="home_session_progress">%1$d از %2$d فایل</string>
+    <string name="home_status_connected">متصل</string>
+    <string name="home_status_connecting">در حال اتصال…</string>
+    <string name="home_status_offline">آفلاین</string>
+    <string name="home_status_rebuilding">در حال بازسازی فهرست…</string>
+    <string name="home_status_syncing">در حال همگام‌سازی…</string>
+    <string name="home_switched_drive">به %1$s تغییر کرد</string>
+    <string name="home_transfer_history">تاریخچه انتقال</string>
+    <string name="home_transfer_history_subtitle">بارگذاری‌ها و بارگیری‌ها</string>
+    <string name="home_waiting_count">%1$d در انتظار</string>
+
+    <!-- Search -->
+    <string name="search_section_files">فایل‌ها</string>
+    <string name="search_open_folder">باز کردن پوشه حاوی</string>
+    <string name="search_section_folders">پوشه‌ها</string>
+
+    <!-- Files -->
+    <string name="files">فایل‌ها</string>
+    <string name="files_add_files">بارگذاری فایل</string>
+    <string name="files_add_folder">بارگذاری پوشه</string>
+    <string name="files_archive">بایگانی</string>
+    <string name="files_back_import_appear">فایل‌هایی که پشتیبان می‌گیرید یا وارد می‌کنید اینجا نمایش داده می‌شوند.</string>
+    <string name="files_copy">کپی در…</string>
+    <string name="files_change_icon">تغییر نماد</string>
+    <string name="files_default_icon">پیش‌فرض</string>
+    <string name="files_copy_here">کپی در اینجا</string>
+    <string name="files_copy_to">کپی در</string>
+    <string name="files_delete_local">حذف نسخه محلی</string>
+    <string name="files_delete_local_copies">نسخه‌های محلی حذف شوند؟</string>
+    <string name="files_drop_folders_unsupported">پوشه‌ها را نمی‌توان بارگذاری کرد</string>
+    <string name="files_drop_to_upload">فایل‌ها را برای بارگذاری رها کنید</string>
+    <string name="files_hide">پنهان کردن</string>
+    <string name="files_import_copied">%1$d مورد که از قبل در Telegram بود کپی شد</string>
+    <string name="files_import_duplicates">%1$d مورد از قبل در درایو شما هست</string>
+    <string name="files_import_failed">وارد کردن فایل‌های انتخاب‌شده ممکن نشد</string>
+    <string name="files_folder_exists_title">«%1$s» از قبل وجود دارد</string>
+    <string name="files_folders_exist_title">این پوشه‌ها از قبل وجود دارند</string>
+    <string name="files_folder_exists_message">ادغام، فایل‌های جدید را به پوشه موجود اضافه می‌کند. نگه داشتن هر دو، آن‌ها را در پوشه جداگانه‌ای با نام «%1$s» بارگذاری می‌کند.</string>
+    <string name="files_folders_exist_message">ادغام، فایل‌های جدید را به پوشه‌های موجود اضافه می‌کند. نگه داشتن هر دو، آن‌ها را در پوشه‌های جداگانه با شماره‌ای در انتهای هر نام بارگذاری می‌کند.</string>
+    <string name="files_folder_merge">ادغام</string>
+    <string name="files_folder_keep_both">نگه داشتن هر دو</string>
+    <string name="files_files_exist_title">این فایل‌ها از قبل وجود دارند</string>
+    <string name="files_file_exists_message">جایگزینی، فایل موجود را به سطل زباله منتقل می‌کند. نگه داشتن هر دو، فایل جدید را با شماره‌ای در انتهای نامش بارگذاری می‌کند.</string>
+    <string name="files_files_exist_message">جایگزینی، فایل‌های موجود را به سطل زباله منتقل می‌کند. نگه داشتن هر دو، فایل‌های جدید را با شماره‌ای در انتهای هر نام بارگذاری می‌کند.</string>
+    <string name="files_file_replace">جایگزینی</string>
+    <string name="files_file_keep_both">نگه داشتن هر دو</string>
+    <string name="files_file_skip">رد کردن</string>
+    <string name="files_import_preparing">در حال آماده‌سازی فایل‌ها برای بارگذاری…</string>
+    <string name="files_import_restored">%1$d مورد از سطل زباله بازیابی شد</string>
+    <string name="files_import_uploading">در حال بارگذاری %1$d مورد</string>
+    <string name="files_import_uploading_copied">در حال بارگذاری %1$d مورد، %2$d مورد که از قبل در Telegram بود کپی شد</string>
+    <string name="files_import_uploading_duplicates">در حال بارگذاری %1$d مورد، %2$d مورد از قبل در درایو شما هست</string>
+    <string name="files_import_uploading_failed">در حال بارگذاری %1$d مورد، %2$d مورد ناموفق</string>
+    <string name="files_import_uploading_restored">در حال بارگذاری %1$d مورد، %2$d مورد بازیابی شد</string>
+    <string name="files_move">انتقال</string>
+    <string name="files_move_here">انتقال به اینجا</string>
+    <string name="files_move_to">انتقال به</string>
+    <string name="files_new_folder">پوشه جدید</string>
+    <string name="files_nothing_here_yet">هنوز چیزی اینجا نیست</string>
+    <string name="files_only_files_verified_telegram">فقط فایل‌هایی که پشتیبان تأییدشده در Telegram دارند از این دستگاه حذف می‌شوند.</string>
+    <string name="files_rename_file">تغییر نام فایل</string>
+    <string name="files_rename_folder">تغییر نام پوشه</string>
+    <string name="files_root_name">فایل‌ها</string>
+    <string name="files_search">جستجو</string>
+    <string name="files_share_destination_confirm">ذخیره در اینجا</string>
+    <string name="files_share_destination_title">ذخیره فایل‌های اشتراکی در</string>
+    <string name="files_share_needs_local">پیش از اشتراک‌گذاری، این فایل‌ها را بارگیری کنید</string>
+    <string name="files_show_in_file_manager">نمایش در مدیر فایل</string>
+    <string name="files_sort">مرتب‌سازی</string>
+    <string name="files_sort_ascending">صعودی</string>
+    <string name="files_sort_backup_status">وضعیت پشتیبان</string>
+    <string name="files_sort_date_added">تاریخ افزودن</string>
+    <string name="files_sort_date_modified">تاریخ ویرایش</string>
+    <string name="files_sort_date_taken">تاریخ گرفتن</string>
+    <string name="files_sort_descending">نزولی</string>
+    <string name="files_sort_name">نام</string>
+    <string name="files_sort_size">اندازه</string>
+    <string name="files_sort_type">نوع</string>
+    <string name="files_unhide">نمایش دوباره</string>
+    <string name="files_copied_all">%1$d مورد کپی شد</string>
+    <string name="files_copied_partial">%1$d از %2$d مورد کپی شد</string>
+    <string name="files_cut_count">%1$d مورد بریده شد. یک پوشه را باز کنید و Ctrl+V را بزنید تا به آنجا منتقل شوند</string>
+    <string name="files_moving_to_trash">در حال انتقال %1$d مورد به سطل زباله…</string>
+    <string name="files_queued_for_download">%1$d مورد در صف بارگیری</string>
+    <string name="files_queued_for_upload">%1$d مورد در صف بارگذاری</string>
+    <string name="files_queued_partial">%1$d مورد در صف، %2$d مورد ناموفق</string>
+    <string name="files_removed_local_copies">%1$d نسخه محلی حذف شد</string>
+    <string name="files_kept_offline_copies">%1$d فایل که به‌صورت آفلاین در دسترس است نگه داشته شد</string>
+    <string name="files_sync_result">%1$d جدید، %2$d به‌روزشده</string>
+    <string name="upload_damaged_title">بارگذاری خراب شد</string>
+    <string name="upload_damaged_message_one">«%1$s» درست بارگذاری نشد، برای همین نسخه خراب حذف شد. فایل روی این دستگاه نگه داشته شد. از بخش انتقال‌ها دوباره امتحان کنید.</string>
+    <string name="upload_damaged_message_many">این فایل‌ها درست بارگذاری نشدند، برای همین نسخه‌های خراب حذف شدند. فایل‌های روی این دستگاه نگه داشته شدند. از بخش انتقال‌ها دوباره امتحان کنید.</string>
+
+    <!-- File and folder info -->
+    <string name="info_added">افزوده‌شده</string>
+    <string name="info_backup">پشتیبان</string>
+    <string name="info_backup_done">در Telegram پشتیبان‌گیری شده</string>
+    <string name="info_backup_failed">ناموفق</string>
+    <string name="info_backup_none">پشتیبان‌گیری نشده</string>
+    <string name="info_backup_queued">در صف</string>
+    <string name="info_backup_uploading">در حال بارگذاری</string>
+    <string name="info_contents">محتویات</string>
+    <string name="info_created">ساخته‌شده</string>
+    <string name="info_details">اطلاعات</string>
+    <string name="info_duration">مدت</string>
+    <string name="info_encrypted">رمزگذاری‌شده</string>
+    <string name="info_extension">پسوند</string>
+    <string name="info_favorite">علاقه‌مندی</string>
+    <string name="info_local_copy">نسخه محلی</string>
+    <string name="info_modified">ویرایش‌شده</string>
+    <string name="info_no">خیر</string>
+    <string name="info_path">مسیر</string>
+    <string name="info_folder">پوشه</string>
+    <string name="info_resolution">وضوح</string>
+    <string name="info_sha256">SHA-256</string>
+    <string name="info_size">اندازه</string>
+    <string name="info_type">نوع</string>
+    <string name="info_yes">بله</string>
+
+    <!-- Notes -->
+    <string name="note_body_hint">متن، پیوند یا هر دو</string>
+    <string name="note_bold">پررنگ</string>
+    <string name="note_bullet">فهرست نشانه‌دار</string>
+    <string name="note_code">کد</string>
+    <string name="note_edit">ویرایش یادداشت</string>
+    <string name="note_edit_action">ویرایش متن</string>
+    <string name="note_heading">سرتیتر</string>
+    <string name="note_italic">کج</string>
+    <string name="note_link">پیوند</string>
+    <string name="note_link_text">متن</string>
+    <string name="note_link_url">https://</string>
+    <string name="note_new">یادداشت جدید</string>
+    <string name="note_not_editable">اینجا فقط فایل‌های متنی قابل ویرایش هستند</string>
+    <string name="note_quote">نقل‌قول</string>
+    <string name="note_save">ذخیره</string>
+    <string name="note_saved">یادداشت ذخیره شد</string>
+    <string name="note_strikethrough">خط‌خورده</string>
+    <string name="note_title_hint">عنوان (اختیاری)</string>
+
+    <!-- Gallery -->
+    <string name="album_not_in_folder">در هیچ پوشه‌ای نیست</string>
+    <string name="gallery_albums_appear_organise_media">وقتی رسانه‌ها را در پوشه‌ها مرتب کنید، آلبوم‌ها نمایش داده می‌شوند.</string>
+    <string name="gallery_no_albums">آلبومی نیست</string>
+    <string name="gallery_no_media">رسانه‌ای نیست</string>
+    <string name="gallery_photos_videos_appear_here">عکس‌ها و ویدیوها پس از وارد کردن یا پشتیبان‌گیری اینجا نمایش داده می‌شوند.</string>
+    <string name="gallery_tab_albums">آلبوم‌ها</string>
+    <string name="gallery_tab_all">همه</string>
+    <string name="gallery_tab_photos">عکس‌ها</string>
+    <string name="gallery_tab_videos">ویدیوها</string>
+    <string name="gallery_title">گالری</string>
+
+    <!-- Preview -->
+    <string name="preview_add_favorites">افزودن به علاقه‌مندی‌ها</string>
+    <string name="preview_added_favorites">به علاقه‌مندی‌ها اضافه شد</string>
+    <string name="preview_archive">بایگانی</string>
+    <string name="preview_archive_failed">باز کردن آرشیو ممکن نشد</string>
+    <string name="preview_archive_format_title">آرشیو %1$s</string>
+    <string name="preview_archive_packed_summary">%1$s فشرده‌شده از %2$s</string>
+    <string name="preview_archive_packed_summary_saved">%1$s فشرده‌شده از %2$s، %3$d% کوچک‌تر</string>
+    <string name="preview_archived">بایگانی شد</string>
+    <string name="preview_back_10_seconds">۱۰ ثانیه عقب</string>
+    <string name="preview_chevron">فلش</string>
+    <string name="preview_confirm_trash_file_message">"%1$s" به سطل زباله منتقل می‌شود. بعداً می‌توانید آن را بازیابی کنید.</string>
+    <string name="preview_download_view">برای مشاهده بارگیری کنید</string>
+    <string name="preview_extraction_supported_yet_download">استخراج هنوز پشتیبانی نمی‌شود. برای باز کردن آرشیو آن را بارگیری کنید.</string>
+    <string name="preview_fetch_failed">دریافت فایل ممکن نشد</string>
+    <string name="preview_file_info">اطلاعات فایل</string>
+    <string name="preview_forward_10_seconds">۱۰ ثانیه جلو</string>
+    <string name="preview_hidden">پنهان</string>
+    <string name="preview_image_undecodable">این قالب تصویر اینجا قابل نمایش نیست. آن را بارگیری کنید و در برنامه دیگری باز کنید.</string>
+    <string name="preview_local_copy_removed">نسخه محلی حذف شد</string>
+    <string name="preview_move_to_trash">به سطل زباله منتقل شود؟</string>
+    <string name="preview_next">فایل بعدی</string>
+    <string name="preview_no_copy_available">نسخه محلی یا راه دور در دسترس نیست</string>
+    <string name="preview_no_preview">پیش‌نمایشی نیست</string>
+    <string name="preview_no_preview_for_type">برای این نوع فایل پیش‌نمایشی نیست</string>
+    <string name="preview_nothing_to_remove">چیزی برای حذف نیست</string>
+    <string name="preview_only_zip">فقط آرشیوهای ZIP قابل مرور هستند.</string>
+    <string name="preview_open_link">باز کردن پیوند</string>
+    <string name="preview_page_number">صفحه %1$d</string>
+    <string name="preview_pdf_open_failed">باز کردن PDF ممکن نشد</string>
+    <string name="preview_playback_speed">سرعت پخش</string>
+    <string name="preview_preparing">در حال آماده‌سازی %1$s</string>
+    <string name="preview_previous">فایل قبلی</string>
+    <string name="preview_progress_bytes">%1$s از %2$s</string>
+    <string name="preview_read_failed">خواندن فایل ممکن نشد</string>
+    <string name="preview_document_failed">خواندن این سند ممکن نشد</string>
+    <string name="preview_document_empty">این سند چیزی برای نمایش ندارد</string>
+    <string name="preview_document_truncated">فقط بخش اول این سند نمایش داده می‌شود</string>
+    <string name="preview_slide">اسلاید %1$d</string>
+    <string name="preview_remove_favorites">حذف از علاقه‌مندی‌ها</string>
+    <string name="preview_removed_favorites">از علاقه‌مندی‌ها حذف شد</string>
+    <string name="preview_requires_download">حجم این فایل %1$s است و روی این دستگاه بارگیری نشده.</string>
+    <string name="preview_share_chooser_title">اشتراک‌گذاری</string>
+    <string name="preview_share_copy">اشتراک‌گذاری یک نسخه</string>
+    <string name="preview_copy_image">کپی تصویر</string>
+    <string name="preview_image_copied">تصویر کپی شد</string>
+    <string name="preview_copy_image_failed">کپی تصویر ممکن نشد</string>
+    <string name="preview_truncated_download_view">\nپیش‌نمایش کوتاه شده است. برای دیدن کل فایل آن را بارگیری کنید.</string>
+    <string name="preview_unarchive">خارج کردن از بایگانی</string>
+    <string name="preview_unarchived">از بایگانی خارج شد</string>
+    <string name="preview_unhidden">از حالت پنهان خارج شد</string>
+    <string name="preview_play_in_another_app">پخش در برنامه دیگر</string>
+    <string name="preview_no_player_app">هیچ برنامه‌ای در این دستگاه نمی‌تواند این را پخش کند</string>
+    <string name="preview_stream_failed">شروع پخش آنلاین ممکن نشد</string>
+
+    <!-- Player -->
+    <string name="player_audio_track">ترک صوتی</string>
+    <string name="player_subtitles">زیرنویس</string>
+    <string name="player_subtitles_off">خاموش</string>
+    <string name="player_track">ترک</string>
+    <string name="player_lock_controls">قفل کنترل‌ها</string>
+    <string name="player_unlock_controls">باز کردن قفل کنترل‌ها</string>
+    <string name="player_brightness">روشنایی</string>
+    <string name="player_toggle_controls">نمایش یا پنهان کردن کنترل‌ها</string>
+    <string name="player_volume">صدا</string>
+    <string name="player_track_unsupported">در این دستگاه پشتیبانی نمی‌شود</string>
+    <string name="player_codec_unsupported">این دستگاه نمی‌تواند این ویدیو را رمزگشایی کند. آن را بارگیری کنید و در برنامه دیگری پخش کنید.</string>
+    <string name="player_exit_full_screen">خروج از تمام‌صفحه</string>
+    <string name="player_fewer_controls">کنترل‌های کمتر</string>
+    <string name="player_full_screen">تمام‌صفحه</string>
+    <string name="player_hide_subtitles">پنهان کردن زیرنویس</string>
+    <string name="player_more_controls">کنترل‌های بیشتر</string>
+    <string name="player_mute">بی‌صدا</string>
+    <string name="player_picture_in_picture">تصویر در تصویر</string>
+    <string name="player_pause">توقف</string>
+    <string name="player_play">پخش</string>
+    <string name="player_playback_failed">پخش ناموفق بود</string>
+    <string name="player_repeat_off">تکرار خاموش</string>
+    <string name="player_repeat_one">تکرار یکی</string>
+    <string name="player_replay">پخش دوباره</string>
+    <string name="player_scaling">مقیاس</string>
+    <string name="player_skip_back">۱۰ ثانیه عقب</string>
+    <string name="player_skip_forward">۱۰ ثانیه جلو</string>
+    <string name="player_show_subtitles">نمایش زیرنویس</string>
+    <string name="player_unmute">صدادار کردن</string>
+
+    <!-- Collections -->
+    <string name="collection_archived_empty">فایل‌های بایگانی‌شده از جلوی چشم کنار می‌روند اما پشتیبانشان باقی می‌ماند.</string>
+    <string name="collection_archived_subtitle">پنهان از مرورگر اصلی</string>
+    <string name="collection_archived_title">بایگانی‌شده</string>
+    <string name="collection_empty_title">چیزی در %1$s نیست</string>
+    <string name="collection_favorites_empty">به یک فایل ستاره بدهید تا اینجا بماند.</string>
+    <string name="collection_favorites_subtitle">فایل‌هایی که ستاره داده‌اید</string>
+    <string name="collection_favorites_title">علاقه‌مندی‌ها</string>
+    <string name="collection_hidden_empty">فایل‌های پنهان در مرور و گالری نمایش داده نمی‌شوند.</string>
+    <string name="collection_hidden_subtitle">فقط اینجا دیده می‌شوند</string>
+    <string name="collection_hidden_title">پنهان</string>
+    <string name="collection_offline_title">فایل‌های آفلاین</string>
+    <string name="collection_offline_subtitle">باز کردن بدون اینترنت</string>
+    <string name="collection_offline_empty">یک فایل یا پوشه را به‌صورت آفلاین در دسترس قرار دهید تا بدون اینترنت باز شود.</string>
+    <string name="collection_offline_on_device">%1$s در این دستگاه</string>
+    <string name="collection_offline_downloading">در حال بارگیری</string>
+    <string name="collection_offline_not_downloaded">هنوز بارگیری نشده</string>
+    <string name="collection_offline_download_missing">بارگیری فایل‌های ناموجود</string>
+    <string name="collection_remove_from">حذف از %1$s</string>
+
+    <!-- Trash -->
+    <string name="trash">سطل زباله</string>
+    <string name="trash_auto_clear_after_days">موارد پس از %1$d روز برای همیشه حذف می‌شوند.</string>
+    <string name="trash_delete_permanently">برای همیشه حذف شود؟</string>
+    <string name="trash_delete_selected_message">%1$d مورد، همراه با همه محتویات پوشه‌های انتخاب‌شده، برای همیشه از این دستگاه و از Telegram حذف می‌شوند.</string>
+    <string name="trash_empty">سطل زباله خالی است</string>
+    <string name="trash_empty_trash_action">خالی کردن سطل زباله</string>
+    <string name="trash_empty_trash_title">سطل زباله خالی شود؟</string>
+    <string name="trash_items_permanently_deleted_device">همه موارد برای همیشه از این دستگاه و Telegram حذف می‌شوند. این کار برگشت‌پذیر نیست.</string>
+    <string name="trash_kept_until_removed">موارد حذف‌شده تا وقتی آن‌ها را پاک نکنید اینجا می‌مانند.</string>
+    <string name="trash_restores_with_folder">همراه با پوشه بازیابی می‌شود</string>
+    <string name="trash_trashed_at">%1$s به سطل زباله رفت</string>
+    <string name="trash_delete_partial">%1$d از %2$d مورد حذف نشد</string>
+    <string name="trash_deleted_permanently">%1$d مورد برای همیشه حذف شد</string>
+    <string name="trash_emptying">در حال خالی کردن سطل زباله…</string>
+    <string name="trash_restored">%1$d مورد بازیابی شد</string>
+    <string name="trash_restored_partial">%1$d مورد بازیابی شد، %2$d مورد ناموفق</string>
+    <plurals name="trash_deleting_items"><item quantity="one">در حال حذف %1$d مورد…</item><item quantity="other">در حال حذف %1$d مورد…</item></plurals>
+    <plurals name="trash_restoring_items"><item quantity="one">در حال بازیابی %1$d مورد…</item><item quantity="other">در حال بازیابی %1$d مورد…</item></plurals>
+
+    <!-- Transfers -->
+    <string name="transfer_stage_joining">در حال ادغام بخش‌ها</string>
+    <string name="transfer_stage_sealing">در حال رمزگذاری بخش</string>
+    <string name="transfer_stage_verifying">در حال بررسی فایل</string>
+    <string name="transfer_eta_seconds">%1$d ثانیه</string>
+    <string name="transfer_eta_minutes">%1$d دقیقه %2$d ثانیه</string>
+    <string name="transfer_eta_hours">%1$d ساعت %2$d دقیقه</string>
+    <string name="transfer_type_backup">پشتیبان‌گیری</string>
+    <string name="transfer_type_download">بارگیری</string>
+    <string name="transfer_type_restore">بازیابی</string>
+    <string name="transfer_type_upload">بارگذاری</string>
+    <string name="transfers">انتقال‌ها</string>
+    <string name="transfers_cancel">لغو همه</string>
+    <string name="transfers_cancel_transfers">همه انتقال‌ها لغو شوند؟</string>
+    <string name="transfers_clear_finished">پاک کردن تمام‌شده‌ها</string>
+    <string name="transfers_clear_finished_transfers">انتقال‌های تمام‌شده پاک شوند؟</string>
+    <string name="transfers_completed_canceled_entries_removed">موارد تمام‌شده و لغوشده از این فهرست حذف می‌شوند. فایل‌های شما تغییری نمی‌کنند.</string>
+    <string name="transfers_failed">ناموفق</string>
+    <string name="transfers_failed_downloads">بارگیری‌های ناموفق</string>
+    <string name="transfers_failed_transfers">انتقال‌های ناموفق</string>
+    <string name="transfers_failed_uploads">بارگذاری‌های ناموفق</string>
+    <string name="transfers_no_transfers">انتقالی نیست</string>
+    <string name="transfers_pause">توقف همه</string>
+    <string name="transfers_queued_running_paused_failed">انتقال‌های در صف، در حال اجرا، متوقف و ناموفق لغو می‌شوند. فایل‌هایی که بارگذاری شده‌اند در Telegram می‌مانند.</string>
+    <string name="transfers_resume">ادامه همه</string>
+    <string name="transfers_section_active">فعال</string>
+    <string name="transfers_section_finished">تمام‌شده</string>
+    <string name="transfers_section_paused">متوقف</string>
+    <string name="transfers_uploads_downloads_appear_here">بارگذاری‌ها و بارگیری‌ها اینجا نمایش داده می‌شوند.</string>
+
+    <!-- Drives and channels -->
+    <string name="channels_channel_container">channel-container</string>
+    <string name="channels_create_one_teledrive_store">یکی بسازید تا TeleDrive فایل‌هایتان را در آن کانال خصوصی ذخیره کند.</string>
+    <string name="channels_creates_private_channel_account">یک کانال خصوصی در حساب شما می‌سازد. نام به شما کمک می‌کند درایوها را از هم تشخیص دهید.</string>
+    <string name="channels_creating_drive">در حال ساختن درایو</string>
+    <string name="channels_delete_confirm_hint">برای تأیید %1$s را تایپ کنید</string>
+    <string name="channels_delete_message">کانال و همه %1$d فایل آن (%2$s) برای همیشه از Telegram حذف می‌شوند. این کار برگشت‌پذیر نیست.</string>
+    <string name="channels_delete_telegram">حذف از Telegram</string>
+    <string name="channels_delete_title">%1$s حذف شود؟</string>
+    <string name="channels_deleting">در حال حذف کانال</string>
+    <string name="channels_drive_actions">کارهای درایو</string>
+    <string name="channels_drive_name">نام درایو</string>
+    <string name="channels_look_drives">جستجوی درایوها</string>
+    <string name="channels_looking_for_drives">در حال جستجوی درایوها</string>
+    <string name="channels_new_drive">درایو جدید</string>
+    <string name="channels_no_drives_yet">هنوز درایوی نیست</string>
+    <string name="channels_open_drive">باز کردن درایو</string>
+    <string name="channels_opening_drive">در حال باز کردن درایو</string>
+    <string name="channels_removed_missing">%1$d درایو که کانالش دیگر وجود ندارد حذف شد</string>
+    <string name="channels_rename_drive">تغییر نام درایو</string>
+    <string name="channels_renames_channel_telegram_well">نام کانال در Telegram هم تغییر می‌کند.</string>
+    <string name="channels_renaming">در حال تغییر نام</string>
+    <string name="channels_change_picture">تغییر تصویر</string>
+    <string name="channels_pause_backup">توقف پشتیبان‌گیری</string>
+    <string name="channels_resume_backup">ادامه پشتیبان‌گیری</string>
+    <string name="channels_backup_paused">پشتیبان‌گیری متوقف شده</string>
+    <string name="channels_choose_from_device">انتخاب از دستگاه</string>
+    <string name="channels_remove_picture">حذف تصویر</string>
+    <string name="channels_updating_picture">در حال به‌روزرسانی تصویر…</string>
+
+    <!-- Settings home -->
+    <string name="settings">تنظیمات</string>
+    <string name="settings_section_about_subtitle">نسخه، پیوندها و به‌روزرسانی‌ها</string>
+    <string name="settings_section_about_title">درباره</string>
+    <string name="settings_section_account_subtitle">نشست Telegram، همگام‌سازی، خروج</string>
+    <string name="settings_section_account_title">حساب</string>
+    <string name="settings_section_advanced_subtitle">انتقال‌ها، تلاش‌های دوباره، پروکسی، گزارش‌ها</string>
+    <string name="settings_section_advanced_title">پیشرفته</string>
+    <string name="settings_section_appearance_subtitle">پوسته، شبکه‌بندی، چیدمان</string>
+    <string name="settings_section_appearance_title">ظاهر</string>
+    <string name="settings_section_backup_subtitle">پوشه‌ها، زمان‌بندی، شبکه</string>
+    <string name="settings_section_backup_title">پشتیبان‌گیری</string>
+    <string name="settings_section_notifications_subtitle">هشدارهای پیشرفت و خطا</string>
+    <string name="settings_section_notifications_title">اعلان‌ها</string>
+    <string name="settings_section_permissions_subtitle">دسترسی به رسانه‌ها، اعلان‌ها</string>
+    <string name="settings_section_permissions_title">مجوزها</string>
+    <string name="settings_section_playback_subtitle">پخش آنلاین، صدا در پس‌زمینه</string>
+    <string name="settings_section_playback_title">پخش</string>
+    <string name="settings_section_security_subtitle">قفل برنامه، رمزگذاری</string>
+    <string name="settings_section_security_title">امنیت</string>
+    <string name="settings_section_storage_subtitle">حافظه پنهان، خالی شدن خودکار سطل زباله</string>
+    <string name="settings_section_storage_title">فضای ذخیره‌سازی</string>
+
+    <!-- Settings: account -->
+    <string name="settings_files_stay_telegram_channel">فایل‌های شما در کانال Telegram می‌مانند. این دستگاه فهرست، تصاویر کوچک و حافظه‌های پنهان خود را پاک می‌کند و هنگام ورود دوباره آن‌ها را بازسازی می‌کند.</string>
+    <string name="settings_log">خروج</string>
+    <string name="settings_log_telegram">از Telegram خارج می‌شوید؟</string>
+    <string name="settings_reading_channel">در حال خواندن کانال ذخیره‌سازی</string>
+    <string name="settings_rebuild_index_telegram">بازسازی فهرست از Telegram</string>
+    <string name="settings_removes_session_stored_api">نشست و اطلاعات API ذخیره‌شده را حذف می‌کند</string>
+    <string name="settings_restores_file_list">فهرست فایل‌ها را از کانال ذخیره‌سازی بازیابی می‌کند</string>
+    <string name="settings_shown_channels_private_owned">کانال‌های نمایش داده‌شده خصوصی، متعلق به شما و با نام TeleDrive هستند.</string>
+    <string name="settings_state_connected">متصل</string>
+    <string name="settings_state_connecting">در حال اتصال</string>
+    <string name="settings_state_syncing">در حال همگام‌سازی</string>
+    <string name="settings_state_waiting_network">در انتظار شبکه</string>
+    <string name="settings_switch_drives_create_another">تغییر درایو، ساختن درایو دیگر یا حذف یکی</string>
+    <string name="settings_telegram_account">حساب Telegram</string>
+
+    <!-- Settings: backup -->
+    <string name="settings_add">افزودن</string>
+    <string name="settings_add_another_folder">افزودن پوشه دیگر</string>
+    <string name="settings_automatic_backup">پشتیبان‌گیری خودکار</string>
+    <string name="settings_back_new_media_instantly">پشتیبان‌گیری فوری از رسانه‌های جدید</string>
+    <string name="settings_back_new_files_instantly">پشتیبان‌گیری فوری از فایل‌های جدید</string>
+    <string name="settings_backup_folders_title">پوشه‌های پشتیبان‌گیری</string>
+    <string name="settings_group_style">سبک</string>
+    <string name="settings_group_layout">چیدمان</string>
+    <string name="settings_group_content">محتوا</string>
+    <string name="settings_group_files">فایل‌ها</string>
+    <string name="settings_group_space">فضا</string>
+    <string name="settings_group_privacy">حریم خصوصی</string>
+    <string name="settings_group_encryption">رمزگذاری</string>
+    <string name="settings_group_schedule">زمان‌بندی</string>
+    <string name="settings_group_rules">قوانین</string>
+    <string name="settings_group_network">شبکه</string>
+    <string name="settings_group_transfers">انتقال‌ها</string>
+    <string name="settings_group_debugging">اشکال‌زدایی</string>
+    <string name="settings_backup_interval">فاصله پشتیبان‌گیری</string>
+    <string name="settings_folder_unreadable">این پوشه را نمی‌توان مستقیماً خواند</string>
+    <string name="settings_no_folders_selected">هیچ پوشه‌ای انتخاب نشده، پس پشتیبان‌گیری پوشه کاری انجام نمی‌دهد. بارگذاری‌های دستی از فایل‌ها تحت تأثیر قرار نمی‌گیرند.</string>
+    <string name="settings_only_charging">فقط هنگام شارژ</string>
+    <string name="settings_remove_backup_folder">پوشه پشتیبان‌گیری حذف شود؟</string>
+    <string name="settings_skip_files_larger_than">رد کردن فایل‌های بزرگ‌تر از</string>
+    <string name="settings_uploads_photos_videos_soon">عکس‌ها و ویدیوها را به محض ظاهر شدن بارگذاری می‌کند</string>
+    <string name="settings_uploads_new_files_soon">فایل‌های جدید و تغییرکرده را به محض ظاهر شدن بارگذاری می‌کند</string>
+    <string name="settings_wi_fi_only">پشتیبان‌گیری فقط با Wi-Fi</string>
+    <string name="settings_wi_fi_only_summary">پشتیبان‌گیری خودکار منتظر شبکه بدون محدودیت حجم می‌ماند</string>
+    <string name="settings_start_with_computer">اجرا با روشن شدن کامپیوتر</string>
+    <string name="settings_start_with_computer_summary">در سینی سیستم باز می‌شود تا پشتیبان‌گیری ادامه یابد</string>
+
+    <!-- Settings: storage -->
+    <string name="settings_auto_clear_trash">خالی شدن خودکار سطل زباله</string>
+    <string name="settings_cache_current_size">در حال حاضر %1$s</string>
+    <string name="settings_cache_limit">محدودیت حافظه پنهان</string>
+    <string name="settings_cached_previews_thumbnails_temporary">پیش‌نمایش‌ها، تصاویر کوچک و فایل‌های موقت ذخیره‌شده حذف می‌شوند. فایل‌ها و پشتیبان‌های شما تغییری نمی‌کنند.</string>
+    <string name="settings_clear_cache_action">پاک کردن حافظه پنهان</string>
+    <string name="settings_clear_cache_title">حافظه پنهان پاک شود؟</string>
+    <string name="settings_download_location">محل بارگیری</string>
+    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_reset">بازنشانی محل بارگیری</string>
+    <string name="settings_free_up_subtitle">%1$s از فایل‌های پشتیبان‌گیری‌شده به‌صورت محلی ذخیره شده است</string>
+    <string name="settings_free_up_none">هیچ فایل پشتیبان‌گیری‌شده‌ای فضای محلی اشغال نکرده است</string>
+    <string name="settings_clear_thumbnails_action">پاک کردن تصاویر کوچک</string>
+    <string name="settings_clear_thumbnails_title">تصاویر کوچک پاک شوند؟</string>
+    <string name="settings_free_up_space_started">در حال آزاد کردن فضا در پس‌زمینه</string>
+    <string name="settings_free_up_space_title">%1$s آزاد شود؟</string>
+    <string name="settings_keep_folder_structure">حفظ ساختار پوشه‌ها</string>
+    <string name="settings_keep_folder_structure_summary">هنگام بارگیری، پوشه‌های TeleDrive شما را دوباره می‌سازد. اگر خاموش باشد، فایل‌ها مستقیماً در پوشه TeleDrive ذخیره می‌شوند.</string>
+    <string name="settings_delete_after_upload">حذف نسخه محلی پس از پشتیبان‌گیری</string>
+    <string name="settings_delete_after_upload_summary">وقتی فایل در کانال ذخیره شد و هش آن هنوز مطابقت داشت، آن را از این دستگاه حذف می‌کند. فایل‌های آفلاین هرگز حذف نمی‌شوند.</string>
+    <string name="settings_gallery_previews_regenerated_browse">پیش‌نمایش‌های گالری هنگام مرور دوباره ساخته می‌شوند. فایل‌های شما تغییری نمی‌کنند.</string>
+    <string name="settings_local_copies_files_already">نسخه‌های محلی فایل‌هایی که در Telegram پشتیبان‌گیری شده‌اند از این دستگاه حذف می‌شوند. آن‌ها در کانال Telegram شما می‌مانند و می‌توان دوباره بارگیری‌شان کرد.</string>
+
+    <!-- Settings: security -->
+    <string name="settings_app_lock">قفل برنامه</string>
+    <string name="settings_auto_lock">قفل خودکار پس از</string>
+    <string name="settings_back_encryption_key">پشتیبان‌گیری از کلید رمزگذاری</string>
+    <string name="settings_block_screenshots">جلوگیری از اسکرین‌شات</string>
+    <string name="settings_block_screenshots_app_lock">تا وقتی قفل برنامه روشن است همیشه روشن است</string>
+    <string name="settings_change_passphrase">تغییر عبارت عبور بازیابی</string>
+    <string name="settings_confirm_removing_lock">پیش از برداشتن قفل، هویت خود را تأیید کنید</string>
+    <string name="settings_encrypt_thumbnails">رمزگذاری تصاویر کوچک</string>
+    <string name="settings_encrypt_uploads">رمزگذاری بارگذاری‌ها</string>
+    <string name="settings_encryption_stays_off">تا وقتی عبارت عبور تنظیم نشود، رمزگذاری خاموش می‌ماند</string>
+    <string name="settings_enter_passphrase_used_backing">عبارت عبوری را که هنگام پشتیبان‌گیری از کلید استفاده کردید وارد کنید.</string>
+    <string name="settings_files_sealed_leaving_device">فایل‌ها پیش از خروج از این دستگاه رمزگذاری می‌شوند. به عبارت عبور بازیابی نیاز دارد.</string>
+    <string name="settings_hides_app_screenshots_screen">برنامه را از اسکرین‌شات، ضبط صفحه و پیش‌نمایش برنامه‌های اخیر پنهان می‌کند</string>
+    <string name="settings_hint_optional">راهنما (اختیاری)</string>
+    <string name="settings_key_backup_stored">پشتیبان کلید در کانال Telegram شما ذخیره شده است</string>
+    <string name="settings_no_key_backup_found">هیچ پشتیبان کلیدی در کانال ذخیره‌سازی شما پیدا نشد.</string>
+    <string name="settings_no_recovery_passphrase">عبارت عبور بازیابی تنظیم نشده</string>
+    <string name="settings_passphrase">عبارت عبور</string>
+    <string name="settings_passphrase_min_length">حداقل %1$d نویسه</string>
+    <string name="settings_passphrases_do_not_match">عبارت‌های عبور یکسان نیستند</string>
+    <string name="settings_protects_cached_previews_device">پیش‌نمایش‌های ذخیره‌شده را با کلیدی مخصوص این دستگاه محافظت می‌کند. نیازی به عبارت عبور نیست. گالری کندتر می‌شود.</string>
+    <string name="settings_looking_for_key_backup">در حال جستجوی پشتیبان کلید این درایو…</string>
+    <string name="settings_key_backup_check_failed">بررسی پشتیبان کلید ممکن نشد. برای تلاش دوباره بزنید.</string>
+    <string name="settings_key_on_device">کلید این درایو از قبل روی این دستگاه است</string>
+    <string name="settings_repeat_passphrase">تکرار عبارت عبور</string>
+    <string name="settings_require_fingerprint_screen_lock">درخواست اثر انگشت یا قفل صفحه</string>
+    <string name="settings_required_before_encrypt">پیش از رمزگذاری بارگذاری‌ها لازم است</string>
+    <string name="settings_required_encryption_key_wrapped">برای رمزگذاری لازم است. کلید شما با این عبارت عبور محافظت و در کانال Telegram شما ذخیره می‌شود تا بتوانید فایل‌ها را در دستگاه جدید بازیابی کنید. Telegram هرگز عبارت عبور را نمی‌بیند.</string>
+    <string name="settings_restore_encryption_key">بازیابی کلید رمزگذاری</string>
+    <string name="settings_save_backup">ذخیره پشتیبان</string>
+    <string name="settings_set">تنظیم</string>
+    <string name="settings_set_passphrase">تنظیم عبارت عبور بازیابی</string>
+    <string name="settings_stored_unencrypted_never_put">بدون رمزگذاری ذخیره می‌شود. هرگز عبارت عبور را اینجا ننویسید.</string>
+    <string name="settings_turn_off_app_lock">خاموش کردن قفل برنامه</string>
+    <string name="settings_unlock_files_encrypted_earlier">باز کردن فایل‌هایی که با عبارت عبور قبلی رمزگذاری شده‌اند، در این دستگاه یا دستگاه دیگر</string>
+    <string name="settings_uploads_stay_unencrypted_set">تا وقتی عبارت عبور تنظیم نکنید، بارگذاری‌ها رمزگذاری نمی‌شوند. فایل‌هایی که از قبل در این دستگاه رمزگذاری شده‌اند همچنان پوشش داده می‌شوند.</string>
+    <string name="settings_nothing_to_remove">چیزی برای حذف نیست</string>
+
+    <!-- Settings: appearance -->
+    <string name="settings_archived_shortcut">میانبر بایگانی‌شده</string>
+    <string name="settings_compact_layout">چیدمان فشرده</string>
+    <string name="settings_tighter_list_rows_without">ردیف‌های فشرده‌تر بدون خط اندازه و تاریخ</string>
+    <string name="settings_liquid_glass">شیشه مایع</string>
+    <string name="settings_liquid_glass_summary">جلوه شیشه‌ای روی نوار پیمایش و نوار ابزارها.</string>
+    <string name="settings_liquid_glass_battery_saver">خاموش در حالت صرفه‌جویی باتری</string>
+    <string name="settings_liquid_glass_battery_saver_summary">وقتی صرفه‌جویی باتری روشن است از نوارهای ساده استفاده می‌کند.</string>
+    <string name="settings_gallery_grid_columns">ستون‌های شبکه گالری</string>
+    <string name="settings_gallery_grid_view">نمای شبکه‌ای در گالری</string>
+    <string name="settings_grid_columns">ستون‌های شبکه فایل‌ها</string>
+    <string name="settings_grid_view">نمای شبکه‌ای در فایل‌ها</string>
+    <string name="settings_hidden_shortcut">میانبر پنهان</string>
+    <string name="settings_recent_files">فایل‌های اخیر</string>
+    <string name="settings_recent_files_subtitle">فایل‌هایی را که اخیراً اضافه شده‌اند در صفحه خانه نشان می‌دهد</string>
+    <string name="settings_shows_archived_collection_home">مجموعه بایگانی‌شده را در صفحه خانه نشان می‌دهد</string>
+    <string name="settings_shows_hidden_collection_home">مجموعه پنهان را در صفحه خانه نشان می‌دهد</string>
+    <string name="settings_theme">پوسته</string>
+    <string name="settings_language">زبان</string>
+    <string name="settings_app_icon">نماد برنامه</string>
+    <string name="settings_theme_color">رنگ پوسته</string>
+    <string name="settings_color_style">سبک رنگ</string>
+    <string name="settings_color_style_system">از رنگ‌های سیستم پیروی می‌کند</string>
+    <string name="settings_pure_black">مشکی خالص</string>
+    <string name="settings_pure_black_summary">در حالت تیره از پس‌زمینه مشکی استفاده شود.</string>
+    <string name="settings_app_icon_note_android">برخی لانچرها با تغییر نماد، میانبر صفحه اصلی را حذف می‌کنند.</string>
+    <string name="settings_app_icon_note_desktop">نماد پنجره و نوار وظیفه را هنگام اجرای TeleDrive تغییر می‌دهد.</string>
+    <string name="theme_dark">تیره</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_system">پیروی از سیستم</string>
+
+    <!-- Settings: playback -->
+    <string name="settings_background_playback">پخش در پس‌زمینه</string>
+    <string name="settings_resume_playback">ادامه پخش</string>
+    <string name="settings_resume_playback_summary">ادامه ویدیو و صدا از جایی که متوقف کردید</string>
+    <string name="settings_play_videos_load_instead">پخش ویدیوها حین بارگیری، بدون صبر برای بارگیری کامل</string>
+    <string name="settings_stream_downloading">پخش آنلاین پیش از بارگیری</string>
+
+    <!-- Settings: notifications -->
+    <string name="settings_backup_results">نتایج پشتیبان‌گیری</string>
+    <string name="settings_failures">خطاها</string>
+
+    <!-- Settings: advanced -->
+    <string name="settings_debug_logging">گزارش اشکال‌زدایی</string>
+    <string name="settings_share_debug_log">اشتراک‌گذاری گزارش</string>
+    <string name="settings_share_debug_log_subtitle">ارسال گزارش اشکال‌زدایی برای پیوست به گزارش باگ</string>
+    <string name="settings_debug_log_empty">هنوز چیزی ثبت نشده. مشکل را دوباره ایجاد کنید و سپس گزارش را به اشتراک بگذارید.</string>
+    <string name="settings_link_previews">پیش‌نمایش پیوندها</string>
+    <string name="settings_link_previews_subtitle">Telegram عنوان و تصویر پیوندهای ذخیره‌شده را دریافت می‌کند</string>
+    <string name="settings_parallel_transfers">انتقال‌های هم‌زمان</string>
+    <string name="settings_proxy">پروکسی</string>
+    <string name="settings_proxy_subtitle">دسترسی به Telegram در جایی که مسدود است</string>
+    <string name="settings_retry_attempts">تعداد تلاش دوباره</string>
+    <string name="settings_transfers_wi_fi_only">انتقال فقط با Wi-Fi</string>
+    <string name="settings_transfers_wi_fi_only_summary">برای بارگذاری‌ها و بارگیری‌هایی که خودتان شروع می‌کنید اعمال می‌شود</string>
+
+    <!-- Exclusions -->
+    <string name="exclusions_change_file">تغییر فایل</string>
+    <string name="exclusions_change_folder">تغییر پوشه</string>
+    <string name="exclusions_choose_file">انتخاب فایل</string>
+    <string name="exclusions_choose_folder">انتخاب پوشه</string>
+    <string name="exclusions_dot_names">نام‌هایی که با نقطه شروع می‌شوند</string>
+    <string name="exclusions_size_in_bytes">اندازه به بایت</string>
+    <string name="exclusions_type_extension">پسوند</string>
+    <string name="exclusions_type_file">فایل</string>
+    <string name="exclusions_type_folder">پوشه</string>
+    <string name="exclusions_type_hidden">فایل‌های پنهان</string>
+    <string name="exclusions_type_max_size">حداکثر اندازه</string>
+    <string name="exclusions_type_mime">نوع</string>
+    <string name="exclusions_type_pattern">الگو</string>
+    <string name="settings_add_exclusion">افزودن استثنا</string>
+    <string name="settings_choose_folder_device">هر پوشه‌ای در این دستگاه را انتخاب کنید</string>
+    <string name="settings_drive_own_key">این درایو کلید مخصوص خودش را دارد</string>
+    <string name="settings_excluded_files_folders_skipped">پشتیبان‌گیری خودکار از فایل‌ها و پوشه‌های مستثنا صرف‌نظر می‌کند.</string>
+    <string name="settings_exclusion_remove_message">"%1$s" دوباره در پشتیبان‌گیری گنجانده می‌شود.</string>
+    <string name="settings_exclusions">استثناها</string>
+    <string name="settings_files_folders_skipped_backup">فایل‌ها و پوشه‌هایی که پشتیبان‌گیری از آن‌ها صرف‌نظر می‌کند</string>
+    <string name="settings_item_lives_app_cloud">این مورد در یک برنامه یا سرویس ابری است و مسیری در دستگاه ندارد. به‌جای آن یک قانون الگو اضافه کنید.</string>
+    <string name="settings_no_exclusions">استثنایی نیست</string>
+    <string name="settings_remove">حذف</string>
+    <string name="settings_remove_exclusion">استثنا حذف شود؟</string>
+    <string name="settings_skips_every_file_folder">از هر فایل و پوشه‌ای که نامش با نقطه شروع می‌شود صرف‌نظر می‌کند، مثل .thumbnails یا فایل‌های .trashed.</string>
+
+    <!-- Proxy -->
+    <string name="proxy_add">افزودن پروکسی</string>
+    <string name="proxy_add_one_first">پیش از روشن کردن این گزینه یک پروکسی ذخیره کنید</string>
+    <string name="proxy_delete_action">حذف</string>
+    <string name="proxy_delete_message">%1$s از فهرست حذف می‌شود.</string>
+    <string name="proxy_delete_title">این پروکسی حذف شود؟</string>
+    <string name="proxy_edit">ویرایش</string>
+    <string name="proxy_endpoint">%1$s · %2$s:%3$d</string>
+    <string name="proxy_host">سرور</string>
+    <string name="proxy_import">وارد کردن</string>
+    <string name="proxy_link">پیوند پروکسی</string>
+    <string name="proxy_link_imported">%1$s ذخیره شد</string>
+    <string name="proxy_link_not_recognised">این پیوند، پیوند پروکسی نیست</string>
+    <string name="proxy_name_optional">نام (اختیاری)</string>
+    <string name="proxy_none_saved">پروکسی ذخیره‌شده‌ای نیست</string>
+    <string name="proxy_none_saved_summary">یکی اضافه کنید، یا پیوندی را که کسی با شما به اشتراک گذاشته بچسبانید</string>
+    <string name="proxy_password_optional">رمز عبور (اختیاری)</string>
+    <string name="proxy_paste_link">چسباندن پیوند</string>
+    <string name="proxy_paste_link_summary">پروکسی‌ها معمولاً به‌صورت پیوند tg:// یا t.me به اشتراک گذاشته می‌شوند. یکی را اینجا بچسبانید تا جزئیات خودکار پر شود.</string>
+    <string name="proxy_port">پورت</string>
+    <string name="proxy_reachable">Telegram پاسخ داد</string>
+    <string name="proxy_route_needs_one">برای روشن کردن این گزینه یک سرور در پایین ذخیره کنید</string>
+    <string name="proxy_route_off_summary">اتصال به Telegram مستقیم است</string>
+    <string name="proxy_route_on_summary">اتصال به Telegram از طریق سرور انتخاب‌شده است</string>
+    <string name="proxy_route_through">اتصال از طریق پروکسی</string>
+    <string name="proxy_saved">سرورهای ذخیره‌شده</string>
+    <string name="proxy_secret">کلید مخفی</string>
+    <string name="proxy_test">آزمایش</string>
+    <string name="proxy_server_reachable">سرور در دسترس است، برای آزمایش کامل وارد شوید</string>
+    <string name="proxy_testing">در حال آزمایش</string>
+    <string name="proxy_title">پروکسی</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_mtproto">MTProto</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="proxy_unreachable">از طریق این سرور پاسخی نیامد</string>
+    <string name="proxy_username_optional">نام کاربری (اختیاری)</string>
+
+    <!-- Backup folders -->
+    <string name="backup">پشتیبان‌گیری</string>
+    <string name="backup_folder_camera">دوربین (DCIM)</string>
+    <string name="backup_folder_documents">اسناد</string>
+    <string name="backup_folder_downloads">بارگیری‌ها</string>
+    <string name="backup_folder_movies">فیلم‌ها</string>
+    <string name="backup_folder_pictures">تصاویر</string>
+    <string name="backup_folder_remove_message">دیگر از %1$s پشتیبان گرفته نمی‌شود. فایل‌هایی که بارگذاری شده‌اند در Telegram می‌مانند.</string>
+    <string name="backup_folder_subtitle">%1$s · %2$s</string>
+    <string name="backup_folder_when_changed">وقتی فایلی تغییر کند</string>
+    <string name="backup_folder_keep_versions">نگه داشتن همه نسخه‌ها</string>
+    <string name="backup_folder_keep_versions_summary">فایل‌های تغییرکرده به‌صورت نسخه‌های جدید بارگذاری می‌شوند</string>
+    <string name="backup_folder_replace">جایگزینی نسخه قدیمی</string>
+    <string name="backup_folder_replace_summary">نسخه قبلی به سطل زباله منتقل می‌شود</string>
+    <string name="settings_remove_backup_folder_action">حذف پوشه</string>
+    <string name="backup_interval_with_sweep">%1$s · بررسی تکمیلی</string>
+    <string name="backup_paused">پشتیبان‌گیری متوقف شده است</string>
+
+    <!-- Permissions -->
+    <string name="permission_all_files_rationale">برای پشتیبان‌گیری از اسناد، بارگیری‌ها و پوشه‌های کارت SD لازم است</string>
+    <string name="permission_all_files_title">دسترسی به همه فایل‌ها</string>
+    <string name="permission_battery_rationale">بارگذاری و همگام‌سازی را پس از بستن TeleDrive ادامه می‌دهد</string>
+    <string name="permission_battery_title">مصرف باتری بدون محدودیت</string>
+    <string name="permission_missing_message">TeleDrive بدون مجوز نمی‌تواند %1$s شما را بخواند.</string>
+    <string name="permission_not_allowed">مجاز نیست · %1$s</string>
+    <string name="permission_notifications_rationale">پیشرفت انتقال و پشتیبان‌گیری را نشان می‌دهد</string>
+    <string name="permission_notifications_title">اعلان‌ها</string>
+    <string name="permission_photos_rationale">برای پشتیبان‌گیری از عکس‌ها لازم است</string>
+    <string name="permission_photos_title">عکس‌ها</string>
+    <string name="permission_separator"> و </string>
+    <string name="permission_videos_rationale">برای پشتیبان‌گیری از ویدیوها لازم است</string>
+    <string name="permission_videos_title">ویدیوها</string>
+    <string name="permissions_allowed">مجاز</string>
+    <string name="permissions_not_allowed">مجاز نیست</string>
+    <string name="permissions_not_allowed_optional">مجاز نیست، اختیاری</string>
+
+    <!-- Folder Picker -->
+    <string name="picker_folder_create_failed">ساختن پوشه ناموفق بود</string>
+    <string name="picker_folder_unreadable">خواندن محتویات پوشه ممکن نیست</string>
+    <string name="picker_folder_unreadable_hint">در تنظیمات دسترسی به همه فایل‌ها را بدهید یا از انتخابگر SAF سیستم در پایین استفاده کنید.</string>
+    <string name="picker_internal_storage">حافظه داخلی</string>
+    <string name="picker_select_this_folder">انتخاب این پوشه</string>
+    <string name="picker_title_select_folder">انتخاب پوشه</string>
+    <string name="picker_use_saf">استفاده از انتخابگر SAF سیستم</string>
+
+    <!-- About -->
+    <string name="about_auto_check">بررسی خودکار</string>
+    <string name="about_auto_check_summary">روزی یک بار نسخه جدید را بررسی می‌کند</string>
+    <string name="about_check_updates">بررسی به‌روزرسانی</string>
+    <string name="about_check_updates_summary">این نسخه را با آخرین انتشار مقایسه می‌کند</string>
+    <string name="about_checking">در حال بررسی…</string>
+    <string name="about_donate">برایم یک قهوه بخرید</string>
+    <string name="about_donate_summary">از کار پشت این برنامه حمایت کنید</string>
+    <string name="about_no_update">آخرین نسخه را دارید</string>
+    <string name="about_section_project">پروژه</string>
+    <string name="about_section_updates">به‌روزرسانی‌ها</string>
+    <string name="about_source_code">کد منبع</string>
+    <string name="about_source_code_summary">مرور پروژه در GitHub</string>
+    <string name="about_tagline">درایو ابری خودتان، ذخیره‌شده در یک کانال خصوصی Telegram.</string>
+    <string name="about_telegram">کانال Telegram</string>
+    <string name="about_telegram_summary">اطلاعیه‌های انتشار و گفتگو</string>
+    <string name="about_update_download">بارگیری</string>
+    <string name="about_update_from">نصب‌شده %1$s، موجود %2$s</string>
+    <string name="about_update_later">بعداً</string>
+    <string name="about_update_ready">نسخه %1$s آماده بارگیری است</string>
+    <string name="about_update_title">به‌روزرسانی به %1$s</string>
+    <string name="about_version">نسخه %1$s</string>
+
+    <!-- Snackbar messages -->
+    <string name="message_backing_up_new_folder">در حال پشتیبان‌گیری از پوشه جدید</string>
+    <string name="message_cache_cleared">حافظه پنهان پاک شد</string>
+    <string name="message_created_drive">%1$s ساخته شد</string>
+    <string name="message_download_queued">بارگیری در صف قرار گرفت</string>
+    <string name="message_key_backup_saved">پشتیبان کلید در Telegram ذخیره شد</string>
+    <string name="message_key_restored">کلید رمزگذاری بازیابی شد، در حال فهرست‌سازی دوباره</string>
+    <string name="message_moved_count">%1$d مورد منتقل شد</string>
+    <string name="message_moved_to_trash">به سطل زباله منتقل شد</string>
+    <string name="message_folder_deleted">این پوشه حذف شد</string>
+    <string name="message_folder_merged">این پوشه با پوشه دیگری هم‌نام ادغام شد</string>
+    <string name="message_file_deleted">این فایل حذف شد</string>
+    <string name="message_moved_to_trash_count">%1$d مورد به سطل زباله منتقل شد</string>
+    <string name="message_nothing_to_download">چیزی برای بارگیری نیست</string>
+    <string name="message_rebuild_done">بازسازی شد: %1$d اضافه، %2$d به‌روز، %3$d حذف</string>
+    <string name="message_renamed">تغییر نام داده شد</string>
+    <string name="message_thumbnails_cleared">تصاویر کوچک پاک شدند</string>
+    <string name="message_trash_emptied">سطل زباله خالی شد</string>
+    <string name="message_upload_queued">بارگذاری در صف قرار گرفت</string>
+    <string name="message_wrong_passphrase">عبارت عبور نادرست است</string>
+
+    <!-- Error messages -->
+    <string name="error_authentication_failed">احراز هویت ناموفق بود</string>
+    <string name="error_backup_running">یک پشتیبان‌گیری از قبل در حال اجراست</string>
+    <string name="error_channel_limit">حساب Telegram شما به سقف تعداد کانال‌ها و گروه‌ها رسیده است. چند مورد را در Telegram ترک یا حذف کنید و دوباره امتحان کنید.</string>
+    <string name="error_encryption_failed">رمزگذاری ناموفق بود</string>
+    <string name="error_file_too_large">حجم فایل %1$s است. حداکثر %2$s است</string>
+    <string name="error_folder_exists">پوشه‌ای با این نام از قبل وجود دارد</string>
+    <string name="error_folder_into_itself">پوشه را نمی‌توان به داخل خودش منتقل کرد</string>
+    <string name="error_incorrect_code">کد نادرست است</string>
+    <string name="error_incorrect_password">رمز عبور نادرست است</string>
+    <string name="error_insufficient_storage">فضای کافی نیست. %1$s لازم است، %2$s آزاد است</string>
+    <string name="error_invalid_api">API ID یا API hash نامعتبر است</string>
+    <string name="error_invalid_phone">شماره تلفن نامعتبر است</string>
+    <string name="error_key_unreadable">این دستگاه نمی‌تواند کلید رمزگذاری خود را بخواند. ابتدا پشتیبان کلید را با عبارت عبور آن بازیابی کنید.</string>
+    <string name="error_last_drive">این تنها درایو شماست. پیش از حذف آن، درایو دیگری بسازید.</string>
+    <string name="error_no_internet">اتصال اینترنت برقرار نیست</string>
+    <string name="error_no_local_copy">فایل نسخه محلی ندارد</string>
+    <string name="error_no_remote_copy">فایل نسخه راه دور ندارد</string>
+    <string name="error_not_found">پیدا نشد</string>
+    <string name="error_not_supported">پشتیبانی نمی‌شود</string>
+    <string name="error_backup_folders_unreadable">خواندن پوشه‌های پشتیبان‌گیری انتخاب‌شده ممکن نیست. در تنظیمات دسترسی به همه فایل‌ها را بدهید.</string>
+    <string name="error_permission_denied">مجوز رد شد</string>
+    <string name="error_rate_limited">محدودیت درخواست Telegram. %1$d ثانیه دیگر دوباره امتحان کنید</string>
+    <string name="error_sign_in_required">برای ادامه وارد Telegram شوید</string>
+    <string name="error_telegram">خطای Telegram: %1$s</string>
+    <string name="error_timed_out">زمان عملیات به پایان رسید</string>
+    <string name="error_transfer_incomplete">انتقال کامل نشد</string>
+    <string name="error_unknown">مشکلی پیش آمد</string>
+    <string name="error_image_unreadable">خواندن این تصویر ممکن نشد</string>
+
+    <!-- Settings choice labels -->
+    <string-array name="backup_interval_labels">
+        <item>هر ساعت</item>
+        <item>هر ۲ ساعت</item>
+        <item>هر ۴ ساعت</item>
+        <item>هر ۶ ساعت</item>
+        <item>هر ۱۲ ساعت</item>
+        <item>روزانه</item>
+        <item>هر ۲ روز</item>
+    </string-array>
+    <string-array name="backup_size_limit_labels">
+        <item>بدون محدودیت</item>
+        <item>۱۰۰ مگابایت</item>
+        <item>۵۰۰ مگابایت</item>
+        <item>۱ گیگابایت</item>
+        <item>۲ گیگابایت</item>
+        <item>۴ گیگابایت</item>
+    </string-array>
+    <string-array name="lock_timeout_labels">
+        <item>فوراً</item>
+        <item>پس از ۱ دقیقه</item>
+        <item>پس از ۵ دقیقه</item>
+        <item>پس از ۱۰ دقیقه</item>
+        <item>پس از ۱۵ دقیقه</item>
+        <item>پس از ۳۰ دقیقه</item>
+    </string-array>
+    <string-array name="trash_clear_labels">
+        <item>هرگز</item>
+        <item>پس از یک روز</item>
+        <item>پس از یک هفته</item>
+        <item>پس از یک ماه</item>
+        <item>پس از ۳ ماه</item>
+        <item>پس از یک سال</item>
+    </string-array>
+    <string-array name="theme_labels">
+        <item>روشن</item>
+        <item>تیره</item>
+        <item>پیروی از سیستم</item>
+    </string-array>
+    <string-array name="language_labels">
+        <item>پیش‌فرض سیستم</item>
+        <item>English</item>
+        <item>Русский</item>
+        <item>Português (Brasil)</item>
+        <item>简体中文</item>
+        <item>Español</item>
+        <item>Bahasa Indonesia</item>
+        <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Українська</item>
+        <item>Polski</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Tiếng Việt</item>
+        <item>हिन्दी</item>
+        <item>العربية</item>
+        <item>فارسی</item>
+    </string-array>
+    <string-array name="launcher_icon_labels">
+        <item>کلاسیک</item>
+        <item>روشن</item>
+        <item>نیمه‌شب</item>
+        <item>شیشه مات</item>
+        <item>گِل</item>
+        <item>نئون</item>
+        <item>نقشه</item>
+        <item>کاغذی</item>
+        <item>پیکسل</item>
+        <item>غروب</item>
+        <item>شفق</item>
+        <item>طلایی</item>
+        <item>Monet</item>
+    </string-array>
+    <string-array name="theme_color_labels">
+        <item>سیستم</item>
+        <item>آبی</item>
+        <item>سبزآبی</item>
+        <item>سبز</item>
+        <item>زرد</item>
+        <item>نارنجی</item>
+        <item>قرمز</item>
+        <item>صورتی</item>
+        <item>بنفش</item>
+        <item>نیلی</item>
+        <item>قهوه‌ای</item>
+    </string-array>
+    <string-array name="theme_style_labels">
+        <item>تونال</item>
+        <item>پرجنب‌وجوش</item>
+        <item>بیانگر</item>
+        <item>خنثی</item>
+        <item>تک‌رنگ</item>
+        <item>وفادار</item>
+        <item>محتوا</item>
+        <item>رنگین‌کمان</item>
+        <item>سالاد میوه</item>
+    </string-array>
+</resources>

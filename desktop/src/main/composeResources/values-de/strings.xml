@@ -1,0 +1,86 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_already_running">TeleDrive läuft bereits.</string>
+
+    <!-- Navigation -->
+    <string name="nav_files">Dateien</string>
+    <string name="nav_gallery">Galerie</string>
+    <string name="nav_transfers">Übertragungen</string>
+    <string name="nav_trash">Papierkorb</string>
+    <string name="nav_channels">Laufwerke</string>
+    <string name="nav_proxy">Proxy</string>
+
+    <!-- Sign in -->
+    <string name="auth_credentials_prompt">Geben Sie Ihre Telegram-API-Zugangsdaten von my.telegram.org ein</string>
+    <string name="auth_api_id">API-ID</string>
+    <string name="auth_api_hash">API-Hash</string>
+    <string name="auth_continue">Weiter</string>
+    <string name="auth_connecting">Verbindung zu Telegram wird hergestellt</string>
+    <string name="auth_phone_number">Telefonnummer</string>
+    <string name="auth_send_code">Code senden</string>
+    <string name="auth_code_sent_to">Geben Sie den an %1$s gesendeten Code ein</string>
+    <string name="auth_code">Code</string>
+    <string name="auth_verify">Bestätigen</string>
+    <string name="auth_email_address">E-Mail-Adresse</string>
+    <string name="auth_password">Passwort</string>
+    <string name="auth_password_prompt">Passwort der zweistufigen Bestätigung</string>
+    <string name="auth_password_hint">Passwort der zweistufigen Bestätigung (Hinweis: %1$s)</string>
+    <string name="auth_sign_in">Anmelden</string>
+    <string name="auth_confirm_other_device">Auf einem anderen Gerät bestätigen</string>
+    <string name="auth_registration_required">Für diese Nummer gibt es kein Telegram-Konto. Registrieren Sie sich zuerst auf einem Telefon.</string>
+    <string name="auth_signed_in_as">Angemeldet als %1$s</string>
+    <string name="auth_signing_out">Wird abgemeldet</string>
+    <string name="auth_session_closed">Sitzung beendet. Starten Sie die App neu.</string>
+    <string name="auth_failed">Anmeldung fehlgeschlagen: %1$s</string>
+    <string name="auth_your_account">Ihr Konto</string>
+    <string name="auth_sign_out">Abmelden</string>
+
+    <!-- Drive -->
+    <string name="drive_loading">Ihre Laufwerke werden geladen</string>
+    <string name="drive_pick_title">Laufwerk auswählen</string>
+    <string name="drive_pick_subtitle">Dateien werden in einem privaten Telegram-Kanal gespeichert</string>
+    <string name="drive_create">Neues Laufwerk erstellen</string>
+    <string name="drive_open">Öffnen</string>
+    <string name="drive_file_count">%1$d Dateien</string>
+    <string name="drive_syncing">Wird mit Telegram synchronisiert</string>
+    <string name="drive_empty">Noch keine Dateien auf diesem Laufwerk</string>
+    <string name="drive_sync">Synchronisieren</string>
+    <string name="drive_upload">Hochladen</string>
+    <string name="drive_download">Herunterladen</string>
+    <string name="drive_downloaded">Heruntergeladen</string>
+    <string name="drive_queued">In der Warteschlange</string>
+    <string name="drive_upload_chooser_title">Datei zum Hochladen auswählen</string>
+
+    <!-- Preview -->
+    <string name="preview_open_externally">Mit der System-App öffnen</string>
+    <string name="preview_stream">Im System-Player abspielen</string>
+    <string name="preview_open_failed">Die Datei konnte nicht mit einer System-App geöffnet werden</string>
+
+    <!-- Transfer errors -->
+    <string name="transfer_error_key_missing">Verschlüsselungsschlüssel fehlt. Stellen Sie ihn in den Einstellungen wieder her.</string>
+    <string name="transfer_error_no_file_reference">Übertragung hat keine Dateireferenz</string>
+    <string name="transfer_error_file_record_missing">Dateieintrag fehlt</string>
+    <string name="transfer_error_no_local_copy">Keine lokale Kopie zum Hochladen</string>
+    <string name="transfer_error_local_file_gone">Lokale Datei ist nicht mehr vorhanden</string>
+    <string name="transfer_error_upload_ended">Upload unerwartet beendet</string>
+    <string name="transfer_error_upload_stalled">Upload reagiert nicht mehr</string>
+    <string name="transfer_error_upload_damaged">Der Upload stimmte nicht mit der Originaldatei überein. Wiederholen Sie ihn, um die Datei erneut hochzuladen.</string>
+    <string name="transfer_error_download_ended">Download unerwartet beendet</string>
+    <string name="transfer_error_download_stalled">Download reagiert nicht mehr</string>
+    <string name="transfer_error_downloaded_missing">Heruntergeladene Datei fehlt</string>
+    <string name="transfer_error_no_remote_copy">Datei hat keine entfernte Kopie</string>
+    <string name="transfer_error_decryption_failed">Entschlüsselung fehlgeschlagen</string>
+    <string name="transfer_error_save_failed">Download konnte nicht gespeichert werden</string>
+    <string name="transfer_error_verify_failed">Die heruntergeladene Datei stimmt nicht mit dem Original überein. Laden Sie sie erneut herunter.</string>
+    <string name="transfer_error_unexpected">Die Übertragung wurde wegen eines unerwarteten Fehlers gestoppt. Versuchen Sie es erneut.</string>
+    <string name="transfer_error_destination_full">Nicht genug freier Speicher am Download-Speicherort. Benötigt: %1$s.</string>
+    <string name="transfer_error_cache_full">Nicht genug freier Speicher für die temporären Dateien von TeleDrive. Benötigt: %1$s.</string>
+    <string name="tray_open">TeleDrive öffnen</string>
+    <string name="tray_back_up_now">Jetzt sichern</string>
+    <string name="tray_quit">Beenden</string>
+    <string name="tray_running_title">TeleDrive läuft weiter</string>
+    <string name="tray_running_message">Sicherungen und Übertragungen laufen im Hintergrund weiter. Öffnen oder beenden Sie die App über das Symbol im Infobereich.</string>
+    <string name="tray_update_message">%1$s %2$s kann heruntergeladen werden</string>
+    <string name="tray_update_title">Update verfügbar</string>
+</resources>

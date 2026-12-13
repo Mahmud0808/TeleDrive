@@ -1,0 +1,1104 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_backed_up">Yedeklendi</string>
+    <string name="app_drive_recreated">Sürücünüz Telegram'da silinmiş, bu yüzden yeni ve boş bir sürücü oluşturuldu</string>
+    <string name="app_no_results">Sonuç yok</string>
+    <string name="app_not_backed_up">Yedeklenmedi</string>
+    <string name="app_nothing_matches_search">Aramanızla eşleşen bir şey yok.</string>
+    <string name="app_search_drive">Sürücüde ara</string>
+    <string name="app_search_files">Dosyalarda ara</string>
+    <string name="app_search_name_filter_type">Ada göre arayın ya da türe ve yedekleme durumuna göre filtreleyin.</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d dosya</item>
+        <item quantity="other">%1$d dosya</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%1$d klasör</item>
+        <item quantity="other">%1$d klasör</item>
+    </plurals>
+    <plurals name="backup_age_minutes">
+        <item quantity="one">%1$d dakika önce</item>
+        <item quantity="other">%1$d dakika önce</item>
+    </plurals>
+    <plurals name="backup_age_hours">
+        <item quantity="one">%1$d saat önce</item>
+        <item quantity="other">%1$d saat önce</item>
+    </plurals>
+    <plurals name="backup_age_days">
+        <item quantity="one">%1$d gün önce</item>
+        <item quantity="other">%1$d gün önce</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d öğe</item>
+        <item quantity="other">%1$d öğe</item>
+    </plurals>
+    <plurals name="rebuild_indexed_files">
+        <item quantity="one">%1$d dosya dizine eklendi</item>
+        <item quantity="other">%1$d dosya dizine eklendi</item>
+    </plurals>
+    <plurals name="rebuild_locked_files">
+        <item quantity="one">%1$d şifreli dosya atlandı. Dizine eklemek için anahtar yedeğinizi geri yükleyin.</item>
+        <item quantity="other">%1$d şifreli dosya atlandı. Dizine eklemek için anahtar yedeğinizi geri yükleyin.</item>
+    </plurals>
+    <plurals name="home_encrypted_message">
+        <item quantity="one">Bu sürücüde %1$d dosya şifreli. Görmek için şifreleme anahtarınızı geri yükleyin.</item>
+        <item quantity="other">Bu sürücüde %1$d dosya şifreli. Görmek için şifreleme anahtarınızı geri yükleyin.</item>
+    </plurals>
+    <plurals name="channels_encrypted_files">
+        <item quantity="one">%1$d şifreli dosya</item>
+        <item quantity="other">%1$d şifreli dosya</item>
+    </plurals>
+    <string name="home_encrypted_title">Şifreli dosyalar bulundu</string>
+    <string name="home_encrypted_open_settings">Ayarları aç</string>
+    <string name="home_encrypted_later">Sonra</string>
+    <plurals name="home_saving_changes_left">
+        <item quantity="one">%1$d dosya kaldı</item>
+        <item quantity="other">%1$d dosya kaldı</item>
+    </plurals>
+    <plurals name="home_back_up_pending">
+        <item quantity="one">%1$d dosyayı yedekle</item>
+        <item quantity="other">%1$d dosyayı yedekle</item>
+    </plurals>
+    <plurals name="home_queued_files">
+        <item quantity="one">%1$d dosya sırada</item>
+        <item quantity="other">%1$d dosya sırada</item>
+    </plurals>
+    <plurals name="transfers_more_queued">
+        <item quantity="one">%1$d tane daha gösterilmiyor</item>
+        <item quantity="other">%1$d tane daha gösterilmiyor</item>
+    </plurals>
+
+    <!-- Bottom navigation -->
+    <string name="nav_files">Dosyalar</string>
+    <string name="nav_gallery">Galeri</string>
+    <string name="nav_home">Ana sayfa</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_loading">Yükleniyor</string>
+    <string name="common_actions">Diğer işlemler</string>
+    <string name="common_add">Ekle</string>
+    <string name="common_add_favorites">Favorilere ekle</string>
+    <string name="common_back">Geri</string>
+    <string name="common_backup_failed">Yedekleme başarısız</string>
+    <string name="common_backup_not_backed_up">Yedeklenmedi</string>
+    <string name="common_backup_queued">Sırada</string>
+    <string name="common_backup_uploading">Yükleniyor</string>
+    <string name="common_cancel">İptal</string>
+    <string name="common_category_apps">Uygulamalar</string>
+    <string name="common_category_archives">Arşivler</string>
+    <string name="common_category_audio">Ses</string>
+    <string name="common_category_books">Kitaplar</string>
+    <string name="common_category_documents">Belgeler</string>
+    <string name="common_category_other">Diğer</string>
+    <string name="common_category_photos">Fotoğraflar</string>
+    <string name="common_category_videos">Videolar</string>
+    <string name="common_clear">Temizle</string>
+    <string name="common_clear_selection">Seçimi temizle</string>
+    <string name="common_collapse">Daralt</string>
+    <string name="common_confirm_trash_count_title">%1$d öğe çöp kutusuna taşınsın mı?</string>
+    <string name="common_content_description_favorite">Favori</string>
+    <string name="common_make_available_offline">Çevrimdışı kullanılabilir yap</string>
+    <string name="common_organize">Düzenle</string>
+    <string name="common_storage_actions">Depolama</string>
+    <string name="common_remove_from_offline">Çevrimdışı kullanımdan kaldır</string>
+    <string name="common_content_description_available_offline">Çevrimdışı kullanılabilir</string>
+    <string name="common_content_description_selected">Seçildi</string>
+    <string name="common_create">Oluştur</string>
+    <string name="common_delete_forever">Kalıcı olarak sil</string>
+    <string name="common_deselect_all">Tüm seçimi kaldır</string>
+    <string name="common_dismiss">Kapat</string>
+    <string name="common_download">İndir</string>
+    <string name="common_drive_root">Ana klasör</string>
+    <string name="common_empty">Boş</string>
+    <string name="common_expand">Genişlet</string>
+    <string name="common_file_size_and_date">%1$s · %2$s</string>
+    <string name="common_folder_name">Klasör adı</string>
+    <string name="common_free_space">Yer aç</string>
+    <string name="common_grant_permissions">İzin ver</string>
+    <string name="common_move_trash">Çöp kutusuna taşı</string>
+    <string name="common_name">Ad</string>
+    <string name="common_no_subfolders">Burada alt klasör yok</string>
+    <string name="common_one_level">Üst klasör</string>
+    <string name="common_pause">Duraklat</string>
+    <string name="common_refresh">Yenile</string>
+    <string name="common_rename">Yeniden adlandır</string>
+    <string name="common_rename_file">Dosyayı yeniden adlandır</string>
+    <string name="common_restore">Geri yükle</string>
+    <string name="common_restore_trash_emptied">Çöp kutusu boşaltılana kadar onları geri yükleyebilirsiniz.</string>
+    <string name="common_resume">Devam et</string>
+    <string name="common_retry">Yeniden dene</string>
+    <string name="common_save">Kaydet</string>
+    <string name="common_select_all">Tümünü seç</string>
+    <string name="common_open">Aç</string>
+    <string name="common_select">Seç</string>
+    <string name="common_selection_count">%1$d seçildi</string>
+    <string name="common_share">Paylaş</string>
+    <string name="common_storage_channels">Depolama kanalları</string>
+    <string name="common_try_again">Tekrar dene</string>
+    <string name="common_upload">Yükle</string>
+
+    <!-- Dates -->
+    <string name="date_days_ago">%1$d gün önce</string>
+    <string name="date_today">Bugün</string>
+    <string name="date_yesterday">Dün</string>
+
+    <!-- App lock -->
+    <string name="lock_no_screen_lock">Bu cihazda ekran kilidi yok. Kilit açılıyor.</string>
+    <string name="lock_prompt_title">TeleDrive kilidini aç</string>
+    <string name="lock_screen_title">TeleDrive kilitli</string>
+    <string name="lock_too_many_attempts">Çok fazla deneme. Daha sonra tekrar deneyin.</string>
+    <string name="lock_unlock">Kilidi aç</string>
+    <string name="session_broken_action">Tekrar giriş yap</string>
+    <string name="session_broken_message">Bu cihaz kayıtlı Telegram oturumunu artık okuyamıyor. Bu genellikle bir yedeği başka bir cihaza geri yükledikten veya ekran kilidini değiştirdikten sonra olur. Dosyalarınız kanalda güvende. Onlara ulaşmak için tekrar giriş yapın.</string>
+    <string name="session_broken_title">Oturum okunamıyor</string>
+    <string name="session_revoked_message">Telegram bu oturumu sonlandırdı, örneğin başka bir Telegram uygulamasındaki Cihazlar bölümünden. Dosyalarınız kanalda güvende. Onlara ulaşmak için tekrar giriş yapın.</string>
+    <string name="session_revoked_title">Telegram oturumu kapatıldı</string>
+
+    <!-- Onboarding flow -->
+    <string name="onboarding_action_continue">Devam</string>
+    <string name="onboarding_continue">Devam</string>
+    <string name="onboarding_continue_without">Yine de devam et</string>
+    <string name="onboarding_files_live_own_private">Dosyalarınız size ait özel bir Telegram kanalında durur. Hesabınız, depolamanız, kontrolünüz.</string>
+    <string name="onboarding_get_started">Başlayın</string>
+    <string name="onboarding_got">Anladım</string>
+    <string name="onboarding_opening">Açılıyor</string>
+    <string name="onboarding_sign">Giriş yap</string>
+    <string name="onboarding_step">onboarding-step</string>
+    <string name="onboarding_step_counter">Adım %1$d / %2$d</string>
+    <string name="onboarding_verify">Doğrula</string>
+
+    <!-- Onboarding: API credentials -->
+    <string name="onboarding_api_access">API erişimi</string>
+    <string name="onboarding_api_hash">API hash</string>
+    <string name="onboarding_api_hash_short">API hash çok kısa görünüyor</string>
+    <string name="onboarding_api_id">API ID</string>
+    <string name="onboarding_api_id_number">API ID bir sayı olmalı</string>
+    <string name="onboarding_choose_api_dev_tools">&quot;API development tools&quot; seçeneğini seçin ve bir uygulama oluşturun. Herhangi bir ad olur.</string>
+    <string name="onboarding_copy_api_keys">api_id ve api_hash değerlerini TeleDrive'a kopyalayın.</string>
+    <string name="onboarding_get_api_keys">API anahtarlarınızı alın</string>
+    <string name="onboarding_my_telegram_org">my.telegram.org</string>
+    <string name="onboarding_one_time_setup_keys">Tek seferlik kurulum. Anahtarlarınız şifreli olarak bu cihazda kalır.</string>
+    <string name="onboarding_open_dev_page">Telegram'ın geliştirici sayfasını açın ve giriş yapın</string>
+    <string name="onboarding_set_up_proxy">Proxy ayarla</string>
+    <string name="onboarding_telegram_blocked">Telegram bu ağda engelli mi?</string>
+    <string name="onboarding_where_i_get_these">Bunları nereden alırım?</string>
+
+    <!-- Onboarding: phone and code -->
+    <string name="onboarding_choose_country">Ülke seçin</string>
+    <string name="onboarding_code">Kod</string>
+    <string name="onboarding_code_sent">Bir doğrulama kodu gönderildi.</string>
+    <string name="onboarding_code_via_call">%1$s numarasına kodu okuyan bir arama gelecek.</string>
+    <string name="onboarding_code_via_email">%1$s adresine bir kod gönderildi.</string>
+    <string name="onboarding_code_via_flash_call">Telegram %1$s numarasını arayıp kapatacak. Kod, sizi arayan numaradır.</string>
+    <string name="onboarding_code_via_fragment">Kodunuz %1$s için Fragment'ta bekliyor. Okumak için fragment.com'u açın.</string>
+    <string name="onboarding_code_via_missed_call">Telegram %1$s numarasını arayıp kapatacak. Kod, arayan numaranın son rakamlarıdır.</string>
+    <string name="onboarding_code_via_sms">%1$s numarasına SMS ile bir kod gönderildi.</string>
+    <string name="onboarding_code_via_sms_phrase">Telegram %1$s numarasına SMS ile bir ifade gönderdi. İfadeyi girin.</string>
+    <string name="onboarding_code_via_sms_word">Telegram %1$s numarasına SMS ile bir kelime gönderdi. Kelimeyi girin.</string>
+    <string name="onboarding_code_via_telegram">Telegram diğer cihazlarınıza bir kod gönderdi.</string>
+    <string name="onboarding_country">Ülke</string>
+    <string name="onboarding_email_code_title">E-posta kodunu girin</string>
+    <string name="onboarding_email_continue">Kod gönder</string>
+    <string name="onboarding_email_description">Bu hesap bir e-posta adresiyle giriş yapıyor. Kodunuzu almak için adresi girin.</string>
+    <string name="onboarding_email_label">E-posta adresi</string>
+    <string name="onboarding_email_title">Giriş e-postası</string>
+    <string name="onboarding_enter_code">Kodu girin</string>
+    <string name="onboarding_enter_password">Telegram şifrenizi girin.</string>
+    <string name="onboarding_enter_phone">Telefon numaranızı girin</string>
+    <string name="onboarding_include_country_code_like">Ülke kodunu ekleyin, örneğin +1 veya +49</string>
+    <string name="onboarding_no_account">Bu numaranın Telegram hesabı yok. Önce resmi Telegram uygulamasında bir hesap oluşturun.</string>
+    <string name="onboarding_no_country_match">Bu aramayla eşleşen ülke yok.</string>
+    <string name="onboarding_number">Numaranız</string>
+    <string name="onboarding_password">Şifre</string>
+    <string name="onboarding_phone_number">Telefon numarası</string>
+    <string name="onboarding_phone_number_telegram_account">Telegram hesabınızın telefon numarası, ülke koduyla birlikte.</string>
+    <string name="onboarding_resend_code">Kodu tekrar gönder</string>
+    <string name="onboarding_search_country">Ülke ara</string>
+    <string name="onboarding_send_code">Kod gönder</string>
+    <string name="onboarding_two_step_verification">İki adımlı doğrulama</string>
+
+    <!-- Onboarding: QR sign-in -->
+    <string name="onboarding_qr_code_description">Giriş QR kodu</string>
+    <string name="onboarding_qr_confirm_instead">Bunun yerine bu telefonda onayla</string>
+    <string name="onboarding_qr_description">Telegram'ı zaten giriş yapmış olduğunuz bir cihazda açın, ardından bu kodu tarayın.</string>
+    <string name="onboarding_qr_open_failed">Telegram bu cihazda açılamadı.</string>
+    <string name="onboarding_qr_open_telegram">Telegram'da onayla</string>
+    <string name="onboarding_qr_same_device_description">Telegram bu cihazda yüklü. Girişi onaylayın, işlem tamam.</string>
+    <string name="onboarding_qr_scan_instead">Bunun yerine başka bir cihazdan tara</string>
+    <string name="onboarding_qr_sign_in">QR koduyla giriş yap</string>
+    <string name="onboarding_qr_step_1">Diğer cihazınızda Telegram'ı açın</string>
+    <string name="onboarding_qr_step_2">Ayarlar'a, ardından Cihazlar'a gidin</string>
+    <string name="onboarding_qr_step_3">Masaüstü Cihaz Bağla'ya dokunun ve bu kodu tarayın</string>
+    <string name="onboarding_qr_title">Giriş için tarayın</string>
+    <string name="onboarding_qr_use_phone">Bunun yerine telefon numarası kullan</string>
+    <string name="onboarding_qr_waiting">Tarama bekleniyor</string>
+
+    <!-- Onboarding: permissions -->
+    <string name="onboarding_allow_all_files">Tüm dosyalara erişime izin ver</string>
+    <string name="onboarding_allow_media">Medya erişimine izin ver</string>
+    <string name="onboarding_files_access_covers_documents">Tüm dosyalara erişim belgeleri, indirilenleri ve SD kart klasörlerini kapsar. Bu izin olmadan bu klasörler yedeklenemez.</string>
+    <string name="onboarding_storage_access">Depolama erişimi</string>
+    <string name="onboarding_teledrive_needs_media_files">TeleDrive, medyanızı ve dosyalarınızı yedeklemek için onlara, aktarım ilerlemesini göstermek için de bildirimlere erişmeli.</string>
+
+    <!-- Onboarding: drive setup -->
+    <string name="onboarding_channel_files_in_channel">Bu kanalda %1$d dosya</string>
+    <string name="onboarding_choose_drive">Bir sürücü seçin</string>
+    <string name="onboarding_drive_created_desc">Hesabınızda özel bir kanal oluşturuldu. Yedeklediğiniz her şey oraya gider ve yalnızca siz okuyabilirsiniz.</string>
+    <string name="onboarding_drive_ready">Sürücünüz hazır</string>
+    <string name="onboarding_looking_for_drives">Sürücüleriniz aranıyor</string>
+    <string name="onboarding_no_drive_yet">Sürücü oluşturulamadı</string>
+    <string name="onboarding_pick_drive_desc">Hesabınızda zaten TeleDrive kanalları var. Bu cihazda açılacak olanı seçin; Ayarlar'dan değiştirebilir veya yenilerini ekleyebilirsiniz.</string>
+    <string name="onboarding_single_drive_desc">Dosyalar hesabınızdaki bu özel kanala yedeklenir. Daha sonra Ayarlar'dan başka sürücüler ekleyebilirsiniz.</string>
+
+    <!-- Onboarding: backup setup -->
+    <string name="onboarding_choose_what_back_change">Neyin yedekleneceğini seçin. Bunu istediğiniz zaman Ayarlar'dan değiştirebilirsiniz.</string>
+    <string name="onboarding_section_behavior">Davranış</string>
+    <string name="onboarding_section_folders">Klasörler</string>
+    <string name="onboarding_toggle_auto_backup">Otomatik yedekleme</string>
+    <string name="onboarding_toggle_camera">Kamera (DCIM)</string>
+    <string name="onboarding_toggle_movies">Filmler</string>
+    <string name="onboarding_toggle_pictures">Resimler</string>
+    <string name="onboarding_toggle_wifi_only">Yalnızca Wi-Fi</string>
+
+    <!-- Home -->
+    <string name="home_active_transfers">%1$d etkin aktarım</string>
+    <string name="home_backing_up">Yedekleniyor…</string>
+    <string name="home_backup_waiting_charger">Şarj cihazı bekleniyor</string>
+    <string name="home_backup_waiting_wifi">Wi-Fi bekleniyor</string>
+    <string name="home_backing_up_new_files">Yeni dosyalar yedekleniyor</string>
+    <string name="home_backup_all_in_telegram">Tüm dosyalar Telegram'da</string>
+    <string name="home_backup_at">Son yedekleme %1$s</string>
+    <string name="home_backup_auto_off">Otomatik yedekleme kapalı</string>
+    <string name="home_backup_just_now">Son yedekleme az önce</string>
+    <string name="home_backup_never">Henüz yedekleme yok</string>
+    <string name="home_backup_nothing_to_back_up">Yedeklenecek bir şey yok</string>
+    <string name="home_backup_paused">Yedekleme duraklatıldı</string>
+    <string name="home_cancel_backup_action">Yedeklemeyi iptal et</string>
+    <string name="home_cancel_backup_title">Yedekleme iptal edilsin mi?</string>
+    <string name="home_choose_folders">Klasörleri seç</string>
+    <string name="home_deleted_files_kept_removal">Kalıcı olarak silinene kadar tutulan dosyalar</string>
+    <string name="home_failed_count">%1$d başarısız</string>
+    <string name="home_lock_app">Uygulamayı kilitle</string>
+    <string name="home_not_backed_up_count">%1$d yedeklenmedi</string>
+    <string name="home_nothing_new_to_back_up">Yedeklenecek yeni bir şey yok</string>
+    <string name="home_open_drives">Sürücü değiştir</string>
+    <string name="home_queued_uploads_discarded_files">Sıradaki yüklemeler iptal edilir. Zaten yüklenmiş dosyalar Telegram'da kalır ve yedeklemeyi daha sonra yeniden başlatabilirsiniz.</string>
+    <string name="home_saving_changes">Değişiklikler Telegram'a kaydediliyor</string>
+    <string name="home_saving_folder_changes">Klasör değişiklikleri bekliyor</string>
+    <string name="home_scan_now">Şimdi tara</string>
+    <string name="home_scanning">Taranıyor…</string>
+    <string name="home_sync_now">Şimdi senkronize et</string>
+    <string name="home_section_favorites">Favoriler</string>
+    <string name="home_section_recent">Son eklenenler</string>
+    <string name="home_section_storage">Depolama</string>
+    <string name="home_session_progress">%1$d / %2$d dosya</string>
+    <string name="home_status_connected">Bağlandı</string>
+    <string name="home_status_connecting">Bağlanıyor…</string>
+    <string name="home_status_offline">Çevrimdışı</string>
+    <string name="home_status_rebuilding">Dizin yeniden oluşturuluyor…</string>
+    <string name="home_status_syncing">Senkronize ediliyor…</string>
+    <string name="home_switched_drive">%1$s sürücüsüne geçildi</string>
+    <string name="home_transfer_history">Aktarım geçmişi</string>
+    <string name="home_transfer_history_subtitle">Yüklemeler ve indirmeler</string>
+    <string name="home_waiting_count">%1$d bekliyor</string>
+
+    <!-- Search -->
+    <string name="search_section_files">Dosyalar</string>
+    <string name="search_open_folder">Bulunduğu klasörü aç</string>
+    <string name="search_section_folders">Klasörler</string>
+
+    <!-- Files -->
+    <string name="files">Dosyalar</string>
+    <string name="files_add_files">Dosya yükle</string>
+    <string name="files_add_folder">Klasör yükle</string>
+    <string name="files_archive">Arşivle</string>
+    <string name="files_back_import_appear">Yedeklediğiniz veya içe aktardığınız dosyalar burada görünür.</string>
+    <string name="files_copy">Kopyala…</string>
+    <string name="files_change_icon">Simgeyi değiştir</string>
+    <string name="files_default_icon">Varsayılan</string>
+    <string name="files_copy_here">Buraya kopyala</string>
+    <string name="files_copy_to">Şuraya kopyala</string>
+    <string name="files_delete_local">Cihazdan sil</string>
+    <string name="files_delete_local_copies">Cihazdaki kopyalar silinsin mi?</string>
+    <string name="files_drop_folders_unsupported">Klasörler yüklenemez</string>
+    <string name="files_drop_to_upload">Yüklemek için dosyaları bırakın</string>
+    <string name="files_hide">Gizle</string>
+    <string name="files_import_copied">Telegram'da zaten olan %1$d öğe kopyalandı</string>
+    <string name="files_import_duplicates">%1$d öğe zaten sürücünüzde</string>
+    <string name="files_import_failed">Seçilen dosyalar içe aktarılamadı</string>
+    <string name="files_folder_exists_title">“%1$s” zaten var</string>
+    <string name="files_folders_exist_title">Bu klasörler zaten var</string>
+    <string name="files_folder_exists_message">Birleştir, yeni dosyaları mevcut klasöre ekler. İkisini de tut, “%1$s” adlı ayrı bir klasör yükler.</string>
+    <string name="files_folders_exist_message">Birleştir, yeni dosyaları mevcut klasörlere ekler. İkisini de tut, her ada bir numara eklenmiş ayrı klasörler yükler.</string>
+    <string name="files_folder_merge">Birleştir</string>
+    <string name="files_folder_keep_both">İkisini de tut</string>
+    <string name="files_files_exist_title">Bu dosyalar zaten var</string>
+    <string name="files_file_exists_message">Değiştir, mevcut dosyayı çöp kutusuna taşır. İkisini de tut, yeni dosyayı adına bir numara ekleyerek yükler.</string>
+    <string name="files_files_exist_message">Değiştir, mevcut dosyaları çöp kutusuna taşır. İkisini de tut, yeni dosyaları her ada bir numara ekleyerek yükler.</string>
+    <string name="files_file_replace">Değiştir</string>
+    <string name="files_file_keep_both">İkisini de tut</string>
+    <string name="files_file_skip">Atla</string>
+    <string name="files_import_preparing">Dosyalar yüklemeye hazırlanıyor…</string>
+    <string name="files_import_restored">Çöp kutusundan %1$d öğe geri yüklendi</string>
+    <string name="files_import_uploading">%1$d öğe yükleniyor</string>
+    <string name="files_import_uploading_copied">%1$d öğe yükleniyor, Telegram'da zaten olan %2$d öğe kopyalandı</string>
+    <string name="files_import_uploading_duplicates">%1$d öğe yükleniyor, %2$d öğe zaten sürücünüzde</string>
+    <string name="files_import_uploading_failed">%1$d öğe yükleniyor, %2$d başarısız</string>
+    <string name="files_import_uploading_restored">%1$d öğe yükleniyor, %2$d geri yüklendi</string>
+    <string name="files_move">Taşı</string>
+    <string name="files_move_here">Buraya taşı</string>
+    <string name="files_move_to">Şuraya taşı</string>
+    <string name="files_new_folder">Yeni klasör</string>
+    <string name="files_nothing_here_yet">Burada henüz bir şey yok</string>
+    <string name="files_only_files_verified_telegram">Yalnızca Telegram yedeği doğrulanmış dosyalar bu cihazdan kaldırılır.</string>
+    <string name="files_rename_file">Dosyayı yeniden adlandır</string>
+    <string name="files_rename_folder">Klasörü yeniden adlandır</string>
+    <string name="files_root_name">Dosyalar</string>
+    <string name="files_search">Ara</string>
+    <string name="files_share_destination_confirm">Buraya kaydet</string>
+    <string name="files_share_destination_title">Paylaşılan dosyaları şuraya kaydet</string>
+    <string name="files_share_needs_local">Paylaşmadan önce bu dosyaları indirin</string>
+    <string name="files_show_in_file_manager">Dosya yöneticisinde göster</string>
+    <string name="files_sort">Sırala</string>
+    <string name="files_sort_ascending">Artan</string>
+    <string name="files_sort_backup_status">Yedekleme durumu</string>
+    <string name="files_sort_date_added">Eklenme tarihi</string>
+    <string name="files_sort_date_modified">Değiştirilme tarihi</string>
+    <string name="files_sort_date_taken">Çekilme tarihi</string>
+    <string name="files_sort_descending">Azalan</string>
+    <string name="files_sort_name">Ad</string>
+    <string name="files_sort_size">Boyut</string>
+    <string name="files_sort_type">Tür</string>
+    <string name="files_unhide">Göster</string>
+    <string name="files_copied_all">%1$d öğe kopyalandı</string>
+    <string name="files_copied_partial">%1$d / %2$d öğe kopyalandı</string>
+    <string name="files_cut_count">%1$d öğe kesildi. Oraya taşımak için bir klasör açıp Ctrl+V'ye basın</string>
+    <string name="files_moving_to_trash">%1$d öğe çöp kutusuna taşınıyor…</string>
+    <string name="files_queued_for_download">%1$d öğe indirme için sırada</string>
+    <string name="files_queued_for_upload">%1$d öğe yükleme için sırada</string>
+    <string name="files_queued_partial">%1$d sırada, %2$d başarısız</string>
+    <string name="files_removed_local_copies">%1$d yerel kopya kaldırıldı</string>
+    <string name="files_kept_offline_copies">Çevrimdışı kullanılabilir %1$d dosya tutuldu</string>
+    <string name="files_sync_result">%1$d yeni, %2$d güncellendi</string>
+    <string name="upload_damaged_title">Yükleme bozuk</string>
+    <string name="upload_damaged_message_one">“%1$s” düzgün yüklenmedi, bu yüzden bozuk kopya kaldırıldı. Bu cihazdaki dosya tutuldu. Aktarımlar'dan yeniden deneyin.</string>
+    <string name="upload_damaged_message_many">Bu dosyalar düzgün yüklenmedi, bu yüzden bozuk kopyalar kaldırıldı. Bu cihazdaki dosyalar tutuldu. Aktarımlar'dan yeniden deneyin.</string>
+
+    <!-- File and folder info -->
+    <string name="info_added">Eklenme</string>
+    <string name="info_backup">Yedek</string>
+    <string name="info_backup_done">Telegram'a yedeklendi</string>
+    <string name="info_backup_failed">Başarısız</string>
+    <string name="info_backup_none">Yedeklenmedi</string>
+    <string name="info_backup_queued">Sırada</string>
+    <string name="info_backup_uploading">Yükleniyor</string>
+    <string name="info_contents">İçerik</string>
+    <string name="info_created">Oluşturulma</string>
+    <string name="info_details">Ayrıntılar</string>
+    <string name="info_duration">Süre</string>
+    <string name="info_encrypted">Şifreli</string>
+    <string name="info_extension">Uzantı</string>
+    <string name="info_favorite">Favori</string>
+    <string name="info_local_copy">Yerel kopya</string>
+    <string name="info_modified">Değiştirilme</string>
+    <string name="info_no">Hayır</string>
+    <string name="info_path">Yol</string>
+    <string name="info_folder">Klasör</string>
+    <string name="info_resolution">Çözünürlük</string>
+    <string name="info_sha256">SHA-256</string>
+    <string name="info_size">Boyut</string>
+    <string name="info_type">Tür</string>
+    <string name="info_yes">Evet</string>
+
+    <!-- Notes -->
+    <string name="note_body_hint">Metin, bağlantı ya da ikisi</string>
+    <string name="note_bold">Kalın</string>
+    <string name="note_bullet">Madde listesi</string>
+    <string name="note_code">Kod</string>
+    <string name="note_edit">Notu düzenle</string>
+    <string name="note_edit_action">Metni düzenle</string>
+    <string name="note_heading">Başlık</string>
+    <string name="note_italic">İtalik</string>
+    <string name="note_link">Bağlantı</string>
+    <string name="note_link_text">metin</string>
+    <string name="note_link_url">https://</string>
+    <string name="note_new">Yeni not</string>
+    <string name="note_not_editable">Burada yalnızca metin dosyaları düzenlenebilir</string>
+    <string name="note_quote">Alıntı</string>
+    <string name="note_save">Kaydet</string>
+    <string name="note_saved">Not kaydedildi</string>
+    <string name="note_strikethrough">Üstü çizili</string>
+    <string name="note_title_hint">Başlık (isteğe bağlı)</string>
+
+    <!-- Gallery -->
+    <string name="album_not_in_folder">Klasörde değil</string>
+    <string name="gallery_albums_appear_organise_media">Medyayı klasörlere düzenledikçe albümler görünür.</string>
+    <string name="gallery_no_albums">Albüm yok</string>
+    <string name="gallery_no_media">Medya yok</string>
+    <string name="gallery_photos_videos_appear_here">Fotoğraf ve videolar, içe aktarma veya yedeklemeden sonra burada görünür.</string>
+    <string name="gallery_tab_albums">Albümler</string>
+    <string name="gallery_tab_all">Tümü</string>
+    <string name="gallery_tab_photos">Fotoğraflar</string>
+    <string name="gallery_tab_videos">Videolar</string>
+    <string name="gallery_title">Galeri</string>
+
+    <!-- Preview -->
+    <string name="preview_add_favorites">Favorilere ekle</string>
+    <string name="preview_added_favorites">Favorilere eklendi</string>
+    <string name="preview_archive">Arşivle</string>
+    <string name="preview_archive_failed">Arşiv açılamadı</string>
+    <string name="preview_archive_format_title">%1$s arşivi</string>
+    <string name="preview_archive_packed_summary">%2$s içinden %1$s paketlendi</string>
+    <string name="preview_archive_packed_summary_saved">%2$s içinden %1$s paketlendi, %3$d% daha küçük</string>
+    <string name="preview_archived">Arşivlendi</string>
+    <string name="preview_back_10_seconds">10 saniye geri</string>
+    <string name="preview_chevron">Ok simgesi</string>
+    <string name="preview_confirm_trash_file_message">"%1$s" çöp kutusuna taşınacak. Daha sonra geri yükleyebilirsiniz.</string>
+    <string name="preview_download_view">Görüntülemek için indir</string>
+    <string name="preview_extraction_supported_yet_download">Ayıklama henüz desteklenmiyor. Açmak için arşivi indirin.</string>
+    <string name="preview_fetch_failed">Dosya alınamadı</string>
+    <string name="preview_file_info">Dosya ayrıntıları</string>
+    <string name="preview_forward_10_seconds">10 saniye ileri</string>
+    <string name="preview_hidden">Gizlendi</string>
+    <string name="preview_image_undecodable">Bu görsel biçimi burada gösterilemiyor. İndirip başka bir uygulamada açın.</string>
+    <string name="preview_local_copy_removed">Yerel kopya kaldırıldı</string>
+    <string name="preview_move_to_trash">Çöp kutusuna taşınsın mı?</string>
+    <string name="preview_next">Sonraki dosya</string>
+    <string name="preview_no_copy_available">Yerel veya uzak kopya yok</string>
+    <string name="preview_no_preview">Önizleme yok</string>
+    <string name="preview_no_preview_for_type">Bu dosya türü için önizleme yok</string>
+    <string name="preview_nothing_to_remove">Kaldırılacak bir şey yok</string>
+    <string name="preview_only_zip">Yalnızca ZIP arşivlerine göz atılabilir.</string>
+    <string name="preview_open_link">Bağlantıyı aç</string>
+    <string name="preview_page_number">Sayfa %1$d</string>
+    <string name="preview_pdf_open_failed">PDF açılamadı</string>
+    <string name="preview_playback_speed">Oynatma hızı</string>
+    <string name="preview_preparing">%1$s hazırlanıyor</string>
+    <string name="preview_previous">Önceki dosya</string>
+    <string name="preview_progress_bytes">%1$s / %2$s</string>
+    <string name="preview_read_failed">Dosya okunamadı</string>
+    <string name="preview_document_failed">Bu belge okunamadı</string>
+    <string name="preview_document_empty">Bu belgede gösterilecek bir şey yok</string>
+    <string name="preview_document_truncated">Bu belgenin yalnızca ilk kısmı gösteriliyor</string>
+    <string name="preview_slide">Slayt %1$d</string>
+    <string name="preview_remove_favorites">Favorilerden kaldır</string>
+    <string name="preview_removed_favorites">Favorilerden kaldırıldı</string>
+    <string name="preview_requires_download">Bu dosya %1$s boyutunda ve bu cihaza indirilmedi.</string>
+    <string name="preview_share_chooser_title">Paylaş</string>
+    <string name="preview_share_copy">Kopyasını paylaş</string>
+    <string name="preview_copy_image">Görseli kopyala</string>
+    <string name="preview_image_copied">Görsel kopyalandı</string>
+    <string name="preview_copy_image_failed">Görsel kopyalanamadı</string>
+    <string name="preview_truncated_download_view">\nÖnizleme kısaltıldı. Dosyanın tamamını görmek için indirin.</string>
+    <string name="preview_unarchive">Arşivden çıkar</string>
+    <string name="preview_unarchived">Arşivden çıkarıldı</string>
+    <string name="preview_unhidden">Artık gizli değil</string>
+    <string name="preview_play_in_another_app">Başka bir uygulamada oynat</string>
+    <string name="preview_no_player_app">Bu cihazda bunu oynatabilecek uygulama yok</string>
+    <string name="preview_stream_failed">Akış başlatılamadı</string>
+
+    <!-- Player -->
+    <string name="player_audio_track">Ses parçası</string>
+    <string name="player_subtitles">Altyazılar</string>
+    <string name="player_subtitles_off">Kapalı</string>
+    <string name="player_track">Parça</string>
+    <string name="player_lock_controls">Kontrolleri kilitle</string>
+    <string name="player_unlock_controls">Kontrollerin kilidini aç</string>
+    <string name="player_brightness">Parlaklık</string>
+    <string name="player_toggle_controls">Kontrolleri göster veya gizle</string>
+    <string name="player_volume">Ses düzeyi</string>
+    <string name="player_track_unsupported">Bu cihazda desteklenmiyor</string>
+    <string name="player_codec_unsupported">Bu cihaz bu videonun kodunu çözemiyor. İndirip başka bir uygulamada oynatın.</string>
+    <string name="player_exit_full_screen">Tam ekrandan çık</string>
+    <string name="player_fewer_controls">Daha az kontrol</string>
+    <string name="player_full_screen">Tam ekran</string>
+    <string name="player_hide_subtitles">Altyazıları gizle</string>
+    <string name="player_more_controls">Daha fazla kontrol</string>
+    <string name="player_mute">Sesi kapat</string>
+    <string name="player_picture_in_picture">Pencere içinde pencere</string>
+    <string name="player_pause">Duraklat</string>
+    <string name="player_play">Oynat</string>
+    <string name="player_playback_failed">Oynatma başarısız</string>
+    <string name="player_repeat_off">Tekrar kapalı</string>
+    <string name="player_repeat_one">Tek parçayı tekrarla</string>
+    <string name="player_replay">Yeniden oynat</string>
+    <string name="player_scaling">Ölçekleme</string>
+    <string name="player_skip_back">10 saniye geri</string>
+    <string name="player_skip_forward">10 saniye ileri</string>
+    <string name="player_show_subtitles">Altyazıları göster</string>
+    <string name="player_unmute">Sesi aç</string>
+
+    <!-- Collections -->
+    <string name="collection_archived_empty">Arşivlenen dosyalar göz önünden kalkar ama yedekleri korunur.</string>
+    <string name="collection_archived_subtitle">Ana görünümde gizli</string>
+    <string name="collection_archived_title">Arşivlenenler</string>
+    <string name="collection_empty_title">%1$s içinde bir şey yok</string>
+    <string name="collection_favorites_empty">Bir dosyayı burada tutmak için yıldızlayın.</string>
+    <string name="collection_favorites_subtitle">Yıldızladığınız dosyalar</string>
+    <string name="collection_favorites_title">Favoriler</string>
+    <string name="collection_hidden_empty">Gizli dosyalar göz atmaya ve galeriye dahil edilmez.</string>
+    <string name="collection_hidden_subtitle">Yalnızca burada görünür</string>
+    <string name="collection_hidden_title">Gizli</string>
+    <string name="collection_offline_title">Çevrimdışı dosyalar</string>
+    <string name="collection_offline_subtitle">İnternetsiz açın</string>
+    <string name="collection_offline_empty">Bir dosyayı veya klasörü internetsiz açmak için çevrimdışı kullanılabilir yapın.</string>
+    <string name="collection_offline_on_device">Bu cihazda %1$s</string>
+    <string name="collection_offline_downloading">İndiriliyor</string>
+    <string name="collection_offline_not_downloaded">Henüz indirilmedi</string>
+    <string name="collection_offline_download_missing">Eksik dosyaları indir</string>
+    <string name="collection_remove_from">%1$s içinden kaldır</string>
+
+    <!-- Trash -->
+    <string name="trash">Çöp kutusu</string>
+    <string name="trash_auto_clear_after_days">Öğeler %1$d gün sonra kalıcı olarak silinir.</string>
+    <string name="trash_delete_permanently">Kalıcı olarak silinsin mi?</string>
+    <string name="trash_delete_selected_message">Seçilen klasörlerin içindeki her şey dahil %1$d öğe bu cihazdan ve Telegram'dan kalıcı olarak silinecek.</string>
+    <string name="trash_empty">Çöp kutusu boş</string>
+    <string name="trash_empty_trash_action">Çöp kutusunu boşalt</string>
+    <string name="trash_empty_trash_title">Çöp kutusu boşaltılsın mı?</string>
+    <string name="trash_items_permanently_deleted_device">Tüm öğeler bu cihazdan ve Telegram'dan kalıcı olarak silinecek. Bu işlem geri alınamaz.</string>
+    <string name="trash_kept_until_removed">Silinen öğeler siz kaldırana kadar burada kalır.</string>
+    <string name="trash_restores_with_folder">Klasörle birlikte geri yüklenir</string>
+    <string name="trash_trashed_at">Silinme: %1$s</string>
+    <string name="trash_delete_partial">%1$d / %2$d öğe silinemedi</string>
+    <string name="trash_deleted_permanently">%1$d öğe kalıcı olarak silindi</string>
+    <string name="trash_emptying">Çöp kutusu boşaltılıyor…</string>
+    <string name="trash_restored">%1$d öğe geri yüklendi</string>
+    <string name="trash_restored_partial">%1$d geri yüklendi, %2$d başarısız</string>
+    <plurals name="trash_deleting_items"><item quantity="one">%1$d öğe siliniyor…</item><item quantity="other">%1$d öğe siliniyor…</item></plurals>
+    <plurals name="trash_restoring_items"><item quantity="one">%1$d öğe geri yükleniyor…</item><item quantity="other">%1$d öğe geri yükleniyor…</item></plurals>
+
+    <!-- Transfers -->
+    <string name="transfer_stage_joining">Parçalar birleştiriliyor</string>
+    <string name="transfer_stage_sealing">Parça şifreleniyor</string>
+    <string name="transfer_stage_verifying">Dosya kontrol ediliyor</string>
+    <string name="transfer_eta_seconds">%1$d sn</string>
+    <string name="transfer_eta_minutes">%1$d dk %2$d sn</string>
+    <string name="transfer_eta_hours">%1$d sa %2$d dk</string>
+    <string name="transfer_type_backup">Yedekleme</string>
+    <string name="transfer_type_download">İndirme</string>
+    <string name="transfer_type_restore">Geri yükleme</string>
+    <string name="transfer_type_upload">Yükleme</string>
+    <string name="transfers">Aktarımlar</string>
+    <string name="transfers_cancel">Tümünü iptal et</string>
+    <string name="transfers_cancel_transfers">Tüm aktarımlar iptal edilsin mi?</string>
+    <string name="transfers_clear_finished">Bitenleri temizle</string>
+    <string name="transfers_clear_finished_transfers">Biten aktarımlar temizlensin mi?</string>
+    <string name="transfers_completed_canceled_entries_removed">Tamamlanan ve iptal edilen kayıtlar bu listeden kaldırılır. Dosyalarınız etkilenmez.</string>
+    <string name="transfers_failed">Başarısız</string>
+    <string name="transfers_failed_downloads">Başarısız indirmeler</string>
+    <string name="transfers_failed_transfers">Başarısız aktarımlar</string>
+    <string name="transfers_failed_uploads">Başarısız yüklemeler</string>
+    <string name="transfers_no_transfers">Aktarım yok</string>
+    <string name="transfers_pause">Tümünü duraklat</string>
+    <string name="transfers_queued_running_paused_failed">Sıradaki, devam eden, duraklatılan ve başarısız aktarımlar iptal edilir. Zaten yüklenmiş dosyalar Telegram'da kalır.</string>
+    <string name="transfers_resume">Tümünü sürdür</string>
+    <string name="transfers_section_active">Etkin</string>
+    <string name="transfers_section_finished">Biten</string>
+    <string name="transfers_section_paused">Duraklatıldı</string>
+    <string name="transfers_uploads_downloads_appear_here">Yüklemeler ve indirmeler burada görünür.</string>
+
+    <!-- Drives and channels -->
+    <string name="channels_channel_container">channel-container</string>
+    <string name="channels_create_one_teledrive_store">Bir tane oluşturun, TeleDrive dosyalarınızı o özel kanalda saklasın.</string>
+    <string name="channels_creates_private_channel_account">Hesabınızda özel bir kanal oluşturur. Ad, sürücülerinizi ayırt etmenize yardımcı olur.</string>
+    <string name="channels_creating_drive">Sürücü oluşturuluyor</string>
+    <string name="channels_delete_confirm_hint">Onaylamak için %1$s yazın</string>
+    <string name="channels_delete_message">Kanal ve içindeki %1$d dosyanın tümü (%2$s) Telegram'dan kalıcı olarak silinir. Bu işlem geri alınamaz.</string>
+    <string name="channels_delete_telegram">Telegram'dan sil</string>
+    <string name="channels_delete_title">%1$s silinsin mi?</string>
+    <string name="channels_deleting">Kanal siliniyor</string>
+    <string name="channels_drive_actions">Sürücü işlemleri</string>
+    <string name="channels_drive_name">Sürücü adı</string>
+    <string name="channels_look_drives">Sürücüleri ara</string>
+    <string name="channels_looking_for_drives">Sürücüler aranıyor</string>
+    <string name="channels_new_drive">Yeni sürücü</string>
+    <string name="channels_no_drives_yet">Henüz sürücü yok</string>
+    <string name="channels_open_drive">Sürücüyü aç</string>
+    <string name="channels_opening_drive">Sürücü açılıyor</string>
+    <string name="channels_removed_missing">Kanalı artık olmayan %1$d sürücü kaldırıldı</string>
+    <string name="channels_rename_drive">Sürücüyü yeniden adlandır</string>
+    <string name="channels_renames_channel_telegram_well">Kanalı Telegram'da da yeniden adlandırır.</string>
+    <string name="channels_renaming">Yeniden adlandırılıyor</string>
+    <string name="channels_change_picture">Resmi değiştir</string>
+    <string name="channels_pause_backup">Yedeklemeyi duraklat</string>
+    <string name="channels_resume_backup">Yedeklemeyi sürdür</string>
+    <string name="channels_backup_paused">Yedekleme duraklatıldı</string>
+    <string name="channels_choose_from_device">Cihazdan seç</string>
+    <string name="channels_remove_picture">Resmi kaldır</string>
+    <string name="channels_updating_picture">Resim güncelleniyor…</string>
+
+    <!-- Settings home -->
+    <string name="settings">Ayarlar</string>
+    <string name="settings_section_about_subtitle">Sürüm, bağlantılar ve güncellemeler</string>
+    <string name="settings_section_about_title">Hakkında</string>
+    <string name="settings_section_account_subtitle">Telegram oturumu, senkronizasyon, çıkış</string>
+    <string name="settings_section_account_title">Hesap</string>
+    <string name="settings_section_advanced_subtitle">Aktarımlar, yeniden denemeler, proxy, günlük kaydı</string>
+    <string name="settings_section_advanced_title">Gelişmiş</string>
+    <string name="settings_section_appearance_subtitle">Tema, ızgara, düzen</string>
+    <string name="settings_section_appearance_title">Görünüm</string>
+    <string name="settings_section_backup_subtitle">Klasörler, zamanlama, ağ</string>
+    <string name="settings_section_backup_title">Yedekleme</string>
+    <string name="settings_section_notifications_subtitle">İlerleme ve hata uyarıları</string>
+    <string name="settings_section_notifications_title">Bildirimler</string>
+    <string name="settings_section_permissions_subtitle">Medya erişimi, bildirimler</string>
+    <string name="settings_section_permissions_title">İzinler</string>
+    <string name="settings_section_playback_subtitle">Akış, arka planda ses</string>
+    <string name="settings_section_playback_title">Oynatma</string>
+    <string name="settings_section_security_subtitle">Uygulama kilidi, şifreleme</string>
+    <string name="settings_section_security_title">Güvenlik</string>
+    <string name="settings_section_storage_subtitle">Önbellek, çöp kutusunu otomatik temizleme</string>
+    <string name="settings_section_storage_title">Depolama</string>
+
+    <!-- Settings: account -->
+    <string name="settings_files_stay_telegram_channel">Dosyalarınız Telegram kanalında kalır. Bu cihaz dizinini, küçük resimlerini ve önbelleklerini siler; tekrar giriş yaptığınızda bunları yeniden oluşturur.</string>
+    <string name="settings_log">Çıkış yap</string>
+    <string name="settings_log_telegram">Telegram'dan çıkış yapılsın mı?</string>
+    <string name="settings_reading_channel">Depolama kanalınız okunuyor</string>
+    <string name="settings_rebuild_index_telegram">Dizini Telegram'dan yeniden oluştur</string>
+    <string name="settings_removes_session_stored_api">Oturumu ve kayıtlı API kimlik bilgilerini kaldırır</string>
+    <string name="settings_restores_file_list">Dosya listesini depolama kanalınızdan geri yükler</string>
+    <string name="settings_shown_channels_private_owned">Gösterilen kanallar özeldir, size aittir ve TeleDrive olarak adlandırılmıştır.</string>
+    <string name="settings_state_connected">Bağlandı</string>
+    <string name="settings_state_connecting">Bağlanıyor</string>
+    <string name="settings_state_syncing">Senkronize ediliyor</string>
+    <string name="settings_state_waiting_network">Ağ bekleniyor</string>
+    <string name="settings_switch_drives_create_another">Sürücü değiştirin, yenisini oluşturun veya birini kaldırın</string>
+    <string name="settings_telegram_account">Telegram hesabı</string>
+
+    <!-- Settings: backup -->
+    <string name="settings_add">Ekle</string>
+    <string name="settings_add_another_folder">Başka klasör ekle</string>
+    <string name="settings_automatic_backup">Otomatik yedekleme</string>
+    <string name="settings_back_new_media_instantly">Yeni medyayı anında yedekle</string>
+    <string name="settings_back_new_files_instantly">Yeni dosyaları anında yedekle</string>
+    <string name="settings_backup_folders_title">Yedekleme klasörleri</string>
+    <string name="settings_group_style">Stil</string>
+    <string name="settings_group_layout">Düzen</string>
+    <string name="settings_group_content">İçerik</string>
+    <string name="settings_group_files">Dosyalar</string>
+    <string name="settings_group_space">Alan</string>
+    <string name="settings_group_privacy">Gizlilik</string>
+    <string name="settings_group_encryption">Şifreleme</string>
+    <string name="settings_group_schedule">Zamanlama</string>
+    <string name="settings_group_rules">Kurallar</string>
+    <string name="settings_group_network">Ağ</string>
+    <string name="settings_group_transfers">Aktarımlar</string>
+    <string name="settings_group_debugging">Hata ayıklama</string>
+    <string name="settings_backup_interval">Yedekleme aralığı</string>
+    <string name="settings_folder_unreadable">Bu klasör doğrudan okunamıyor</string>
+    <string name="settings_no_folders_selected">Hiç klasör seçilmedi, bu yüzden klasör yedeklemesi bir şey yapmaz. Dosyalar'dan elle yüklemeler etkilenmez.</string>
+    <string name="settings_only_charging">Yalnızca şarj olurken</string>
+    <string name="settings_remove_backup_folder">Yedekleme klasörü kaldırılsın mı?</string>
+    <string name="settings_skip_files_larger_than">Şundan büyük dosyaları atla</string>
+    <string name="settings_uploads_photos_videos_soon">Fotoğraf ve videoları görünür görünmez yükler</string>
+    <string name="settings_uploads_new_files_soon">Yeni ve değişen dosyaları görünür görünmez yükler</string>
+    <string name="settings_wi_fi_only">Yalnızca Wi-Fi ile yedekle</string>
+    <string name="settings_wi_fi_only_summary">Otomatik yedeklemeler sınırsız bir ağ bekler</string>
+    <string name="settings_start_with_computer">Bilgisayarla birlikte başlat</string>
+    <string name="settings_start_with_computer_summary">Yedeklemeler sürsün diye sistem tepsisinde açılır</string>
+
+    <!-- Settings: storage -->
+    <string name="settings_auto_clear_trash">Çöp kutusunu otomatik temizle</string>
+    <string name="settings_cache_current_size">Şu anda %1$s</string>
+    <string name="settings_cache_limit">Önbellek sınırı</string>
+    <string name="settings_cached_previews_thumbnails_temporary">Önbellekteki önizlemeler, küçük resimler ve geçici dosyalar kaldırılacak. Dosyalarınız ve yedekleriniz etkilenmez.</string>
+    <string name="settings_clear_cache_action">Önbelleği temizle</string>
+    <string name="settings_clear_cache_title">Önbellek temizlensin mi?</string>
+    <string name="settings_download_location">İndirme konumu</string>
+    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_reset">İndirme konumunu sıfırla</string>
+    <string name="settings_free_up_subtitle">Yedeklenmiş dosyaların %1$s kadarı yerel olarak depolanıyor</string>
+    <string name="settings_free_up_none">Yedeklenmiş dosyalar yerel alan kaplamıyor</string>
+    <string name="settings_clear_thumbnails_action">Küçük resimleri temizle</string>
+    <string name="settings_clear_thumbnails_title">Küçük resimler temizlensin mi?</string>
+    <string name="settings_free_up_space_started">Arka planda yer açılıyor</string>
+    <string name="settings_free_up_space_title">%1$s yer açılsın mı?</string>
+    <string name="settings_keep_folder_structure">Klasör yapısını koru</string>
+    <string name="settings_keep_folder_structure_summary">İndirirken TeleDrive klasörlerinizi yeniden oluşturur. Kapalıyken dosyalar doğrudan TeleDrive klasörüne kaydedilir.</string>
+    <string name="settings_delete_after_upload">Yedeklemeden sonra yerel kopyayı sil</string>
+    <string name="settings_delete_after_upload_summary">Dosya kanalda saklandıktan ve hash değeri hâlâ eşleştikten sonra onu bu cihazdan kaldırır. Çevrimdışı kullanılabilir dosyalar asla kaldırılmaz.</string>
+    <string name="settings_gallery_previews_regenerated_browse">Galeri önizlemeleri siz göz attıkça yeniden oluşturulur. Dosyalarınız etkilenmez.</string>
+    <string name="settings_local_copies_files_already">Telegram'a zaten yedeklenmiş dosyaların yerel kopyaları bu cihazdan silinecek. Telegram kanalınızda kalırlar ve yeniden indirilebilirler.</string>
+
+    <!-- Settings: security -->
+    <string name="settings_app_lock">Uygulama kilidi</string>
+    <string name="settings_auto_lock">Otomatik kilitleme süresi</string>
+    <string name="settings_back_encryption_key">Şifreleme anahtarını yedekle</string>
+    <string name="settings_block_screenshots">Ekran görüntülerini engelle</string>
+    <string name="settings_block_screenshots_app_lock">Uygulama kilidi açıkken her zaman açık</string>
+    <string name="settings_change_passphrase">Kurtarma parolasını değiştir</string>
+    <string name="settings_confirm_removing_lock">Kilidi kaldırmadan önce kimliğinizi doğrulayın</string>
+    <string name="settings_encrypt_thumbnails">Küçük resimleri şifrele</string>
+    <string name="settings_encrypt_uploads">Yüklemeleri şifrele</string>
+    <string name="settings_encryption_stays_off">Bir parola belirlenene kadar şifreleme kapalı kalır</string>
+    <string name="settings_enter_passphrase_used_backing">Anahtarı yedeklerken kullandığınız parolayı girin.</string>
+    <string name="settings_files_sealed_leaving_device">Dosyalar bu cihazdan çıkmadan önce şifrelenir. Bir kurtarma parolası gerekir.</string>
+    <string name="settings_hides_app_screenshots_screen">Uygulamayı ekran görüntülerinden, ekran kaydından ve son uygulamalar önizlemesinden gizler</string>
+    <string name="settings_hint_optional">İpucu (isteğe bağlı)</string>
+    <string name="settings_key_backup_stored">Anahtar yedeği Telegram kanalınızda saklanıyor</string>
+    <string name="settings_no_key_backup_found">Depolama kanalınızda anahtar yedeği bulunamadı.</string>
+    <string name="settings_no_recovery_passphrase">Kurtarma parolası yok</string>
+    <string name="settings_passphrase">Parola</string>
+    <string name="settings_passphrase_min_length">En az %1$d karakter</string>
+    <string name="settings_passphrases_do_not_match">Parolalar eşleşmiyor</string>
+    <string name="settings_protects_cached_previews_device">Önbellekteki önizlemeleri yalnızca bu cihaza ait bir anahtarla korur. Parola gerekmez. Galeri yavaşlar.</string>
+    <string name="settings_looking_for_key_backup">Bu sürücünün anahtar yedeği aranıyor…</string>
+    <string name="settings_key_backup_check_failed">Anahtar yedeği kontrol edilemedi. Tekrar denemek için dokunun.</string>
+    <string name="settings_key_on_device">Bu sürücünün anahtarı zaten bu cihazda</string>
+    <string name="settings_repeat_passphrase">Parolayı tekrarlayın</string>
+    <string name="settings_require_fingerprint_screen_lock">Parmak izi veya ekran kilidi iste</string>
+    <string name="settings_required_before_encrypt">Yüklemelerin şifrelenebilmesi için gerekli</string>
+    <string name="settings_required_encryption_key_wrapped">Şifreleme için gerekli. Anahtarınız bu parolayla sarmalanır ve Telegram kanalınızda saklanır, böylece dosyalarınızı yeni bir cihazda kurtarabilirsiniz. Telegram parolayı asla görmez.</string>
+    <string name="settings_restore_encryption_key">Şifreleme anahtarını geri yükle</string>
+    <string name="settings_save_backup">Yedeği kaydet</string>
+    <string name="settings_set">Ayarla</string>
+    <string name="settings_set_passphrase">Kurtarma parolası belirle</string>
+    <string name="settings_stored_unencrypted_never_put">Şifresiz saklanır. Parolayı asla buraya yazmayın.</string>
+    <string name="settings_turn_off_app_lock">Uygulama kilidini kapat</string>
+    <string name="settings_unlock_files_encrypted_earlier">Önceki bir parolayla şifrelenmiş dosyaların kilidini bu cihazda veya başka bir cihazda açın</string>
+    <string name="settings_uploads_stay_unencrypted_set">Siz bir parola belirleyene kadar yüklemeler şifresiz kalır. Bu cihazda zaten şifrelenmiş dosyalar yine de kapsanabilir.</string>
+    <string name="settings_nothing_to_remove">Kaldırılacak bir şey yok</string>
+
+    <!-- Settings: appearance -->
+    <string name="settings_archived_shortcut">Arşivlenenler kısayolu</string>
+    <string name="settings_compact_layout">Kompakt düzen</string>
+    <string name="settings_tighter_list_rows_without">Boyut ve tarih satırı olmadan daha sıkışık liste satırları</string>
+    <string name="settings_liquid_glass">Liquid Glass</string>
+    <string name="settings_liquid_glass_summary">Gezinme çubuğunda ve araç çubuklarında cam efekti.</string>
+    <string name="settings_liquid_glass_battery_saver">Pil tasarrufunda kapat</string>
+    <string name="settings_liquid_glass_battery_saver_summary">Pil tasarrufu açıkken düz çubuklar kullanır.</string>
+    <string name="settings_gallery_grid_columns">Galeri ızgara sütunları</string>
+    <string name="settings_gallery_grid_view">Galeride ızgara görünümü</string>
+    <string name="settings_grid_columns">Dosya ızgara sütunları</string>
+    <string name="settings_grid_view">Dosyalarda ızgara görünümü</string>
+    <string name="settings_hidden_shortcut">Gizli kısayolu</string>
+    <string name="settings_recent_files">Son eklenen dosyalar</string>
+    <string name="settings_recent_files_subtitle">Son eklenen dosyaları ana ekranda gösterir</string>
+    <string name="settings_shows_archived_collection_home">Arşivlenenler koleksiyonunu ana ekranda gösterir</string>
+    <string name="settings_shows_hidden_collection_home">Gizli koleksiyonunu ana ekranda gösterir</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_language">Dil</string>
+    <string name="settings_app_icon">Uygulama simgesi</string>
+    <string name="settings_theme_color">Tema rengi</string>
+    <string name="settings_color_style">Renk stili</string>
+    <string name="settings_color_style_system">Sistem renklerini izler</string>
+    <string name="settings_pure_black">Saf siyah</string>
+    <string name="settings_pure_black_summary">Koyu modda siyah arka plan kullan.</string>
+    <string name="settings_app_icon_note_android">Bazı başlatıcılar simge değiştiğinde ana ekran kısayolunu kaldırır.</string>
+    <string name="settings_app_icon_note_desktop">TeleDrive çalışırken pencere ve görev çubuğu simgesini değiştirir.</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_system">Sistemi izle</string>
+
+    <!-- Settings: playback -->
+    <string name="settings_background_playback">Arka planda oynatma</string>
+    <string name="settings_resume_playback">Oynatmayı sürdür</string>
+    <string name="settings_resume_playback_summary">Video ve sesleri kaldığınız yerden sürdürün</string>
+    <string name="settings_play_videos_load_instead">Videoları önce indirmek yerine yüklenirken oynat</string>
+    <string name="settings_stream_downloading">İndirmeden önce akışla oynat</string>
+
+    <!-- Settings: notifications -->
+    <string name="settings_backup_results">Yedekleme sonuçları</string>
+    <string name="settings_failures">Hatalar</string>
+
+    <!-- Settings: advanced -->
+    <string name="settings_debug_logging">Hata ayıklama günlüğü</string>
+    <string name="settings_share_debug_log">Günlüğü paylaş</string>
+    <string name="settings_share_debug_log_subtitle">Hata raporuna eklemek için hata ayıklama günlüğünü gönderin</string>
+    <string name="settings_debug_log_empty">Henüz bir şey kaydedilmedi. Sorunu yeniden oluşturun, sonra günlüğü paylaşın.</string>
+    <string name="settings_link_previews">Bağlantı önizlemeleri</string>
+    <string name="settings_link_previews_subtitle">Telegram, kaydedilen bağlantıların başlığını ve görselini alır</string>
+    <string name="settings_parallel_transfers">Paralel aktarımlar</string>
+    <string name="settings_proxy">Proxy</string>
+    <string name="settings_proxy_subtitle">Engellendiği yerlerde Telegram'a ulaşın</string>
+    <string name="settings_retry_attempts">Yeniden deneme sayısı</string>
+    <string name="settings_transfers_wi_fi_only">Yalnızca Wi-Fi ile aktar</string>
+    <string name="settings_transfers_wi_fi_only_summary">Kendi başlattığınız yükleme ve indirmeler için geçerlidir</string>
+
+    <!-- Exclusions -->
+    <string name="exclusions_change_file">Dosyayı değiştir</string>
+    <string name="exclusions_change_folder">Klasörü değiştir</string>
+    <string name="exclusions_choose_file">Dosya seç</string>
+    <string name="exclusions_choose_folder">Klasör seç</string>
+    <string name="exclusions_dot_names">Nokta ile başlayan adlar</string>
+    <string name="exclusions_size_in_bytes">Bayt cinsinden boyut</string>
+    <string name="exclusions_type_extension">Uzantı</string>
+    <string name="exclusions_type_file">Dosya</string>
+    <string name="exclusions_type_folder">Klasör</string>
+    <string name="exclusions_type_hidden">Gizli dosyalar</string>
+    <string name="exclusions_type_max_size">Maks. boyut</string>
+    <string name="exclusions_type_mime">Tür</string>
+    <string name="exclusions_type_pattern">Desen</string>
+    <string name="settings_add_exclusion">Hariç tutma ekle</string>
+    <string name="settings_choose_folder_device">Bu cihazdaki herhangi bir klasörü seçin</string>
+    <string name="settings_drive_own_key">Bu sürücünün kendi anahtarı var</string>
+    <string name="settings_excluded_files_folders_skipped">Hariç tutulan dosya ve klasörler otomatik yedeklemede atlanır.</string>
+    <string name="settings_exclusion_remove_message">"%1$s" yeniden yedeklemelere dahil edilecek.</string>
+    <string name="settings_exclusions">Hariç tutulanlar</string>
+    <string name="settings_files_folders_skipped_backup">Yedeklemede atlanan dosya ve klasörler</string>
+    <string name="settings_item_lives_app_cloud">Bu öğe, cihaz yolu olmayan bir uygulamada veya bulut sağlayıcısında. Bunun yerine bir Desen kuralı ekleyin.</string>
+    <string name="settings_no_exclusions">Hariç tutulan yok</string>
+    <string name="settings_remove">Kaldır</string>
+    <string name="settings_remove_exclusion">Hariç tutma kaldırılsın mı?</string>
+    <string name="settings_skips_every_file_folder">Adı nokta ile başlayan tüm dosya ve klasörleri atlar, örneğin .thumbnails veya .trashed dosyaları.</string>
+
+    <!-- Proxy -->
+    <string name="proxy_add">Proxy ekle</string>
+    <string name="proxy_add_one_first">Bunu açmadan önce bir proxy kaydedin</string>
+    <string name="proxy_delete_action">Sil</string>
+    <string name="proxy_delete_message">%1$s listeden kaldırılacak.</string>
+    <string name="proxy_delete_title">Bu proxy silinsin mi?</string>
+    <string name="proxy_edit">Düzenle</string>
+    <string name="proxy_endpoint">%1$s \u00b7 %2$s:%3$d</string>
+    <string name="proxy_host">Sunucu</string>
+    <string name="proxy_import">İçe aktar</string>
+    <string name="proxy_link">Proxy bağlantısı</string>
+    <string name="proxy_link_imported">%1$s kaydedildi</string>
+    <string name="proxy_link_not_recognised">Bu bağlantı bir proxy bağlantısı değil</string>
+    <string name="proxy_name_optional">Ad (isteğe bağlı)</string>
+    <string name="proxy_none_saved">Kayıtlı proxy yok</string>
+    <string name="proxy_none_saved_summary">Bir tane ekleyin veya biriyle paylaşılan bir bağlantıyı yapıştırın</string>
+    <string name="proxy_password_optional">Şifre (isteğe bağlı)</string>
+    <string name="proxy_paste_link">Bağlantı yapıştır</string>
+    <string name="proxy_paste_link_summary">Proxy'ler genellikle tg:// veya t.me bağlantısı olarak paylaşılır. Buraya yapıştırın, ayrıntılar sizin için doldurulsun.</string>
+    <string name="proxy_port">Bağlantı noktası</string>
+    <string name="proxy_reachable">Telegram yanıt verdi</string>
+    <string name="proxy_route_needs_one">Bunu açmak için aşağıya bir sunucu kaydedin</string>
+    <string name="proxy_route_off_summary">Telegram'a doğrudan ulaşılıyor</string>
+    <string name="proxy_route_on_summary">Telegram'a seçilen sunucu üzerinden ulaşılıyor</string>
+    <string name="proxy_route_through">Proxy üzerinden yönlendir</string>
+    <string name="proxy_saved">Kayıtlı sunucular</string>
+    <string name="proxy_secret">Gizli anahtar</string>
+    <string name="proxy_test">Test et</string>
+    <string name="proxy_server_reachable">Sunucuya ulaşılabiliyor, tam test için giriş yapın</string>
+    <string name="proxy_testing">Test ediliyor</string>
+    <string name="proxy_title">Proxy</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_mtproto">MTProto</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="proxy_unreachable">Bu sunucu üzerinden yanıt yok</string>
+    <string name="proxy_username_optional">Kullanıcı adı (isteğe bağlı)</string>
+
+    <!-- Backup folders -->
+    <string name="backup">Yedekleme</string>
+    <string name="backup_folder_camera">Kamera (DCIM)</string>
+    <string name="backup_folder_documents">Belgeler</string>
+    <string name="backup_folder_downloads">İndirilenler</string>
+    <string name="backup_folder_movies">Filmler</string>
+    <string name="backup_folder_pictures">Resimler</string>
+    <string name="backup_folder_remove_message">%1$s artık yedeklenmeyecek. Zaten yüklenmiş dosyalar Telegram'da kalır.</string>
+    <string name="backup_folder_subtitle">%1$s \u00b7 %2$s</string>
+    <string name="backup_folder_when_changed">Bir dosya değiştiğinde</string>
+    <string name="backup_folder_keep_versions">Her sürümü tut</string>
+    <string name="backup_folder_keep_versions_summary">Değişen dosyalar yeni kopyalar olarak yüklenir</string>
+    <string name="backup_folder_replace">Eski kopyayı değiştir</string>
+    <string name="backup_folder_replace_summary">Önceki sürüm çöp kutusuna taşınır</string>
+    <string name="settings_remove_backup_folder_action">Klasörü kaldır</string>
+    <string name="backup_interval_with_sweep">%1$s \u00b7 telafi taraması</string>
+    <string name="backup_paused">Yedekleme duraklatıldı</string>
+
+    <!-- Permissions -->
+    <string name="permission_all_files_rationale">Belgeleri, indirilenleri ve SD kart klasörlerini yedeklemek için gerekli</string>
+    <string name="permission_all_files_title">Tüm dosyalara erişim</string>
+    <string name="permission_battery_rationale">TeleDrive'ı kapattıktan sonra da yüklemelerin ve senkronizasyonun sürmesini sağlar</string>
+    <string name="permission_battery_title">Sınırsız pil kullanımı</string>
+    <string name="permission_missing_message">TeleDrive izin olmadan şunları okuyamaz: %1$s.</string>
+    <string name="permission_not_allowed">İzin verilmedi \u00b7 %1$s</string>
+    <string name="permission_notifications_rationale">Aktarım ve yedekleme ilerlemesini gösterir</string>
+    <string name="permission_notifications_title">Bildirimler</string>
+    <string name="permission_photos_rationale">Fotoğrafları yedeklemek için gerekli</string>
+    <string name="permission_photos_title">Fotoğraflar</string>
+    <string name="permission_separator"> ve </string>
+    <string name="permission_videos_rationale">Videoları yedeklemek için gerekli</string>
+    <string name="permission_videos_title">Videolar</string>
+    <string name="permissions_allowed">İzin verildi</string>
+    <string name="permissions_not_allowed">İzin verilmedi</string>
+    <string name="permissions_not_allowed_optional">İzin verilmedi, isteğe bağlı</string>
+
+    <!-- Folder Picker -->
+    <string name="picker_folder_create_failed">Klasör oluşturulamadı</string>
+    <string name="picker_folder_unreadable">Klasör içeriği okunamıyor</string>
+    <string name="picker_folder_unreadable_hint">Ayarlar'dan Tüm dosyalara erişim izni verin veya aşağıdaki sistem SAF seçicisini kullanın.</string>
+    <string name="picker_internal_storage">Dahili depolama</string>
+    <string name="picker_select_this_folder">Bu klasörü seç</string>
+    <string name="picker_title_select_folder">Klasör seç</string>
+    <string name="picker_use_saf">Sistem SAF seçicisini kullan</string>
+
+    <!-- About -->
+    <string name="about_auto_check">Otomatik denetle</string>
+    <string name="about_auto_check_summary">Günde bir kez yeni sürüm arar</string>
+    <string name="about_check_updates">Güncellemeleri denetle</string>
+    <string name="about_check_updates_summary">Bu derlemeyi en son sürümle karşılaştırır</string>
+    <string name="about_checking">Denetleniyor…</string>
+    <string name="about_donate">Bana bir kahve ısmarla</string>
+    <string name="about_donate_summary">Uygulamanın arkasındaki emeği destekleyin</string>
+    <string name="about_no_update">En son sürümü kullanıyorsunuz</string>
+    <string name="about_section_project">Proje</string>
+    <string name="about_section_updates">Güncellemeler</string>
+    <string name="about_source_code">Kaynak kodu</string>
+    <string name="about_source_code_summary">Projeye GitHub'da göz atın</string>
+    <string name="about_tagline">Özel bir Telegram kanalında saklanan kendi bulut sürücünüz.</string>
+    <string name="about_telegram">Telegram kanalı</string>
+    <string name="about_telegram_summary">Sürüm duyuruları ve tartışmalar</string>
+    <string name="about_update_download">İndir</string>
+    <string name="about_update_from">Yüklü: %1$s, mevcut: %2$s</string>
+    <string name="about_update_later">Sonra</string>
+    <string name="about_update_ready">%1$s sürümü indirilmeye hazır</string>
+    <string name="about_update_title">%1$s sürümüne güncelle</string>
+    <string name="about_version">Sürüm %1$s</string>
+
+    <!-- Snackbar messages -->
+    <string name="message_backing_up_new_folder">Yeni klasör yedekleniyor</string>
+    <string name="message_cache_cleared">Önbellek temizlendi</string>
+    <string name="message_created_drive">%1$s oluşturuldu</string>
+    <string name="message_download_queued">İndirme sıraya alındı</string>
+    <string name="message_key_backup_saved">Anahtar yedeği Telegram'a kaydedildi</string>
+    <string name="message_key_restored">Şifreleme anahtarı geri yüklendi, yeniden dizine ekleniyor</string>
+    <string name="message_moved_count">%1$d öğe taşındı</string>
+    <string name="message_moved_to_trash">Çöp kutusuna taşındı</string>
+    <string name="message_folder_deleted">Bu klasör silindi</string>
+    <string name="message_folder_merged">Bu klasör aynı adlı başka bir klasörle birleştirildi</string>
+    <string name="message_file_deleted">Bu dosya silindi</string>
+    <string name="message_moved_to_trash_count">%1$d öğe çöp kutusuna taşındı</string>
+    <string name="message_nothing_to_download">İndirilecek bir şey yok</string>
+    <string name="message_rebuild_done">Yeniden oluşturuldu: %1$d eklendi, %2$d güncellendi, %3$d kaldırıldı</string>
+    <string name="message_renamed">Yeniden adlandırıldı</string>
+    <string name="message_thumbnails_cleared">Küçük resimler temizlendi</string>
+    <string name="message_trash_emptied">Çöp kutusu boşaltıldı</string>
+    <string name="message_upload_queued">Yükleme sıraya alındı</string>
+    <string name="message_wrong_passphrase">Yanlış parola</string>
+
+    <!-- Error messages -->
+    <string name="error_authentication_failed">Kimlik doğrulama başarısız</string>
+    <string name="error_backup_running">Zaten bir yedekleme çalışıyor</string>
+    <string name="error_channel_limit">Telegram hesabınız kanal ve grup sınırına ulaştı. Telegram'da birkaçından ayrılın veya silin, sonra tekrar deneyin.</string>
+    <string name="error_encryption_failed">Şifreleme başarısız</string>
+    <string name="error_file_too_large">Dosya %1$s. Sınır %2$s</string>
+    <string name="error_folder_exists">Bu adda bir klasör zaten var</string>
+    <string name="error_folder_into_itself">Bir klasör kendi içine taşınamaz</string>
+    <string name="error_incorrect_code">Kod yanlış</string>
+    <string name="error_incorrect_password">Şifre yanlış</string>
+    <string name="error_insufficient_storage">Yeterli alan yok. %1$s gerekli, %2$s boş</string>
+    <string name="error_invalid_api">Geçersiz API ID veya API hash</string>
+    <string name="error_invalid_phone">Geçersiz telefon numarası</string>
+    <string name="error_key_unreadable">Bu cihaz şifreleme anahtarını okuyamıyor. Önce anahtar yedeğinizi parolasıyla geri yükleyin.</string>
+    <string name="error_last_drive">Bu sizin tek sürücünüz. Silmeden önce başka bir sürücü oluşturun.</string>
+    <string name="error_no_internet">İnternet bağlantısı yok</string>
+    <string name="error_no_local_copy">Dosyanın yerel kopyası yok</string>
+    <string name="error_no_remote_copy">Dosyanın uzak kopyası yok</string>
+    <string name="error_not_found">Bulunamadı</string>
+    <string name="error_not_supported">Desteklenmiyor</string>
+    <string name="error_backup_folders_unreadable">Seçilen yedekleme klasörleri okunamıyor. Ayarlar'dan Tüm dosyalara erişim izni verin.</string>
+    <string name="error_permission_denied">İzin reddedildi</string>
+    <string name="error_rate_limited">Telegram hız sınırı. %1$d sn sonra tekrar deneyin</string>
+    <string name="error_sign_in_required">Devam etmek için Telegram'a giriş yapın</string>
+    <string name="error_telegram">Telegram hatası: %1$s</string>
+    <string name="error_timed_out">İşlem zaman aşımına uğradı</string>
+    <string name="error_transfer_incomplete">Aktarım tamamlanmadı</string>
+    <string name="error_unknown">Bir şeyler ters gitti</string>
+    <string name="error_image_unreadable">Bu görsel okunamadı</string>
+
+    <!-- Settings choice labels -->
+    <string-array name="backup_interval_labels">
+        <item>Her saat</item>
+        <item>2 saatte bir</item>
+        <item>4 saatte bir</item>
+        <item>6 saatte bir</item>
+        <item>12 saatte bir</item>
+        <item>Günlük</item>
+        <item>2 günde bir</item>
+    </string-array>
+    <string-array name="backup_size_limit_labels">
+        <item>Sınır yok</item>
+        <item>100 MB</item>
+        <item>500 MB</item>
+        <item>1 GB</item>
+        <item>2 GB</item>
+        <item>4 GB</item>
+    </string-array>
+    <string-array name="lock_timeout_labels">
+        <item>Hemen</item>
+        <item>1 dakika sonra</item>
+        <item>5 dakika sonra</item>
+        <item>10 dakika sonra</item>
+        <item>15 dakika sonra</item>
+        <item>30 dakika sonra</item>
+    </string-array>
+    <string-array name="trash_clear_labels">
+        <item>Asla</item>
+        <item>Bir gün sonra</item>
+        <item>Bir hafta sonra</item>
+        <item>Bir ay sonra</item>
+        <item>3 ay sonra</item>
+        <item>Bir yıl sonra</item>
+    </string-array>
+    <string-array name="theme_labels">
+        <item>Açık</item>
+        <item>Koyu</item>
+        <item>Sistemi izle</item>
+    </string-array>
+    <string-array name="language_labels">
+        <item>Sistem varsayılanı</item>
+        <item>English</item>
+        <item>Русский</item>
+        <item>Português (Brasil)</item>
+        <item>简体中文</item>
+        <item>Español</item>
+        <item>Bahasa Indonesia</item>
+        <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Українська</item>
+        <item>Polski</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Tiếng Việt</item>
+        <item>हिन्दी</item>
+        <item>العربية</item>
+        <item>فارسی</item>
+    </string-array>
+    <string-array name="launcher_icon_labels">
+        <item>Klasik</item>
+        <item>Açık</item>
+        <item>Gece yarısı</item>
+        <item>Buzlu cam</item>
+        <item>Kil</item>
+        <item>Neon</item>
+        <item>Plan</item>
+        <item>Kâğıt</item>
+        <item>Piksel</item>
+        <item>Gün batımı</item>
+        <item>Kutup ışığı</item>
+        <item>Altın</item>
+        <item>Monet</item>
+    </string-array>
+    <string-array name="theme_color_labels">
+        <item>Sistem</item>
+        <item>Mavi</item>
+        <item>Turkuaz</item>
+        <item>Yeşil</item>
+        <item>Sarı</item>
+        <item>Turuncu</item>
+        <item>Kırmızı</item>
+        <item>Pembe</item>
+        <item>Mor</item>
+        <item>Çivit</item>
+        <item>Kahverengi</item>
+    </string-array>
+    <string-array name="theme_style_labels">
+        <item>Tonal</item>
+        <item>Canlı</item>
+        <item>Etkileyici</item>
+        <item>Nötr</item>
+        <item>Tek renk</item>
+        <item>Sadık</item>
+        <item>İçerik</item>
+        <item>Gökkuşağı</item>
+        <item>Meyve salatası</item>
+    </string-array>
+</resources>

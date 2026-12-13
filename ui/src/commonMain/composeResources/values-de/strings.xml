@@ -1,0 +1,1104 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_backed_up">Gesichert</string>
+    <string name="app_drive_recreated">Ihr Laufwerk wurde in Telegram gelöscht, daher wurde ein neues, leeres Laufwerk erstellt</string>
+    <string name="app_no_results">Keine Ergebnisse</string>
+    <string name="app_not_backed_up">Nicht gesichert</string>
+    <string name="app_nothing_matches_search">Keine Treffer für Ihre Suche.</string>
+    <string name="app_search_drive">Laufwerk durchsuchen</string>
+    <string name="app_search_files">Dateien durchsuchen</string>
+    <string name="app_search_name_filter_type">Nach Name suchen oder nach Typ und Sicherungsstatus filtern.</string>
+    <plurals name="file_count">
+        <item quantity="one">%1$d Datei</item>
+        <item quantity="other">%1$d Dateien</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">%1$d Ordner</item>
+        <item quantity="other">%1$d Ordner</item>
+    </plurals>
+    <plurals name="backup_age_minutes">
+        <item quantity="one">vor %1$d Minute</item>
+        <item quantity="other">vor %1$d Minuten</item>
+    </plurals>
+    <plurals name="backup_age_hours">
+        <item quantity="one">vor %1$d Stunde</item>
+        <item quantity="other">vor %1$d Stunden</item>
+    </plurals>
+    <plurals name="backup_age_days">
+        <item quantity="one">vor %1$d Tag</item>
+        <item quantity="other">vor %1$d Tagen</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">%1$d Element</item>
+        <item quantity="other">%1$d Elemente</item>
+    </plurals>
+    <plurals name="rebuild_indexed_files">
+        <item quantity="one">%1$d Datei indexiert</item>
+        <item quantity="other">%1$d Dateien indexiert</item>
+    </plurals>
+    <plurals name="rebuild_locked_files">
+        <item quantity="one">%1$d verschlüsselte Datei übersprungen. Stellen Sie Ihre Schlüsselsicherung wieder her, um sie zu indexieren.</item>
+        <item quantity="other">%1$d verschlüsselte Dateien übersprungen. Stellen Sie Ihre Schlüsselsicherung wieder her, um sie zu indexieren.</item>
+    </plurals>
+    <plurals name="home_encrypted_message">
+        <item quantity="one">%1$d Datei auf diesem Laufwerk ist verschlüsselt. Stellen Sie Ihren Schlüssel wieder her, um sie zu sehen.</item>
+        <item quantity="other">%1$d Dateien auf diesem Laufwerk sind verschlüsselt. Stellen Sie Ihren Schlüssel wieder her, um sie zu sehen.</item>
+    </plurals>
+    <plurals name="channels_encrypted_files">
+        <item quantity="one">%1$d verschlüsselte Datei</item>
+        <item quantity="other">%1$d verschlüsselte Dateien</item>
+    </plurals>
+    <string name="home_encrypted_title">Verschlüsselte Dateien gefunden</string>
+    <string name="home_encrypted_open_settings">Einstellungen öffnen</string>
+    <string name="home_encrypted_later">Später</string>
+    <plurals name="home_saving_changes_left">
+        <item quantity="one">Noch %1$d Datei</item>
+        <item quantity="other">Noch %1$d Dateien</item>
+    </plurals>
+    <plurals name="home_back_up_pending">
+        <item quantity="one">%1$d Datei sichern</item>
+        <item quantity="other">%1$d Dateien sichern</item>
+    </plurals>
+    <plurals name="home_queued_files">
+        <item quantity="one">%1$d Datei in der Warteschlange</item>
+        <item quantity="other">%1$d Dateien in der Warteschlange</item>
+    </plurals>
+    <plurals name="transfers_more_queued">
+        <item quantity="one">%1$d weitere nicht angezeigt</item>
+        <item quantity="other">%1$d weitere nicht angezeigt</item>
+    </plurals>
+
+    <!-- Bottom navigation -->
+    <string name="nav_files">Dateien</string>
+    <string name="nav_gallery">Galerie</string>
+    <string name="nav_home">Start</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_loading">Wird geladen</string>
+    <string name="common_actions">Weitere Aktionen</string>
+    <string name="common_add">Hinzufügen</string>
+    <string name="common_add_favorites">Zu Favoriten hinzufügen</string>
+    <string name="common_back">Zurück</string>
+    <string name="common_backup_failed">Sicherung fehlgeschlagen</string>
+    <string name="common_backup_not_backed_up">Nicht gesichert</string>
+    <string name="common_backup_queued">In der Warteschlange</string>
+    <string name="common_backup_uploading">Wird hochgeladen</string>
+    <string name="common_cancel">Abbrechen</string>
+    <string name="common_category_apps">Apps</string>
+    <string name="common_category_archives">Archive</string>
+    <string name="common_category_audio">Audio</string>
+    <string name="common_category_books">Bücher</string>
+    <string name="common_category_documents">Dokumente</string>
+    <string name="common_category_other">Sonstiges</string>
+    <string name="common_category_photos">Fotos</string>
+    <string name="common_category_videos">Videos</string>
+    <string name="common_clear">Leeren</string>
+    <string name="common_clear_selection">Auswahl aufheben</string>
+    <string name="common_collapse">Einklappen</string>
+    <string name="common_confirm_trash_count_title">%1$d in den Papierkorb verschieben?</string>
+    <string name="common_content_description_favorite">Favorit</string>
+    <string name="common_make_available_offline">Offline verfügbar machen</string>
+    <string name="common_organize">Organisieren</string>
+    <string name="common_storage_actions">Speicher</string>
+    <string name="common_remove_from_offline">Nicht mehr offline verfügbar</string>
+    <string name="common_content_description_available_offline">Offline verfügbar</string>
+    <string name="common_content_description_selected">Ausgewählt</string>
+    <string name="common_create">Erstellen</string>
+    <string name="common_delete_forever">Endgültig löschen</string>
+    <string name="common_deselect_all">Alle abwählen</string>
+    <string name="common_dismiss">Schließen</string>
+    <string name="common_download">Herunterladen</string>
+    <string name="common_drive_root">Stammordner</string>
+    <string name="common_empty">Leer</string>
+    <string name="common_expand">Ausklappen</string>
+    <string name="common_file_size_and_date">%1$s · %2$s</string>
+    <string name="common_folder_name">Ordnername</string>
+    <string name="common_free_space">Speicherplatz freigeben</string>
+    <string name="common_grant_permissions">Berechtigungen erteilen</string>
+    <string name="common_move_trash">In den Papierkorb verschieben</string>
+    <string name="common_name">Name</string>
+    <string name="common_no_subfolders">Keine Unterordner vorhanden</string>
+    <string name="common_one_level">Eine Ebene höher</string>
+    <string name="common_pause">Pausieren</string>
+    <string name="common_refresh">Aktualisieren</string>
+    <string name="common_rename">Umbenennen</string>
+    <string name="common_rename_file">Datei umbenennen</string>
+    <string name="common_restore">Wiederherstellen</string>
+    <string name="common_restore_trash_emptied">Sie können sie aus dem Papierkorb wiederherstellen, bis er geleert wird.</string>
+    <string name="common_resume">Fortsetzen</string>
+    <string name="common_retry">Wiederholen</string>
+    <string name="common_save">Speichern</string>
+    <string name="common_select_all">Alle auswählen</string>
+    <string name="common_open">Öffnen</string>
+    <string name="common_select">Auswählen</string>
+    <string name="common_selection_count">%1$d ausgewählt</string>
+    <string name="common_share">Teilen</string>
+    <string name="common_storage_channels">Speicherkanäle</string>
+    <string name="common_try_again">Erneut versuchen</string>
+    <string name="common_upload">Hochladen</string>
+
+    <!-- Dates -->
+    <string name="date_days_ago">vor %1$d Tagen</string>
+    <string name="date_today">Heute</string>
+    <string name="date_yesterday">Gestern</string>
+
+    <!-- App lock -->
+    <string name="lock_no_screen_lock">Auf diesem Gerät ist keine Displaysperre verfügbar. Wird entsperrt.</string>
+    <string name="lock_prompt_title">TeleDrive entsperren</string>
+    <string name="lock_screen_title">TeleDrive ist gesperrt</string>
+    <string name="lock_too_many_attempts">Zu viele Versuche. Versuchen Sie es später erneut.</string>
+    <string name="lock_unlock">Entsperren</string>
+    <string name="session_broken_action">Erneut anmelden</string>
+    <string name="session_broken_message">Dieses Gerät kann seine gespeicherte Telegram-Sitzung nicht mehr lesen. Das passiert meist, nachdem eine Sicherung auf einem anderen Gerät wiederhergestellt oder die Displaysperre geändert wurde. Ihre Dateien sind im Kanal sicher. Melden Sie sich erneut an, um darauf zuzugreifen.</string>
+    <string name="session_broken_title">Sitzung nicht lesbar</string>
+    <string name="session_revoked_message">Telegram hat diese Sitzung beendet, zum Beispiel über Geräte in einer anderen Telegram-App. Ihre Dateien sind im Kanal sicher. Melden Sie sich erneut an, um darauf zuzugreifen.</string>
+    <string name="session_revoked_title">Von Telegram abgemeldet</string>
+
+    <!-- Onboarding flow -->
+    <string name="onboarding_action_continue">Weiter</string>
+    <string name="onboarding_continue">Weiter</string>
+    <string name="onboarding_continue_without">Trotzdem fortfahren</string>
+    <string name="onboarding_files_live_own_private">Ihre Dateien liegen in Ihrem eigenen privaten Telegram-Kanal. Ihr Konto, Ihr Speicher, Ihre Kontrolle.</string>
+    <string name="onboarding_get_started">Los geht's</string>
+    <string name="onboarding_got">Verstanden</string>
+    <string name="onboarding_opening">Wird geöffnet</string>
+    <string name="onboarding_sign">Anmelden</string>
+    <string name="onboarding_step">onboarding-step</string>
+    <string name="onboarding_step_counter">Schritt %1$d von %2$d</string>
+    <string name="onboarding_verify">Bestätigen</string>
+
+    <!-- Onboarding: API credentials -->
+    <string name="onboarding_api_access">API-Zugang</string>
+    <string name="onboarding_api_hash">API-Hash</string>
+    <string name="onboarding_api_hash_short">API-Hash scheint zu kurz</string>
+    <string name="onboarding_api_id">API-ID</string>
+    <string name="onboarding_api_id_number">API-ID muss eine Zahl sein</string>
+    <string name="onboarding_choose_api_dev_tools">Wählen Sie &quot;API development tools&quot; und erstellen Sie eine App. Der Name ist egal.</string>
+    <string name="onboarding_copy_api_keys">Kopieren Sie api_id und api_hash in TeleDrive.</string>
+    <string name="onboarding_get_api_keys">API-Schlüssel erhalten</string>
+    <string name="onboarding_my_telegram_org">my.telegram.org</string>
+    <string name="onboarding_one_time_setup_keys">Einmalige Einrichtung. Ihre Schlüssel bleiben verschlüsselt auf diesem Gerät.</string>
+    <string name="onboarding_open_dev_page">Öffnen Sie die Entwicklerseite von Telegram und melden Sie sich an</string>
+    <string name="onboarding_set_up_proxy">Proxy einrichten</string>
+    <string name="onboarding_telegram_blocked">Telegram in diesem Netzwerk blockiert?</string>
+    <string name="onboarding_where_i_get_these">Wo bekomme ich diese?</string>
+
+    <!-- Onboarding: phone and code -->
+    <string name="onboarding_choose_country">Land auswählen</string>
+    <string name="onboarding_code">Code</string>
+    <string name="onboarding_code_sent">Ein Bestätigungscode wurde gesendet.</string>
+    <string name="onboarding_code_via_call">Sie erhalten einen Anruf unter %1$s, bei dem der Code vorgelesen wird.</string>
+    <string name="onboarding_code_via_email">Ein Code wurde an %1$s gesendet.</string>
+    <string name="onboarding_code_via_flash_call">Telegram ruft %1$s an und legt wieder auf. Der Code ist die Nummer, die Sie anruft.</string>
+    <string name="onboarding_code_via_fragment">Ihr Code für %1$s wartet auf Fragment. Öffnen Sie fragment.com, um ihn zu lesen.</string>
+    <string name="onboarding_code_via_missed_call">Telegram ruft %1$s an und legt wieder auf. Der Code sind die letzten Ziffern der anrufenden Nummer.</string>
+    <string name="onboarding_code_via_sms">Ein Code wurde per SMS an %1$s gesendet.</string>
+    <string name="onboarding_code_via_sms_phrase">Telegram hat eine Wortfolge per SMS an %1$s gesendet. Geben Sie die Wortfolge ein.</string>
+    <string name="onboarding_code_via_sms_word">Telegram hat ein Wort per SMS an %1$s gesendet. Geben Sie das Wort ein.</string>
+    <string name="onboarding_code_via_telegram">Telegram hat einen Code an Ihre anderen Geräte gesendet.</string>
+    <string name="onboarding_country">Land</string>
+    <string name="onboarding_email_code_title">E-Mail-Code eingeben</string>
+    <string name="onboarding_email_continue">Code senden</string>
+    <string name="onboarding_email_description">Dieses Konto meldet sich mit einer E-Mail-Adresse an. Geben Sie sie ein, um Ihren Code zu erhalten.</string>
+    <string name="onboarding_email_label">E-Mail-Adresse</string>
+    <string name="onboarding_email_title">Anmelde-E-Mail</string>
+    <string name="onboarding_enter_code">Code eingeben</string>
+    <string name="onboarding_enter_password">Geben Sie Ihr Telegram-Passwort ein.</string>
+    <string name="onboarding_enter_phone">Telefonnummer eingeben</string>
+    <string name="onboarding_include_country_code_like">Mit Ländervorwahl, z. B. +1 oder +49</string>
+    <string name="onboarding_no_account">Für diese Nummer gibt es kein Telegram-Konto. Erstellen Sie zuerst eines in der offiziellen Telegram-App.</string>
+    <string name="onboarding_no_country_match">Kein Land passt zu dieser Suche.</string>
+    <string name="onboarding_number">Ihre Nummer</string>
+    <string name="onboarding_password">Passwort</string>
+    <string name="onboarding_phone_number">Telefonnummer</string>
+    <string name="onboarding_phone_number_telegram_account">Die Telefonnummer Ihres Telegram-Kontos, mit Ländervorwahl.</string>
+    <string name="onboarding_resend_code">Code erneut senden</string>
+    <string name="onboarding_search_country">Land suchen</string>
+    <string name="onboarding_send_code">Code senden</string>
+    <string name="onboarding_two_step_verification">Zweistufige Bestätigung</string>
+
+    <!-- Onboarding: QR sign-in -->
+    <string name="onboarding_qr_code_description">Anmelde-QR-Code</string>
+    <string name="onboarding_qr_confirm_instead">Stattdessen auf diesem Telefon bestätigen</string>
+    <string name="onboarding_qr_description">Öffnen Sie Telegram auf einem Gerät, auf dem Sie bereits angemeldet sind, und scannen Sie diesen Code.</string>
+    <string name="onboarding_qr_open_failed">Telegram konnte auf diesem Gerät nicht geöffnet werden.</string>
+    <string name="onboarding_qr_open_telegram">In Telegram bestätigen</string>
+    <string name="onboarding_qr_same_device_description">Telegram ist hier installiert. Bestätigen Sie die Anmeldung und fertig.</string>
+    <string name="onboarding_qr_scan_instead">Stattdessen von einem anderen Gerät scannen</string>
+    <string name="onboarding_qr_sign_in">Per QR-Code anmelden</string>
+    <string name="onboarding_qr_step_1">Öffnen Sie Telegram auf Ihrem anderen Gerät</string>
+    <string name="onboarding_qr_step_2">Gehen Sie zu Einstellungen und dann zu Geräte</string>
+    <string name="onboarding_qr_step_3">Tippen Sie auf Desktop-Gerät verbinden und scannen Sie diesen Code</string>
+    <string name="onboarding_qr_title">Zum Anmelden scannen</string>
+    <string name="onboarding_qr_use_phone">Stattdessen Telefonnummer verwenden</string>
+    <string name="onboarding_qr_waiting">Warten auf den Scan</string>
+
+    <!-- Onboarding: permissions -->
+    <string name="onboarding_allow_all_files">Zugriff auf alle Dateien erlauben</string>
+    <string name="onboarding_allow_media">Medienzugriff erlauben</string>
+    <string name="onboarding_files_access_covers_documents">Der Zugriff auf alle Dateien umfasst Dokumente, Downloads und Ordner auf der SD-Karte. Ohne ihn können diese Ordner nicht gesichert werden.</string>
+    <string name="onboarding_storage_access">Speicherzugriff</string>
+    <string name="onboarding_teledrive_needs_media_files">TeleDrive braucht Zugriff auf Ihre Medien und Dateien, um sie zu sichern, und auf Benachrichtigungen, um den Übertragungsfortschritt anzuzeigen.</string>
+
+    <!-- Onboarding: drive setup -->
+    <string name="onboarding_channel_files_in_channel">%1$d Dateien in diesem Kanal</string>
+    <string name="onboarding_choose_drive">Laufwerk auswählen</string>
+    <string name="onboarding_drive_created_desc">In Ihrem Konto wurde ein privater Kanal erstellt. Alles, was Sie sichern, landet dort, und nur Sie können es lesen.</string>
+    <string name="onboarding_drive_ready">Ihr Laufwerk ist bereit</string>
+    <string name="onboarding_looking_for_drives">Ihre Laufwerke werden gesucht</string>
+    <string name="onboarding_no_drive_yet">Es konnte kein Laufwerk erstellt werden</string>
+    <string name="onboarding_pick_drive_desc">Ihr Konto hat bereits TeleDrive-Kanäle. Wählen Sie den aus, der auf diesem Gerät geöffnet werden soll; in den Einstellungen können Sie wechseln oder weitere hinzufügen.</string>
+    <string name="onboarding_single_drive_desc">Dateien werden in diesem privaten Kanal Ihres Kontos gesichert. Weitere Laufwerke können Sie später in den Einstellungen hinzufügen.</string>
+
+    <!-- Onboarding: backup setup -->
+    <string name="onboarding_choose_what_back_change">Wählen Sie, was gesichert werden soll. Sie können das jederzeit in den Einstellungen ändern.</string>
+    <string name="onboarding_section_behavior">Verhalten</string>
+    <string name="onboarding_section_folders">Ordner</string>
+    <string name="onboarding_toggle_auto_backup">Automatische Sicherung</string>
+    <string name="onboarding_toggle_camera">Kamera (DCIM)</string>
+    <string name="onboarding_toggle_movies">Filme</string>
+    <string name="onboarding_toggle_pictures">Bilder</string>
+    <string name="onboarding_toggle_wifi_only">Nur WLAN</string>
+
+    <!-- Home -->
+    <string name="home_active_transfers">%1$d aktive Übertragungen</string>
+    <string name="home_backing_up">Wird gesichert…</string>
+    <string name="home_backup_waiting_charger">Warten auf Ladegerät</string>
+    <string name="home_backup_waiting_wifi">Warten auf WLAN</string>
+    <string name="home_backing_up_new_files">Neue Dateien werden gesichert</string>
+    <string name="home_backup_all_in_telegram">Alle Dateien sind in Telegram</string>
+    <string name="home_backup_at">Letzte Sicherung %1$s</string>
+    <string name="home_backup_auto_off">Automatische Sicherung ist aus</string>
+    <string name="home_backup_just_now">Letzte Sicherung gerade eben</string>
+    <string name="home_backup_never">Noch keine Sicherung</string>
+    <string name="home_backup_nothing_to_back_up">Nichts zu sichern</string>
+    <string name="home_backup_paused">Sicherung pausiert</string>
+    <string name="home_cancel_backup_action">Sicherung abbrechen</string>
+    <string name="home_cancel_backup_title">Sicherung abbrechen?</string>
+    <string name="home_choose_folders">Ordner auswählen</string>
+    <string name="home_deleted_files_kept_removal">Gelöschte Dateien bis zum endgültigen Entfernen</string>
+    <string name="home_failed_count">%1$d fehlgeschlagen</string>
+    <string name="home_lock_app">App sperren</string>
+    <string name="home_not_backed_up_count">%1$d nicht gesichert</string>
+    <string name="home_nothing_new_to_back_up">Nichts Neues zu sichern</string>
+    <string name="home_open_drives">Laufwerk wechseln</string>
+    <string name="home_queued_uploads_discarded_files">Wartende Uploads werden verworfen. Bereits hochgeladene Dateien bleiben in Telegram, und Sie können die Sicherung später erneut starten.</string>
+    <string name="home_saving_changes">Änderungen werden in Telegram gespeichert</string>
+    <string name="home_saving_folder_changes">Ordneränderungen ausstehend</string>
+    <string name="home_scan_now">Jetzt scannen</string>
+    <string name="home_scanning">Wird gescannt…</string>
+    <string name="home_sync_now">Jetzt synchronisieren</string>
+    <string name="home_section_favorites">Favoriten</string>
+    <string name="home_section_recent">Neueste</string>
+    <string name="home_section_storage">Speicher</string>
+    <string name="home_session_progress">%1$d von %2$d Dateien</string>
+    <string name="home_status_connected">Verbunden</string>
+    <string name="home_status_connecting">Verbindung wird hergestellt…</string>
+    <string name="home_status_offline">Offline</string>
+    <string name="home_status_rebuilding">Index wird neu erstellt…</string>
+    <string name="home_status_syncing">Wird synchronisiert…</string>
+    <string name="home_switched_drive">Zu %1$s gewechselt</string>
+    <string name="home_transfer_history">Übertragungsverlauf</string>
+    <string name="home_transfer_history_subtitle">Uploads und Downloads</string>
+    <string name="home_waiting_count">%1$d wartend</string>
+
+    <!-- Search -->
+    <string name="search_section_files">Dateien</string>
+    <string name="search_open_folder">Übergeordneten Ordner öffnen</string>
+    <string name="search_section_folders">Ordner</string>
+
+    <!-- Files -->
+    <string name="files">Dateien</string>
+    <string name="files_add_files">Dateien hochladen</string>
+    <string name="files_add_folder">Ordner hochladen</string>
+    <string name="files_archive">Archivieren</string>
+    <string name="files_back_import_appear">Dateien, die Sie sichern oder importieren, erscheinen hier.</string>
+    <string name="files_copy">Kopieren nach…</string>
+    <string name="files_change_icon">Symbol ändern</string>
+    <string name="files_default_icon">Standard</string>
+    <string name="files_copy_here">Hierher kopieren</string>
+    <string name="files_copy_to">Kopieren nach</string>
+    <string name="files_delete_local">Lokal löschen</string>
+    <string name="files_delete_local_copies">Lokale Kopien löschen?</string>
+    <string name="files_drop_folders_unsupported">Ordner können nicht hochgeladen werden</string>
+    <string name="files_drop_to_upload">Dateien zum Hochladen hier ablegen</string>
+    <string name="files_hide">Ausblenden</string>
+    <string name="files_import_copied">%1$d kopiert, bereits in Telegram vorhanden</string>
+    <string name="files_import_duplicates">%1$d bereits auf Ihrem Laufwerk</string>
+    <string name="files_import_failed">Die ausgewählten Dateien konnten nicht importiert werden</string>
+    <string name="files_folder_exists_title">„%1$s“ existiert bereits</string>
+    <string name="files_folders_exist_title">Diese Ordner existieren bereits</string>
+    <string name="files_folder_exists_message">Zusammenführen fügt die neuen Dateien dem vorhandenen Ordner hinzu. Beide behalten lädt einen separaten Ordner namens „%1$s“ hoch.</string>
+    <string name="files_folders_exist_message">Zusammenführen fügt die neuen Dateien den vorhandenen Ordnern hinzu. Beide behalten lädt separate Ordner hoch, an deren Namen jeweils eine Nummer angehängt wird.</string>
+    <string name="files_folder_merge">Zusammenführen</string>
+    <string name="files_folder_keep_both">Beide behalten</string>
+    <string name="files_files_exist_title">Diese Dateien existieren bereits</string>
+    <string name="files_file_exists_message">Ersetzen verschiebt die vorhandene Datei in den Papierkorb. Beide behalten lädt die neue Datei mit einer angehängten Nummer im Namen hoch.</string>
+    <string name="files_files_exist_message">Ersetzen verschiebt die vorhandenen Dateien in den Papierkorb. Beide behalten lädt die neuen Dateien mit einer angehängten Nummer im Namen hoch.</string>
+    <string name="files_file_replace">Ersetzen</string>
+    <string name="files_file_keep_both">Beide behalten</string>
+    <string name="files_file_skip">Überspringen</string>
+    <string name="files_import_preparing">Dateien werden zum Hochladen vorbereitet…</string>
+    <string name="files_import_restored">%1$d aus dem Papierkorb wiederhergestellt</string>
+    <string name="files_import_uploading">%1$d werden hochgeladen</string>
+    <string name="files_import_uploading_copied">%1$d werden hochgeladen, %2$d kopiert (bereits in Telegram)</string>
+    <string name="files_import_uploading_duplicates">%1$d werden hochgeladen, %2$d bereits auf Ihrem Laufwerk</string>
+    <string name="files_import_uploading_failed">%1$d werden hochgeladen, %2$d fehlgeschlagen</string>
+    <string name="files_import_uploading_restored">%1$d werden hochgeladen, %2$d wiederhergestellt</string>
+    <string name="files_move">Verschieben</string>
+    <string name="files_move_here">Hierher verschieben</string>
+    <string name="files_move_to">Verschieben nach</string>
+    <string name="files_new_folder">Neuer Ordner</string>
+    <string name="files_nothing_here_yet">Hier ist noch nichts</string>
+    <string name="files_only_files_verified_telegram">Nur Dateien mit bestätigter Telegram-Sicherung werden von diesem Gerät entfernt.</string>
+    <string name="files_rename_file">Datei umbenennen</string>
+    <string name="files_rename_folder">Ordner umbenennen</string>
+    <string name="files_root_name">Dateien</string>
+    <string name="files_search">Suchen</string>
+    <string name="files_share_destination_confirm">Hier speichern</string>
+    <string name="files_share_destination_title">Geteilte Dateien speichern unter</string>
+    <string name="files_share_needs_local">Laden Sie diese Dateien herunter, bevor Sie sie teilen</string>
+    <string name="files_show_in_file_manager">Im Dateimanager anzeigen</string>
+    <string name="files_sort">Sortieren</string>
+    <string name="files_sort_ascending">Aufsteigend</string>
+    <string name="files_sort_backup_status">Sicherungsstatus</string>
+    <string name="files_sort_date_added">Hinzugefügt am</string>
+    <string name="files_sort_date_modified">Geändert am</string>
+    <string name="files_sort_date_taken">Aufgenommen am</string>
+    <string name="files_sort_descending">Absteigend</string>
+    <string name="files_sort_name">Name</string>
+    <string name="files_sort_size">Größe</string>
+    <string name="files_sort_type">Typ</string>
+    <string name="files_unhide">Einblenden</string>
+    <string name="files_copied_all">%1$d kopiert</string>
+    <string name="files_copied_partial">%1$d von %2$d kopiert</string>
+    <string name="files_cut_count">%1$d ausgeschnitten. Öffnen Sie einen Ordner und drücken Sie Strg+V, um sie dorthin zu verschieben</string>
+    <string name="files_moving_to_trash">%1$d werden in den Papierkorb verschoben…</string>
+    <string name="files_queued_for_download">%1$d zum Herunterladen in der Warteschlange</string>
+    <string name="files_queued_for_upload">%1$d zum Hochladen in der Warteschlange</string>
+    <string name="files_queued_partial">%1$d in der Warteschlange, %2$d fehlgeschlagen</string>
+    <string name="files_removed_local_copies">%1$d lokale Kopien entfernt</string>
+    <string name="files_kept_offline_copies">%1$d offline verfügbare Datei(en) behalten</string>
+    <string name="files_sync_result">%1$d neu, %2$d aktualisiert</string>
+    <string name="upload_damaged_title">Upload beschädigt</string>
+    <string name="upload_damaged_message_one">„%1$s“ wurde nicht korrekt hochgeladen, daher wurde die defekte Kopie entfernt. Die Datei auf diesem Gerät wurde behalten. Wiederholen Sie es unter Übertragungen.</string>
+    <string name="upload_damaged_message_many">Diese Dateien wurden nicht korrekt hochgeladen, daher wurden die defekten Kopien entfernt. Die Dateien auf diesem Gerät wurden behalten. Wiederholen Sie es unter Übertragungen.</string>
+
+    <!-- File and folder info -->
+    <string name="info_added">Hinzugefügt</string>
+    <string name="info_backup">Sicherung</string>
+    <string name="info_backup_done">In Telegram gesichert</string>
+    <string name="info_backup_failed">Fehlgeschlagen</string>
+    <string name="info_backup_none">Nicht gesichert</string>
+    <string name="info_backup_queued">In der Warteschlange</string>
+    <string name="info_backup_uploading">Wird hochgeladen</string>
+    <string name="info_contents">Inhalt</string>
+    <string name="info_created">Erstellt</string>
+    <string name="info_details">Info</string>
+    <string name="info_duration">Dauer</string>
+    <string name="info_encrypted">Verschlüsselt</string>
+    <string name="info_extension">Dateiendung</string>
+    <string name="info_favorite">Favorit</string>
+    <string name="info_local_copy">Lokale Kopie</string>
+    <string name="info_modified">Geändert</string>
+    <string name="info_no">Nein</string>
+    <string name="info_path">Pfad</string>
+    <string name="info_folder">Ordner</string>
+    <string name="info_resolution">Auflösung</string>
+    <string name="info_sha256">SHA-256</string>
+    <string name="info_size">Größe</string>
+    <string name="info_type">Typ</string>
+    <string name="info_yes">Ja</string>
+
+    <!-- Notes -->
+    <string name="note_body_hint">Text, Links oder beides</string>
+    <string name="note_bold">Fett</string>
+    <string name="note_bullet">Aufzählung</string>
+    <string name="note_code">Code</string>
+    <string name="note_edit">Notiz bearbeiten</string>
+    <string name="note_edit_action">Text bearbeiten</string>
+    <string name="note_heading">Überschrift</string>
+    <string name="note_italic">Kursiv</string>
+    <string name="note_link">Link</string>
+    <string name="note_link_text">Text</string>
+    <string name="note_link_url">https://</string>
+    <string name="note_new">Neue Notiz</string>
+    <string name="note_not_editable">Nur Textdateien können hier bearbeitet werden</string>
+    <string name="note_quote">Zitat</string>
+    <string name="note_save">Speichern</string>
+    <string name="note_saved">Notiz gespeichert</string>
+    <string name="note_strikethrough">Durchgestrichen</string>
+    <string name="note_title_hint">Titel (optional)</string>
+
+    <!-- Gallery -->
+    <string name="album_not_in_folder">Nicht in einem Ordner</string>
+    <string name="gallery_albums_appear_organise_media">Alben erscheinen, sobald Sie Medien in Ordnern organisieren.</string>
+    <string name="gallery_no_albums">Keine Alben</string>
+    <string name="gallery_no_media">Keine Medien</string>
+    <string name="gallery_photos_videos_appear_here">Fotos und Videos erscheinen hier nach dem Import oder der Sicherung.</string>
+    <string name="gallery_tab_albums">Alben</string>
+    <string name="gallery_tab_all">Alle</string>
+    <string name="gallery_tab_photos">Fotos</string>
+    <string name="gallery_tab_videos">Videos</string>
+    <string name="gallery_title">Galerie</string>
+
+    <!-- Preview -->
+    <string name="preview_add_favorites">Zu Favoriten hinzufügen</string>
+    <string name="preview_added_favorites">Zu Favoriten hinzugefügt</string>
+    <string name="preview_archive">Archivieren</string>
+    <string name="preview_archive_failed">Archiv konnte nicht geöffnet werden</string>
+    <string name="preview_archive_format_title">%1$s-Archiv</string>
+    <string name="preview_archive_packed_summary">%1$s, gepackt aus %2$s</string>
+    <string name="preview_archive_packed_summary_saved">%1$s, gepackt aus %2$s, %3$d% kleiner</string>
+    <string name="preview_archived">Archiviert</string>
+    <string name="preview_back_10_seconds">10 Sekunden zurück</string>
+    <string name="preview_chevron">Pfeil</string>
+    <string name="preview_confirm_trash_file_message">"%1$s" wird in den Papierkorb verschoben. Sie können es später wiederherstellen.</string>
+    <string name="preview_download_view">Zum Ansehen herunterladen</string>
+    <string name="preview_extraction_supported_yet_download">Entpacken wird noch nicht unterstützt. Laden Sie das Archiv herunter, um es zu öffnen.</string>
+    <string name="preview_fetch_failed">Datei konnte nicht abgerufen werden</string>
+    <string name="preview_file_info">Dateiinfo</string>
+    <string name="preview_forward_10_seconds">10 Sekunden vor</string>
+    <string name="preview_hidden">Ausgeblendet</string>
+    <string name="preview_image_undecodable">Dieses Bildformat kann hier nicht angezeigt werden. Laden Sie es herunter und öffnen Sie es in einer anderen App.</string>
+    <string name="preview_local_copy_removed">Lokale Kopie entfernt</string>
+    <string name="preview_move_to_trash">In den Papierkorb verschieben?</string>
+    <string name="preview_next">Nächste Datei</string>
+    <string name="preview_no_copy_available">Keine lokale oder entfernte Kopie verfügbar</string>
+    <string name="preview_no_preview">Keine Vorschau</string>
+    <string name="preview_no_preview_for_type">Keine Vorschau für diesen Dateityp</string>
+    <string name="preview_nothing_to_remove">Nichts zu entfernen</string>
+    <string name="preview_only_zip">Nur ZIP-Archive können durchsucht werden.</string>
+    <string name="preview_open_link">Link öffnen</string>
+    <string name="preview_page_number">Seite %1$d</string>
+    <string name="preview_pdf_open_failed">PDF konnte nicht geöffnet werden</string>
+    <string name="preview_playback_speed">Wiedergabegeschwindigkeit</string>
+    <string name="preview_preparing">%1$s wird vorbereitet</string>
+    <string name="preview_previous">Vorherige Datei</string>
+    <string name="preview_progress_bytes">%1$s von %2$s</string>
+    <string name="preview_read_failed">Datei konnte nicht gelesen werden</string>
+    <string name="preview_document_failed">Dieses Dokument konnte nicht gelesen werden</string>
+    <string name="preview_document_empty">Dieses Dokument enthält nichts zum Anzeigen</string>
+    <string name="preview_document_truncated">Nur der erste Teil dieses Dokuments wird angezeigt</string>
+    <string name="preview_slide">Folie %1$d</string>
+    <string name="preview_remove_favorites">Aus Favoriten entfernen</string>
+    <string name="preview_removed_favorites">Aus Favoriten entfernt</string>
+    <string name="preview_requires_download">Diese Datei ist %1$s groß und nicht auf dieses Gerät heruntergeladen.</string>
+    <string name="preview_share_chooser_title">Teilen</string>
+    <string name="preview_share_copy">Kopie teilen</string>
+    <string name="preview_copy_image">Bild kopieren</string>
+    <string name="preview_image_copied">Bild kopiert</string>
+    <string name="preview_copy_image_failed">Bild konnte nicht kopiert werden</string>
+    <string name="preview_truncated_download_view">\nVorschau gekürzt. Laden Sie die Datei herunter, um sie vollständig anzusehen.</string>
+    <string name="preview_unarchive">Aus dem Archiv holen</string>
+    <string name="preview_unarchived">Aus dem Archiv geholt</string>
+    <string name="preview_unhidden">Eingeblendet</string>
+    <string name="preview_play_in_another_app">In anderer App abspielen</string>
+    <string name="preview_no_player_app">Keine App auf diesem Gerät kann das abspielen</string>
+    <string name="preview_stream_failed">Stream konnte nicht gestartet werden</string>
+
+    <!-- Player -->
+    <string name="player_audio_track">Audiospur</string>
+    <string name="player_subtitles">Untertitel</string>
+    <string name="player_subtitles_off">Aus</string>
+    <string name="player_track">Spur</string>
+    <string name="player_lock_controls">Steuerung sperren</string>
+    <string name="player_unlock_controls">Steuerung entsperren</string>
+    <string name="player_brightness">Helligkeit</string>
+    <string name="player_toggle_controls">Steuerung ein- oder ausblenden</string>
+    <string name="player_volume">Lautstärke</string>
+    <string name="player_track_unsupported">Auf diesem Gerät nicht unterstützt</string>
+    <string name="player_codec_unsupported">Dieses Gerät kann dieses Video nicht dekodieren. Laden Sie es herunter und spielen Sie es in einer anderen App ab.</string>
+    <string name="player_exit_full_screen">Vollbild beenden</string>
+    <string name="player_fewer_controls">Weniger Steuerelemente</string>
+    <string name="player_full_screen">Vollbild</string>
+    <string name="player_hide_subtitles">Untertitel ausblenden</string>
+    <string name="player_more_controls">Mehr Steuerelemente</string>
+    <string name="player_mute">Stummschalten</string>
+    <string name="player_picture_in_picture">Bild-im-Bild</string>
+    <string name="player_pause">Pausieren</string>
+    <string name="player_play">Abspielen</string>
+    <string name="player_playback_failed">Wiedergabe fehlgeschlagen</string>
+    <string name="player_repeat_off">Wiederholung aus</string>
+    <string name="player_repeat_one">Einzeln wiederholen</string>
+    <string name="player_replay">Erneut abspielen</string>
+    <string name="player_scaling">Skalierung</string>
+    <string name="player_skip_back">10 Sekunden zurück</string>
+    <string name="player_skip_forward">10 Sekunden vor</string>
+    <string name="player_show_subtitles">Untertitel einblenden</string>
+    <string name="player_unmute">Stummschaltung aufheben</string>
+
+    <!-- Collections -->
+    <string name="collection_archived_empty">Archivierte Dateien sind aus dem Weg, bleiben aber gesichert.</string>
+    <string name="collection_archived_subtitle">In der Hauptansicht ausgeblendet</string>
+    <string name="collection_archived_title">Archiviert</string>
+    <string name="collection_empty_title">Nichts in %1$s</string>
+    <string name="collection_favorites_empty">Markieren Sie eine Datei mit einem Stern, um sie hier zu behalten.</string>
+    <string name="collection_favorites_subtitle">Mit Stern markierte Dateien</string>
+    <string name="collection_favorites_title">Favoriten</string>
+    <string name="collection_hidden_empty">Ausgeblendete Dateien erscheinen nicht beim Durchsuchen und in der Galerie.</string>
+    <string name="collection_hidden_subtitle">Nur hier sichtbar</string>
+    <string name="collection_hidden_title">Ausgeblendet</string>
+    <string name="collection_offline_title">Offline-Dateien</string>
+    <string name="collection_offline_subtitle">Ohne Internet öffnen</string>
+    <string name="collection_offline_empty">Machen Sie eine Datei oder einen Ordner offline verfügbar, um sie ohne Internet zu öffnen.</string>
+    <string name="collection_offline_on_device">%1$s auf diesem Gerät</string>
+    <string name="collection_offline_downloading">Wird heruntergeladen</string>
+    <string name="collection_offline_not_downloaded">Noch nicht heruntergeladen</string>
+    <string name="collection_offline_download_missing">Fehlende Dateien herunterladen</string>
+    <string name="collection_remove_from">Aus %1$s entfernen</string>
+
+    <!-- Trash -->
+    <string name="trash">Papierkorb</string>
+    <string name="trash_auto_clear_after_days">Elemente werden nach %1$d Tagen endgültig gelöscht.</string>
+    <string name="trash_delete_permanently">Endgültig löschen?</string>
+    <string name="trash_delete_selected_message">%1$d Elemente, einschließlich des gesamten Inhalts ausgewählter Ordner, werden endgültig von diesem Gerät und aus Telegram gelöscht.</string>
+    <string name="trash_empty">Papierkorb ist leer</string>
+    <string name="trash_empty_trash_action">Papierkorb leeren</string>
+    <string name="trash_empty_trash_title">Papierkorb leeren?</string>
+    <string name="trash_items_permanently_deleted_device">Alle Elemente werden endgültig von diesem Gerät und aus Telegram gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="trash_kept_until_removed">Gelöschte Elemente bleiben hier, bis Sie sie entfernen.</string>
+    <string name="trash_restores_with_folder">Wird mit dem Ordner wiederhergestellt</string>
+    <string name="trash_trashed_at">Gelöscht: %1$s</string>
+    <string name="trash_delete_partial">%1$d von %2$d konnten nicht gelöscht werden</string>
+    <string name="trash_deleted_permanently">%1$d endgültig gelöscht</string>
+    <string name="trash_emptying">Papierkorb wird geleert…</string>
+    <string name="trash_restored">%1$d wiederhergestellt</string>
+    <string name="trash_restored_partial">%1$d wiederhergestellt, %2$d fehlgeschlagen</string>
+    <plurals name="trash_deleting_items"><item quantity="one">%1$d Element wird gelöscht…</item><item quantity="other">%1$d Elemente werden gelöscht…</item></plurals>
+    <plurals name="trash_restoring_items"><item quantity="one">%1$d Element wird wiederhergestellt…</item><item quantity="other">%1$d Elemente werden wiederhergestellt…</item></plurals>
+
+    <!-- Transfers -->
+    <string name="transfer_stage_joining">Teile werden zusammengefügt</string>
+    <string name="transfer_stage_sealing">Teil wird verschlüsselt</string>
+    <string name="transfer_stage_verifying">Datei wird geprüft</string>
+    <string name="transfer_eta_seconds">%1$d Sek.</string>
+    <string name="transfer_eta_minutes">%1$d Min. %2$d Sek.</string>
+    <string name="transfer_eta_hours">%1$d Std. %2$d Min.</string>
+    <string name="transfer_type_backup">Sicherung</string>
+    <string name="transfer_type_download">Download</string>
+    <string name="transfer_type_restore">Wiederherstellung</string>
+    <string name="transfer_type_upload">Upload</string>
+    <string name="transfers">Übertragungen</string>
+    <string name="transfers_cancel">Alle abbrechen</string>
+    <string name="transfers_cancel_transfers">Alle Übertragungen abbrechen?</string>
+    <string name="transfers_clear_finished">Abgeschlossene entfernen</string>
+    <string name="transfers_clear_finished_transfers">Abgeschlossene Übertragungen entfernen?</string>
+    <string name="transfers_completed_canceled_entries_removed">Abgeschlossene und abgebrochene Einträge werden aus dieser Liste entfernt. Ihre Dateien sind nicht betroffen.</string>
+    <string name="transfers_failed">Fehlgeschlagen</string>
+    <string name="transfers_failed_downloads">Fehlgeschlagene Downloads</string>
+    <string name="transfers_failed_transfers">Fehlgeschlagene Übertragungen</string>
+    <string name="transfers_failed_uploads">Fehlgeschlagene Uploads</string>
+    <string name="transfers_no_transfers">Keine Übertragungen</string>
+    <string name="transfers_pause">Alle pausieren</string>
+    <string name="transfers_queued_running_paused_failed">Wartende, laufende, pausierte und fehlgeschlagene Übertragungen werden abgebrochen. Bereits hochgeladene Dateien bleiben in Telegram.</string>
+    <string name="transfers_resume">Alle fortsetzen</string>
+    <string name="transfers_section_active">Aktiv</string>
+    <string name="transfers_section_finished">Abgeschlossen</string>
+    <string name="transfers_section_paused">Pausiert</string>
+    <string name="transfers_uploads_downloads_appear_here">Uploads und Downloads erscheinen hier.</string>
+
+    <!-- Drives and channels -->
+    <string name="channels_channel_container">channel-container</string>
+    <string name="channels_create_one_teledrive_store">Erstellen Sie eines, und TeleDrive speichert Ihre Dateien in diesem privaten Kanal.</string>
+    <string name="channels_creates_private_channel_account">Erstellt einen privaten Kanal in Ihrem Konto. Der Name hilft Ihnen, Ihre Laufwerke zu unterscheiden.</string>
+    <string name="channels_creating_drive">Laufwerk wird erstellt</string>
+    <string name="channels_delete_confirm_hint">Geben Sie %1$s zur Bestätigung ein</string>
+    <string name="channels_delete_message">Der Kanal und alle %1$d Dateien darin (%2$s) werden endgültig aus Telegram gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="channels_delete_telegram">Aus Telegram löschen</string>
+    <string name="channels_delete_title">%1$s löschen?</string>
+    <string name="channels_deleting">Kanal wird gelöscht</string>
+    <string name="channels_drive_actions">Laufwerksaktionen</string>
+    <string name="channels_drive_name">Laufwerksname</string>
+    <string name="channels_look_drives">Nach Laufwerken suchen</string>
+    <string name="channels_looking_for_drives">Laufwerke werden gesucht</string>
+    <string name="channels_new_drive">Neues Laufwerk</string>
+    <string name="channels_no_drives_yet">Noch keine Laufwerke</string>
+    <string name="channels_open_drive">Laufwerk öffnen</string>
+    <string name="channels_opening_drive">Laufwerk wird geöffnet</string>
+    <string name="channels_removed_missing">%1$d Laufwerk entfernt, dessen Kanal nicht mehr existiert</string>
+    <string name="channels_rename_drive">Laufwerk umbenennen</string>
+    <string name="channels_renames_channel_telegram_well">Benennt auch den Kanal in Telegram um.</string>
+    <string name="channels_renaming">Wird umbenannt</string>
+    <string name="channels_change_picture">Bild ändern</string>
+    <string name="channels_pause_backup">Sicherung pausieren</string>
+    <string name="channels_resume_backup">Sicherung fortsetzen</string>
+    <string name="channels_backup_paused">Sicherung pausiert</string>
+    <string name="channels_choose_from_device">Vom Gerät auswählen</string>
+    <string name="channels_remove_picture">Bild entfernen</string>
+    <string name="channels_updating_picture">Bild wird aktualisiert…</string>
+
+    <!-- Settings home -->
+    <string name="settings">Einstellungen</string>
+    <string name="settings_section_about_subtitle">Version, Links und Updates</string>
+    <string name="settings_section_about_title">Über</string>
+    <string name="settings_section_account_subtitle">Telegram-Sitzung, Synchronisierung, Abmelden</string>
+    <string name="settings_section_account_title">Konto</string>
+    <string name="settings_section_advanced_subtitle">Übertragungen, Wiederholungen, Proxy, Protokollierung</string>
+    <string name="settings_section_advanced_title">Erweitert</string>
+    <string name="settings_section_appearance_subtitle">Design, Raster, Layout</string>
+    <string name="settings_section_appearance_title">Darstellung</string>
+    <string name="settings_section_backup_subtitle">Ordner, Zeitplan, Netzwerk</string>
+    <string name="settings_section_backup_title">Sicherung</string>
+    <string name="settings_section_notifications_subtitle">Fortschritts- und Fehlermeldungen</string>
+    <string name="settings_section_notifications_title">Benachrichtigungen</string>
+    <string name="settings_section_permissions_subtitle">Medienzugriff, Benachrichtigungen</string>
+    <string name="settings_section_permissions_title">Berechtigungen</string>
+    <string name="settings_section_playback_subtitle">Streaming, Audio im Hintergrund</string>
+    <string name="settings_section_playback_title">Wiedergabe</string>
+    <string name="settings_section_security_subtitle">App-Sperre, Verschlüsselung</string>
+    <string name="settings_section_security_title">Sicherheit</string>
+    <string name="settings_section_storage_subtitle">Cache, Papierkorb automatisch leeren</string>
+    <string name="settings_section_storage_title">Speicher</string>
+
+    <!-- Settings: account -->
+    <string name="settings_files_stay_telegram_channel">Ihre Dateien bleiben im Telegram-Kanal. Dieses Gerät verwirft seinen Index, seine Miniaturansichten und Caches und erstellt sie neu, wenn Sie sich erneut anmelden.</string>
+    <string name="settings_log">Abmelden</string>
+    <string name="settings_log_telegram">Von Telegram abmelden?</string>
+    <string name="settings_reading_channel">Ihr Speicherkanal wird gelesen</string>
+    <string name="settings_rebuild_index_telegram">Index aus Telegram neu erstellen</string>
+    <string name="settings_removes_session_stored_api">Entfernt die Sitzung und die gespeicherten API-Zugangsdaten</string>
+    <string name="settings_restores_file_list">Stellt die Dateiliste aus Ihrem Speicherkanal wieder her</string>
+    <string name="settings_shown_channels_private_owned">Angezeigte Kanäle sind privat, gehören Ihnen und heißen TeleDrive.</string>
+    <string name="settings_state_connected">Verbunden</string>
+    <string name="settings_state_connecting">Verbindung wird hergestellt</string>
+    <string name="settings_state_syncing">Wird synchronisiert</string>
+    <string name="settings_state_waiting_network">Warten auf Netzwerk</string>
+    <string name="settings_switch_drives_create_another">Laufwerk wechseln, ein weiteres erstellen oder eines entfernen</string>
+    <string name="settings_telegram_account">Telegram-Konto</string>
+
+    <!-- Settings: backup -->
+    <string name="settings_add">Hinzufügen</string>
+    <string name="settings_add_another_folder">Weiteren Ordner hinzufügen</string>
+    <string name="settings_automatic_backup">Automatische Sicherung</string>
+    <string name="settings_back_new_media_instantly">Neue Medien sofort sichern</string>
+    <string name="settings_back_new_files_instantly">Neue Dateien sofort sichern</string>
+    <string name="settings_backup_folders_title">Sicherungsordner</string>
+    <string name="settings_group_style">Stil</string>
+    <string name="settings_group_layout">Layout</string>
+    <string name="settings_group_content">Inhalt</string>
+    <string name="settings_group_files">Dateien</string>
+    <string name="settings_group_space">Speicherplatz</string>
+    <string name="settings_group_privacy">Datenschutz</string>
+    <string name="settings_group_encryption">Verschlüsselung</string>
+    <string name="settings_group_schedule">Zeitplan</string>
+    <string name="settings_group_rules">Regeln</string>
+    <string name="settings_group_network">Netzwerk</string>
+    <string name="settings_group_transfers">Übertragungen</string>
+    <string name="settings_group_debugging">Fehlersuche</string>
+    <string name="settings_backup_interval">Sicherungsintervall</string>
+    <string name="settings_folder_unreadable">Dieser Ordner kann nicht direkt gelesen werden</string>
+    <string name="settings_no_folders_selected">Keine Ordner ausgewählt, daher bewirkt die Ordnersicherung nichts. Manuelle Uploads unter Dateien sind nicht betroffen.</string>
+    <string name="settings_only_charging">Nur beim Laden</string>
+    <string name="settings_remove_backup_folder">Sicherungsordner entfernen?</string>
+    <string name="settings_skip_files_larger_than">Dateien überspringen, die größer sind als</string>
+    <string name="settings_uploads_photos_videos_soon">Lädt Fotos und Videos hoch, sobald sie erscheinen</string>
+    <string name="settings_uploads_new_files_soon">Lädt neue und geänderte Dateien hoch, sobald sie erscheinen</string>
+    <string name="settings_wi_fi_only">Nur über WLAN sichern</string>
+    <string name="settings_wi_fi_only_summary">Automatische Sicherungen warten auf ein Netzwerk ohne Volumenbegrenzung</string>
+    <string name="settings_start_with_computer">Mit dem Computer starten</string>
+    <string name="settings_start_with_computer_summary">Startet im Infobereich, damit Sicherungen weiterlaufen</string>
+
+    <!-- Settings: storage -->
+    <string name="settings_auto_clear_trash">Papierkorb automatisch leeren</string>
+    <string name="settings_cache_current_size">Aktuell %1$s</string>
+    <string name="settings_cache_limit">Cache-Limit</string>
+    <string name="settings_cached_previews_thumbnails_temporary">Zwischengespeicherte Vorschauen, Miniaturansichten und temporäre Dateien werden entfernt. Ihre Dateien und Sicherungen sind nicht betroffen.</string>
+    <string name="settings_clear_cache_action">Cache leeren</string>
+    <string name="settings_clear_cache_title">Cache leeren?</string>
+    <string name="settings_download_location">Download-Speicherort</string>
+    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_reset">Download-Speicherort zurücksetzen</string>
+    <string name="settings_free_up_subtitle">%1$s an gesicherten Dateien lokal gespeichert</string>
+    <string name="settings_free_up_none">Keine gesicherten Dateien belegen lokalen Speicher</string>
+    <string name="settings_clear_thumbnails_action">Miniaturansichten löschen</string>
+    <string name="settings_clear_thumbnails_title">Miniaturansichten löschen?</string>
+    <string name="settings_free_up_space_started">Speicherplatz wird im Hintergrund freigegeben</string>
+    <string name="settings_free_up_space_title">%1$s freigeben?</string>
+    <string name="settings_keep_folder_structure">Ordnerstruktur beibehalten</string>
+    <string name="settings_keep_folder_structure_summary">Erstellt beim Herunterladen Ihre TeleDrive-Ordner neu. Wenn aus, werden Dateien direkt im TeleDrive-Ordner gespeichert.</string>
+    <string name="settings_delete_after_upload">Lokale Kopie nach der Sicherung löschen</string>
+    <string name="settings_delete_after_upload_summary">Entfernt die Datei von diesem Gerät, sobald sie im Kanal gespeichert ist und ihr Hash noch übereinstimmt. Offline verfügbare Dateien werden nie entfernt.</string>
+    <string name="settings_gallery_previews_regenerated_browse">Galerievorschauen werden beim Durchsuchen neu erstellt. Ihre Dateien sind nicht betroffen.</string>
+    <string name="settings_local_copies_files_already">Lokale Kopien von bereits in Telegram gesicherten Dateien werden von diesem Gerät gelöscht. Sie bleiben in Ihrem Telegram-Kanal und können erneut heruntergeladen werden.</string>
+
+    <!-- Settings: security -->
+    <string name="settings_app_lock">App-Sperre</string>
+    <string name="settings_auto_lock">Automatisch sperren nach</string>
+    <string name="settings_back_encryption_key">Verschlüsselungsschlüssel sichern</string>
+    <string name="settings_block_screenshots">Screenshots blockieren</string>
+    <string name="settings_block_screenshots_app_lock">Immer aktiv, solange die App-Sperre an ist</string>
+    <string name="settings_change_passphrase">Wiederherstellungs-Passphrase ändern</string>
+    <string name="settings_confirm_removing_lock">Bestätigen Sie Ihre Identität, bevor die Sperre entfernt wird</string>
+    <string name="settings_encrypt_thumbnails">Miniaturansichten verschlüsseln</string>
+    <string name="settings_encrypt_uploads">Uploads verschlüsseln</string>
+    <string name="settings_encryption_stays_off">Die Verschlüsselung bleibt aus, bis eine Passphrase festgelegt ist</string>
+    <string name="settings_enter_passphrase_used_backing">Geben Sie die Passphrase ein, die Sie beim Sichern des Schlüssels verwendet haben.</string>
+    <string name="settings_files_sealed_leaving_device">Dateien werden verschlüsselt, bevor sie dieses Gerät verlassen. Erfordert eine Wiederherstellungs-Passphrase.</string>
+    <string name="settings_hides_app_screenshots_screen">Verbirgt die App in Screenshots, Bildschirmaufnahmen und der Vorschau der letzten Apps</string>
+    <string name="settings_hint_optional">Hinweis (optional)</string>
+    <string name="settings_key_backup_stored">Die Schlüsselsicherung ist in Ihrem Telegram-Kanal gespeichert</string>
+    <string name="settings_no_key_backup_found">In Ihrem Speicherkanal wurde keine Schlüsselsicherung gefunden.</string>
+    <string name="settings_no_recovery_passphrase">Keine Wiederherstellungs-Passphrase</string>
+    <string name="settings_passphrase">Passphrase</string>
+    <string name="settings_passphrase_min_length">Mindestens %1$d Zeichen</string>
+    <string name="settings_passphrases_do_not_match">Passphrasen stimmen nicht überein</string>
+    <string name="settings_protects_cached_previews_device">Schützt zwischengespeicherte Vorschauen mit einem gerätegebundenen Schlüssel. Keine Passphrase nötig. Langsamere Galerie.</string>
+    <string name="settings_looking_for_key_backup">Suche nach der Schlüsselsicherung dieses Laufwerks…</string>
+    <string name="settings_key_backup_check_failed">Schlüsselsicherung konnte nicht geprüft werden. Zum Wiederholen tippen.</string>
+    <string name="settings_key_on_device">Der Schlüssel dieses Laufwerks ist bereits auf diesem Gerät</string>
+    <string name="settings_repeat_passphrase">Passphrase wiederholen</string>
+    <string name="settings_require_fingerprint_screen_lock">Fingerabdruck oder Displaysperre verlangen</string>
+    <string name="settings_required_before_encrypt">Erforderlich, bevor Uploads verschlüsselt werden können</string>
+    <string name="settings_required_encryption_key_wrapped">Für die Verschlüsselung erforderlich. Ihr Schlüssel wird mit dieser Passphrase geschützt und in Ihrem Telegram-Kanal gespeichert, sodass Sie Dateien auf einem neuen Gerät wiederherstellen können. Telegram sieht die Passphrase nie.</string>
+    <string name="settings_restore_encryption_key">Verschlüsselungsschlüssel wiederherstellen</string>
+    <string name="settings_save_backup">Sicherung speichern</string>
+    <string name="settings_set">Festlegen</string>
+    <string name="settings_set_passphrase">Wiederherstellungs-Passphrase festlegen</string>
+    <string name="settings_stored_unencrypted_never_put">Wird unverschlüsselt gespeichert. Geben Sie hier nie die Passphrase ein.</string>
+    <string name="settings_turn_off_app_lock">App-Sperre ausschalten</string>
+    <string name="settings_unlock_files_encrypted_earlier">Dateien entsperren, die mit einer früheren Passphrase verschlüsselt wurden, auf diesem oder einem anderen Gerät</string>
+    <string name="settings_uploads_stay_unencrypted_set">Uploads bleiben unverschlüsselt, bis Sie eine festlegen. Bereits auf diesem Gerät verschlüsselte Dateien können trotzdem einbezogen werden.</string>
+    <string name="settings_nothing_to_remove">Nichts zu entfernen</string>
+
+    <!-- Settings: appearance -->
+    <string name="settings_archived_shortcut">Verknüpfung „Archiviert“</string>
+    <string name="settings_compact_layout">Kompaktes Layout</string>
+    <string name="settings_tighter_list_rows_without">Engere Listenzeilen ohne Größen- und Datumszeile</string>
+    <string name="settings_liquid_glass">Liquid Glass</string>
+    <string name="settings_liquid_glass_summary">Glaseffekt auf der Navigationsleiste und den Symbolleisten.</string>
+    <string name="settings_liquid_glass_battery_saver">Im Energiesparmodus ausschalten</string>
+    <string name="settings_liquid_glass_battery_saver_summary">Verwendet einfarbige Leisten, solange der Energiesparmodus an ist.</string>
+    <string name="settings_gallery_grid_columns">Rasterspalten in der Galerie</string>
+    <string name="settings_gallery_grid_view">Rasteransicht in der Galerie</string>
+    <string name="settings_grid_columns">Rasterspalten in Dateien</string>
+    <string name="settings_grid_view">Rasteransicht in Dateien</string>
+    <string name="settings_hidden_shortcut">Verknüpfung „Ausgeblendet“</string>
+    <string name="settings_recent_files">Neueste Dateien</string>
+    <string name="settings_recent_files_subtitle">Zeigt zuletzt hinzugefügte Dateien auf dem Startbildschirm</string>
+    <string name="settings_shows_archived_collection_home">Zeigt die Sammlung Archiviert auf dem Startbildschirm</string>
+    <string name="settings_shows_hidden_collection_home">Zeigt die Sammlung Ausgeblendet auf dem Startbildschirm</string>
+    <string name="settings_theme">Design</string>
+    <string name="settings_language">Sprache</string>
+    <string name="settings_app_icon">App-Symbol</string>
+    <string name="settings_theme_color">Designfarbe</string>
+    <string name="settings_color_style">Farbstil</string>
+    <string name="settings_color_style_system">Folgt den Systemfarben</string>
+    <string name="settings_pure_black">Reines Schwarz</string>
+    <string name="settings_pure_black_summary">Schwarzen Hintergrund im dunklen Modus verwenden.</string>
+    <string name="settings_app_icon_note_android">Manche Launcher entfernen die Verknüpfung auf dem Startbildschirm, wenn sich das Symbol ändert.</string>
+    <string name="settings_app_icon_note_desktop">Ändert das Fenster- und Taskleistensymbol, während TeleDrive läuft.</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_system">Systemeinstellung</string>
+
+    <!-- Settings: playback -->
+    <string name="settings_background_playback">Wiedergabe im Hintergrund</string>
+    <string name="settings_resume_playback">Wiedergabe fortsetzen</string>
+    <string name="settings_resume_playback_summary">Videos und Audio dort fortsetzen, wo Sie aufgehört haben</string>
+    <string name="settings_play_videos_load_instead">Videos während des Ladens abspielen, statt sie erst herunterzuladen</string>
+    <string name="settings_stream_downloading">Vor dem Herunterladen streamen</string>
+
+    <!-- Settings: notifications -->
+    <string name="settings_backup_results">Sicherungsergebnisse</string>
+    <string name="settings_failures">Fehler</string>
+
+    <!-- Settings: advanced -->
+    <string name="settings_debug_logging">Debug-Protokollierung</string>
+    <string name="settings_share_debug_log">Protokoll teilen</string>
+    <string name="settings_share_debug_log_subtitle">Debug-Protokoll senden, um es einem Fehlerbericht beizufügen</string>
+    <string name="settings_debug_log_empty">Noch nichts protokolliert. Reproduzieren Sie das Problem und teilen Sie dann das Protokoll.</string>
+    <string name="settings_link_previews">Linkvorschauen</string>
+    <string name="settings_link_previews_subtitle">Telegram ruft Titel und Bild für gespeicherte Links ab</string>
+    <string name="settings_parallel_transfers">Parallele Übertragungen</string>
+    <string name="settings_proxy">Proxy</string>
+    <string name="settings_proxy_subtitle">Telegram erreichen, wo es blockiert ist</string>
+    <string name="settings_retry_attempts">Wiederholungsversuche</string>
+    <string name="settings_transfers_wi_fi_only">Nur über WLAN übertragen</string>
+    <string name="settings_transfers_wi_fi_only_summary">Gilt für Uploads und Downloads, die Sie selbst starten</string>
+
+    <!-- Exclusions -->
+    <string name="exclusions_change_file">Datei ändern</string>
+    <string name="exclusions_change_folder">Ordner ändern</string>
+    <string name="exclusions_choose_file">Datei auswählen</string>
+    <string name="exclusions_choose_folder">Ordner auswählen</string>
+    <string name="exclusions_dot_names">Namen, die mit einem Punkt beginnen</string>
+    <string name="exclusions_size_in_bytes">Größe in Byte</string>
+    <string name="exclusions_type_extension">Dateiendung</string>
+    <string name="exclusions_type_file">Datei</string>
+    <string name="exclusions_type_folder">Ordner</string>
+    <string name="exclusions_type_hidden">Versteckte Dateien</string>
+    <string name="exclusions_type_max_size">Max. Größe</string>
+    <string name="exclusions_type_mime">Typ</string>
+    <string name="exclusions_type_pattern">Muster</string>
+    <string name="settings_add_exclusion">Ausnahme hinzufügen</string>
+    <string name="settings_choose_folder_device">Beliebigen Ordner auf diesem Gerät auswählen</string>
+    <string name="settings_drive_own_key">Dieses Laufwerk hat einen eigenen Schlüssel</string>
+    <string name="settings_excluded_files_folders_skipped">Ausgenommene Dateien und Ordner werden bei der automatischen Sicherung übersprungen.</string>
+    <string name="settings_exclusion_remove_message">"%1$s" wird wieder in Sicherungen einbezogen.</string>
+    <string name="settings_exclusions">Ausnahmen</string>
+    <string name="settings_files_folders_skipped_backup">Von der Sicherung übersprungene Dateien und Ordner</string>
+    <string name="settings_item_lives_app_cloud">Dieses Element liegt in einer App oder bei einem Cloud-Anbieter ohne Gerätepfad. Fügen Sie stattdessen eine Muster-Regel hinzu.</string>
+    <string name="settings_no_exclusions">Keine Ausnahmen</string>
+    <string name="settings_remove">Entfernen</string>
+    <string name="settings_remove_exclusion">Ausnahme entfernen?</string>
+    <string name="settings_skips_every_file_folder">Überspringt alle Dateien und Ordner, deren Name mit einem Punkt beginnt, etwa .thumbnails oder .trashed-Dateien.</string>
+
+    <!-- Proxy -->
+    <string name="proxy_add">Proxy hinzufügen</string>
+    <string name="proxy_add_one_first">Speichern Sie einen Proxy, bevor Sie dies einschalten</string>
+    <string name="proxy_delete_action">Löschen</string>
+    <string name="proxy_delete_message">%1$s wird aus der Liste entfernt.</string>
+    <string name="proxy_delete_title">Diesen Proxy löschen?</string>
+    <string name="proxy_edit">Bearbeiten</string>
+    <string name="proxy_endpoint">%1$s \u00b7 %2$s:%3$d</string>
+    <string name="proxy_host">Server</string>
+    <string name="proxy_import">Importieren</string>
+    <string name="proxy_link">Proxy-Link</string>
+    <string name="proxy_link_imported">%1$s gespeichert</string>
+    <string name="proxy_link_not_recognised">Dieser Link ist kein Proxy-Link</string>
+    <string name="proxy_name_optional">Name (optional)</string>
+    <string name="proxy_none_saved">Keine Proxys gespeichert</string>
+    <string name="proxy_none_saved_summary">Fügen Sie einen hinzu oder fügen Sie einen Link ein, den jemand mit Ihnen geteilt hat</string>
+    <string name="proxy_password_optional">Passwort (optional)</string>
+    <string name="proxy_paste_link">Link einfügen</string>
+    <string name="proxy_paste_link_summary">Proxys werden meist als tg://- oder t.me-Link geteilt. Fügen Sie einen hier ein, und die Angaben werden automatisch ausgefüllt.</string>
+    <string name="proxy_port">Port-Nummer</string>
+    <string name="proxy_reachable">Telegram hat geantwortet</string>
+    <string name="proxy_route_needs_one">Speichern Sie unten einen Server, um dies einzuschalten</string>
+    <string name="proxy_route_off_summary">Telegram wird direkt erreicht</string>
+    <string name="proxy_route_on_summary">Telegram wird über den ausgewählten Server erreicht</string>
+    <string name="proxy_route_through">Über einen Proxy verbinden</string>
+    <string name="proxy_saved">Gespeicherte Server</string>
+    <string name="proxy_secret">Geheimschlüssel</string>
+    <string name="proxy_test">Testen</string>
+    <string name="proxy_server_reachable">Server erreichbar, melden Sie sich für einen vollständigen Test an</string>
+    <string name="proxy_testing">Wird getestet</string>
+    <string name="proxy_title">Proxy</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_mtproto">MTProto</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="proxy_unreachable">Keine Antwort über diesen Server</string>
+    <string name="proxy_username_optional">Benutzername (optional)</string>
+
+    <!-- Backup folders -->
+    <string name="backup">Sicherung</string>
+    <string name="backup_folder_camera">Kamera (DCIM)</string>
+    <string name="backup_folder_documents">Dokumente</string>
+    <string name="backup_folder_downloads">Downloads</string>
+    <string name="backup_folder_movies">Filme</string>
+    <string name="backup_folder_pictures">Bilder</string>
+    <string name="backup_folder_remove_message">%1$s wird nicht mehr gesichert. Bereits hochgeladene Dateien bleiben in Telegram.</string>
+    <string name="backup_folder_subtitle">%1$s \u00b7 %2$s</string>
+    <string name="backup_folder_when_changed">Wenn sich eine Datei ändert</string>
+    <string name="backup_folder_keep_versions">Jede Version behalten</string>
+    <string name="backup_folder_keep_versions_summary">Geänderte Dateien werden als neue Kopien hochgeladen</string>
+    <string name="backup_folder_replace">Alte Kopie ersetzen</string>
+    <string name="backup_folder_replace_summary">Die vorherige Version wird in den Papierkorb verschoben</string>
+    <string name="settings_remove_backup_folder_action">Ordner entfernen</string>
+    <string name="backup_interval_with_sweep">%1$s \u00b7 mit Nachholscan</string>
+    <string name="backup_paused">Sicherung ist pausiert</string>
+
+    <!-- Permissions -->
+    <string name="permission_all_files_rationale">Erforderlich, um Dokumente, Downloads und Ordner auf der SD-Karte zu sichern</string>
+    <string name="permission_all_files_title">Zugriff auf alle Dateien</string>
+    <string name="permission_battery_rationale">Hält Uploads und Synchronisierung am Laufen, nachdem Sie TeleDrive geschlossen haben</string>
+    <string name="permission_battery_title">Uneingeschränkte Akkunutzung</string>
+    <string name="permission_missing_message">TeleDrive kann ohne Berechtigung nicht auf Ihre %1$s zugreifen.</string>
+    <string name="permission_not_allowed">Nicht erlaubt \u00b7 %1$s</string>
+    <string name="permission_notifications_rationale">Zeigt den Fortschritt von Übertragungen und Sicherungen an</string>
+    <string name="permission_notifications_title">Benachrichtigungen</string>
+    <string name="permission_photos_rationale">Erforderlich, um Fotos zu sichern</string>
+    <string name="permission_photos_title">Fotos</string>
+    <string name="permission_separator"> und </string>
+    <string name="permission_videos_rationale">Erforderlich, um Videos zu sichern</string>
+    <string name="permission_videos_title">Videos</string>
+    <string name="permissions_allowed">Erlaubt</string>
+    <string name="permissions_not_allowed">Nicht erlaubt</string>
+    <string name="permissions_not_allowed_optional">Nicht erlaubt, optional</string>
+
+    <!-- Folder Picker -->
+    <string name="picker_folder_create_failed">Ordner konnte nicht erstellt werden</string>
+    <string name="picker_folder_unreadable">Ordnerinhalt kann nicht gelesen werden</string>
+    <string name="picker_folder_unreadable_hint">Erteilen Sie in den Einstellungen Zugriff auf alle Dateien oder verwenden Sie unten die SAF-Auswahl des Systems.</string>
+    <string name="picker_internal_storage">Interner Speicher</string>
+    <string name="picker_select_this_folder">Diesen Ordner auswählen</string>
+    <string name="picker_title_select_folder">Ordner auswählen</string>
+    <string name="picker_use_saf">SAF-Auswahl des Systems verwenden</string>
+
+    <!-- About -->
+    <string name="about_auto_check">Automatisch prüfen</string>
+    <string name="about_auto_check_summary">Sucht einmal täglich nach einer neuen Version</string>
+    <string name="about_check_updates">Nach Updates suchen</string>
+    <string name="about_check_updates_summary">Vergleicht diesen Build mit der neuesten Version</string>
+    <string name="about_checking">Wird geprüft…</string>
+    <string name="about_donate">Einen Kaffee spendieren</string>
+    <string name="about_donate_summary">Unterstützen Sie die Arbeit hinter der App</string>
+    <string name="about_no_update">Sie verwenden die neueste Version</string>
+    <string name="about_section_project">Projekt</string>
+    <string name="about_section_updates">Updates</string>
+    <string name="about_source_code">Quellcode</string>
+    <string name="about_source_code_summary">Projekt auf GitHub ansehen</string>
+    <string name="about_tagline">Ihr eigenes Cloud-Laufwerk, gespeichert in einem privaten Telegram-Kanal.</string>
+    <string name="about_telegram">Telegram-Kanal</string>
+    <string name="about_telegram_summary">Versionsankündigungen und Diskussion</string>
+    <string name="about_update_download">Herunterladen</string>
+    <string name="about_update_from">Installiert %1$s, verfügbar %2$s</string>
+    <string name="about_update_later">Später</string>
+    <string name="about_update_ready">Version %1$s kann heruntergeladen werden</string>
+    <string name="about_update_title">Auf %1$s aktualisieren</string>
+    <string name="about_version">Version %1$s</string>
+
+    <!-- Snackbar messages -->
+    <string name="message_backing_up_new_folder">Neuer Ordner wird gesichert</string>
+    <string name="message_cache_cleared">Cache geleert</string>
+    <string name="message_created_drive">%1$s erstellt</string>
+    <string name="message_download_queued">Download in der Warteschlange</string>
+    <string name="message_key_backup_saved">Schlüsselsicherung in Telegram gespeichert</string>
+    <string name="message_key_restored">Verschlüsselungsschlüssel wiederhergestellt, wird neu indexiert</string>
+    <string name="message_moved_count">%1$d verschoben</string>
+    <string name="message_moved_to_trash">In den Papierkorb verschoben</string>
+    <string name="message_folder_deleted">Dieser Ordner wurde gelöscht</string>
+    <string name="message_folder_merged">Dieser Ordner wurde mit einem anderen Ordner gleichen Namens zusammengeführt</string>
+    <string name="message_file_deleted">Diese Datei wurde gelöscht</string>
+    <string name="message_moved_to_trash_count">%1$d in den Papierkorb verschoben</string>
+    <string name="message_nothing_to_download">Nichts herunterzuladen</string>
+    <string name="message_rebuild_done">Neu erstellt: %1$d hinzugefügt, %2$d aktualisiert, %3$d entfernt</string>
+    <string name="message_renamed">Umbenannt</string>
+    <string name="message_thumbnails_cleared">Miniaturansichten gelöscht</string>
+    <string name="message_trash_emptied">Papierkorb geleert</string>
+    <string name="message_upload_queued">Upload in der Warteschlange</string>
+    <string name="message_wrong_passphrase">Falsche Passphrase</string>
+
+    <!-- Error messages -->
+    <string name="error_authentication_failed">Authentifizierung fehlgeschlagen</string>
+    <string name="error_backup_running">Eine Sicherung läuft bereits</string>
+    <string name="error_channel_limit">Ihr Telegram-Konto hat sein Limit für Kanäle und Gruppen erreicht. Verlassen oder löschen Sie einige in Telegram und versuchen Sie es dann erneut.</string>
+    <string name="error_encryption_failed">Verschlüsselung fehlgeschlagen</string>
+    <string name="error_file_too_large">Datei ist %1$s groß. Limit ist %2$s</string>
+    <string name="error_folder_exists">Ein Ordner mit diesem Namen existiert bereits</string>
+    <string name="error_folder_into_itself">Ein Ordner kann nicht in sich selbst verschoben werden</string>
+    <string name="error_incorrect_code">Falscher Code</string>
+    <string name="error_incorrect_password">Falsches Passwort</string>
+    <string name="error_insufficient_storage">Nicht genug Speicher. %1$s benötigt, %2$s frei</string>
+    <string name="error_invalid_api">Ungültige API-ID oder ungültiger API-Hash</string>
+    <string name="error_invalid_phone">Ungültige Telefonnummer</string>
+    <string name="error_key_unreadable">Dieses Gerät kann seinen Verschlüsselungsschlüssel nicht lesen. Stellen Sie zuerst Ihre Schlüsselsicherung mit ihrer Passphrase wieder her.</string>
+    <string name="error_last_drive">Dies ist Ihr einziges Laufwerk. Erstellen Sie ein weiteres, bevor Sie es löschen.</string>
+    <string name="error_no_internet">Keine Internetverbindung</string>
+    <string name="error_no_local_copy">Datei hat keine lokale Kopie</string>
+    <string name="error_no_remote_copy">Datei hat keine entfernte Kopie</string>
+    <string name="error_not_found">Nicht gefunden</string>
+    <string name="error_not_supported">Nicht unterstützt</string>
+    <string name="error_backup_folders_unreadable">Die ausgewählten Sicherungsordner können nicht gelesen werden. Erteilen Sie in den Einstellungen Zugriff auf alle Dateien.</string>
+    <string name="error_permission_denied">Berechtigung verweigert</string>
+    <string name="error_rate_limited">Telegram-Ratenlimit. Versuchen Sie es in %1$d s erneut</string>
+    <string name="error_sign_in_required">Melden Sie sich bei Telegram an, um fortzufahren</string>
+    <string name="error_telegram">Telegram-Fehler: %1$s</string>
+    <string name="error_timed_out">Der Vorgang hat zu lange gedauert</string>
+    <string name="error_transfer_incomplete">Übertragung wurde nicht abgeschlossen</string>
+    <string name="error_unknown">Etwas ist schiefgelaufen</string>
+    <string name="error_image_unreadable">Dieses Bild konnte nicht gelesen werden</string>
+
+    <!-- Settings choice labels -->
+    <string-array name="backup_interval_labels">
+        <item>Stündlich</item>
+        <item>Alle 2 Stunden</item>
+        <item>Alle 4 Stunden</item>
+        <item>Alle 6 Stunden</item>
+        <item>Alle 12 Stunden</item>
+        <item>Täglich</item>
+        <item>Alle 2 Tage</item>
+    </string-array>
+    <string-array name="backup_size_limit_labels">
+        <item>Kein Limit</item>
+        <item>100 MB</item>
+        <item>500 MB</item>
+        <item>1 GB</item>
+        <item>2 GB</item>
+        <item>4 GB</item>
+    </string-array>
+    <string-array name="lock_timeout_labels">
+        <item>Sofort</item>
+        <item>Nach 1 Minute</item>
+        <item>Nach 5 Minuten</item>
+        <item>Nach 10 Minuten</item>
+        <item>Nach 15 Minuten</item>
+        <item>Nach 30 Minuten</item>
+    </string-array>
+    <string-array name="trash_clear_labels">
+        <item>Nie</item>
+        <item>Nach einem Tag</item>
+        <item>Nach einer Woche</item>
+        <item>Nach einem Monat</item>
+        <item>Nach 3 Monaten</item>
+        <item>Nach einem Jahr</item>
+    </string-array>
+    <string-array name="theme_labels">
+        <item>Hell</item>
+        <item>Dunkel</item>
+        <item>Systemeinstellung</item>
+    </string-array>
+    <string-array name="language_labels">
+        <item>Systemstandard</item>
+        <item>English</item>
+        <item>Русский</item>
+        <item>Português (Brasil)</item>
+        <item>简体中文</item>
+        <item>Español</item>
+        <item>Bahasa Indonesia</item>
+        <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Українська</item>
+        <item>Polski</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Tiếng Việt</item>
+        <item>हिन्दी</item>
+        <item>العربية</item>
+        <item>فارسی</item>
+    </string-array>
+    <string-array name="launcher_icon_labels">
+        <item>Klassisch</item>
+        <item>Hell</item>
+        <item>Mitternacht</item>
+        <item>Milchglas</item>
+        <item>Ton</item>
+        <item>Neon</item>
+        <item>Blaupause</item>
+        <item>Papier</item>
+        <item>Pixel</item>
+        <item>Sonnenuntergang</item>
+        <item>Polarlicht</item>
+        <item>Gold</item>
+        <item>Monet</item>
+    </string-array>
+    <string-array name="theme_color_labels">
+        <item>System</item>
+        <item>Blau</item>
+        <item>Blaugrün</item>
+        <item>Grün</item>
+        <item>Gelb</item>
+        <item>Orange</item>
+        <item>Rot</item>
+        <item>Pink</item>
+        <item>Lila</item>
+        <item>Indigo</item>
+        <item>Braun</item>
+    </string-array>
+    <string-array name="theme_style_labels">
+        <item>Tonal</item>
+        <item>Lebhaft</item>
+        <item>Ausdrucksstark</item>
+        <item>Neutral</item>
+        <item>Monochrom</item>
+        <item>Originalgetreu</item>
+        <item>Inhalt</item>
+        <item>Regenbogen</item>
+        <item>Obstsalat</item>
+    </string-array>
+</resources>

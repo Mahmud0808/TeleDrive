@@ -417,53 +417,55 @@ fun PlayerControls(
                             .padding(bottom = 8.dp)
                     )
                 }
-                Slider(
-                    value = scrubTarget ?: position.toFloat(),
-                    onValueChange = { value ->
-                        onInteraction()
-                        scrubTarget = value
-                    },
-                    onValueChangeFinished = {
-                        scrubTarget?.let { target ->
-                            val millis = target.toLong()
-                            position = millis
-                            pendingSeek = millis
-                            player.seekTo(millis)
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    Slider(
+                        value = scrubTarget ?: position.toFloat(),
+                        onValueChange = { value ->
+                            onInteraction()
+                            scrubTarget = value
+                        },
+                        onValueChangeFinished = {
+                            scrubTarget?.let { target ->
+                                val millis = target.toLong()
+                                position = millis
+                                pendingSeek = millis
+                                player.seekTo(millis)
+                            }
+                            scrubTarget = null
+                        },
+                        valueRange = 0f..duration.coerceAtLeast(1).toFloat(),
+                        thumb = {
+                            Box(
+                                modifier = Modifier
+                                    .size(width = THUMB_WIDTH, height = THUMB_HEIGHT)
+                                    .background(
+                                        color = MaterialTheme.colorScheme.primary,
+                                        shape = CircleShape
+                                    )
+                            )
                         }
-                        scrubTarget = null
-                    },
-                    valueRange = 0f..duration.coerceAtLeast(1).toFloat(),
-                    thumb = {
-                        Box(
-                            modifier = Modifier
-                                .size(width = THUMB_WIDTH, height = THUMB_HEIGHT)
-                                .background(
-                                    color = MaterialTheme.colorScheme.primary,
-                                    shape = CircleShape
-                                )
-                        )
-                    }
-                )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = Formatters.duration(scrubTarget?.toLong() ?: position),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = playerContentColor()
                     )
-                    Spacer(modifier = Modifier.weight(1f))
-                    if (speed != 1f) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            text = speedLabel(speed),
+                            text = Formatters.duration(scrubTarget?.toLong() ?: position),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = playerContentColor()
+                        )
+                        Spacer(modifier = Modifier.weight(1f))
+                        if (speed != 1f) {
+                            Text(
+                                text = speedLabel(speed),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = playerSecondaryColor()
+                            )
+                            Spacer(modifier = Modifier.weight(1f))
+                        }
+                        Text(
+                            text = Formatters.duration(duration),
                             style = MaterialTheme.typography.labelLarge,
                             color = playerSecondaryColor()
                         )
-                        Spacer(modifier = Modifier.weight(1f))
                     }
-                    Text(
-                        text = Formatters.duration(duration),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = playerSecondaryColor()
-                    )
                 }
             }
         }

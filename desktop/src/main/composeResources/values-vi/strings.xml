@@ -1,0 +1,86 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_already_running">TeleDrive đang chạy.</string>
+
+    <!-- Navigation -->
+    <string name="nav_files">Tệp</string>
+    <string name="nav_gallery">Thư viện</string>
+    <string name="nav_transfers">Truyền tải</string>
+    <string name="nav_trash">Thùng rác</string>
+    <string name="nav_channels">Ổ đĩa</string>
+    <string name="nav_proxy">Proxy</string>
+
+    <!-- Sign in -->
+    <string name="auth_credentials_prompt">Nhập thông tin API Telegram của bạn từ my.telegram.org</string>
+    <string name="auth_api_id">ID API</string>
+    <string name="auth_api_hash">Mã hash API</string>
+    <string name="auth_continue">Tiếp tục</string>
+    <string name="auth_connecting">Đang kết nối với Telegram</string>
+    <string name="auth_phone_number">Số điện thoại</string>
+    <string name="auth_send_code">Gửi mã</string>
+    <string name="auth_code_sent_to">Nhập mã đã gửi đến %1$s</string>
+    <string name="auth_code">Mã</string>
+    <string name="auth_verify">Xác minh</string>
+    <string name="auth_email_address">Địa chỉ email</string>
+    <string name="auth_password">Mật khẩu</string>
+    <string name="auth_password_prompt">Mật khẩu xác minh hai bước</string>
+    <string name="auth_password_hint">Mật khẩu xác minh hai bước (gợi ý: %1$s)</string>
+    <string name="auth_sign_in">Đăng nhập</string>
+    <string name="auth_confirm_other_device">Xác nhận trên thiết bị khác</string>
+    <string name="auth_registration_required">Số này chưa có tài khoản Telegram. Hãy đăng ký trên điện thoại trước.</string>
+    <string name="auth_signed_in_as">Đã đăng nhập với tên %1$s</string>
+    <string name="auth_signing_out">Đang đăng xuất</string>
+    <string name="auth_session_closed">Phiên đã đóng. Hãy khởi động lại ứng dụng.</string>
+    <string name="auth_failed">Đăng nhập thất bại: %1$s</string>
+    <string name="auth_your_account">tài khoản của bạn</string>
+    <string name="auth_sign_out">Đăng xuất</string>
+
+    <!-- Drive -->
+    <string name="drive_loading">Đang tải ổ đĩa của bạn</string>
+    <string name="drive_pick_title">Chọn ổ đĩa</string>
+    <string name="drive_pick_subtitle">Tệp được lưu trong một kênh Telegram riêng tư</string>
+    <string name="drive_create">Tạo ổ đĩa mới</string>
+    <string name="drive_open">Mở</string>
+    <string name="drive_file_count">%1$d tệp</string>
+    <string name="drive_syncing">Đang đồng bộ với Telegram</string>
+    <string name="drive_empty">Chưa có tệp nào trong ổ đĩa này</string>
+    <string name="drive_sync">Đồng bộ</string>
+    <string name="drive_upload">Tải lên</string>
+    <string name="drive_download">Tải xuống</string>
+    <string name="drive_downloaded">Đã tải xuống</string>
+    <string name="drive_queued">Đang chờ</string>
+    <string name="drive_upload_chooser_title">Chọn tệp để tải lên</string>
+
+    <!-- Preview -->
+    <string name="preview_open_externally">Mở bằng ứng dụng hệ thống</string>
+    <string name="preview_stream">Phát bằng trình phát hệ thống</string>
+    <string name="preview_open_failed">Không thể mở tệp bằng ứng dụng hệ thống</string>
+
+    <!-- Transfer errors -->
+    <string name="transfer_error_key_missing">Thiếu khóa mã hóa. Hãy khôi phục trong Cài đặt.</string>
+    <string name="transfer_error_no_file_reference">Thiếu thông tin tệp cần truyền</string>
+    <string name="transfer_error_file_record_missing">Không tìm thấy thông tin tệp</string>
+    <string name="transfer_error_no_local_copy">Không có tệp trên thiết bị để tải lên</string>
+    <string name="transfer_error_local_file_gone">Tệp không còn trên thiết bị</string>
+    <string name="transfer_error_upload_ended">Tải lên kết thúc bất ngờ</string>
+    <string name="transfer_error_upload_stalled">Tải lên không phản hồi</string>
+    <string name="transfer_error_upload_damaged">Bản tải lên không khớp với tệp gốc. Hãy thử lại để tải lên lần nữa.</string>
+    <string name="transfer_error_download_ended">Tải xuống kết thúc bất ngờ</string>
+    <string name="transfer_error_download_stalled">Tải xuống không phản hồi</string>
+    <string name="transfer_error_downloaded_missing">Không tìm thấy tệp đã tải xuống</string>
+    <string name="transfer_error_no_remote_copy">Tệp không có trên Telegram</string>
+    <string name="transfer_error_decryption_failed">Giải mã thất bại</string>
+    <string name="transfer_error_save_failed">Không thể lưu bản tải xuống</string>
+    <string name="transfer_error_verify_failed">Tệp đã tải xuống không khớp với tệp gốc. Hãy thử tải xuống lại.</string>
+    <string name="transfer_error_unexpected">Lượt truyền đã dừng do lỗi không mong muốn. Hãy thử lại.</string>
+    <string name="transfer_error_destination_full">Không đủ dung lượng trống ở nơi lưu tải xuống. Cần %1$s.</string>
+    <string name="transfer_error_cache_full">Không đủ dung lượng trống cho tệp tạm của TeleDrive. Cần %1$s.</string>
+    <string name="tray_open">Mở TeleDrive</string>
+    <string name="tray_back_up_now">Sao lưu ngay</string>
+    <string name="tray_quit">Thoát</string>
+    <string name="tray_running_title">TeleDrive vẫn đang chạy</string>
+    <string name="tray_running_message">Sao lưu và truyền tải vẫn tiếp tục trong nền. Dùng biểu tượng ở khay hệ thống để mở hoặc thoát.</string>
+    <string name="tray_update_message">%1$s %2$s đã sẵn sàng để tải xuống</string>
+    <string name="tray_update_title">Có bản cập nhật</string>
+</resources>

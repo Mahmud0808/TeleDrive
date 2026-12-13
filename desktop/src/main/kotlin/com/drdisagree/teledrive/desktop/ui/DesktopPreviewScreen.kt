@@ -38,6 +38,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
@@ -46,6 +47,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.desktop.media.ExternalMediaPlayer
 import com.drdisagree.teledrive.desktop.media.player.LocalPlayerKeys
@@ -155,6 +157,7 @@ fun DesktopPreviewScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { padding ->
         val focusRequester = remember { FocusRequester() }
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
         LaunchedEffect(state.ready) { if (state.ready) focusRequester.requestFocus() }
         @Composable
         fun PreviewTopBar() {
@@ -223,13 +226,14 @@ fun DesktopPreviewScreen(
                     if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                     if (playerKeys.handler?.invoke(event) == true) return@onPreviewKeyEvent true
                     when (event.key) {
-                        Key.DirectionLeft, Key.PageUp -> {
-                            if (index > 0) index--
-                            true
-                        }
-
-                        Key.DirectionRight, Key.PageDown -> {
-                            if (index < state.files.lastIndex) index++
+                        Key.DirectionLeft, Key.DirectionRight, Key.PageUp, Key.PageDown -> {
+                            val next = when (event.key) {
+                                Key.PageDown -> true
+                                Key.PageUp -> false
+                                else -> (event.key == Key.DirectionRight) != rtl
+                            }
+                            if (next && index < state.files.lastIndex) index++
+                            if (!next && index > 0) index--
                             true
                         }
 
@@ -250,10 +254,10 @@ fun DesktopPreviewScreen(
                     transitionSpec = {
                         val forward = targetState.first >= initialState.first
                         val enter = slideInHorizontally { width ->
-                            if (forward) width else -width
+                            if (forward != rtl) width else -width
                         } + fadeIn()
                         val exit = slideOutHorizontally { width ->
-                            if (forward) -width else width
+                            if (forward != rtl) -width else width
                         } + fadeOut()
                         enter togetherWith exit
                     },

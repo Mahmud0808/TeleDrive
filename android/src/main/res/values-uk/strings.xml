@@ -1,0 +1,71 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_actions">Інші дії</string>
+    <string name="common_back">Назад</string>
+    <string name="common_download">Завантажити</string>
+    <string name="common_free_space">Звільнити місце</string>
+    <string name="common_move_trash">Перемістити в кошик</string>
+    <string name="common_rename">Перейменувати</string>
+    <string name="common_rename_file">Перейменувати файл</string>
+    <string name="common_upload">Вивантажити</string>
+
+    <!-- Notes -->
+    <string name="note_edit_action">Редагувати текст</string>
+
+    <!-- Transfers -->
+    <string name="transfer_error_decryption_failed">Помилка розшифрування</string>
+    <string name="transfer_error_download_ended">Завантаження несподівано перервалося</string>
+    <string name="transfer_error_download_stalled">Завантаження не відповідає</string>
+    <string name="transfer_error_downloaded_missing">Завантажений файл відсутній</string>
+    <string name="transfer_error_file_record_missing">Немає запису про файл</string>
+    <string name="transfer_error_key_missing">Немає ключа шифрування. Відновіть його в Налаштуваннях.</string>
+    <string name="transfer_error_local_file_gone">Локальний файл зник</string>
+    <string name="transfer_error_no_file_reference">Передавання не має посилання на файл</string>
+    <string name="transfer_error_no_local_copy">Немає локальної копії для вивантаження</string>
+    <string name="transfer_error_no_remote_copy">Файл не має віддаленої копії</string>
+    <string name="transfer_error_save_failed">Не вдалося зберегти завантаження</string>
+    <string name="transfer_error_verify_failed">Завантажений файл не збігається з оригіналом. Спробуйте завантажити його ще раз.</string>
+    <string name="transfer_error_unexpected">Передавання зупинилося через неочікувану помилку. Спробуйте ще раз.</string>
+    <string name="transfer_error_destination_full">Недостатньо вільного місця там, де зберігаються завантаження. Потрібно %1$s.</string>
+    <string name="transfer_error_cache_full">Недостатньо вільного місця для тимчасових файлів TeleDrive. Потрібно %1$s.</string>
+    <string name="transfer_error_upload_ended">Вивантаження несподівано перервалося</string>
+    <string name="transfer_error_upload_stalled">Вивантаження не відповідає</string>
+    <string name="transfer_error_upload_damaged">Вивантажений файл не збігається з оригіналом. Повторіть спробу, щоб вивантажити його знову.</string>
+
+    <!-- Notifications -->
+    <string name="notification_backup_complete">Резервне копіювання завершено</string>
+    <string name="notification_backup_summary">Скопійовано %1$d з %2$d файлів</string>
+    <string name="notification_channel_backup">Резервне копіювання</string>
+    <string name="notification_channel_backup_desc">Хід і результати резервного копіювання</string>
+    <string name="notification_channel_failures">Помилки</string>
+    <string name="notification_channel_failures_desc">Невдалі передавання й резервні копії</string>
+    <string name="notification_channel_transfers">Передавання</string>
+    <string name="notification_channel_transfers_desc">Хід вивантаження й завантаження</string>
+    <string name="notification_channel_updates">Оновлення застосунку</string>
+    <string name="notification_channel_updates_desc">Повідомляє про вихід нової версії</string>
+    <string name="notification_download_failed">Помилка завантаження</string>
+    <string name="notification_downloading_many">Завантаження %1$d з %2$d файлів</string>
+    <string name="notification_downloading_one">Завантаження файлу</string>
+    <string name="notification_publish_progress">Оновлено %1$d з %2$d файлів</string>
+    <string name="notification_publish_waiting">Призупинено через ліміт Telegram · продовження через %1$s</string>
+    <string name="notification_free_up_space_title">Звільнення місця</string>
+    <string name="notification_free_up_space_running">Видалення локальних копій файлів із резервною копією</string>
+    <string name="notification_publish_title">Збереження змін у Telegram</string>
+    <string name="notification_transfer_and_more">%1$s і ще %2$d</string>
+    <string name="notification_transferring_many">Передавання %1$d з %2$d файлів</string>
+    <string name="notification_transfers_active">Триває передавання</string>
+    <string name="notification_update_message">%1$s %2$s готовий до завантаження</string>
+    <string name="notification_update_skip">Пропустити цю версію</string>
+    <string name="notification_update_title">Доступне оновлення</string>
+    <string name="notification_upload_failed">Помилка вивантаження</string>
+    <string name="notification_upload_damaged">Вивантаження пошкоджено</string>
+    <string name="notification_streaming_title">Відтворення %1$s</string>
+    <string name="notification_streaming_stop">Зупинити</string>
+    <string name="notification_channel_streaming">Потокове відтворення</string>
+    <string name="notification_channel_streaming_desc">Показується, поки відео відтворюється в іншому застосунку</string>
+    <string name="notification_uploading_many">Вивантаження %1$d з %2$d файлів</string>
+    <string name="notification_uploading_one">Вивантаження файлу</string>
+</resources>

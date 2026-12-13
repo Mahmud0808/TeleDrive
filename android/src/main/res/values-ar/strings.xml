@@ -1,0 +1,71 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_actions">المزيد من الإجراءات</string>
+    <string name="common_back">رجوع</string>
+    <string name="common_download">تنزيل</string>
+    <string name="common_free_space">تحرير مساحة</string>
+    <string name="common_move_trash">نقل إلى سلة المهملات</string>
+    <string name="common_rename">إعادة تسمية</string>
+    <string name="common_rename_file">إعادة تسمية الملف</string>
+    <string name="common_upload">رفع</string>
+
+    <!-- Notes -->
+    <string name="note_edit_action">تعديل النص</string>
+
+    <!-- Transfers -->
+    <string name="transfer_error_decryption_failed">فشل فك التشفير</string>
+    <string name="transfer_error_download_ended">انتهى التنزيل بشكل غير متوقع</string>
+    <string name="transfer_error_download_stalled">توقف التنزيل عن الاستجابة</string>
+    <string name="transfer_error_downloaded_missing">الملف المنزّل مفقود</string>
+    <string name="transfer_error_file_record_missing">سجل الملف مفقود</string>
+    <string name="transfer_error_key_missing">مفتاح التشفير مفقود. استعده من الإعدادات.</string>
+    <string name="transfer_error_local_file_gone">الملف المحلي لم يعد موجودًا</string>
+    <string name="transfer_error_no_file_reference">لا يوجد مرجع ملف لعملية النقل</string>
+    <string name="transfer_error_no_local_copy">لا توجد نسخة محلية لرفعها</string>
+    <string name="transfer_error_no_remote_copy">لا توجد نسخة بعيدة من الملف</string>
+    <string name="transfer_error_save_failed">تعذر حفظ التنزيل</string>
+    <string name="transfer_error_verify_failed">الملف المنزّل لا يطابق الملف الأصلي. حاول تنزيله مجددًا.</string>
+    <string name="transfer_error_unexpected">توقف النقل بسبب خطأ غير متوقع. حاول مجددًا.</string>
+    <string name="transfer_error_destination_full">لا توجد مساحة كافية حيث تُحفظ التنزيلات. المطلوب %1$s.</string>
+    <string name="transfer_error_cache_full">لا توجد مساحة كافية لملفات TeleDrive المؤقتة. المطلوب %1$s.</string>
+    <string name="transfer_error_upload_ended">انتهى الرفع بشكل غير متوقع</string>
+    <string name="transfer_error_upload_stalled">توقف الرفع عن الاستجابة</string>
+    <string name="transfer_error_upload_damaged">الملف المرفوع لا يطابق الملف الأصلي. أعد المحاولة لرفعه مجددًا.</string>
+
+    <!-- Notifications -->
+    <string name="notification_backup_complete">اكتمل النسخ الاحتياطي</string>
+    <string name="notification_backup_summary">تم نسخ %1$d من %2$d ملف احتياطيًا</string>
+    <string name="notification_channel_backup">النسخ الاحتياطي</string>
+    <string name="notification_channel_backup_desc">تقدم النسخ الاحتياطي ونتائجه</string>
+    <string name="notification_channel_failures">حالات الفشل</string>
+    <string name="notification_channel_failures_desc">عمليات النقل والنسخ الاحتياطي الفاشلة</string>
+    <string name="notification_channel_transfers">عمليات النقل</string>
+    <string name="notification_channel_transfers_desc">تقدم الرفع والتنزيل</string>
+    <string name="notification_channel_updates">تحديثات التطبيق</string>
+    <string name="notification_channel_updates_desc">يُعلمك عند صدور إصدار جديد</string>
+    <string name="notification_download_failed">فشل التنزيل</string>
+    <string name="notification_downloading_many">جارٍ تنزيل %1$d من %2$d ملف</string>
+    <string name="notification_downloading_one">جارٍ تنزيل ملف</string>
+    <string name="notification_publish_progress">تم تحديث %1$d من %2$d ملف</string>
+    <string name="notification_publish_waiting">متوقف مؤقتًا بسبب حد Telegram · المتابعة بعد %1$s</string>
+    <string name="notification_free_up_space_title">جارٍ تحرير المساحة</string>
+    <string name="notification_free_up_space_running">جارٍ إزالة النسخ المحلية للملفات المنسوخة احتياطيًا</string>
+    <string name="notification_publish_title">جارٍ حفظ التغييرات في Telegram</string>
+    <string name="notification_transfer_and_more">%1$s و%2$d أخرى</string>
+    <string name="notification_transferring_many">جارٍ نقل %1$d من %2$d ملف</string>
+    <string name="notification_transfers_active">عمليات النقل جارية</string>
+    <string name="notification_update_message">%1$s %2$s جاهز للتنزيل</string>
+    <string name="notification_update_skip">تخطي هذا الإصدار</string>
+    <string name="notification_update_title">يتوفر تحديث</string>
+    <string name="notification_upload_failed">فشل الرفع</string>
+    <string name="notification_upload_damaged">الرفع تالف</string>
+    <string name="notification_streaming_title">جارٍ بث %1$s</string>
+    <string name="notification_streaming_stop">إيقاف</string>
+    <string name="notification_channel_streaming">البث</string>
+    <string name="notification_channel_streaming_desc">يظهر أثناء تشغيل فيديو في تطبيق آخر</string>
+    <string name="notification_uploading_many">جارٍ رفع %1$d من %2$d ملف</string>
+    <string name="notification_uploading_one">جارٍ رفع ملف</string>
+</resources>

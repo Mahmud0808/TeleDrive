@@ -578,6 +578,9 @@
     <string name="transfer_stage_joining">Menggabungkan bagian file</string>
     <string name="transfer_stage_sealing">Mengenktripsi bagian file</string>
     <string name="transfer_stage_verifying">Memeriksa file</string>
+    <string name="transfer_eta_seconds">%1$d dtk</string>
+    <string name="transfer_eta_minutes">%1$d mnt %2$d dtk</string>
+    <string name="transfer_eta_hours">%1$d j %2$d mnt</string>
     <string name="transfer_type_backup">Cadangan</string>
     <string name="transfer_type_download">Unduhan</string>
     <string name="transfer_type_restore">Pemulihan</string>
@@ -791,14 +794,6 @@
     <string name="settings_pure_black_summary">Gunakan latar hitam pada mode gelap.</string>
     <string name="settings_app_icon_note_android">Beberapa launcher menghapus pintasan layar utama saat ikon diganti.</string>
     <string name="settings_app_icon_note_desktop">Mengganti ikon jendela dan taskbar selama TeleDrive berjalan.</string>
-    <string name="language_system">Sistem Default</string>
-    <string name="language_english">English</string>
-    <string name="language_russian">Русский</string>
-    <string name="language_portuguese_br">Português (Brasil)</string>
-    <string name="language_chinese">简体中文</string>
-    <string name="language_spanish">Español</string>
-    <string name="language_indonesian">Bahasa Indonesia</string>
-    <string name="language_italian">Italiano</string>
     <string name="theme_dark">Gelap</string>
     <string name="theme_light">Terang</string>
     <string name="theme_system">Ikuti Sistem</string>
@@ -1059,6 +1054,17 @@
         <item>Español</item>
         <item>Bahasa Indonesia</item>
         <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Українська</item>
+        <item>Polski</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Tiếng Việt</item>
+        <item>हिन्दी</item>
+        <item>العربية</item>
+        <item>فارسی</item>
     </string-array>
     <string-array name="launcher_icon_labels">
         <item>Klasik</item>

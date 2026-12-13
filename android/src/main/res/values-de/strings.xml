@@ -1,0 +1,71 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_actions">Weitere Aktionen</string>
+    <string name="common_back">Zurück</string>
+    <string name="common_download">Herunterladen</string>
+    <string name="common_free_space">Speicherplatz freigeben</string>
+    <string name="common_move_trash">In den Papierkorb verschieben</string>
+    <string name="common_rename">Umbenennen</string>
+    <string name="common_rename_file">Datei umbenennen</string>
+    <string name="common_upload">Hochladen</string>
+
+    <!-- Notes -->
+    <string name="note_edit_action">Text bearbeiten</string>
+
+    <!-- Transfers -->
+    <string name="transfer_error_decryption_failed">Entschlüsselung fehlgeschlagen</string>
+    <string name="transfer_error_download_ended">Download unerwartet beendet</string>
+    <string name="transfer_error_download_stalled">Download reagiert nicht mehr</string>
+    <string name="transfer_error_downloaded_missing">Heruntergeladene Datei fehlt</string>
+    <string name="transfer_error_file_record_missing">Dateieintrag fehlt</string>
+    <string name="transfer_error_key_missing">Verschlüsselungsschlüssel fehlt. Stellen Sie ihn in den Einstellungen wieder her.</string>
+    <string name="transfer_error_local_file_gone">Lokale Datei ist nicht mehr vorhanden</string>
+    <string name="transfer_error_no_file_reference">Übertragung hat keine Dateireferenz</string>
+    <string name="transfer_error_no_local_copy">Keine lokale Kopie zum Hochladen</string>
+    <string name="transfer_error_no_remote_copy">Datei hat keine entfernte Kopie</string>
+    <string name="transfer_error_save_failed">Download konnte nicht gespeichert werden</string>
+    <string name="transfer_error_verify_failed">Die heruntergeladene Datei stimmt nicht mit dem Original überein. Laden Sie sie erneut herunter.</string>
+    <string name="transfer_error_unexpected">Die Übertragung wurde wegen eines unerwarteten Fehlers gestoppt. Versuchen Sie es erneut.</string>
+    <string name="transfer_error_destination_full">Nicht genug freier Speicher am Download-Speicherort. Benötigt: %1$s.</string>
+    <string name="transfer_error_cache_full">Nicht genug freier Speicher für die temporären Dateien von TeleDrive. Benötigt: %1$s.</string>
+    <string name="transfer_error_upload_ended">Upload unerwartet beendet</string>
+    <string name="transfer_error_upload_stalled">Upload reagiert nicht mehr</string>
+    <string name="transfer_error_upload_damaged">Der Upload stimmte nicht mit der Originaldatei überein. Wiederholen Sie ihn, um die Datei erneut hochzuladen.</string>
+
+    <!-- Notifications -->
+    <string name="notification_backup_complete">Sicherung abgeschlossen</string>
+    <string name="notification_backup_summary">%1$d von %2$d Dateien gesichert</string>
+    <string name="notification_channel_backup">Sicherung</string>
+    <string name="notification_channel_backup_desc">Fortschritt und Ergebnisse der Sicherung</string>
+    <string name="notification_channel_failures">Fehler</string>
+    <string name="notification_channel_failures_desc">Fehlgeschlagene Übertragungen und Sicherungen</string>
+    <string name="notification_channel_transfers">Übertragungen</string>
+    <string name="notification_channel_transfers_desc">Fortschritt von Uploads und Downloads</string>
+    <string name="notification_channel_updates">App-Updates</string>
+    <string name="notification_channel_updates_desc">Informiert Sie, wenn eine neue Version erscheint</string>
+    <string name="notification_download_failed">Download fehlgeschlagen</string>
+    <string name="notification_downloading_many">%1$d von %2$d Dateien werden heruntergeladen</string>
+    <string name="notification_downloading_one">Eine Datei wird heruntergeladen</string>
+    <string name="notification_publish_progress">%1$d von %2$d Dateien aktualisiert</string>
+    <string name="notification_publish_waiting">Durch das Limit von Telegram pausiert · geht in %1$s weiter</string>
+    <string name="notification_free_up_space_title">Speicherplatz wird freigegeben</string>
+    <string name="notification_free_up_space_running">Lokale Kopien gesicherter Dateien werden entfernt</string>
+    <string name="notification_publish_title">Änderungen werden in Telegram gespeichert</string>
+    <string name="notification_transfer_and_more">%1$s und %2$d weitere</string>
+    <string name="notification_transferring_many">%1$d von %2$d Dateien werden übertragen</string>
+    <string name="notification_transfers_active">Übertragungen laufen</string>
+    <string name="notification_update_message">%1$s %2$s kann heruntergeladen werden</string>
+    <string name="notification_update_skip">Diese Version überspringen</string>
+    <string name="notification_update_title">Update verfügbar</string>
+    <string name="notification_upload_failed">Upload fehlgeschlagen</string>
+    <string name="notification_upload_damaged">Upload beschädigt</string>
+    <string name="notification_streaming_title">%1$s wird gestreamt</string>
+    <string name="notification_streaming_stop">Stoppen</string>
+    <string name="notification_channel_streaming">Streaming</string>
+    <string name="notification_channel_streaming_desc">Wird angezeigt, während ein Video in einer anderen App läuft</string>
+    <string name="notification_uploading_many">%1$d von %2$d Dateien werden hochgeladen</string>
+    <string name="notification_uploading_one">Eine Datei wird hochgeladen</string>
+</resources>

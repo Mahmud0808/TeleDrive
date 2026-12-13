@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.drdisagree.teledrive.presentation.common.Formatters
 
 @Composable
 internal fun PageIndicator(listState: LazyListState, pages: Int, modifier: Modifier) {
@@ -29,7 +30,7 @@ internal fun PageIndicator(listState: LazyListState, pages: Int, modifier: Modif
         modifier = modifier.padding(bottom = 20.dp)
     ) {
         Text(
-            text = "$current / $pages",
+            text = Formatters.leftToRight("$current / $pages"),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.inverseOnSurface,
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)

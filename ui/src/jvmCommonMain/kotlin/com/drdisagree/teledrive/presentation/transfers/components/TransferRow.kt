@@ -40,6 +40,9 @@ import com.drdisagree.teledrive.presentation.transfers.TransferThumbnail
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_cancel
 import com.drdisagree.teledrive.resources.common_dismiss
+import com.drdisagree.teledrive.resources.transfer_eta_hours
+import com.drdisagree.teledrive.resources.transfer_eta_minutes
+import com.drdisagree.teledrive.resources.transfer_eta_seconds
 import com.drdisagree.teledrive.resources.transfer_stage_joining
 import com.drdisagree.teledrive.resources.transfer_stage_sealing
 import com.drdisagree.teledrive.resources.transfer_stage_verifying
@@ -179,6 +182,11 @@ private fun transferRate(transfer: TransferTask): String {
     }
     if (transfer.state != TransferState.RUNNING || transfer.speedBytesPerSecond <= 0) return ""
     val speed = Formatters.speed(transfer.speedBytesPerSecond)
-    val eta = transfer.etaSeconds?.let { Formatters.eta(it) } ?: return speed
+    val seconds = transfer.etaSeconds ?: return speed
+    val eta = when {
+        seconds < 60 -> stringResource(Res.string.transfer_eta_seconds, seconds)
+        seconds < 3600 -> stringResource(Res.string.transfer_eta_minutes, seconds / 60, seconds % 60)
+        else -> stringResource(Res.string.transfer_eta_hours, seconds / 3600, (seconds % 3600) / 60)
+    }
     return "$speed · $eta"
 }

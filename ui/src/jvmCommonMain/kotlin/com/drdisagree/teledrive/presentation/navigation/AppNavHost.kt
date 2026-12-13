@@ -5,6 +5,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import org.jetbrains.compose.resources.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -43,6 +45,7 @@ fun AppNavHost(
 ) {
     val currentEntry by navController.currentBackStackEntryAsState()
     LaunchedEffect(currentEntry) { tabSwitch.end() }
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     NavHost(
         navController = navController,
         startDestination = startDestination,
@@ -50,33 +53,33 @@ fun AppNavHost(
         enterTransition = {
             val tab = tabSwitch.forward
             when {
-                tab != null -> tabEnterFor(verticalTabMotion, tab)
-                isPeerSwitch() -> tabEnterFor(verticalTabMotion, movesForward())
-                else -> NavigationTransitions.sharedAxisEnter(forward = true)
+                tab != null -> tabEnterFor(verticalTabMotion, tab, rtl)
+                isPeerSwitch() -> tabEnterFor(verticalTabMotion, movesForward(), rtl)
+                else -> NavigationTransitions.sharedAxisEnter(forward = true, rtl = rtl)
             }
         },
         exitTransition = {
             val tab = tabSwitch.forward
             when {
-                tab != null -> tabExitFor(verticalTabMotion, tab)
-                isPeerSwitch() -> tabExitFor(verticalTabMotion, movesForward())
-                else -> NavigationTransitions.sharedAxisExit(forward = true)
+                tab != null -> tabExitFor(verticalTabMotion, tab, rtl)
+                isPeerSwitch() -> tabExitFor(verticalTabMotion, movesForward(), rtl)
+                else -> NavigationTransitions.sharedAxisExit(forward = true, rtl = rtl)
             }
         },
         popEnterTransition = {
             val tab = tabSwitch.forward
             when {
-                tab != null -> tabEnterFor(verticalTabMotion, tab)
-                isPeerSwitch() -> tabEnterFor(verticalTabMotion, movesForward())
-                else -> NavigationTransitions.sharedAxisEnter(forward = false)
+                tab != null -> tabEnterFor(verticalTabMotion, tab, rtl)
+                isPeerSwitch() -> tabEnterFor(verticalTabMotion, movesForward(), rtl)
+                else -> NavigationTransitions.sharedAxisEnter(forward = false, rtl = rtl)
             }
         },
         popExitTransition = {
             val tab = tabSwitch.forward
             when {
-                tab != null -> tabExitFor(verticalTabMotion, tab)
-                isPeerSwitch() -> tabExitFor(verticalTabMotion, movesForward())
-                else -> NavigationTransitions.sharedAxisExit(forward = false)
+                tab != null -> tabExitFor(verticalTabMotion, tab, rtl)
+                isPeerSwitch() -> tabExitFor(verticalTabMotion, movesForward(), rtl)
+                else -> NavigationTransitions.sharedAxisExit(forward = false, rtl = rtl)
             }
         }
     ) {
@@ -272,10 +275,10 @@ fun AppNavHost(
     }
 }
 
-private fun tabEnterFor(vertical: Boolean, forward: Boolean) =
+private fun tabEnterFor(vertical: Boolean, forward: Boolean, rtl: Boolean) =
     if (vertical) NavigationTransitions.tabEnterVertical(forward)
-    else NavigationTransitions.tabEnter(forward)
+    else NavigationTransitions.tabEnter(forward, rtl)
 
-private fun tabExitFor(vertical: Boolean, forward: Boolean) =
+private fun tabExitFor(vertical: Boolean, forward: Boolean, rtl: Boolean) =
     if (vertical) NavigationTransitions.tabExitVertical(forward)
-    else NavigationTransitions.tabExit(forward)
+    else NavigationTransitions.tabExit(forward, rtl)

@@ -574,6 +574,9 @@
     <string name="transfer_stage_joining">Merging parts</string>
     <string name="transfer_stage_sealing">Encrypting part</string>
     <string name="transfer_stage_verifying">Checking file</string>
+    <string name="transfer_eta_seconds">%1$ds</string>
+    <string name="transfer_eta_minutes">%1$dm %2$ds</string>
+    <string name="transfer_eta_hours">%1$dh %2$dm</string>
     <string name="transfer_type_backup">Backup</string>
     <string name="transfer_type_download">Download</string>
     <string name="transfer_type_restore">Restore</string>
@@ -787,14 +790,6 @@
     <string name="settings_pure_black_summary">Use a black background in dark mode.</string>
     <string name="settings_app_icon_note_android">Some launchers remove the home screen shortcut when the icon changes.</string>
     <string name="settings_app_icon_note_desktop">Changes the window and taskbar icon while TeleDrive is running.</string>
-    <string name="language_system">System default</string>
-    <string name="language_english">English</string>
-    <string name="language_russian">Русский</string>
-    <string name="language_portuguese_br">Português (Brasil)</string>
-    <string name="language_chinese">简体中文</string>
-    <string name="language_spanish">Español</string>
-    <string name="language_indonesian">Bahasa Indonesia</string>
-    <string name="language_italian">Italiano</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_light">Light</string>
     <string name="theme_system">Follow system</string>
@@ -1055,6 +1050,17 @@
         <item>Español</item>
         <item>Bahasa Indonesia</item>
         <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Українська</item>
+        <item>Polski</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Tiếng Việt</item>
+        <item>हिन्दी</item>
+        <item>العربية</item>
+        <item>فارسی</item>
     </string-array>
     <string-array name="launcher_icon_labels">
         <item>Classic</item>

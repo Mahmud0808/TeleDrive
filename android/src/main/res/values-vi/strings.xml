@@ -1,0 +1,71 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_actions">Thao tác khác</string>
+    <string name="common_back">Quay lại</string>
+    <string name="common_download">Tải xuống</string>
+    <string name="common_free_space">Giải phóng dung lượng</string>
+    <string name="common_move_trash">Chuyển vào thùng rác</string>
+    <string name="common_rename">Đổi tên</string>
+    <string name="common_rename_file">Đổi tên tệp</string>
+    <string name="common_upload">Tải lên</string>
+
+    <!-- Notes -->
+    <string name="note_edit_action">Sửa văn bản</string>
+
+    <!-- Transfers -->
+    <string name="transfer_error_decryption_failed">Giải mã thất bại</string>
+    <string name="transfer_error_download_ended">Tải xuống kết thúc bất ngờ</string>
+    <string name="transfer_error_download_stalled">Tải xuống không phản hồi</string>
+    <string name="transfer_error_downloaded_missing">Không tìm thấy tệp đã tải xuống</string>
+    <string name="transfer_error_file_record_missing">Không tìm thấy thông tin tệp</string>
+    <string name="transfer_error_key_missing">Thiếu khóa mã hóa. Hãy khôi phục trong Cài đặt.</string>
+    <string name="transfer_error_local_file_gone">Tệp không còn trên thiết bị</string>
+    <string name="transfer_error_no_file_reference">Thiếu thông tin tệp cần truyền</string>
+    <string name="transfer_error_no_local_copy">Không có tệp trên thiết bị để tải lên</string>
+    <string name="transfer_error_no_remote_copy">Tệp không có trên Telegram</string>
+    <string name="transfer_error_save_failed">Không thể lưu bản tải xuống</string>
+    <string name="transfer_error_verify_failed">Tệp đã tải xuống không khớp với tệp gốc. Hãy thử tải xuống lại.</string>
+    <string name="transfer_error_unexpected">Lượt truyền đã dừng do lỗi không mong muốn. Hãy thử lại.</string>
+    <string name="transfer_error_destination_full">Không đủ dung lượng trống ở nơi lưu tải xuống. Cần %1$s.</string>
+    <string name="transfer_error_cache_full">Không đủ dung lượng trống cho tệp tạm của TeleDrive. Cần %1$s.</string>
+    <string name="transfer_error_upload_ended">Tải lên kết thúc bất ngờ</string>
+    <string name="transfer_error_upload_stalled">Tải lên không phản hồi</string>
+    <string name="transfer_error_upload_damaged">Bản tải lên không khớp với tệp gốc. Hãy thử lại để tải lên lần nữa.</string>
+
+    <!-- Notifications -->
+    <string name="notification_backup_complete">Đã sao lưu xong</string>
+    <string name="notification_backup_summary">Đã sao lưu %1$d/%2$d tệp</string>
+    <string name="notification_channel_backup">Sao lưu</string>
+    <string name="notification_channel_backup_desc">Tiến trình và kết quả sao lưu</string>
+    <string name="notification_channel_failures">Lỗi</string>
+    <string name="notification_channel_failures_desc">Truyền tải và sao lưu thất bại</string>
+    <string name="notification_channel_transfers">Truyền tải</string>
+    <string name="notification_channel_transfers_desc">Tiến trình tải lên và tải xuống</string>
+    <string name="notification_channel_updates">Cập nhật ứng dụng</string>
+    <string name="notification_channel_updates_desc">Báo cho bạn khi có bản phát hành mới</string>
+    <string name="notification_download_failed">Tải xuống thất bại</string>
+    <string name="notification_downloading_many">Đang tải xuống %1$d/%2$d tệp</string>
+    <string name="notification_downloading_one">Đang tải xuống một tệp</string>
+    <string name="notification_publish_progress">Đã cập nhật %1$d/%2$d tệp</string>
+    <string name="notification_publish_waiting">Tạm dừng do giới hạn của Telegram · tiếp tục sau %1$s</string>
+    <string name="notification_free_up_space_title">Đang giải phóng dung lượng</string>
+    <string name="notification_free_up_space_running">Đang xóa tệp đã sao lưu khỏi thiết bị</string>
+    <string name="notification_publish_title">Đang lưu thay đổi vào Telegram</string>
+    <string name="notification_transfer_and_more">%1$s và %2$d mục khác</string>
+    <string name="notification_transferring_many">Đang truyền %1$d/%2$d tệp</string>
+    <string name="notification_transfers_active">Đang truyền tải</string>
+    <string name="notification_update_message">%1$s %2$s đã sẵn sàng để tải xuống</string>
+    <string name="notification_update_skip">Bỏ qua phiên bản này</string>
+    <string name="notification_update_title">Có bản cập nhật</string>
+    <string name="notification_upload_failed">Tải lên thất bại</string>
+    <string name="notification_upload_damaged">Tải lên bị hỏng</string>
+    <string name="notification_streaming_title">Đang phát trực tuyến %1$s</string>
+    <string name="notification_streaming_stop">Dừng</string>
+    <string name="notification_channel_streaming">Phát trực tuyến</string>
+    <string name="notification_channel_streaming_desc">Hiển thị khi video đang phát trong ứng dụng khác</string>
+    <string name="notification_uploading_many">Đang tải lên %1$d/%2$d tệp</string>
+    <string name="notification_uploading_one">Đang tải lên một tệp</string>
+</resources>

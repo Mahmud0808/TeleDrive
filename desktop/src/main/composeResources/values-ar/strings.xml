@@ -1,0 +1,86 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_already_running">TeleDrive قيد التشغيل بالفعل.</string>
+
+    <!-- Navigation -->
+    <string name="nav_files">الملفات</string>
+    <string name="nav_gallery">المعرض</string>
+    <string name="nav_transfers">عمليات النقل</string>
+    <string name="nav_trash">سلة المهملات</string>
+    <string name="nav_channels">محركات الأقراص</string>
+    <string name="nav_proxy">البروكسي</string>
+
+    <!-- Sign in -->
+    <string name="auth_credentials_prompt">أدخل بيانات اعتماد Telegram API من my.telegram.org</string>
+    <string name="auth_api_id">API ID</string>
+    <string name="auth_api_hash">API hash</string>
+    <string name="auth_continue">متابعة</string>
+    <string name="auth_connecting">جارٍ الاتصال بـ Telegram</string>
+    <string name="auth_phone_number">رقم الهاتف</string>
+    <string name="auth_send_code">إرسال الرمز</string>
+    <string name="auth_code_sent_to">أدخل الرمز المرسل إلى %1$s</string>
+    <string name="auth_code">الرمز</string>
+    <string name="auth_verify">تحقق</string>
+    <string name="auth_email_address">عنوان البريد الإلكتروني</string>
+    <string name="auth_password">كلمة المرور</string>
+    <string name="auth_password_prompt">كلمة مرور التحقق بخطوتين</string>
+    <string name="auth_password_hint">كلمة مرور التحقق بخطوتين (تلميح: %1$s)</string>
+    <string name="auth_sign_in">تسجيل الدخول</string>
+    <string name="auth_confirm_other_device">التأكيد على جهاز آخر</string>
+    <string name="auth_registration_required">لا يوجد حساب Telegram لهذا الرقم. سجّل على هاتف أولًا.</string>
+    <string name="auth_signed_in_as">تم تسجيل الدخول باسم %1$s</string>
+    <string name="auth_signing_out">جارٍ تسجيل الخروج</string>
+    <string name="auth_session_closed">تم إغلاق الجلسة. أعد تشغيل التطبيق.</string>
+    <string name="auth_failed">فشل تسجيل الدخول: %1$s</string>
+    <string name="auth_your_account">حسابك</string>
+    <string name="auth_sign_out">تسجيل الخروج</string>
+
+    <!-- Drive -->
+    <string name="drive_loading">جارٍ تحميل محركات الأقراص</string>
+    <string name="drive_pick_title">اختر محرك أقراص</string>
+    <string name="drive_pick_subtitle">تُحفظ الملفات في قناة Telegram خاصة</string>
+    <string name="drive_create">إنشاء محرك أقراص جديد</string>
+    <string name="drive_open">فتح</string>
+    <string name="drive_file_count">%1$d ملف</string>
+    <string name="drive_syncing">جارٍ المزامنة مع Telegram</string>
+    <string name="drive_empty">لا توجد ملفات في محرك الأقراص هذا بعد</string>
+    <string name="drive_sync">مزامنة</string>
+    <string name="drive_upload">رفع</string>
+    <string name="drive_download">تنزيل</string>
+    <string name="drive_downloaded">تم التنزيل</string>
+    <string name="drive_queued">في قائمة الانتظار</string>
+    <string name="drive_upload_chooser_title">اختر ملفًا لرفعه</string>
+
+    <!-- Preview -->
+    <string name="preview_open_externally">فتح بتطبيق النظام</string>
+    <string name="preview_stream">التشغيل في مشغل النظام</string>
+    <string name="preview_open_failed">تعذر فتح الملف بتطبيق النظام</string>
+
+    <!-- Transfer errors -->
+    <string name="transfer_error_key_missing">مفتاح التشفير مفقود. استعده من الإعدادات.</string>
+    <string name="transfer_error_no_file_reference">لا يوجد مرجع ملف لعملية النقل</string>
+    <string name="transfer_error_file_record_missing">سجل الملف مفقود</string>
+    <string name="transfer_error_no_local_copy">لا توجد نسخة محلية لرفعها</string>
+    <string name="transfer_error_local_file_gone">الملف المحلي لم يعد موجودًا</string>
+    <string name="transfer_error_upload_ended">انتهى الرفع بشكل غير متوقع</string>
+    <string name="transfer_error_upload_stalled">توقف الرفع عن الاستجابة</string>
+    <string name="transfer_error_upload_damaged">الملف المرفوع لا يطابق الملف الأصلي. أعد المحاولة لرفعه مجددًا.</string>
+    <string name="transfer_error_download_ended">انتهى التنزيل بشكل غير متوقع</string>
+    <string name="transfer_error_download_stalled">توقف التنزيل عن الاستجابة</string>
+    <string name="transfer_error_downloaded_missing">الملف المنزّل مفقود</string>
+    <string name="transfer_error_no_remote_copy">لا توجد نسخة بعيدة من الملف</string>
+    <string name="transfer_error_decryption_failed">فشل فك التشفير</string>
+    <string name="transfer_error_save_failed">تعذر حفظ التنزيل</string>
+    <string name="transfer_error_verify_failed">الملف المنزّل لا يطابق الملف الأصلي. حاول تنزيله مجددًا.</string>
+    <string name="transfer_error_unexpected">توقف النقل بسبب خطأ غير متوقع. حاول مجددًا.</string>
+    <string name="transfer_error_destination_full">لا توجد مساحة كافية حيث تُحفظ التنزيلات. المطلوب %1$s.</string>
+    <string name="transfer_error_cache_full">لا توجد مساحة كافية لملفات TeleDrive المؤقتة. المطلوب %1$s.</string>
+    <string name="tray_open">فتح TeleDrive</string>
+    <string name="tray_back_up_now">النسخ الاحتياطي الآن</string>
+    <string name="tray_quit">خروج</string>
+    <string name="tray_running_title">TeleDrive لا يزال قيد التشغيل</string>
+    <string name="tray_running_message">يستمر النسخ الاحتياطي والنقل في الخلفية. استخدم أيقونة شريط النظام للفتح أو الخروج.</string>
+    <string name="tray_update_message">%1$s %2$s جاهز للتنزيل</string>
+    <string name="tray_update_title">يتوفر تحديث</string>
+</resources>

@@ -1,0 +1,71 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_actions">کارهای بیشتر</string>
+    <string name="common_back">بازگشت</string>
+    <string name="common_download">بارگیری</string>
+    <string name="common_free_space">آزاد کردن فضا</string>
+    <string name="common_move_trash">انتقال به سطل زباله</string>
+    <string name="common_rename">تغییر نام</string>
+    <string name="common_rename_file">تغییر نام فایل</string>
+    <string name="common_upload">بارگذاری</string>
+
+    <!-- Notes -->
+    <string name="note_edit_action">ویرایش متن</string>
+
+    <!-- Transfers -->
+    <string name="transfer_error_decryption_failed">رمزگشایی ناموفق بود</string>
+    <string name="transfer_error_download_ended">بارگیری به‌طور غیرمنتظره پایان یافت</string>
+    <string name="transfer_error_download_stalled">بارگیری دیگر پاسخ نمی‌دهد</string>
+    <string name="transfer_error_downloaded_missing">فایل بارگیری‌شده موجود نیست</string>
+    <string name="transfer_error_file_record_missing">رکورد فایل موجود نیست</string>
+    <string name="transfer_error_key_missing">کلید رمزگذاری موجود نیست. آن را در تنظیمات بازیابی کنید.</string>
+    <string name="transfer_error_local_file_gone">فایل محلی دیگر وجود ندارد</string>
+    <string name="transfer_error_no_file_reference">انتقال مرجع فایل ندارد</string>
+    <string name="transfer_error_no_local_copy">نسخه محلی برای بارگذاری نیست</string>
+    <string name="transfer_error_no_remote_copy">فایل نسخه راه دور ندارد</string>
+    <string name="transfer_error_save_failed">ذخیره بارگیری ممکن نشد</string>
+    <string name="transfer_error_verify_failed">فایل بارگیری‌شده با فایل اصلی یکسان نیست. دوباره بارگیری کنید.</string>
+    <string name="transfer_error_unexpected">انتقال به دلیل یک خطای غیرمنتظره متوقف شد. دوباره امتحان کنید.</string>
+    <string name="transfer_error_destination_full">در محل ذخیره بارگیری‌ها فضای کافی نیست. %1$s لازم است.</string>
+    <string name="transfer_error_cache_full">برای فایل‌های موقت TeleDrive فضای کافی نیست. %1$s لازم است.</string>
+    <string name="transfer_error_upload_ended">بارگذاری به‌طور غیرمنتظره پایان یافت</string>
+    <string name="transfer_error_upload_stalled">بارگذاری دیگر پاسخ نمی‌دهد</string>
+    <string name="transfer_error_upload_damaged">فایل بارگذاری‌شده با فایل اصلی یکسان نبود. برای بارگذاری دوباره، تلاش دوباره را بزنید.</string>
+
+    <!-- Notifications -->
+    <string name="notification_backup_complete">پشتیبان‌گیری کامل شد</string>
+    <string name="notification_backup_summary">از %1$d فایل از %2$d فایل پشتیبان گرفته شد</string>
+    <string name="notification_channel_backup">پشتیبان‌گیری</string>
+    <string name="notification_channel_backup_desc">پیشرفت و نتایج پشتیبان‌گیری</string>
+    <string name="notification_channel_failures">خطاها</string>
+    <string name="notification_channel_failures_desc">انتقال‌ها و پشتیبان‌گیری‌های ناموفق</string>
+    <string name="notification_channel_transfers">انتقال‌ها</string>
+    <string name="notification_channel_transfers_desc">پیشرفت بارگذاری و بارگیری</string>
+    <string name="notification_channel_updates">به‌روزرسانی‌های برنامه</string>
+    <string name="notification_channel_updates_desc">وقتی نسخه جدیدی منتشر شود به شما خبر می‌دهد</string>
+    <string name="notification_download_failed">بارگیری ناموفق بود</string>
+    <string name="notification_downloading_many">در حال بارگیری %1$d از %2$d فایل</string>
+    <string name="notification_downloading_one">در حال بارگیری یک فایل</string>
+    <string name="notification_publish_progress">%1$d از %2$d فایل به‌روز شد</string>
+    <string name="notification_publish_waiting">متوقف به دلیل محدودیت Telegram · ادامه در %1$s</string>
+    <string name="notification_free_up_space_title">در حال آزاد کردن فضا</string>
+    <string name="notification_free_up_space_running">در حال حذف نسخه‌های محلی فایل‌های پشتیبان‌گیری‌شده</string>
+    <string name="notification_publish_title">در حال ذخیره تغییرات در Telegram</string>
+    <string name="notification_transfer_and_more">%1$s و %2$d مورد دیگر</string>
+    <string name="notification_transferring_many">در حال انتقال %1$d از %2$d فایل</string>
+    <string name="notification_transfers_active">انتقال‌ها در حال اجرا</string>
+    <string name="notification_update_message">%1$s %2$s آماده بارگیری است</string>
+    <string name="notification_update_skip">رد کردن این نسخه</string>
+    <string name="notification_update_title">به‌روزرسانی موجود است</string>
+    <string name="notification_upload_failed">بارگذاری ناموفق بود</string>
+    <string name="notification_upload_damaged">بارگذاری خراب شد</string>
+    <string name="notification_streaming_title">در حال پخش آنلاین %1$s</string>
+    <string name="notification_streaming_stop">توقف</string>
+    <string name="notification_channel_streaming">پخش آنلاین</string>
+    <string name="notification_channel_streaming_desc">هنگام پخش ویدیو در برنامه دیگر نمایش داده می‌شود</string>
+    <string name="notification_uploading_many">در حال بارگذاری %1$d از %2$d فایل</string>
+    <string name="notification_uploading_one">در حال بارگذاری یک فایل</string>
+</resources>

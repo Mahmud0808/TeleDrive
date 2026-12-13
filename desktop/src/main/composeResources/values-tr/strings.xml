@@ -1,0 +1,86 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_already_running">TeleDrive zaten çalışıyor.</string>
+
+    <!-- Navigation -->
+    <string name="nav_files">Dosyalar</string>
+    <string name="nav_gallery">Galeri</string>
+    <string name="nav_transfers">Aktarımlar</string>
+    <string name="nav_trash">Çöp kutusu</string>
+    <string name="nav_channels">Sürücüler</string>
+    <string name="nav_proxy">Proxy</string>
+
+    <!-- Sign in -->
+    <string name="auth_credentials_prompt">my.telegram.org adresinden aldığınız Telegram API bilgilerini girin</string>
+    <string name="auth_api_id">API ID</string>
+    <string name="auth_api_hash">API hash</string>
+    <string name="auth_continue">Devam</string>
+    <string name="auth_connecting">Telegram'a bağlanıyor</string>
+    <string name="auth_phone_number">Telefon numarası</string>
+    <string name="auth_send_code">Kod gönder</string>
+    <string name="auth_code_sent_to">Şuraya gönderilen kodu girin: %1$s</string>
+    <string name="auth_code">Kod</string>
+    <string name="auth_verify">Doğrula</string>
+    <string name="auth_email_address">E-posta adresi</string>
+    <string name="auth_password">Şifre</string>
+    <string name="auth_password_prompt">İki adımlı doğrulama şifresi</string>
+    <string name="auth_password_hint">İki adımlı doğrulama şifresi (ipucu: %1$s)</string>
+    <string name="auth_sign_in">Giriş yap</string>
+    <string name="auth_confirm_other_device">Başka bir cihazda onaylayın</string>
+    <string name="auth_registration_required">Bu numaranın Telegram hesabı yok. Önce bir telefonda kaydolun.</string>
+    <string name="auth_signed_in_as">%1$s olarak giriş yapıldı</string>
+    <string name="auth_signing_out">Çıkış yapılıyor</string>
+    <string name="auth_session_closed">Oturum kapatıldı. Uygulamayı yeniden başlatın.</string>
+    <string name="auth_failed">Giriş başarısız: %1$s</string>
+    <string name="auth_your_account">hesabınız</string>
+    <string name="auth_sign_out">Çıkış yap</string>
+
+    <!-- Drive -->
+    <string name="drive_loading">Sürücüleriniz yükleniyor</string>
+    <string name="drive_pick_title">Bir sürücü seçin</string>
+    <string name="drive_pick_subtitle">Dosyalar özel bir Telegram kanalında saklanır</string>
+    <string name="drive_create">Yeni sürücü oluştur</string>
+    <string name="drive_open">Aç</string>
+    <string name="drive_file_count">%1$d dosya</string>
+    <string name="drive_syncing">Telegram ile senkronize ediliyor</string>
+    <string name="drive_empty">Bu sürücüde henüz dosya yok</string>
+    <string name="drive_sync">Senkronize et</string>
+    <string name="drive_upload">Yükle</string>
+    <string name="drive_download">İndir</string>
+    <string name="drive_downloaded">İndirildi</string>
+    <string name="drive_queued">Sırada</string>
+    <string name="drive_upload_chooser_title">Yüklenecek dosyayı seçin</string>
+
+    <!-- Preview -->
+    <string name="preview_open_externally">Sistem uygulamasıyla aç</string>
+    <string name="preview_stream">Sistem oynatıcısında oynat</string>
+    <string name="preview_open_failed">Dosya bir sistem uygulamasıyla açılamadı</string>
+
+    <!-- Transfer errors -->
+    <string name="transfer_error_key_missing">Şifreleme anahtarı eksik. Ayarlar'dan geri yükleyin.</string>
+    <string name="transfer_error_no_file_reference">Aktarımın dosya referansı yok</string>
+    <string name="transfer_error_file_record_missing">Dosya kaydı eksik</string>
+    <string name="transfer_error_no_local_copy">Yüklenecek yerel kopya yok</string>
+    <string name="transfer_error_local_file_gone">Yerel dosya artık yok</string>
+    <string name="transfer_error_upload_ended">Yükleme beklenmedik şekilde sona erdi</string>
+    <string name="transfer_error_upload_stalled">Yükleme yanıt vermeyi durdurdu</string>
+    <string name="transfer_error_upload_damaged">Yüklenen dosya orijinaliyle eşleşmedi. Yeniden yüklemek için tekrar deneyin.</string>
+    <string name="transfer_error_download_ended">İndirme beklenmedik şekilde sona erdi</string>
+    <string name="transfer_error_download_stalled">İndirme yanıt vermeyi durdurdu</string>
+    <string name="transfer_error_downloaded_missing">İndirilen dosya eksik</string>
+    <string name="transfer_error_no_remote_copy">Dosyanın uzak kopyası yok</string>
+    <string name="transfer_error_decryption_failed">Şifre çözme başarısız</string>
+    <string name="transfer_error_save_failed">İndirme kaydedilemedi</string>
+    <string name="transfer_error_verify_failed">İndirilen dosya orijinaliyle eşleşmiyor. Tekrar indirmeyi deneyin.</string>
+    <string name="transfer_error_unexpected">Aktarım beklenmedik bir hata nedeniyle durdu. Tekrar deneyin.</string>
+    <string name="transfer_error_destination_full">İndirmelerin kaydedildiği yerde yeterli boş alan yok. %1$s gerekli.</string>
+    <string name="transfer_error_cache_full">TeleDrive'ın geçici dosyaları için yeterli boş alan yok. %1$s gerekli.</string>
+    <string name="tray_open">TeleDrive'ı aç</string>
+    <string name="tray_back_up_now">Şimdi yedekle</string>
+    <string name="tray_quit">Çık</string>
+    <string name="tray_running_title">TeleDrive hâlâ çalışıyor</string>
+    <string name="tray_running_message">Yedeklemeler ve aktarımlar arka planda sürer. Açmak veya çıkmak için tepsi simgesini kullanın.</string>
+    <string name="tray_update_message">%1$s %2$s indirilmeye hazır</string>
+    <string name="tray_update_title">Güncelleme var</string>
+</resources>

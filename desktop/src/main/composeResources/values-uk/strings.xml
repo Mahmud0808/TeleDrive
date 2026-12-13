@@ -1,0 +1,86 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_already_running">TeleDrive уже запущено.</string>
+
+    <!-- Navigation -->
+    <string name="nav_files">Файли</string>
+    <string name="nav_gallery">Галерея</string>
+    <string name="nav_transfers">Передавання</string>
+    <string name="nav_trash">Кошик</string>
+    <string name="nav_channels">Диски</string>
+    <string name="nav_proxy">Проксі</string>
+
+    <!-- Sign in -->
+    <string name="auth_credentials_prompt">Введіть облікові дані Telegram API з my.telegram.org</string>
+    <string name="auth_api_id">API ID</string>
+    <string name="auth_api_hash">API hash</string>
+    <string name="auth_continue">Продовжити</string>
+    <string name="auth_connecting">Підключення до Telegram</string>
+    <string name="auth_phone_number">Номер телефону</string>
+    <string name="auth_send_code">Надіслати код</string>
+    <string name="auth_code_sent_to">Введіть код, надісланий на %1$s</string>
+    <string name="auth_code">Код</string>
+    <string name="auth_verify">Підтвердити</string>
+    <string name="auth_email_address">Адреса електронної пошти</string>
+    <string name="auth_password">Пароль</string>
+    <string name="auth_password_prompt">Пароль двоетапної перевірки</string>
+    <string name="auth_password_hint">Пароль двоетапної перевірки (підказка: %1$s)</string>
+    <string name="auth_sign_in">Увійти</string>
+    <string name="auth_confirm_other_device">Підтвердьте на іншому пристрої</string>
+    <string name="auth_registration_required">Для цього номера немає акаунта Telegram. Спершу зареєструйтеся на телефоні.</string>
+    <string name="auth_signed_in_as">Ви увійшли як %1$s</string>
+    <string name="auth_signing_out">Вихід</string>
+    <string name="auth_session_closed">Сеанс закрито. Перезапустіть застосунок.</string>
+    <string name="auth_failed">Не вдалося увійти: %1$s</string>
+    <string name="auth_your_account">ваш акаунт</string>
+    <string name="auth_sign_out">Вийти</string>
+
+    <!-- Drive -->
+    <string name="drive_loading">Завантаження ваших дисків</string>
+    <string name="drive_pick_title">Виберіть диск</string>
+    <string name="drive_pick_subtitle">Файли зберігаються в приватному каналі Telegram</string>
+    <string name="drive_create">Створити новий диск</string>
+    <string name="drive_open">Відкрити</string>
+    <string name="drive_file_count">Файлів: %1$d</string>
+    <string name="drive_syncing">Синхронізація з Telegram</string>
+    <string name="drive_empty">На цьому диску ще немає файлів</string>
+    <string name="drive_sync">Синхронізувати</string>
+    <string name="drive_upload">Вивантажити</string>
+    <string name="drive_download">Завантажити</string>
+    <string name="drive_downloaded">Завантажено</string>
+    <string name="drive_queued">У черзі</string>
+    <string name="drive_upload_chooser_title">Виберіть файл для вивантаження</string>
+
+    <!-- Preview -->
+    <string name="preview_open_externally">Відкрити в системному застосунку</string>
+    <string name="preview_stream">Відтворити в системному плеєрі</string>
+    <string name="preview_open_failed">Не вдалося відкрити файл у системному застосунку</string>
+
+    <!-- Transfer errors -->
+    <string name="transfer_error_key_missing">Немає ключа шифрування. Відновіть його в Налаштуваннях.</string>
+    <string name="transfer_error_no_file_reference">Передавання не має посилання на файл</string>
+    <string name="transfer_error_file_record_missing">Немає запису про файл</string>
+    <string name="transfer_error_no_local_copy">Немає локальної копії для вивантаження</string>
+    <string name="transfer_error_local_file_gone">Локальний файл зник</string>
+    <string name="transfer_error_upload_ended">Вивантаження несподівано перервалося</string>
+    <string name="transfer_error_upload_stalled">Вивантаження не відповідає</string>
+    <string name="transfer_error_upload_damaged">Вивантажений файл не збігається з оригіналом. Повторіть спробу, щоб вивантажити його знову.</string>
+    <string name="transfer_error_download_ended">Завантаження несподівано перервалося</string>
+    <string name="transfer_error_download_stalled">Завантаження не відповідає</string>
+    <string name="transfer_error_downloaded_missing">Завантажений файл відсутній</string>
+    <string name="transfer_error_no_remote_copy">Файл не має віддаленої копії</string>
+    <string name="transfer_error_decryption_failed">Помилка розшифрування</string>
+    <string name="transfer_error_save_failed">Не вдалося зберегти завантаження</string>
+    <string name="transfer_error_verify_failed">Завантажений файл не збігається з оригіналом. Спробуйте завантажити його ще раз.</string>
+    <string name="transfer_error_unexpected">Передавання зупинилося через неочікувану помилку. Спробуйте ще раз.</string>
+    <string name="transfer_error_destination_full">Недостатньо вільного місця там, де зберігаються завантаження. Потрібно %1$s.</string>
+    <string name="transfer_error_cache_full">Недостатньо вільного місця для тимчасових файлів TeleDrive. Потрібно %1$s.</string>
+    <string name="tray_open">Відкрити TeleDrive</string>
+    <string name="tray_back_up_now">Створити резервну копію зараз</string>
+    <string name="tray_quit">Вийти</string>
+    <string name="tray_running_title">TeleDrive досі працює</string>
+    <string name="tray_running_message">Резервне копіювання й передавання тривають у фоні. Відкрити застосунок або вийти можна через значок у треї.</string>
+    <string name="tray_update_message">%1$s %2$s готовий до завантаження</string>
+    <string name="tray_update_title">Доступне оновлення</string>
+</resources>

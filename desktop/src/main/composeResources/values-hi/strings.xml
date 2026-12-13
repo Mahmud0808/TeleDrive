@@ -1,0 +1,86 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_already_running">TeleDrive पहले से चल रहा है।</string>
+
+    <!-- Navigation -->
+    <string name="nav_files">फ़ाइलें</string>
+    <string name="nav_gallery">गैलरी</string>
+    <string name="nav_transfers">ट्रांसफ़र</string>
+    <string name="nav_trash">ट्रैश</string>
+    <string name="nav_channels">ड्राइव</string>
+    <string name="nav_proxy">प्रॉक्सी</string>
+
+    <!-- Sign in -->
+    <string name="auth_credentials_prompt">my.telegram.org से मिले अपने Telegram API क्रेडेंशियल डालें</string>
+    <string name="auth_api_id">API ID</string>
+    <string name="auth_api_hash">API hash</string>
+    <string name="auth_continue">जारी रखें</string>
+    <string name="auth_connecting">Telegram से कनेक्ट हो रहा है</string>
+    <string name="auth_phone_number">फ़ोन नंबर</string>
+    <string name="auth_send_code">कोड भेजें</string>
+    <string name="auth_code_sent_to">%1$s पर भेजा गया कोड डालें</string>
+    <string name="auth_code">कोड</string>
+    <string name="auth_verify">वेरिफ़ाई करें</string>
+    <string name="auth_email_address">ईमेल पता</string>
+    <string name="auth_password">पासवर्ड</string>
+    <string name="auth_password_prompt">टू-स्टेप पासवर्ड</string>
+    <string name="auth_password_hint">टू-स्टेप पासवर्ड (संकेत: %1$s)</string>
+    <string name="auth_sign_in">साइन इन करें</string>
+    <string name="auth_confirm_other_device">किसी दूसरे डिवाइस पर पुष्टि करें</string>
+    <string name="auth_registration_required">इस नंबर पर कोई Telegram अकाउंट नहीं है। पहले फ़ोन पर रजिस्टर करें।</string>
+    <string name="auth_signed_in_as">%1$s के रूप में साइन इन हैं</string>
+    <string name="auth_signing_out">साइन आउट हो रहा है</string>
+    <string name="auth_session_closed">सेशन बंद हो गया। ऐप फिर से शुरू करें।</string>
+    <string name="auth_failed">साइन इन नहीं हो सका: %1$s</string>
+    <string name="auth_your_account">आपका अकाउंट</string>
+    <string name="auth_sign_out">साइन आउट करें</string>
+
+    <!-- Drive -->
+    <string name="drive_loading">आपकी ड्राइव लोड हो रही हैं</string>
+    <string name="drive_pick_title">ड्राइव चुनें</string>
+    <string name="drive_pick_subtitle">फ़ाइलें एक प्राइवेट Telegram चैनल में सेव होती हैं</string>
+    <string name="drive_create">नई ड्राइव बनाएं</string>
+    <string name="drive_open">खोलें</string>
+    <string name="drive_file_count">%1$d फ़ाइलें</string>
+    <string name="drive_syncing">Telegram के साथ सिंक हो रहा है</string>
+    <string name="drive_empty">इस ड्राइव में अभी कोई फ़ाइल नहीं है</string>
+    <string name="drive_sync">सिंक करें</string>
+    <string name="drive_upload">अपलोड करें</string>
+    <string name="drive_download">डाउनलोड करें</string>
+    <string name="drive_downloaded">डाउनलोड हो गया</string>
+    <string name="drive_queued">कतार में</string>
+    <string name="drive_upload_chooser_title">अपलोड करने के लिए फ़ाइल चुनें</string>
+
+    <!-- Preview -->
+    <string name="preview_open_externally">सिस्टम ऐप से खोलें</string>
+    <string name="preview_stream">सिस्टम प्लेयर में चलाएं</string>
+    <string name="preview_open_failed">सिस्टम ऐप से फ़ाइल नहीं खुल सकी</string>
+
+    <!-- Transfer errors -->
+    <string name="transfer_error_key_missing">एन्क्रिप्शन की नहीं है। इसे सेटिंग्स में रीस्टोर करें।</string>
+    <string name="transfer_error_no_file_reference">ट्रांसफ़र में कोई फ़ाइल रेफ़रेंस नहीं है</string>
+    <string name="transfer_error_file_record_missing">फ़ाइल रिकॉर्ड नहीं मिला</string>
+    <string name="transfer_error_no_local_copy">अपलोड के लिए कोई लोकल कॉपी नहीं है</string>
+    <string name="transfer_error_local_file_gone">लोकल फ़ाइल मौजूद नहीं है</string>
+    <string name="transfer_error_upload_ended">अपलोड अचानक बंद हो गया</string>
+    <string name="transfer_error_upload_stalled">अपलोड ने जवाब देना बंद कर दिया</string>
+    <string name="transfer_error_upload_damaged">अपलोड मूल फ़ाइल से मेल नहीं खाया। इसे फिर से अपलोड करने के लिए दोबारा कोशिश करें।</string>
+    <string name="transfer_error_download_ended">डाउनलोड अचानक बंद हो गया</string>
+    <string name="transfer_error_download_stalled">डाउनलोड ने जवाब देना बंद कर दिया</string>
+    <string name="transfer_error_downloaded_missing">डाउनलोड की गई फ़ाइल नहीं मिली</string>
+    <string name="transfer_error_no_remote_copy">फ़ाइल की कोई रिमोट कॉपी नहीं है</string>
+    <string name="transfer_error_decryption_failed">डिक्रिप्ट नहीं हो सका</string>
+    <string name="transfer_error_save_failed">डाउनलोड सेव नहीं हो सका</string>
+    <string name="transfer_error_verify_failed">डाउनलोड की गई फ़ाइल मूल फ़ाइल से मेल नहीं खाती। इसे फिर से डाउनलोड करके देखें।</string>
+    <string name="transfer_error_unexpected">किसी गड़बड़ी की वजह से ट्रांसफ़र रुक गया। फिर कोशिश करें।</string>
+    <string name="transfer_error_destination_full">जहां डाउनलोड सेव होते हैं वहां जगह कम है। %1$s चाहिए।</string>
+    <string name="transfer_error_cache_full">TeleDrive की अस्थायी फ़ाइलों के लिए जगह कम है। %1$s चाहिए।</string>
+    <string name="tray_open">TeleDrive खोलें</string>
+    <string name="tray_back_up_now">अभी बैकअप लें</string>
+    <string name="tray_quit">बंद करें</string>
+    <string name="tray_running_title">TeleDrive अभी भी चल रहा है</string>
+    <string name="tray_running_message">बैकअप और ट्रांसफ़र बैकग्राउंड में चलते रहते हैं। खोलने या बंद करने के लिए ट्रे आइकन इस्तेमाल करें।</string>
+    <string name="tray_update_message">%1$s %2$s डाउनलोड के लिए तैयार है</string>
+    <string name="tray_update_title">अपडेट उपलब्ध है</string>
+</resources>

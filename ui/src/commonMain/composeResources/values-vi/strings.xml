@@ -1,0 +1,1090 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_backed_up">Đã sao lưu</string>
+    <string name="app_drive_recreated">Ổ đĩa của bạn đã bị xóa trong Telegram, nên một ổ đĩa trống mới đã được tạo</string>
+    <string name="app_no_results">Không có kết quả</string>
+    <string name="app_not_backed_up">Chưa sao lưu</string>
+    <string name="app_nothing_matches_search">Không có gì khớp với tìm kiếm.</string>
+    <string name="app_search_drive">Tìm trong ổ đĩa</string>
+    <string name="app_search_files">Tìm tệp</string>
+    <string name="app_search_name_filter_type">Tìm theo tên, hoặc lọc theo loại và trạng thái sao lưu.</string>
+    <plurals name="file_count">
+        <item quantity="other">%1$d tệp</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="other">%1$d thư mục</item>
+    </plurals>
+    <plurals name="backup_age_minutes">
+        <item quantity="other">%1$d phút trước</item>
+    </plurals>
+    <plurals name="backup_age_hours">
+        <item quantity="other">%1$d giờ trước</item>
+    </plurals>
+    <plurals name="backup_age_days">
+        <item quantity="other">%1$d ngày trước</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="other">%1$d mục</item>
+    </plurals>
+    <plurals name="rebuild_indexed_files">
+        <item quantity="other">Đã lập chỉ mục %1$d tệp</item>
+    </plurals>
+    <plurals name="rebuild_locked_files">
+        <item quantity="other">Đã bỏ qua %1$d tệp được mã hóa. Khôi phục bản sao lưu khóa để lập chỉ mục chúng.</item>
+    </plurals>
+    <plurals name="home_encrypted_message">
+        <item quantity="other">%1$d tệp trên ổ đĩa này được mã hóa. Khôi phục khóa mã hóa để xem chúng.</item>
+    </plurals>
+    <plurals name="channels_encrypted_files">
+        <item quantity="other">%1$d tệp được mã hóa</item>
+    </plurals>
+    <string name="home_encrypted_title">Tìm thấy tệp được mã hóa</string>
+    <string name="home_encrypted_open_settings">Mở cài đặt</string>
+    <string name="home_encrypted_later">Để sau</string>
+    <plurals name="home_saving_changes_left">
+        <item quantity="other">Còn %1$d tệp</item>
+    </plurals>
+    <plurals name="home_back_up_pending">
+        <item quantity="other">Sao lưu %1$d tệp</item>
+    </plurals>
+    <plurals name="home_queued_files">
+        <item quantity="other">%1$d tệp đang chờ</item>
+    </plurals>
+    <plurals name="transfers_more_queued">
+        <item quantity="other">Còn %1$d mục không hiển thị</item>
+    </plurals>
+
+    <!-- Bottom navigation -->
+    <string name="nav_files">Tệp</string>
+    <string name="nav_gallery">Thư viện</string>
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_settings">Cài đặt</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_loading">Đang tải</string>
+    <string name="common_actions">Thao tác khác</string>
+    <string name="common_add">Thêm</string>
+    <string name="common_add_favorites">Thêm vào mục yêu thích</string>
+    <string name="common_back">Quay lại</string>
+    <string name="common_backup_failed">Sao lưu thất bại</string>
+    <string name="common_backup_not_backed_up">Chưa sao lưu</string>
+    <string name="common_backup_queued">Đang chờ</string>
+    <string name="common_backup_uploading">Đang tải lên</string>
+    <string name="common_cancel">Hủy</string>
+    <string name="common_category_apps">Ứng dụng</string>
+    <string name="common_category_archives">Tệp nén</string>
+    <string name="common_category_audio">Âm thanh</string>
+    <string name="common_category_books">Sách</string>
+    <string name="common_category_documents">Tài liệu</string>
+    <string name="common_category_other">Khác</string>
+    <string name="common_category_photos">Ảnh</string>
+    <string name="common_category_videos">Video</string>
+    <string name="common_clear">Xóa</string>
+    <string name="common_clear_selection">Bỏ chọn</string>
+    <string name="common_collapse">Thu gọn</string>
+    <string name="common_confirm_trash_count_title">Chuyển %1$d mục vào thùng rác?</string>
+    <string name="common_content_description_favorite">Yêu thích</string>
+    <string name="common_make_available_offline">Cho phép dùng khi không có mạng</string>
+    <string name="common_organize">Quản lý</string>
+    <string name="common_storage_actions">Bộ nhớ</string>
+    <string name="common_remove_from_offline">Tắt dùng khi không có mạng</string>
+    <string name="common_content_description_available_offline">Dùng được khi không có mạng</string>
+    <string name="common_content_description_selected">Đã chọn</string>
+    <string name="common_create">Tạo</string>
+    <string name="common_delete_forever">Xóa vĩnh viễn</string>
+    <string name="common_deselect_all">Bỏ chọn tất cả</string>
+    <string name="common_dismiss">Đóng</string>
+    <string name="common_download">Tải xuống</string>
+    <string name="common_drive_root">Ổ đĩa của tôi</string>
+    <string name="common_empty">Trống</string>
+    <string name="common_expand">Mở rộng</string>
+    <string name="common_file_size_and_date">%1$s \u00b7 %2$s</string>
+    <string name="common_folder_name">Tên thư mục</string>
+    <string name="common_free_space">Giải phóng dung lượng</string>
+    <string name="common_grant_permissions">Cấp quyền</string>
+    <string name="common_move_trash">Chuyển vào thùng rác</string>
+    <string name="common_name">Tên</string>
+    <string name="common_no_subfolders">Không có thư mục con</string>
+    <string name="common_one_level">Lên thư mục trên</string>
+    <string name="common_pause">Tạm dừng</string>
+    <string name="common_refresh">Làm mới</string>
+    <string name="common_rename">Đổi tên</string>
+    <string name="common_rename_file">Đổi tên tệp</string>
+    <string name="common_restore">Khôi phục</string>
+    <string name="common_restore_trash_emptied">Bạn có thể khôi phục chúng từ Thùng rác cho đến khi thùng rác được dọn sạch.</string>
+    <string name="common_resume">Tiếp tục</string>
+    <string name="common_retry">Thử lại</string>
+    <string name="common_save">Lưu</string>
+    <string name="common_select_all">Chọn tất cả</string>
+    <string name="common_open">Mở</string>
+    <string name="common_select">Chọn</string>
+    <string name="common_selection_count">Đã chọn %1$d</string>
+    <string name="common_share">Chia sẻ</string>
+    <string name="common_storage_channels">Kênh lưu trữ</string>
+    <string name="common_try_again">Thử lại</string>
+    <string name="common_upload">Tải lên</string>
+
+    <!-- Dates -->
+    <string name="date_days_ago">%1$d ngày trước</string>
+    <string name="date_today">Hôm nay</string>
+    <string name="date_yesterday">Hôm qua</string>
+
+    <!-- App lock -->
+    <string name="lock_no_screen_lock">Thiết bị này không có khóa màn hình. Đang mở khóa.</string>
+    <string name="lock_prompt_title">Mở khóa TeleDrive</string>
+    <string name="lock_screen_title">TeleDrive đang bị khóa</string>
+    <string name="lock_too_many_attempts">Quá nhiều lần thử. Hãy thử lại sau.</string>
+    <string name="lock_unlock">Mở khóa</string>
+    <string name="session_broken_action">Đăng nhập lại</string>
+    <string name="session_broken_message">Thiết bị này không thể đọc phiên Telegram đã lưu nữa. Điều này thường xảy ra sau khi khôi phục bản sao lưu sang thiết bị khác hoặc đổi khóa màn hình. Tệp của bạn vẫn an toàn trong kênh. Đăng nhập lại để truy cập chúng.</string>
+    <string name="session_broken_title">Không đọc được phiên</string>
+    <string name="session_revoked_message">Telegram đã kết thúc phiên này, ví dụ từ mục Thiết bị trong một ứng dụng Telegram khác. Tệp của bạn vẫn an toàn trong kênh. Đăng nhập lại để truy cập chúng.</string>
+    <string name="session_revoked_title">Đã đăng xuất khỏi Telegram</string>
+
+    <!-- Onboarding flow -->
+    <string name="onboarding_action_continue">Tiếp tục</string>
+    <string name="onboarding_continue">Tiếp tục</string>
+    <string name="onboarding_continue_without">Bỏ qua</string>
+    <string name="onboarding_files_live_own_private">Tệp của bạn nằm trong kênh Telegram riêng tư của chính bạn. Tài khoản của bạn, bộ nhớ của bạn, bạn kiểm soát.</string>
+    <string name="onboarding_get_started">Bắt đầu</string>
+    <string name="onboarding_got">Đã hiểu</string>
+    <string name="onboarding_opening">Đang mở</string>
+    <string name="onboarding_sign">Đăng nhập</string>
+    <string name="onboarding_step">onboarding-step</string>
+    <string name="onboarding_step_counter">Bước %1$d/%2$d</string>
+    <string name="onboarding_verify">Xác minh</string>
+
+    <!-- Onboarding: API credentials -->
+    <string name="onboarding_api_access">Quyền truy cập API</string>
+    <string name="onboarding_api_hash">Mã hash API</string>
+    <string name="onboarding_api_hash_short">Mã hash API có vẻ quá ngắn</string>
+    <string name="onboarding_api_id">ID API</string>
+    <string name="onboarding_api_id_number">ID API phải là số</string>
+    <string name="onboarding_choose_api_dev_tools">Chọn &quot;API development tools&quot; và tạo một ứng dụng. Tên nào cũng được.</string>
+    <string name="onboarding_copy_api_keys">Sao chép api_id và api_hash vào TeleDrive.</string>
+    <string name="onboarding_get_api_keys">Lấy khóa API</string>
+    <string name="onboarding_my_telegram_org">my.telegram.org</string>
+    <string name="onboarding_one_time_setup_keys">Chỉ thiết lập một lần. Khóa của bạn được lưu trên thiết bị này và được mã hóa.</string>
+    <string name="onboarding_open_dev_page">Mở trang nhà phát triển của Telegram và đăng nhập</string>
+    <string name="onboarding_set_up_proxy">Thiết lập proxy</string>
+    <string name="onboarding_telegram_blocked">Telegram bị chặn trên mạng này?</string>
+    <string name="onboarding_where_i_get_these">Lấy những thông tin này ở đâu?</string>
+
+    <!-- Onboarding: phone and code -->
+    <string name="onboarding_choose_country">Chọn quốc gia</string>
+    <string name="onboarding_code">Mã</string>
+    <string name="onboarding_code_sent">Mã xác minh đã được gửi.</string>
+    <string name="onboarding_code_via_call">Bạn sẽ nhận được cuộc gọi đến %1$s đọc mã.</string>
+    <string name="onboarding_code_via_email">Mã đã được gửi đến %1$s.</string>
+    <string name="onboarding_code_via_flash_call">Telegram đang gọi đến %1$s và sẽ ngắt máy. Mã là số điện thoại gọi đến bạn.</string>
+    <string name="onboarding_code_via_fragment">Mã của bạn đang chờ trên Fragment cho %1$s. Mở fragment.com để xem.</string>
+    <string name="onboarding_code_via_missed_call">Telegram đang gọi đến %1$s và sẽ ngắt máy. Mã là các chữ số cuối của số gọi đến.</string>
+    <string name="onboarding_code_via_sms">Mã đã được gửi qua SMS đến %1$s.</string>
+    <string name="onboarding_code_via_sms_phrase">Telegram đã gửi một cụm từ qua SMS đến %1$s. Nhập cụm từ đó.</string>
+    <string name="onboarding_code_via_sms_word">Telegram đã gửi một từ qua SMS đến %1$s. Nhập từ đó.</string>
+    <string name="onboarding_code_via_telegram">Telegram đã gửi mã đến các thiết bị khác của bạn.</string>
+    <string name="onboarding_country">Quốc gia</string>
+    <string name="onboarding_email_code_title">Nhập mã email</string>
+    <string name="onboarding_email_continue">Gửi mã</string>
+    <string name="onboarding_email_description">Tài khoản này đăng nhập bằng địa chỉ email. Nhập email để nhận mã.</string>
+    <string name="onboarding_email_label">Địa chỉ email</string>
+    <string name="onboarding_email_title">Email đăng nhập</string>
+    <string name="onboarding_enter_code">Nhập mã</string>
+    <string name="onboarding_enter_password">Nhập mật khẩu Telegram của bạn.</string>
+    <string name="onboarding_enter_phone">Nhập số điện thoại của bạn</string>
+    <string name="onboarding_include_country_code_like">Bao gồm mã quốc gia, như +84 hoặc +1</string>
+    <string name="onboarding_no_account">Số này chưa có tài khoản Telegram. Hãy tạo tài khoản trong ứng dụng Telegram chính thức trước.</string>
+    <string name="onboarding_no_country_match">Không có quốc gia nào khớp với tìm kiếm.</string>
+    <string name="onboarding_number">Số của bạn</string>
+    <string name="onboarding_password">Mật khẩu</string>
+    <string name="onboarding_phone_number">Số điện thoại</string>
+    <string name="onboarding_phone_number_telegram_account">Số điện thoại của tài khoản Telegram, kèm mã quốc gia.</string>
+    <string name="onboarding_resend_code">Gửi lại mã</string>
+    <string name="onboarding_search_country">Tìm quốc gia</string>
+    <string name="onboarding_send_code">Gửi mã</string>
+    <string name="onboarding_two_step_verification">Xác minh hai bước</string>
+
+    <!-- Onboarding: QR sign-in -->
+    <string name="onboarding_qr_code_description">Mã QR đăng nhập</string>
+    <string name="onboarding_qr_confirm_instead">Xác nhận trên điện thoại này</string>
+    <string name="onboarding_qr_description">Mở Telegram trên thiết bị bạn đã đăng nhập, rồi quét mã này.</string>
+    <string name="onboarding_qr_open_failed">Không thể mở Telegram trên thiết bị này.</string>
+    <string name="onboarding_qr_open_telegram">Xác nhận trong Telegram</string>
+    <string name="onboarding_qr_same_device_description">Telegram đã được cài đặt ở đây. Xác nhận đăng nhập là xong.</string>
+    <string name="onboarding_qr_scan_instead">Quét từ thiết bị khác</string>
+    <string name="onboarding_qr_sign_in">Đăng nhập bằng mã QR</string>
+    <string name="onboarding_qr_step_1">Mở Telegram trên thiết bị khác của bạn</string>
+    <string name="onboarding_qr_step_2">Vào Cài đặt, rồi Thiết bị</string>
+    <string name="onboarding_qr_step_3">Nhấn Liên kết thiết bị máy tính và quét mã này</string>
+    <string name="onboarding_qr_title">Quét để đăng nhập</string>
+    <string name="onboarding_qr_use_phone">Dùng số điện thoại</string>
+    <string name="onboarding_qr_waiting">Đang chờ quét</string>
+
+    <!-- Onboarding: permissions -->
+    <string name="onboarding_allow_all_files">Cho phép truy cập mọi tệp</string>
+    <string name="onboarding_allow_media">Cho phép truy cập phương tiện</string>
+    <string name="onboarding_files_access_covers_documents">Quyền truy cập mọi tệp bao gồm tài liệu, tải xuống và thư mục thẻ SD. Nếu không có quyền này, các thư mục đó không thể được sao lưu.</string>
+    <string name="onboarding_storage_access">Quyền truy cập bộ nhớ</string>
+    <string name="onboarding_teledrive_needs_media_files">TeleDrive cần quyền truy cập phương tiện và tệp để sao lưu chúng, và quyền thông báo để hiển thị tiến trình truyền tải.</string>
+
+    <!-- Onboarding: drive setup -->
+    <string name="onboarding_channel_files_in_channel">%1$d tệp trong kênh này</string>
+    <string name="onboarding_choose_drive">Chọn ổ đĩa</string>
+    <string name="onboarding_drive_created_desc">Một kênh riêng tư đã được tạo trên tài khoản của bạn. Mọi thứ bạn sao lưu sẽ được lưu ở đó, và chỉ bạn đọc được.</string>
+    <string name="onboarding_drive_ready">Ổ đĩa của bạn đã sẵn sàng</string>
+    <string name="onboarding_looking_for_drives">Đang tìm ổ đĩa của bạn</string>
+    <string name="onboarding_no_drive_yet">Không thể tạo ổ đĩa</string>
+    <string name="onboarding_pick_drive_desc">Tài khoản của bạn đã có kênh TeleDrive. Chọn kênh để mở trên thiết bị này; bạn có thể chuyển hoặc thêm trong Cài đặt.</string>
+    <string name="onboarding_single_drive_desc">Tệp được sao lưu vào kênh riêng tư này trên tài khoản của bạn. Bạn có thể thêm ổ đĩa sau trong Cài đặt.</string>
+
+    <!-- Onboarding: backup setup -->
+    <string name="onboarding_choose_what_back_change">Chọn nội dung cần sao lưu. Bạn có thể thay đổi bất cứ lúc nào trong Cài đặt.</string>
+    <string name="onboarding_section_behavior">Hoạt động</string>
+    <string name="onboarding_section_folders">Thư mục</string>
+    <string name="onboarding_toggle_auto_backup">Sao lưu tự động</string>
+    <string name="onboarding_toggle_camera">Máy ảnh (DCIM)</string>
+    <string name="onboarding_toggle_movies">Phim</string>
+    <string name="onboarding_toggle_pictures">Hình ảnh</string>
+    <string name="onboarding_toggle_wifi_only">Chỉ qua Wi-Fi</string>
+
+    <!-- Home -->
+    <string name="home_active_transfers">%1$d tệp đang truyền</string>
+    <string name="home_backing_up">Đang sao lưu…</string>
+    <string name="home_backup_waiting_charger">Đang chờ sạc</string>
+    <string name="home_backup_waiting_wifi">Đang chờ Wi-Fi</string>
+    <string name="home_backing_up_new_files">Đang sao lưu tệp mới</string>
+    <string name="home_backup_all_in_telegram">Mọi tệp đều đã có trong Telegram</string>
+    <string name="home_backup_at">Sao lưu lần cuối %1$s</string>
+    <string name="home_backup_auto_off">Sao lưu tự động đang tắt</string>
+    <string name="home_backup_just_now">Sao lưu lần cuối vừa xong</string>
+    <string name="home_backup_never">Chưa có bản sao lưu</string>
+    <string name="home_backup_nothing_to_back_up">Không có gì để sao lưu</string>
+    <string name="home_backup_paused">Đã tạm dừng sao lưu</string>
+    <string name="home_cancel_backup_action">Hủy sao lưu</string>
+    <string name="home_cancel_backup_title">Hủy sao lưu?</string>
+    <string name="home_choose_folders">Chọn thư mục</string>
+    <string name="home_deleted_files_kept_removal">Tệp đã xóa được giữ lại trước khi xóa hẳn</string>
+    <string name="home_failed_count">%1$d thất bại</string>
+    <string name="home_lock_app">Khóa ứng dụng</string>
+    <string name="home_not_backed_up_count">%1$d chưa sao lưu</string>
+    <string name="home_nothing_new_to_back_up">Không có gì mới để sao lưu</string>
+    <string name="home_open_drives">Chuyển ổ đĩa</string>
+    <string name="home_queued_uploads_discarded_files">Các lượt tải lên đang chờ sẽ bị hủy. Tệp đã tải lên vẫn ở trong Telegram, và bạn có thể bắt đầu sao lưu lại sau.</string>
+    <string name="home_saving_changes">Đang lưu thay đổi vào Telegram</string>
+    <string name="home_saving_folder_changes">Thay đổi thư mục đang chờ</string>
+    <string name="home_scan_now">Quét ngay</string>
+    <string name="home_scanning">Đang quét…</string>
+    <string name="home_sync_now">Đồng bộ ngay</string>
+    <string name="home_section_favorites">Mục yêu thích</string>
+    <string name="home_section_recent">Gần đây</string>
+    <string name="home_section_storage">Bộ nhớ</string>
+    <string name="home_session_progress">%1$d/%2$d tệp</string>
+    <string name="home_status_connected">Đã kết nối</string>
+    <string name="home_status_connecting">Đang kết nối…</string>
+    <string name="home_status_offline">Ngoại tuyến</string>
+    <string name="home_status_rebuilding">Đang tạo lại chỉ mục…</string>
+    <string name="home_status_syncing">Đang đồng bộ…</string>
+    <string name="home_switched_drive">Đã chuyển sang %1$s</string>
+    <string name="home_transfer_history">Lịch sử truyền tải</string>
+    <string name="home_transfer_history_subtitle">Tải lên và tải xuống</string>
+    <string name="home_waiting_count">%1$d đang chờ</string>
+
+    <!-- Search -->
+    <string name="search_section_files">Tệp</string>
+    <string name="search_open_folder">Mở thư mục chứa</string>
+    <string name="search_section_folders">Thư mục</string>
+
+    <!-- Files -->
+    <string name="files">Tệp</string>
+    <string name="files_add_files">Tải tệp lên</string>
+    <string name="files_add_folder">Tải thư mục lên</string>
+    <string name="files_archive">Lưu trữ</string>
+    <string name="files_back_import_appear">Tệp bạn sao lưu hoặc nhập sẽ xuất hiện ở đây.</string>
+    <string name="files_copy">Sao chép đến…</string>
+    <string name="files_change_icon">Đổi biểu tượng</string>
+    <string name="files_default_icon">Mặc định</string>
+    <string name="files_copy_here">Sao chép vào đây</string>
+    <string name="files_copy_to">Sao chép đến</string>
+    <string name="files_delete_local">Xóa khỏi thiết bị</string>
+    <string name="files_delete_local_copies">Xóa khỏi thiết bị?</string>
+    <string name="files_drop_folders_unsupported">Không thể tải thư mục lên</string>
+    <string name="files_drop_to_upload">Thả tệp để tải lên</string>
+    <string name="files_hide">Ẩn</string>
+    <string name="files_import_copied">Đã sao chép %1$d tệp có sẵn trong Telegram</string>
+    <string name="files_import_duplicates">%1$d tệp đã có trong ổ đĩa</string>
+    <string name="files_import_failed">Không thể nhập các tệp đã chọn</string>
+    <string name="files_folder_exists_title">“%1$s” đã tồn tại</string>
+    <string name="files_folders_exist_title">Các thư mục này đã tồn tại</string>
+    <string name="files_folder_exists_message">Hợp nhất sẽ thêm tệp mới vào thư mục hiện có. Giữ cả hai sẽ tải lên thành một thư mục riêng tên “%1$s”.</string>
+    <string name="files_folders_exist_message">Hợp nhất sẽ thêm tệp mới vào các thư mục hiện có. Giữ cả hai sẽ tải lên thành các thư mục riêng, mỗi tên được thêm một số.</string>
+    <string name="files_folder_merge">Hợp nhất</string>
+    <string name="files_folder_keep_both">Giữ cả hai</string>
+    <string name="files_files_exist_title">Các tệp này đã tồn tại</string>
+    <string name="files_file_exists_message">Thay thế sẽ chuyển tệp hiện có vào Thùng rác. Giữ cả hai sẽ tải lên tệp mới với một số được thêm vào tên.</string>
+    <string name="files_files_exist_message">Thay thế sẽ chuyển các tệp hiện có vào Thùng rác. Giữ cả hai sẽ tải lên các tệp mới, mỗi tên được thêm một số.</string>
+    <string name="files_file_replace">Thay thế</string>
+    <string name="files_file_keep_both">Giữ cả hai</string>
+    <string name="files_file_skip">Bỏ qua</string>
+    <string name="files_import_preparing">Đang chuẩn bị tệp để tải lên…</string>
+    <string name="files_import_restored">Đã khôi phục %1$d từ thùng rác</string>
+    <string name="files_import_uploading">Đang tải lên %1$d</string>
+    <string name="files_import_uploading_copied">Đang tải lên %1$d, đã sao chép %2$d có sẵn trong Telegram</string>
+    <string name="files_import_uploading_duplicates">Đang tải lên %1$d, %2$d đã có trong ổ đĩa</string>
+    <string name="files_import_uploading_failed">Đang tải lên %1$d, %2$d thất bại</string>
+    <string name="files_import_uploading_restored">Đang tải lên %1$d, đã khôi phục %2$d</string>
+    <string name="files_move">Di chuyển</string>
+    <string name="files_move_here">Di chuyển đến đây</string>
+    <string name="files_move_to">Di chuyển đến</string>
+    <string name="files_new_folder">Thư mục mới</string>
+    <string name="files_nothing_here_yet">Chưa có gì ở đây</string>
+    <string name="files_only_files_verified_telegram">Chỉ những tệp có bản sao lưu Telegram đã xác minh mới bị xóa khỏi thiết bị này.</string>
+    <string name="files_rename_file">Đổi tên tệp</string>
+    <string name="files_rename_folder">Đổi tên thư mục</string>
+    <string name="files_root_name">Tệp</string>
+    <string name="files_search">Tìm kiếm</string>
+    <string name="files_share_destination_confirm">Lưu vào đây</string>
+    <string name="files_share_destination_title">Lưu tệp được chia sẻ vào</string>
+    <string name="files_share_needs_local">Tải xuống các tệp này trước khi chia sẻ</string>
+    <string name="files_show_in_file_manager">Hiện trong trình quản lý tệp</string>
+    <string name="files_sort">Sắp xếp</string>
+    <string name="files_sort_ascending">Tăng dần</string>
+    <string name="files_sort_backup_status">Trạng thái sao lưu</string>
+    <string name="files_sort_date_added">Ngày thêm</string>
+    <string name="files_sort_date_modified">Ngày sửa đổi</string>
+    <string name="files_sort_date_taken">Ngày chụp</string>
+    <string name="files_sort_descending">Giảm dần</string>
+    <string name="files_sort_name">Tên</string>
+    <string name="files_sort_size">Kích thước</string>
+    <string name="files_sort_type">Loại</string>
+    <string name="files_unhide">Bỏ ẩn</string>
+    <string name="files_copied_all">Đã sao chép %1$d</string>
+    <string name="files_copied_partial">Đã sao chép %1$d/%2$d</string>
+    <string name="files_cut_count">Đã cắt %1$d. Mở một thư mục và nhấn Ctrl+V để di chuyển chúng vào đó</string>
+    <string name="files_moving_to_trash">Đang chuyển %1$d vào thùng rác…</string>
+    <string name="files_queued_for_download">%1$d đang chờ tải xuống</string>
+    <string name="files_queued_for_upload">%1$d đang chờ tải lên</string>
+    <string name="files_queued_partial">%1$d đang chờ, %2$d thất bại</string>
+    <string name="files_removed_local_copies">Đã xóa %1$d tệp khỏi thiết bị</string>
+    <string name="files_kept_offline_copies">Đã giữ lại %1$d tệp dùng khi không có mạng</string>
+    <string name="files_sync_result">%1$d mới, %2$d đã cập nhật</string>
+    <string name="upload_damaged_title">Tải lên bị hỏng</string>
+    <string name="upload_damaged_message_one">“%1$s” chưa được tải lên đúng cách, nên bản bị hỏng đã bị xóa. Tệp trên thiết bị này vẫn được giữ lại. Hãy thử lại từ Truyền tải.</string>
+    <string name="upload_damaged_message_many">Các tệp này chưa được tải lên đúng cách, nên các bản bị hỏng đã bị xóa. Tệp trên thiết bị này vẫn được giữ lại. Hãy thử lại từ Truyền tải.</string>
+
+    <!-- File and folder info -->
+    <string name="info_added">Ngày thêm</string>
+    <string name="info_backup">Sao lưu</string>
+    <string name="info_backup_done">Đã sao lưu lên Telegram</string>
+    <string name="info_backup_failed">Thất bại</string>
+    <string name="info_backup_none">Chưa sao lưu</string>
+    <string name="info_backup_queued">Đang chờ</string>
+    <string name="info_backup_uploading">Đang tải lên</string>
+    <string name="info_contents">Nội dung</string>
+    <string name="info_created">Ngày tạo</string>
+    <string name="info_details">Thông tin</string>
+    <string name="info_duration">Thời lượng</string>
+    <string name="info_encrypted">Đã mã hóa</string>
+    <string name="info_extension">Phần mở rộng</string>
+    <string name="info_favorite">Yêu thích</string>
+    <string name="info_local_copy">Bản trên thiết bị</string>
+    <string name="info_modified">Ngày sửa đổi</string>
+    <string name="info_no">Không</string>
+    <string name="info_path">Đường dẫn</string>
+    <string name="info_folder">Thư mục</string>
+    <string name="info_resolution">Độ phân giải</string>
+    <string name="info_sha256">SHA-256</string>
+    <string name="info_size">Kích thước</string>
+    <string name="info_type">Loại</string>
+    <string name="info_yes">Có</string>
+
+    <!-- Notes -->
+    <string name="note_body_hint">Văn bản, liên kết hoặc cả hai</string>
+    <string name="note_bold">In đậm</string>
+    <string name="note_bullet">Danh sách dấu đầu dòng</string>
+    <string name="note_code">Mã</string>
+    <string name="note_edit">Sửa ghi chú</string>
+    <string name="note_edit_action">Sửa văn bản</string>
+    <string name="note_heading">Tiêu đề</string>
+    <string name="note_italic">In nghiêng</string>
+    <string name="note_link">Liên kết</string>
+    <string name="note_link_text">văn bản</string>
+    <string name="note_link_url">https://</string>
+    <string name="note_new">Ghi chú mới</string>
+    <string name="note_not_editable">Chỉ có thể sửa tệp văn bản ở đây</string>
+    <string name="note_quote">Trích dẫn</string>
+    <string name="note_save">Lưu</string>
+    <string name="note_saved">Đã lưu ghi chú</string>
+    <string name="note_strikethrough">Gạch ngang</string>
+    <string name="note_title_hint">Tiêu đề (không bắt buộc)</string>
+
+    <!-- Gallery -->
+    <string name="album_not_in_folder">Không nằm trong thư mục</string>
+    <string name="gallery_albums_appear_organise_media">Album sẽ xuất hiện khi bạn sắp xếp phương tiện vào thư mục.</string>
+    <string name="gallery_no_albums">Không có album</string>
+    <string name="gallery_no_media">Không có phương tiện</string>
+    <string name="gallery_photos_videos_appear_here">Ảnh và video sẽ xuất hiện ở đây sau khi nhập hoặc sao lưu.</string>
+    <string name="gallery_tab_albums">Album</string>
+    <string name="gallery_tab_all">Tất cả</string>
+    <string name="gallery_tab_photos">Ảnh</string>
+    <string name="gallery_tab_videos">Video</string>
+    <string name="gallery_title">Thư viện</string>
+
+    <!-- Preview -->
+    <string name="preview_add_favorites">Thêm vào mục yêu thích</string>
+    <string name="preview_added_favorites">Đã thêm vào mục yêu thích</string>
+    <string name="preview_archive">Lưu trữ</string>
+    <string name="preview_archive_failed">Không thể mở tệp nén</string>
+    <string name="preview_archive_format_title">Tệp nén %1$s</string>
+    <string name="preview_archive_packed_summary">%1$s nén từ %2$s</string>
+    <string name="preview_archive_packed_summary_saved">%1$s nén từ %2$s, nhỏ hơn %3$d%</string>
+    <string name="preview_archived">Đã lưu trữ</string>
+    <string name="preview_back_10_seconds">Lùi 10 giây</string>
+    <string name="preview_chevron">chevron</string>
+    <string name="preview_confirm_trash_file_message">“%1$s” sẽ được chuyển vào thùng rác. Bạn có thể khôi phục sau.</string>
+    <string name="preview_download_view">Tải xuống để xem</string>
+    <string name="preview_extraction_supported_yet_download">Chưa hỗ trợ giải nén. Tải tệp nén xuống để mở.</string>
+    <string name="preview_fetch_failed">Không thể lấy tệp</string>
+    <string name="preview_file_info">Thông tin tệp</string>
+    <string name="preview_forward_10_seconds">Tiến 10 giây</string>
+    <string name="preview_hidden">Đã ẩn</string>
+    <string name="preview_image_undecodable">Không thể hiển thị định dạng ảnh này ở đây. Tải xuống và mở bằng ứng dụng khác.</string>
+    <string name="preview_local_copy_removed">Đã xóa khỏi thiết bị</string>
+    <string name="preview_move_to_trash">Chuyển vào thùng rác?</string>
+    <string name="preview_next">Tệp tiếp theo</string>
+    <string name="preview_no_copy_available">Không có bản nào trên thiết bị hay Telegram</string>
+    <string name="preview_no_preview">Không có bản xem trước</string>
+    <string name="preview_no_preview_for_type">Không có bản xem trước cho loại tệp này</string>
+    <string name="preview_nothing_to_remove">Không có gì để xóa</string>
+    <string name="preview_only_zip">Chỉ có thể duyệt tệp nén ZIP.</string>
+    <string name="preview_open_link">Mở liên kết</string>
+    <string name="preview_page_number">Trang %1$d</string>
+    <string name="preview_pdf_open_failed">Không thể mở PDF</string>
+    <string name="preview_playback_speed">Tốc độ phát</string>
+    <string name="preview_preparing">Đang chuẩn bị %1$s</string>
+    <string name="preview_previous">Tệp trước</string>
+    <string name="preview_progress_bytes">%1$s / %2$s</string>
+    <string name="preview_read_failed">Không thể đọc tệp</string>
+    <string name="preview_document_failed">Không thể đọc tài liệu này</string>
+    <string name="preview_document_empty">Tài liệu này không có gì để hiển thị</string>
+    <string name="preview_document_truncated">Chỉ hiển thị phần đầu của tài liệu này</string>
+    <string name="preview_slide">Trang chiếu %1$d</string>
+    <string name="preview_remove_favorites">Xóa khỏi mục yêu thích</string>
+    <string name="preview_removed_favorites">Đã xóa khỏi mục yêu thích</string>
+    <string name="preview_requires_download">Tệp này có dung lượng %1$s và chưa được tải xuống thiết bị này.</string>
+    <string name="preview_share_chooser_title">Chia sẻ</string>
+    <string name="preview_share_copy">Chia sẻ bản sao</string>
+    <string name="preview_copy_image">Sao chép ảnh</string>
+    <string name="preview_image_copied">Đã sao chép ảnh</string>
+    <string name="preview_copy_image_failed">Không thể sao chép ảnh</string>
+    <string name="preview_truncated_download_view">\nBản xem trước bị cắt bớt. Tải xuống để xem toàn bộ tệp.</string>
+    <string name="preview_unarchive">Bỏ lưu trữ</string>
+    <string name="preview_unarchived">Đã bỏ lưu trữ</string>
+    <string name="preview_unhidden">Đã bỏ ẩn</string>
+    <string name="preview_play_in_another_app">Phát bằng ứng dụng khác</string>
+    <string name="preview_no_player_app">Không có ứng dụng nào trên thiết bị này phát được nội dung này</string>
+    <string name="preview_stream_failed">Không thể bắt đầu phát trực tuyến</string>
+
+    <!-- Player -->
+    <string name="player_audio_track">Bản âm thanh</string>
+    <string name="player_subtitles">Phụ đề</string>
+    <string name="player_subtitles_off">Tắt</string>
+    <string name="player_track">Rãnh</string>
+    <string name="player_lock_controls">Khóa điều khiển</string>
+    <string name="player_unlock_controls">Mở khóa điều khiển</string>
+    <string name="player_brightness">Độ sáng</string>
+    <string name="player_toggle_controls">Hiện hoặc ẩn điều khiển</string>
+    <string name="player_volume">Âm lượng</string>
+    <string name="player_track_unsupported">Không được hỗ trợ trên thiết bị này</string>
+    <string name="player_codec_unsupported">Thiết bị này không thể giải mã video này. Tải xuống và phát bằng ứng dụng khác.</string>
+    <string name="player_exit_full_screen">Thoát toàn màn hình</string>
+    <string name="player_fewer_controls">Ẩn bớt điều khiển</string>
+    <string name="player_full_screen">Toàn màn hình</string>
+    <string name="player_hide_subtitles">Ẩn phụ đề</string>
+    <string name="player_more_controls">Hiện thêm điều khiển</string>
+    <string name="player_mute">Tắt tiếng</string>
+    <string name="player_picture_in_picture">Hình trong hình</string>
+    <string name="player_pause">Tạm dừng</string>
+    <string name="player_play">Phát</string>
+    <string name="player_playback_failed">Phát thất bại</string>
+    <string name="player_repeat_off">Tắt lặp lại</string>
+    <string name="player_repeat_one">Lặp lại một</string>
+    <string name="player_replay">Xem lại</string>
+    <string name="player_scaling">Thu phóng</string>
+    <string name="player_skip_back">Lùi 10 giây</string>
+    <string name="player_skip_forward">Tiến 10 giây</string>
+    <string name="player_show_subtitles">Hiện phụ đề</string>
+    <string name="player_unmute">Bật tiếng</string>
+
+    <!-- Collections -->
+    <string name="collection_archived_empty">Tệp đã lưu trữ được để riêng nhưng vẫn giữ bản sao lưu.</string>
+    <string name="collection_archived_subtitle">Ẩn khỏi danh sách tệp</string>
+    <string name="collection_archived_title">Đã lưu trữ</string>
+    <string name="collection_empty_title">Không có gì trong %1$s</string>
+    <string name="collection_favorites_empty">Gắn sao cho tệp để giữ nó ở đây.</string>
+    <string name="collection_favorites_subtitle">Tệp bạn đã gắn sao</string>
+    <string name="collection_favorites_title">Mục yêu thích</string>
+    <string name="collection_hidden_empty">Tệp ẩn không xuất hiện khi duyệt và trong thư viện.</string>
+    <string name="collection_hidden_subtitle">Chỉ hiển thị ở đây</string>
+    <string name="collection_hidden_title">Đã ẩn</string>
+    <string name="collection_offline_title">Tệp ngoại tuyến</string>
+    <string name="collection_offline_subtitle">Mở khi không có mạng</string>
+    <string name="collection_offline_empty">Cho phép dùng tệp hoặc thư mục khi không có mạng để mở chúng mà không cần internet.</string>
+    <string name="collection_offline_on_device">%1$s trên thiết bị này</string>
+    <string name="collection_offline_downloading">Đang tải xuống</string>
+    <string name="collection_offline_not_downloaded">Chưa tải xuống</string>
+    <string name="collection_offline_download_missing">Tải xuống tệp còn thiếu</string>
+    <string name="collection_remove_from">Xóa khỏi %1$s</string>
+
+    <!-- Trash -->
+    <string name="trash">Thùng rác</string>
+    <string name="trash_auto_clear_after_days">Các mục sẽ bị xóa vĩnh viễn sau %1$d ngày.</string>
+    <string name="trash_delete_permanently">Xóa vĩnh viễn?</string>
+    <string name="trash_delete_selected_message">%1$d mục, bao gồm mọi thứ bên trong các thư mục đã chọn, sẽ bị xóa vĩnh viễn khỏi thiết bị này và khỏi Telegram.</string>
+    <string name="trash_empty">Thùng rác trống</string>
+    <string name="trash_empty_trash_action">Dọn sạch thùng rác</string>
+    <string name="trash_empty_trash_title">Dọn sạch thùng rác?</string>
+    <string name="trash_items_permanently_deleted_device">Tất cả các mục sẽ bị xóa vĩnh viễn khỏi thiết bị này và Telegram. Không thể hoàn tác.</string>
+    <string name="trash_kept_until_removed">Các mục đã xóa nằm ở đây cho đến khi bạn xóa chúng.</string>
+    <string name="trash_restores_with_folder">Khôi phục cùng thư mục</string>
+    <string name="trash_trashed_at">Đã xóa %1$s</string>
+    <string name="trash_delete_partial">Không thể xóa %1$d/%2$d mục</string>
+    <string name="trash_deleted_permanently">Đã xóa vĩnh viễn %1$d</string>
+    <string name="trash_emptying">Đang dọn sạch thùng rác…</string>
+    <string name="trash_restored">Đã khôi phục %1$d</string>
+    <string name="trash_restored_partial">Đã khôi phục %1$d, %2$d thất bại</string>
+    <plurals name="trash_deleting_items"><item quantity="other">Đang xóa %1$d mục…</item></plurals>
+    <plurals name="trash_restoring_items"><item quantity="other">Đang khôi phục %1$d mục…</item></plurals>
+
+    <!-- Transfers -->
+    <string name="transfer_stage_joining">Đang ghép các phần</string>
+    <string name="transfer_stage_sealing">Đang mã hóa phần</string>
+    <string name="transfer_stage_verifying">Đang kiểm tra tệp</string>
+    <string name="transfer_eta_seconds">%1$d giây</string>
+    <string name="transfer_eta_minutes">%1$d phút %2$d giây</string>
+    <string name="transfer_eta_hours">%1$d giờ %2$d phút</string>
+    <string name="transfer_type_backup">Sao lưu</string>
+    <string name="transfer_type_download">Tải xuống</string>
+    <string name="transfer_type_restore">Khôi phục</string>
+    <string name="transfer_type_upload">Tải lên</string>
+    <string name="transfers">Truyền tải</string>
+    <string name="transfers_cancel">Hủy tất cả</string>
+    <string name="transfers_cancel_transfers">Hủy tất cả lượt truyền?</string>
+    <string name="transfers_clear_finished">Xóa mục đã xong</string>
+    <string name="transfers_clear_finished_transfers">Xóa các lượt truyền đã xong?</string>
+    <string name="transfers_completed_canceled_entries_removed">Các mục đã hoàn tất và đã hủy sẽ bị xóa khỏi danh sách này. Tệp của bạn không bị ảnh hưởng.</string>
+    <string name="transfers_failed">Thất bại</string>
+    <string name="transfers_failed_downloads">Tải xuống thất bại</string>
+    <string name="transfers_failed_transfers">Truyền tải thất bại</string>
+    <string name="transfers_failed_uploads">Tải lên thất bại</string>
+    <string name="transfers_no_transfers">Không có lượt truyền nào</string>
+    <string name="transfers_pause">Tạm dừng tất cả</string>
+    <string name="transfers_queued_running_paused_failed">Các lượt truyền đang chờ, đang chạy, tạm dừng và thất bại sẽ bị hủy. Tệp đã tải lên vẫn ở trong Telegram.</string>
+    <string name="transfers_resume">Tiếp tục tất cả</string>
+    <string name="transfers_section_active">Đang chạy</string>
+    <string name="transfers_section_finished">Đã xong</string>
+    <string name="transfers_section_paused">Đã tạm dừng</string>
+    <string name="transfers_uploads_downloads_appear_here">Các lượt tải lên và tải xuống sẽ xuất hiện ở đây.</string>
+
+    <!-- Drives and channels -->
+    <string name="channels_channel_container">channel-container</string>
+    <string name="channels_create_one_teledrive_store">Tạo một ổ đĩa và TeleDrive sẽ lưu tệp của bạn trong kênh riêng tư đó.</string>
+    <string name="channels_creates_private_channel_account">Tạo một kênh riêng tư trên tài khoản của bạn. Tên giúp bạn phân biệt các ổ đĩa.</string>
+    <string name="channels_creating_drive">Đang tạo ổ đĩa</string>
+    <string name="channels_delete_confirm_hint">Nhập %1$s để xác nhận</string>
+    <string name="channels_delete_message">Kênh và toàn bộ %1$d tệp trong đó (%2$s) sẽ bị xóa vĩnh viễn khỏi Telegram. Không thể hoàn tác.</string>
+    <string name="channels_delete_telegram">Xóa khỏi Telegram</string>
+    <string name="channels_delete_title">Xóa %1$s?</string>
+    <string name="channels_deleting">Đang xóa kênh</string>
+    <string name="channels_drive_actions">Thao tác ổ đĩa</string>
+    <string name="channels_drive_name">Tên ổ đĩa</string>
+    <string name="channels_look_drives">Tìm ổ đĩa</string>
+    <string name="channels_looking_for_drives">Đang tìm ổ đĩa</string>
+    <string name="channels_new_drive">Ổ đĩa mới</string>
+    <string name="channels_no_drives_yet">Chưa có ổ đĩa nào</string>
+    <string name="channels_open_drive">Mở ổ đĩa</string>
+    <string name="channels_opening_drive">Đang mở ổ đĩa</string>
+    <string name="channels_removed_missing">Đã xóa %1$d ổ đĩa có kênh không còn tồn tại</string>
+    <string name="channels_rename_drive">Đổi tên ổ đĩa</string>
+    <string name="channels_renames_channel_telegram_well">Đồng thời đổi tên kênh trong Telegram.</string>
+    <string name="channels_renaming">Đang đổi tên</string>
+    <string name="channels_change_picture">Đổi ảnh</string>
+    <string name="channels_pause_backup">Tạm dừng sao lưu</string>
+    <string name="channels_resume_backup">Tiếp tục sao lưu</string>
+    <string name="channels_backup_paused">Đã tạm dừng sao lưu</string>
+    <string name="channels_choose_from_device">Chọn từ thiết bị</string>
+    <string name="channels_remove_picture">Xóa ảnh</string>
+    <string name="channels_updating_picture">Đang cập nhật ảnh…</string>
+
+    <!-- Settings home -->
+    <string name="settings">Cài đặt</string>
+    <string name="settings_section_about_subtitle">Phiên bản, liên kết và cập nhật</string>
+    <string name="settings_section_about_title">Giới thiệu</string>
+    <string name="settings_section_account_subtitle">Phiên Telegram, đồng bộ, đăng xuất</string>
+    <string name="settings_section_account_title">Tài khoản</string>
+    <string name="settings_section_advanced_subtitle">Truyền tải, thử lại, proxy, nhật ký</string>
+    <string name="settings_section_advanced_title">Nâng cao</string>
+    <string name="settings_section_appearance_subtitle">Chủ đề, lưới, bố cục</string>
+    <string name="settings_section_appearance_title">Giao diện</string>
+    <string name="settings_section_backup_subtitle">Thư mục, lịch, mạng</string>
+    <string name="settings_section_backup_title">Sao lưu</string>
+    <string name="settings_section_notifications_subtitle">Cảnh báo tiến trình và lỗi</string>
+    <string name="settings_section_notifications_title">Thông báo</string>
+    <string name="settings_section_permissions_subtitle">Truy cập phương tiện, thông báo</string>
+    <string name="settings_section_permissions_title">Quyền</string>
+    <string name="settings_section_playback_subtitle">Phát trực tuyến, âm thanh nền</string>
+    <string name="settings_section_playback_title">Phát lại</string>
+    <string name="settings_section_security_subtitle">Khóa ứng dụng, mã hóa</string>
+    <string name="settings_section_security_title">Bảo mật</string>
+    <string name="settings_section_storage_subtitle">Bộ nhớ đệm, tự dọn thùng rác</string>
+    <string name="settings_section_storage_title">Bộ nhớ</string>
+
+    <!-- Settings: account -->
+    <string name="settings_files_stay_telegram_channel">Tệp của bạn vẫn ở trong kênh Telegram. Thiết bị này sẽ xóa chỉ mục, hình thu nhỏ và bộ nhớ đệm, rồi tạo lại khi bạn đăng nhập lại.</string>
+    <string name="settings_log">Đăng xuất</string>
+    <string name="settings_log_telegram">Đăng xuất khỏi Telegram?</string>
+    <string name="settings_reading_channel">Đang đọc kênh lưu trữ của bạn</string>
+    <string name="settings_rebuild_index_telegram">Tạo lại chỉ mục từ Telegram</string>
+    <string name="settings_removes_session_stored_api">Xóa phiên và thông tin API đã lưu</string>
+    <string name="settings_restores_file_list">Khôi phục danh sách tệp từ kênh lưu trữ của bạn</string>
+    <string name="settings_shown_channels_private_owned">Các kênh hiển thị là kênh riêng tư, do bạn sở hữu và có tên TeleDrive.</string>
+    <string name="settings_state_connected">Đã kết nối</string>
+    <string name="settings_state_connecting">Đang kết nối</string>
+    <string name="settings_state_syncing">Đang đồng bộ</string>
+    <string name="settings_state_waiting_network">Đang chờ mạng</string>
+    <string name="settings_switch_drives_create_another">Chuyển ổ đĩa, tạo thêm hoặc xóa bớt</string>
+    <string name="settings_telegram_account">Tài khoản Telegram</string>
+
+    <!-- Settings: backup -->
+    <string name="settings_add">Thêm</string>
+    <string name="settings_add_another_folder">Thêm thư mục khác</string>
+    <string name="settings_automatic_backup">Sao lưu tự động</string>
+    <string name="settings_back_new_media_instantly">Sao lưu phương tiện mới ngay lập tức</string>
+    <string name="settings_back_new_files_instantly">Sao lưu tệp mới ngay lập tức</string>
+    <string name="settings_backup_folders_title">Thư mục sao lưu</string>
+    <string name="settings_group_style">Kiểu</string>
+    <string name="settings_group_layout">Bố cục</string>
+    <string name="settings_group_content">Nội dung</string>
+    <string name="settings_group_files">Tệp</string>
+    <string name="settings_group_space">Dung lượng</string>
+    <string name="settings_group_privacy">Quyền riêng tư</string>
+    <string name="settings_group_encryption">Mã hóa</string>
+    <string name="settings_group_schedule">Lịch</string>
+    <string name="settings_group_rules">Quy tắc</string>
+    <string name="settings_group_network">Mạng</string>
+    <string name="settings_group_transfers">Truyền tải</string>
+    <string name="settings_group_debugging">Gỡ lỗi</string>
+    <string name="settings_backup_interval">Chu kỳ sao lưu</string>
+    <string name="settings_folder_unreadable">Không thể đọc trực tiếp thư mục đó</string>
+    <string name="settings_no_folders_selected">Chưa chọn thư mục nào, nên sao lưu thư mục sẽ không làm gì. Tải lên thủ công từ Tệp không bị ảnh hưởng.</string>
+    <string name="settings_only_charging">Chỉ khi đang sạc</string>
+    <string name="settings_remove_backup_folder">Xóa thư mục sao lưu?</string>
+    <string name="settings_skip_files_larger_than">Bỏ qua tệp lớn hơn</string>
+    <string name="settings_uploads_photos_videos_soon">Tải lên ảnh và video ngay khi chúng xuất hiện</string>
+    <string name="settings_uploads_new_files_soon">Tải lên tệp mới và tệp đã thay đổi ngay khi chúng xuất hiện</string>
+    <string name="settings_wi_fi_only">Chỉ sao lưu qua Wi-Fi</string>
+    <string name="settings_wi_fi_only_summary">Sao lưu tự động chờ đến khi có Wi-Fi hoặc mạng không giới hạn</string>
+    <string name="settings_start_with_computer">Khởi động cùng máy tính</string>
+    <string name="settings_start_with_computer_summary">Mở ở khay hệ thống để việc sao lưu tiếp tục chạy</string>
+
+    <!-- Settings: storage -->
+    <string name="settings_auto_clear_trash">Tự dọn thùng rác</string>
+    <string name="settings_cache_current_size">Hiện tại %1$s</string>
+    <string name="settings_cache_limit">Giới hạn bộ nhớ đệm</string>
+    <string name="settings_cached_previews_thumbnails_temporary">Bản xem trước, hình thu nhỏ và tệp tạm trong bộ nhớ đệm sẽ bị xóa. Tệp và bản sao lưu của bạn không bị ảnh hưởng.</string>
+    <string name="settings_clear_cache_action">Xóa bộ nhớ đệm</string>
+    <string name="settings_clear_cache_title">Xóa bộ nhớ đệm?</string>
+    <string name="settings_download_location">Vị trí tải xuống</string>
+    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_reset">Đặt lại vị trí tải xuống</string>
+    <string name="settings_free_up_subtitle">%1$s tệp đã sao lưu đang nằm trên thiết bị</string>
+    <string name="settings_free_up_none">Không có tệp đã sao lưu nào chiếm dung lượng trên thiết bị</string>
+    <string name="settings_clear_thumbnails_action">Xóa hình thu nhỏ</string>
+    <string name="settings_clear_thumbnails_title">Xóa hình thu nhỏ?</string>
+    <string name="settings_free_up_space_started">Đang giải phóng dung lượng trong nền</string>
+    <string name="settings_free_up_space_title">Giải phóng %1$s?</string>
+    <string name="settings_keep_folder_structure">Giữ cấu trúc thư mục</string>
+    <string name="settings_keep_folder_structure_summary">Tạo lại các thư mục TeleDrive khi tải xuống. Khi tắt, tệp được lưu trực tiếp vào thư mục TeleDrive.</string>
+    <string name="settings_delete_after_upload">Xóa khỏi thiết bị sau khi sao lưu</string>
+    <string name="settings_delete_after_upload_summary">Xóa tệp khỏi thiết bị này khi tệp đã được lưu trong kênh và mã hash vẫn khớp. Tệp dùng khi không có mạng không bao giờ bị xóa.</string>
+    <string name="settings_gallery_previews_regenerated_browse">Bản xem trước trong thư viện sẽ được tạo lại khi bạn duyệt. Tệp của bạn không bị ảnh hưởng.</string>
+    <string name="settings_local_copies_files_already">Các tệp đã sao lưu lên Telegram sẽ bị xóa khỏi thiết bị này. Chúng vẫn ở trong kênh Telegram và có thể tải xuống lại.</string>
+
+    <!-- Settings: security -->
+    <string name="settings_app_lock">Khóa ứng dụng</string>
+    <string name="settings_auto_lock">Tự động khóa sau</string>
+    <string name="settings_back_encryption_key">Sao lưu khóa mã hóa</string>
+    <string name="settings_block_screenshots">Chặn chụp màn hình</string>
+    <string name="settings_block_screenshots_app_lock">Luôn bật khi Khóa ứng dụng đang bật</string>
+    <string name="settings_change_passphrase">Đổi cụm mật khẩu khôi phục</string>
+    <string name="settings_confirm_removing_lock">Xác nhận danh tính trước khi gỡ khóa</string>
+    <string name="settings_encrypt_thumbnails">Mã hóa hình thu nhỏ</string>
+    <string name="settings_encrypt_uploads">Mã hóa tệp tải lên</string>
+    <string name="settings_encryption_stays_off">Mã hóa vẫn tắt cho đến khi đặt cụm mật khẩu</string>
+    <string name="settings_enter_passphrase_used_backing">Nhập cụm mật khẩu bạn đã dùng khi sao lưu khóa.</string>
+    <string name="settings_files_sealed_leaving_device">Tệp được mã hóa trước khi rời thiết bị này. Cần có cụm mật khẩu khôi phục.</string>
+    <string name="settings_hides_app_screenshots_screen">Ẩn ứng dụng khỏi ảnh chụp màn hình, quay màn hình và bản xem trước ứng dụng gần đây</string>
+    <string name="settings_hint_optional">Gợi ý (không bắt buộc)</string>
+    <string name="settings_key_backup_stored">Bản sao lưu khóa được lưu trong kênh Telegram của bạn</string>
+    <string name="settings_no_key_backup_found">Không tìm thấy bản sao lưu khóa trong kênh lưu trữ của bạn.</string>
+    <string name="settings_no_recovery_passphrase">Chưa có cụm mật khẩu khôi phục</string>
+    <string name="settings_passphrase">Cụm mật khẩu</string>
+    <string name="settings_passphrase_min_length">Ít nhất %1$d ký tự</string>
+    <string name="settings_passphrases_do_not_match">Cụm mật khẩu không khớp</string>
+    <string name="settings_protects_cached_previews_device">Bảo vệ bản xem trước trong bộ nhớ đệm bằng khóa chỉ có trên thiết bị. Không cần cụm mật khẩu. Thư viện sẽ chậm hơn.</string>
+    <string name="settings_looking_for_key_backup">Đang tìm bản sao lưu khóa của ổ đĩa này…</string>
+    <string name="settings_key_backup_check_failed">Không thể kiểm tra bản sao lưu khóa. Nhấn để thử lại.</string>
+    <string name="settings_key_on_device">Khóa của ổ đĩa này đã có trên thiết bị</string>
+    <string name="settings_repeat_passphrase">Nhập lại cụm mật khẩu</string>
+    <string name="settings_require_fingerprint_screen_lock">Yêu cầu vân tay hoặc khóa màn hình</string>
+    <string name="settings_required_before_encrypt">Cần có trước khi mã hóa tệp tải lên</string>
+    <string name="settings_required_encryption_key_wrapped">Cần cho việc mã hóa. Khóa của bạn được bảo vệ bằng cụm mật khẩu này và lưu trong kênh Telegram, để bạn có thể khôi phục tệp trên thiết bị mới. Telegram không bao giờ thấy cụm mật khẩu.</string>
+    <string name="settings_restore_encryption_key">Khôi phục khóa mã hóa</string>
+    <string name="settings_save_backup">Lưu bản sao lưu</string>
+    <string name="settings_set">Đặt</string>
+    <string name="settings_set_passphrase">Đặt cụm mật khẩu khôi phục</string>
+    <string name="settings_stored_unencrypted_never_put">Được lưu không mã hóa. Đừng bao giờ ghi cụm mật khẩu vào đây.</string>
+    <string name="settings_turn_off_app_lock">Tắt khóa ứng dụng</string>
+    <string name="settings_unlock_files_encrypted_earlier">Mở khóa tệp được mã hóa bằng cụm mật khẩu cũ, trên thiết bị này hoặc thiết bị khác</string>
+    <string name="settings_uploads_stay_unencrypted_set">Tệp tải lên sẽ không được mã hóa cho đến khi bạn đặt cụm mật khẩu. Các tệp đã mã hóa trên thiết bị này vẫn có thể được bảo vệ.</string>
+    <string name="settings_nothing_to_remove">Không có gì để xóa</string>
+
+    <!-- Settings: appearance -->
+    <string name="settings_archived_shortcut">Lối tắt Đã lưu trữ</string>
+    <string name="settings_compact_layout">Bố cục gọn</string>
+    <string name="settings_tighter_list_rows_without">Hàng danh sách gọn hơn, không có dòng kích thước và ngày</string>
+    <string name="settings_liquid_glass">Kính lỏng</string>
+    <string name="settings_liquid_glass_summary">Hiệu ứng kính trên thanh điều hướng và thanh công cụ.</string>
+    <string name="settings_liquid_glass_battery_saver">Tắt khi tiết kiệm pin</string>
+    <string name="settings_liquid_glass_battery_saver_summary">Dùng thanh đặc khi chế độ tiết kiệm pin bật.</string>
+    <string name="settings_gallery_grid_columns">Số cột lưới thư viện</string>
+    <string name="settings_gallery_grid_view">Dạng lưới trong thư viện</string>
+    <string name="settings_grid_columns">Số cột lưới tệp</string>
+    <string name="settings_grid_view">Dạng lưới trong tệp</string>
+    <string name="settings_hidden_shortcut">Lối tắt Đã ẩn</string>
+    <string name="settings_recent_files">Tệp gần đây</string>
+    <string name="settings_recent_files_subtitle">Hiển thị tệp mới thêm trên màn hình chính</string>
+    <string name="settings_shows_archived_collection_home">Hiển thị bộ sưu tập Đã lưu trữ trên màn hình chính</string>
+    <string name="settings_shows_hidden_collection_home">Hiển thị bộ sưu tập Đã ẩn trên màn hình chính</string>
+    <string name="settings_theme">Chủ đề</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_app_icon">Biểu tượng ứng dụng</string>
+    <string name="settings_theme_color">Màu chủ đề</string>
+    <string name="settings_color_style">Kiểu màu</string>
+    <string name="settings_color_style_system">Theo màu hệ thống</string>
+    <string name="settings_pure_black">Đen tuyền</string>
+    <string name="settings_pure_black_summary">Dùng nền đen trong chế độ tối.</string>
+    <string name="settings_app_icon_note_android">Một số trình khởi chạy sẽ xóa lối tắt trên màn hình chính khi biểu tượng thay đổi.</string>
+    <string name="settings_app_icon_note_desktop">Đổi biểu tượng cửa sổ và thanh tác vụ khi TeleDrive đang chạy.</string>
+    <string name="theme_dark">Tối</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_system">Mặc định của hệ thống</string>
+
+    <!-- Settings: playback -->
+    <string name="settings_background_playback">Phát trong nền</string>
+    <string name="settings_resume_playback">Tiếp tục phát</string>
+    <string name="settings_resume_playback_summary">Tiếp tục video và âm thanh từ chỗ bạn đã dừng</string>
+    <string name="settings_play_videos_load_instead">Phát video trong khi tải thay vì tải xuống trước</string>
+    <string name="settings_stream_downloading">Phát trực tuyến trước khi tải xuống</string>
+
+    <!-- Settings: notifications -->
+    <string name="settings_backup_results">Kết quả sao lưu</string>
+    <string name="settings_failures">Lỗi</string>
+
+    <!-- Settings: advanced -->
+    <string name="settings_debug_logging">Nhật ký gỡ lỗi</string>
+    <string name="settings_share_debug_log">Chia sẻ nhật ký</string>
+    <string name="settings_share_debug_log_subtitle">Gửi nhật ký gỡ lỗi để đính kèm vào báo cáo lỗi</string>
+    <string name="settings_debug_log_empty">Chưa có nhật ký nào. Hãy tái hiện sự cố, rồi chia sẻ nhật ký.</string>
+    <string name="settings_link_previews">Xem trước liên kết</string>
+    <string name="settings_link_previews_subtitle">Telegram lấy tiêu đề và hình ảnh cho các liên kết đã lưu</string>
+    <string name="settings_parallel_transfers">Số tệp truyền cùng lúc</string>
+    <string name="settings_proxy">Proxy</string>
+    <string name="settings_proxy_subtitle">Kết nối Telegram ở nơi bị chặn</string>
+    <string name="settings_retry_attempts">Số lần thử lại</string>
+    <string name="settings_transfers_wi_fi_only">Chỉ truyền tải qua Wi-Fi</string>
+    <string name="settings_transfers_wi_fi_only_summary">Áp dụng cho các lượt tải lên và tải xuống do bạn tự bắt đầu</string>
+
+    <!-- Exclusions -->
+    <string name="exclusions_change_file">Đổi tệp</string>
+    <string name="exclusions_change_folder">Đổi thư mục</string>
+    <string name="exclusions_choose_file">Chọn tệp</string>
+    <string name="exclusions_choose_folder">Chọn thư mục</string>
+    <string name="exclusions_dot_names">Tên bắt đầu bằng dấu chấm</string>
+    <string name="exclusions_size_in_bytes">Kích thước tính bằng byte</string>
+    <string name="exclusions_type_extension">Phần mở rộng</string>
+    <string name="exclusions_type_file">Tệp</string>
+    <string name="exclusions_type_folder">Thư mục</string>
+    <string name="exclusions_type_hidden">Tệp ẩn</string>
+    <string name="exclusions_type_max_size">Kích thước tối đa</string>
+    <string name="exclusions_type_mime">Loại</string>
+    <string name="exclusions_type_pattern">Mẫu</string>
+    <string name="settings_add_exclusion">Thêm loại trừ</string>
+    <string name="settings_choose_folder_device">Chọn bất kỳ thư mục nào trên thiết bị này</string>
+    <string name="settings_drive_own_key">Ổ đĩa này có khóa riêng</string>
+    <string name="settings_excluded_files_folders_skipped">Tệp và thư mục bị loại trừ sẽ được bỏ qua khi sao lưu tự động.</string>
+    <string name="settings_exclusion_remove_message">“%1$s” sẽ được đưa vào sao lưu trở lại.</string>
+    <string name="settings_exclusions">Loại trừ</string>
+    <string name="settings_files_folders_skipped_backup">Tệp và thư mục được bỏ qua khi sao lưu</string>
+    <string name="settings_item_lives_app_cloud">Mục đó nằm trong một ứng dụng hoặc dịch vụ đám mây không có đường dẫn trên thiết bị. Hãy thêm quy tắc Mẫu.</string>
+    <string name="settings_no_exclusions">Không có loại trừ</string>
+    <string name="settings_remove">Xóa</string>
+    <string name="settings_remove_exclusion">Xóa loại trừ?</string>
+    <string name="settings_skips_every_file_folder">Bỏ qua mọi tệp và thư mục có tên bắt đầu bằng dấu chấm, như .thumbnails hoặc các tệp .trashed.</string>
+
+    <!-- Proxy -->
+    <string name="proxy_add">Thêm proxy</string>
+    <string name="proxy_add_one_first">Lưu một proxy trước khi bật</string>
+    <string name="proxy_delete_action">Xóa</string>
+    <string name="proxy_delete_message">%1$s sẽ bị xóa khỏi danh sách.</string>
+    <string name="proxy_delete_title">Xóa proxy này?</string>
+    <string name="proxy_edit">Sửa</string>
+    <string name="proxy_endpoint">%1$s \u00b7 %2$s:%3$d</string>
+    <string name="proxy_host">Máy chủ</string>
+    <string name="proxy_import">Nhập</string>
+    <string name="proxy_link">Liên kết proxy</string>
+    <string name="proxy_link_imported">Đã lưu %1$s</string>
+    <string name="proxy_link_not_recognised">Liên kết đó không phải liên kết proxy</string>
+    <string name="proxy_name_optional">Tên (không bắt buộc)</string>
+    <string name="proxy_none_saved">Chưa lưu proxy nào</string>
+    <string name="proxy_none_saved_summary">Thêm một proxy, hoặc dán liên kết ai đó đã chia sẻ với bạn</string>
+    <string name="proxy_password_optional">Mật khẩu (không bắt buộc)</string>
+    <string name="proxy_paste_link">Dán liên kết</string>
+    <string name="proxy_paste_link_summary">Proxy thường được chia sẻ dưới dạng liên kết tg:// hoặc t.me. Dán vào đây và thông tin sẽ được điền sẵn.</string>
+    <string name="proxy_port">Cổng</string>
+    <string name="proxy_reachable">Đã kết nối Telegram</string>
+    <string name="proxy_route_needs_one">Lưu một máy chủ bên dưới để bật</string>
+    <string name="proxy_route_off_summary">Kết nối trực tiếp đến Telegram</string>
+    <string name="proxy_route_on_summary">Kết nối đến Telegram qua máy chủ đã chọn</string>
+    <string name="proxy_route_through">Dùng proxy</string>
+    <string name="proxy_saved">Máy chủ đã lưu</string>
+    <string name="proxy_secret">Mã bí mật</string>
+    <string name="proxy_test">Kiểm tra</string>
+    <string name="proxy_server_reachable">Máy chủ có thể kết nối, đăng nhập để kiểm tra đầy đủ</string>
+    <string name="proxy_testing">Đang kiểm tra</string>
+    <string name="proxy_title">Proxy</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_mtproto">MTProto</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="proxy_unreachable">Không kết nối được qua máy chủ này</string>
+    <string name="proxy_username_optional">Tên người dùng (không bắt buộc)</string>
+
+    <!-- Backup folders -->
+    <string name="backup">Sao lưu</string>
+    <string name="backup_folder_camera">Máy ảnh (DCIM)</string>
+    <string name="backup_folder_documents">Tài liệu</string>
+    <string name="backup_folder_downloads">Tải xuống</string>
+    <string name="backup_folder_movies">Phim</string>
+    <string name="backup_folder_pictures">Hình ảnh</string>
+    <string name="backup_folder_remove_message">%1$s sẽ không còn được sao lưu. Tệp đã tải lên vẫn ở trong Telegram.</string>
+    <string name="backup_folder_subtitle">%1$s \u00b7 %2$s</string>
+    <string name="backup_folder_when_changed">Khi tệp thay đổi</string>
+    <string name="backup_folder_keep_versions">Giữ mọi phiên bản</string>
+    <string name="backup_folder_keep_versions_summary">Tệp đã thay đổi được tải lên dưới dạng bản sao mới</string>
+    <string name="backup_folder_replace">Thay thế bản cũ</string>
+    <string name="backup_folder_replace_summary">Phiên bản trước được chuyển vào thùng rác</string>
+    <string name="settings_remove_backup_folder_action">Xóa thư mục</string>
+    <string name="backup_interval_with_sweep">%1$s \u00b7 quét lại tệp bị sót</string>
+    <string name="backup_paused">Sao lưu đang tạm dừng</string>
+
+    <!-- Permissions -->
+    <string name="permission_all_files_rationale">Cần để sao lưu tài liệu, tải xuống và thư mục thẻ SD</string>
+    <string name="permission_all_files_title">Truy cập mọi tệp</string>
+    <string name="permission_battery_rationale">Giữ việc tải lên và đồng bộ chạy sau khi bạn đóng TeleDrive</string>
+    <string name="permission_battery_title">Dùng pin không hạn chế</string>
+    <string name="permission_missing_message">TeleDrive không thể đọc %1$s của bạn nếu không có quyền.</string>
+    <string name="permission_not_allowed">Không được phép \u00b7 %1$s</string>
+    <string name="permission_notifications_rationale">Hiển thị tiến trình truyền tải và sao lưu</string>
+    <string name="permission_notifications_title">Thông báo</string>
+    <string name="permission_photos_rationale">Cần để sao lưu ảnh</string>
+    <string name="permission_photos_title">Ảnh</string>
+    <string name="permission_separator"> và </string>
+    <string name="permission_videos_rationale">Cần để sao lưu video</string>
+    <string name="permission_videos_title">Video</string>
+    <string name="permissions_allowed">Đã cho phép</string>
+    <string name="permissions_not_allowed">Không được phép</string>
+    <string name="permissions_not_allowed_optional">Không được phép, không bắt buộc</string>
+
+    <!-- Folder Picker -->
+    <string name="picker_folder_create_failed">Không thể tạo thư mục</string>
+    <string name="picker_folder_unreadable">Không thể đọc nội dung thư mục</string>
+    <string name="picker_folder_unreadable_hint">Cấp quyền Truy cập mọi tệp trong Cài đặt hoặc dùng trình chọn thư mục của hệ thống bên dưới.</string>
+    <string name="picker_internal_storage">Bộ nhớ trong</string>
+    <string name="picker_select_this_folder">Chọn thư mục này</string>
+    <string name="picker_title_select_folder">Chọn thư mục</string>
+    <string name="picker_use_saf">Dùng trình chọn thư mục của hệ thống</string>
+
+    <!-- About -->
+    <string name="about_auto_check">Tự động kiểm tra</string>
+    <string name="about_auto_check_summary">Tìm bản phát hành mới mỗi ngày một lần</string>
+    <string name="about_check_updates">Kiểm tra cập nhật</string>
+    <string name="about_check_updates_summary">So sánh bản dựng này với bản phát hành mới nhất</string>
+    <string name="about_checking">Đang kiểm tra…</string>
+    <string name="about_donate">Mời tôi một ly cà phê</string>
+    <string name="about_donate_summary">Ủng hộ công sức phát triển ứng dụng</string>
+    <string name="about_no_update">Bạn đang dùng phiên bản mới nhất</string>
+    <string name="about_section_project">Dự án</string>
+    <string name="about_section_updates">Cập nhật</string>
+    <string name="about_source_code">Mã nguồn</string>
+    <string name="about_source_code_summary">Xem dự án trên GitHub</string>
+    <string name="about_tagline">Ổ đĩa đám mây của riêng bạn, lưu trong một kênh Telegram riêng tư.</string>
+    <string name="about_telegram">Kênh Telegram</string>
+    <string name="about_telegram_summary">Thông báo phát hành và thảo luận</string>
+    <string name="about_update_download">Tải xuống</string>
+    <string name="about_update_from">Hiện tại %1$s, mới nhất %2$s</string>
+    <string name="about_update_later">Để sau</string>
+    <string name="about_update_ready">Phiên bản %1$s đã sẵn sàng để tải xuống</string>
+    <string name="about_update_title">Cập nhật lên %1$s</string>
+    <string name="about_version">Phiên bản %1$s</string>
+
+    <!-- Snackbar messages -->
+    <string name="message_backing_up_new_folder">Đang sao lưu thư mục mới</string>
+    <string name="message_cache_cleared">Đã xóa bộ nhớ đệm</string>
+    <string name="message_created_drive">Đã tạo %1$s</string>
+    <string name="message_download_queued">Đã thêm vào hàng chờ tải xuống</string>
+    <string name="message_key_backup_saved">Đã lưu bản sao lưu khóa vào Telegram</string>
+    <string name="message_key_restored">Đã khôi phục khóa mã hóa, đang lập lại chỉ mục</string>
+    <string name="message_moved_count">Đã di chuyển %1$d</string>
+    <string name="message_moved_to_trash">Đã chuyển vào thùng rác</string>
+    <string name="message_folder_deleted">Thư mục này đã bị xóa</string>
+    <string name="message_folder_merged">Thư mục này đã được hợp nhất với một thư mục khác cùng tên</string>
+    <string name="message_file_deleted">Tệp này đã bị xóa</string>
+    <string name="message_moved_to_trash_count">Đã chuyển %1$d vào thùng rác</string>
+    <string name="message_nothing_to_download">Không có gì để tải xuống</string>
+    <string name="message_rebuild_done">Đã tạo lại: thêm %1$d, cập nhật %2$d, xóa %3$d</string>
+    <string name="message_renamed">Đã đổi tên</string>
+    <string name="message_thumbnails_cleared">Đã xóa hình thu nhỏ</string>
+    <string name="message_trash_emptied">Đã dọn sạch thùng rác</string>
+    <string name="message_upload_queued">Đã thêm vào hàng chờ tải lên</string>
+    <string name="message_wrong_passphrase">Sai cụm mật khẩu</string>
+
+    <!-- Error messages -->
+    <string name="error_authentication_failed">Xác thực thất bại</string>
+    <string name="error_backup_running">Đang sao lưu rồi</string>
+    <string name="error_channel_limit">Tài khoản Telegram của bạn đã đạt giới hạn kênh và nhóm. Hãy rời hoặc xóa bớt vài kênh, nhóm trong Telegram rồi thử lại.</string>
+    <string name="error_encryption_failed">Mã hóa thất bại</string>
+    <string name="error_file_too_large">Tệp có dung lượng %1$s. Giới hạn là %2$s</string>
+    <string name="error_folder_exists">Đã có thư mục cùng tên</string>
+    <string name="error_folder_into_itself">Không thể di chuyển thư mục vào chính nó</string>
+    <string name="error_incorrect_code">Mã không đúng</string>
+    <string name="error_incorrect_password">Mật khẩu không đúng</string>
+    <string name="error_insufficient_storage">Không đủ dung lượng. Cần %1$s, còn trống %2$s</string>
+    <string name="error_invalid_api">ID API hoặc mã hash API không hợp lệ</string>
+    <string name="error_invalid_phone">Số điện thoại không hợp lệ</string>
+    <string name="error_key_unreadable">Thiết bị này không thể đọc khóa mã hóa. Hãy khôi phục bản sao lưu khóa bằng cụm mật khẩu trước.</string>
+    <string name="error_last_drive">Đây là ổ đĩa duy nhất của bạn. Hãy tạo ổ đĩa khác trước khi xóa nó.</string>
+    <string name="error_no_internet">Không có kết nối internet</string>
+    <string name="error_no_local_copy">Tệp không có trên thiết bị</string>
+    <string name="error_no_remote_copy">Tệp không có trên Telegram</string>
+    <string name="error_not_found">Không tìm thấy</string>
+    <string name="error_not_supported">Không được hỗ trợ</string>
+    <string name="error_backup_folders_unreadable">Không thể đọc các thư mục sao lưu đã chọn. Hãy cấp quyền Truy cập mọi tệp trong Cài đặt.</string>
+    <string name="error_permission_denied">Quyền bị từ chối</string>
+    <string name="error_rate_limited">Telegram đang giới hạn yêu cầu. Thử lại sau %1$d giây</string>
+    <string name="error_sign_in_required">Đăng nhập Telegram để tiếp tục</string>
+    <string name="error_telegram">Lỗi Telegram: %1$s</string>
+    <string name="error_timed_out">Thao tác đã hết thời gian chờ</string>
+    <string name="error_transfer_incomplete">Truyền tải chưa hoàn tất</string>
+    <string name="error_unknown">Đã xảy ra lỗi</string>
+    <string name="error_image_unreadable">Không thể đọc ảnh đó</string>
+
+    <!-- Settings choice labels -->
+    <string-array name="backup_interval_labels">
+        <item>Mỗi giờ</item>
+        <item>Mỗi 2 giờ</item>
+        <item>Mỗi 4 giờ</item>
+        <item>Mỗi 6 giờ</item>
+        <item>Mỗi 12 giờ</item>
+        <item>Hằng ngày</item>
+        <item>Mỗi 2 ngày</item>
+    </string-array>
+    <string-array name="backup_size_limit_labels">
+        <item>Không giới hạn</item>
+        <item>100 MB</item>
+        <item>500 MB</item>
+        <item>1 GB</item>
+        <item>2 GB</item>
+        <item>4 GB</item>
+    </string-array>
+    <string-array name="lock_timeout_labels">
+        <item>Ngay lập tức</item>
+        <item>Sau 1 phút</item>
+        <item>Sau 5 phút</item>
+        <item>Sau 10 phút</item>
+        <item>Sau 15 phút</item>
+        <item>Sau 30 phút</item>
+    </string-array>
+    <string-array name="trash_clear_labels">
+        <item>Không bao giờ</item>
+        <item>Sau một ngày</item>
+        <item>Sau một tuần</item>
+        <item>Sau một tháng</item>
+        <item>Sau 3 tháng</item>
+        <item>Sau một năm</item>
+    </string-array>
+    <string-array name="theme_labels">
+        <item>Sáng</item>
+        <item>Tối</item>
+        <item>Mặc định của hệ thống</item>
+    </string-array>
+    <string-array name="language_labels">
+        <item>Mặc định của hệ thống</item>
+        <item>English</item>
+        <item>Русский</item>
+        <item>Português (Brasil)</item>
+        <item>简体中文</item>
+        <item>Español</item>
+        <item>Bahasa Indonesia</item>
+        <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Українська</item>
+        <item>Polski</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Tiếng Việt</item>
+        <item>हिन्दी</item>
+        <item>العربية</item>
+        <item>فارسی</item>
+    </string-array>
+    <string-array name="launcher_icon_labels">
+        <item>Cổ điển</item>
+        <item>Sáng</item>
+        <item>Nửa đêm</item>
+        <item>Kính mờ</item>
+        <item>Đất sét</item>
+        <item>Neon</item>
+        <item>Bản thiết kế</item>
+        <item>Thủ công giấy</item>
+        <item>Điểm ảnh</item>
+        <item>Hoàng hôn</item>
+        <item>Cực quang</item>
+        <item>Vàng kim</item>
+        <item>Monet</item>
+    </string-array>
+    <string-array name="theme_color_labels">
+        <item>Hệ thống</item>
+        <item>Xanh dương</item>
+        <item>Xanh mòng két</item>
+        <item>Xanh lá</item>
+        <item>Vàng</item>
+        <item>Cam</item>
+        <item>Đỏ</item>
+        <item>Hồng</item>
+        <item>Tím</item>
+        <item>Chàm</item>
+        <item>Nâu</item>
+    </string-array>
+    <string-array name="theme_style_labels">
+        <item>Tông điểm</item>
+        <item>Rực rỡ</item>
+        <item>Biểu cảm</item>
+        <item>Trung tính</item>
+        <item>Đơn sắc</item>
+        <item>Trung thực</item>
+        <item>Nội dung</item>
+        <item>Cầu vồng</item>
+        <item>Salad trái cây</item>
+    </string-array>
+</resources>

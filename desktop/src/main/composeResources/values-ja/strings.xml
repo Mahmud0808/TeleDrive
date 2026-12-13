@@ -1,0 +1,86 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_already_running">TeleDrive はすでに実行中です。</string>
+
+    <!-- Navigation -->
+    <string name="nav_files">ファイル</string>
+    <string name="nav_gallery">ギャラリー</string>
+    <string name="nav_transfers">転送</string>
+    <string name="nav_trash">ゴミ箱</string>
+    <string name="nav_channels">ドライブ</string>
+    <string name="nav_proxy">プロキシ</string>
+
+    <!-- Sign in -->
+    <string name="auth_credentials_prompt">my.telegram.org で取得した Telegram API 認証情報を入力してください</string>
+    <string name="auth_api_id">API ID</string>
+    <string name="auth_api_hash">API ハッシュ</string>
+    <string name="auth_continue">続ける</string>
+    <string name="auth_connecting">Telegram に接続中</string>
+    <string name="auth_phone_number">電話番号</string>
+    <string name="auth_send_code">コードを送信</string>
+    <string name="auth_code_sent_to">%1$s に送信されたコードを入力してください</string>
+    <string name="auth_code">コード</string>
+    <string name="auth_verify">確認</string>
+    <string name="auth_email_address">メールアドレス</string>
+    <string name="auth_password">パスワード</string>
+    <string name="auth_password_prompt">2 段階認証のパスワード</string>
+    <string name="auth_password_hint">2 段階認証のパスワード (ヒント: %1$s)</string>
+    <string name="auth_sign_in">ログイン</string>
+    <string name="auth_confirm_other_device">別のデバイスで確認</string>
+    <string name="auth_registration_required">この番号には Telegram アカウントがありません。先にスマートフォンで登録してください。</string>
+    <string name="auth_signed_in_as">%1$s としてログイン中</string>
+    <string name="auth_signing_out">ログアウト中</string>
+    <string name="auth_session_closed">セッションが終了しました。アプリを再起動してください。</string>
+    <string name="auth_failed">ログインできませんでした: %1$s</string>
+    <string name="auth_your_account">あなたのアカウント</string>
+    <string name="auth_sign_out">ログアウト</string>
+
+    <!-- Drive -->
+    <string name="drive_loading">ドライブを読み込み中</string>
+    <string name="drive_pick_title">ドライブを選択</string>
+    <string name="drive_pick_subtitle">ファイルは非公開の Telegram チャンネルに保存されます</string>
+    <string name="drive_create">新しいドライブを作成</string>
+    <string name="drive_open">開く</string>
+    <string name="drive_file_count">%1$d 個のファイル</string>
+    <string name="drive_syncing">Telegram と同期中</string>
+    <string name="drive_empty">このドライブにはまだファイルがありません</string>
+    <string name="drive_sync">同期</string>
+    <string name="drive_upload">アップロード</string>
+    <string name="drive_download">ダウンロード</string>
+    <string name="drive_downloaded">ダウンロード済み</string>
+    <string name="drive_queued">待機中</string>
+    <string name="drive_upload_chooser_title">アップロードするファイルを選択</string>
+
+    <!-- Preview -->
+    <string name="preview_open_externally">システムのアプリで開く</string>
+    <string name="preview_stream">システムのプレーヤーで再生</string>
+    <string name="preview_open_failed">システムのアプリでファイルを開けませんでした</string>
+
+    <!-- Transfer errors -->
+    <string name="transfer_error_key_missing">暗号化キーがありません。設定から復元してください。</string>
+    <string name="transfer_error_no_file_reference">転送にファイル参照がありません</string>
+    <string name="transfer_error_file_record_missing">ファイルの記録がありません</string>
+    <string name="transfer_error_no_local_copy">アップロードするローカルコピーがありません</string>
+    <string name="transfer_error_local_file_gone">ローカルファイルが見つかりません</string>
+    <string name="transfer_error_upload_ended">アップロードが予期せず終了しました</string>
+    <string name="transfer_error_upload_stalled">アップロードが応答しなくなりました</string>
+    <string name="transfer_error_upload_damaged">アップロードされたファイルが元のファイルと一致しません。再試行してもう一度アップロードしてください。</string>
+    <string name="transfer_error_download_ended">ダウンロードが予期せず終了しました</string>
+    <string name="transfer_error_download_stalled">ダウンロードが応答しなくなりました</string>
+    <string name="transfer_error_downloaded_missing">ダウンロードしたファイルが見つかりません</string>
+    <string name="transfer_error_no_remote_copy">ファイルのリモートコピーがありません</string>
+    <string name="transfer_error_decryption_failed">復号できませんでした</string>
+    <string name="transfer_error_save_failed">ダウンロードを保存できませんでした</string>
+    <string name="transfer_error_verify_failed">ダウンロードしたファイルが元のファイルと一致しません。もう一度ダウンロードしてください。</string>
+    <string name="transfer_error_unexpected">予期しないエラーにより転送が停止しました。もう一度お試しください。</string>
+    <string name="transfer_error_destination_full">ダウンロード先の空き容量が不足しています。%1$s 必要です。</string>
+    <string name="transfer_error_cache_full">TeleDrive の一時ファイル用の空き容量が不足しています。%1$s 必要です。</string>
+    <string name="tray_open">TeleDrive を開く</string>
+    <string name="tray_back_up_now">今すぐバックアップ</string>
+    <string name="tray_quit">終了</string>
+    <string name="tray_running_title">TeleDrive は実行中です</string>
+    <string name="tray_running_message">バックアップと転送はバックグラウンドで続行されます。トレイアイコンから開くか終了できます。</string>
+    <string name="tray_update_message">%1$s %2$s をダウンロードできます</string>
+    <string name="tray_update_title">アップデートのお知らせ</string>
+</resources>

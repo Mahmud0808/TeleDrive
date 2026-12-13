@@ -1,0 +1,1160 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_backed_up">تم النسخ الاحتياطي</string>
+    <string name="app_drive_recreated">حُذف محرك الأقراص في Telegram، لذا أُنشئ محرك جديد فارغ</string>
+    <string name="app_no_results">لا توجد نتائج</string>
+    <string name="app_not_backed_up">بلا نسخة احتياطية</string>
+    <string name="app_nothing_matches_search">لا شيء يطابق بحثك.</string>
+    <string name="app_search_drive">ابحث في محرك الأقراص</string>
+    <string name="app_search_files">ابحث في الملفات</string>
+    <string name="app_search_name_filter_type">ابحث بالاسم، أو استخدم الفلاتر حسب النوع وحالة النسخ الاحتياطي.</string>
+    <plurals name="file_count">
+        <item quantity="zero">%1$d ملف</item>
+        <item quantity="one">ملف واحد</item>
+        <item quantity="two">ملفان</item>
+        <item quantity="few">%1$d ملفات</item>
+        <item quantity="many">%1$d ملفًا</item>
+        <item quantity="other">%1$d ملف</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="zero">%1$d مجلد</item>
+        <item quantity="one">مجلد واحد</item>
+        <item quantity="two">مجلدان</item>
+        <item quantity="few">%1$d مجلدات</item>
+        <item quantity="many">%1$d مجلدًا</item>
+        <item quantity="other">%1$d مجلد</item>
+    </plurals>
+    <plurals name="backup_age_minutes">
+        <item quantity="zero">منذ %1$d دقيقة</item>
+        <item quantity="one">منذ دقيقة</item>
+        <item quantity="two">منذ دقيقتين</item>
+        <item quantity="few">منذ %1$d دقائق</item>
+        <item quantity="many">منذ %1$d دقيقة</item>
+        <item quantity="other">منذ %1$d دقيقة</item>
+    </plurals>
+    <plurals name="backup_age_hours">
+        <item quantity="zero">منذ %1$d ساعة</item>
+        <item quantity="one">منذ ساعة</item>
+        <item quantity="two">منذ ساعتين</item>
+        <item quantity="few">منذ %1$d ساعات</item>
+        <item quantity="many">منذ %1$d ساعة</item>
+        <item quantity="other">منذ %1$d ساعة</item>
+    </plurals>
+    <plurals name="backup_age_days">
+        <item quantity="zero">منذ %1$d يوم</item>
+        <item quantity="one">منذ يوم</item>
+        <item quantity="two">منذ يومين</item>
+        <item quantity="few">منذ %1$d أيام</item>
+        <item quantity="many">منذ %1$d يومًا</item>
+        <item quantity="other">منذ %1$d يوم</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="zero">%1$d عنصر</item>
+        <item quantity="one">عنصر واحد</item>
+        <item quantity="two">عنصران</item>
+        <item quantity="few">%1$d عناصر</item>
+        <item quantity="many">%1$d عنصرًا</item>
+        <item quantity="other">%1$d عنصر</item>
+    </plurals>
+    <plurals name="rebuild_indexed_files">
+        <item quantity="zero">فُهرس %1$d ملف</item>
+        <item quantity="one">فُهرس ملف واحد</item>
+        <item quantity="two">فُهرس ملفان</item>
+        <item quantity="few">فُهرست %1$d ملفات</item>
+        <item quantity="many">فُهرس %1$d ملفًا</item>
+        <item quantity="other">فُهرس %1$d ملف</item>
+    </plurals>
+    <plurals name="rebuild_locked_files">
+        <item quantity="zero">تم تخطي %1$d ملف مشفر. استعد النسخة الاحتياطية للمفتاح لفهرسته.</item>
+        <item quantity="one">تم تخطي ملف مشفر واحد. استعد النسخة الاحتياطية للمفتاح لفهرسته.</item>
+        <item quantity="two">تم تخطي ملفين مشفرين. استعد النسخة الاحتياطية للمفتاح لفهرستهما.</item>
+        <item quantity="few">تم تخطي %1$d ملفات مشفرة. استعد النسخة الاحتياطية للمفتاح لفهرستها.</item>
+        <item quantity="many">تم تخطي %1$d ملفًا مشفرًا. استعد النسخة الاحتياطية للمفتاح لفهرستها.</item>
+        <item quantity="other">تم تخطي %1$d ملف مشفر. استعد النسخة الاحتياطية للمفتاح لفهرستها.</item>
+    </plurals>
+    <plurals name="home_encrypted_message">
+        <item quantity="zero">%1$d ملف على محرك الأقراص هذا مشفر. استعد مفتاح التشفير لرؤيته.</item>
+        <item quantity="one">ملف واحد على محرك الأقراص هذا مشفر. استعد مفتاح التشفير لرؤيته.</item>
+        <item quantity="two">ملفان على محرك الأقراص هذا مشفران. استعد مفتاح التشفير لرؤيتهما.</item>
+        <item quantity="few">%1$d ملفات على محرك الأقراص هذا مشفرة. استعد مفتاح التشفير لرؤيتها.</item>
+        <item quantity="many">%1$d ملفًا على محرك الأقراص هذا مشفرة. استعد مفتاح التشفير لرؤيتها.</item>
+        <item quantity="other">%1$d ملف على محرك الأقراص هذا مشفرة. استعد مفتاح التشفير لرؤيتها.</item>
+    </plurals>
+    <plurals name="channels_encrypted_files">
+        <item quantity="zero">%1$d ملف مشفر</item>
+        <item quantity="one">ملف مشفر واحد</item>
+        <item quantity="two">ملفان مشفران</item>
+        <item quantity="few">%1$d ملفات مشفرة</item>
+        <item quantity="many">%1$d ملفًا مشفرًا</item>
+        <item quantity="other">%1$d ملف مشفر</item>
+    </plurals>
+    <string name="home_encrypted_title">تم العثور على ملفات مشفرة</string>
+    <string name="home_encrypted_open_settings">فتح الإعدادات</string>
+    <string name="home_encrypted_later">لاحقًا</string>
+    <plurals name="home_saving_changes_left">
+        <item quantity="zero">بقي %1$d ملف</item>
+        <item quantity="one">بقي ملف واحد</item>
+        <item quantity="two">بقي ملفان</item>
+        <item quantity="few">بقيت %1$d ملفات</item>
+        <item quantity="many">بقي %1$d ملفًا</item>
+        <item quantity="other">بقي %1$d ملف</item>
+    </plurals>
+    <plurals name="home_back_up_pending">
+        <item quantity="zero">نسخ %1$d ملف احتياطيًا</item>
+        <item quantity="one">نسخ ملف واحد احتياطيًا</item>
+        <item quantity="two">نسخ ملفين احتياطيًا</item>
+        <item quantity="few">نسخ %1$d ملفات احتياطيًا</item>
+        <item quantity="many">نسخ %1$d ملفًا احتياطيًا</item>
+        <item quantity="other">نسخ %1$d ملف احتياطيًا</item>
+    </plurals>
+    <plurals name="home_queued_files">
+        <item quantity="zero">%1$d ملف في قائمة الانتظار</item>
+        <item quantity="one">ملف واحد في قائمة الانتظار</item>
+        <item quantity="two">ملفان في قائمة الانتظار</item>
+        <item quantity="few">%1$d ملفات في قائمة الانتظار</item>
+        <item quantity="many">%1$d ملفًا في قائمة الانتظار</item>
+        <item quantity="other">%1$d ملف في قائمة الانتظار</item>
+    </plurals>
+    <plurals name="transfers_more_queued">
+        <item quantity="zero">%1$d آخر غير معروض</item>
+        <item quantity="one">%1$d آخر غير معروض</item>
+        <item quantity="two">%1$d آخران غير معروضين</item>
+        <item quantity="few">%1$d أخرى غير معروضة</item>
+        <item quantity="many">%1$d أخرى غير معروضة</item>
+        <item quantity="other">%1$d أخرى غير معروضة</item>
+    </plurals>
+
+    <!-- Bottom navigation -->
+    <string name="nav_files">الملفات</string>
+    <string name="nav_gallery">المعرض</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_loading">جارٍ التحميل</string>
+    <string name="common_actions">المزيد من الإجراءات</string>
+    <string name="common_add">إضافة</string>
+    <string name="common_add_favorites">إضافة إلى المفضلة</string>
+    <string name="common_back">رجوع</string>
+    <string name="common_backup_failed">فشل النسخ الاحتياطي</string>
+    <string name="common_backup_not_backed_up">بلا نسخة احتياطية</string>
+    <string name="common_backup_queued">في قائمة الانتظار</string>
+    <string name="common_backup_uploading">جارٍ الرفع</string>
+    <string name="common_cancel">إلغاء</string>
+    <string name="common_category_apps">التطبيقات</string>
+    <string name="common_category_archives">الأرشيفات</string>
+    <string name="common_category_audio">الصوتيات</string>
+    <string name="common_category_books">الكتب</string>
+    <string name="common_category_documents">المستندات</string>
+    <string name="common_category_other">أخرى</string>
+    <string name="common_category_photos">الصور</string>
+    <string name="common_category_videos">الفيديوهات</string>
+    <string name="common_clear">مسح</string>
+    <string name="common_clear_selection">إلغاء التحديد</string>
+    <string name="common_collapse">طي</string>
+    <string name="common_confirm_trash_count_title">نقل %1$d إلى سلة المهملات؟</string>
+    <string name="common_content_description_favorite">مفضل</string>
+    <string name="common_make_available_offline">إتاحة بلا إنترنت</string>
+    <string name="common_organize">تنظيم</string>
+    <string name="common_storage_actions">التخزين</string>
+    <string name="common_remove_from_offline">إزالة من الملفات بلا إنترنت</string>
+    <string name="common_content_description_available_offline">متاح بلا إنترنت</string>
+    <string name="common_content_description_selected">محدد</string>
+    <string name="common_create">إنشاء</string>
+    <string name="common_delete_forever">حذف نهائيًا</string>
+    <string name="common_deselect_all">إلغاء تحديد الكل</string>
+    <string name="common_dismiss">إغلاق</string>
+    <string name="common_download">تنزيل</string>
+    <string name="common_drive_root">جذر محرك الأقراص</string>
+    <string name="common_empty">فارغ</string>
+    <string name="common_expand">توسيع</string>
+    <string name="common_file_size_and_date">%1$s · %2$s</string>
+    <string name="common_folder_name">اسم المجلد</string>
+    <string name="common_free_space">تحرير مساحة</string>
+    <string name="common_grant_permissions">منح الأذونات</string>
+    <string name="common_move_trash">نقل إلى سلة المهملات</string>
+    <string name="common_name">الاسم</string>
+    <string name="common_no_subfolders">لا توجد مجلدات فرعية هنا</string>
+    <string name="common_one_level">مستوى واحد للأعلى</string>
+    <string name="common_pause">إيقاف مؤقت</string>
+    <string name="common_refresh">تحديث</string>
+    <string name="common_rename">إعادة تسمية</string>
+    <string name="common_rename_file">إعادة تسمية الملف</string>
+    <string name="common_restore">استعادة</string>
+    <string name="common_restore_trash_emptied">يمكنك استعادتها من سلة المهملات حتى يتم إفراغها.</string>
+    <string name="common_resume">استئناف</string>
+    <string name="common_retry">إعادة المحاولة</string>
+    <string name="common_save">حفظ</string>
+    <string name="common_select_all">تحديد الكل</string>
+    <string name="common_open">فتح</string>
+    <string name="common_select">تحديد</string>
+    <string name="common_selection_count">تم تحديد %1$d</string>
+    <string name="common_share">مشاركة</string>
+    <string name="common_storage_channels">قنوات التخزين</string>
+    <string name="common_try_again">حاول مرة أخرى</string>
+    <string name="common_upload">رفع</string>
+
+    <!-- Dates -->
+    <string name="date_days_ago">منذ %1$d يوم</string>
+    <string name="date_today">اليوم</string>
+    <string name="date_yesterday">أمس</string>
+
+    <!-- App lock -->
+    <string name="lock_no_screen_lock">قفل الشاشة غير متاح على هذا الجهاز. جارٍ فتح القفل.</string>
+    <string name="lock_prompt_title">فتح قفل TeleDrive</string>
+    <string name="lock_screen_title">TeleDrive مقفل</string>
+    <string name="lock_too_many_attempts">محاولات كثيرة جدًا. حاول لاحقًا.</string>
+    <string name="lock_unlock">فتح القفل</string>
+    <string name="session_broken_action">سجّل الدخول مجددًا</string>
+    <string name="session_broken_message">لم يعد هذا الجهاز قادرًا على قراءة جلسة Telegram المحفوظة. يحدث هذا عادةً بعد استعادة نسخة احتياطية على جهاز آخر أو تغيير قفل الشاشة. ملفاتك آمنة في القناة. سجّل الدخول مجددًا للوصول إليها.</string>
+    <string name="session_broken_title">تعذرت قراءة الجلسة</string>
+    <string name="session_revoked_message">أنهى Telegram هذه الجلسة، مثلًا من قسم الأجهزة في تطبيق Telegram آخر. ملفاتك آمنة في القناة. سجّل الدخول مجددًا للوصول إليها.</string>
+    <string name="session_revoked_title">تم تسجيل الخروج من Telegram</string>
+
+    <!-- Onboarding flow -->
+    <string name="onboarding_action_continue">متابعة</string>
+    <string name="onboarding_continue">متابعة</string>
+    <string name="onboarding_continue_without">المتابعة بدونه</string>
+    <string name="onboarding_files_live_own_private">تُحفظ ملفاتك في قناة Telegram خاصة بك. حسابك، ومساحتك، وتحكمك.</string>
+    <string name="onboarding_get_started">ابدأ</string>
+    <string name="onboarding_got">فهمت</string>
+    <string name="onboarding_opening">جارٍ الفتح</string>
+    <string name="onboarding_sign">تسجيل الدخول</string>
+    <string name="onboarding_step">onboarding-step</string>
+    <string name="onboarding_step_counter">الخطوة %1$d من %2$d</string>
+    <string name="onboarding_verify">تحقق</string>
+
+    <!-- Onboarding: API credentials -->
+    <string name="onboarding_api_access">الوصول إلى API</string>
+    <string name="onboarding_api_hash">API hash</string>
+    <string name="onboarding_api_hash_short">يبدو API hash قصيرًا جدًا</string>
+    <string name="onboarding_api_id">API ID</string>
+    <string name="onboarding_api_id_number">يجب أن يكون API ID رقمًا</string>
+    <string name="onboarding_choose_api_dev_tools">اختر &quot;API development tools&quot; وأنشئ تطبيقًا. أي اسم يفي بالغرض.</string>
+    <string name="onboarding_copy_api_keys">انسخ api_id و api_hash إلى TeleDrive.</string>
+    <string name="onboarding_get_api_keys">احصل على مفاتيح API</string>
+    <string name="onboarding_my_telegram_org">my.telegram.org</string>
+    <string name="onboarding_one_time_setup_keys">إعداد لمرة واحدة. تبقى مفاتيحك على هذا الجهاز مشفرة.</string>
+    <string name="onboarding_open_dev_page">افتح صفحة مطوري Telegram وسجّل الدخول</string>
+    <string name="onboarding_set_up_proxy">إعداد بروكسي</string>
+    <string name="onboarding_telegram_blocked">هل Telegram محظور على هذه الشبكة؟</string>
+    <string name="onboarding_where_i_get_these">من أين أحصل عليها؟</string>
+
+    <!-- Onboarding: phone and code -->
+    <string name="onboarding_choose_country">اختر الدولة</string>
+    <string name="onboarding_code">الرمز</string>
+    <string name="onboarding_code_sent">تم إرسال رمز التحقق.</string>
+    <string name="onboarding_code_via_call">ستتلقى مكالمة على %1$s تقرأ لك الرمز.</string>
+    <string name="onboarding_code_via_email">تم إرسال رمز إلى %1$s.</string>
+    <string name="onboarding_code_via_flash_call">يتصل Telegram بالرقم %1$s وسينهي المكالمة. الرمز هو الرقم الذي يتصل بك.</string>
+    <string name="onboarding_code_via_fragment">رمزك بانتظارك على Fragment للرقم %1$s. افتح fragment.com لقراءته.</string>
+    <string name="onboarding_code_via_missed_call">يتصل Telegram بالرقم %1$s وسينهي المكالمة. الرمز هو آخر أرقام الرقم المتصل.</string>
+    <string name="onboarding_code_via_sms">تم إرسال رمز عبر SMS إلى %1$s.</string>
+    <string name="onboarding_code_via_sms_phrase">أرسل Telegram عبارة عبر SMS إلى %1$s. أدخل العبارة.</string>
+    <string name="onboarding_code_via_sms_word">أرسل Telegram كلمة عبر SMS إلى %1$s. أدخل الكلمة.</string>
+    <string name="onboarding_code_via_telegram">أرسل Telegram رمزًا إلى أجهزتك الأخرى.</string>
+    <string name="onboarding_country">الدولة</string>
+    <string name="onboarding_email_code_title">أدخل رمز البريد الإلكتروني</string>
+    <string name="onboarding_email_continue">إرسال الرمز</string>
+    <string name="onboarding_email_description">يسجّل هذا الحساب الدخول بعنوان بريد إلكتروني. أدخله لتلقي الرمز.</string>
+    <string name="onboarding_email_label">عنوان البريد الإلكتروني</string>
+    <string name="onboarding_email_title">بريد تسجيل الدخول</string>
+    <string name="onboarding_enter_code">أدخل الرمز</string>
+    <string name="onboarding_enter_password">أدخل كلمة مرور Telegram.</string>
+    <string name="onboarding_enter_phone">أدخل رقم هاتفك</string>
+    <string name="onboarding_include_country_code_like">أضف رمز الدولة، مثل +1 أو +49</string>
+    <string name="onboarding_no_account">لا يوجد حساب Telegram لهذا الرقم. أنشئ حسابًا في تطبيق Telegram الرسمي أولًا.</string>
+    <string name="onboarding_no_country_match">لا توجد دولة تطابق هذا البحث.</string>
+    <string name="onboarding_number">رقمك</string>
+    <string name="onboarding_password">كلمة المرور</string>
+    <string name="onboarding_phone_number">رقم الهاتف</string>
+    <string name="onboarding_phone_number_telegram_account">رقم هاتف حساب Telegram مع رمز الدولة.</string>
+    <string name="onboarding_resend_code">إعادة إرسال الرمز</string>
+    <string name="onboarding_search_country">ابحث عن دولة</string>
+    <string name="onboarding_send_code">إرسال الرمز</string>
+    <string name="onboarding_two_step_verification">التحقق بخطوتين</string>
+
+    <!-- Onboarding: QR sign-in -->
+    <string name="onboarding_qr_code_description">رمز QR لتسجيل الدخول</string>
+    <string name="onboarding_qr_confirm_instead">التأكيد على هذا الهاتف بدلًا من ذلك</string>
+    <string name="onboarding_qr_description">افتح Telegram على جهاز سجّلت الدخول عليه، ثم امسح هذا الرمز.</string>
+    <string name="onboarding_qr_open_failed">تعذر فتح Telegram على هذا الجهاز.</string>
+    <string name="onboarding_qr_open_telegram">التأكيد في Telegram</string>
+    <string name="onboarding_qr_same_device_description">Telegram مثبت هنا. أكّد تسجيل الدخول وانتهى الأمر.</string>
+    <string name="onboarding_qr_scan_instead">المسح من جهاز آخر بدلًا من ذلك</string>
+    <string name="onboarding_qr_sign_in">تسجيل الدخول برمز QR</string>
+    <string name="onboarding_qr_step_1">افتح Telegram على جهازك الآخر</string>
+    <string name="onboarding_qr_step_2">انتقل إلى الإعدادات، ثم الأجهزة</string>
+    <string name="onboarding_qr_step_3">اضغط على ربط جهاز سطح مكتب وامسح هذا الرمز</string>
+    <string name="onboarding_qr_title">امسح لتسجيل الدخول</string>
+    <string name="onboarding_qr_use_phone">استخدام رقم الهاتف بدلًا من ذلك</string>
+    <string name="onboarding_qr_waiting">في انتظار المسح</string>
+
+    <!-- Onboarding: permissions -->
+    <string name="onboarding_allow_all_files">السماح بالوصول إلى كل الملفات</string>
+    <string name="onboarding_allow_media">السماح بالوصول إلى الوسائط</string>
+    <string name="onboarding_files_access_covers_documents">يشمل الوصول إلى كل الملفات المستندات والتنزيلات ومجلدات بطاقة SD. بدونه لا يمكن نسخ هذه المجلدات احتياطيًا.</string>
+    <string name="onboarding_storage_access">الوصول إلى التخزين</string>
+    <string name="onboarding_teledrive_needs_media_files">يحتاج TeleDrive إلى وسائطك وملفاتك لنسخها احتياطيًا، وإلى الإشعارات لعرض تقدم النقل.</string>
+
+    <!-- Onboarding: drive setup -->
+    <string name="onboarding_channel_files_in_channel">%1$d ملف في هذه القناة</string>
+    <string name="onboarding_choose_drive">اختر محرك أقراص</string>
+    <string name="onboarding_drive_created_desc">تم إنشاء قناة خاصة على حسابك. كل ما تنسخه احتياطيًا يُحفظ فيها، ولا يمكن لأحد غيرك قراءته.</string>
+    <string name="onboarding_drive_ready">محرك الأقراص جاهز</string>
+    <string name="onboarding_looking_for_drives">جارٍ البحث عن محركات الأقراص</string>
+    <string name="onboarding_no_drive_yet">تعذر إنشاء محرك أقراص</string>
+    <string name="onboarding_pick_drive_desc">لدى حسابك قنوات TeleDrive بالفعل. اختر القناة التي ستفتحها على هذا الجهاز؛ يمكنك التبديل أو إضافة المزيد لاحقًا من الإعدادات.</string>
+    <string name="onboarding_single_drive_desc">تُنسخ الملفات احتياطيًا إلى هذه القناة الخاصة على حسابك. يمكنك إضافة محركات أقراص أخرى لاحقًا من الإعدادات.</string>
+
+    <!-- Onboarding: backup setup -->
+    <string name="onboarding_choose_what_back_change">اختر ما تريد نسخه احتياطيًا. يمكنك تغيير ذلك في أي وقت من الإعدادات.</string>
+    <string name="onboarding_section_behavior">السلوك</string>
+    <string name="onboarding_section_folders">المجلدات</string>
+    <string name="onboarding_toggle_auto_backup">النسخ الاحتياطي التلقائي</string>
+    <string name="onboarding_toggle_camera">الكاميرا (DCIM)</string>
+    <string name="onboarding_toggle_movies">الأفلام</string>
+    <string name="onboarding_toggle_pictures">الصور</string>
+    <string name="onboarding_toggle_wifi_only">Wi-Fi فقط</string>
+
+    <!-- Home -->
+    <string name="home_active_transfers">%1$d عمليات نقل نشطة</string>
+    <string name="home_backing_up">جارٍ النسخ الاحتياطي…</string>
+    <string name="home_backup_waiting_charger">في انتظار الشاحن</string>
+    <string name="home_backup_waiting_wifi">في انتظار Wi-Fi</string>
+    <string name="home_backing_up_new_files">جارٍ نسخ الملفات الجديدة احتياطيًا</string>
+    <string name="home_backup_all_in_telegram">كل الملفات في Telegram</string>
+    <string name="home_backup_at">آخر نسخة احتياطية %1$s</string>
+    <string name="home_backup_auto_off">النسخ الاحتياطي التلقائي متوقف</string>
+    <string name="home_backup_just_now">آخر نسخة احتياطية الآن</string>
+    <string name="home_backup_never">لا توجد نسخة احتياطية بعد</string>
+    <string name="home_backup_nothing_to_back_up">لا شيء لنسخه احتياطيًا</string>
+    <string name="home_backup_paused">النسخ الاحتياطي متوقف مؤقتًا</string>
+    <string name="home_cancel_backup_action">إلغاء النسخ الاحتياطي</string>
+    <string name="home_cancel_backup_title">إلغاء النسخ الاحتياطي؟</string>
+    <string name="home_choose_folders">اختر المجلدات</string>
+    <string name="home_deleted_files_kept_removal">ملفات محذوفة محفوظة قبل إزالتها</string>
+    <string name="home_failed_count">فشل %1$d</string>
+    <string name="home_lock_app">قفل التطبيق</string>
+    <string name="home_not_backed_up_count">%1$d بلا نسخة احتياطية</string>
+    <string name="home_nothing_new_to_back_up">لا شيء جديد لنسخه احتياطيًا</string>
+    <string name="home_open_drives">تبديل محرك الأقراص</string>
+    <string name="home_queued_uploads_discarded_files">سيتم تجاهل عمليات الرفع في قائمة الانتظار. تبقى الملفات المرفوعة بالفعل في Telegram، ويمكنك بدء النسخ الاحتياطي مجددًا لاحقًا.</string>
+    <string name="home_saving_changes">جارٍ حفظ التغييرات في Telegram</string>
+    <string name="home_saving_folder_changes">تغييرات المجلدات في الانتظار</string>
+    <string name="home_scan_now">فحص الآن</string>
+    <string name="home_scanning">جارٍ الفحص…</string>
+    <string name="home_sync_now">مزامنة الآن</string>
+    <string name="home_section_favorites">المفضلة</string>
+    <string name="home_section_recent">الأخيرة</string>
+    <string name="home_section_storage">التخزين</string>
+    <string name="home_session_progress">%1$d من %2$d ملف</string>
+    <string name="home_status_connected">متصل</string>
+    <string name="home_status_connecting">جارٍ الاتصال…</string>
+    <string name="home_status_offline">غير متصل</string>
+    <string name="home_status_rebuilding">جارٍ إعادة بناء الفهرس…</string>
+    <string name="home_status_syncing">جارٍ المزامنة…</string>
+    <string name="home_switched_drive">تم التبديل إلى %1$s</string>
+    <string name="home_transfer_history">سجل النقل</string>
+    <string name="home_transfer_history_subtitle">عمليات الرفع والتنزيل</string>
+    <string name="home_waiting_count">%1$d في الانتظار</string>
+
+    <!-- Search -->
+    <string name="search_section_files">الملفات</string>
+    <string name="search_open_folder">فتح المجلد الحاوي</string>
+    <string name="search_section_folders">المجلدات</string>
+
+    <!-- Files -->
+    <string name="files">الملفات</string>
+    <string name="files_add_files">رفع ملفات</string>
+    <string name="files_add_folder">رفع مجلد</string>
+    <string name="files_archive">أرشفة</string>
+    <string name="files_back_import_appear">تظهر هنا الملفات التي تنسخها احتياطيًا أو تستوردها.</string>
+    <string name="files_copy">نسخ إلى…</string>
+    <string name="files_change_icon">تغيير الأيقونة</string>
+    <string name="files_default_icon">افتراضية</string>
+    <string name="files_copy_here">النسخ هنا</string>
+    <string name="files_copy_to">نسخ إلى</string>
+    <string name="files_delete_local">حذف النسخة المحلية</string>
+    <string name="files_delete_local_copies">حذف النسخ المحلية؟</string>
+    <string name="files_drop_folders_unsupported">لا يمكن رفع المجلدات</string>
+    <string name="files_drop_to_upload">أفلت الملفات لرفعها</string>
+    <string name="files_hide">إخفاء</string>
+    <string name="files_import_copied">تم نسخ %1$d موجودة بالفعل في Telegram</string>
+    <string name="files_import_duplicates">%1$d موجودة بالفعل في محرك الأقراص</string>
+    <string name="files_import_failed">تعذر استيراد الملفات المحددة</string>
+    <string name="files_folder_exists_title">«%1$s» موجود بالفعل</string>
+    <string name="files_folders_exist_title">هذه المجلدات موجودة بالفعل</string>
+    <string name="files_folder_exists_message">الدمج يضيف الملفات الجديدة إلى المجلد الموجود. الاحتفاظ بالاثنين يرفعها في مجلد منفصل باسم «%1$s».</string>
+    <string name="files_folders_exist_message">الدمج يضيف الملفات الجديدة إلى المجلدات الموجودة. الاحتفاظ بالاثنين يرفعها في مجلدات منفصلة مع إضافة رقم إلى كل اسم.</string>
+    <string name="files_folder_merge">دمج</string>
+    <string name="files_folder_keep_both">الاحتفاظ بالاثنين</string>
+    <string name="files_files_exist_title">هذه الملفات موجودة بالفعل</string>
+    <string name="files_file_exists_message">الاستبدال ينقل الملف الموجود إلى سلة المهملات. الاحتفاظ بالاثنين يرفع الملف الجديد مع إضافة رقم إلى اسمه.</string>
+    <string name="files_files_exist_message">الاستبدال ينقل الملفات الموجودة إلى سلة المهملات. الاحتفاظ بالاثنين يرفع الملفات الجديدة مع إضافة رقم إلى كل اسم.</string>
+    <string name="files_file_replace">استبدال</string>
+    <string name="files_file_keep_both">الاحتفاظ بالاثنين</string>
+    <string name="files_file_skip">تخطي</string>
+    <string name="files_import_preparing">جارٍ تجهيز الملفات للرفع…</string>
+    <string name="files_import_restored">تمت استعادة %1$d من سلة المهملات</string>
+    <string name="files_import_uploading">جارٍ رفع %1$d</string>
+    <string name="files_import_uploading_copied">جارٍ رفع %1$d، وتم نسخ %2$d موجودة بالفعل في Telegram</string>
+    <string name="files_import_uploading_duplicates">جارٍ رفع %1$d، و%2$d موجودة بالفعل في محرك الأقراص</string>
+    <string name="files_import_uploading_failed">جارٍ رفع %1$d، وفشل %2$d</string>
+    <string name="files_import_uploading_restored">جارٍ رفع %1$d، وتمت استعادة %2$d</string>
+    <string name="files_move">نقل</string>
+    <string name="files_move_here">النقل هنا</string>
+    <string name="files_move_to">نقل إلى</string>
+    <string name="files_new_folder">مجلد جديد</string>
+    <string name="files_nothing_here_yet">لا شيء هنا بعد</string>
+    <string name="files_only_files_verified_telegram">ستُزال من هذا الجهاز فقط الملفات التي لها نسخة احتياطية مؤكدة في Telegram.</string>
+    <string name="files_rename_file">إعادة تسمية الملف</string>
+    <string name="files_rename_folder">إعادة تسمية المجلد</string>
+    <string name="files_root_name">الملفات</string>
+    <string name="files_search">بحث</string>
+    <string name="files_share_destination_confirm">الحفظ هنا</string>
+    <string name="files_share_destination_title">حفظ الملفات المشتركة في</string>
+    <string name="files_share_needs_local">نزّل هذه الملفات قبل مشاركتها</string>
+    <string name="files_show_in_file_manager">إظهار في مدير الملفات</string>
+    <string name="files_sort">ترتيب</string>
+    <string name="files_sort_ascending">تصاعدي</string>
+    <string name="files_sort_backup_status">حالة النسخ الاحتياطي</string>
+    <string name="files_sort_date_added">تاريخ الإضافة</string>
+    <string name="files_sort_date_modified">تاريخ التعديل</string>
+    <string name="files_sort_date_taken">تاريخ الالتقاط</string>
+    <string name="files_sort_descending">تنازلي</string>
+    <string name="files_sort_name">الاسم</string>
+    <string name="files_sort_size">الحجم</string>
+    <string name="files_sort_type">النوع</string>
+    <string name="files_unhide">إلغاء الإخفاء</string>
+    <string name="files_copied_all">تم نسخ %1$d</string>
+    <string name="files_copied_partial">تم نسخ %1$d من %2$d</string>
+    <string name="files_cut_count">تم قص %1$d. افتح مجلدًا واضغط Ctrl+V لنقلها إليه</string>
+    <string name="files_moving_to_trash">جارٍ نقل %1$d إلى سلة المهملات…</string>
+    <string name="files_queued_for_download">%1$d في قائمة انتظار التنزيل</string>
+    <string name="files_queued_for_upload">%1$d في قائمة انتظار الرفع</string>
+    <string name="files_queued_partial">%1$d في قائمة الانتظار، وفشل %2$d</string>
+    <string name="files_removed_local_copies">تمت إزالة %1$d من النسخ المحلية</string>
+    <string name="files_kept_offline_copies">تم الإبقاء على %1$d ملف متاح بلا إنترنت</string>
+    <string name="files_sync_result">%1$d جديد، و%2$d محدّث</string>
+    <string name="upload_damaged_title">الرفع تالف</string>
+    <string name="upload_damaged_message_one">لم يُرفع «%1$s» بشكل صحيح، لذا أُزيلت النسخة التالفة. تم الإبقاء على الملف الموجود على هذا الجهاز. أعد المحاولة من عمليات النقل.</string>
+    <string name="upload_damaged_message_many">لم تُرفع هذه الملفات بشكل صحيح، لذا أُزيلت النسخ التالفة. تم الإبقاء على الملفات الموجودة على هذا الجهاز. أعد المحاولة من عمليات النقل.</string>
+
+    <!-- File and folder info -->
+    <string name="info_added">تاريخ الإضافة</string>
+    <string name="info_backup">النسخ الاحتياطي</string>
+    <string name="info_backup_done">تم النسخ الاحتياطي إلى Telegram</string>
+    <string name="info_backup_failed">فشل</string>
+    <string name="info_backup_none">بلا نسخة احتياطية</string>
+    <string name="info_backup_queued">في قائمة الانتظار</string>
+    <string name="info_backup_uploading">جارٍ الرفع</string>
+    <string name="info_contents">المحتويات</string>
+    <string name="info_created">تاريخ الإنشاء</string>
+    <string name="info_details">معلومات</string>
+    <string name="info_duration">المدة</string>
+    <string name="info_encrypted">مشفر</string>
+    <string name="info_extension">الامتداد</string>
+    <string name="info_favorite">مفضل</string>
+    <string name="info_local_copy">نسخة محلية</string>
+    <string name="info_modified">تاريخ التعديل</string>
+    <string name="info_no">لا</string>
+    <string name="info_path">المسار</string>
+    <string name="info_folder">المجلد</string>
+    <string name="info_resolution">الدقة</string>
+    <string name="info_sha256">SHA-256</string>
+    <string name="info_size">الحجم</string>
+    <string name="info_type">النوع</string>
+    <string name="info_yes">نعم</string>
+
+    <!-- Notes -->
+    <string name="note_body_hint">نص أو روابط أو كلاهما</string>
+    <string name="note_bold">غامق</string>
+    <string name="note_bullet">قائمة نقطية</string>
+    <string name="note_code">كود</string>
+    <string name="note_edit">تعديل الملاحظة</string>
+    <string name="note_edit_action">تعديل النص</string>
+    <string name="note_heading">عنوان</string>
+    <string name="note_italic">مائل</string>
+    <string name="note_link">رابط</string>
+    <string name="note_link_text">نص</string>
+    <string name="note_link_url">https://</string>
+    <string name="note_new">ملاحظة جديدة</string>
+    <string name="note_not_editable">يمكن تعديل الملفات النصية فقط هنا</string>
+    <string name="note_quote">اقتباس</string>
+    <string name="note_save">حفظ</string>
+    <string name="note_saved">تم حفظ الملاحظة</string>
+    <string name="note_strikethrough">يتوسطه خط</string>
+    <string name="note_title_hint">العنوان (اختياري)</string>
+
+    <!-- Gallery -->
+    <string name="album_not_in_folder">ليس في مجلد</string>
+    <string name="gallery_albums_appear_organise_media">تظهر الألبومات عندما تنظم الوسائط في مجلدات.</string>
+    <string name="gallery_no_albums">لا توجد ألبومات</string>
+    <string name="gallery_no_media">لا توجد وسائط</string>
+    <string name="gallery_photos_videos_appear_here">تظهر الصور والفيديوهات هنا بعد الاستيراد أو النسخ الاحتياطي.</string>
+    <string name="gallery_tab_albums">الألبومات</string>
+    <string name="gallery_tab_all">الكل</string>
+    <string name="gallery_tab_photos">الصور</string>
+    <string name="gallery_tab_videos">الفيديوهات</string>
+    <string name="gallery_title">المعرض</string>
+
+    <!-- Preview -->
+    <string name="preview_add_favorites">إضافة إلى المفضلة</string>
+    <string name="preview_added_favorites">تمت الإضافة إلى المفضلة</string>
+    <string name="preview_archive">أرشيف</string>
+    <string name="preview_archive_failed">تعذر فتح الأرشيف</string>
+    <string name="preview_archive_format_title">أرشيف %1$s</string>
+    <string name="preview_archive_packed_summary">%1$s مضغوط من %2$s</string>
+    <string name="preview_archive_packed_summary_saved">%1$s مضغوط من %2$s، أصغر بنسبة %3$d%</string>
+    <string name="preview_archived">مؤرشف</string>
+    <string name="preview_back_10_seconds">رجوع 10 ثوانٍ</string>
+    <string name="preview_chevron">سهم</string>
+    <string name="preview_confirm_trash_file_message">سيُنقل "%1$s" إلى سلة المهملات. يمكنك استعادته لاحقًا.</string>
+    <string name="preview_download_view">نزّل للعرض</string>
+    <string name="preview_extraction_supported_yet_download">الاستخراج غير مدعوم بعد. نزّل الأرشيف لفتحه.</string>
+    <string name="preview_fetch_failed">تعذر جلب الملف</string>
+    <string name="preview_file_info">معلومات الملف</string>
+    <string name="preview_forward_10_seconds">تقديم 10 ثوانٍ</string>
+    <string name="preview_hidden">مخفي</string>
+    <string name="preview_image_undecodable">لا يمكن عرض صيغة الصورة هذه هنا. نزّلها وافتحها في تطبيق آخر.</string>
+    <string name="preview_local_copy_removed">تمت إزالة النسخة المحلية</string>
+    <string name="preview_move_to_trash">نقل إلى سلة المهملات؟</string>
+    <string name="preview_next">الملف التالي</string>
+    <string name="preview_no_copy_available">لا تتوفر نسخة محلية أو بعيدة</string>
+    <string name="preview_no_preview">لا توجد معاينة</string>
+    <string name="preview_no_preview_for_type">لا توجد معاينة لهذا النوع من الملفات</string>
+    <string name="preview_nothing_to_remove">لا شيء لإزالته</string>
+    <string name="preview_only_zip">يمكن تصفح أرشيفات ZIP فقط.</string>
+    <string name="preview_open_link">فتح الرابط</string>
+    <string name="preview_page_number">الصفحة %1$d</string>
+    <string name="preview_pdf_open_failed">تعذر فتح PDF</string>
+    <string name="preview_playback_speed">سرعة التشغيل</string>
+    <string name="preview_preparing">جارٍ تجهيز %1$s</string>
+    <string name="preview_previous">الملف السابق</string>
+    <string name="preview_progress_bytes">%1$s من %2$s</string>
+    <string name="preview_read_failed">تعذرت قراءة الملف</string>
+    <string name="preview_document_failed">تعذرت قراءة هذا المستند</string>
+    <string name="preview_document_empty">لا يحتوي هذا المستند على شيء لعرضه</string>
+    <string name="preview_document_truncated">يُعرض الجزء الأول فقط من هذا المستند</string>
+    <string name="preview_slide">الشريحة %1$d</string>
+    <string name="preview_remove_favorites">إزالة من المفضلة</string>
+    <string name="preview_removed_favorites">تمت الإزالة من المفضلة</string>
+    <string name="preview_requires_download">حجم هذا الملف %1$s وهو غير منزّل على هذا الجهاز.</string>
+    <string name="preview_share_chooser_title">مشاركة</string>
+    <string name="preview_share_copy">مشاركة نسخة</string>
+    <string name="preview_copy_image">نسخ الصورة</string>
+    <string name="preview_image_copied">تم نسخ الصورة</string>
+    <string name="preview_copy_image_failed">تعذر نسخ الصورة</string>
+    <string name="preview_truncated_download_view">\nالمعاينة مقتطعة. نزّل الملف لعرضه كاملًا.</string>
+    <string name="preview_unarchive">إلغاء الأرشفة</string>
+    <string name="preview_unarchived">تم إلغاء الأرشفة</string>
+    <string name="preview_unhidden">تم إلغاء الإخفاء</string>
+    <string name="preview_play_in_another_app">التشغيل في تطبيق آخر</string>
+    <string name="preview_no_player_app">لا يوجد تطبيق على هذا الجهاز يمكنه تشغيل هذا</string>
+    <string name="preview_stream_failed">تعذر بدء البث</string>
+
+    <!-- Player -->
+    <string name="player_audio_track">المسار الصوتي</string>
+    <string name="player_subtitles">الترجمة</string>
+    <string name="player_subtitles_off">إيقاف</string>
+    <string name="player_track">المسار</string>
+    <string name="player_lock_controls">قفل عناصر التحكم</string>
+    <string name="player_unlock_controls">فتح قفل عناصر التحكم</string>
+    <string name="player_brightness">السطوع</string>
+    <string name="player_toggle_controls">إظهار عناصر التحكم أو إخفاؤها</string>
+    <string name="player_volume">مستوى الصوت</string>
+    <string name="player_track_unsupported">غير مدعوم على هذا الجهاز</string>
+    <string name="player_codec_unsupported">لا يستطيع هذا الجهاز فك ترميز هذا الفيديو. نزّله وشغّله في تطبيق آخر.</string>
+    <string name="player_exit_full_screen">الخروج من ملء الشاشة</string>
+    <string name="player_fewer_controls">عناصر تحكم أقل</string>
+    <string name="player_full_screen">ملء الشاشة</string>
+    <string name="player_hide_subtitles">إخفاء الترجمة</string>
+    <string name="player_more_controls">عناصر تحكم أكثر</string>
+    <string name="player_mute">كتم الصوت</string>
+    <string name="player_picture_in_picture">صورة داخل صورة</string>
+    <string name="player_pause">إيقاف مؤقت</string>
+    <string name="player_play">تشغيل</string>
+    <string name="player_playback_failed">فشل التشغيل</string>
+    <string name="player_repeat_off">التكرار متوقف</string>
+    <string name="player_repeat_one">تكرار واحد</string>
+    <string name="player_replay">إعادة التشغيل</string>
+    <string name="player_scaling">ملاءمة الصورة</string>
+    <string name="player_skip_back">رجوع 10 ثوانٍ</string>
+    <string name="player_skip_forward">تقديم 10 ثوانٍ</string>
+    <string name="player_show_subtitles">إظهار الترجمة</string>
+    <string name="player_unmute">إلغاء كتم الصوت</string>
+
+    <!-- Collections -->
+    <string name="collection_archived_empty">تبقى الملفات المؤرشفة بعيدة عن الطريق لكنها تحتفظ بنسختها الاحتياطية.</string>
+    <string name="collection_archived_subtitle">مخفية من المتصفح الرئيسي</string>
+    <string name="collection_archived_title">المؤرشفة</string>
+    <string name="collection_empty_title">لا شيء في %1$s</string>
+    <string name="collection_favorites_empty">ضع نجمة على ملف لإبقائه هنا.</string>
+    <string name="collection_favorites_subtitle">الملفات التي وضعت عليها نجمة</string>
+    <string name="collection_favorites_title">المفضلة</string>
+    <string name="collection_hidden_empty">تُستبعد الملفات المخفية من التصفح والمعرض.</string>
+    <string name="collection_hidden_subtitle">تظهر هنا فقط</string>
+    <string name="collection_hidden_title">المخفية</string>
+    <string name="collection_offline_title">الملفات بلا إنترنت</string>
+    <string name="collection_offline_subtitle">افتحها بلا إنترنت</string>
+    <string name="collection_offline_empty">اجعل ملفًا أو مجلدًا متاحًا بلا إنترنت لتفتحه في أي وقت.</string>
+    <string name="collection_offline_on_device">%1$s على هذا الجهاز</string>
+    <string name="collection_offline_downloading">جارٍ التنزيل</string>
+    <string name="collection_offline_not_downloaded">لم يُنزَّل بعد</string>
+    <string name="collection_offline_download_missing">تنزيل الملفات الناقصة</string>
+    <string name="collection_remove_from">إزالة من %1$s</string>
+
+    <!-- Trash -->
+    <string name="trash">سلة المهملات</string>
+    <string name="trash_auto_clear_after_days">تُحذف العناصر نهائيًا بعد %1$d يوم.</string>
+    <string name="trash_delete_permanently">حذف نهائيًا؟</string>
+    <string name="trash_delete_selected_message">سيُحذف %1$d عنصر، بما في ذلك كل ما في أي مجلد محدد، نهائيًا من هذا الجهاز ومن Telegram.</string>
+    <string name="trash_empty">سلة المهملات فارغة</string>
+    <string name="trash_empty_trash_action">إفراغ سلة المهملات</string>
+    <string name="trash_empty_trash_title">إفراغ سلة المهملات؟</string>
+    <string name="trash_items_permanently_deleted_device">ستُحذف كل العناصر نهائيًا من هذا الجهاز ومن Telegram. لا يمكن التراجع عن ذلك.</string>
+    <string name="trash_kept_until_removed">تبقى العناصر المحذوفة هنا حتى تزيلها.</string>
+    <string name="trash_restores_with_folder">تُستعاد مع المجلد</string>
+    <string name="trash_trashed_at">نُقل إلى سلة المهملات %1$s</string>
+    <string name="trash_delete_partial">تعذر حذف %1$d من %2$d</string>
+    <string name="trash_deleted_permanently">تم حذف %1$d نهائيًا</string>
+    <string name="trash_emptying">جارٍ إفراغ سلة المهملات…</string>
+    <string name="trash_restored">تمت استعادة %1$d</string>
+    <string name="trash_restored_partial">تمت استعادة %1$d، وفشل %2$d</string>
+    <plurals name="trash_deleting_items"><item quantity="zero">جارٍ حذف %1$d عنصر…</item><item quantity="one">جارٍ حذف عنصر واحد…</item><item quantity="two">جارٍ حذف عنصرين…</item><item quantity="few">جارٍ حذف %1$d عناصر…</item><item quantity="many">جارٍ حذف %1$d عنصرًا…</item><item quantity="other">جارٍ حذف %1$d عنصر…</item></plurals>
+    <plurals name="trash_restoring_items"><item quantity="zero">جارٍ استعادة %1$d عنصر…</item><item quantity="one">جارٍ استعادة عنصر واحد…</item><item quantity="two">جارٍ استعادة عنصرين…</item><item quantity="few">جارٍ استعادة %1$d عناصر…</item><item quantity="many">جارٍ استعادة %1$d عنصرًا…</item><item quantity="other">جارٍ استعادة %1$d عنصر…</item></plurals>
+
+    <!-- Transfers -->
+    <string name="transfer_stage_joining">جارٍ دمج الأجزاء</string>
+    <string name="transfer_stage_sealing">جارٍ تشفير الجزء</string>
+    <string name="transfer_stage_verifying">جارٍ فحص الملف</string>
+    <string name="transfer_eta_seconds">%1$d ث</string>
+    <string name="transfer_eta_minutes">%1$d د %2$d ث</string>
+    <string name="transfer_eta_hours">%1$d س %2$d د</string>
+    <string name="transfer_type_backup">نسخ احتياطي</string>
+    <string name="transfer_type_download">تنزيل</string>
+    <string name="transfer_type_restore">استعادة</string>
+    <string name="transfer_type_upload">رفع</string>
+    <string name="transfers">عمليات النقل</string>
+    <string name="transfers_cancel">إلغاء الكل</string>
+    <string name="transfers_cancel_transfers">إلغاء كل عمليات النقل؟</string>
+    <string name="transfers_clear_finished">مسح المكتملة</string>
+    <string name="transfers_clear_finished_transfers">مسح عمليات النقل المكتملة؟</string>
+    <string name="transfers_completed_canceled_entries_removed">تُزال الإدخالات المكتملة والملغاة من هذه القائمة. لن تتأثر ملفاتك.</string>
+    <string name="transfers_failed">فشلت</string>
+    <string name="transfers_failed_downloads">عمليات التنزيل الفاشلة</string>
+    <string name="transfers_failed_transfers">عمليات النقل الفاشلة</string>
+    <string name="transfers_failed_uploads">عمليات الرفع الفاشلة</string>
+    <string name="transfers_no_transfers">لا توجد عمليات نقل</string>
+    <string name="transfers_pause">إيقاف الكل مؤقتًا</string>
+    <string name="transfers_queued_running_paused_failed">تُلغى عمليات النقل المنتظرة والجارية والمتوقفة والفاشلة. تبقى الملفات المرفوعة بالفعل في Telegram.</string>
+    <string name="transfers_resume">استئناف الكل</string>
+    <string name="transfers_section_active">النشطة</string>
+    <string name="transfers_section_finished">المكتملة</string>
+    <string name="transfers_section_paused">المتوقفة مؤقتًا</string>
+    <string name="transfers_uploads_downloads_appear_here">تظهر عمليات الرفع والتنزيل هنا.</string>
+
+    <!-- Drives and channels -->
+    <string name="channels_channel_container">channel-container</string>
+    <string name="channels_create_one_teledrive_store">أنشئ واحدًا وسيحفظ TeleDrive ملفاتك في تلك القناة الخاصة.</string>
+    <string name="channels_creates_private_channel_account">يُنشئ قناة خاصة على حسابك. يساعدك الاسم على التمييز بين محركات الأقراص.</string>
+    <string name="channels_creating_drive">جارٍ إنشاء محرك الأقراص</string>
+    <string name="channels_delete_confirm_hint">اكتب %1$s للتأكيد</string>
+    <string name="channels_delete_message">ستُحذف القناة وكل ملفاتها البالغ عددها %1$d (%2$s) من Telegram نهائيًا. لا يمكن التراجع عن ذلك.</string>
+    <string name="channels_delete_telegram">حذف من Telegram</string>
+    <string name="channels_delete_title">حذف %1$s؟</string>
+    <string name="channels_deleting">جارٍ حذف القناة</string>
+    <string name="channels_drive_actions">إجراءات محرك الأقراص</string>
+    <string name="channels_drive_name">اسم محرك الأقراص</string>
+    <string name="channels_look_drives">البحث عن محركات الأقراص</string>
+    <string name="channels_looking_for_drives">جارٍ البحث عن محركات الأقراص</string>
+    <string name="channels_new_drive">محرك أقراص جديد</string>
+    <string name="channels_no_drives_yet">لا توجد محركات أقراص بعد</string>
+    <string name="channels_open_drive">فتح محرك الأقراص</string>
+    <string name="channels_opening_drive">جارٍ فتح محرك الأقراص</string>
+    <string name="channels_removed_missing">تمت إزالة %1$d من محركات الأقراص التي لم تعد قناتها موجودة</string>
+    <string name="channels_rename_drive">إعادة تسمية محرك الأقراص</string>
+    <string name="channels_renames_channel_telegram_well">يعيد تسمية القناة في Telegram أيضًا.</string>
+    <string name="channels_renaming">جارٍ إعادة التسمية</string>
+    <string name="channels_change_picture">تغيير الصورة</string>
+    <string name="channels_pause_backup">إيقاف النسخ الاحتياطي مؤقتًا</string>
+    <string name="channels_resume_backup">استئناف النسخ الاحتياطي</string>
+    <string name="channels_backup_paused">النسخ الاحتياطي متوقف مؤقتًا</string>
+    <string name="channels_choose_from_device">اختيار من الجهاز</string>
+    <string name="channels_remove_picture">إزالة الصورة</string>
+    <string name="channels_updating_picture">جارٍ تحديث الصورة…</string>
+
+    <!-- Settings home -->
+    <string name="settings">الإعدادات</string>
+    <string name="settings_section_about_subtitle">الإصدار والروابط والتحديثات</string>
+    <string name="settings_section_about_title">حول</string>
+    <string name="settings_section_account_subtitle">جلسة Telegram، المزامنة، تسجيل الخروج</string>
+    <string name="settings_section_account_title">الحساب</string>
+    <string name="settings_section_advanced_subtitle">النقل، إعادة المحاولة، البروكسي، السجلات</string>
+    <string name="settings_section_advanced_title">متقدم</string>
+    <string name="settings_section_appearance_subtitle">السمة، الشبكة، التخطيط</string>
+    <string name="settings_section_appearance_title">المظهر</string>
+    <string name="settings_section_backup_subtitle">المجلدات، الجدولة، الشبكة</string>
+    <string name="settings_section_backup_title">النسخ الاحتياطي</string>
+    <string name="settings_section_notifications_subtitle">تنبيهات التقدم والفشل</string>
+    <string name="settings_section_notifications_title">الإشعارات</string>
+    <string name="settings_section_permissions_subtitle">الوصول إلى الوسائط، الإشعارات</string>
+    <string name="settings_section_permissions_title">الأذونات</string>
+    <string name="settings_section_playback_subtitle">البث، الصوت في الخلفية</string>
+    <string name="settings_section_playback_title">التشغيل</string>
+    <string name="settings_section_security_subtitle">قفل التطبيق، التشفير</string>
+    <string name="settings_section_security_title">الأمان</string>
+    <string name="settings_section_storage_subtitle">ذاكرة التخزين المؤقت، الإفراغ التلقائي لسلة المهملات</string>
+    <string name="settings_section_storage_title">التخزين</string>
+
+    <!-- Settings: account -->
+    <string name="settings_files_stay_telegram_channel">تبقى ملفاتك في قناة Telegram. يتخلص هذا الجهاز من الفهرس والصور المصغرة وذاكرة التخزين المؤقت، ثم يعيد بناءها عند تسجيل الدخول مجددًا.</string>
+    <string name="settings_log">تسجيل الخروج</string>
+    <string name="settings_log_telegram">تسجيل الخروج من Telegram؟</string>
+    <string name="settings_reading_channel">جارٍ قراءة قناة التخزين</string>
+    <string name="settings_rebuild_index_telegram">إعادة بناء الفهرس من Telegram</string>
+    <string name="settings_removes_session_stored_api">يزيل الجلسة وبيانات اعتماد API المحفوظة</string>
+    <string name="settings_restores_file_list">يستعيد قائمة الملفات من قناة التخزين</string>
+    <string name="settings_shown_channels_private_owned">القنوات المعروضة خاصة ومملوكة لك وتحمل اسم TeleDrive.</string>
+    <string name="settings_state_connected">متصل</string>
+    <string name="settings_state_connecting">جارٍ الاتصال</string>
+    <string name="settings_state_syncing">جارٍ المزامنة</string>
+    <string name="settings_state_waiting_network">في انتظار الشبكة</string>
+    <string name="settings_switch_drives_create_another">بدّل محركات الأقراص أو أنشئ واحدًا آخر أو أزل أحدها</string>
+    <string name="settings_telegram_account">حساب Telegram</string>
+
+    <!-- Settings: backup -->
+    <string name="settings_add">إضافة</string>
+    <string name="settings_add_another_folder">إضافة مجلد آخر</string>
+    <string name="settings_automatic_backup">النسخ الاحتياطي التلقائي</string>
+    <string name="settings_back_new_media_instantly">نسخ الوسائط الجديدة احتياطيًا فورًا</string>
+    <string name="settings_back_new_files_instantly">نسخ الملفات الجديدة احتياطيًا فورًا</string>
+    <string name="settings_backup_folders_title">مجلدات النسخ الاحتياطي</string>
+    <string name="settings_group_style">النمط</string>
+    <string name="settings_group_layout">التخطيط</string>
+    <string name="settings_group_content">المحتوى</string>
+    <string name="settings_group_files">الملفات</string>
+    <string name="settings_group_space">المساحة</string>
+    <string name="settings_group_privacy">الخصوصية</string>
+    <string name="settings_group_encryption">التشفير</string>
+    <string name="settings_group_schedule">الجدولة</string>
+    <string name="settings_group_rules">القواعد</string>
+    <string name="settings_group_network">الشبكة</string>
+    <string name="settings_group_transfers">عمليات النقل</string>
+    <string name="settings_group_debugging">تصحيح الأخطاء</string>
+    <string name="settings_backup_interval">الفاصل الزمني للنسخ الاحتياطي</string>
+    <string name="settings_folder_unreadable">لا يمكن قراءة هذا المجلد مباشرةً</string>
+    <string name="settings_no_folders_selected">لم يتم تحديد أي مجلد، لذا لن يفعل النسخ الاحتياطي للمجلدات شيئًا. لا يتأثر الرفع اليدوي من الملفات.</string>
+    <string name="settings_only_charging">أثناء الشحن فقط</string>
+    <string name="settings_remove_backup_folder">إزالة مجلد النسخ الاحتياطي؟</string>
+    <string name="settings_skip_files_larger_than">تخطي الملفات الأكبر من</string>
+    <string name="settings_uploads_photos_videos_soon">يرفع الصور والفيديوهات فور ظهورها</string>
+    <string name="settings_uploads_new_files_soon">يرفع الملفات الجديدة والمعدلة فور ظهورها</string>
+    <string name="settings_wi_fi_only">النسخ الاحتياطي عبر Wi-Fi فقط</string>
+    <string name="settings_wi_fi_only_summary">ينتظر النسخ الاحتياطي التلقائي شبكة غير محدودة</string>
+    <string name="settings_start_with_computer">التشغيل مع بدء الكمبيوتر</string>
+    <string name="settings_start_with_computer_summary">يُفتح في شريط النظام ليستمر النسخ الاحتياطي</string>
+
+    <!-- Settings: storage -->
+    <string name="settings_auto_clear_trash">الإفراغ التلقائي لسلة المهملات</string>
+    <string name="settings_cache_current_size">حاليًا %1$s</string>
+    <string name="settings_cache_limit">حد ذاكرة التخزين المؤقت</string>
+    <string name="settings_cached_previews_thumbnails_temporary">ستُزال المعاينات والصور المصغرة المخزنة مؤقتًا والملفات المؤقتة. لن تتأثر ملفاتك ونسخك الاحتياطية.</string>
+    <string name="settings_clear_cache_action">مسح ذاكرة التخزين المؤقت</string>
+    <string name="settings_clear_cache_title">مسح ذاكرة التخزين المؤقت؟</string>
+    <string name="settings_download_location">موقع التنزيل</string>
+    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_reset">إعادة تعيين موقع التنزيل</string>
+    <string name="settings_free_up_subtitle">%1$s من الملفات المنسوخة احتياطيًا مخزنة محليًا</string>
+    <string name="settings_free_up_none">لا توجد ملفات منسوخة احتياطيًا تشغل مساحة محلية</string>
+    <string name="settings_clear_thumbnails_action">مسح الصور المصغرة</string>
+    <string name="settings_clear_thumbnails_title">مسح الصور المصغرة؟</string>
+    <string name="settings_free_up_space_started">جارٍ تحرير المساحة في الخلفية</string>
+    <string name="settings_free_up_space_title">تحرير %1$s؟</string>
+    <string name="settings_keep_folder_structure">الحفاظ على بنية المجلدات</string>
+    <string name="settings_keep_folder_structure_summary">يعيد إنشاء مجلدات TeleDrive عند التنزيل. عند إيقافه، تُحفظ الملفات مباشرةً في مجلد TeleDrive.</string>
+    <string name="settings_delete_after_upload">حذف النسخة المحلية بعد النسخ الاحتياطي</string>
+    <string name="settings_delete_after_upload_summary">يزيل الملف من هذا الجهاز بعد حفظه في القناة وتطابق التجزئة. لا تُزال الملفات المتاحة بلا إنترنت أبدًا.</string>
+    <string name="settings_gallery_previews_regenerated_browse">ستُعاد إنشاء معاينات المعرض أثناء التصفح. لن تتأثر ملفاتك.</string>
+    <string name="settings_local_copies_files_already">ستُحذف من هذا الجهاز النسخ المحلية للملفات المنسوخة احتياطيًا إلى Telegram. تبقى في قناة Telegram ويمكن تنزيلها مجددًا.</string>
+
+    <!-- Settings: security -->
+    <string name="settings_app_lock">قفل التطبيق</string>
+    <string name="settings_auto_lock">القفل التلقائي بعد</string>
+    <string name="settings_back_encryption_key">نسخ مفتاح التشفير احتياطيًا</string>
+    <string name="settings_block_screenshots">منع لقطات الشاشة</string>
+    <string name="settings_block_screenshots_app_lock">مفعّل دائمًا أثناء تفعيل قفل التطبيق</string>
+    <string name="settings_change_passphrase">تغيير عبارة المرور للاسترداد</string>
+    <string name="settings_confirm_removing_lock">أكّد هويتك قبل إزالة القفل</string>
+    <string name="settings_encrypt_thumbnails">تشفير الصور المصغرة</string>
+    <string name="settings_encrypt_uploads">تشفير الملفات المرفوعة</string>
+    <string name="settings_encryption_stays_off">يبقى التشفير متوقفًا حتى تعيين عبارة مرور</string>
+    <string name="settings_enter_passphrase_used_backing">أدخل عبارة المرور التي استخدمتها عند نسخ المفتاح احتياطيًا.</string>
+    <string name="settings_files_sealed_leaving_device">تُشفَّر الملفات قبل مغادرة هذا الجهاز. يتطلب عبارة مرور للاسترداد.</string>
+    <string name="settings_hides_app_screenshots_screen">يخفي التطبيق من لقطات الشاشة وتسجيل الشاشة ومعاينة التطبيقات الأخيرة</string>
+    <string name="settings_hint_optional">تلميح (اختياري)</string>
+    <string name="settings_key_backup_stored">النسخة الاحتياطية للمفتاح محفوظة في قناة Telegram</string>
+    <string name="settings_no_key_backup_found">لم يتم العثور على نسخة احتياطية للمفتاح في قناة التخزين.</string>
+    <string name="settings_no_recovery_passphrase">لا توجد عبارة مرور للاسترداد</string>
+    <string name="settings_passphrase">عبارة المرور</string>
+    <string name="settings_passphrase_min_length">%1$d أحرف على الأقل</string>
+    <string name="settings_passphrases_do_not_match">عبارتا المرور غير متطابقتين</string>
+    <string name="settings_protects_cached_previews_device">يحمي المعاينات المخزنة مؤقتًا بمفتاح خاص بالجهاز. لا حاجة لعبارة مرور. المعرض أبطأ.</string>
+    <string name="settings_looking_for_key_backup">جارٍ البحث عن النسخة الاحتياطية لمفتاح محرك الأقراص هذا…</string>
+    <string name="settings_key_backup_check_failed">تعذر التحقق من وجود نسخة احتياطية للمفتاح. اضغط لإعادة المحاولة.</string>
+    <string name="settings_key_on_device">مفتاح محرك الأقراص هذا موجود بالفعل على هذا الجهاز</string>
+    <string name="settings_repeat_passphrase">أعد إدخال عبارة المرور</string>
+    <string name="settings_require_fingerprint_screen_lock">طلب البصمة أو قفل الشاشة</string>
+    <string name="settings_required_before_encrypt">مطلوبة قبل أن يمكن تشفير الملفات المرفوعة</string>
+    <string name="settings_required_encryption_key_wrapped">مطلوبة للتشفير. يُغلَّف مفتاحك بعبارة المرور هذه ويُحفظ في قناة Telegram، لتتمكن من استرداد الملفات على جهاز جديد. لا يرى Telegram عبارة المرور أبدًا.</string>
+    <string name="settings_restore_encryption_key">استعادة مفتاح التشفير</string>
+    <string name="settings_save_backup">حفظ النسخة الاحتياطية</string>
+    <string name="settings_set">تعيين</string>
+    <string name="settings_set_passphrase">تعيين عبارة مرور للاسترداد</string>
+    <string name="settings_stored_unencrypted_never_put">يُحفظ دون تشفير. لا تضع عبارة المرور هنا أبدًا.</string>
+    <string name="settings_turn_off_app_lock">إيقاف قفل التطبيق</string>
+    <string name="settings_unlock_files_encrypted_earlier">فتح الملفات المشفرة بعبارة مرور سابقة، على هذا الجهاز أو جهاز آخر</string>
+    <string name="settings_uploads_stay_unencrypted_set">تبقى الملفات المرفوعة دون تشفير حتى تعيّن عبارة مرور. لا يزال بالإمكان تغطية الملفات المشفرة مسبقًا على هذا الجهاز.</string>
+    <string name="settings_nothing_to_remove">لا شيء لإزالته</string>
+
+    <!-- Settings: appearance -->
+    <string name="settings_archived_shortcut">اختصار المؤرشفة</string>
+    <string name="settings_compact_layout">تخطيط مضغوط</string>
+    <string name="settings_tighter_list_rows_without">صفوف قائمة أضيق دون سطر الحجم والتاريخ</string>
+    <string name="settings_liquid_glass">الزجاج السائل</string>
+    <string name="settings_liquid_glass_summary">تأثير زجاجي على شريط التنقل وأشرطة الأدوات.</string>
+    <string name="settings_liquid_glass_battery_saver">إيقاف في وضع توفير البطارية</string>
+    <string name="settings_liquid_glass_battery_saver_summary">يستخدم أشرطة مصمتة أثناء تفعيل توفير البطارية.</string>
+    <string name="settings_gallery_grid_columns">أعمدة شبكة المعرض</string>
+    <string name="settings_gallery_grid_view">عرض شبكي في المعرض</string>
+    <string name="settings_grid_columns">أعمدة شبكة الملفات</string>
+    <string name="settings_grid_view">عرض شبكي في الملفات</string>
+    <string name="settings_hidden_shortcut">اختصار المخفية</string>
+    <string name="settings_recent_files">الملفات الأخيرة</string>
+    <string name="settings_recent_files_subtitle">يعرض الملفات المضافة مؤخرًا على الشاشة الرئيسية</string>
+    <string name="settings_shows_archived_collection_home">يعرض مجموعة المؤرشفة على الشاشة الرئيسية</string>
+    <string name="settings_shows_hidden_collection_home">يعرض مجموعة المخفية على الشاشة الرئيسية</string>
+    <string name="settings_theme">السمة</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_app_icon">أيقونة التطبيق</string>
+    <string name="settings_theme_color">لون السمة</string>
+    <string name="settings_color_style">نمط الألوان</string>
+    <string name="settings_color_style_system">يتبع ألوان النظام</string>
+    <string name="settings_pure_black">أسود خالص</string>
+    <string name="settings_pure_black_summary">استخدام خلفية سوداء في الوضع الداكن.</string>
+    <string name="settings_app_icon_note_android">تزيل بعض المشغلات اختصار الشاشة الرئيسية عند تغيير الأيقونة.</string>
+    <string name="settings_app_icon_note_desktop">يغيّر أيقونة النافذة وشريط المهام أثناء تشغيل TeleDrive.</string>
+    <string name="theme_dark">داكن</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_system">حسب النظام</string>
+
+    <!-- Settings: playback -->
+    <string name="settings_background_playback">التشغيل في الخلفية</string>
+    <string name="settings_resume_playback">استئناف التشغيل</string>
+    <string name="settings_resume_playback_summary">متابعة الفيديو والصوت من حيث توقفت</string>
+    <string name="settings_play_videos_load_instead">تشغيل الفيديوهات أثناء تحميلها بدلًا من تنزيلها أولًا</string>
+    <string name="settings_stream_downloading">البث قبل التنزيل</string>
+
+    <!-- Settings: notifications -->
+    <string name="settings_backup_results">نتائج النسخ الاحتياطي</string>
+    <string name="settings_failures">حالات الفشل</string>
+
+    <!-- Settings: advanced -->
+    <string name="settings_debug_logging">سجل تصحيح الأخطاء</string>
+    <string name="settings_share_debug_log">مشاركة السجل</string>
+    <string name="settings_share_debug_log_subtitle">أرسل سجل تصحيح الأخطاء لإرفاقه ببلاغ عن خطأ</string>
+    <string name="settings_debug_log_empty">لم يُسجَّل شيء بعد. أعد إنتاج المشكلة، ثم شارك السجل.</string>
+    <string name="settings_link_previews">معاينات الروابط</string>
+    <string name="settings_link_previews_subtitle">يجلب Telegram العنوان والصورة للروابط المحفوظة</string>
+    <string name="settings_parallel_transfers">عمليات النقل المتوازية</string>
+    <string name="settings_proxy">البروكسي</string>
+    <string name="settings_proxy_subtitle">الوصول إلى Telegram حيث يكون محظورًا</string>
+    <string name="settings_retry_attempts">محاولات الإعادة</string>
+    <string name="settings_transfers_wi_fi_only">النقل عبر Wi-Fi فقط</string>
+    <string name="settings_transfers_wi_fi_only_summary">ينطبق على عمليات الرفع والتنزيل التي تبدؤها بنفسك</string>
+
+    <!-- Exclusions -->
+    <string name="exclusions_change_file">تغيير الملف</string>
+    <string name="exclusions_change_folder">تغيير المجلد</string>
+    <string name="exclusions_choose_file">اختيار ملف</string>
+    <string name="exclusions_choose_folder">اختيار مجلد</string>
+    <string name="exclusions_dot_names">الأسماء التي تبدأ بنقطة</string>
+    <string name="exclusions_size_in_bytes">الحجم بالبايت</string>
+    <string name="exclusions_type_extension">الامتداد</string>
+    <string name="exclusions_type_file">ملف</string>
+    <string name="exclusions_type_folder">مجلد</string>
+    <string name="exclusions_type_hidden">الملفات المخفية</string>
+    <string name="exclusions_type_max_size">الحجم الأقصى</string>
+    <string name="exclusions_type_mime">النوع</string>
+    <string name="exclusions_type_pattern">نمط</string>
+    <string name="settings_add_exclusion">إضافة استثناء</string>
+    <string name="settings_choose_folder_device">اختر أي مجلد على هذا الجهاز</string>
+    <string name="settings_drive_own_key">لمحرك الأقراص هذا مفتاحه الخاص</string>
+    <string name="settings_excluded_files_folders_skipped">يتخطى النسخ الاحتياطي التلقائي الملفات والمجلدات المستثناة.</string>
+    <string name="settings_exclusion_remove_message">سيُضمَّن "%1$s" في النسخ الاحتياطي مجددًا.</string>
+    <string name="settings_exclusions">الاستثناءات</string>
+    <string name="settings_files_folders_skipped_backup">الملفات والمجلدات التي يتخطاها النسخ الاحتياطي</string>
+    <string name="settings_item_lives_app_cloud">هذا العنصر موجود في تطبيق أو خدمة سحابية بلا مسار على الجهاز. أضف قاعدة نمط بدلًا من ذلك.</string>
+    <string name="settings_no_exclusions">لا توجد استثناءات</string>
+    <string name="settings_remove">إزالة</string>
+    <string name="settings_remove_exclusion">إزالة الاستثناء؟</string>
+    <string name="settings_skips_every_file_folder">يتخطى كل ملف ومجلد يبدأ اسمه بنقطة، مثل .thumbnails أو ملفات .trashed.</string>
+
+    <!-- Proxy -->
+    <string name="proxy_add">إضافة بروكسي</string>
+    <string name="proxy_add_one_first">احفظ بروكسي قبل تفعيل هذا الخيار</string>
+    <string name="proxy_delete_action">حذف</string>
+    <string name="proxy_delete_message">ستُزال %1$s من القائمة.</string>
+    <string name="proxy_delete_title">حذف هذا البروكسي؟</string>
+    <string name="proxy_edit">تعديل</string>
+    <string name="proxy_endpoint">%1$s · %2$s:%3$d</string>
+    <string name="proxy_host">الخادم</string>
+    <string name="proxy_import">استيراد</string>
+    <string name="proxy_link">رابط البروكسي</string>
+    <string name="proxy_link_imported">تم حفظ %1$s</string>
+    <string name="proxy_link_not_recognised">هذا الرابط ليس رابط بروكسي</string>
+    <string name="proxy_name_optional">الاسم (اختياري)</string>
+    <string name="proxy_none_saved">لا توجد بروكسيات محفوظة</string>
+    <string name="proxy_none_saved_summary">أضف واحدًا، أو الصق رابطًا شاركه أحدهم معك</string>
+    <string name="proxy_password_optional">كلمة المرور (اختياري)</string>
+    <string name="proxy_paste_link">لصق رابط</string>
+    <string name="proxy_paste_link_summary">يُشارك البروكسي عادةً كرابط tg:// أو t.me. الصق واحدًا هنا وستُملأ التفاصيل تلقائيًا.</string>
+    <string name="proxy_port">المنفذ</string>
+    <string name="proxy_reachable">استجاب Telegram</string>
+    <string name="proxy_route_needs_one">احفظ خادمًا أدناه لتفعيل هذا الخيار</string>
+    <string name="proxy_route_off_summary">يتم الوصول إلى Telegram مباشرةً</string>
+    <string name="proxy_route_on_summary">يتم الوصول إلى Telegram عبر الخادم المحدد</string>
+    <string name="proxy_route_through">التوجيه عبر بروكسي</string>
+    <string name="proxy_saved">الخوادم المحفوظة</string>
+    <string name="proxy_secret">السر</string>
+    <string name="proxy_test">اختبار</string>
+    <string name="proxy_server_reachable">الخادم متاح، سجّل الدخول لإجراء اختبار كامل</string>
+    <string name="proxy_testing">جارٍ الاختبار</string>
+    <string name="proxy_title">البروكسي</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_mtproto">MTProto</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="proxy_unreachable">لا استجابة عبر هذا الخادم</string>
+    <string name="proxy_username_optional">اسم المستخدم (اختياري)</string>
+
+    <!-- Backup folders -->
+    <string name="backup">النسخ الاحتياطي</string>
+    <string name="backup_folder_camera">الكاميرا (DCIM)</string>
+    <string name="backup_folder_documents">المستندات</string>
+    <string name="backup_folder_downloads">التنزيلات</string>
+    <string name="backup_folder_movies">الأفلام</string>
+    <string name="backup_folder_pictures">الصور</string>
+    <string name="backup_folder_remove_message">لن يُنسخ %1$s احتياطيًا بعد الآن. تبقى الملفات المرفوعة بالفعل في Telegram.</string>
+    <string name="backup_folder_subtitle">%1$s · %2$s</string>
+    <string name="backup_folder_when_changed">عند تغيّر ملف</string>
+    <string name="backup_folder_keep_versions">الاحتفاظ بكل إصدار</string>
+    <string name="backup_folder_keep_versions_summary">تُرفع الملفات المعدلة كنسخ جديدة</string>
+    <string name="backup_folder_replace">استبدال النسخة القديمة</string>
+    <string name="backup_folder_replace_summary">يُنقل الإصدار السابق إلى سلة المهملات</string>
+    <string name="settings_remove_backup_folder_action">إزالة المجلد</string>
+    <string name="backup_interval_with_sweep">%1$s · فحص استدراكي</string>
+    <string name="backup_paused">النسخ الاحتياطي متوقف مؤقتًا</string>
+
+    <!-- Permissions -->
+    <string name="permission_all_files_rationale">مطلوب لنسخ المستندات والتنزيلات ومجلدات بطاقة SD احتياطيًا</string>
+    <string name="permission_all_files_title">الوصول إلى كل الملفات</string>
+    <string name="permission_battery_rationale">يبقي الرفع والمزامنة مستمرين بعد إغلاق TeleDrive</string>
+    <string name="permission_battery_title">استخدام البطارية دون قيود</string>
+    <string name="permission_missing_message">لا يمكن لـ TeleDrive قراءة %1$s دون إذن.</string>
+    <string name="permission_not_allowed">غير مسموح · %1$s</string>
+    <string name="permission_notifications_rationale">يعرض تقدم النقل والنسخ الاحتياطي</string>
+    <string name="permission_notifications_title">الإشعارات</string>
+    <string name="permission_photos_rationale">مطلوب لنسخ الصور احتياطيًا</string>
+    <string name="permission_photos_title">الصور</string>
+    <string name="permission_separator"> و</string>
+    <string name="permission_videos_rationale">مطلوب لنسخ الفيديوهات احتياطيًا</string>
+    <string name="permission_videos_title">الفيديوهات</string>
+    <string name="permissions_allowed">مسموح</string>
+    <string name="permissions_not_allowed">غير مسموح</string>
+    <string name="permissions_not_allowed_optional">غير مسموح، اختياري</string>
+
+    <!-- Folder Picker -->
+    <string name="picker_folder_create_failed">فشل إنشاء المجلد</string>
+    <string name="picker_folder_unreadable">تعذرت قراءة محتويات المجلد</string>
+    <string name="picker_folder_unreadable_hint">امنح الوصول إلى كل الملفات من الإعدادات أو استخدم منتقي SAF الخاص بالنظام أدناه.</string>
+    <string name="picker_internal_storage">التخزين الداخلي</string>
+    <string name="picker_select_this_folder">تحديد هذا المجلد</string>
+    <string name="picker_title_select_folder">تحديد مجلد</string>
+    <string name="picker_use_saf">استخدام منتقي SAF الخاص بالنظام</string>
+
+    <!-- About -->
+    <string name="about_auto_check">التحقق تلقائيًا</string>
+    <string name="about_auto_check_summary">يبحث عن إصدار جديد مرة يوميًا</string>
+    <string name="about_check_updates">التحقق من التحديثات</string>
+    <string name="about_check_updates_summary">يقارن هذا الإصدار بأحدث إصدار</string>
+    <string name="about_checking">جارٍ التحقق…</string>
+    <string name="about_donate">اشترِ لي قهوة</string>
+    <string name="about_donate_summary">ادعم العمل وراء التطبيق</string>
+    <string name="about_no_update">لديك أحدث إصدار</string>
+    <string name="about_section_project">المشروع</string>
+    <string name="about_section_updates">التحديثات</string>
+    <string name="about_source_code">الكود المصدري</string>
+    <string name="about_source_code_summary">تصفح المشروع على GitHub</string>
+    <string name="about_tagline">محرك أقراصك السحابي الخاص، محفوظ في قناة Telegram خاصة.</string>
+    <string name="about_telegram">قناة Telegram</string>
+    <string name="about_telegram_summary">إعلانات الإصدارات والنقاش</string>
+    <string name="about_update_download">تنزيل</string>
+    <string name="about_update_from">المثبت %1$s، والمتاح %2$s</string>
+    <string name="about_update_later">لاحقًا</string>
+    <string name="about_update_ready">الإصدار %1$s جاهز للتنزيل</string>
+    <string name="about_update_title">التحديث إلى %1$s</string>
+    <string name="about_version">الإصدار %1$s</string>
+
+    <!-- Snackbar messages -->
+    <string name="message_backing_up_new_folder">جارٍ نسخ المجلد الجديد احتياطيًا</string>
+    <string name="message_cache_cleared">تم مسح ذاكرة التخزين المؤقت</string>
+    <string name="message_created_drive">تم إنشاء %1$s</string>
+    <string name="message_download_queued">التنزيل في قائمة الانتظار</string>
+    <string name="message_key_backup_saved">تم حفظ النسخة الاحتياطية للمفتاح في Telegram</string>
+    <string name="message_key_restored">تمت استعادة مفتاح التشفير، جارٍ إعادة الفهرسة</string>
+    <string name="message_moved_count">تم نقل %1$d</string>
+    <string name="message_moved_to_trash">تم النقل إلى سلة المهملات</string>
+    <string name="message_folder_deleted">تم حذف هذا المجلد</string>
+    <string name="message_folder_merged">تم دمج هذا المجلد مع مجلد آخر بالاسم نفسه</string>
+    <string name="message_file_deleted">تم حذف هذا الملف</string>
+    <string name="message_moved_to_trash_count">تم نقل %1$d إلى سلة المهملات</string>
+    <string name="message_nothing_to_download">لا شيء لتنزيله</string>
+    <string name="message_rebuild_done">اكتملت إعادة البناء: أُضيف %1$d، وحُدّث %2$d، وأُزيل %3$d</string>
+    <string name="message_renamed">تمت إعادة التسمية</string>
+    <string name="message_thumbnails_cleared">تم مسح الصور المصغرة</string>
+    <string name="message_trash_emptied">تم إفراغ سلة المهملات</string>
+    <string name="message_upload_queued">الرفع في قائمة الانتظار</string>
+    <string name="message_wrong_passphrase">عبارة مرور خاطئة</string>
+
+    <!-- Error messages -->
+    <string name="error_authentication_failed">فشلت المصادقة</string>
+    <string name="error_backup_running">هناك نسخ احتياطي قيد التشغيل بالفعل</string>
+    <string name="error_channel_limit">بلغ حساب Telegram الحد الأقصى للقنوات والمجموعات. غادر بعضها أو احذفه في Telegram، ثم حاول مجددًا.</string>
+    <string name="error_encryption_failed">فشل التشفير</string>
+    <string name="error_file_too_large">حجم الملف %1$s. الحد الأقصى %2$s</string>
+    <string name="error_folder_exists">يوجد مجلد بهذا الاسم بالفعل</string>
+    <string name="error_folder_into_itself">لا يمكن نقل مجلد إلى داخل نفسه</string>
+    <string name="error_incorrect_code">رمز غير صحيح</string>
+    <string name="error_incorrect_password">كلمة مرور غير صحيحة</string>
+    <string name="error_insufficient_storage">لا توجد مساحة كافية. المطلوب %1$s، والمتاح %2$s</string>
+    <string name="error_invalid_api">API ID أو API hash غير صالح</string>
+    <string name="error_invalid_phone">رقم هاتف غير صالح</string>
+    <string name="error_key_unreadable">لا يستطيع هذا الجهاز قراءة مفتاح التشفير. استعد النسخة الاحتياطية للمفتاح بعبارة المرور الخاصة بها أولًا.</string>
+    <string name="error_last_drive">هذا هو محرك الأقراص الوحيد لديك. أنشئ محركًا آخر قبل حذفه.</string>
+    <string name="error_no_internet">لا يوجد اتصال بالإنترنت</string>
+    <string name="error_no_local_copy">لا توجد نسخة محلية من الملف</string>
+    <string name="error_no_remote_copy">لا توجد نسخة بعيدة من الملف</string>
+    <string name="error_not_found">غير موجود</string>
+    <string name="error_not_supported">غير مدعوم</string>
+    <string name="error_backup_folders_unreadable">تعذرت قراءة مجلدات النسخ الاحتياطي المحددة. امنح الوصول إلى كل الملفات من الإعدادات.</string>
+    <string name="error_permission_denied">تم رفض الإذن</string>
+    <string name="error_rate_limited">تجاوزت حد الطلبات في Telegram. حاول مجددًا بعد %1$d ث</string>
+    <string name="error_sign_in_required">سجّل الدخول إلى Telegram للمتابعة</string>
+    <string name="error_telegram">خطأ في Telegram: %1$s</string>
+    <string name="error_timed_out">انتهت مهلة العملية</string>
+    <string name="error_transfer_incomplete">لم يكتمل النقل</string>
+    <string name="error_unknown">حدث خطأ ما</string>
+    <string name="error_image_unreadable">تعذرت قراءة هذه الصورة</string>
+
+    <!-- Settings choice labels -->
+    <string-array name="backup_interval_labels">
+        <item>كل ساعة</item>
+        <item>كل ساعتين</item>
+        <item>كل 4 ساعات</item>
+        <item>كل 6 ساعات</item>
+        <item>كل 12 ساعة</item>
+        <item>يوميًا</item>
+        <item>كل يومين</item>
+    </string-array>
+    <string-array name="backup_size_limit_labels">
+        <item>بلا حد</item>
+        <item>100 ميغابايت</item>
+        <item>500 ميغابايت</item>
+        <item>1 غيغابايت</item>
+        <item>2 غيغابايت</item>
+        <item>4 غيغابايت</item>
+    </string-array>
+    <string-array name="lock_timeout_labels">
+        <item>فورًا</item>
+        <item>بعد دقيقة</item>
+        <item>بعد 5 دقائق</item>
+        <item>بعد 10 دقائق</item>
+        <item>بعد 15 دقيقة</item>
+        <item>بعد 30 دقيقة</item>
+    </string-array>
+    <string-array name="trash_clear_labels">
+        <item>أبدًا</item>
+        <item>بعد يوم</item>
+        <item>بعد أسبوع</item>
+        <item>بعد شهر</item>
+        <item>بعد 3 أشهر</item>
+        <item>بعد سنة</item>
+    </string-array>
+    <string-array name="theme_labels">
+        <item>فاتح</item>
+        <item>داكن</item>
+        <item>حسب النظام</item>
+    </string-array>
+    <string-array name="language_labels">
+        <item>افتراضي النظام</item>
+        <item>English</item>
+        <item>Русский</item>
+        <item>Português (Brasil)</item>
+        <item>简体中文</item>
+        <item>Español</item>
+        <item>Bahasa Indonesia</item>
+        <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Українська</item>
+        <item>Polski</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Tiếng Việt</item>
+        <item>हिन्दी</item>
+        <item>العربية</item>
+        <item>فارسی</item>
+    </string-array>
+    <string-array name="launcher_icon_labels">
+        <item>كلاسيكي</item>
+        <item>فاتح</item>
+        <item>منتصف الليل</item>
+        <item>زجاج مصنفر</item>
+        <item>صلصال</item>
+        <item>نيون</item>
+        <item>مخطط</item>
+        <item>ورق</item>
+        <item>بكسل</item>
+        <item>غروب</item>
+        <item>شفق</item>
+        <item>ذهبي</item>
+        <item>Monet</item>
+    </string-array>
+    <string-array name="theme_color_labels">
+        <item>النظام</item>
+        <item>أزرق</item>
+        <item>أزرق مخضر</item>
+        <item>أخضر</item>
+        <item>أصفر</item>
+        <item>برتقالي</item>
+        <item>أحمر</item>
+        <item>وردي</item>
+        <item>بنفسجي</item>
+        <item>نيلي</item>
+        <item>بني</item>
+    </string-array>
+    <string-array name="theme_style_labels">
+        <item>نغمي</item>
+        <item>نابض</item>
+        <item>معبّر</item>
+        <item>محايد</item>
+        <item>أحادي اللون</item>
+        <item>دقيق</item>
+        <item>المحتوى</item>
+        <item>قوس قزح</item>
+        <item>سلطة فواكه</item>
+    </string-array>
+</resources>

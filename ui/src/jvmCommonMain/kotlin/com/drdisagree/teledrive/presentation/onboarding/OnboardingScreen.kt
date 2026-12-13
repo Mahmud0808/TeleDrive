@@ -27,7 +27,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
@@ -78,6 +80,7 @@ fun OnboardingScreen(
                 val availableHeight = maxHeight
                 Box {
                     val pageScroll = rememberScrollState()
+                    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
                     Column(
                         modifier = Modifier
                             .verticalScroll(pageScroll)
@@ -95,10 +98,10 @@ fun OnboardingScreen(
                                     easing = EmphasizedEasing
                                 )
                                 slideInHorizontally(spec) { width ->
-                                    if (forward) width else -width
+                                    if (forward != rtl) width else -width
                                 }.togetherWith(
                                     slideOutHorizontally(spec) { width ->
-                                        if (forward) -width else width
+                                        if (forward != rtl) -width else width
                                     }
                                 ).using(SizeTransform(clip = true) { _, _ -> snap() })
                             },
