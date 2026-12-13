@@ -836,7 +836,7 @@
     <string name="settings_proxy_subtitle">जहां Telegram ब्लॉक है वहां भी उस तक पहुंचें</string>
     <string name="settings_retry_attempts">दोबारा कोशिशों की संख्या</string>
     <string name="settings_transfers_wi_fi_only">सिर्फ़ Wi-Fi पर ट्रांसफ़र करें</string>
-    <string name="settings_transfers_wi_fi_only_summary">आपके खुद शुरू किए गए अपलोड और डाउनलोड पर लागू होता है</string>
+    <string name="settings_transfers_wi_fi_only_summary">सभी अपलोड, डाउनलोड और बैकअप पर लागू होता है</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">फ़ाइल बदलें</string>

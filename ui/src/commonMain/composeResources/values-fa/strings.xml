@@ -836,7 +836,7 @@
     <string name="settings_proxy_subtitle">دسترسی به Telegram در جایی که مسدود است</string>
     <string name="settings_retry_attempts">تعداد تلاش دوباره</string>
     <string name="settings_transfers_wi_fi_only">انتقال فقط با Wi-Fi</string>
-    <string name="settings_transfers_wi_fi_only_summary">برای بارگذاری‌ها و بارگیری‌هایی که خودتان شروع می‌کنید اعمال می‌شود</string>
+    <string name="settings_transfers_wi_fi_only_summary">برای همه بارگذاری‌ها، بارگیری‌ها و پشتیبان‌گیری‌ها اعمال می‌شود</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">تغییر فایل</string>

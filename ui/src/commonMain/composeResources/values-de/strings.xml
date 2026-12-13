@@ -836,7 +836,7 @@
     <string name="settings_proxy_subtitle">Telegram erreichen, wo es blockiert ist</string>
     <string name="settings_retry_attempts">Wiederholungsversuche</string>
     <string name="settings_transfers_wi_fi_only">Nur über WLAN übertragen</string>
-    <string name="settings_transfers_wi_fi_only_summary">Gilt für Uploads und Downloads, die Sie selbst starten</string>
+    <string name="settings_transfers_wi_fi_only_summary">Gilt für alle Uploads, Downloads und Sicherungen</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">Datei ändern</string>

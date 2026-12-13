@@ -818,7 +818,7 @@
     <string name="settings_proxy_subtitle">Kết nối Telegram ở nơi bị chặn</string>
     <string name="settings_retry_attempts">Số lần thử lại</string>
     <string name="settings_transfers_wi_fi_only">Chỉ truyền tải qua Wi-Fi</string>
-    <string name="settings_transfers_wi_fi_only_summary">Áp dụng cho các lượt tải lên và tải xuống do bạn tự bắt đầu</string>
+    <string name="settings_transfers_wi_fi_only_summary">Áp dụng cho mọi lượt tải lên, tải xuống và sao lưu</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">Đổi tệp</string>

@@ -836,7 +836,7 @@
     <string name="settings_proxy_subtitle">Llega a Telegram donde está bloqueado</string>
     <string name="settings_retry_attempts">Intentos de reintento</string>
     <string name="settings_transfers_wi_fi_only">Transferir solo con Wi-Fi</string>
-    <string name="settings_transfers_wi_fi_only_summary">Se aplica a las subidas y descargas que inicias tú</string>
+    <string name="settings_transfers_wi_fi_only_summary">Se aplica a todas las subidas, descargas y copias de seguridad</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">Cambiar archivo</string>

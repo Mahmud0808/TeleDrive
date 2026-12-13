@@ -818,7 +818,7 @@
     <string name="settings_proxy_subtitle">Telegram がブロックされている環境で接続します</string>
     <string name="settings_retry_attempts">再試行回数</string>
     <string name="settings_transfers_wi_fi_only">Wi-Fi 接続時のみ転送</string>
-    <string name="settings_transfers_wi_fi_only_summary">手動で開始したアップロードとダウンロードに適用されます</string>
+    <string name="settings_transfers_wi_fi_only_summary">すべてのアップロード、ダウンロード、バックアップに適用されます</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">ファイルを変更</string>

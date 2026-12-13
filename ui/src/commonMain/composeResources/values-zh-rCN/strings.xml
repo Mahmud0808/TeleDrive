@@ -818,7 +818,7 @@
     <string name="settings_proxy_subtitle">在 Telegram 被封锁的网络中使用</string>
     <string name="settings_retry_attempts">重试次数</string>
     <string name="settings_transfers_wi_fi_only">仅在 Wi-Fi 下传输</string>
-    <string name="settings_transfers_wi_fi_only_summary">适用于你手动发起的上传和下载</string>
+    <string name="settings_transfers_wi_fi_only_summary">适用于所有上传、下载和备份</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">更换文件</string>

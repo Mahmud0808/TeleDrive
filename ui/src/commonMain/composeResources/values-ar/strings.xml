@@ -908,7 +908,7 @@
     <string name="settings_proxy_subtitle">الوصول إلى Telegram حيث يكون محظورًا</string>
     <string name="settings_retry_attempts">محاولات الإعادة</string>
     <string name="settings_transfers_wi_fi_only">النقل عبر Wi-Fi فقط</string>
-    <string name="settings_transfers_wi_fi_only_summary">ينطبق على عمليات الرفع والتنزيل التي تبدؤها بنفسك</string>
+    <string name="settings_transfers_wi_fi_only_summary">ينطبق على كل عمليات الرفع والتنزيل والنسخ الاحتياطي</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">تغيير الملف</string>

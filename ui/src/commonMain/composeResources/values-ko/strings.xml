@@ -818,7 +818,7 @@
     <string name="settings_proxy_subtitle">Telegram이 차단된 곳에서 연결</string>
     <string name="settings_retry_attempts">재시도 횟수</string>
     <string name="settings_transfers_wi_fi_only">Wi-Fi에서만 전송</string>
-    <string name="settings_transfers_wi_fi_only_summary">직접 시작한 업로드와 다운로드에 적용됩니다</string>
+    <string name="settings_transfers_wi_fi_only_summary">모든 업로드, 다운로드, 백업에 적용됩니다</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">파일 변경</string>

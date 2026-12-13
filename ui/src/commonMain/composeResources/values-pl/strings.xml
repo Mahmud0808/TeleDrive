@@ -872,7 +872,7 @@
     <string name="settings_proxy_subtitle">Połącz z Telegramem tam, gdzie jest zablokowany</string>
     <string name="settings_retry_attempts">Liczba ponownych prób</string>
     <string name="settings_transfers_wi_fi_only">Transfery tylko przez Wi-Fi</string>
-    <string name="settings_transfers_wi_fi_only_summary">Dotyczy przesyłania i pobierania uruchamianego ręcznie</string>
+    <string name="settings_transfers_wi_fi_only_summary">Dotyczy całego przesyłania, pobierania i kopii zapasowych</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">Zmień plik</string>

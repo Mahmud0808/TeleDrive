@@ -872,7 +872,7 @@
     <string name="settings_proxy_subtitle">Обход блокировок Telegram</string>
     <string name="settings_retry_attempts">Количество повторов</string>
     <string name="settings_transfers_wi_fi_only">Передача только по Wi-Fi</string>
-    <string name="settings_transfers_wi_fi_only_summary">Применяется к вручную запущенным загрузкам и скачиваниям</string>
+    <string name="settings_transfers_wi_fi_only_summary">Применяется ко всем загрузкам, скачиваниям и резервным копиям</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">Изменить файл</string>

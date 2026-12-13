@@ -840,7 +840,7 @@
     <string name="settings_proxy_subtitle">Akses Telegram jika diblokir di jaringan Anda</string>
     <string name="settings_retry_attempts">Jumlah percobaan ulang (retry)</string>
     <string name="settings_transfers_wi_fi_only">Transfer hanya pakai Wi-Fi</string>
-    <string name="settings_transfers_wi_fi_only_summary">Hanya berlaku pada unduhan dan unggahan yang Anda mulai secara manual</string>
+    <string name="settings_transfers_wi_fi_only_summary">Berlaku untuk semua unggahan, unduhan, dan cadangan</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">Ubah file</string>

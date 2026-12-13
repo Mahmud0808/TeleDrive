@@ -872,7 +872,7 @@
     <string name="settings_proxy_subtitle">Доступ до Telegram там, де його заблоковано</string>
     <string name="settings_retry_attempts">Кількість повторів</string>
     <string name="settings_transfers_wi_fi_only">Передавати лише через Wi-Fi</string>
-    <string name="settings_transfers_wi_fi_only_summary">Стосується вивантажень і завантажень, які ви запускаєте самі</string>
+    <string name="settings_transfers_wi_fi_only_summary">Стосується всіх вивантажень, завантажень і резервних копій</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">Змінити файл</string>

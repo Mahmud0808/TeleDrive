@@ -836,7 +836,7 @@
     <string name="settings_proxy_subtitle">Engellendiği yerlerde Telegram'a ulaşın</string>
     <string name="settings_retry_attempts">Yeniden deneme sayısı</string>
     <string name="settings_transfers_wi_fi_only">Yalnızca Wi-Fi ile aktar</string>
-    <string name="settings_transfers_wi_fi_only_summary">Kendi başlattığınız yükleme ve indirmeler için geçerlidir</string>
+    <string name="settings_transfers_wi_fi_only_summary">Tüm yükleme, indirme ve yedeklemeler için geçerlidir</string>
 
     <!-- Exclusions -->
     <string name="exclusions_change_file">Dosyayı değiştir</string>
