@@ -51,6 +51,8 @@ data class UserPreferences(
     val sortDirection: SortDirection = SortDirection.ASCENDING,
     val gallerySortField: FileSortField = FileSortField.DATE_TAKEN,
     val gallerySortDirection: SortDirection = SortDirection.DESCENDING,
+    val collectionSortField: FileSortField = FileSortField.DATE_ADDED,
+    val collectionSortDirection: SortDirection = SortDirection.DESCENDING,
 
     val backgroundPlayback: Boolean = false,
     val resumePlayback: Boolean = true,

@@ -67,6 +67,8 @@ object PreferenceKeys {
     val SORT_DIRECTION = stringPreferencesKey("sort_direction")
     val GALLERY_SORT_FIELD = stringPreferencesKey("gallery_sort_field")
     val GALLERY_SORT_DIRECTION = stringPreferencesKey("gallery_sort_direction")
+    val COLLECTION_SORT_FIELD = stringPreferencesKey("collection_sort_field")
+    val COLLECTION_SORT_DIRECTION = stringPreferencesKey("collection_sort_direction")
 
     val BACKGROUND_PLAYBACK = booleanPreferencesKey("background_playback")
     val RESUME_PLAYBACK = booleanPreferencesKey("resume_playback")

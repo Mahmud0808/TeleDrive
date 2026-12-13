@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Delete
@@ -47,6 +48,7 @@ import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderRow
 import com.drdisagree.teledrive.presentation.components.IconTooltip
+import com.drdisagree.teledrive.presentation.components.SortMenu
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -71,6 +73,7 @@ import com.drdisagree.teledrive.resources.common_move_trash
 import com.drdisagree.teledrive.resources.common_restore_trash_emptied
 import com.drdisagree.teledrive.resources.common_select_all
 import com.drdisagree.teledrive.resources.common_selection_count
+import com.drdisagree.teledrive.resources.files_sort
 import com.drdisagree.teledrive.resources.files_unhide
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -92,6 +95,8 @@ fun CollectionScreen(
     val allSelected by viewModel.allSelected.collectAsStateWithLifecycle()
     val downloads by viewModel.downloads.collectAsStateWithLifecycle()
     val missingCount by viewModel.missingCount.collectAsStateWithLifecycle()
+    val sort by viewModel.sort.collectAsStateWithLifecycle()
+    val previewSequence by viewModel.previewSequence.collectAsStateWithLifecycle()
     val offline = viewModel.type == CollectionType.AVAILABLE_OFFLINE
     var confirmTrash by remember { mutableStateOf(false) }
 
@@ -155,6 +160,31 @@ fun CollectionScreen(
                     }
                 },
                 actions = {
+                    if (!selectionMode) {
+                        GlassToolbarItem {
+                            var showSortMenu by remember { mutableStateOf(false) }
+                            Box {
+                                IconTooltip(label = stringResource(Res.string.files_sort)) {
+                                    IconButton(onClick = { showSortMenu = true }) {
+                                        Icon(
+                                            Icons.AutoMirrored.Filled.Sort,
+                                            contentDescription = stringResource(Res.string.files_sort)
+                                        )
+                                    }
+                                }
+                                SortMenu(
+                                    expanded = showSortMenu,
+                                    current = sort.first,
+                                    direction = sort.second,
+                                    onDismiss = { showSortMenu = false },
+                                    onSelect = { field, direction ->
+                                        showSortMenu = false
+                                        viewModel.setSort(field, direction)
+                                    }
+                                )
+                            }
+                        }
+                    }
                     if (selectionMode || missingCount > 0) {
                         GlassToolbarItem {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -338,7 +368,7 @@ fun CollectionScreen(
                         selectionMode = selectionMode,
                         onClick = {
                             if (selectionMode) viewModel.toggleSelection(file.id)
-                            else onOpenFile(file.id, viewModel.previewSequence)
+                            else onOpenFile(file.id, previewSequence)
                         },
                         onLongClick = { viewModel.toggleSelection(file.id) },
                         showFavorite = viewModel.type != CollectionType.FAVORITES,
