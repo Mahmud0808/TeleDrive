@@ -3,6 +3,8 @@ package com.drdisagree.teledrive.desktop.media
 import com.drdisagree.teledrive.core.media.MediaByteSource
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import kotlin.random.Random
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
@@ -14,7 +16,7 @@ class MediaStreamServerTest {
 
     private val server = MediaStreamServer()
     private val bytes = Random(7).nextBytes(700_000)
-    private var closed = false
+    private val closed = CountDownLatch(1)
 
     private fun source() = object : MediaByteSource {
         override suspend fun size(): Long = bytes.size.toLong()
@@ -25,7 +27,7 @@ class MediaStreamServerTest {
         }
 
         override fun close() {
-            closed = true
+            closed.countDown()
         }
     }
 
@@ -87,7 +89,7 @@ class MediaStreamServerTest {
         val url = server.serve("clip.mp4", "video/mp4") { source() }
         server.stop()
 
-        assertTrue(closed)
+        assertTrue(closed.await(5, TimeUnit.SECONDS))
         assertTrue(runCatching { open(url).responseCode }.isFailure)
     }
 
