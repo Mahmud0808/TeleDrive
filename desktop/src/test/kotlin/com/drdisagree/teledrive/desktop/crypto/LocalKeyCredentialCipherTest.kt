@@ -2,7 +2,10 @@ package com.drdisagree.teledrive.desktop.crypto
 
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.attribute.PosixFilePermission
 import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -71,6 +74,19 @@ class LocalKeyCredentialCipherTest {
         val sealed = cipher.encrypt(plaintext)
 
         assertArrayEquals(plaintext, LocalKeyCredentialCipher(paths).decrypt(sealed))
+    }
+
+    @Test
+    fun `master key file is owner-only where POSIX permissions apply`() {
+        LocalKeyCredentialCipher(paths).encrypt("secret".toByteArray())
+
+        val permissions = runCatching {
+            Files.getPosixFilePermissions(masterKeyFile.toPath())
+        }.getOrNull() ?: return
+        assertEquals(
+            setOf(PosixFilePermission.OWNER_READ, PosixFilePermission.OWNER_WRITE),
+            permissions
+        )
     }
 
     private fun canDecrypt(

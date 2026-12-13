@@ -21,7 +21,9 @@ class PassphraseKdf {
 
     companion object {
         private const val ALGORITHM = "PBKDF2WithHmacSHA256"
-        const val ITERATIONS = 310_000
+        // OWASP guidance for PBKDF2-HMAC-SHA256. The count is stored in the key
+        // backup format, so backups sealed at the old count still restore.
+        const val ITERATIONS = 600_000
         private const val SALT_LENGTH = 16
         private const val KEY_BITS = 256
     }

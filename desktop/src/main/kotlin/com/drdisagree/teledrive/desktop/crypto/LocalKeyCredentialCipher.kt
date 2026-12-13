@@ -3,6 +3,8 @@ package com.drdisagree.teledrive.desktop.crypto
 import com.drdisagree.teledrive.core.crypto.CredentialCipher
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.attribute.PosixFilePermission
 import java.nio.ByteBuffer
 import java.security.SecureRandom
 import javax.crypto.Cipher
@@ -29,11 +31,35 @@ class LocalKeyCredentialCipher(
     @Synchronized
     private fun masterKey(): ByteArray {
         val stored = if (keyFile.exists()) keyFile.readBytes() else null
-        if (stored != null && stored.size == KEY_SIZE) return stored
+        if (stored != null && stored.size == KEY_SIZE) {
+            restrictPermissions()
+            return stored
+        }
         val fresh = ByteArray(KEY_SIZE).also(random::nextBytes)
         keyFile.parentFile?.mkdirs()
         keyFile.writeBytes(fresh)
+        restrictPermissions()
         return fresh
+    }
+
+    /** Owner-only on POSIX systems; a no-op where POSIX permissions do not apply. */
+    private fun restrictPermissions() {
+        runCatching {
+            keyFile.parentFile?.let { dir ->
+                Files.setPosixFilePermissions(
+                    dir.toPath(),
+                    setOf(
+                        PosixFilePermission.OWNER_READ,
+                        PosixFilePermission.OWNER_WRITE,
+                        PosixFilePermission.OWNER_EXECUTE
+                    )
+                )
+            }
+            Files.setPosixFilePermissions(
+                keyFile.toPath(),
+                setOf(PosixFilePermission.OWNER_READ, PosixFilePermission.OWNER_WRITE)
+            )
+        }
     }
 
     override fun encrypt(plaintext: ByteArray): ByteArray {
