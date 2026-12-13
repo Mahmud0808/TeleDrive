@@ -12,12 +12,14 @@ import com.drdisagree.teledrive.core.telegram.TelegramLimits
 import com.drdisagree.teledrive.core.transfer.CountingBackupSessionTracker
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
 import com.drdisagree.teledrive.data.local.entity.BackupRecordEntity
+import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.domain.model.BackupSessionStatus
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.BackupTrigger
 import com.drdisagree.teledrive.domain.model.DriveChannel
 import com.drdisagree.teledrive.domain.model.Exclusion
 import com.drdisagree.teledrive.domain.model.ExclusionType
+import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.ExclusionRepository
 import com.drdisagree.teledrive.domain.repository.FileRepository
@@ -217,6 +219,67 @@ class BackupScanTest {
         assertEquals(path.lastModified(), refreshed.modifiedAt)
         assertNotNull(refreshed.contentHash)
     }
+
+    @Test
+    fun `an upload with the same name and content in the matching folder is linked`() = runBlocking {
+        val first = File(media, "first.jpg").apply { writeText("first") }
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+        val firstFile = database.fileDao().byLocalPath(first.absolutePath, TEST_CHAT)!!
+        markBackedUp(firstFile.id, first)
+        val folderId = firstFile.folderId
+        val path = File(media, "photo.jpg").apply { writeText("pixels") }
+        database.fileDao().upsert(remoteCopy(path, name = "photo.jpg", folderId = folderId))
+
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+
+        assertEquals(path.absolutePath, database.fileDao().byId("remote")!!.localPath)
+    }
+
+    @Test
+    fun `an upload with the same content under another name is not linked`() = runBlocking {
+        val first = File(media, "first.jpg").apply { writeText("first") }
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+        val firstFile = database.fileDao().byLocalPath(first.absolutePath, TEST_CHAT)!!
+        markBackedUp(firstFile.id, first)
+        val folderId = firstFile.folderId
+        val path = File(media, "photo.jpg").apply { writeText("pixels") }
+        database.fileDao().upsert(remoteCopy(path, name = "photo (1).jpg", folderId = folderId))
+
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+
+        assertNull(database.fileDao().byId("remote")!!.localPath)
+        assertNotNull(database.fileDao().byLocalPath(path.absolutePath, TEST_CHAT))
+    }
+
+    @Test
+    fun `an upload with the same name and content in another folder is not linked`() = runBlocking {
+        val path = File(media, "photo.jpg").apply { writeText("pixels") }
+        database.fileDao().upsert(remoteCopy(path, name = "photo.jpg", folderId = null))
+
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+
+        assertNull(database.fileDao().byId("remote")!!.localPath)
+        assertNotNull(database.fileDao().byLocalPath(path.absolutePath, TEST_CHAT))
+    }
+
+    private fun remoteCopy(source: File, name: String, folderId: String?) = FileEntity(
+        id = "remote",
+        folderId = folderId,
+        name = name,
+        sizeBytes = source.length(),
+        mimeType = "image/jpeg",
+        category = FileCategory.IMAGE,
+        localPath = null,
+        contentHash = Hashing.sha256(source),
+        chatId = TEST_CHAT,
+        messageId = 7,
+        remoteFileId = "r7",
+        remoteUniqueId = "u7",
+        backupState = BackupState.BACKED_UP,
+        createdAt = 1,
+        modifiedAt = 1,
+        addedAt = 1
+    )
 
     private suspend fun markBackedUp(fileId: String, source: File) {
         database.backupDao().activeSession()?.let {

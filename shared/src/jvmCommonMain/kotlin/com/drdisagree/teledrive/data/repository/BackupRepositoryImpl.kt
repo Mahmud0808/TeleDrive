@@ -253,7 +253,14 @@ class BackupRepositoryImpl(
      * second upload.
      */
     private suspend fun adoptUploadedCopy(candidate: File, chatId: Long?): Boolean {
+        val relative = candidate.parentFile?.absolutePath?.let(::relativeToStorageRoot).orEmpty()
+        val folderId = if (relative.isEmpty()) {
+            null
+        } else {
+            folderPathResolver.resolveExisting(relative, chatId) ?: return false
+        }
         val matches = fileDao.unlinkedRemoteMatches(candidate.name, candidate.length(), chatId)
+            .filter { it.folderId == folderId }
         if (matches.isEmpty()) return false
 
         val localHash = Hashing.sha256(candidate)
