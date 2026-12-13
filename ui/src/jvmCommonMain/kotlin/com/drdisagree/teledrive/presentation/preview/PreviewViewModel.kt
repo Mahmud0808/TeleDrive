@@ -169,13 +169,23 @@ class PreviewViewModel(
     }
 
     fun onPageShown(fileId: String) {
-        val window = window ?: return
-        if (extending) return
         val files = _uiState.value.files
         val index = files.indexOfFirst { it.id == fileId }
         if (index < 0) return
-        val forward = index >= files.size - PAGE_MARGIN && window.hasAfter
-        val backward = index < PAGE_MARGIN && window.hasBefore
+        val nearby = files.subList(
+            (index - CONTENT_KEPT).coerceAtLeast(0),
+            (index + CONTENT_KEPT + 1).coerceAtMost(files.size)
+        ).mapTo(HashSet()) { it.id }
+        contentCache.keys.retainAll(nearby)
+        val window = window ?: return
+        if (extending) return
+        if (window.keepAround(fileId, PAGE_WINDOW * 2)) {
+            _uiState.update { state -> state.copy(files = state.files.filter { window.covers(it.id) }) }
+        }
+        val kept = _uiState.value.files
+        val position = kept.indexOfFirst { it.id == fileId }
+        val forward = position >= kept.size - PAGE_MARGIN && window.hasAfter
+        val backward = position < PAGE_MARGIN && window.hasBefore
         if (!forward && !backward) return
         extending = true
         viewModelScope.launch {
@@ -248,7 +258,7 @@ class PreviewViewModel(
                 }
                 .stateIn(
                     viewModelScope,
-                    SharingStarted.Lazily,
+                    SharingStarted.WhileSubscribed(5_000),
                     PreviewContent.Loading
                 )
         }
@@ -438,5 +448,6 @@ class PreviewViewModel(
     companion object {
         private const val PAGE_WINDOW = 100
         private const val PAGE_MARGIN = 20
+        private const val CONTENT_KEPT = 5
     }
 }

@@ -22,6 +22,18 @@ class PageWindowTest {
     }
 
     @Test
+    fun `pages far from the open one are let go and can load again`() {
+        val window = PageWindow(ids, position = 5, step = 2)
+        window.after()
+        assertTrue(window.keepAround("f8", radius = 2))
+        assertFalse(window.covers("f5"))
+        assertTrue(window.covers("f6"))
+        assertTrue(window.covers("f9"))
+        assertFalse(window.keepAround("f8", radius = 2))
+        assertEquals(listOf("f4", "f5"), window.before())
+    }
+
+    @Test
     fun `a target near the start opens without a gap`() {
         val window = PageWindow(ids, position = 0, step = 3)
         assertEquals(listOf("f0", "f1", "f2", "f3"), window.initial)
