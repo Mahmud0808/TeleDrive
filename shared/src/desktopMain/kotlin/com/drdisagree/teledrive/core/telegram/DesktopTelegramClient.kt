@@ -22,9 +22,6 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.BufferOverflow
@@ -99,7 +96,6 @@ class DesktopTelegramClient(
     )
     private val ownWrites = OwnWrites()
     private val activeClaims = ConcurrentHashMap<Int, Int>()
-    private val downloadTurns = TransferTurns()
     private val claimCounts = ConcurrentHashMap<Int, Long>()
 
     override suspend fun start(credentials: TelegramCredentials) {
@@ -1078,25 +1074,10 @@ class DesktopTelegramClient(
                     }
                 }
 
-                val receiver = client
-                val turns = launch {
-                    downloadTurns.participate { boost ->
-                        if (activeClaims[fileId] == 1 && !isClosedForSend) {
-                            val priority = if (boost) TURN_PRIORITY else DOWNLOAD_PRIORITY
-                            receiver?.send(TdApi.DownloadFile(fileId, priority, 0, 0, false)) { }
-                        }
-                    }
-                }
-                try {
-                    awaitClose { job.cancel() }
-                } finally {
-                    withContext(NonCancellable) {
-                        turns.cancelAndJoin()
-                        resumer.cancelAndJoin()
-                        if (activeClaims[fileId] == 1) {
-                            receiver?.send(TdApi.CancelDownloadFile(fileId, false)) { }
-                        }
-                    }
+                awaitClose {
+                    resumer.cancel()
+                    job.cancel()
+                    client?.send(TdApi.CancelDownloadFile(fileId, true)) { }
                 }
             } finally {
                 releaseFile(fileId)
@@ -1428,7 +1409,6 @@ class DesktopTelegramClient(
         private const val COPY_TIMEOUT_MS = 30_000L
         private const val CLIENT_WAIT_STEP_MS = 10L
         private const val DOWNLOAD_PRIORITY = 16
-        private const val TURN_PRIORITY = 32
         const val DOWNLOAD_RESUME_INTERVAL_MS = 15_000L
         private const val THUMBNAIL_PRIORITY = 24
         private const val THUMBNAIL_EDGE = 320
