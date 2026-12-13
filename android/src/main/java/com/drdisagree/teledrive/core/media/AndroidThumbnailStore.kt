@@ -31,7 +31,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -54,6 +56,7 @@ class AndroidThumbnailStore(
 ) : ThumbnailStore {
 
     private val generationSemaphore = Semaphore(3)
+    private val sealLocks = Array(SEAL_LOCK_STRIPES) { Mutex() }
 
     init {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
@@ -63,44 +66,44 @@ class AndroidThumbnailStore(
 
     private suspend fun migratePlaintextThumbnails() {
         if (!settingsRepository.preferences.first().encryptThumbnails) return
-        thumbnailDao.plaintext().forEach { cached ->
-            val file = File(cached.path)
-            if (!file.exists()) {
-                thumbnailDao.delete(cached.fileId)
-            } else {
-                sealInPlace(cached, file.readBytes())
-            }
+        thumbnailDao.plaintext().forEach { sealInPlace(it.fileId) }
+    }
+
+    private suspend fun sealInPlace(fileId: String) = sealLock(fileId).withLock {
+        val current = thumbnailDao.byFileId(fileId)?.takeUnless { it.encrypted } ?: return@withLock
+        val file = File(current.path)
+        if (!file.exists()) {
+            thumbnailDao.delete(fileId)
+            return@withLock
+        }
+        val sealed = streamCrypto.encryptBytes(thumbnailKey(), file.readBytes())
+        runCatching { file.writeBytes(sealed) }.onSuccess {
+            thumbnailDao.upsert(current.copy(encrypted = true, sizeBytes = sealed.size.toLong()))
         }
     }
 
-    private suspend fun sealInPlace(cached: ThumbnailEntity, plain: ByteArray) {
-        if (thumbnailDao.byFileId(cached.fileId) != cached) return
-        val sealed = streamCrypto.encryptBytes(thumbnailKey(), plain)
-        val file = File(cached.path)
-        runCatching { file.writeBytes(sealed) }.onSuccess {
-            thumbnailDao.upsert(
-                cached.copy(encrypted = true, sizeBytes = sealed.size.toLong())
-            )
-        }
-    }
+    private fun sealLock(fileId: String): Mutex =
+        sealLocks[Math.floorMod(fileId.hashCode(), sealLocks.size)]
 
     override suspend fun thumbnailBytes(fileId: String): ByteArray? {
         if (!settingsRepository.preferences.first().linkPreviews && isNote(fileId)) {
             thumbnailDao.delete(fileId)
             return null
         }
-        thumbnailDao.byFileId(fileId)?.let { cached ->
-            val file = File(cached.path)
-            if (file.exists()) {
-                thumbnailDao.touch(fileId, System.currentTimeMillis())
-                val raw = file.readBytes()
-                return if (cached.encrypted) {
-                    runCatching {
-                        streamCrypto.decryptBytes(thumbnailKey(), raw)
-                    }.getOrNull()
-                } else raw
+        sealLock(fileId).withLock {
+            thumbnailDao.byFileId(fileId)?.let { cached ->
+                val file = File(cached.path)
+                if (file.exists()) {
+                    thumbnailDao.touch(fileId, System.currentTimeMillis())
+                    val raw = file.readBytes()
+                    return if (cached.encrypted) {
+                        runCatching {
+                            streamCrypto.decryptBytes(thumbnailKey(), raw)
+                        }.getOrNull()
+                    } else raw
+                }
+                thumbnailDao.delete(fileId)
             }
-            thumbnailDao.delete(fileId)
         }
         return generationSemaphore.withPermit { generate(fileId) } ?: streamedThumbnail(fileId)
     }
@@ -406,6 +409,7 @@ class AndroidThumbnailStore(
 
     companion object {
         private const val LINK_NOTE_LIMIT = 8L * 1024
+        private const val SEAL_LOCK_STRIPES = 16
         private const val MAX_DIMENSION = 512
         private const val JPEG_QUALITY = 82
         private const val TELEGRAM_EDGE = 320
