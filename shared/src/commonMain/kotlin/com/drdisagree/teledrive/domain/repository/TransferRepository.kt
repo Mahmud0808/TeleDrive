@@ -58,4 +58,6 @@ interface TransferRepository {
     suspend fun clearFinished(chatId: Long? = null)
 
     suspend fun recoverOrphanedTransfers()
+
+    suspend fun requeueRunningBackups()
 }

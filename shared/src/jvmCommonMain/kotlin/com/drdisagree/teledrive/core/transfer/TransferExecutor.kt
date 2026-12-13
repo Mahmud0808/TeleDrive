@@ -765,7 +765,7 @@ class TransferExecutor(
 
     private suspend fun checkControl(transferId: String) {
         when (transferDao.byId(transferId)?.state) {
-            TransferState.PAUSED -> throw TransferControlException(paused = true)
+            TransferState.PAUSED, TransferState.QUEUED -> throw TransferControlException(paused = true)
             TransferState.CANCELLED -> throw TransferControlException(paused = false)
             else -> Unit
         }

@@ -7,10 +7,13 @@ import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.files.DeleteConsentRequest
 import com.drdisagree.teledrive.core.files.SpaceCleanupScheduler
 import com.drdisagree.teledrive.core.logging.DebugLogRecorder
+import com.drdisagree.teledrive.core.network.NetworkMonitor
 import com.drdisagree.teledrive.core.permissions.PermissionChecker
+import com.drdisagree.teledrive.core.power.PowerMonitor
 import com.drdisagree.teledrive.core.security.AppLockManager
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramUser
+import com.drdisagree.teledrive.core.transfer.BackupGate
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
 import com.drdisagree.teledrive.core.update.UpdateChecker
@@ -26,6 +29,7 @@ import com.drdisagree.teledrive.domain.repository.KeyBackupRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.SyncRepository
 import com.drdisagree.teledrive.domain.repository.TelegramAuthRepository
+import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.toUiText
 import com.drdisagree.teledrive.presentation.files.ShareRequest
@@ -80,7 +84,10 @@ class SettingsViewModel(
     val permissionChecker: PermissionChecker,
     private val updateChecker: UpdateChecker,
     private val debugLogRecorder: DebugLogRecorder,
-    private val spaceCleanupScheduler: SpaceCleanupScheduler
+    private val spaceCleanupScheduler: SpaceCleanupScheduler,
+    private val transferRepository: TransferRepository,
+    private val networkMonitor: NetworkMonitor,
+    private val powerMonitor: PowerMonitor
 ) : ViewModel() {
 
     private val user = MutableStateFlow<TelegramUser?>(null)
@@ -132,11 +139,18 @@ class SettingsViewModel(
             if (current.linkPreviews != previous.linkPreviews) {
                 cacheRepository.clearLinkThumbnails()
             }
-            if (current.allowMeteredTransfers != previous.allowMeteredTransfers ||
-                current.backupChargingOnly != previous.backupChargingOnly ||
+            if (current.allowMeteredTransfers != previous.allowMeteredTransfers) {
+                transferScheduler.rekick(current.allowMeteredTransfers)
+            } else if (current.backupChargingOnly != previous.backupChargingOnly ||
                 current.backupWifiOnly != previous.backupWifiOnly
             ) {
-                transferScheduler.rekick(current.allowMeteredTransfers)
+                val hold = BackupGate.hold(
+                    current,
+                    networkMonitor.currentStatus(),
+                    powerMonitor.isCharging()
+                )
+                if (hold != null) transferRepository.requeueRunningBackups()
+                transferScheduler.kick(current.allowMeteredTransfers)
             }
             if (current.updateCheckEnabled != previous.updateCheckEnabled) {
                 maintenanceScheduler.scheduleUpdateCheck(current.updateCheckEnabled)

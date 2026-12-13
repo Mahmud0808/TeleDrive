@@ -385,6 +385,10 @@ class TransferRepositoryImpl(
         fileDao.deleteCancelledBackupEntries()
     }
 
+    override suspend fun requeueRunningBackups() {
+        transferDao.requeueRunningBackups()
+    }
+
     private suspend fun kickWorker() {
         val prefs = settingsRepository.preferences.first()
         transferScheduler.kick(prefs.allowMeteredTransfers)

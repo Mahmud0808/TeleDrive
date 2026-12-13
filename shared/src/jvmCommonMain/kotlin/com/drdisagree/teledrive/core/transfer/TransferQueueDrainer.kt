@@ -183,7 +183,9 @@ class TransferQueueDrainer(
                 }
 
                 is TransferOutcome.Paused -> {
-                    markState(transferId, TransferState.PAUSED)
+                    if (transferDao.byId(transferId)?.state == TransferState.RUNNING) {
+                        markState(transferId, TransferState.PAUSED)
+                    }
                     return
                 }
 

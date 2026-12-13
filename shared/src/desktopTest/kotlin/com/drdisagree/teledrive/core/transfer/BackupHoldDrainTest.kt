@@ -106,6 +106,20 @@ class BackupHoldDrainTest {
         assertEquals(TransferState.QUEUED, transfers.byId("backup")!!.state)
     }
 
+    @Test
+    fun `holding backups puts running backups back in the queue and leaves other uploads running`() =
+        runBlocking {
+            queue("backup", TransferType.BACKUP)
+            queue("upload", TransferType.UPLOAD)
+            transfers.setState("backup", TransferState.RUNNING, 2)
+            transfers.setState("upload", TransferState.RUNNING, 2)
+
+            transfers.requeueRunningBackups()
+
+            assertEquals(TransferState.QUEUED, transfers.byId("backup")!!.state)
+            assertEquals(TransferState.RUNNING, transfers.byId("upload")!!.state)
+        }
+
     private suspend fun queue(id: String, type: TransferType) {
         transfers.upsert(
             TransferEntity(
