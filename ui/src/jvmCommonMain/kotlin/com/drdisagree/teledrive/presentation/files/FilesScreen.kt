@@ -222,7 +222,7 @@ fun FilesScreen(
     onOpenFolder: (String) -> Unit,
     onOpenCrumb: (String?) -> Unit,
     onOpenFile: (String, PreviewSequence) -> Unit,
-    onOpenSearch: () -> Unit,
+    onOpenSearch: (String?) -> Unit,
     onNewNote: (String?) -> Unit,
     onEditNote: (String, String) -> Unit,
     onBack: (() -> Unit)?,
@@ -671,7 +671,7 @@ fun FilesScreen(
                                                 onRefresh = viewModel::refresh
                                             )
                                             IconTooltip(label = stringResource(Res.string.files_search)) {
-                                                IconButton(onClick = onOpenSearch) {
+                                                IconButton(onClick = { onOpenSearch(state.folderId) }) {
                                                     Icon(
                                                         Icons.Filled.Search,
                                                         contentDescription = stringResource(Res.string.files_search)

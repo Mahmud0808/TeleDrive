@@ -201,6 +201,12 @@ object FileQueryBuilder {
                 args.add(folderId)
             }
         }
+        spec.underFolderId?.let { rootId ->
+            trees += "scope_folders(id) AS (SELECT ? UNION " +
+                    "SELECT folders.id FROM folders JOIN scope_folders ON folders.parentId = scope_folders.id)"
+            args.add(0, rootId)
+            where.append(" AND folderId IN (SELECT id FROM scope_folders)")
+        }
         if (spec.categories.isNotEmpty()) {
             where.append(" AND category IN (${spec.categories.joinToString(",") { "?" }})")
             args.addAll(spec.categories.map { it.name })

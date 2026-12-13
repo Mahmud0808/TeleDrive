@@ -65,20 +65,29 @@ class SearchViewModel(
     private val _clickSelection = MutableStateFlow(false)
     val clickSelection: StateFlow<Boolean> = _clickSelection.asStateFlow()
 
+    private val route = savedStateHandle.toRoute<Route.Search>()
     private val query = MutableStateFlow("")
     private val filters = MutableStateFlow(
         SearchFilters(
-            category = savedStateHandle.toRoute<Route.Search>().category
+            category = route.category
                 ?.let { name -> FileCategory.entries.firstOrNull { it.name == name } }
         )
     )
+    private val scoped = MutableStateFlow(route.folderId != null)
+    private val scopePath = route.folderId
+        ?.let { fileRepository.observeFolderPath(it) }
+        ?: flowOf(emptyList())
+    private val scope = combine(scoped, scopePath) { on, path ->
+        path.lastOrNull()?.takeIf { on }?.let { SearchScope(it.id, path.any { folder -> folder.isHidden }) }
+    }.distinctUntilChanged()
     private val searching = MutableStateFlow(false)
 
     private val results = combine(
         query.debounce(250.milliseconds).distinctUntilChanged(),
-        filters
-    ) { text, filterValues -> text to filterValues }
-        .flatMapLatest { (text, filterValues) ->
+        filters,
+        scope
+    ) { text, filterValues, searchScope -> Triple(text, filterValues, searchScope) }
+        .flatMapLatest { (text, filterValues, searchScope) ->
             if (text.isBlank() && filterValues.category == null &&
                 !filterValues.backedUpOnly && !filterValues.notBackedUpOnly &&
                 filterValues.minSizeMb == null
@@ -93,6 +102,8 @@ class SearchViewModel(
                         backedUpOnly = filterValues.backedUpOnly,
                         notBackedUpOnly = filterValues.notBackedUpOnly,
                         minSizeBytes = filterValues.minSizeMb?.let { it.toLong() * 1024 * 1024 },
+                        underFolderId = searchScope?.folderId,
+                        showHidden = searchScope?.hidden == true,
                         showArchived = true,
                         sortField = filterValues.sortField,
                         sortDirection = filterValues.sortDirection
@@ -106,9 +117,10 @@ class SearchViewModel(
 
     private val folderResults = combine(
         query.debounce(250.milliseconds).distinctUntilChanged(),
-        filters
-    ) { text, filterValues -> text to filterValues }
-        .flatMapLatest { (text, filterValues) ->
+        filters,
+        scope
+    ) { text, filterValues, searchScope -> Triple(text, filterValues, searchScope) }
+        .flatMapLatest { (text, filterValues, searchScope) ->
             val fileOnlyFilterActive = filterValues.category != null ||
                     filterValues.backedUpOnly ||
                     filterValues.notBackedUpOnly ||
@@ -116,7 +128,12 @@ class SearchViewModel(
             if (text.isBlank() || fileOnlyFilterActive) {
                 flowOf(emptyList())
             } else {
-                fileRepository.searchFolders(text, showArchived = true)
+                fileRepository.searchFolders(
+                    text,
+                    showHidden = searchScope?.hidden == true,
+                    showArchived = true,
+                    underFolderId = searchScope?.folderId
+                )
             }
         }
 
@@ -137,9 +154,18 @@ class SearchViewModel(
         )
     }
 
-    val uiState: StateFlow<SearchUiState> = combine(base, selection) { state, selected ->
+    val uiState: StateFlow<SearchUiState> = combine(
+        base,
+        selection,
+        scoped,
+        scopePath
+    ) { state, selected, isScoped, path ->
         // Results change as the query does, so a selection cannot outlive them.
-        state.copy(selection = selected.intersect(state.results.map { it.id }.toSet()))
+        state.copy(
+            selection = selected.intersect(state.results.map { it.id }.toSet()),
+            scopeName = path.lastOrNull()?.name,
+            scoped = isScoped
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SearchUiState())
 
     fun toggleSelection(id: String) {
@@ -299,6 +325,8 @@ class SearchViewModel(
     }
 
     fun setQuery(value: String) = query.update { value }
+
+    fun toggleScope() = scoped.update { !it }
 
     fun setCategory(category: FileCategory?) = filters.update { it.copy(category = category) }
 

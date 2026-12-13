@@ -96,7 +96,12 @@ interface FolderDao {
     ): Flow<List<FolderWithCount>>
 
     @Query(
-        """WITH RECURSIVE $HIDDEN_TREE, $ARCHIVED_TREE
+        """WITH RECURSIVE $HIDDEN_TREE, $ARCHIVED_TREE,
+           scope_folders(id) AS (
+               SELECT id FROM folders WHERE parentId = :underId
+               UNION
+               SELECT folders.id FROM folders JOIN scope_folders ON folders.parentId = scope_folders.id
+           )
            SELECT folders.*,
                   (SELECT COUNT(*) FROM files
                     WHERE files.folderId = folders.id AND files.trashedAt IS NULL
@@ -111,6 +116,7 @@ interface FolderDao {
              FROM folders
             WHERE chatId IS :chatId AND trashedAt IS NULL
               AND name LIKE :pattern ESCAPE '\'
+              AND (:underId IS NULL OR id IN (SELECT id FROM scope_folders))
               AND (:showHidden = 1 OR id NOT IN (SELECT id FROM hidden_folders))
               AND (:showArchived = 1 OR id NOT IN (SELECT id FROM archived_folders))
             ORDER BY name COLLATE NOCASE ASC
@@ -121,7 +127,8 @@ interface FolderDao {
         chatId: Long?,
         showHidden: Boolean,
         showArchived: Boolean,
-        limit: Int
+        limit: Int,
+        underId: String? = null
     ): Flow<List<FolderWithCount>>
 
     @Query("UPDATE folders SET chatId = :chatId WHERE chatId IS NULL")

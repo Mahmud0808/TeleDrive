@@ -52,7 +52,7 @@ sealed interface Route {
     data object Transfers : Route
 
     @Serializable
-    data class Search(val category: String? = null) : Route
+    data class Search(val category: String? = null, val folderId: String? = null) : Route
 
     @Serializable
     data object Trash : Route

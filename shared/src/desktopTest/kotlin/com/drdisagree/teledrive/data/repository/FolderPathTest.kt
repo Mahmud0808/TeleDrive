@@ -54,6 +54,20 @@ class FolderPathTest {
         assertEquals(listOf("a", "b2", "b10"), files.idList(FileQueryBuilder.buildIds(spec)))
     }
 
+    @Test
+    fun `search inside a folder covers its subfolders only`() = runBlocking {
+        folders.upsert(FolderEntity("x", TEST_CHAT, null, "X", createdAt = 1, modifiedAt = 1))
+        folders.upsert(FolderEntity("y", TEST_CHAT, "x", "Y", createdAt = 1, modifiedAt = 1))
+        folders.upsert(FolderEntity("z", TEST_CHAT, null, "Z", createdAt = 1, modifiedAt = 1))
+        files.upsert(file("top", "x"))
+        files.upsert(file("deep", "y"))
+        files.upsert(file("other", "z"))
+        val spec = FileQuerySpec(chatId = TEST_CHAT, underFolderId = "x", nameQuery = ".txt")
+        assertEquals(listOf("deep", "top"), files.idList(FileQueryBuilder.buildIds(spec)))
+        val matches = folders.observeMatchingWithCountsScoped("%", TEST_CHAT, false, false, 10, underId = "x").first()
+        assertEquals(listOf("y"), matches.map { it.folder.id })
+    }
+
     private fun file(id: String, folderId: String) = FileEntity(
         id = id,
         folderId = folderId,

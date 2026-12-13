@@ -11,7 +11,9 @@ data class SearchUiState(
     val folders: List<DriveFolder> = emptyList(),
     val searching: Boolean = false,
     val searched: Boolean = false,
-    val selection: Set<String> = emptySet()
+    val selection: Set<String> = emptySet(),
+    val scopeName: String? = null,
+    val scoped: Boolean = false
 ) {
     val selectionMode: Boolean get() = selection.isNotEmpty()
     val selectedFiles: List<DriveFile> get() = results.filter { it.id in selection }

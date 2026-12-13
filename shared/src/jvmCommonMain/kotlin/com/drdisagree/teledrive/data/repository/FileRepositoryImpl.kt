@@ -243,7 +243,8 @@ class FileRepositoryImpl(
     override fun searchFolders(
         nameQuery: String,
         showHidden: Boolean,
-        showArchived: Boolean
+        showArchived: Boolean,
+        underFolderId: String?
     ): Flow<List<DriveFolder>> =
         activeChannel.observe().flatMapLatest { chatId ->
             folderDao.observeMatchingWithCountsScoped(
@@ -251,7 +252,8 @@ class FileRepositoryImpl(
                 chatId = chatId,
                 showHidden = showHidden,
                 showArchived = showArchived,
-                limit = FOLDER_SEARCH_LIMIT
+                limit = FOLDER_SEARCH_LIMIT,
+                underId = underFolderId
             ).map { list -> list.map { it.toDomain() } }
         }
 

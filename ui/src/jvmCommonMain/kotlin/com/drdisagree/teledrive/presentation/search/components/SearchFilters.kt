@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -40,6 +42,14 @@ internal fun SearchFilters(state: SearchUiState, viewModel: SearchViewModel) {
                 .padding(horizontal = 12.dp, vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            state.scopeName?.let { name ->
+                SearchFilterChip(
+                    selected = state.scoped,
+                    onClick = viewModel::toggleScope,
+                    label = name,
+                    leadingIcon = Icons.Outlined.Folder
+                )
+            }
             SearchFilterChip(
                 selected = state.filters.backedUpOnly,
                 onClick = { viewModel.setBackedUpOnly(!state.filters.backedUpOnly) },

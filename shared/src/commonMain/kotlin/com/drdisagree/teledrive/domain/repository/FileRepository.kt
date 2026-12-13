@@ -57,7 +57,8 @@ interface FileRepository {
     fun searchFolders(
         nameQuery: String,
         showHidden: Boolean = false,
-        showArchived: Boolean = false
+        showArchived: Boolean = false,
+        underFolderId: String? = null
     ): Flow<List<DriveFolder>>
 
     fun observeStorageByCategory(): Flow<List<StorageSlice>>

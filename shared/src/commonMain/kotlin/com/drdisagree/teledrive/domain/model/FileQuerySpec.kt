@@ -4,6 +4,7 @@ data class FileQuerySpec(
     val chatId: Long? = null,
     val folderId: String? = null,
     val filterByFolder: Boolean = false,
+    val underFolderId: String? = null,
     val categories: List<FileCategory> = emptyList(),
     val nameQuery: String? = null,
     val extension: String? = null,
