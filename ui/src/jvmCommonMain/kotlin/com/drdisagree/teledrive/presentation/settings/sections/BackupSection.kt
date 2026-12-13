@@ -235,11 +235,11 @@ internal fun BackupSection(
                 }
             )
         }
-        add {
+        add(visible = prefs.autoBackupEnabled) {
             SettingsClickRow(
                 icon = Icons.Filled.Schedule,
                 title = stringResource(Res.string.settings_backup_interval),
-                subtitle = if (prefs.instantBackupEnabled && prefs.autoBackupEnabled) {
+                subtitle = if (prefs.instantBackupEnabled) {
                     stringResource(
                         Res.string.backup_interval_with_sweep,
                         intervalLabel(prefs.backupIntervalHours)
