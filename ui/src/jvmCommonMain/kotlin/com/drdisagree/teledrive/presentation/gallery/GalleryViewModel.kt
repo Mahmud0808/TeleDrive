@@ -34,6 +34,7 @@ import com.drdisagree.teledrive.presentation.components.GridZoomLevel
 import com.drdisagree.teledrive.presentation.components.MAX_GRID_COLUMNS
 import com.drdisagree.teledrive.presentation.components.MIN_GRID_COLUMNS
 import com.drdisagree.teledrive.presentation.components.FileInfoTarget
+import com.drdisagree.teledrive.presentation.components.GALLERY_SORT_FIELDS
 import com.drdisagree.teledrive.presentation.components.SelectionCapabilities
 import com.drdisagree.teledrive.presentation.components.zoomedIn
 import com.drdisagree.teledrive.presentation.components.zoomedOut
@@ -109,11 +110,12 @@ class GalleryViewModel(
         savedStateHandle.getStateFlow<String?>(LOCAL_SORT_FIELD, null),
         savedStateHandle.getStateFlow<String?>(LOCAL_SORT_DIRECTION, null)
     ) { global, field, direction ->
-        if (field != null && direction != null) {
+        val (chosen, order) = if (field != null && direction != null) {
             FileSortField.valueOf(field) to SortDirection.valueOf(direction)
         } else {
             global
         }
+        if (chosen in GALLERY_SORT_FIELDS) chosen to order else FileSortField.DATE_TAKEN to order
     }.distinctUntilChanged()
 
     val listPosition = ListPosition(savedStateHandle)

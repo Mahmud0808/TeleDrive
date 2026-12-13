@@ -90,6 +90,11 @@ internal fun SortMenu(
 
 internal val FILE_SORT_FIELDS = FileSortField.entries - FileSortField.DATE_TAKEN
 
-internal val GALLERY_SORT_FIELDS = FileSortField.entries - FileSortField.DATE_MODIFIED
+internal val GALLERY_SORT_FIELDS = listOf(
+    FileSortField.DATE_TAKEN,
+    FileSortField.DATE_ADDED,
+    FileSortField.NAME,
+    FileSortField.SIZE
+)
 
 private val SORT_ICON_SIZE = 18.dp
