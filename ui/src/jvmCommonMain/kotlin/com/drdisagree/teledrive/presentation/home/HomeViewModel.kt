@@ -128,7 +128,7 @@ class HomeViewModel(
     private val countsAndStorage: Flow<Triple<HomeCounts, List<StorageSlice>, Long?>> = combine(
         counts,
         fileRepository.observeStorageByCategory(),
-        backupRepository.observeLastBackupAt()
+        activeChannel.observe().flatMapLatest { backupRepository.observeLastBackupAt(it) }
     ) { totals, slices, lastBackupAt -> Triple(totals, slices, lastBackupAt) }
 
     private val transfers: Flow<Pair<TransferProgress, Int>> = activeChannel.observe()

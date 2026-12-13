@@ -29,6 +29,7 @@ import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -65,6 +66,15 @@ class BackupScanTest {
         val names = database.folderDao().allFolders(TEST_CHAT).map { it.name }
         assertTrue(names.any { it.endsWith("Images") })
         assertTrue(names.none { "Private" in it })
+    }
+
+    @Test
+    fun `last backup time belongs to the drive it was made for`() = runBlocking {
+        val backupDao = database.backupDao()
+        backupDao.upsertRecord(BackupRecordEntity("r1", "/a", null, 1, 1, null, backedUpAt = 100, chatId = TEST_CHAT))
+        backupDao.upsertRecord(BackupRecordEntity("r2", "/b", null, 1, 1, null, backedUpAt = 500, chatId = OTHER_CHAT))
+        assertEquals(100L, backupDao.observeLastBackupAt(TEST_CHAT).first())
+        assertEquals(500L, backupDao.observeLastBackupAt(OTHER_CHAT).first())
     }
 
     @Test

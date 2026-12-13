@@ -69,7 +69,7 @@ class BackupRepositoryImpl(
     override fun observeActiveSession(): Flow<BackupSession?> =
         backupDao.observeActiveSession().map { it?.toDomain() }
 
-    override fun observeLastBackupAt(): Flow<Long?> = backupDao.observeLastBackupAt()
+    override fun observeLastBackupAt(chatId: Long?): Flow<Long?> = backupDao.observeLastBackupAt(chatId)
 
     override suspend fun startBackup(trigger: BackupTrigger): AppResult<String?> =
         withContext(dispatchers.io) { scanLock.withLock { runBackup(trigger) } }

@@ -9,7 +9,7 @@ interface BackupRepository {
 
     fun observeActiveSession(): Flow<BackupSession?>
 
-    fun observeLastBackupAt(): Flow<Long?>
+    fun observeLastBackupAt(chatId: Long?): Flow<Long?>
 
     /** Returns the session id, or null when there is nothing to back up. */
     suspend fun startBackup(trigger: BackupTrigger): AppResult<String?>
