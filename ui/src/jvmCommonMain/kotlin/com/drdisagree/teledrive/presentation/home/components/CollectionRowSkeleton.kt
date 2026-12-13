@@ -26,10 +26,10 @@ internal fun CollectionRowSkeleton(brush: Brush) {
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.medium)
             .background(MaterialTheme.colorScheme.surfaceContainer)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(start = 20.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        SkeletonBlock(brush, Modifier.size(24.dp), MaterialTheme.shapes.small)
+        SkeletonBlock(brush, Modifier.size(40.dp), MaterialTheme.shapes.medium)
         Spacer(Modifier.width(16.dp))
         Column(
             modifier = Modifier.height(40.dp),
