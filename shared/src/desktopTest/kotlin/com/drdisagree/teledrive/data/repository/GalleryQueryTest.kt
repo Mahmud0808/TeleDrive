@@ -137,6 +137,22 @@ class GalleryQueryTest {
         assertEquals(listOf("child", "mixed"), folders.observeFavorites(TEST_CHAT).first().map { it.folder.id })
     }
 
+    @Test
+    fun `favorites album counts favorite media in any folder`() = runBlocking {
+        val folders = harness.database.folderDao()
+        val album = files.observeMediaAlbums(FileQueryBuilder.buildFavoritesAlbum(TEST_CHAT, FileSortField.DATE_TAKEN))
+        assertEquals(emptyList<Int>(), album.first().map { it.itemCount })
+        folders.upsert(FolderEntity("starred", TEST_CHAT, null, "Starred", isFavorite = true, createdAt = 1, modifiedAt = 1))
+        folders.upsert(FolderEntity("secret", TEST_CHAT, null, "Secret", isHidden = true, createdAt = 1, modifiedAt = 1))
+        files.upsert(photo("inside", 1).copy(folderId = "starred", isFavorite = true))
+        files.upsert(photo("loose", 2).copy(isFavorite = true))
+        files.upsert(photo("private", 3).copy(folderId = "secret", isFavorite = true))
+        files.upsert(photo("plain", 4))
+        val favorites = spec(SortDirection.DESCENDING).copy(favoritesOnly = true)
+        assertEquals(listOf(2 to "loose"), album.first().map { it.itemCount to it.coverFileId })
+        assertEquals(listOf("loose", "inside"), files.idList(FileQueryBuilder.buildIds(favorites)))
+    }
+
     private fun spec(direction: SortDirection) = FileQuerySpec(
         categories = listOf(FileCategory.IMAGE),
         sortField = FileSortField.DATE_TAKEN,

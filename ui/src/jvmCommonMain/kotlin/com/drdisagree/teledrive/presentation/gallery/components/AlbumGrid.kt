@@ -88,9 +88,9 @@ internal fun AlbumGrid(
         ) {
             itemsIndexed(
                 albums,
-                key = { _, album -> album.folderId ?: UNFILED_ALBUM_KEY }
+                key = { _, album -> album.gridKey() }
             ) { index, album ->
-                val key = album.folderId ?: UNFILED_ALBUM_KEY
+                val key = album.gridKey()
                 AlbumCard(
                     album = album,
                     onClick = {
@@ -132,4 +132,9 @@ internal fun AlbumGrid(
     }
 }
 
+private fun MediaAlbum.gridKey(): String =
+    if (favorites) FAVORITES_ALBUM_KEY else folderId ?: UNFILED_ALBUM_KEY
+
 private const val UNFILED_ALBUM_KEY = "__unfiled__"
+
+private const val FAVORITES_ALBUM_KEY = "__favorites__"

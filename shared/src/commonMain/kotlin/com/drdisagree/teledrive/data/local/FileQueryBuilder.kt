@@ -17,8 +17,11 @@ object FileQueryBuilder {
     private val FileQuerySpec.archivedMedia: Boolean
         get() = archivedOnly && categories.isNotEmpty()
 
+    private val FileQuerySpec.favoriteMedia: Boolean
+        get() = favoritesOnly && categories.isNotEmpty()
+
     private fun coveringColumn(spec: FileQuerySpec): String? = when {
-        spec.favoritesOnly -> "isFavorite"
+        spec.favoritesOnly && !spec.favoriteMedia -> "isFavorite"
         spec.availableOfflineOnly -> "isAvailableOffline"
         spec.archivedOnly && !spec.archivedMedia -> "isArchived"
         spec.hiddenOnly && !spec.hiddenMedia -> "isHidden"
@@ -50,6 +53,22 @@ object FileQueryBuilder {
     fun buildArchivedAlbums(chatId: Long?, sortField: FileSortField): RoomRawQuery = buildMediaAlbums(
         FileQuerySpec(chatId = chatId, archivedOnly = true, showArchived = true, sortField = sortField)
     )
+
+    fun buildFavoritesAlbum(chatId: Long?, sortField: FileSortField): RoomRawQuery {
+        val spec = FileQuerySpec(chatId = chatId, favoritesOnly = true, sortField = sortField)
+        val filters = filters(spec.copy(categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO)))
+        val sql = """WITH RECURSIVE ${filters.trees.joinToString(", ")},
+            media AS (
+                SELECT id, ${dateColumn(spec)} AS sortValue FROM files WHERE ${filters.where}
+            )
+            SELECT * FROM (
+                SELECT NULL AS folderId, NULL AS name, COUNT(*) AS itemCount,
+                       MAX(sortValue) AS latestAt,
+                       (SELECT c.id FROM media c ORDER BY c.sortValue DESC, c.id LIMIT 1) AS coverFileId
+                  FROM media
+            ) WHERE itemCount > 0"""
+        return raw(sql, filters.args)
+    }
 
     private fun buildMediaAlbums(spec: FileQuerySpec): RoomRawQuery {
         val filters = filters(spec.copy(categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO)))
@@ -147,7 +166,7 @@ object FileQueryBuilder {
         if (chatId != null) {
             where.append(" AND chatId = ?")
             args.add(chatId)
-        } else if (spec.hiddenMedia || spec.archivedMedia) {
+        } else if (spec.hiddenMedia || spec.archivedMedia || spec.favoriteMedia) {
             where.append(" AND chatId IS NULL")
         }
 

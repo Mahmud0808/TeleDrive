@@ -14,6 +14,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.album_not_in_folder
+import com.drdisagree.teledrive.resources.collection_favorites_title
 import com.drdisagree.teledrive.presentation.channels.ChannelsScreen
 import com.drdisagree.teledrive.presentation.collection.CollectionScreen
 import com.drdisagree.teledrive.presentation.files.FilesScreen
@@ -163,13 +164,18 @@ fun AppNavHost(
         composable<Route.Gallery> {
             UnderBottomBar {
                 val unfiledAlbumName = stringResource(Res.string.album_not_in_folder)
+                val favoritesAlbumName = stringResource(Res.string.collection_favorites_title)
                 GalleryScreen(
                     onOpenFile = { id, sequence ->
                         navController.navigateOnce(sequence.routeFor(id))
                     },
                     onOpenAlbum = { album ->
                         navController.navigateOnce(
-                            Route.GalleryAlbum(album.folderId, album.name ?: unfiledAlbumName)
+                            Route.GalleryAlbum(
+                                folderId = album.folderId,
+                                title = if (album.favorites) favoritesAlbumName else album.name ?: unfiledAlbumName,
+                                favorites = album.favorites
+                            )
                         )
                     },
                     onOpenFolder = { folderId, fileId ->

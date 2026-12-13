@@ -27,6 +27,7 @@ import com.drdisagree.teledrive.core.media.ThumbnailModel
 import com.drdisagree.teledrive.domain.model.MediaAlbum
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.album_not_in_folder
+import com.drdisagree.teledrive.resources.collection_favorites_title
 import com.drdisagree.teledrive.resources.item_count
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -39,7 +40,10 @@ fun AlbumCard(
     selected: Boolean = false,
     onLongClick: (() -> Unit)? = null
 ) {
-    val albumName = album.name ?: stringResource(Res.string.album_not_in_folder)
+    val albumName = when {
+        album.favorites -> stringResource(Res.string.collection_favorites_title)
+        else -> album.name ?: stringResource(Res.string.album_not_in_folder)
+    }
     Column(
         modifier = modifier
             .clip(MaterialTheme.shapes.large)

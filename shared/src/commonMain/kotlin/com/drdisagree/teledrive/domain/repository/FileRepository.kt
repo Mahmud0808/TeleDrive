@@ -25,6 +25,8 @@ interface FileRepository {
 
     fun observeArchivedAlbums(sortField: FileSortField): Flow<List<MediaAlbum>>
 
+    fun observeFavoritesAlbum(sortField: FileSortField): Flow<MediaAlbum?>
+
     fun galleryDays(spec: FileQuerySpec): Flow<List<GalleryDay>>
 
     fun observeFiles(spec: FileQuerySpec): Flow<List<DriveFile>>

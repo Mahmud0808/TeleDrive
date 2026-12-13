@@ -99,6 +99,7 @@ class GalleryViewModel(
     val archived = collectionRoute?.archived == true
     val hidden = collectionRoute != null && !archived
     val inCollection = collectionRoute != null
+    private val favorites = route?.favorites == true
     private val isAlbumView = route != null || collectionRoute?.overview == false
 
     private val tab = MutableStateFlow(GalleryTab.ALL)
@@ -122,12 +123,13 @@ class GalleryViewModel(
     ) { currentTab, (field, direction), _ ->
         FileQuerySpec(
             folderId = albumFolderId,
-            filterByFolder = isAlbumView,
+            filterByFolder = isAlbumView && !favorites,
             categories = when (currentTab) {
                 GalleryTab.PHOTOS -> listOf(FileCategory.IMAGE)
                 GalleryTab.VIDEOS -> listOf(FileCategory.VIDEO)
                 else -> listOf(FileCategory.IMAGE, FileCategory.VIDEO)
             },
+            favoritesOnly = favorites,
             hiddenOnly = hidden,
             archivedOnly = archived,
             showHidden = hidden,
@@ -144,11 +146,15 @@ class GalleryViewModel(
             if (isAlbumView) flowOf(emptyList())
             else if (hidden) fileRepository.observeHiddenAlbums(sortField)
             else if (archived) fileRepository.observeArchivedAlbums(sortField)
-            else fileRepository.observeAlbums(sortField)
+            else combine(
+                fileRepository.observeFavoritesAlbum(sortField),
+                fileRepository.observeAlbums(sortField)
+            ) { favoritesAlbum, folders -> listOfNotNull(favoritesAlbum) + folders }
         }
 
     val previewSequence: StateFlow<PreviewSequence?> = spec.map { query ->
         PreviewSequence(
+            favoritesOnly = query.favoritesOnly,
             hiddenOnly = query.hiddenOnly,
             archivedOnly = query.archivedOnly,
             folderId = query.folderId,
