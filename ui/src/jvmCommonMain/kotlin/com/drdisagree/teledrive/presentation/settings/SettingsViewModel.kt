@@ -12,6 +12,7 @@ import com.drdisagree.teledrive.core.permissions.PermissionChecker
 import com.drdisagree.teledrive.core.power.PowerMonitor
 import com.drdisagree.teledrive.core.security.AppLockManager
 import com.drdisagree.teledrive.core.telegram.TelegramClient
+import com.drdisagree.teledrive.core.telegram.TelegramConnectionState
 import com.drdisagree.teledrive.core.telegram.TelegramUser
 import com.drdisagree.teledrive.core.transfer.BackupGate
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
@@ -126,10 +127,17 @@ class SettingsViewModel(
     init {
         viewModelScope.launch {
             cacheRepository.refreshStats()
-            when (val result = telegramAuthRepository.getCurrentUser()) {
-                is AppResult.Success -> user.value = result.value
-                is AppResult.Failure -> Unit
+            loadUser()
+            telegramAuthRepository.connectionState.collect { state ->
+                if (state == TelegramConnectionState.READY && user.value == null) loadUser()
             }
+        }
+    }
+
+    private suspend fun loadUser() {
+        when (val result = telegramAuthRepository.getCurrentUser()) {
+            is AppResult.Success -> user.value = result.value
+            is AppResult.Failure -> Unit
         }
     }
 
