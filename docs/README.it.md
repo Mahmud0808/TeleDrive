@@ -97,7 +97,7 @@ sudo apt install ./teledrive_<version>_amd64.deb
 **.rpm** (Fedora)
 
 ```bash
-sudo dnf install ./teledrive-<version>-1.x86_64.rpm
+sudo dnf install ./teledrive-<version>.x86_64.rpm
 ```
 
 Poi apri TeleDrive dal menu delle applicazioni.

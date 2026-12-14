@@ -442,6 +442,10 @@ val packageRpmUser = tasks.register("packageRpmUser") {
                 "--dest", destDir.get().asFile.absolutePath
             )
         }.result.get()
+        val built = File(destDir.get().asFile, "teledrive-$debVersion-1.x86_64.rpm")
+        check(built.renameTo(File(destDir.get().asFile, "teledrive-$debVersion.x86_64.rpm"))) {
+            "Could not rename ${built.name}"
+        }
     }
 }
 
