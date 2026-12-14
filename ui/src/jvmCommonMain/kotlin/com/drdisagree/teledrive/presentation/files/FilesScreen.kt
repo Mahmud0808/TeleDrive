@@ -1,11 +1,5 @@
 package com.drdisagree.teledrive.presentation.files
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,7 +15,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.DriveFileMove
 import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
@@ -53,23 +46,22 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingActionButtonMenu
-import androidx.compose.material3.FloatingActionButtonMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -124,6 +116,8 @@ import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.components.skeleton.CollectionSkeleton
 import com.drdisagree.teledrive.presentation.files.components.Breadcrumbs
 import com.drdisagree.teledrive.presentation.files.components.FilesContent
+import com.drdisagree.teledrive.presentation.files.fab.FilesFabBinding
+import com.drdisagree.teledrive.presentation.files.fab.LocalFilesFab
 import com.drdisagree.teledrive.presentation.navigation.FabBottomBarInset
 import com.drdisagree.teledrive.presentation.navigation.LocalBottomBarInset
 import com.drdisagree.teledrive.presentation.platform.FileDropArea
@@ -137,7 +131,6 @@ import com.drdisagree.teledrive.presentation.platform.PickResult
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_actions
-import com.drdisagree.teledrive.resources.common_add
 import com.drdisagree.teledrive.resources.common_add_favorites
 import com.drdisagree.teledrive.resources.common_back
 import com.drdisagree.teledrive.resources.common_cancel
@@ -240,7 +233,6 @@ fun FilesScreen(
     var showCreateFolder by remember { mutableStateOf(false) }
     var confirmDeleteLocal by remember { mutableStateOf(false) }
     var showSortMenu by remember { mutableStateOf(false) }
-    var showAddMenu by remember { mutableStateOf(false) }
     var showMovePicker by remember { mutableStateOf(false) }
     var showCopyPicker by remember { mutableStateOf(false) }
     var iconTarget by remember { mutableStateOf<DriveFolder?>(null) }
@@ -538,7 +530,29 @@ fun FilesScreen(
 
     val density = LocalDensity.current
     var snackbarHeight by remember { mutableStateOf(0.dp) }
-    val fabLift by animateDpAsState(targetValue = snackbarHeight, label = "fabLift")
+    val fabBinding = remember { FilesFabBinding() }
+    val filesFab = LocalFilesFab.current
+    val barLift by rememberUpdatedState(
+        if (LocalBottomBarInset.current > 0.dp) FabBottomBarInset else 0.dp
+    )
+    val selectionHidesFab by rememberUpdatedState(state.selectionMode && !plainClick)
+    LaunchedEffect(fabBinding) {
+        snapshotFlow { fabVisible && !selectionHidesFab }.collect { fabBinding.visible = it }
+    }
+    LaunchedEffect(fabBinding) {
+        snapshotFlow { snackbarHeight + barLift }.collect { fabBinding.lift = it }
+    }
+    SideEffect {
+        fabBinding.visible = fabVisible && !selectionHidesFab
+        fabBinding.lift = snackbarHeight + barLift
+        fabBinding.onAddFiles = onPickUploads
+        fabBinding.onAddFolder = onPickUploadFolder
+        fabBinding.onNewNote = { onNewNote(state.folderId) }
+    }
+    DisposableEffect(filesFab, fabBinding) {
+        filesFab.claim(fabBinding)
+        onDispose { filesFab.release(fabBinding) }
+    }
     val scaffoldBackdrop = rememberScaffoldBackdrop()
 
     FileDropArea(onDropped = { references -> viewModel.importAndUpload(references) }) {
@@ -715,76 +729,6 @@ fun FilesScreen(
                             Breadcrumbs(
                                 crumbs = state.breadcrumbs,
                                 onOpen = onOpenCrumb
-                            )
-                        }
-                    }
-                },
-                floatingActionButton = {
-                    AnimatedVisibility(
-                        visible = fabVisible && (!state.selectionMode || plainClick),
-                        enter = scaleIn() + fadeIn(),
-                        exit = scaleOut() + fadeOut()
-                    ) {
-                        FloatingActionButtonMenu(
-                            expanded = showAddMenu,
-                            modifier = Modifier.padding(
-                                bottom = fabLift + if (LocalBottomBarInset.current > 0.dp) {
-                                    FabBottomBarInset
-                                } else {
-                                    0.dp
-                                }
-                            ),
-                            button = {
-                                IconTooltip(label = stringResource(Res.string.common_add)) {
-                                    ToggleFloatingActionButton(
-                                        checked = showAddMenu,
-                                        onCheckedChange = { showAddMenu = it }
-                                    ) {
-                                        Icon(
-                                            imageVector = if (showAddMenu) {
-                                                Icons.Filled.Close
-                                            } else {
-                                                Icons.Filled.Add
-                                            },
-                                            contentDescription = stringResource(Res.string.common_add),
-                                            tint = if (showAddMenu) {
-                                                MaterialTheme.colorScheme.onPrimary
-                                            } else {
-                                                MaterialTheme.colorScheme.onPrimaryContainer
-                                            }
-                                        )
-                                    }
-                                }
-                            }
-                        ) {
-                            FloatingActionButtonMenuItem(
-                                onClick = {
-                                    showAddMenu = false
-                                    onPickUploads()
-                                },
-                                icon = { Icon(Icons.Filled.Upload, contentDescription = null) },
-                                text = { Text(stringResource(Res.string.files_add_files)) }
-                            )
-                            FloatingActionButtonMenuItem(
-                                onClick = {
-                                    showAddMenu = false
-                                    onPickUploadFolder()
-                                },
-                                icon = {
-                                    Icon(
-                                        Icons.Filled.DriveFolderUpload,
-                                        contentDescription = null
-                                    )
-                                },
-                                text = { Text(stringResource(Res.string.files_add_folder)) }
-                            )
-                            FloatingActionButtonMenuItem(
-                                onClick = {
-                                    showAddMenu = false
-                                    onNewNote(state.folderId)
-                                },
-                                icon = { Icon(Icons.Filled.EditNote, contentDescription = null) },
-                                text = { Text(stringResource(Res.string.note_new)) }
                             )
                         }
                     }

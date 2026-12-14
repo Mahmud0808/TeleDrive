@@ -56,6 +56,9 @@ import com.drdisagree.teledrive.presentation.components.glass.LocalLiquidGlass
 import com.drdisagree.teledrive.presentation.components.glass.glassSource
 import com.drdisagree.teledrive.presentation.components.glass.rememberGlassBackdrop
 import com.drdisagree.teledrive.presentation.components.enterFromSideOnly
+import com.drdisagree.teledrive.presentation.files.fab.FilesFabHost
+import com.drdisagree.teledrive.presentation.files.fab.FilesFabState
+import com.drdisagree.teledrive.presentation.files.fab.LocalFilesFab
 import com.drdisagree.teledrive.presentation.navigation.AppNavHost
 import com.drdisagree.teledrive.presentation.navigation.BottomBarHeight
 import com.drdisagree.teledrive.presentation.navigation.LocalBottomBarHeight
@@ -188,8 +191,10 @@ internal fun MainScaffold(
                 .fillMaxHeight()
         ) {
             val navBackdrop = if (LocalLiquidGlass.current) rememberGlassBackdrop() else null
+            val filesFab = remember { FilesFabState() }
             CompositionLocalProvider(
-                LocalBottomBarHeight provides if (showRail) 0.dp else BottomBarHeight
+                LocalBottomBarHeight provides if (showRail) 0.dp else BottomBarHeight,
+                LocalFilesFab provides filesFab
             ) {
                 AppNavHost(
                     navController = navController,
@@ -245,6 +250,11 @@ internal fun MainScaffold(
                 bottomInset = if (!useRail && isTopLevel) BottomBarHeight else 0.dp,
                 backdrop = navBackdrop,
                 modifier = Modifier.align(Alignment.BottomCenter)
+            )
+            FilesFabHost(
+                state = filesFab,
+                onFilesScreen = currentDestination?.hasRoute(Route.Files::class) == true,
+                navigationKey = backStackEntry?.id
             )
         }
     }
