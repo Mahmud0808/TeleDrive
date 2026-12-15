@@ -520,6 +520,7 @@
     <string name="preview_requires_download">حجم این فایل %1$s است و روی این دستگاه بارگیری نشده.</string>
     <string name="preview_share_chooser_title">اشتراک‌گذاری</string>
     <string name="preview_share_copy">اشتراک‌گذاری یک نسخه</string>
+    <string name="preview_open_with">باز کردن با</string>
     <string name="preview_copy_image">کپی تصویر</string>
     <string name="preview_image_copied">تصویر کپی شد</string>
     <string name="preview_copy_image_failed">کپی تصویر ممکن نشد</string>

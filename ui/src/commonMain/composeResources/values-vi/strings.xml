@@ -500,6 +500,7 @@
     <string name="preview_requires_download">Tệp này có dung lượng %1$s và chưa được tải xuống thiết bị này.</string>
     <string name="preview_share_chooser_title">Chia sẻ</string>
     <string name="preview_share_copy">Chia sẻ bản sao</string>
+    <string name="preview_open_with">Mở bằng</string>
     <string name="preview_copy_image">Sao chép ảnh</string>
     <string name="preview_image_copied">Đã sao chép ảnh</string>
     <string name="preview_copy_image_failed">Không thể sao chép ảnh</string>

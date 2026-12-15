@@ -540,6 +540,7 @@
     <string name="preview_requires_download">Ce fichier fait %1$s et n'est pas téléchargé sur cet appareil.</string>
     <string name="preview_share_chooser_title">Partager</string>
     <string name="preview_share_copy">Partager une copie</string>
+    <string name="preview_open_with">Ouvrir avec</string>
     <string name="preview_copy_image">Copier l'image</string>
     <string name="preview_image_copied">Image copiée</string>
     <string name="preview_copy_image_failed">Impossible de copier l'image</string>

@@ -50,6 +50,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import net.lingala.zip4j.ZipFile
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 
 /** Original local files are always plaintext; only remote copies and caches are ever encrypted. */
 class PreviewContentResolver(
@@ -65,6 +66,9 @@ class PreviewContentResolver(
 ) {
 
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.io)
+    private val cachedPaths = ConcurrentHashMap<String, String>()
+
+    fun cachedPathOf(fileId: String): String? = cachedPaths[fileId]?.takeIf { File(it).isFile }
 
     fun resolve(file: DriveFile): Flow<PreviewContent> = flow {
         emit(PreviewContent.Loading)
@@ -151,6 +155,7 @@ class PreviewContentResolver(
         if (cached == null) {
             emit(PreviewContent.Failed(Res.string.preview_fetch_failed))
         } else {
+            cachedPaths[file.id] = cached.absolutePath
             emit(fromLocal(file, cached.absolutePath))
             if (file.isEncrypted && MimeTypes.isImage(file.mimeType)) {
                 runCatching { thumbnailStore.storeFromDecrypted(file.id, cached) }

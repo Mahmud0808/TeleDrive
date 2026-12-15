@@ -560,6 +560,7 @@
     <string name="preview_requires_download">Розмір файлу %1$s, і його не завантажено на цей пристрій.</string>
     <string name="preview_share_chooser_title">Поділитися</string>
     <string name="preview_share_copy">Поділитися копією</string>
+    <string name="preview_open_with">Відкрити за допомогою</string>
     <string name="preview_copy_image">Копіювати зображення</string>
     <string name="preview_image_copied">Зображення скопійовано</string>
     <string name="preview_copy_image_failed">Не вдалося скопіювати зображення</string>

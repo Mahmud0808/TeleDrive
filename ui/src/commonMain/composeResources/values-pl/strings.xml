@@ -560,6 +560,7 @@
     <string name="preview_requires_download">Ten plik ma %1$s i nie jest pobrany na to urządzenie.</string>
     <string name="preview_share_chooser_title">Udostępnij</string>
     <string name="preview_share_copy">Udostępnij kopię</string>
+    <string name="preview_open_with">Otwórz za pomocą</string>
     <string name="preview_copy_image">Kopiuj obraz</string>
     <string name="preview_image_copied">Skopiowano obraz</string>
     <string name="preview_copy_image_failed">Nie udało się skopiować obrazu</string>

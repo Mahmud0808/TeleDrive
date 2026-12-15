@@ -520,6 +520,7 @@
     <string name="preview_requires_download">Diese Datei ist %1$s groß und nicht auf dieses Gerät heruntergeladen.</string>
     <string name="preview_share_chooser_title">Teilen</string>
     <string name="preview_share_copy">Kopie teilen</string>
+    <string name="preview_open_with">Öffnen mit</string>
     <string name="preview_copy_image">Bild kopieren</string>
     <string name="preview_image_copied">Bild kopiert</string>
     <string name="preview_copy_image_failed">Bild konnte nicht kopiert werden</string>

@@ -52,6 +52,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.desktop.media.ExternalMediaPlayer
+import com.drdisagree.teledrive.desktop.resources.Res as DesktopRes
+import com.drdisagree.teledrive.desktop.resources.preview_open_failed
 import com.drdisagree.teledrive.desktop.media.player.LocalPlayerKeys
 import com.drdisagree.teledrive.desktop.media.player.PlayerKeys
 import com.drdisagree.teledrive.desktop.ui.preview.PreviewOverflowMenu
@@ -161,6 +163,10 @@ fun DesktopPreviewScreen(
             message?.let { snackbarHostState.showSnackbar(it) }
         }
     }
+    val openFailedMessage = stringResource(DesktopRes.string.preview_open_failed)
+    val openWithSystemApp: (String) -> Unit = { path ->
+        if (!openExternally(path)) playScope.launch { snackbarHostState.showSnackbar(openFailedMessage) }
+    }
     LaunchedEffect(Unit) {
         viewModel.messages.collect { snackbarHostState.showSnackbar(it.load()) }
     }
@@ -218,6 +224,7 @@ fun DesktopPreviewScreen(
                                 onRename = { renameTarget = it },
                                 onTrash = { trashTarget = it },
                                 onPlayInAnotherApp = playInAnotherApp,
+                                onOpenExternally = openWithSystemApp,
                                 onCopyImage = copyImage
                             )
                         }

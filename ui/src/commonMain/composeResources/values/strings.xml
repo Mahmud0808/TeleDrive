@@ -520,6 +520,7 @@
     <string name="preview_requires_download">This file is %1$s and is not downloaded on this device.</string>
     <string name="preview_share_chooser_title">Share</string>
     <string name="preview_share_copy">Share a copy</string>
+    <string name="preview_open_with">Open with</string>
     <string name="preview_copy_image">Copy image</string>
     <string name="preview_image_copied">Image copied</string>
     <string name="preview_copy_image_failed">Couldn't copy image</string>

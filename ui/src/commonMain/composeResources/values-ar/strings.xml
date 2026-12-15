@@ -600,6 +600,7 @@
     <string name="preview_requires_download">حجم هذا الملف %1$s وهو غير منزّل على هذا الجهاز.</string>
     <string name="preview_share_chooser_title">مشاركة</string>
     <string name="preview_share_copy">مشاركة نسخة</string>
+    <string name="preview_open_with">فتح باستخدام</string>
     <string name="preview_copy_image">نسخ الصورة</string>
     <string name="preview_image_copied">تم نسخ الصورة</string>
     <string name="preview_copy_image_failed">تعذر نسخ الصورة</string>

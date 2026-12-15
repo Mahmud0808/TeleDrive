@@ -520,6 +520,7 @@
     <string name="preview_requires_download">Bu dosya %1$s boyutunda ve bu cihaza indirilmedi.</string>
     <string name="preview_share_chooser_title">Paylaş</string>
     <string name="preview_share_copy">Kopyasını paylaş</string>
+    <string name="preview_open_with">Birlikte aç</string>
     <string name="preview_copy_image">Görseli kopyala</string>
     <string name="preview_image_copied">Görsel kopyalandı</string>
     <string name="preview_copy_image_failed">Görsel kopyalanamadı</string>

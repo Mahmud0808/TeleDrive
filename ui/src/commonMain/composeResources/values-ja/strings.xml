@@ -500,6 +500,7 @@
     <string name="preview_requires_download">このファイル (%1$s) はこのデバイスにダウンロードされていません。</string>
     <string name="preview_share_chooser_title">共有</string>
     <string name="preview_share_copy">コピーを共有</string>
+    <string name="preview_open_with">アプリで開く</string>
     <string name="preview_copy_image">画像をコピー</string>
     <string name="preview_image_copied">画像をコピーしました</string>
     <string name="preview_copy_image_failed">画像をコピーできませんでした</string>

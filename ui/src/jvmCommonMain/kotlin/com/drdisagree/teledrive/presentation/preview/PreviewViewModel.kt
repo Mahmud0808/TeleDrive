@@ -251,6 +251,9 @@ class PreviewViewModel(
         return (content.model as? File)?.absolutePath
     }
 
+    fun openablePath(file: DriveFile): String? =
+        file.localPath?.takeIf { File(it).isFile } ?: contentResolver.cachedPathOf(file.id)
+
     suspend fun externalStreamUrl(file: DriveFile): String? {
         val source = mediaSourceFactory.sourceFor(file) ?: return null
         return localStreamServer.serve(file.name, file.mimeType, source)

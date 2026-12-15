@@ -500,6 +500,7 @@
     <string name="preview_requires_download">이 파일은 %1$s이며 이 기기에 다운로드되어 있지 않습니다.</string>
     <string name="preview_share_chooser_title">공유</string>
     <string name="preview_share_copy">사본 공유</string>
+    <string name="preview_open_with">다른 앱으로 열기</string>
     <string name="preview_copy_image">이미지 복사</string>
     <string name="preview_image_copied">이미지 복사됨</string>
     <string name="preview_copy_image_failed">이미지를 복사할 수 없습니다</string>

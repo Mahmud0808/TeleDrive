@@ -5,6 +5,8 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import com.drdisagree.teledrive.desktop.resources.Res as DesktopRes
+import com.drdisagree.teledrive.desktop.resources.preview_open_externally
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.presentation.platform.LocalFileRevealer
@@ -36,6 +38,7 @@ internal fun PreviewOverflowMenu(
     onRename: (DriveFile) -> Unit,
     onTrash: (DriveFile) -> Unit,
     onPlayInAnotherApp: (DriveFile) -> Unit,
+    onOpenExternally: (String) -> Unit,
     onCopyImage: (String, String) -> Unit
 ) {
     val fileRevealer = LocalFileRevealer.current
@@ -58,6 +61,19 @@ internal fun PreviewOverflowMenu(
                 onClick = {
                     onDismiss()
                     onPlayInAnotherApp(file)
+                }
+            )
+        }
+        val openablePath = viewModel.openablePath(file)
+        if (openablePath != null &&
+            file.category != FileCategory.VIDEO &&
+            file.category != FileCategory.AUDIO
+        ) {
+            DropdownMenuItem(
+                text = { Text(stringResource(DesktopRes.string.preview_open_externally)) },
+                onClick = {
+                    onDismiss()
+                    onOpenExternally(openablePath)
                 }
             )
         }

@@ -520,6 +520,7 @@
     <string name="preview_requires_download">यह फ़ाइल %1$s की है और इस डिवाइस पर डाउनलोड नहीं है।</string>
     <string name="preview_share_chooser_title">शेयर करें</string>
     <string name="preview_share_copy">कॉपी शेयर करें</string>
+    <string name="preview_open_with">इसके साथ खोलें</string>
     <string name="preview_copy_image">इमेज कॉपी करें</string>
     <string name="preview_image_copied">इमेज कॉपी हो गई</string>
     <string name="preview_copy_image_failed">इमेज कॉपी नहीं हो सकी</string>

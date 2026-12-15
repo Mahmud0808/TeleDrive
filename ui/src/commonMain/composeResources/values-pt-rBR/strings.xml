@@ -520,6 +520,7 @@
     <string name="preview_requires_download">Este arquivo tem %1$s e não foi baixado neste dispositivo.</string>
     <string name="preview_share_chooser_title">Compartilhar</string>
     <string name="preview_share_copy">Compartilhar uma cópia</string>
+    <string name="preview_open_with">Abrir com</string>
     <string name="preview_copy_image">Copiar imagem</string>
     <string name="preview_image_copied">Imagem copiada</string>
     <string name="preview_copy_image_failed">Não foi possível copiar a imagem</string>
