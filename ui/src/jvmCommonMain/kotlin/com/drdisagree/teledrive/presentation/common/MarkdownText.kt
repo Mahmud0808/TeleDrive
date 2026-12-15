@@ -1,16 +1,18 @@
 package com.drdisagree.teledrive.presentation.common
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import com.drdisagree.teledrive.presentation.common.markdown.MarkdownBlock
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.unit.Density
+import com.mikepenz.markdown.m3.Markdown
 
-/** Anything it does not recognize stays as written, so no text is lost to the parser. */
 @Composable
 fun MarkdownText(
     text: String,
@@ -18,16 +20,17 @@ fun MarkdownText(
     modifier: Modifier = Modifier,
     textScale: Float = 1f
 ) {
-    val linkColor = MaterialTheme.colorScheme.primary
-    val quoteColor = MaterialTheme.colorScheme.onSurfaceVariant
-
-    Column(modifier = modifier.fillMaxWidth()) {
-        text.lines().forEach { line ->
-            if (line.isBlank()) {
-                Spacer(Modifier.height(8.dp))
-            } else {
-                MarkdownBlock(line, textScale, linkColor, quoteColor, onOpenUrl)
-            }
+    val density = LocalDensity.current
+    val openUrl by rememberUpdatedState(onOpenUrl)
+    val uriHandler = remember {
+        object : UriHandler {
+            override fun openUri(uri: String) = openUrl(uri)
         }
+    }
+    CompositionLocalProvider(
+        LocalUriHandler provides uriHandler,
+        LocalDensity provides Density(density.density, density.fontScale * textScale)
+    ) {
+        Markdown(content = text, modifier = modifier.fillMaxWidth())
     }
 }

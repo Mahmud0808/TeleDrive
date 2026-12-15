@@ -28,6 +28,7 @@ kotlin {
             dependsOn(commonMain.get())
             dependencies {
                 implementation(libs.archivekodec.io)
+                implementation(libs.markdown.renderer.m3)
                 implementation(libs.kitepdf.compose.viewer)
             }
         }
