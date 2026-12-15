@@ -15,7 +15,6 @@ import com.drdisagree.teledrive.presentation.preview.document.SheetContent
 import com.drdisagree.teledrive.resources.preview_fetch_failed
 import com.drdisagree.teledrive.resources.preview_no_copy_available
 import com.drdisagree.teledrive.resources.preview_no_preview_for_type
-import com.drdisagree.teledrive.resources.preview_only_zip
 import com.drdisagree.teledrive.resources.preview_read_failed
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.files.AppStoragePaths
@@ -39,7 +38,6 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
-import net.lingala.zip4j.ZipFile
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
@@ -175,7 +173,7 @@ class PreviewContentResolver(
             MimeTypes.isPdf(file.mimeType) -> PreviewContent.Pdf(path)
             format != null -> readDocument(format, path, file.name)
             isTextFile(file) -> readText(path)
-            MimeTypes.isArchive(file.mimeType) -> readArchive(file, path)
+            MimeTypes.isArchive(file.mimeType) -> readArchive(path)
             MimeTypes.isApk(file.mimeType, file.name) -> readApk(path)
             else -> PreviewContent.Unsupported(Res.string.preview_no_preview_for_type)
         }
@@ -236,21 +234,11 @@ class PreviewContentResolver(
         PreviewContent.PlainText(String(bytes, Charsets.UTF_8), truncated)
     }.getOrElse { PreviewContent.Failed(Res.string.preview_read_failed) }
 
-    private fun readArchive(file: DriveFile, path: String): PreviewContent {
-        if (file.mimeType != "application/zip") {
-            return PreviewContent.Unsupported(Res.string.preview_only_zip)
-        }
-        return runCatching {
-            val entries = ZipFile(path).fileHeaders.map { header ->
-                ArchiveEntry(
-                    name = header.fileName,
-                    sizeBytes = header.uncompressedSize,
-                    compressedBytes = header.compressedSize,
-                    isDirectory = header.isDirectory
-                )
-            }
-            PreviewContent.Archive(entries, "ZIP")
-        }.getOrElse { PreviewContent.Failed(Res.string.preview_archive_failed) }
+    private fun readArchive(path: String): PreviewContent = runCatching {
+        ArchiveListing.read(path)
+    }.getOrElse { failure ->
+        SafeLog.w(TAG, "Archive preview failed", failure)
+        PreviewContent.Failed(Res.string.preview_archive_failed)
     }
 
     private suspend fun fetchToCache(

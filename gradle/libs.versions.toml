@@ -33,7 +33,6 @@ telephoto = "0.19.0"
 biometric = "1.1.0"
 documentfile = "1.1.0"
 exifinterface = "1.4.2"
-zip4j = "2.11.6"
 tdlib = "1.8.56"
 tdlight = "3.5.5+td.1.8.66"
 #noinspection UnusedVersionCatalogEntry
@@ -50,6 +49,7 @@ vlcj = "4.12.1"
 metadataExtractor = "2.19.0"
 pdfbox = "3.0.5"
 kitepdf = "0.14.0"
+archivekodec = "0.2.0"
 turbine = "1.2.1"
 coroutinesTest = "1.11.0"
 
@@ -124,7 +124,7 @@ telephoto-zoomable = { group = "me.saket.telephoto", name = "zoomable", version.
 androidx-biometric = { group = "androidx.biometric", name = "biometric", version.ref = "biometric" }
 androidx-documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfile" }
 androidx-exifinterface = { group = "androidx.exifinterface", name = "exifinterface", version.ref = "exifinterface" }
-zip4j = { group = "net.lingala.zip4j", name = "zip4j", version.ref = "zip4j" }
+archivekodec-io = { group = "io.github.yuroyami", name = "archivekodec-io", version.ref = "archivekodec" }
 tdlib = { group = "com.github.tdlibx", name = "td", version.ref = "tdlib" }
 tdlight-java = { group = "it.tdlight", name = "tdlight-java", version.ref = "tdlight" }
 cmp-material3 = { group = "org.jetbrains.compose.material3", name = "material3", version.ref = "cmpMaterial3" }

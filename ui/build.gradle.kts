@@ -27,7 +27,7 @@ kotlin {
         val jvmCommonMain = create("jvmCommonMain") {
             dependsOn(commonMain.get())
             dependencies {
-                implementation(libs.zip4j)
+                implementation(libs.archivekodec.io)
                 implementation(libs.kitepdf.compose.viewer)
             }
         }
