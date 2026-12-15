@@ -119,6 +119,7 @@ androidx-media3-decoder-ffmpeg = { group = "androidx.media3", name = "media3-dec
 
 coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
 material-kolor = { group = "com.materialkolor", name = "material-kolor", version.ref = "materialKolor" }
+coil-gif = { group = "io.coil-kt.coil3", name = "coil-gif", version.ref = "coil" }
 coil-video = { group = "io.coil-kt.coil3", name = "coil-video", version.ref = "coil" }
 telephoto-zoomable-coil = { group = "me.saket.telephoto", name = "zoomable-image-coil3", version.ref = "telephoto" }
 telephoto-zoomable = { group = "me.saket.telephoto", name = "zoomable", version.ref = "telephoto" }
@@ -131,6 +132,7 @@ datatable = { group = "com.seanproctor", name = "datatable", version.ref = "data
 archivekodec-io = { group = "io.github.yuroyami", name = "archivekodec-io", version.ref = "archivekodec" }
 tdlib = { group = "com.github.tdlibx", name = "td", version.ref = "tdlib" }
 tdlight-java = { group = "it.tdlight", name = "tdlight-java", version.ref = "tdlight" }
+compose-animatedimage = { group = "org.jetbrains.compose.components", name = "components-animatedimage", version.ref = "composeMultiplatform" }
 cmp-material3 = { group = "org.jetbrains.compose.material3", name = "material3", version.ref = "cmpMaterial3" }
 cmp-components-resources = { group = "org.jetbrains.compose.components", name = "components-resources", version.ref = "composeMultiplatform" }
 cmp-material-icons-extended = { group = "org.jetbrains.compose.material", name = "material-icons-extended", version.ref = "cmpMaterialIcons" }

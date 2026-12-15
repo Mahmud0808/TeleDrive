@@ -50,6 +50,7 @@ dependencies {
     implementation(libs.cmp.material3)
     implementation(libs.kotlinx.coroutines.swing)
     implementation(libs.coil.compose)
+    implementation(libs.compose.animatedimage)
     implementation(libs.telephoto.zoomable)
     implementation(libs.telephoto.zoomable)
     implementation(platform(libs.koin.bom))
@@ -61,6 +62,7 @@ dependencies {
     implementation(libs.pdfbox)
     testImplementation(libs.junit)
     testImplementation(libs.koin.test)
+    testImplementation(libs.cmp.ui.test.junit4)
 }
 
 // The bundled VLC is a Windows-only payload (win64 archive, libvlc.dll). On any

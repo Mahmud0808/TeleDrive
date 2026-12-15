@@ -1,7 +1,10 @@
 package com.drdisagree.teledrive.core.media
 
+import android.os.Build
 import androidx.media3.common.util.UnstableApi
 import coil3.ImageLoader
+import coil3.gif.AnimatedImageDecoder
+import coil3.gif.GifDecoder
 import coil3.key.Keyer
 import coil3.request.Options
 import coil3.request.crossfade
@@ -18,6 +21,11 @@ val mediaModule = module {
             .components {
                 add(ThumbnailFetcherFactory(get<ThumbnailStore>()))
                 add(Keyer<ThumbnailModel> { data, _: Options -> thumbnailCacheKey(data.fileId) })
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    add(AnimatedImageDecoder.Factory())
+                } else {
+                    add(GifDecoder.Factory())
+                }
             }
             .crossfade(true)
             .build()

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -74,6 +75,7 @@ import com.drdisagree.teledrive.resources.preview_preparing
 import com.drdisagree.teledrive.resources.preview_progress_bytes
 import com.drdisagree.teledrive.resources.preview_truncated_download_view
 import me.saket.telephoto.zoomable.ZoomSpec
+import org.jetbrains.compose.animatedimage.animate
 import me.saket.telephoto.zoomable.ZoomableContentLocation
 import me.saket.telephoto.zoomable.rememberZoomableState
 import me.saket.telephoto.zoomable.zoomable
@@ -167,26 +169,43 @@ internal fun PreviewPane(
                             )
                         }
                     }
-                    AsyncImage(
-                        model = current.model,
-                        contentDescription = file.name,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .zoomable(state = zoomState, onClick = { onImageClick() }),
-                        contentScale = ContentScale.Fit,
-                        onState = { state ->
-                            when (state) {
-                                is AsyncImagePainter.State.Error -> {
-                                    SafeLog.w(TAG, "Image decode failed", state.result.throwable)
-                                    undecodable = true
-                                }
-                                is AsyncImagePainter.State.Success ->
-                                    imageSize = state.painter.intrinsicSize
-
-                                else -> Unit
-                            }
+                    val imageModifier = Modifier
+                        .fillMaxSize()
+                        .zoomable(state = zoomState, onClick = { onImageClick() })
+                    val animated = rememberAnimatedGif(current.model, file.mimeType)
+                    if (animated != null) {
+                        LaunchedEffect(animated) {
+                            imageSize = Size(
+                                animated.codec.width.toFloat(),
+                                animated.codec.height.toFloat()
+                            )
                         }
-                    )
+                        Image(
+                            bitmap = animated.animate(),
+                            contentDescription = file.name,
+                            modifier = imageModifier,
+                            contentScale = ContentScale.Fit
+                        )
+                    } else {
+                        AsyncImage(
+                            model = current.model,
+                            contentDescription = file.name,
+                            modifier = imageModifier,
+                            contentScale = ContentScale.Fit,
+                            onState = { state ->
+                                when (state) {
+                                    is AsyncImagePainter.State.Error -> {
+                                        SafeLog.w(TAG, "Image decode failed", state.result.throwable)
+                                        undecodable = true
+                                    }
+                                    is AsyncImagePainter.State.Success ->
+                                        imageSize = state.painter.intrinsicSize
+
+                                    else -> Unit
+                                }
+                            }
+                        )
+                    }
                 }
             }
 
