@@ -1,6 +1,8 @@
 package com.drdisagree.teledrive.presentation.components
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Android
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.Code
@@ -14,8 +16,12 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Photo
+import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Slideshow
+import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -38,7 +44,13 @@ object FolderIcons {
         "favorite" to Icons.Filled.Favorite,
         "star" to Icons.Filled.Star,
         "cloud" to Icons.Filled.Cloud,
-        "lock" to Icons.Filled.Lock
+        "lock" to Icons.Filled.Lock,
+        "book" to Icons.AutoMirrored.Filled.MenuBook,
+        "pdf" to Icons.Filled.PictureAsPdf,
+        "spreadsheet" to Icons.Filled.TableChart,
+        "slides" to Icons.Filled.Slideshow,
+        "apps" to Icons.Filled.Android,
+        "games" to Icons.Filled.SportsEsports
     )
 
     val colors: List<Color> = listOf(
