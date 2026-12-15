@@ -10,9 +10,7 @@ import com.drdisagree.teledrive.resources.preview_archive_failed
 import com.drdisagree.teledrive.resources.preview_document_empty
 import com.drdisagree.teledrive.resources.preview_document_failed
 import com.drdisagree.teledrive.presentation.preview.document.CsvReader
-import com.drdisagree.teledrive.presentation.preview.document.DocumentContent
 import com.drdisagree.teledrive.presentation.preview.document.DocumentFormat
-import com.drdisagree.teledrive.presentation.preview.document.EpubReader
 import com.drdisagree.teledrive.presentation.preview.document.SheetContent
 import com.drdisagree.teledrive.resources.preview_fetch_failed
 import com.drdisagree.teledrive.resources.preview_no_copy_available
@@ -196,7 +194,7 @@ class PreviewContentResolver(
             DocumentFormat.RTF,
             DocumentFormat.XLSX,
             DocumentFormat.ODS -> PreviewContent.OpenExternally(path)
-            DocumentFormat.EPUB -> document(EpubReader.read(source))
+            DocumentFormat.EPUB -> PreviewContent.Pdf(path)
             DocumentFormat.CSV -> spreadsheet(CsvReader.read(source, ',', name))
             DocumentFormat.TSV -> spreadsheet(CsvReader.read(source, '\t', name))
         }
@@ -204,13 +202,6 @@ class PreviewContentResolver(
         SafeLog.w(TAG, "Document preview failed", failure)
         PreviewContent.Failed(Res.string.preview_document_failed)
     }
-
-    private fun document(content: DocumentContent): PreviewContent =
-        if (content.blocks.isEmpty()) {
-            PreviewContent.Unsupported(Res.string.preview_document_empty)
-        } else {
-            PreviewContent.Document(content)
-        }
 
     private fun spreadsheet(sheets: List<SheetContent>): PreviewContent =
         if (sheets.all { sheet -> sheet.rows.all { row -> row.all(String::isBlank) } }) {

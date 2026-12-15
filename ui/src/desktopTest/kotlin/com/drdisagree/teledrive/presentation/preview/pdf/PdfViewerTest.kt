@@ -18,6 +18,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performTextInput
+import io.github.yuroyami.kitepdf.PdfDocument
 import io.github.yuroyami.kitepdf.core.KiteSearchOptions
 import io.github.yuroyami.kitepdf.text.search
 import java.io.File
@@ -38,7 +39,7 @@ class PdfViewerTest {
     fun `opens a pdf and finds text on the right pages`() {
         OpenedPdf.open(pdf).use { opened ->
             assertEquals(3, opened.document.pageCount)
-            val hits = opened.document.search("invoice", KiteSearchOptions()).toList()
+            val hits = (opened.document as PdfDocument).search("invoice", KiteSearchOptions()).toList()
             assertEquals(listOf(0, 2), hits.map { it.pageIndex })
         }
     }
@@ -179,6 +180,16 @@ class PdfViewerTest {
         rule.mainClock.advanceTimeBy(3_000)
         rule.waitForIdle()
         assertTrue(!rule.onAllNodesWithTextMatchesExists(Regex("\\d / 6")))
+    }
+
+    @Test
+    fun `an epub opens as a book`() {
+        val book = TestEpub.write(listOf("First chapter text", "Second chapter text"))
+        OpenedPdf.open(book).use { opened -> assertTrue(opened.document.pageCount >= 2) }
+        rule.setContent { PdfViewer(path = book.absolutePath) { BasicText("fallback") } }
+        rule.waitUntil(5_000) { rule.onAllNodesWithTextMatchesExists(Regex("Page 1.*")) || rule.onAllNodesWithContentDescriptionMatchesExists(Regex("Page 1.*")) }
+        assertTrue(!rule.onAllNodesWithTextExists("fallback"))
+        assertTrue(!rule.onAllNodesWithContentDescriptionExists("Search in document"))
     }
 
     private companion object {

@@ -18,3 +18,10 @@ internal fun ComposeContentTestRule.onAllNodesWithTextMatchesExists(pattern: Reg
             node.config.getOrElse(SemanticsProperties.Text) { emptyList() }.any { pattern.matches(it.text) }
         }
     ).fetchSemanticsNodes().isNotEmpty()
+
+internal fun ComposeContentTestRule.onAllNodesWithContentDescriptionMatchesExists(pattern: Regex): Boolean =
+    onAllNodes(
+        SemanticsMatcher("description matches $pattern") { node ->
+            node.config.getOrElse(SemanticsProperties.ContentDescription) { emptyList() }.any { pattern.matches(it) }
+        }
+    ).fetchSemanticsNodes().isNotEmpty()

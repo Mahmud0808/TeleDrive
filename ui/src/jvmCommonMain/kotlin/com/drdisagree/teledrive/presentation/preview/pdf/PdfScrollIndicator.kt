@@ -36,7 +36,7 @@ import kotlinx.coroutines.withContext
 @Composable
 internal fun BoxScope.PdfScrollIndicator(
     state: KiteDocViewState,
-    document: PdfDocument,
+    document: PdfDocument?,
     contentPadding: PaddingValues,
     showPageNumber: Boolean
 ) {
@@ -52,6 +52,7 @@ internal fun BoxScope.PdfScrollIndicator(
         }
     }
     val aspects by produceState<FloatArray?>(null, document) {
+        if (document == null) return@produceState
         value = withContext(Dispatchers.Default) {
             val pages = document.pages
             FloatArray(pages.size) { index ->
@@ -60,8 +61,7 @@ internal fun BoxScope.PdfScrollIndicator(
             }
         }
     }
-    val heights = aspects ?: return
-    if (heights.size < 2) return
+    val heights = aspects
 
     val thumbColor = MaterialTheme.colorScheme.primary
     AnimatedVisibility(
@@ -71,7 +71,7 @@ internal fun BoxScope.PdfScrollIndicator(
         modifier = Modifier.matchParentSize()
     ) {
         Box(Modifier.fillMaxSize()) {
-            Box(
+            if (heights != null && heights.size > 1) Box(
                 Modifier
                     .fillMaxSize()
                     .drawWithCache {

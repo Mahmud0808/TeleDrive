@@ -56,6 +56,7 @@ import io.github.yuroyami.kitepdf.compose.KiteRenderSpec
 import io.github.yuroyami.kitepdf.compose.KiteSelectionMenu
 import io.github.yuroyami.kitepdf.compose.KiteSelectionMenuItem
 import io.github.yuroyami.kitepdf.compose.rememberKiteDocViewState
+import io.github.yuroyami.kitepdf.core.KiteDocument
 import io.github.yuroyami.kitepdf.core.KiteSearchHit
 import io.github.yuroyami.kitepdf.core.KiteSearchOptions
 import io.github.yuroyami.kitepdf.text.search
@@ -102,7 +103,7 @@ fun PdfViewer(
 
 @Composable
 private fun PdfDocumentView(
-    document: PdfDocument,
+    document: KiteDocument,
     modifier: Modifier,
     contentPadding: PaddingValues,
     controlsVisible: Boolean,
@@ -111,6 +112,7 @@ private fun PdfDocumentView(
     onToggleFullscreen: () -> Unit
 ) {
     val state = rememberKiteDocViewState(document)
+    val pdf = document as? PdfDocument
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val copy: (String) -> Unit = { text ->
@@ -129,14 +131,14 @@ private fun PdfDocumentView(
     }
 
     LaunchedEffect(document, query) {
-        if (query.isBlank()) {
+        if (pdf == null || query.isBlank()) {
             hits = emptyList()
             searchedQuery = ""
             return@LaunchedEffect
         }
         delay(SEARCH_DEBOUNCE_MS)
         val found = withContext(Dispatchers.Default) {
-            document.search(query, KiteSearchOptions())
+            pdf.search(query, KiteSearchOptions())
                 .onEach { ensureActive() }
                 .take(MAX_HITS)
                 .toList()
@@ -169,7 +171,7 @@ private fun PdfDocumentView(
                 val shortcut = event.type == KeyEventType.KeyDown &&
                     (event.isCtrlPressed || event.isMetaPressed)
                 when {
-                    shortcut && event.key == Key.F -> {
+                    shortcut && event.key == Key.F && pdf != null -> {
                         searching = true
                         true
                     }
@@ -197,7 +199,7 @@ private fun PdfDocumentView(
             }
     ) {
         val copyLabel = stringResource(Res.string.preview_pdf_copy)
-        PdfPageUnderlay(state = state, document = document, color = PAGE_COLOR)
+        if (pdf != null) PdfPageUnderlay(state = state, document = pdf, color = PAGE_COLOR)
         KiteDocView(
             state = state,
             modifier = Modifier.fillMaxSize(),
@@ -215,7 +217,7 @@ private fun PdfDocumentView(
         )
         PdfScrollIndicator(
             state = state,
-            document = document,
+            document = pdf,
             contentPadding = contentPadding,
             showPageNumber = !searching
         )
@@ -261,10 +263,12 @@ private fun PdfDocumentView(
                         }
                     }
                 }
-                val searchLabel = stringResource(Res.string.preview_pdf_search)
-                IconTooltip(label = searchLabel) {
-                    SmallFloatingActionButton(onClick = { searching = true }) {
-                        Icon(Icons.Filled.Search, contentDescription = searchLabel)
+                if (pdf != null) {
+                    val searchLabel = stringResource(Res.string.preview_pdf_search)
+                    IconTooltip(label = searchLabel) {
+                        SmallFloatingActionButton(onClick = { searching = true }) {
+                            Icon(Icons.Filled.Search, contentDescription = searchLabel)
+                        }
                     }
                 }
             }

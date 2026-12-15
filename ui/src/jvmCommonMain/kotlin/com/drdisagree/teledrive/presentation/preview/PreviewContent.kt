@@ -2,7 +2,6 @@ package com.drdisagree.teledrive.presentation.preview
 
 import org.jetbrains.compose.resources.StringResource
 import com.drdisagree.teledrive.core.media.MediaPart
-import com.drdisagree.teledrive.presentation.preview.document.DocumentContent
 import com.drdisagree.teledrive.presentation.preview.document.SheetContent
 
 sealed interface PreviewContent {
@@ -29,8 +28,6 @@ sealed interface PreviewContent {
     data class OpenExternally(val path: String) : PreviewContent
 
     data class PlainText(val text: String, val truncated: Boolean) : PreviewContent
-
-    data class Document(val content: DocumentContent) : PreviewContent
 
     data class Spreadsheet(val sheets: List<SheetContent>) : PreviewContent
 

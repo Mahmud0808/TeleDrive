@@ -64,7 +64,6 @@ import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.platform.LocalUrlOpener
 import com.drdisagree.teledrive.presentation.preview.pdf.PdfViewer
 import com.drdisagree.teledrive.presentation.preview.PreviewContent
-import com.drdisagree.teledrive.presentation.preview.DocumentPreview
 import com.drdisagree.teledrive.presentation.preview.SpreadsheetPreview
 import com.drdisagree.teledrive.presentation.preview.PreviewViewModel
 import com.drdisagree.teledrive.resources.Res
@@ -233,12 +232,6 @@ internal fun PreviewPane(
                 file = file,
                 path = current.path,
                 snackbarHostState = snackbarHostState
-            )
-
-            is PreviewContent.Document -> DocumentPreview(
-                content = current.content,
-                contentPadding = PaddingValues(24.dp),
-                onOpenUrl = { url -> urlOpener.open(url) }
             )
 
             is PreviewContent.Spreadsheet -> SpreadsheetPreview(

@@ -54,7 +54,6 @@ import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.ErrorState
 import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.components.iconFor
-import com.drdisagree.teledrive.presentation.preview.DocumentPreview
 import com.drdisagree.teledrive.presentation.preview.MediaPlayer
 import com.drdisagree.teledrive.presentation.preview.PlayerSession
 import com.drdisagree.teledrive.presentation.preview.PreviewContent
@@ -261,17 +260,6 @@ internal fun PreviewPage(
         }
 
         is PreviewContent.Archive -> ArchiveList(content)
-        is PreviewContent.Document -> {
-            val linkContext = LocalContext.current
-            DocumentPreview(
-                content = content.content,
-                contentPadding = previewContentPadding(),
-                onOpenUrl = { url -> openUrl(linkContext, url) },
-                textScale = textScale,
-                modifier = pinchToScale
-            )
-        }
-
         is PreviewContent.Spreadsheet -> SpreadsheetPreview(
             sheets = content.sheets,
             contentPadding = previewContentPadding()
