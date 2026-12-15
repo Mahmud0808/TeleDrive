@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.Composable
+import com.seanproctor.datatable.DataTableScrollState
 
 @Composable
 expect fun BoxScope.VerticalScrollbar(state: ScrollState, padding: PaddingValues = PaddingValues())
@@ -15,3 +16,6 @@ expect fun BoxScope.VerticalScrollbar(state: LazyListState, padding: PaddingValu
 
 @Composable
 expect fun BoxScope.VerticalScrollbar(state: LazyGridState, padding: PaddingValues = PaddingValues())
+
+@Composable
+expect fun BoxScope.VerticalScrollbar(state: DataTableScrollState, padding: PaddingValues = PaddingValues())

@@ -50,6 +50,7 @@ metadataExtractor = "2.19.0"
 pdfbox = "3.0.5"
 kitepdf = "0.14.0"
 archivekodec = "0.2.0"
+datatable = "0.14.0"
 markdownRenderer = "0.46.0"
 turbine = "1.2.1"
 coroutinesTest = "1.11.0"
@@ -126,6 +127,7 @@ androidx-biometric = { group = "androidx.biometric", name = "biometric", version
 androidx-documentfile = { group = "androidx.documentfile", name = "documentfile", version.ref = "documentfile" }
 androidx-exifinterface = { group = "androidx.exifinterface", name = "exifinterface", version.ref = "exifinterface" }
 markdown-renderer-m3 = { group = "com.mikepenz", name = "multiplatform-markdown-renderer-m3", version.ref = "markdownRenderer" }
+datatable = { group = "com.seanproctor", name = "datatable", version.ref = "datatable" }
 archivekodec-io = { group = "io.github.yuroyami", name = "archivekodec-io", version.ref = "archivekodec" }
 tdlib = { group = "com.github.tdlibx", name = "td", version.ref = "tdlib" }
 tdlight-java = { group = "it.tdlight", name = "tdlight-java", version.ref = "tdlight" }
