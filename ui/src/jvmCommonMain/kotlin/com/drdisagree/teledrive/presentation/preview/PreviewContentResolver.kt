@@ -12,15 +12,8 @@ import com.drdisagree.teledrive.resources.preview_document_failed
 import com.drdisagree.teledrive.presentation.preview.document.CsvReader
 import com.drdisagree.teledrive.presentation.preview.document.DocumentContent
 import com.drdisagree.teledrive.presentation.preview.document.DocumentFormat
-import com.drdisagree.teledrive.presentation.preview.document.DocxReader
 import com.drdisagree.teledrive.presentation.preview.document.EpubReader
-import com.drdisagree.teledrive.presentation.preview.document.OdpReader
-import com.drdisagree.teledrive.presentation.preview.document.OdsReader
-import com.drdisagree.teledrive.presentation.preview.document.OdtReader
-import com.drdisagree.teledrive.presentation.preview.document.PptxReader
-import com.drdisagree.teledrive.presentation.preview.document.RtfReader
 import com.drdisagree.teledrive.presentation.preview.document.SheetContent
-import com.drdisagree.teledrive.presentation.preview.document.XlsxReader
 import com.drdisagree.teledrive.resources.preview_fetch_failed
 import com.drdisagree.teledrive.resources.preview_no_copy_available
 import com.drdisagree.teledrive.resources.preview_no_preview_for_type
@@ -196,14 +189,14 @@ class PreviewContentResolver(
     private fun readDocument(format: DocumentFormat, path: String, name: String): PreviewContent = runCatching {
         val source = File(path)
         when (format) {
-            DocumentFormat.DOCX -> document(DocxReader.read(source))
-            DocumentFormat.ODT -> document(OdtReader.read(source))
-            DocumentFormat.PPTX -> document(PptxReader.read(source))
-            DocumentFormat.ODP -> document(OdpReader.read(source))
+            DocumentFormat.DOCX,
+            DocumentFormat.ODT,
+            DocumentFormat.PPTX,
+            DocumentFormat.ODP,
+            DocumentFormat.RTF,
+            DocumentFormat.XLSX,
+            DocumentFormat.ODS -> PreviewContent.OpenExternally(path)
             DocumentFormat.EPUB -> document(EpubReader.read(source))
-            DocumentFormat.RTF -> document(RtfReader.read(source))
-            DocumentFormat.XLSX -> spreadsheet(XlsxReader.read(source))
-            DocumentFormat.ODS -> spreadsheet(OdsReader.read(source))
             DocumentFormat.CSV -> spreadsheet(CsvReader.read(source, ',', name))
             DocumentFormat.TSV -> spreadsheet(CsvReader.read(source, '\t', name))
         }

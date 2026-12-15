@@ -59,6 +59,7 @@ import com.drdisagree.teledrive.presentation.common.MarkdownText
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.ErrorState
 import com.drdisagree.teledrive.presentation.components.LoadingState
+import com.drdisagree.teledrive.presentation.components.iconFor
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.platform.LocalUrlOpener
 import com.drdisagree.teledrive.presentation.preview.pdf.PdfViewer
@@ -226,6 +227,13 @@ internal fun PreviewPane(
                     )
                 }
             }
+
+            is PreviewContent.OpenExternally -> OpenExternallyState(
+                icon = iconFor(file.name, file.mimeType),
+                file = file,
+                path = current.path,
+                snackbarHostState = snackbarHostState
+            )
 
             is PreviewContent.Document -> DocumentPreview(
                 content = current.content,

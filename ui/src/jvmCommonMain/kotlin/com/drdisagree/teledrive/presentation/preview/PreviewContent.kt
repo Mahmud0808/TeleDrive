@@ -26,6 +26,8 @@ sealed interface PreviewContent {
 
     data class Pdf(val path: String) : PreviewContent
 
+    data class OpenExternally(val path: String) : PreviewContent
+
     data class PlainText(val text: String, val truncated: Boolean) : PreviewContent
 
     data class Document(val content: DocumentContent) : PreviewContent

@@ -47,11 +47,13 @@ import com.drdisagree.teledrive.presentation.common.LinkedText
 import com.drdisagree.teledrive.presentation.common.MarkdownText
 import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.common.normalizeUrl
+import com.drdisagree.teledrive.presentation.common.openWith
 import com.drdisagree.teledrive.presentation.common.scaledBy
 import com.drdisagree.teledrive.presentation.common.soleUrlOf
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.ErrorState
 import com.drdisagree.teledrive.presentation.components.LoadingState
+import com.drdisagree.teledrive.presentation.components.iconFor
 import com.drdisagree.teledrive.presentation.preview.DocumentPreview
 import com.drdisagree.teledrive.presentation.preview.MediaPlayer
 import com.drdisagree.teledrive.presentation.preview.PlayerSession
@@ -67,6 +69,7 @@ import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_download
 import com.drdisagree.teledrive.resources.preview_download_view
 import com.drdisagree.teledrive.resources.preview_no_preview
+import com.drdisagree.teledrive.resources.preview_open_with
 import com.drdisagree.teledrive.resources.preview_pdf_open_failed
 import com.drdisagree.teledrive.resources.preview_preparing
 import com.drdisagree.teledrive.resources.preview_progress_bytes
@@ -284,6 +287,18 @@ internal fun PreviewPage(
             actionLabel = stringResource(Res.string.common_download),
             onAction = onDownload
         )
+
+        is PreviewContent.OpenExternally -> {
+            val openContext = LocalContext.current
+            val chooserTitle = stringResource(Res.string.preview_open_with)
+            EmptyState(
+                icon = iconFor(file.name, file.mimeType),
+                title = stringResource(Res.string.preview_no_preview),
+                description = Formatters.bytes(file.sizeBytes),
+                actionLabel = chooserTitle,
+                onAction = { openWith(openContext, content.path, file.mimeType, chooserTitle) }
+            )
+        }
 
         is PreviewContent.Unsupported -> EmptyState(
             icon = Icons.Outlined.Description,

@@ -89,6 +89,7 @@ import com.drdisagree.teledrive.core.media.TelegramDataSourceFactory
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
+import com.drdisagree.teledrive.presentation.common.openWith
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
@@ -653,14 +654,6 @@ private suspend fun playInAnotherApp(
     } catch (_: ActivityNotFoundException) {
         PlayFailure.NO_APP
     }
-}
-
-private fun openWith(context: Context, path: String, mimeType: String, chooserTitle: String) {
-    val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", File(path))
-    val intent = Intent(Intent.ACTION_VIEW)
-        .setDataAndType(uri, mimeType.ifBlank { "*/*" })
-        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    context.startActivity(Intent.createChooser(intent, chooserTitle))
 }
 
 private fun shareFile(context: Context, file: DriveFile, chooserTitle: String) {
