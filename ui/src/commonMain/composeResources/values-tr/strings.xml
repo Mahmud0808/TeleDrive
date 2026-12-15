@@ -822,6 +822,7 @@
     <string name="settings_pure_black_summary">Koyu modda siyah arka plan kullan.</string>
     <string name="settings_app_icon_note_android">Bazı başlatıcılar simge değiştiğinde ana ekran kısayolunu kaldırır.</string>
     <string name="settings_app_icon_note_desktop">TeleDrive çalışırken pencere ve görev çubuğu simgesini değiştirir.</string>
+    <string name="settings_export_icon">Simgeyi dışa aktar</string>
     <string name="theme_dark">Koyu</string>
     <string name="theme_light">Açık</string>
     <string name="theme_system">Sistemi izle</string>

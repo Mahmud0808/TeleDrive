@@ -802,6 +802,7 @@
     <string name="settings_pure_black_summary">深色模式下使用纯黑背景。</string>
     <string name="settings_app_icon_note_android">部分启动器会在图标更改时移除主屏幕快捷方式。</string>
     <string name="settings_app_icon_note_desktop">在 TeleDrive 运行时更改窗口和任务栏图标。</string>
+    <string name="settings_export_icon">导出图标</string>
     <string name="theme_dark">深色</string>
     <string name="theme_light">浅色</string>
     <string name="theme_system">跟随系统</string>

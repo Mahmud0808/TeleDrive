@@ -862,6 +862,7 @@
     <string name="settings_pure_black_summary">Czarne tło w trybie ciemnym.</string>
     <string name="settings_app_icon_note_android">Niektóre launchery usuwają skrót z ekranu głównego, gdy zmienia się ikona.</string>
     <string name="settings_app_icon_note_desktop">Zmienia ikonę okna i paska zadań, gdy TeleDrive działa.</string>
+    <string name="settings_export_icon">Eksportuj ikonę</string>
     <string name="theme_dark">Ciemny</string>
     <string name="theme_light">Jasny</string>
     <string name="theme_system">Zgodnie z systemem</string>

@@ -842,6 +842,7 @@
     <string name="settings_pure_black_summary">Utiliser un fond noir en mode sombre.</string>
     <string name="settings_app_icon_note_android">Certains lanceurs suppriment le raccourci de l'écran d'accueil quand l'icône change.</string>
     <string name="settings_app_icon_note_desktop">Change l'icône de la fenêtre et de la barre des tâches pendant que TeleDrive est ouvert.</string>
+    <string name="settings_export_icon">Exporter l'icône</string>
     <string name="theme_dark">Sombre</string>
     <string name="theme_light">Clair</string>
     <string name="theme_system">Suivre le système</string>

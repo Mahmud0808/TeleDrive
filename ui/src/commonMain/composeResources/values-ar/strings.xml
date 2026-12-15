@@ -902,6 +902,7 @@
     <string name="settings_pure_black_summary">استخدام خلفية سوداء في الوضع الداكن.</string>
     <string name="settings_app_icon_note_android">تزيل بعض المشغلات اختصار الشاشة الرئيسية عند تغيير الأيقونة.</string>
     <string name="settings_app_icon_note_desktop">يغيّر أيقونة النافذة وشريط المهام أثناء تشغيل TeleDrive.</string>
+    <string name="settings_export_icon">تصدير الأيقونة</string>
     <string name="theme_dark">داكن</string>
     <string name="theme_light">فاتح</string>
     <string name="theme_system">حسب النظام</string>

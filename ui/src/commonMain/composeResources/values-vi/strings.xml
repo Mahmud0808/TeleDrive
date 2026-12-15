@@ -802,6 +802,7 @@
     <string name="settings_pure_black_summary">Dùng nền đen trong chế độ tối.</string>
     <string name="settings_app_icon_note_android">Một số trình khởi chạy sẽ xóa lối tắt trên màn hình chính khi biểu tượng thay đổi.</string>
     <string name="settings_app_icon_note_desktop">Đổi biểu tượng cửa sổ và thanh tác vụ khi TeleDrive đang chạy.</string>
+    <string name="settings_export_icon">Xuất biểu tượng</string>
     <string name="theme_dark">Tối</string>
     <string name="theme_light">Sáng</string>
     <string name="theme_system">Mặc định của hệ thống</string>

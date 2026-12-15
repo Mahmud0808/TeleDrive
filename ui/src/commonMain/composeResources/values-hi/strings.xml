@@ -822,6 +822,7 @@
     <string name="settings_pure_black_summary">डार्क मोड में काला बैकग्राउंड इस्तेमाल करें।</string>
     <string name="settings_app_icon_note_android">आइकन बदलने पर कुछ लॉन्चर होम स्क्रीन शॉर्टकट हटा देते हैं।</string>
     <string name="settings_app_icon_note_desktop">TeleDrive चलते समय विंडो और टास्कबार का आइकन बदलता है।</string>
+    <string name="settings_export_icon">आइकन एक्सपोर्ट करें</string>
     <string name="theme_dark">डार्क</string>
     <string name="theme_light">लाइट</string>
     <string name="theme_system">सिस्टम के अनुसार</string>

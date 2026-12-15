@@ -802,6 +802,7 @@
     <string name="settings_pure_black_summary">다크 모드에서 검은색 배경을 사용합니다.</string>
     <string name="settings_app_icon_note_android">일부 런처는 아이콘이 바뀌면 홈 화면 바로가기를 삭제합니다.</string>
     <string name="settings_app_icon_note_desktop">TeleDrive가 실행 중인 동안 창과 작업 표시줄 아이콘을 변경합니다.</string>
+    <string name="settings_export_icon">아이콘 내보내기</string>
     <string name="theme_dark">다크</string>
     <string name="theme_light">라이트</string>
     <string name="theme_system">시스템 기본값</string>

@@ -862,6 +862,7 @@
     <string name="settings_pure_black_summary">Чорний фон у темному режимі.</string>
     <string name="settings_app_icon_note_android">Деякі лаунчери прибирають ярлик із головного екрана після зміни значка.</string>
     <string name="settings_app_icon_note_desktop">Змінює значок вікна й панелі завдань, поки TeleDrive запущено.</string>
+    <string name="settings_export_icon">Експортувати значок</string>
     <string name="theme_dark">Темна</string>
     <string name="theme_light">Світла</string>
     <string name="theme_system">Як у системі</string>

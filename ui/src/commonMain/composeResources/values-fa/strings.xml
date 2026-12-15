@@ -822,6 +822,7 @@
     <string name="settings_pure_black_summary">در حالت تیره از پس‌زمینه مشکی استفاده شود.</string>
     <string name="settings_app_icon_note_android">برخی لانچرها با تغییر نماد، میانبر صفحه اصلی را حذف می‌کنند.</string>
     <string name="settings_app_icon_note_desktop">نماد پنجره و نوار وظیفه را هنگام اجرای TeleDrive تغییر می‌دهد.</string>
+    <string name="settings_export_icon">خروجی گرفتن از آیکون</string>
     <string name="theme_dark">تیره</string>
     <string name="theme_light">روشن</string>
     <string name="theme_system">پیروی از سیستم</string>

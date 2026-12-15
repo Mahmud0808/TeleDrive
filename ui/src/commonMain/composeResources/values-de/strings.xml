@@ -822,6 +822,7 @@
     <string name="settings_pure_black_summary">Schwarzen Hintergrund im dunklen Modus verwenden.</string>
     <string name="settings_app_icon_note_android">Manche Launcher entfernen die Verknüpfung auf dem Startbildschirm, wenn sich das Symbol ändert.</string>
     <string name="settings_app_icon_note_desktop">Ändert das Fenster- und Taskleistensymbol, während TeleDrive läuft.</string>
+    <string name="settings_export_icon">Symbol exportieren</string>
     <string name="theme_dark">Dunkel</string>
     <string name="theme_light">Hell</string>
     <string name="theme_system">Systemeinstellung</string>

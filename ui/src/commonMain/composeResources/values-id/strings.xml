@@ -824,6 +824,7 @@
     <string name="settings_pure_black_summary">Gunakan latar hitam pada mode gelap.</string>
     <string name="settings_app_icon_note_android">Beberapa launcher menghapus pintasan layar utama saat ikon diganti.</string>
     <string name="settings_app_icon_note_desktop">Mengganti ikon jendela dan taskbar selama TeleDrive berjalan.</string>
+    <string name="settings_export_icon">Ekspor ikon</string>
     <string name="theme_dark">Gelap</string>
     <string name="theme_light">Terang</string>
     <string name="theme_system">Ikuti Sistem</string>

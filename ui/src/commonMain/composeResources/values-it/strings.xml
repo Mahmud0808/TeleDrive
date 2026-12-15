@@ -822,6 +822,7 @@
     <string name="settings_pure_black_summary">Usa uno sfondo nero nel tema scuro.</string>
     <string name="settings_app_icon_note_android">Alcuni launcher rimuovono la scorciatoia dalla schermata Home quando l'icona cambia.</string>
     <string name="settings_app_icon_note_desktop">Cambia l'icona della finestra e della barra delle applicazioni mentre TeleDrive è in esecuzione.</string>
+    <string name="settings_export_icon">Esporta icona</string>
     <string name="theme_dark">Scuro</string>
     <string name="theme_light">Chiaro</string>
     <string name="theme_system">Segui le impostazioni di sistema</string>

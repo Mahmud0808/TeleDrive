@@ -12,8 +12,12 @@ interface LauncherIconOptions {
 
     val note: StringResource
 
+    val exportsIcon: Boolean get() = false
+
     @Composable
     fun Preview(icon: LauncherIcon, modifier: Modifier)
+
+    fun exportIcon(icon: LauncherIcon) = Unit
 }
 
 val LocalLauncherIconOptions = staticCompositionLocalOf<LauncherIconOptions?> { null }

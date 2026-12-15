@@ -802,6 +802,7 @@
     <string name="settings_pure_black_summary">ダークモードで黒い背景を使用します。</string>
     <string name="settings_app_icon_note_android">アイコンを変更すると、一部のランチャーではホーム画面のショートカットが削除されます。</string>
     <string name="settings_app_icon_note_desktop">TeleDrive の実行中、ウィンドウとタスクバーのアイコンを変更します。</string>
+    <string name="settings_export_icon">アイコンをエクスポート</string>
     <string name="theme_dark">ダーク</string>
     <string name="theme_light">ライト</string>
     <string name="theme_system">システムに従う</string>

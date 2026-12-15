@@ -822,6 +822,7 @@
     <string name="settings_pure_black_summary">Usa fundo preto no modo escuro.</string>
     <string name="settings_app_icon_note_android">Alguns launchers removem o atalho da tela inicial quando o ícone muda.</string>
     <string name="settings_app_icon_note_desktop">Muda o ícone da janela e da barra de tarefas enquanto o TeleDrive está em execução.</string>
+    <string name="settings_export_icon">Exportar ícone</string>
     <string name="theme_dark">Escuro</string>
     <string name="theme_light">Claro</string>
     <string name="theme_system">Seguir o sistema</string>
