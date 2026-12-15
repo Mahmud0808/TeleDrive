@@ -15,6 +15,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.telegram.TelegramUploadEvent
 import com.drdisagree.teledrive.data.local.dao.StorageChannelDao
+import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.domain.repository.KeyBackupRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import java.io.File
@@ -27,7 +28,8 @@ class KeyBackupRepositoryImpl(
     private val wrappedKeyRepository: WrappedKeyRepository,
     private val driveKeys: DriveKeys,
     private val channelDao: StorageChannelDao,
-    private val settingsRepository: SettingsRepository
+    private val settingsRepository: SettingsRepository,
+    private val manifestCodec: ManifestCodec
 ) : KeyBackupRepository {
 
     override suspend fun createBackup(
@@ -155,9 +157,30 @@ class KeyBackupRepositoryImpl(
         driveKeys.usesSharedKey(chatId) ->
             existingBackup(chatId, ownKey = false) ?: sharedBackupElsewhere(chatId)
 
-        else -> existingBackup(chatId, ownKey = true)
-            ?: existingBackup(chatId, ownKey = false)
-            ?: sharedBackupElsewhere(chatId)
+        else -> backupForUnmarkedDrive(chatId)
+    }
+
+    private suspend fun backupForUnmarkedDrive(chatId: Long): RemoteDocument? {
+        var sharedBackup: RemoteDocument? = null
+        var holdsSharedKeyFiles = false
+        var fromMessageId = 0L
+        var pages = 0
+        while (pages++ < MAX_PAGES) {
+            val page = telegramClient.fetchDocuments(chatId, fromMessageId, PAGE_SIZE)
+            page.documents.firstOrNull { isOwnKeyBackup(it) }?.let { return it }
+            if (sharedBackup == null) {
+                sharedBackup = page.documents.firstOrNull { isBackup(it) }
+            }
+            if (!holdsSharedKeyFiles) {
+                holdsSharedKeyFiles = page.documents.any { manifestCodec.usesSharedKey(it.caption) }
+            }
+            if (page.nextFromMessageId == 0L) {
+                return sharedBackup
+                    ?: if (holdsSharedKeyFiles) sharedBackupElsewhere(chatId) else null
+            }
+            fromMessageId = page.nextFromMessageId
+        }
+        return sharedBackup ?: sharedBackupElsewhere(chatId)
     }
 
     private suspend fun sharedBackupElsewhere(chatId: Long): RemoteDocument? {
