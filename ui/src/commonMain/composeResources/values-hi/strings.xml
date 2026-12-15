@@ -499,6 +499,13 @@
     <string name="preview_open_link">लिंक खोलें</string>
     <string name="preview_page_number">पेज %1$d</string>
     <string name="preview_pdf_open_failed">PDF नहीं खुल सका</string>
+    <string name="preview_pdf_copy">कॉपी करें</string>
+    <string name="preview_pdf_search">दस्तावेज़ में खोजें</string>
+    <string name="preview_pdf_no_matches">कोई मिलान नहीं</string>
+    <string name="preview_pdf_match_count">%2$d में से %1$d</string>
+    <string name="preview_pdf_previous_match">पिछला मिलान</string>
+    <string name="preview_pdf_next_match">अगला मिलान</string>
+    <string name="preview_pdf_close_search">खोज बंद करें</string>
     <string name="preview_playback_speed">प्लेबैक स्पीड</string>
     <string name="preview_preparing">%1$s तैयार हो रहा है</string>
     <string name="preview_previous">पिछली फ़ाइल</string>

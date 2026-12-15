@@ -200,7 +200,8 @@ fun PreviewScreen(
     val currentFile = liveFile ?: pagedFile
 
     val immersive = currentFile.category == FileCategory.IMAGE ||
-            currentFile.category == FileCategory.VIDEO
+            currentFile.category == FileCategory.VIDEO ||
+            MimeTypes.isPdf(currentFile.mimeType)
     var chromeVisible by remember { mutableStateOf(true) }
     val playerSession = remember { PlayerSession() }
     val inPipMode by koinInject<PipController>().inPipMode.collectAsStateWithLifecycle()

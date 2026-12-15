@@ -499,6 +499,13 @@
     <string name="preview_open_link">باز کردن پیوند</string>
     <string name="preview_page_number">صفحه %1$d</string>
     <string name="preview_pdf_open_failed">باز کردن PDF ممکن نشد</string>
+    <string name="preview_pdf_copy">کپی</string>
+    <string name="preview_pdf_search">جستجو در سند</string>
+    <string name="preview_pdf_no_matches">نتیجه‌ای یافت نشد</string>
+    <string name="preview_pdf_match_count">%1$d از %2$d</string>
+    <string name="preview_pdf_previous_match">نتیجه قبلی</string>
+    <string name="preview_pdf_next_match">نتیجه بعدی</string>
+    <string name="preview_pdf_close_search">بستن جستجو</string>
     <string name="preview_playback_speed">سرعت پخش</string>
     <string name="preview_preparing">در حال آماده‌سازی %1$s</string>
     <string name="preview_previous">فایل قبلی</string>

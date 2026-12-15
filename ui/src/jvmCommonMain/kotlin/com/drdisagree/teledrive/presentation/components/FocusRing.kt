@@ -1,16 +1,12 @@
 package com.drdisagree.teledrive.presentation.components
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.onFocusedBoundsChanged
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.focus.onFocusEvent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -18,8 +14,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -33,28 +27,15 @@ fun FocusRingHost(
     )
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun Modifier.focusRing(): Modifier {
-    var area by remember { mutableStateOf<LayoutCoordinates?>(null) }
-    var ring by remember { mutableStateOf<Rect?>(null) }
+    val revision = remember { mutableIntStateOf(0) }
     return this
-        .onGloballyPositioned { area = it }
-        .onFocusedBoundsChanged { target ->
-            val host = area
-            ring = if (host != null && host.isAttached && target?.isAttached == true) {
-                host.localBoundingBoxOf(target)
-            } else {
-                null
-            }
-        }
-        .drawWithContent {
-            drawContent()
-            ring?.let { drawFocusRing(it) }
-        }
+        .then(FocusRingElement(revision))
+        .onFocusEvent { revision.intValue++ }
 }
 
-private fun DrawScope.drawFocusRing(bounds: Rect) {
+internal fun DrawScope.drawFocusRing(bounds: Rect) {
     if (bounds.width <= 0f || bounds.height <= 0f) return
     if (bounds.width >= size.width && bounds.height >= size.height) return
     val ring = RING_WIDTH.toPx()

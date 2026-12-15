@@ -479,6 +479,13 @@
     <string name="preview_open_link">Mở liên kết</string>
     <string name="preview_page_number">Trang %1$d</string>
     <string name="preview_pdf_open_failed">Không thể mở PDF</string>
+    <string name="preview_pdf_copy">Sao chép</string>
+    <string name="preview_pdf_search">Tìm trong tài liệu</string>
+    <string name="preview_pdf_no_matches">Không có kết quả</string>
+    <string name="preview_pdf_match_count">%1$d/%2$d</string>
+    <string name="preview_pdf_previous_match">Kết quả trước</string>
+    <string name="preview_pdf_next_match">Kết quả tiếp theo</string>
+    <string name="preview_pdf_close_search">Đóng tìm kiếm</string>
     <string name="preview_playback_speed">Tốc độ phát</string>
     <string name="preview_preparing">Đang chuẩn bị %1$s</string>
     <string name="preview_previous">Tệp trước</string>

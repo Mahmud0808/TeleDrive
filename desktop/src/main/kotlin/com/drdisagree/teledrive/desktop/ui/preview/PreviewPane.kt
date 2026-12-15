@@ -30,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -50,6 +51,7 @@ import coil3.compose.AsyncImagePainter
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.desktop.media.player.DesktopMediaPlayer
 import com.drdisagree.teledrive.desktop.media.player.VlcPlayback
+import com.drdisagree.teledrive.desktop.ui.LocalFullscreenController
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.LinkedText
@@ -59,6 +61,7 @@ import com.drdisagree.teledrive.presentation.components.ErrorState
 import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.platform.LocalUrlOpener
+import com.drdisagree.teledrive.presentation.preview.pdf.PdfViewer
 import com.drdisagree.teledrive.presentation.preview.PreviewContent
 import com.drdisagree.teledrive.presentation.preview.DocumentPreview
 import com.drdisagree.teledrive.presentation.preview.SpreadsheetPreview
@@ -75,7 +78,6 @@ import me.saket.telephoto.zoomable.ZoomableContentLocation
 import me.saket.telephoto.zoomable.rememberZoomableState
 import me.saket.telephoto.zoomable.zoomable
 import org.jetbrains.compose.resources.stringResource
-import com.drdisagree.teledrive.desktop.ui.DesktopPdfPreview
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -94,7 +96,8 @@ internal fun PreviewPane(
     val edgeToEdge = when (content) {
         is PreviewContent.Image,
         is PreviewContent.LocalMedia,
-        is PreviewContent.StreamedMedia -> true
+        is PreviewContent.StreamedMedia,
+        is PreviewContent.Pdf -> true
 
         else -> false
     }
@@ -210,13 +213,18 @@ internal fun PreviewPane(
                 )
             }
 
-            is PreviewContent.Pdf -> DesktopPdfPreview(path = current.path) {
-                OpenExternallyState(
-                    icon = Icons.Filled.PictureAsPdf,
-                    file = file,
-                    path = current.path,
-                    snackbarHostState = snackbarHostState
-                )
+            is PreviewContent.Pdf -> FullscreenPdfViewer(
+                path = current.path,
+                onChromeVisibilityChange = onPlayerControlsVisibilityChange
+            ) {
+                Box(modifier = Modifier.padding(top = TOP_BAR_INSET)) {
+                    OpenExternallyState(
+                        icon = Icons.Filled.PictureAsPdf,
+                        file = file,
+                        path = current.path,
+                        snackbarHostState = snackbarHostState
+                    )
+                }
             }
 
             is PreviewContent.Document -> DocumentPreview(
@@ -347,6 +355,29 @@ internal fun PreviewPane(
             is PreviewContent.Failed -> ErrorState(message = stringResource(current.messageRes))
         }
     }
+}
+
+@Composable
+private fun FullscreenPdfViewer(
+    path: String,
+    onChromeVisibilityChange: (Boolean) -> Unit,
+    failure: @Composable () -> Unit
+) {
+    val controller = LocalFullscreenController.current
+    val fullscreen = controller?.isFullscreen() == true
+    LaunchedEffect(fullscreen) { onChromeVisibilityChange(!fullscreen) }
+    DisposableEffect(controller) {
+        onDispose {
+            if (controller != null && controller.isFullscreen()) controller.toggle()
+        }
+    }
+    PdfViewer(
+        path = path,
+        contentPadding = PaddingValues(top = if (fullscreen) 0.dp else TOP_BAR_INSET),
+        fullscreen = if (controller != null) fullscreen else null,
+        onToggleFullscreen = { controller?.toggle() },
+        failure = failure
+    )
 }
 
 private val TOP_BAR_INSET = 72.dp

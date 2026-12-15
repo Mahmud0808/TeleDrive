@@ -539,6 +539,13 @@
     <string name="preview_open_link">Открыть ссылку</string>
     <string name="preview_page_number">Страница %1$d</string>
     <string name="preview_pdf_open_failed">Не удалось открыть PDF</string>
+    <string name="preview_pdf_copy">Копировать</string>
+    <string name="preview_pdf_search">Поиск в документе</string>
+    <string name="preview_pdf_no_matches">Нет совпадений</string>
+    <string name="preview_pdf_match_count">%1$d из %2$d</string>
+    <string name="preview_pdf_previous_match">Предыдущее совпадение</string>
+    <string name="preview_pdf_next_match">Следующее совпадение</string>
+    <string name="preview_pdf_close_search">Закрыть поиск</string>
     <string name="preview_playback_speed">Скорость воспроизведения</string>
     <string name="preview_preparing">Подготовка %1$s</string>
     <string name="preview_previous">Предыдущий файл</string>

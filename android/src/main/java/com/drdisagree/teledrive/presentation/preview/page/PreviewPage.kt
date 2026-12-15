@@ -2,13 +2,17 @@ package com.drdisagree.teledrive.presentation.preview.page
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -41,6 +45,7 @@ import com.drdisagree.teledrive.domain.model.LinkMetadata
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.common.LinkedText
 import com.drdisagree.teledrive.presentation.common.MarkdownText
+import com.drdisagree.teledrive.presentation.common.add
 import com.drdisagree.teledrive.presentation.common.normalizeUrl
 import com.drdisagree.teledrive.presentation.common.scaledBy
 import com.drdisagree.teledrive.presentation.common.soleUrlOf
@@ -49,18 +54,20 @@ import com.drdisagree.teledrive.presentation.components.ErrorState
 import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.preview.DocumentPreview
 import com.drdisagree.teledrive.presentation.preview.MediaPlayer
-import com.drdisagree.teledrive.presentation.preview.PdfPreview
 import com.drdisagree.teledrive.presentation.preview.PlayerSession
 import com.drdisagree.teledrive.presentation.preview.PreviewContent
+import com.drdisagree.teledrive.presentation.preview.PreviewTopBarHeight
 import com.drdisagree.teledrive.presentation.preview.SavedLink
 import com.drdisagree.teledrive.presentation.preview.SpreadsheetPreview
 import com.drdisagree.teledrive.presentation.preview.ZoomableImage
 import com.drdisagree.teledrive.presentation.preview.archive.ArchiveList
+import com.drdisagree.teledrive.presentation.preview.pdf.PdfViewer
 import com.drdisagree.teledrive.presentation.preview.previewContentPadding
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_download
 import com.drdisagree.teledrive.resources.preview_download_view
 import com.drdisagree.teledrive.resources.preview_no_preview
+import com.drdisagree.teledrive.resources.preview_pdf_open_failed
 import com.drdisagree.teledrive.resources.preview_preparing
 import com.drdisagree.teledrive.resources.preview_progress_bytes
 import com.drdisagree.teledrive.resources.preview_requires_download
@@ -189,7 +196,16 @@ internal fun PreviewPage(
                 session = playerSession
             )
 
-        is PreviewContent.Pdf -> PdfPreview(path = content.path)
+        is PreviewContent.Pdf -> PdfViewer(
+            path = content.path,
+            contentPadding = WindowInsets.systemBars
+                .asPaddingValues()
+                .add(top = animateDpAsState(if (chromeVisible) PreviewTopBarHeight else 0.dp).value),
+            controlsVisible = chromeVisible,
+            onTap = onToggleChrome,
+            failure = { ErrorState(message = stringResource(Res.string.preview_pdf_open_failed)) }
+        )
+
         is PreviewContent.PlainText -> if (soleUrlOf(content.text) != null) {
             val url = normalizeUrl(soleUrlOf(content.text).orEmpty())
             val linkContext = LocalContext.current

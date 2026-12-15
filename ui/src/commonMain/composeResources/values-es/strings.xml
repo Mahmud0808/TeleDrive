@@ -499,6 +499,13 @@
     <string name="preview_open_link">Abrir enlace</string>
     <string name="preview_page_number">Página %1$d</string>
     <string name="preview_pdf_open_failed">No se pudo abrir el PDF</string>
+    <string name="preview_pdf_copy">Copiar</string>
+    <string name="preview_pdf_search">Buscar en el documento</string>
+    <string name="preview_pdf_no_matches">Sin resultados</string>
+    <string name="preview_pdf_match_count">%1$d de %2$d</string>
+    <string name="preview_pdf_previous_match">Resultado anterior</string>
+    <string name="preview_pdf_next_match">Resultado siguiente</string>
+    <string name="preview_pdf_close_search">Cerrar búsqueda</string>
     <string name="preview_playback_speed">Velocidad de reproducción</string>
     <string name="preview_preparing">Preparando %1$s</string>
     <string name="preview_previous">Archivo anterior</string>

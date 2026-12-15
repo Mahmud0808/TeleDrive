@@ -14,7 +14,9 @@ kotlin {
 
     android {
         namespace = "com.drdisagree.teledrive.ui"
-        compileSdk = 37
+        compileSdk {
+            version = release(37) { minorApiLevel = 2 }
+        }
         minSdk = 26
         experimentalProperties["android.experimental.kmp.enableAndroidResources"] = true
     }
@@ -26,6 +28,7 @@ kotlin {
             dependsOn(commonMain.get())
             dependencies {
                 implementation(libs.zip4j)
+                implementation(libs.kitepdf.compose.viewer)
             }
         }
         named("androidMain") {

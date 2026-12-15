@@ -495,6 +495,13 @@
     <string name="preview_open_link">Buka tautan</string>
     <string name="preview_page_number">Halaman %1$d</string>
     <string name="preview_pdf_open_failed">Gagal membuka PDF</string>
+    <string name="preview_pdf_copy">Salin</string>
+    <string name="preview_pdf_search">Cari di dokumen</string>
+    <string name="preview_pdf_no_matches">Tidak ada hasil</string>
+    <string name="preview_pdf_match_count">%1$d dari %2$d</string>
+    <string name="preview_pdf_previous_match">Hasil sebelumnya</string>
+    <string name="preview_pdf_next_match">Hasil berikutnya</string>
+    <string name="preview_pdf_close_search">Tutup pencarian</string>
     <string name="preview_playback_speed">Kecepatan pemutaran</string>
     <string name="preview_preparing">Menyiapkan %1$s</string>
     <string name="preview_previous">File sebelumnya</string>

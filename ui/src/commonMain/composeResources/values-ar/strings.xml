@@ -579,6 +579,13 @@
     <string name="preview_open_link">فتح الرابط</string>
     <string name="preview_page_number">الصفحة %1$d</string>
     <string name="preview_pdf_open_failed">تعذر فتح PDF</string>
+    <string name="preview_pdf_copy">نسخ</string>
+    <string name="preview_pdf_search">البحث في المستند</string>
+    <string name="preview_pdf_no_matches">لا توجد نتائج</string>
+    <string name="preview_pdf_match_count">%1$d من %2$d</string>
+    <string name="preview_pdf_previous_match">النتيجة السابقة</string>
+    <string name="preview_pdf_next_match">النتيجة التالية</string>
+    <string name="preview_pdf_close_search">إغلاق البحث</string>
     <string name="preview_playback_speed">سرعة التشغيل</string>
     <string name="preview_preparing">جارٍ تجهيز %1$s</string>
     <string name="preview_previous">الملف السابق</string>

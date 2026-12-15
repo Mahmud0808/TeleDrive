@@ -479,6 +479,13 @@
     <string name="preview_open_link">링크 열기</string>
     <string name="preview_page_number">%1$d페이지</string>
     <string name="preview_pdf_open_failed">PDF를 열 수 없습니다</string>
+    <string name="preview_pdf_copy">복사</string>
+    <string name="preview_pdf_search">문서에서 검색</string>
+    <string name="preview_pdf_no_matches">일치 항목 없음</string>
+    <string name="preview_pdf_match_count">%1$d/%2$d</string>
+    <string name="preview_pdf_previous_match">이전 결과</string>
+    <string name="preview_pdf_next_match">다음 결과</string>
+    <string name="preview_pdf_close_search">검색 닫기</string>
     <string name="preview_playback_speed">재생 속도</string>
     <string name="preview_preparing">%1$s 준비 중</string>
     <string name="preview_previous">이전 파일</string>

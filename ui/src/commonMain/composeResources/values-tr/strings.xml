@@ -499,6 +499,13 @@
     <string name="preview_open_link">Bağlantıyı aç</string>
     <string name="preview_page_number">Sayfa %1$d</string>
     <string name="preview_pdf_open_failed">PDF açılamadı</string>
+    <string name="preview_pdf_copy">Kopyala</string>
+    <string name="preview_pdf_search">Belgede ara</string>
+    <string name="preview_pdf_no_matches">Eşleşme yok</string>
+    <string name="preview_pdf_match_count">%1$d / %2$d</string>
+    <string name="preview_pdf_previous_match">Önceki eşleşme</string>
+    <string name="preview_pdf_next_match">Sonraki eşleşme</string>
+    <string name="preview_pdf_close_search">Aramayı kapat</string>
     <string name="preview_playback_speed">Oynatma hızı</string>
     <string name="preview_preparing">%1$s hazırlanıyor</string>
     <string name="preview_previous">Önceki dosya</string>

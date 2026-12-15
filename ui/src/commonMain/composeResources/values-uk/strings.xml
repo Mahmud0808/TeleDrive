@@ -539,6 +539,13 @@
     <string name="preview_open_link">Відкрити посилання</string>
     <string name="preview_page_number">Сторінка %1$d</string>
     <string name="preview_pdf_open_failed">Не вдалося відкрити PDF</string>
+    <string name="preview_pdf_copy">Копіювати</string>
+    <string name="preview_pdf_search">Пошук у документі</string>
+    <string name="preview_pdf_no_matches">Немає збігів</string>
+    <string name="preview_pdf_match_count">%1$d з %2$d</string>
+    <string name="preview_pdf_previous_match">Попередній збіг</string>
+    <string name="preview_pdf_next_match">Наступний збіг</string>
+    <string name="preview_pdf_close_search">Закрити пошук</string>
     <string name="preview_playback_speed">Швидкість відтворення</string>
     <string name="preview_preparing">Підготовка %1$s</string>
     <string name="preview_previous">Попередній файл</string>
