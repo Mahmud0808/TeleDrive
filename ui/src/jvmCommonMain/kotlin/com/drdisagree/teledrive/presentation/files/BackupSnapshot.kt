@@ -36,8 +36,9 @@ internal fun DriveFile.marker(rules: List<Exclusion>): Marker? {
 internal fun backupSnapshot(drive: Long, rows: List<BranchBackup>, rules: List<Exclusion>): BackupSnapshot {
     val counts = mutableMapOf<String, IntArray>()
     for (row in rows) {
-        val marker = if (row.path == null) Marker.DONE else
-            classify(row.path, row.bytes ?: 0L, row.mime.orEmpty(), row.state, rules)
+        val path = row.path
+        val marker = if (path == null) Marker.DONE else
+            classify(path, row.bytes ?: 0L, row.mime.orEmpty(), row.state, rules)
         counts.getOrPut(row.root) { IntArray(Marker.entries.size) }[marker.ordinal]++
     }
     return BackupSnapshot(drive, rules, counts.mapValues { (_, values) ->
