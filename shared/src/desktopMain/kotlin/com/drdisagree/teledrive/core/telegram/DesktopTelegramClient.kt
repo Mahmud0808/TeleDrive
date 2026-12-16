@@ -1087,9 +1087,9 @@ class DesktopTelegramClient(
     override suspend fun fetchThumbnail(chatId: Long, messageId: Long): ByteArray? {
         val message = runCatching { send(TdApi.GetMessage(chatId, messageId)) }.getOrNull()
             ?: return null
-        val document = (message.content as? TdApi.MessageDocument)?.document ?: return null
+        val content = message.content
 
-        document.thumbnail?.file?.let { thumbnailFile ->
+        content.thumbnailFile()?.let { thumbnailFile ->
             val downloaded = runCatching {
                 send(TdApi.DownloadFile(thumbnailFile.id, THUMBNAIL_PRIORITY, 0, 0, true))
             }.getOrNull()
@@ -1098,7 +1098,7 @@ class DesktopTelegramClient(
                 runCatching { File(path).readBytes() }.getOrNull()?.let { return it }
             }
         }
-        return document.minithumbnail?.data
+        return content.miniThumbnailData()
     }
 
     private suspend fun remoteFile(remoteFileId: String): TdApi.File = try {
