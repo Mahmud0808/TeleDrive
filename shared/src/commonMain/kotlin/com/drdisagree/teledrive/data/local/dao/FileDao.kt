@@ -21,6 +21,26 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface FileDao {
+    // A single projection for all child folders. Collapse remote-only rows per branch.
+    @Query("""WITH RECURSIVE branches(id, root) AS (
+        SELECT id, id FROM folders WHERE parentId IS :parent AND chatId = :drive
+          AND trashedAt IS NULL AND isHidden = 0 AND isArchived = 0
+        UNION
+        SELECT d.id, b.root FROM folders d JOIN branches b ON d.parentId = b.id
+          WHERE d.chatId = :drive AND d.trashedAt IS NULL AND d.isHidden = 0 AND d.isArchived = 0
+    )
+    SELECT b.root AS root, f.id AS id, f.localPath AS path, f.mimeType AS mime,
+           f.sizeBytes AS bytes, f.backupState AS state
+    FROM branches b JOIN files f ON f.folderId = b.id
+    WHERE f.chatId = :drive AND f.trashedAt IS NULL AND f.isHidden = 0 AND f.isArchived = 0
+      AND f.localPath IS NOT NULL AND f.messageId IS NULL AND f.remoteFileId IS NULL
+    UNION ALL
+    SELECT DISTINCT b.root, NULL, NULL, NULL, NULL, NULL
+    FROM branches b JOIN files f ON f.folderId = b.id
+    WHERE f.chatId = :drive AND f.trashedAt IS NULL AND f.isHidden = 0 AND f.isArchived = 0
+      AND (f.messageId IS NOT NULL OR f.remoteFileId IS NOT NULL)""")
+    fun observeBranchBackups(parent: String?, drive: Long): Flow<List<BranchBackup>>
+
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(file: FileEntity)
@@ -572,3 +592,13 @@ interface FileDao {
     )
     suspend fun namesInFolderExcluding(folderId: String?, excludeId: String): List<String>
 }
+
+// A null id represents the presence of at least one remote copy.
+data class BranchBackup(
+    val root: String,
+    val id: String?,
+    val path: String?,
+    val mime: String?,
+    val bytes: Long?,
+    val state: BackupState?
+)

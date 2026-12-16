@@ -43,7 +43,8 @@ fun FolderGridItem(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
-    checked: Boolean = selected
+    checked: Boolean = selected,
+    backupSlot: (@Composable (Modifier) -> Unit)? = null
 ) {
     Column(
         modifier = modifier
@@ -77,6 +78,7 @@ fun FolderGridItem(
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
+            backupSlot?.invoke(Modifier.align(Alignment.BottomEnd))
         }
         Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

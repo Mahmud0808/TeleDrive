@@ -53,6 +53,7 @@ import com.drdisagree.teledrive.presentation.files.FilesViewModel
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
 import com.drdisagree.teledrive.resources.Res
+import com.drdisagree.teledrive.presentation.files.marker
 import com.drdisagree.teledrive.resources.nav_files
 import org.jetbrains.compose.resources.stringResource
 
@@ -72,6 +73,10 @@ internal fun FilesContent(
     onBack: (() -> Unit)?,
     viewModel: FilesViewModel
 ) {
+    val snapshot = if (LocalPlatformCapabilities.current.requiresPermissions) {
+        viewModel.badges.collectAsStateWithLifecycle().value
+    } else null
+    val drive = snapshot?.drive
     val columns = if (state.viewMode == ViewMode.GRID) state.gridSize else 1
     val keyboard = rememberKeyboardCollection(gridState, columns)
     val itemCount = state.folders.size + files.itemCount
@@ -223,6 +228,13 @@ internal fun FilesContent(
                 if (state.viewMode == ViewMode.GRID) {
                     FolderGridItem(
                         folder = folder,
+                        backupSlot = if (snapshot == null || drive == null) null else { modifier ->
+                            snapshot.folders[folder.id]?.let { status ->
+                                QuickBadge(status.marker, status.count, modifier, !state.selectionMode) {
+                                    viewModel.uploadPending(drive, folder = folder.id)
+                                }
+                            }
+                        },
                         selected = folderSelected,
                         checked = folderSelected && ticks,
                         onClick = {
@@ -242,6 +254,13 @@ internal fun FilesContent(
                 } else {
                     FolderRow(
                         folder = folder,
+                        backupSlot = if (snapshot == null || drive == null) null else { modifier ->
+                            snapshot.folders[folder.id]?.let { status ->
+                                QuickBadge(status.marker, status.count, modifier, !state.selectionMode) {
+                                    viewModel.uploadPending(drive, folder = folder.id)
+                                }
+                            }
+                        },
                         selected = folderSelected,
                         checked = folderSelected && ticks,
                         onClick = {
@@ -279,6 +298,13 @@ internal fun FilesContent(
                 if (state.viewMode == ViewMode.GRID) {
                     FileGridItem(
                         file = file,
+                        backupSlot = if (snapshot == null || drive == null || file.chatId != drive) null else { modifier ->
+                            file.marker(snapshot.rules)?.let { marker ->
+                                QuickBadge(marker, 0, modifier, !state.selectionMode) {
+                                    viewModel.uploadPending(drive, file = file.id)
+                                }
+                            }
+                        },
                         selected = selected,
                         checked = selected && ticks,
                         onClick = {
@@ -298,6 +324,13 @@ internal fun FilesContent(
                 } else {
                     FileListItem(
                         file = file,
+                        backupSlot = if (snapshot == null || drive == null || file.chatId != drive) null else { modifier ->
+                            file.marker(snapshot.rules)?.let { marker ->
+                                QuickBadge(marker, 0, modifier, !state.selectionMode) {
+                                    viewModel.uploadPending(drive, file = file.id)
+                                }
+                            }
+                        },
                         date = file.dateFor(state.sortField),
                         selected = selected,
                         checked = selected && ticks,

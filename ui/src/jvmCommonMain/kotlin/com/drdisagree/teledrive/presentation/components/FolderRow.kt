@@ -43,7 +43,8 @@ fun FolderRow(
     showFavorite: Boolean = true,
     showAvailableOffline: Boolean = true,
     onLongClick: () -> Unit = {},
-    checked: Boolean = selected
+    checked: Boolean = selected,
+    backupSlot: (@Composable (Modifier) -> Unit)? = null
 ) {
     val compact = LocalCompactLayout.current
     Row(
@@ -98,6 +99,7 @@ fun FolderRow(
                 overflow = TextOverflow.Ellipsis
             )
         }
+        backupSlot?.invoke(Modifier)
         if (folder.isFavorite && showFavorite) {
             Icon(
                 imageVector = Icons.Filled.Star,
