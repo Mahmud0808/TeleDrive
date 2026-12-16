@@ -49,7 +49,8 @@ fun FileGridItem(
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
     compact: Boolean = false,
-    checked: Boolean = selected
+    checked: Boolean = selected,
+    backupSlot: (@Composable (Modifier) -> Unit)? = null
 ) {
     Column(
         modifier = modifier
@@ -97,7 +98,9 @@ fun FileGridItem(
                     tint = Color.White
                 )
             }
-            if (file.backupState != BackupState.BACKED_UP) {
+            if (backupSlot != null) {
+                backupSlot(Modifier.align(Alignment.BottomEnd))
+            } else if (file.backupState != BackupState.BACKED_UP) {
                 BackupStateBadge(
                     file = file,
                     modifier = Modifier

@@ -75,6 +75,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -108,10 +109,51 @@ class FilesViewModel(
     private val makeAvailableOffline: MakeAvailableOfflineUseCase,
     private val clipboard: FileClipboard,
     private val notices: UserNotices,
+    private val fileDao: com.drdisagree.teledrive.data.local.dao.FileDao,
+    private val exclusions: com.drdisagree.teledrive.domain.repository.ExclusionRepository,
     private val mergedFolders: MergedFolders
 ) : ViewModel() {
 
     private val folderId: String? = savedStateHandle.toRoute<Route.Files>().folderId
+
+    internal val badges = settingsRepository.preferences.map { it.storageChatId }
+        .distinctUntilChanged().flatMapLatest { drive ->
+            if (drive == null) flowOf(BackupSnapshot()) else combine(
+                fileDao.observeBranchBackups(folderId, drive), exclusions.observeAll()
+            ) { rows, rules -> backupSnapshot(drive, rows, rules) }
+        }.flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(0, 0), BackupSnapshot())
+
+    private val queueing = java.util.concurrent.atomic.AtomicBoolean()
+
+    internal fun uploadPending(drive: Long, folder: String? = null, file: String? = null) {
+        if (!queueing.compareAndSet(false, true)) return
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                if (settingsRepository.preferences.first().storageChatId != drive) return@launch
+                val ids = if (folder != null) {
+                    fileDao.observeBranchBackups(folderId, drive).first()
+                        .filter { it.root == folder }.mapNotNull { it.id }
+                } else listOfNotNull(file)
+                var queued = 0
+                var failed = 0
+                for (batch in ids.distinct().chunked(256)) {
+                    val rules = exclusions.getEnabled(drive)
+                    for (item in fileRepository.getFiles(batch)) {
+                        if (item.chatId != drive || item.isTrashed || item.isHidden || item.isArchived) continue
+                        if (item.marker(rules) != Marker.PENDING) continue
+                        if (!java.io.File(item.localPath ?: continue).isFile) continue
+                        if (settingsRepository.preferences.first().storageChatId != drive) return@launch
+                        if (transferRepository.enqueueUpload(item.id) is AppResult.Failure) failed++ else queued++
+                    }
+                }
+                _messages.tryEmit(if (failed == 0) UiText.Resource(Res.string.files_queued_for_upload, queued)
+                    else UiText.Resource(Res.string.files_queued_partial, queued, failed))
+            } finally {
+                queueing.set(false)
+            }
+        }
+    }
 
     val listPosition = ListPosition(savedStateHandle)
 
