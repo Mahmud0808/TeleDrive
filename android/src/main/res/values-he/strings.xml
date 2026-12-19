@@ -1,0 +1,71 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_actions">עוד פעולות</string>
+    <string name="common_back">חזרה</string>
+    <string name="common_download">הורדה</string>
+    <string name="common_free_space">פינוי מקום</string>
+    <string name="common_move_trash">העברה לאשפה</string>
+    <string name="common_rename">שינוי שם</string>
+    <string name="common_rename_file">שינוי שם קובץ</string>
+    <string name="common_upload">העלאה</string>
+
+    <!-- Notes -->
+    <string name="note_edit_action">עריכת טקסט</string>
+
+    <!-- Transfers -->
+    <string name="transfer_error_decryption_failed">הפענוח נכשל</string>
+    <string name="transfer_error_download_ended">ההורדה הסתיימה באופן לא צפוי</string>
+    <string name="transfer_error_download_stalled">ההורדה הפסיקה להגיב</string>
+    <string name="transfer_error_downloaded_missing">הקובץ שהורד חסר</string>
+    <string name="transfer_error_file_record_missing">רישום הקובץ חסר</string>
+    <string name="transfer_error_key_missing">מפתח ההצפנה חסר. שחזרו אותו בהגדרות.</string>
+    <string name="transfer_error_local_file_gone">הקובץ המקומי נעלם</string>
+    <string name="transfer_error_no_file_reference">להעברה אין הפניה לקובץ</string>
+    <string name="transfer_error_no_local_copy">אין עותק מקומי להעלאה</string>
+    <string name="transfer_error_no_remote_copy">לקובץ אין עותק מרוחק</string>
+    <string name="transfer_error_save_failed">לא ניתן לשמור את ההורדה</string>
+    <string name="transfer_error_verify_failed">הקובץ שהורד לא תואם למקור. נסו להוריד אותו שוב.</string>
+    <string name="transfer_error_unexpected">ההעברה נעצרה בגלל שגיאה לא צפויה. נסו שוב.</string>
+    <string name="transfer_error_destination_full">אין מספיק מקום פנוי במקום שבו נשמרות ההורדות. נדרש %1$s.</string>
+    <string name="transfer_error_cache_full">אין מספיק מקום פנוי לקבצים הזמניים של TeleDrive. נדרש %1$s.</string>
+    <string name="transfer_error_upload_ended">ההעלאה הסתיימה באופן לא צפוי</string>
+    <string name="transfer_error_upload_stalled">ההעלאה הפסיקה להגיב</string>
+    <string name="transfer_error_upload_damaged">ההעלאה לא תאמה לקובץ המקורי. נסו להעלות אותו שוב.</string>
+
+    <!-- Notifications -->
+    <string name="notification_backup_complete">הגיבוי הושלם</string>
+    <string name="notification_backup_summary">גובו %1$d מתוך %2$d קבצים</string>
+    <string name="notification_channel_backup">גיבוי</string>
+    <string name="notification_channel_backup_desc">התקדמות ותוצאות גיבוי</string>
+    <string name="notification_channel_failures">כשלונות</string>
+    <string name="notification_channel_failures_desc">העברות וגיבויים שנכשלו</string>
+    <string name="notification_channel_transfers">העברות</string>
+    <string name="notification_channel_transfers_desc">התקדמות העלאה והורדה</string>
+    <string name="notification_channel_updates">עדכוני אפליקציה</string>
+    <string name="notification_channel_updates_desc">מודיע כשיש גרסה חדשה</string>
+    <string name="notification_download_failed">ההורדה נכשלה</string>
+    <string name="notification_downloading_many">מוריד %1$d מתוך %2$d קבצים</string>
+    <string name="notification_downloading_one">מוריד קובץ</string>
+    <string name="notification_publish_progress">עודכנו %1$d מתוך %2$d קבצים</string>
+    <string name="notification_publish_waiting">מושהה בגלל מגבלת Telegram · ממשיך בעוד %1$s</string>
+    <string name="notification_free_up_space_title">מפנה מקום</string>
+    <string name="notification_free_up_space_running">מסיר עותקים מקומיים של קבצים מגובים</string>
+    <string name="notification_publish_title">שומר שינויים ב־Telegram</string>
+    <string name="notification_transfer_and_more">%1$s ועוד %2$d</string>
+    <string name="notification_transferring_many">מעביר %1$d מתוך %2$d קבצים</string>
+    <string name="notification_transfers_active">העברות פעילות</string>
+    <string name="notification_update_message">%1$s %2$s מוכן להורדה</string>
+    <string name="notification_update_skip">דילוג על גרסה זו</string>
+    <string name="notification_update_title">עדכון זמין</string>
+    <string name="notification_upload_failed">ההעלאה נכשלה</string>
+    <string name="notification_upload_damaged">ההעלאה פגומה</string>
+    <string name="notification_streaming_title">מזרים %1$s</string>
+    <string name="notification_streaming_stop">עצירה</string>
+    <string name="notification_channel_streaming">הזרמה</string>
+    <string name="notification_channel_streaming_desc">מוצג כשסרטון מתנגן באפליקציה אחרת</string>
+    <string name="notification_uploading_many">מעלה %1$d מתוך %2$d קבצים</string>
+    <string name="notification_uploading_one">מעלה קובץ</string>
+</resources>

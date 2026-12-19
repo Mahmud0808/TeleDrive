@@ -19,7 +19,8 @@ enum class AppLanguage(val code: String, val rightToLeft: Boolean = false) {
     VIETNAMESE("vi"),
     HINDI("hi"),
     ARABIC("ar", rightToLeft = true),
-    PERSIAN("fa", rightToLeft = true);
+    PERSIAN("fa", rightToLeft = true),
+    HEBREW("he", rightToLeft = true);
 
     companion object {
         fun fromCode(code: String?): AppLanguage {

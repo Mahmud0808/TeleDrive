@@ -1,0 +1,1150 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_backed_up">מגובה</string>
+    <string name="app_drive_recreated">הכונן שלך נמחק ב־Telegram, אז נוצר כונן ריק חדש</string>
+    <string name="app_no_results">אין תוצאות</string>
+    <string name="app_not_backed_up">לא מגובה</string>
+    <string name="app_nothing_matches_search">אין תוצאות לחיפוש שלך.</string>
+    <string name="app_search_drive">חיפוש בכונן שלך</string>
+    <string name="app_search_files">חיפוש קבצים</string>
+    <string name="app_search_name_filter_type">חיפוש לפי שם, או סינון לפי סוג ומצב גיבוי.</string>
+    <plurals name="file_count">
+        <item quantity="one">קובץ %1$d</item>
+        <item quantity="other">%1$d קבצים</item>
+    </plurals>
+    <plurals name="folder_count">
+        <item quantity="one">תיקייה %1$d</item>
+        <item quantity="other">%1$d תיקיות</item>
+    </plurals>
+    <plurals name="backup_age_minutes">
+        <item quantity="one">לפני %1$d דקה</item>
+        <item quantity="other">לפני %1$d דקות</item>
+    </plurals>
+    <plurals name="backup_age_hours">
+        <item quantity="one">לפני %1$d שעה</item>
+        <item quantity="other">לפני %1$d שעות</item>
+    </plurals>
+    <plurals name="backup_age_days">
+        <item quantity="one">לפני %1$d יום</item>
+        <item quantity="other">לפני %1$d ימים</item>
+    </plurals>
+    <plurals name="item_count">
+        <item quantity="one">פריט %1$d</item>
+        <item quantity="other">%1$d פריטים</item>
+    </plurals>
+    <plurals name="rebuild_indexed_files">
+        <item quantity="one">%1$d קובץ נוסף לאינדקס</item>
+        <item quantity="other">%1$d קבצים נוספו לאינדקס</item>
+    </plurals>
+    <plurals name="rebuild_locked_files">
+        <item quantity="one">דולג %1$d קובץ מוצפן. שחזר את גיבוי המפתח כדי לאנדקס אותו.</item>
+        <item quantity="other">דולגו %1$d קבצים מוצפנים. שחזר את גיבוי המפתח כדי לאנדקס אותם.</item>
+    </plurals>
+    <plurals name="files_removed_local_copies">
+        <item quantity="one">הוסר עותק מקומי %1$d</item>
+        <item quantity="other">הוסרו %1$d עותקים מקומיים</item>
+    </plurals>
+    <plurals name="files_kept_offline_copies">
+        <item quantity="one">נשמר קובץ %1$d שזמין במצב לא מקוון</item>
+        <item quantity="other">נשמרו %1$d קבצים שזמינים במצב לא מקוון</item>
+    </plurals>
+    <plurals name="home_encrypted_message">
+        <item quantity="one">%1$d קובץ בכונן הזה מוצפן. שחזר את מפתח ההצפנה כדי לראות אותו.</item>
+        <item quantity="other">%1$d קבצים בכונן הזה מוצפנים. שחזר את מפתח ההצפנה כדי לראות אותם.</item>
+    </plurals>
+    <plurals name="channels_encrypted_files">
+        <item quantity="one">%1$d קובץ מוצפן</item>
+        <item quantity="other">%1$d קבצים מוצפנים</item>
+    </plurals>
+    <string name="home_encrypted_title">נמצאו קבצים מוצפנים</string>
+    <string name="home_encrypted_open_settings">פתיחת הגדרות</string>
+    <string name="home_encrypted_later">אחר כך</string>
+    <plurals name="home_saving_changes_left">
+        <item quantity="one">נשאר %1$d קובץ</item>
+        <item quantity="other">נשארו %1$d קבצים</item>
+    </plurals>
+    <plurals name="home_back_up_pending">
+        <item quantity="one">גבה קובץ %1$d</item>
+        <item quantity="other">גבה %1$d קבצים</item>
+    </plurals>
+    <plurals name="home_queued_files">
+        <item quantity="one">קובץ %1$d בתור</item>
+        <item quantity="other">%1$d קבצים בתור</item>
+    </plurals>
+    <plurals name="home_transfers_in_progress">
+        <item quantity="one">%1$d העברה בתהליך</item>
+        <item quantity="other">%1$d העברות בתהליך</item>
+    </plurals>
+    <string name="home_transfers_done">%1$s הושלם · %2$s מתוך %3$s</string>
+    <string name="home_session_detail">%1$s · %2$s מתוך %3$s</string>
+    <plurals name="home_transfers_failed">
+        <item quantity="one">העברה %1$d נכשלה</item>
+        <item quantity="other">%1$d העברות נכשלו</item>
+    </plurals>
+    <plurals name="transfers_more_queued">
+        <item quantity="one">עוד %1$d לא מוצג</item>
+        <item quantity="other">עוד %1$d לא מוצגים</item>
+    </plurals>
+
+    <!-- Bottom navigation -->
+    <string name="nav_files">קבצים</string>
+    <string name="nav_gallery">גלריה</string>
+    <string name="nav_home">בית</string>
+    <string name="nav_settings">הגדרות</string>
+
+    <!-- Shared labels and dialogs -->
+    <string name="common_loading">טוען</string>
+    <string name="common_actions">פעולות נוספות</string>
+    <string name="common_add">הוספה</string>
+    <string name="common_add_favorites">הוספה למועדפים</string>
+    <string name="common_back">חזרה</string>
+    <string name="common_backup_failed">הגיבוי נכשל</string>
+    <string name="common_backup_not_backed_up">לא מגובה</string>
+    <string name="common_backup_queued">בתור</string>
+    <string name="common_backup_uploading">מעלה</string>
+    <string name="common_cancel">ביטול</string>
+    <string name="common_category_apps">אפליקציות</string>
+    <string name="common_category_archives">ארכיונים</string>
+    <string name="common_category_audio">שמע</string>
+    <string name="common_category_books">ספרים</string>
+    <string name="common_category_documents">מסמכים</string>
+    <string name="common_category_other">אחר</string>
+    <string name="common_category_photos">תמונות</string>
+    <string name="common_category_videos">סרטונים</string>
+    <string name="common_clear">ניקוי</string>
+    <string name="common_clear_selection">ניקוי בחירה</string>
+    <string name="common_collapse">כווץ</string>
+    <string name="common_confirm_trash_count_title">להעביר %1$d לאשפה?</string>
+    <string name="common_content_description_favorite">מועדף</string>
+    <string name="common_make_available_offline">זמין במצב לא מקוון</string>
+    <string name="common_organize">ארגון</string>
+    <string name="common_storage_actions">אחסון</string>
+    <string name="common_remove_from_offline">הסרה ממצב לא מקוון</string>
+    <string name="common_content_description_available_offline">זמין במצב לא מקוון</string>
+    <string name="common_content_description_selected">נבחר</string>
+    <string name="common_create">יצירה</string>
+    <string name="common_delete_forever">מחיקה לצמיתות</string>
+    <string name="common_deselect_all">ביטול בחירת הכול</string>
+    <string name="common_dismiss">סגור</string>
+    <string name="common_download">הורדה</string>
+    <string name="common_drive_root">שורש הכונן</string>
+    <string name="common_empty">ריק</string>
+    <string name="common_expand">הרחב</string>
+    <string name="common_file_size_and_date">%1$s \u00b7 %2$s</string>
+    <string name="common_folder_name">שם תיקייה</string>
+    <string name="common_free_space">פינוי מקום</string>
+    <string name="common_grant_permissions">הענק הרשאות</string>
+    <string name="common_move_trash">העברה לאשפה</string>
+    <string name="common_name">שם</string>
+    <string name="common_no_subfolders">אין כאן תיקיות משנה</string>
+    <string name="common_one_level">רמה אחת למעלה</string>
+    <string name="common_pause">השהיה</string>
+    <string name="common_refresh">רענון</string>
+    <string name="common_rename">שינוי שם</string>
+    <string name="common_rename_file">שנה שם קובץ</string>
+    <string name="common_restore">שחזור</string>
+    <string name="common_restore_trash_emptied">אפשר לשחזר אותם מהאשפה עד שהיא מתרוקנת.</string>
+    <string name="common_resume">המשך</string>
+    <string name="common_retry">נסה שוב</string>
+    <string name="common_save">שמירה</string>
+    <string name="common_select_all">בחירת הכול</string>
+    <string name="common_open">פתיחה</string>
+    <string name="common_select">בחר</string>
+    <string name="common_selection_count">%1$d נבחרו</string>
+    <string name="common_share">שיתוף</string>
+    <string name="common_storage_channels">ערוצי אחסון</string>
+    <string name="common_try_again">נסה שוב</string>
+    <string name="common_upload">העלאה</string>
+
+    <!-- Dates -->
+    <string name="date_days_ago">לפני %1$d ימים</string>
+    <string name="date_today">היום</string>
+    <string name="date_yesterday">אתמול</string>
+
+    <!-- App lock -->
+    <string name="lock_no_screen_lock">נעילת המסך אינה זמינה במכשיר הזה. פותח נעילה.</string>
+    <string name="lock_prompt_title">פתיחת TeleDrive</string>
+    <string name="lock_screen_title">TeleDrive נעולה</string>
+    <string name="lock_too_many_attempts">יותר מדי ניסיונות. נסה שוב מאוחר יותר.</string>
+    <string name="lock_unlock">פתיחת נעילה</string>
+    <string name="session_broken_action">התחברות מחדש</string>
+    <string name="session_broken_message">המכשיר הזה לא יכול יותר לקרוא את ההפעלה השמורה של Telegram. זה קורה בדרך כלל אחרי שחזור גיבוי במכשיר אחר או שינוי נעילת המסך. הקבצים שלך בטוחים בערוץ. התחבר שוב כדי להגיע אליהם.</string>
+    <string name="session_broken_title">לא ניתן לקרוא את ההפעלה</string>
+    <string name="session_revoked_message">Telegram סיים את ההפעלה הזו, למשל ממסך המכשירים באפליקציית Telegram אחרת. הקבצים שלך בטוחים בערוץ. התחבר שוב כדי להגיע אליהם.</string>
+    <string name="session_revoked_title">התנתקת מ־Telegram</string>
+
+    <!-- Onboarding flow -->
+    <string name="onboarding_action_continue">המשך</string>
+    <string name="onboarding_continue">המשך</string>
+    <string name="onboarding_continue_without">המשך בלי זה</string>
+    <string name="onboarding_files_live_own_private">הקבצים שלך נמצאים בערוץ Telegram פרטי משלך. החשבון שלך, האחסון שלך, השליטה שלך.</string>
+    <string name="onboarding_get_started">מתחילים</string>
+    <string name="onboarding_got">הבנתי</string>
+    <string name="onboarding_opening">פותח</string>
+    <string name="onboarding_sign">התחברות</string>
+    <string name="onboarding_step">onboarding-step</string>
+    <string name="onboarding_step_counter">שלב %1$d מתוך %2$d</string>
+    <string name="onboarding_verify">אימות</string>
+
+    <!-- Onboarding: API credentials -->
+    <string name="onboarding_api_access">גישת API</string>
+    <string name="onboarding_api_hash">API hash</string>
+    <string name="onboarding_api_hash_short">ה־API hash נראה קצר מדי</string>
+    <string name="onboarding_api_id">API ID</string>
+    <string name="onboarding_api_id_number">API ID חייב להיות מספר</string>
+    <string name="onboarding_choose_api_dev_tools">בחר &quot;API development tools&quot; וצור אפליקציה. כל שם עובד.</string>
+    <string name="onboarding_copy_api_keys">העתק את ה־api_id וה־api_hash לתוך TeleDrive.</string>
+    <string name="onboarding_get_api_keys">קבל את מפתחות ה-API שלך</string>
+    <string name="onboarding_my_telegram_org">my.telegram.org</string>
+    <string name="onboarding_one_time_setup_keys">הגדרה חד־פעמית. המפתחות שלך נשארים במכשיר הזה, מוצפנים.</string>
+    <string name="onboarding_open_dev_page">פתח את דף המפתחים של Telegram והתחבר</string>
+    <string name="onboarding_set_up_proxy">הגדרת פרוקסי</string>
+    <string name="onboarding_telegram_blocked">Telegram חסום ברשת הזאת?</string>
+    <string name="onboarding_where_i_get_these">מאיפה משיגים את אלה?</string>
+
+    <!-- Onboarding: phone and code -->
+    <string name="onboarding_choose_country">בחר מדינה</string>
+    <string name="onboarding_code">קוד</string>
+    <string name="onboarding_code_sent">נשלח קוד אימות.</string>
+    <string name="onboarding_code_via_call">תקבל שיחה ל־%1$s שתקריא את הקוד.</string>
+    <string name="onboarding_code_via_email">נשלח קוד אל %1$s.</string>
+    <string name="onboarding_code_via_flash_call">Telegram מתקשר ל-%1$s וינתק. הקוד הוא המספר שמתקשר אליך.</string>
+    <string name="onboarding_code_via_fragment">הקוד שלך מחכה ב־Fragment עבור %1$s. פתח את fragment.com כדי לקרוא אותו.</string>
+    <string name="onboarding_code_via_missed_call">Telegram מתקשרת ל־%1$s ותנתק. הקוד הוא הספרות האחרונות של מספר השיחה.</string>
+    <string name="onboarding_code_via_sms">נשלח קוד ב־SMS אל %1$s.</string>
+    <string name="onboarding_code_via_sms_phrase">Telegram שלח ביטוי בהודעת SMS ל-%1$s. הזן את הביטוי.</string>
+    <string name="onboarding_code_via_sms_word">Telegram שלח מילה בהודעת SMS אל %1$s. הזן את המילה.</string>
+    <string name="onboarding_code_via_telegram">Telegram שלחה קוד למכשירים האחרים שלך.</string>
+    <string name="onboarding_country">מדינה</string>
+    <string name="onboarding_email_code_title">הזן קוד מהאימייל</string>
+    <string name="onboarding_email_continue">שליחת קוד</string>
+    <string name="onboarding_email_description">החשבון הזה מתחבר עם כתובת אימייל. הזן אותה כדי לקבל את הקוד.</string>
+    <string name="onboarding_email_label">כתובת אימייל</string>
+    <string name="onboarding_email_title">אימייל להתחברות</string>
+    <string name="onboarding_enter_code">הזנת הקוד</string>
+    <string name="onboarding_enter_password">הזן את סיסמת ה־Telegram שלך.</string>
+    <string name="onboarding_enter_phone">הזן את מספר הטלפון שלך</string>
+    <string name="onboarding_include_country_code_like">כלול את קידומת המדינה, למשל +1 או +49</string>
+    <string name="onboarding_no_account">למספר הזה אין חשבון Telegram. צור אחד קודם באפליקציית Telegram הרשמית.</string>
+    <string name="onboarding_no_country_match">אין מדינה שמתאימה לחיפוש הזה.</string>
+    <string name="onboarding_number">המספר שלך</string>
+    <string name="onboarding_password">סיסמה</string>
+    <string name="onboarding_phone_number">מספר טלפון</string>
+    <string name="onboarding_phone_number_telegram_account">מספר הטלפון של חשבון ה־Telegram שלך, עם קידומת מדינה.</string>
+    <string name="onboarding_resend_code">שלח קוד שוב</string>
+    <string name="onboarding_search_country">חיפוש מדינה</string>
+    <string name="onboarding_send_code">שליחת קוד</string>
+    <string name="onboarding_two_step_verification">אימות דו־שלבי</string>
+
+    <!-- Onboarding: QR sign-in -->
+    <string name="onboarding_qr_code_description">קוד QR להתחברות</string>
+    <string name="onboarding_qr_confirm_instead">אשר בטלפון הזה במקום</string>
+    <string name="onboarding_qr_description">פתח את Telegram במכשיר שבו כבר התחברת, וסרוק את הקוד הזה.</string>
+    <string name="onboarding_qr_open_failed">לא ניתן לפתוח את Telegram במכשיר הזה.</string>
+    <string name="onboarding_qr_open_telegram">אשר ב־Telegram</string>
+    <string name="onboarding_qr_same_device_description">Telegram מותקן כאן. אשר את ההתחברות וסיימת.</string>
+    <string name="onboarding_qr_scan_instead">במקום זה, סריקה ממכשיר אחר</string>
+    <string name="onboarding_qr_sign_in">התחברות עם קוד QR</string>
+    <string name="onboarding_qr_step_1">פתח את Telegram במכשיר האחר שלך</string>
+    <string name="onboarding_qr_step_2">עבור להגדרות, ואז למכשירים</string>
+    <string name="onboarding_qr_step_3">הקש על קישור מכשיר שולחני וסרוק את הקוד הזה</string>
+    <string name="onboarding_qr_title">סרוק כדי להתחבר</string>
+    <string name="onboarding_qr_use_phone">השתמש במספר טלפון במקום</string>
+    <string name="onboarding_qr_waiting">ממתין לסריקה</string>
+
+    <!-- Onboarding: permissions -->
+    <string name="onboarding_allow_all_files">אישור גישה לכל הקבצים</string>
+    <string name="onboarding_allow_media">אישור גישה למדיה</string>
+    <string name="onboarding_files_access_covers_documents">גישה לכל הקבצים מכסה מסמכים, הורדות ותיקיות בכרטיס SD. בלי זה אי אפשר לגבות את התיקיות האלה.</string>
+    <string name="onboarding_storage_access">גישה לאחסון</string>
+    <string name="onboarding_teledrive_needs_media_files">TeleDrive צריך את המדיה והקבצים שלך כדי לגבות אותם, והתראות כדי להציג את התקדמות ההעברות.</string>
+
+    <!-- Onboarding: drive setup -->
+    <string name="onboarding_channel_files_in_channel">%1$d קבצים בערוץ הזה</string>
+    <string name="onboarding_choose_drive">בחר כונן</string>
+    <string name="onboarding_drive_created_desc">נוצר ערוץ פרטי בחשבון שלך. כל מה שתגבה יעבור לשם, ורק אתה יכול לקרוא אותו.</string>
+    <string name="onboarding_drive_ready">הכונן שלך מוכן</string>
+    <string name="onboarding_looking_for_drives">מחפש את הכוננים שלך</string>
+    <string name="onboarding_no_drive_yet">לא ניתן היה ליצור כונן</string>
+    <string name="onboarding_pick_drive_desc">בחשבון שלך כבר יש ערוצי TeleDrive. בחר את הערוץ שייפתח במכשיר הזה; אפשר להחליף או להוסיף עוד בהגדרות.</string>
+    <string name="onboarding_single_drive_desc">קבצים מגובים לערוץ הפרטי הזה בחשבון שלך. אפשר להוסיף עוד כוננים בהמשך בהגדרות.</string>
+
+    <!-- Onboarding: backup setup -->
+    <string name="onboarding_choose_what_back_change">בחר מה לגבות. אפשר לשנות את זה בכל זמן בהגדרות.</string>
+    <string name="onboarding_section_behavior">התנהגות</string>
+    <string name="onboarding_section_folders">תיקיות</string>
+    <string name="onboarding_toggle_auto_backup">גיבוי אוטומטי</string>
+    <string name="onboarding_toggle_camera">מצלמה (DCIM)</string>
+    <string name="onboarding_toggle_movies">סרטים</string>
+    <string name="onboarding_toggle_pictures">תמונות</string>
+    <string name="onboarding_toggle_wifi_only">Wi-Fi בלבד</string>
+
+    <!-- Home -->
+    <plurals name="home_active_transfers">
+        <item quantity="one">%1$d העברה פעילה</item>
+        <item quantity="other">%1$d העברות פעילות</item>
+    </plurals>
+    <string name="home_backing_up">מגבה…</string>
+    <string name="home_backup_waiting_charger">ממתין למטען</string>
+    <string name="home_backup_waiting_wifi">ממתין ל־Wi-Fi</string>
+    <string name="home_backing_up_new_files">מגבה קבצים חדשים</string>
+    <string name="home_backup_all_in_telegram">כל הקבצים ב־Telegram</string>
+    <string name="home_backup_at">גיבוי אחרון %1$s</string>
+    <string name="home_backup_auto_off">הגיבוי האוטומטי כבוי</string>
+    <string name="home_backup_just_now">גיבוי אחרון ממש עכשיו</string>
+    <string name="home_backup_never">עדיין אין גיבוי</string>
+    <string name="home_backup_nothing_to_back_up">אין מה לגבות</string>
+    <string name="home_backup_paused">הגיבוי מושהה</string>
+    <string name="home_cancel_backup_action">ביטול גיבוי</string>
+    <string name="home_cancel_backup_title">לבטל את הגיבוי?</string>
+    <string name="home_choose_folders">בחירת תיקיות</string>
+    <string name="home_deleted_files_kept_removal">קבצים מחוקים שנשמרו לפני הסרה</string>
+    <string name="home_failed_count">%1$d נכשלו</string>
+    <string name="home_lock_app">נעל אפליקציה</string>
+    <string name="home_not_backed_up_count">%1$d לא מגובים</string>
+    <string name="home_nothing_new_to_back_up">אין משהו חדש לגבות</string>
+    <string name="home_open_drives">החלפת כונן</string>
+    <string name="home_queued_uploads_discarded_files">ההעלאות שבתור יימחקו. קבצים שכבר הועלו יישארו ב־Telegram, ותוכל להתחיל את הגיבוי שוב מאוחר יותר.</string>
+    <string name="home_saving_changes">שומר שינויים ב-Telegram</string>
+    <string name="home_saving_folder_changes">שינויי תיקיות ממתינים</string>
+    <string name="home_scan_now">סריקה עכשיו</string>
+    <string name="home_scanning">סורק…</string>
+    <string name="home_sync_now">סנכרון עכשיו</string>
+    <string name="home_section_favorites">מועדפים</string>
+    <string name="home_see_all">הצגת הכול</string>
+    <string name="home_section_recent">אחרונים</string>
+    <string name="home_section_storage">אחסון</string>
+    <plurals name="home_session_progress">
+        <item quantity="one">קובץ %1$d מתוך %2$d</item>
+        <item quantity="other">%1$d מתוך %2$d קבצים</item>
+    </plurals>
+    <string name="home_status_connected">מחובר</string>
+    <string name="home_status_connecting">מתחבר…</string>
+    <string name="home_status_offline">לא מחובר</string>
+    <string name="home_status_rebuilding">בונה אינדקס מחדש…</string>
+    <string name="home_status_syncing">מסנכרן…</string>
+    <string name="home_switched_drive">עברת אל %1$s</string>
+    <string name="home_transfer_history">היסטוריית העברות</string>
+    <string name="home_transfer_history_subtitle">העלאות והורדות</string>
+    <string name="home_waiting_count">%1$d ממתינים</string>
+
+    <!-- Search -->
+    <string name="search_section_files">קבצים</string>
+    <string name="search_open_folder">פתיחת התיקייה המכילה</string>
+    <string name="search_section_folders">תיקיות</string>
+
+    <!-- Files -->
+    <string name="files">קבצים</string>
+    <string name="files_add_files">העלה קבצים</string>
+    <string name="files_add_folder">העלאת תיקייה</string>
+    <string name="files_archive">ארכיון</string>
+    <string name="files_back_import_appear">קבצים שתגבה או תייבא יופיעו כאן.</string>
+    <string name="files_copy">העתק אל…</string>
+    <string name="files_change_icon">שינוי סמל</string>
+    <string name="files_default_icon">ברירת מחדל</string>
+    <string name="files_copy_here">העתקה לכאן</string>
+    <string name="files_copy_to">העתק אל</string>
+    <string name="files_delete_local">מחיקה מהמכשיר</string>
+    <string name="files_delete_local_copies">למחוק עותקים מקומיים?</string>
+    <string name="files_drop_folders_unsupported">לא ניתן להעלות תיקיות</string>
+    <string name="files_drop_to_upload">שחרר קבצים כדי להעלות</string>
+    <string name="files_hide">הסתרה</string>
+    <string name="files_import_copied">הועתקו %1$d שכבר נמצאים ב־Telegram</string>
+    <string name="files_import_duplicates">%1$d כבר בכונן שלך</string>
+    <string name="files_import_failed">לא ניתן לייבא את הקבצים שנבחרו</string>
+    <string name="files_folder_exists_title">“%1$s” כבר קיים</string>
+    <string name="files_folders_exist_title">התיקיות האלה כבר קיימות</string>
+    <string name="files_folder_exists_message">מיזוג מוסיף את הקבצים החדשים לתיקייה הקיימת. שמירת שניהם מעלה תיקייה נפרדת בשם “%1$s”.</string>
+    <string name="files_folders_exist_message">מיזוג מוסיף את הקבצים החדשים לתיקיות הקיימות. שמירת שניהם מעלה תיקיות נפרדות עם מספר שמתווסף לכל שם.</string>
+    <string name="files_folder_merge">מיזוג</string>
+    <string name="files_folder_keep_both">שמירת שניהם</string>
+    <string name="files_files_exist_title">הקבצים האלה כבר קיימים</string>
+    <string name="files_file_exists_message">החלפה מעבירה את הקובץ הקיים לאשפה. שמירת שניהם מעלה את הקובץ החדש עם מספר שמתווסף לשמו.</string>
+    <string name="files_files_exist_message">החלפה מעבירה את הקבצים הקיימים לאשפה. שמירת שניהם מעלה את הקבצים החדשים עם מספר שמתווסף לכל שם.</string>
+    <string name="files_file_replace">החלפה</string>
+    <string name="files_file_keep_both">שמירת שניהם</string>
+    <string name="files_file_skip">דלג</string>
+    <string name="files_import_preparing">מכין קבצים להעלאה…</string>
+    <string name="files_import_restored">שוחזרו %1$d מהאשפה</string>
+    <string name="files_import_uploading">מעלה %1$d</string>
+    <string name="files_import_uploading_copied">מעלה %1$d, הועתקו %2$d שכבר ב־Telegram</string>
+    <string name="files_import_uploading_duplicates">מעלה %1$d, %2$d כבר בכונן שלך</string>
+    <string name="files_import_uploading_failed">מעלה %1$d, %2$d נכשלו</string>
+    <string name="files_import_uploading_restored">מעלה %1$d, שוחזרו %2$d</string>
+    <string name="files_move">העבר</string>
+    <string name="files_move_here">העברה לכאן</string>
+    <string name="files_move_to">העברה אל</string>
+    <string name="files_new_folder">תיקייה חדשה</string>
+    <string name="files_nothing_here_yet">אין כאן כלום עדיין</string>
+    <string name="files_only_files_verified_telegram">רק קבצים עם גיבוי מאומת ב-Telegram יוסרו מהמכשיר הזה.</string>
+    <string name="files_rename_file">שינוי שם קובץ</string>
+    <string name="files_rename_folder">שינוי שם תיקייה</string>
+    <string name="files_root_name">קבצים</string>
+    <string name="files_search">חיפוש</string>
+    <string name="files_share_destination_confirm">שמירה כאן</string>
+    <string name="files_share_destination_title">שמירת קבצים משותפים ב</string>
+    <string name="files_share_needs_local">הורד את הקבצים האלה לפני השיתוף</string>
+    <string name="files_show_in_file_manager">הצגה במנהל הקבצים</string>
+    <string name="files_sort">מיון</string>
+    <string name="files_sort_ascending">עולה</string>
+    <string name="files_sort_backup_status">מצב גיבוי</string>
+    <string name="files_sort_date_added">תאריך הוספה</string>
+    <string name="files_sort_date_modified">תאריך שינוי</string>
+    <string name="files_sort_date_taken">תאריך צילום</string>
+    <string name="files_sort_descending">יורד</string>
+    <string name="files_sort_name">שם</string>
+    <string name="files_sort_size">גודל</string>
+    <string name="files_sort_type">סוג</string>
+    <string name="files_unhide">בטל הסתרה</string>
+    <string name="files_copied_all">הועתקו %1$d</string>
+    <string name="files_copied_partial">הועתקו %1$d מתוך %2$d</string>
+    <string name="files_cut_count">נגזרו %1$d. פתח תיקייה ולחץ Ctrl+V כדי להעביר אותם לשם</string>
+    <string name="files_cut">גזור</string>
+    <string name="files_paste">הדבקה</string>
+    <string name="files_moving_to_trash">מעביר %1$d לאשפה…</string>
+    <string name="files_queued_for_download">%1$d בתור להורדה</string>
+    <string name="files_queued_for_upload">%1$d בתור להעלאה</string>
+    <string name="files_queued_partial">%1$d בתור, %2$d נכשלו</string>
+    <string name="files_sync_result">%1$d חדשים, %2$d עודכנו</string>
+    <string name="upload_damaged_title">ההעלאה פגומה</string>
+    <string name="upload_damaged_message_one">״%1$s״ לא הועלה כראוי, אז העותק הפגום הוסר. הקובץ במכשיר הזה נשמר. נסה שוב מההעברות.</string>
+    <string name="upload_damaged_message_many">הקבצים האלה לא הועלו כמו שצריך, ולכן העותקים הפגומים הוסרו. הקבצים במכשיר הזה נשמרו. נסה שוב ממסך ההעברות.</string>
+
+    <!-- File and folder info -->
+    <string name="info_added">נוסף</string>
+    <string name="info_backup">גיבוי</string>
+    <string name="info_backup_done">גובה ל־Telegram</string>
+    <string name="info_backup_failed">נכשל</string>
+    <string name="info_backup_none">לא מגובה</string>
+    <string name="info_backup_queued">בתור</string>
+    <string name="info_backup_uploading">מעלה</string>
+    <string name="info_contents">תוכן</string>
+    <string name="info_created">נוצר</string>
+    <string name="info_details">פרטים</string>
+    <string name="info_duration">משך</string>
+    <string name="info_encrypted">מוצפן</string>
+    <string name="info_extension">סיומת</string>
+    <string name="info_favorite">מועדף</string>
+    <string name="info_local_copy">עותק מקומי</string>
+    <string name="info_modified">שונה</string>
+    <string name="info_no">לא</string>
+    <string name="info_path">נתיב</string>
+    <string name="info_folder">תיקייה</string>
+    <string name="info_resolution">רזולוציה</string>
+    <string name="info_sha256">SHA-256</string>
+    <string name="info_size">גודל</string>
+    <string name="info_type">סוג</string>
+    <string name="info_yes">כן</string>
+
+    <!-- Notes -->
+    <string name="note_body_hint">טקסט, קישורים, או שניהם</string>
+    <string name="note_bold">מודגש</string>
+    <string name="note_bullet">רשימת תבליטים</string>
+    <string name="note_code">קוד</string>
+    <string name="note_edit">עריכת הערה</string>
+    <string name="note_edit_action">עריכת טקסט</string>
+    <string name="note_heading">כותרת</string>
+    <string name="note_italic">נטוי</string>
+    <string name="note_link">קישור</string>
+    <string name="note_link_text">טקסט</string>
+    <string name="note_link_url">https://</string>
+    <string name="note_new">פתק חדש</string>
+    <string name="note_not_editable">רק קבצי טקסט אפשר לערוך כאן</string>
+    <string name="note_quote">ציטוט</string>
+    <string name="note_save">שמור</string>
+    <string name="note_saved">הפתק נשמר</string>
+    <string name="note_strikethrough">קו חוצה</string>
+    <string name="note_title_hint">כותרת (אופציונלי)</string>
+
+    <!-- Gallery -->
+    <string name="album_not_in_folder">לא בתיקייה</string>
+    <string name="gallery_albums_appear_organise_media">אלבומים מופיעים ככל שתארגן מדיה בתיקיות.</string>
+    <string name="gallery_no_albums">אין אלבומים</string>
+    <string name="gallery_no_media">אין מדיה</string>
+    <string name="gallery_photos_videos_appear_here">תמונות וסרטונים מופיעים כאן אחרי ייבוא או גיבוי.</string>
+    <string name="gallery_tab_albums">אלבומים</string>
+    <string name="gallery_tab_all">הכול</string>
+    <string name="gallery_tab_photos">תמונות</string>
+    <string name="gallery_tab_videos">סרטונים</string>
+    <string name="gallery_title">גלריה</string>
+
+    <!-- Preview -->
+    <string name="preview_add_favorites">הוספה למועדפים</string>
+    <string name="preview_added_favorites">נוסף למועדפים</string>
+    <string name="preview_archive">ארכיון</string>
+    <string name="preview_archive_failed">לא ניתן לפתוח את הארכיון</string>
+    <string name="preview_archive_format_title">ארכיון %1$s</string>
+    <string name="preview_archive_packed_summary">%1$s נארז מ־%2$s</string>
+    <string name="preview_archive_packed_summary_saved">%1$s נארז מתוך %2$s, קטן ב־%3$d%</string>
+    <string name="preview_archived">בארכיון</string>
+    <string name="preview_back_10_seconds">חזרה 10 שניות</string>
+    <string name="preview_chevron">חץ</string>
+    <string name="preview_confirm_trash_file_message">\"%1$s\" יעבור לאשפה. תוכל לשחזר אותו מאוחר יותר.</string>
+    <string name="preview_download_view">הורדה לצפייה</string>
+    <string name="preview_extraction_supported_yet_download">חילוץ עדיין לא נתמך. הורד את הארכיון כדי לפתוח אותו.</string>
+    <string name="preview_fetch_failed">לא ניתן להביא את הקובץ</string>
+    <string name="preview_file_info">פרטי קובץ</string>
+    <string name="preview_forward_10_seconds">קדימה 10 שניות</string>
+    <string name="preview_hidden">מוסתר</string>
+    <string name="preview_image_undecodable">לא ניתן להציג כאן את פורמט התמונה הזה. הורד אותה ופתח באפליקציה אחרת.</string>
+    <string name="preview_local_copy_removed">העותק המקומי הוסר</string>
+    <string name="preview_move_to_trash">להעביר לאשפה?</string>
+    <string name="preview_next">הקובץ הבא</string>
+    <string name="preview_no_copy_available">אין עותק מקומי או מרוחק זמין</string>
+    <string name="preview_no_preview">אין תצוגה מקדימה</string>
+    <string name="preview_no_preview_for_type">אין תצוגה מקדימה לסוג הקובץ הזה</string>
+    <string name="preview_nothing_to_remove">אין מה להסיר</string>
+    <string name="preview_only_zip">אפשר לעיין רק בארכיוני ZIP.</string>
+    <string name="preview_open_link">פתח קישור</string>
+    <string name="preview_page_number">עמוד %1$d</string>
+    <string name="preview_pdf_open_failed">לא ניתן לפתוח PDF</string>
+    <string name="preview_pdf_copy">העתקה</string>
+    <string name="preview_pdf_search">חפש במסמך</string>
+    <string name="preview_pdf_no_matches">אין תוצאות</string>
+    <string name="preview_pdf_match_count">%1$d מתוך %2$d</string>
+    <string name="preview_pdf_previous_match">התאמה קודמת</string>
+    <string name="preview_pdf_next_match">התאמה הבאה</string>
+    <string name="preview_pdf_close_search">סגירת חיפוש</string>
+    <string name="preview_playback_speed">מהירות ניגון</string>
+    <string name="preview_preparing">מכין %1$s</string>
+    <string name="preview_previous">הקובץ הקודם</string>
+    <string name="preview_progress_bytes">%1$s מתוך %2$s</string>
+    <string name="preview_read_failed">לא ניתן לקרוא את הקובץ</string>
+    <string name="preview_document_failed">לא ניתן לקרוא את המסמך הזה</string>
+    <string name="preview_document_empty">אין במסמך הזה מה להציג</string>
+    <string name="preview_document_truncated">מוצג רק החלק הראשון של המסמך הזה</string>
+    <string name="preview_slide">שקופית %1$d</string>
+    <string name="preview_remove_favorites">הסרה מהמועדפים</string>
+    <string name="preview_removed_favorites">הוסר מהמועדפים</string>
+    <string name="preview_requires_download">הקובץ הזה בגודל %1$s ואינו מורד במכשיר הזה.</string>
+    <string name="preview_share_chooser_title">שיתוף</string>
+    <string name="preview_share_copy">שיתוף עותק</string>
+    <string name="preview_open_with">פתח באמצעות</string>
+    <string name="preview_copy_image">העתקת תמונה</string>
+    <string name="preview_image_copied">התמונה הועתקה</string>
+    <string name="preview_copy_image_failed">לא ניתן להעתיק תמונה</string>
+    <string name="preview_truncated_download_view">\nהתצוגה המקדימה קוצצה. הורד כדי לצפות בקובץ המלא.</string>
+    <string name="preview_unarchive">הוצאה מהארכיון</string>
+    <string name="preview_unarchived">הוצא מהארכיון</string>
+    <string name="preview_unhidden">ביטול הסתרה</string>
+    <string name="preview_play_in_another_app">נגן באפליקציה אחרת</string>
+    <string name="preview_no_player_app">אין במכשיר הזה אפליקציה שיכולה לנגן את זה</string>
+    <string name="preview_stream_failed">לא ניתן להתחיל את ההזרמה</string>
+
+    <!-- Player -->
+    <string name="player_audio_track">רצועת שמע</string>
+    <string name="player_subtitles">כתוביות</string>
+    <string name="player_subtitles_off">כבוי</string>
+    <string name="player_track">רצועה</string>
+    <string name="player_lock_controls">נעילת בקרים</string>
+    <string name="player_unlock_controls">בטל נעילת פקדים</string>
+    <string name="player_brightness">בהירות</string>
+    <string name="player_toggle_controls">הצגה או הסתרה של פקדים</string>
+    <string name="player_volume">עוצמת קול</string>
+    <string name="player_track_unsupported">לא נתמך במכשיר הזה</string>
+    <string name="player_codec_unsupported">המכשיר הזה לא יכול לפענח את הסרטון הזה. הורד אותו ונגן אותו באפליקציה אחרת.</string>
+    <string name="player_exit_full_screen">יציאה ממסך מלא</string>
+    <string name="player_fewer_controls">פחות בקרים</string>
+    <string name="player_full_screen">מסך מלא</string>
+    <string name="player_hide_subtitles">הסתרת כתוביות</string>
+    <string name="player_more_controls">עוד פקדים</string>
+    <string name="player_mute">השתקה</string>
+    <string name="player_picture_in_picture">תמונה בתוך תמונה</string>
+    <string name="player_pause">השהיה</string>
+    <string name="player_play">ניגון</string>
+    <string name="player_playback_failed">ההפעלה נכשלה</string>
+    <string name="player_repeat_off">חזרה כבויה</string>
+    <string name="player_repeat_one">חזרה על אחד</string>
+    <string name="player_replay">ניגון מחדש</string>
+    <string name="player_scaling">קנה מידה</string>
+    <string name="player_skip_back">חזרה 10 שניות</string>
+    <string name="player_skip_forward">קדימה 10 שניות</string>
+    <string name="player_show_subtitles">הצגת כתוביות</string>
+    <string name="player_unmute">ביטול השתקה</string>
+
+    <!-- Collections -->
+    <string name="collection_archived_empty">קבצים מאורכבים נשארים בצד אבל שומרים על הגיבוי שלהם.</string>
+    <string name="collection_archived_subtitle">מוסתר מהדפדפן הראשי</string>
+    <string name="collection_archived_title">בארכיון</string>
+    <string name="collection_empty_title">אין כלום ב־%1$s</string>
+    <string name="collection_favorites_empty">סמן קובץ בכוכב כדי לשמור אותו כאן.</string>
+    <string name="collection_favorites_subtitle">קבצים שסימנת בכוכב</string>
+    <string name="collection_favorites_title">מועדפים</string>
+    <string name="collection_hidden_empty">קבצים מוסתרים לא נכללים בעיון ובגלריה.</string>
+    <string name="collection_hidden_subtitle">גלוי רק כאן</string>
+    <string name="collection_hidden_title">מוסתרים</string>
+    <string name="collection_offline_title">קבצים לא מקוונים</string>
+    <string name="collection_offline_subtitle">פתיחה בלי אינטרנט</string>
+    <string name="collection_offline_empty">הפוך קובץ או תיקייה לזמינים במצב לא מקוון כדי לפתוח אותם בלי אינטרנט.</string>
+    <string name="collection_offline_on_device">%1$s במכשיר הזה</string>
+    <string name="collection_offline_downloading">מוריד</string>
+    <string name="collection_offline_not_downloaded">עוד לא הורד</string>
+    <string name="collection_offline_download_missing">הורד קבצים חסרים</string>
+    <string name="collection_remove_from">הסרה מ-%1$s</string>
+
+    <!-- Trash -->
+    <string name="trash">אשפה</string>
+    <string name="trash_auto_clear_after_days">פריטים נמחקים לצמיתות אחרי %1$d ימים.</string>
+    <string name="trash_delete_permanently">למחוק לצמיתות?</string>
+    <string name="trash_delete_selected_message">%1$d פריטים, כולל כל מה שבתוך כל תיקייה שנבחרה, יימחקו לצמיתות מהמכשיר הזה ומ-Telegram.</string>
+    <string name="trash_empty">האשפה ריקה</string>
+    <string name="trash_empty_trash_action">ריקון האשפה</string>
+    <string name="trash_empty_trash_title">לרוקן את האשפה?</string>
+    <string name="trash_items_permanently_deleted_device">כל הפריטים יימחקו לצמיתות מהמכשיר הזה ומ-Telegram. אי אפשר לבטל את זה.</string>
+    <string name="trash_kept_until_removed">פריטים מחוקים נשארים כאן עד שתסיר אותם.</string>
+    <string name="trash_restores_with_folder">משוחזר עם התיקייה</string>
+    <string name="trash_trashed_at">נזרק לאשפה %1$s</string>
+    <string name="trash_delete_partial">לא ניתן למחוק %1$d מתוך %2$d</string>
+    <string name="trash_deleted_permanently">נמחקו %1$d לצמיתות</string>
+    <string name="trash_emptying">מרוקן את האשפה…</string>
+    <string name="trash_restored">שוחזרו %1$d</string>
+    <string name="trash_restored_partial">שוחזרו %1$d, %2$d נכשלו</string>
+    <plurals name="trash_deleting_items"><item quantity="one">מוחק פריט %1$d…</item><item quantity="other">מוחק %1$d פריטים…</item></plurals>
+    <plurals name="trash_restoring_items"><item quantity="one">משחזר %1$d פריט…</item><item quantity="other">משחזר %1$d פריטים…</item></plurals>
+
+    <!-- Transfers -->
+    <string name="transfer_stage_joining">ממזג חלקים</string>
+    <string name="transfer_stage_sealing">מצפין חלק</string>
+    <string name="transfer_stage_verifying">בודק קובץ</string>
+    <string name="transfer_eta_seconds">%1$ds</string>
+    <string name="transfer_eta_minutes">%1$d דק׳ %2$d שנ׳</string>
+    <string name="transfer_eta_hours">%1$dש׳ %2$dד׳</string>
+    <string name="transfer_type_backup">גיבוי</string>
+    <string name="transfer_type_download">הורדה</string>
+    <string name="transfer_type_restore">שחזור</string>
+    <string name="transfer_type_upload">העלאה</string>
+    <string name="transfers">העברות</string>
+    <string name="transfers_cancel">ביטול הכול</string>
+    <string name="transfers_cancel_transfers">לבטל את כל ההעברות?</string>
+    <string name="transfers_clear_finished">ניקוי שהסתיימו</string>
+    <string name="transfers_clear_finished_transfers">לנקות העברות שהסתיימו?</string>
+    <string name="transfers_completed_canceled_entries_removed">רשומות שהושלמו ובוטלו מוסרות מהרשימה הזו. הקבצים שלך לא מושפעים.</string>
+    <string name="transfers_failed">נכשל</string>
+    <string name="transfers_failed_downloads">הורדות שנכשלו</string>
+    <string name="transfers_failed_transfers">העברות שנכשלו</string>
+    <string name="transfers_failed_uploads">העלאות שנכשלו</string>
+    <string name="transfers_no_transfers">אין העברות</string>
+    <string name="transfers_pause">השהיית הכול</string>
+    <string name="transfers_queued_running_paused_failed">העברות בתור, פעילות, מושהות וכושלות מבוטלות. קבצים שכבר הועלו נשארים ב־Telegram.</string>
+    <string name="transfers_resume">המשך הכול</string>
+    <string name="transfers_section_active">פעיל</string>
+    <string name="transfers_section_finished">הסתיימו</string>
+    <string name="transfers_section_paused">מושהה</string>
+    <string name="transfers_uploads_downloads_appear_here">העלאות והורדות יופיעו כאן.</string>
+
+    <!-- Drives and channels -->
+    <string name="channels_channel_container">channel-container</string>
+    <string name="channels_create_one_teledrive_store">צור אחד ו-TeleDrive ישמור את הקבצים שלך בערוץ הפרטי הזה.</string>
+    <string name="channels_creates_private_channel_account">יוצר ערוץ פרטי בחשבון שלך. השם עוזר לך להבדיל בין הכוננים.</string>
+    <string name="channels_creating_drive">יוצר כונן</string>
+    <string name="channels_delete_confirm_hint">הקלד %1$s כדי לאשר</string>
+    <string name="channels_delete_message">הערוץ וכל %1$d הקבצים שבו (%2$s) נמחקים מ-Telegram לתמיד. אי אפשר לבטל את זה.</string>
+    <string name="channels_delete_telegram">מחיקה מ־Telegram</string>
+    <string name="channels_delete_title">למחוק את %1$s?</string>
+    <string name="channels_deleting">מוחק ערוץ</string>
+    <string name="channels_drive_actions">פעולות כונן</string>
+    <string name="channels_drive_name">שם כונן</string>
+    <string name="channels_look_drives">חיפוש כוננים</string>
+    <string name="channels_looking_for_drives">מחפש כוננים</string>
+    <string name="channels_new_drive">כונן חדש</string>
+    <string name="channels_no_drives_yet">אין עדיין כוננים</string>
+    <string name="channels_open_drive">פתיחת כונן</string>
+    <string name="channels_opening_drive">פותח כונן</string>
+    <string name="channels_removed_missing">הוסר כונן %1$d שהערוץ שלו כבר לא קיים</string>
+    <string name="channels_rename_drive">שינוי שם כונן</string>
+    <string name="channels_renames_channel_telegram_well">משנה גם את שם הערוץ ב־Telegram.</string>
+    <string name="channels_renaming">משנה שם</string>
+    <string name="channels_change_picture">שינוי תמונה</string>
+    <string name="channels_pause_backup">השהיית גיבוי</string>
+    <string name="channels_resume_backup">המשך גיבוי</string>
+    <string name="channels_backup_paused">הגיבוי מושהה</string>
+    <string name="channels_choose_from_device">בחירה מהמכשיר</string>
+    <string name="channels_remove_picture">הסרת תמונה</string>
+    <string name="channels_updating_picture">מעדכן תמונה…</string>
+
+    <!-- Settings home -->
+    <string name="settings">הגדרות</string>
+    <string name="settings_section_about_subtitle">גרסה, קישורים ועדכונים</string>
+    <string name="settings_section_about_title">אודות</string>
+    <string name="settings_section_account_subtitle">כוננים, אינדקס, התנתקות</string>
+    <string name="settings_section_account_title">חשבון</string>
+    <string name="settings_section_advanced_subtitle">פרוקסי, העברות, ניפוי שגיאות</string>
+    <string name="settings_section_advanced_title">מתקדם</string>
+    <string name="settings_section_appearance_subtitle">ערכת נושא, רשת, פריסה</string>
+    <string name="settings_section_appearance_title">מראה</string>
+    <string name="settings_section_backup_subtitle">תיקיות, לוח זמנים, כללים</string>
+    <string name="settings_section_backup_title">גיבוי</string>
+    <string name="settings_section_notifications_subtitle">תוצאות וכשלי גיבוי</string>
+    <string name="settings_section_notifications_title">התראות</string>
+    <string name="settings_section_permissions_subtitle">אחסון, התראות, סוללה</string>
+    <string name="settings_section_permissions_title">הרשאות</string>
+    <string name="settings_section_playback_subtitle">הזרמה, המשך הפעלה</string>
+    <string name="settings_section_playback_title">הפעלה</string>
+    <string name="settings_section_security_subtitle">פרטיות, הצפנה</string>
+    <string name="settings_section_security_title">אבטחה</string>
+    <string name="settings_section_storage_subtitle">הורדות, מטמון, אשפה</string>
+    <string name="settings_section_storage_title">אחסון</string>
+
+    <!-- Settings: account -->
+    <string name="settings_files_stay_telegram_channel">הקבצים שלך נשארים בערוץ ה-Telegram. המכשיר הזה מוחק את האינדקס, התמונות הממוזערות והמטמונים שלו, ובונה אותם מחדש כשתתחבר שוב.</string>
+    <string name="settings_log">התנתקות</string>
+    <string name="settings_log_telegram">להתנתק מ־Telegram?</string>
+    <string name="settings_logging_out">מתנתק…</string>
+    <string name="settings_reading_channel">קורא את ערוץ האחסון שלך</string>
+    <string name="settings_rebuild_index_telegram">בניית אינדקס מחדש מ־Telegram</string>
+    <string name="settings_removes_session_stored_api">מסיר את ההפעלה ואת פרטי ה־API השמורים</string>
+    <string name="settings_restores_file_list">משחזר את רשימת הקבצים מערוץ האחסון שלך</string>
+    <string name="settings_shown_channels_private_owned">הערוצים המוצגים פרטיים, בבעלותך, ונקראים TeleDrive.</string>
+    <string name="settings_state_connected">מחובר</string>
+    <string name="settings_state_connecting">מתחבר</string>
+    <string name="settings_state_syncing">מסנכרן</string>
+    <string name="settings_state_waiting_network">ממתין לרשת</string>
+    <string name="settings_account_premium">Premium (העלאות 4 GB)</string>
+    <string name="settings_switch_drives_create_another">החלפת כוננים, יצירת כונן נוסף או הסרת כונן</string>
+    <string name="settings_telegram_account">חשבון Telegram</string>
+
+    <!-- Settings: backup -->
+    <string name="settings_add">הוספה</string>
+    <string name="settings_add_another_folder">הוספת תיקייה נוספת</string>
+    <string name="settings_automatic_backup">גיבוי אוטומטי</string>
+    <string name="settings_back_new_media_instantly">גבה מדיה חדשה מיד</string>
+    <string name="settings_back_new_files_instantly">גיבוי קבצים חדשים מיד</string>
+    <string name="settings_backup_folders_title">תיקיות גיבוי</string>
+    <string name="settings_group_display">תצוגה</string>
+    <string name="settings_group_layout">פריסה</string>
+    <string name="settings_group_content">תוכן</string>
+    <string name="settings_group_files">קבצים</string>
+    <string name="settings_group_space">מקום</string>
+    <string name="settings_group_privacy">פרטיות</string>
+    <string name="settings_group_encryption">הצפנה</string>
+    <string name="settings_group_schedule">לוח זמנים</string>
+    <string name="settings_group_rules">כללים</string>
+    <string name="settings_group_network">רשת</string>
+    <string name="settings_group_transfers">העברות</string>
+    <string name="settings_group_debugging">ניפוי באגים</string>
+    <string name="settings_backup_interval">מרווח גיבוי</string>
+    <string name="settings_folder_unreadable">אי אפשר לקרוא את התיקייה הזאת ישירות</string>
+    <string name="settings_no_folders_selected">לא נבחרו תיקיות, ולכן גיבוי התיקיות לא עושה כלום. העלאות ידניות ממסך הקבצים לא מושפעות.</string>
+    <string name="settings_only_charging">רק בזמן טעינה</string>
+    <string name="settings_remove_backup_folder">להסיר תיקיית גיבוי?</string>
+    <string name="settings_skip_files_larger_than">דלג על קבצים גדולים מ־</string>
+    <string name="settings_uploads_photos_videos_soon">מעלה תמונות וסרטונים מיד כשהם מופיעים</string>
+    <string name="settings_uploads_new_files_soon">מעלה קבצים חדשים ומשונים מיד כשהם מופיעים</string>
+    <string name="settings_wi_fi_only">גיבוי ב־Wi-Fi בלבד</string>
+    <string name="settings_wi_fi_only_summary">גיבויים אוטומטיים מחכים לרשת ללא הגבלת נתונים</string>
+    <string name="settings_start_with_computer">הפעלה עם המחשב</string>
+    <string name="settings_start_with_computer_summary">נפתח במגש כדי שהגיבויים ימשיכו לרוץ</string>
+
+    <!-- Settings: storage -->
+    <string name="settings_auto_clear_trash">ריקון אשפה אוטומטי</string>
+    <string name="settings_cache_current_size">כרגע %1$s</string>
+    <string name="settings_cache_limit">מגבלת מטמון</string>
+    <string name="settings_cached_previews_thumbnails_temporary">תצוגות מקדימות, תמונות ממוזערות וקבצים זמניים שבמטמון יוסרו. הקבצים והגיבויים שלך לא יושפעו.</string>
+    <string name="settings_clear_cache_action">ניקוי מטמון</string>
+    <string name="settings_clear_cache_title">לנקות מטמון?</string>
+    <string name="settings_download_location">מיקום הורדה</string>
+    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_reset">איפוס מיקום הורדה</string>
+    <string name="settings_free_up_subtitle">%1$s של קבצים מגובים מאוחסנים מקומית</string>
+    <string name="settings_free_up_none">אין קבצים מגובים שתופסים מקום במכשיר</string>
+    <string name="settings_clear_thumbnails_action">ניקוי תמונות ממוזערות</string>
+    <string name="settings_clear_thumbnails_title">לנקות תמונות ממוזערות?</string>
+    <string name="settings_free_up_space_started">מפנה מקום ברקע</string>
+    <string name="settings_free_up_space_title">לפנות %1$s?</string>
+    <string name="settings_keep_folder_structure">שמירת מבנה תיקיות</string>
+    <string name="settings_keep_folder_structure_summary">משחזר את תיקיות ה־TeleDrive שלך בהורדה. כשהאפשרות כבויה, קבצים נשמרים ישירות בתיקיית TeleDrive.</string>
+    <string name="settings_delete_after_upload">מחק עותק מקומי אחרי גיבוי</string>
+    <string name="settings_delete_after_upload_summary">מסיר את הקובץ מהמכשיר הזה ברגע שהוא שמור בערוץ והגיבוב שלו עדיין תואם. קבצים שזמינים לא מקוון לעולם לא מוסרים.</string>
+    <string name="settings_delete_after_upload_confirm">למחוק עותקים מקומיים אחרי הגיבוי?</string>
+    <string name="settings_delete_after_upload_turn_on">הפעלה</string>
+    <string name="settings_gallery_previews_regenerated_browse">תצוגות הגלריה ייווצרו מחדש תוך כדי גלישה. הקבצים שלך לא יושפעו.</string>
+    <string name="settings_local_copies_files_already">עותקים מקומיים של קבצים שכבר מגובים ב-Telegram יימחקו מהמכשיר הזה. הם נשארים בערוץ ה-Telegram שלך ואפשר להוריד אותם שוב.</string>
+
+    <!-- Settings: security -->
+    <string name="settings_app_lock">נעילת אפליקציה</string>
+    <string name="settings_auto_lock">נעילה אוטומטית אחרי</string>
+    <string name="settings_back_encryption_key">גבה מפתח הצפנה</string>
+    <string name="settings_block_screenshots">חסימת צילומי מסך</string>
+    <string name="settings_block_screenshots_app_lock">תמיד פעיל כשנעילת האפליקציה פועלת</string>
+    <string name="settings_change_passphrase">שינוי סיסמת שחזור</string>
+    <string name="settings_change_passphrase_action">שנה</string>
+    <string name="settings_confirm_removing_lock">אשר שזה אתה לפני הסרת הנעילה</string>
+    <string name="settings_encrypt_thumbnails">הצפנת תמונות ממוזערות</string>
+    <string name="settings_encrypt_uploads">הצפנת העלאות</string>
+    <string name="settings_encryption_stays_off">ההצפנה נשארת כבויה עד שתיקבע סיסמה</string>
+    <string name="settings_enter_passphrase_used_backing">הזן את ביטוי הסיסמה שהשתמשת בו כשגיבית את המפתח.</string>
+    <string name="settings_files_sealed_leaving_device">קבצים נחתמים לפני שהם עוזבים את המכשיר הזה. צריך סיסמת שחזור.</string>
+    <string name="settings_hides_app_screenshots_screen">מסתיר את האפליקציה מצילומי מסך, הקלטת מסך ותצוגת האפליקציות האחרונות</string>
+    <string name="settings_hint_optional">רמז (אופציונלי)</string>
+    <string name="settings_key_backup_stored">גיבוי המפתח שמור בערוץ ה-Telegram שלך</string>
+    <string name="settings_no_key_backup_found">לא נמצא גיבוי מפתח בערוץ האחסון שלך.</string>
+    <string name="settings_key_hint">רמז: %1$s</string>
+    <string name="settings_key_no_hint">לא נשמר רמז עם הגיבוי הזה.</string>
+    <string name="settings_no_recovery_passphrase">אין ביטוי סיסמה לשחזור</string>
+    <string name="settings_passphrase">סיסמת שחזור</string>
+    <string name="settings_passphrase_min_length">לפחות %1$d תווים</string>
+    <string name="settings_passphrases_do_not_match">הסיסמאות אינן תואמות</string>
+    <string name="settings_protects_cached_previews_device">מגן על תצוגות מקדימות במטמון באמצעות מפתח של המכשיר בלבד. לא צריך ביטוי סיסמה. גלריה איטית יותר.</string>
+    <string name="settings_looking_for_key_backup">מחפש את גיבוי המפתח של הכונן הזה…</string>
+    <string name="settings_key_backup_check_failed">לא ניתן לבדוק גיבוי מפתח. הקש כדי לנסות שוב.</string>
+    <string name="settings_key_on_device">המפתח של הכונן הזה כבר במכשיר הזה</string>
+    <string name="settings_repeat_passphrase">חזרה על ביטוי הסיסמה</string>
+    <string name="settings_require_fingerprint_screen_lock">דרישת טביעת אצבע או נעילת מסך</string>
+    <string name="settings_required_before_encrypt">נדרש לפני שאפשר להצפין העלאות</string>
+    <string name="settings_required_encryption_key_wrapped">נדרש להצפנה. המפתח שלך עטוף בסיסמה הזאת ונשמר בערוץ ה־Telegram שלך, כדי שתוכל לשחזר קבצים במכשיר חדש. Telegram לעולם לא רואה את הסיסמה.</string>
+    <string name="settings_restore_encryption_key">שחזור מפתח ההצפנה</string>
+    <string name="settings_save_backup">שמירת גיבוי</string>
+    <string name="settings_set">הגדרה</string>
+    <string name="settings_set_passphrase">קבע סיסמת שחזור</string>
+    <string name="settings_stored_unencrypted_never_put">נשמר בלי הצפנה. לעולם אל תשים כאן את ביטוי הסיסמה.</string>
+    <string name="settings_turn_off_app_lock">כיבוי נעילת אפליקציה</string>
+    <string name="settings_unlock_files_encrypted_earlier">ביטול נעילת קבצים שהוצפנו עם סיסמה קודמת, במכשיר הזה או באחר</string>
+    <string name="settings_uploads_stay_unencrypted_set">ההעלאות נשארות לא מוצפנות עד שתקבע אחת. קבצים שכבר הוצפנו במכשיר הזה עדיין יכולים להיות מכוסים.</string>
+    <string name="settings_nothing_to_remove">אין מה להסיר</string>
+
+    <!-- Settings: appearance -->
+    <string name="settings_archived_shortcut">קיצור דרך לארכיון</string>
+    <string name="settings_compact_layout">פריסה קומפקטית</string>
+    <string name="settings_tighter_list_rows_without">שורות רשימה צפופות יותר בלי שורת הגודל והתאריך</string>
+    <string name="settings_liquid_glass">זכוכית נוזלית</string>
+    <string name="settings_liquid_glass_summary">אפקט זכוכית על סרגל הניווט וסרגלי הכלים.</string>
+    <string name="settings_liquid_glass_battery_saver">כיבוי בחיסכון בסוללה</string>
+    <string name="settings_liquid_glass_battery_saver_summary">משתמש בפסים מלאים כשחיסכון בסוללה פעיל.</string>
+    <string name="settings_gallery_grid_columns">עמודות ברשת הגלריה</string>
+    <string name="settings_gallery_grid_view">תצוגת רשת בגלריה</string>
+    <string name="settings_grid_columns">עמודות ברשת קבצים</string>
+    <string name="settings_grid_view">תצוגת רשת בקבצים</string>
+    <string name="settings_hidden_shortcut">קיצור דרך למוסתרים</string>
+    <string name="settings_recent_files">קבצים אחרונים</string>
+    <string name="settings_recent_files_subtitle">מציג קבצים שנוספו לאחרונה במסך הבית</string>
+    <string name="settings_shows_archived_collection_home">מציג את אוסף המאורכבים במסך הבית</string>
+    <string name="settings_shows_hidden_collection_home">מציג את אוסף המוסתרים במסך הבית</string>
+    <string name="settings_theme">ערכת נושא</string>
+    <string name="settings_language">שפה</string>
+    <string name="settings_app_icon">סמל אפליקציה</string>
+    <string name="settings_group_colors">צבעים</string>
+    <string name="settings_color_style">סגנון צבע</string>
+    <string name="settings_color_style_system">לפי צבעי המערכת</string>
+    <string name="settings_pure_black">שחור מוחלט</string>
+    <string name="settings_pure_black_summary">השתמש ברקע שחור במצב כהה.</string>
+    <string name="settings_app_icon_note_android">חלק מהמשגרים מסירים את קיצור הדרך במסך הבית כשהאייקון משתנה.</string>
+    <string name="settings_app_icon_note_desktop">משנה את סמל החלון ושורת המשימות בזמן ש־TeleDrive פועלת.</string>
+    <string name="settings_export_icon">ייצא סמל</string>
+    <string name="theme_dark">כהה</string>
+    <string name="theme_light">בהיר</string>
+    <string name="theme_system">לפי המערכת</string>
+
+    <!-- Settings: playback -->
+    <string name="settings_background_playback">הפעלה ברקע</string>
+    <string name="settings_resume_playback">המשך ניגון</string>
+    <string name="settings_resume_playback_summary">המשך סרטונים ושמע מהמקום שבו עצרת</string>
+    <string name="settings_play_videos_load_instead">הפעלת סרטונים בזמן הטעינה במקום הורדה מראש</string>
+    <string name="settings_stream_downloading">הזרם לפני הורדה</string>
+
+    <!-- Settings: notifications -->
+    <string name="settings_backup_results">תוצאות גיבוי</string>
+    <string name="settings_failures">כשלים</string>
+
+    <!-- Settings: advanced -->
+    <string name="settings_debug_logging">רישום ניפוי שגיאות</string>
+    <string name="settings_share_debug_log">שתף יומן</string>
+    <string name="settings_share_debug_log_subtitle">שלח את יומן ניפוי השגיאות כדי לצרף לדיווח על באג</string>
+    <string name="settings_show_debug_log">הצגת קובץ יומן</string>
+    <string name="settings_show_debug_log_subtitle">פתיחת יומן ניפוי השגיאות כדי לצרף לדיווח על תקלה</string>
+    <string name="settings_debug_log_reveal_failed">לא ניתן לפתוח את תיקיית היומן</string>
+    <string name="settings_debug_log_empty">עדיין לא נרשם כלום. שחזר את הבעיה, ואז שתף את היומן.</string>
+    <string name="settings_link_previews">תצוגות מקדימות של קישורים</string>
+    <string name="settings_link_previews_subtitle">Telegram מביאה את הכותרת והתמונה לקישורים שמורים</string>
+    <string name="settings_parallel_transfers">העברות מקבילות</string>
+    <string name="settings_proxy">פרוקסי</string>
+    <string name="settings_proxy_subtitle">הגעה ל־Telegram במקום שבו הוא חסום</string>
+    <string name="settings_retry_attempts">ניסיונות חוזרים</string>
+    <string name="settings_transfers_wi_fi_only">העבר רק ב־Wi-Fi</string>
+    <string name="settings_transfers_wi_fi_only_summary">חל על כל ההעלאות, ההורדות והגיבויים</string>
+
+    <!-- Exclusions -->
+    <string name="exclusions_change_file">שינוי קובץ</string>
+    <string name="exclusions_change_folder">שינוי תיקייה</string>
+    <string name="exclusions_choose_file">בחר קובץ</string>
+    <string name="exclusions_choose_folder">בחירת תיקייה</string>
+    <string name="exclusions_dot_names">שמות שמתחילים בנקודה</string>
+    <string name="exclusions_size_in_mb">גודל ב־MB</string>
+    <string name="exclusions_type_extension">סיומת</string>
+    <string name="exclusions_type_file">קובץ</string>
+    <string name="exclusions_type_folder">תיקייה</string>
+    <string name="exclusions_type_hidden">קבצים מוסתרים</string>
+    <string name="exclusions_type_max_size">גודל מרבי</string>
+    <string name="exclusions_type_mime">סוג</string>
+    <string name="exclusions_type_pattern">תבנית</string>
+    <string name="settings_add_exclusion">הוספת החרגה</string>
+    <string name="settings_choose_folder_device">בחר כל תיקייה במכשיר הזה</string>
+    <string name="settings_drive_own_key">לכונן הזה יש מפתח משלו</string>
+    <string name="settings_excluded_files_folders_skipped">קבצים ותיקיות שהוחרגו מדולגים בגיבוי האוטומטי.</string>
+    <string name="settings_exclusion_remove_message">\"%1$s\" ייכלל שוב בגיבויים.</string>
+    <string name="settings_exclusions">חריגים</string>
+    <string name="settings_files_folders_skipped_backup">קבצים ותיקיות שדולגו בגיבוי</string>
+    <string name="settings_item_lives_app_cloud">הפריט הזה נמצא באפליקציה או בספק ענן בלי נתיב במכשיר. הוסף במקום זה כלל תבנית.</string>
+    <string name="settings_no_exclusions">אין החרגות</string>
+    <string name="settings_remove">הסר</string>
+    <string name="settings_remove_exclusion">להסיר את ההחרגה?</string>
+    <string name="settings_skips_every_file_folder">מדלג על כל קובץ ותיקייה ששמם מתחיל בנקודה, כמו .thumbnails או קבצי .trashed.</string>
+
+    <!-- Proxy -->
+    <string name="proxy_add">הוספת פרוקסי</string>
+    <string name="proxy_add_one_first">שמור פרוקסי לפני ההפעלה</string>
+    <string name="proxy_delete_action">מחיקה</string>
+    <string name="proxy_delete_message">%1$s יוסר מהרשימה.</string>
+    <string name="proxy_delete_title">למחוק את הפרוקסי הזה?</string>
+    <string name="proxy_edit">ערוך</string>
+    <string name="proxy_endpoint">%1$s \u00b7 %2$s:%3$d</string>
+    <string name="proxy_host">שרת</string>
+    <string name="proxy_import">ייבוא</string>
+    <string name="proxy_link">קישור פרוקסי</string>
+    <string name="proxy_link_imported">נשמר %1$s</string>
+    <string name="proxy_link_not_recognised">הקישור הזה אינו קישור פרוקסי</string>
+    <string name="proxy_name_optional">שם (אופציונלי)</string>
+    <string name="proxy_none_saved">אין פרוקסים שמורים</string>
+    <string name="proxy_none_saved_summary">הוסף אחד, או הדבק קישור שמישהו שיתף איתך</string>
+    <string name="proxy_password_optional">סיסמה (אופציונלי)</string>
+    <string name="proxy_paste_link">הדבקת קישור</string>
+    <string name="proxy_paste_link_summary">פרוקסים משותפים בדרך כלל כקישור tg:// או t.me. הדבק אחד כאן והפרטים ימולאו עבורך.</string>
+    <string name="proxy_port">פורט</string>
+    <string name="proxy_reachable">Telegram ענה</string>
+    <string name="proxy_route_needs_one">שמור שרת למטה כדי להפעיל את זה</string>
+    <string name="proxy_route_off_summary">הגישה ל־Telegram היא ישירה</string>
+    <string name="proxy_route_on_summary">הגישה ל-Telegram היא דרך השרת שנבחר</string>
+    <string name="proxy_route_through">ניתוב דרך פרוקסי</string>
+    <string name="proxy_saved">שרתים שמורים</string>
+    <string name="proxy_secret">סוד</string>
+    <string name="proxy_test">בדיקה</string>
+    <string name="proxy_server_reachable">השרת נגיש, התחבר לבדיקה מלאה</string>
+    <string name="proxy_testing">בודק</string>
+    <string name="proxy_title">פרוקסי</string>
+    <string name="proxy_type_http">HTTP</string>
+    <string name="proxy_type_mtproto">MTProto</string>
+    <string name="proxy_type_socks5">SOCKS5</string>
+    <string name="proxy_unreachable">אין תשובה דרך השרת הזה</string>
+    <string name="proxy_username_optional">שם משתמש (אופציונלי)</string>
+
+    <!-- Backup folders -->
+    <string name="backup">גיבוי</string>
+    <string name="backup_folder_camera">מצלמה (DCIM)</string>
+    <string name="backup_folder_documents">מסמכים</string>
+    <string name="backup_folder_downloads">הורדות</string>
+    <string name="backup_folder_movies">סרטים</string>
+    <string name="backup_folder_pictures">תמונות</string>
+    <string name="backup_folder_remove_message">%1$s לא יגובה עוד. קבצים שכבר הועלו יישארו ב־Telegram.</string>
+    <string name="backup_folder_subtitle">%1$s \u00b7 %2$s</string>
+    <string name="backup_folder_when_changed">כשקובץ משתנה</string>
+    <string name="backup_folder_keep_versions">שמירת כל גרסה</string>
+    <string name="backup_folder_keep_versions_summary">קבצים ששונו מועלים כעותקים חדשים</string>
+    <string name="backup_folder_replace">החלפת העותק הישן</string>
+    <string name="backup_folder_replace_summary">הגרסה הקודמת עוברת לאשפה</string>
+    <string name="settings_remove_backup_folder_action">הסרת תיקייה</string>
+    <string name="backup_interval_with_sweep">%1$s \u00b7 סריקת השלמה</string>
+    <string name="backup_paused">הגיבוי מושהה</string>
+
+    <!-- Permissions -->
+    <string name="permission_all_files_rationale">נדרש כדי לגבות מסמכים, הורדות ותיקיות בכרטיס SD</string>
+    <string name="permission_all_files_title">גישה לכל הקבצים</string>
+    <string name="permission_battery_rationale">שומר על המשך ההעלאות והסנכרון אחרי סגירת TeleDrive</string>
+    <string name="permission_battery_title">שימוש בסוללה בלי הגבלה</string>
+    <string name="permission_missing_message">TeleDrive לא יכול לקרוא את %1$s שלך בלי הרשאה.</string>
+    <string name="permission_not_allowed">לא מותר \\u00b7 %1$s</string>
+    <string name="permission_notifications_rationale">מציג התקדמות העברות וגיבוי</string>
+    <string name="permission_notifications_title">התראות</string>
+    <string name="permission_photos_rationale">נדרש כדי לגבות תמונות</string>
+    <string name="permission_photos_title">תמונות</string>
+    <string name="permission_separator"> ו</string>
+    <string name="permission_videos_rationale">נדרש כדי לגבות סרטונים</string>
+    <string name="permission_videos_title">סרטונים</string>
+    <string name="permissions_allowed">מותר</string>
+    <string name="permissions_not_allowed">לא מותר</string>
+    <string name="permissions_not_allowed_optional">לא מורשה, אופציונלי</string>
+
+    <!-- Folder Picker -->
+    <string name="picker_folder_create_failed">יצירת התיקייה נכשלה</string>
+    <string name="picker_folder_unreadable">לא ניתן לקרוא את תוכן התיקייה</string>
+    <string name="picker_folder_unreadable_hint">הענק גישה לכל הקבצים בהגדרות או השתמש בבורר ה־SAF של המערכת למטה.</string>
+    <string name="picker_internal_storage">אחסון פנימי</string>
+    <string name="picker_select_this_folder">בחירת התיקייה הזאת</string>
+    <string name="picker_title_select_folder">בחירת תיקייה</string>
+    <string name="picker_use_saf">השתמש בבורר SAF של המערכת</string>
+
+    <!-- About -->
+    <string name="about_auto_check">בדיקה אוטומטית</string>
+    <string name="about_auto_check_summary">מחפש גרסה חדשה פעם ביום</string>
+    <string name="about_check_updates">בדיקת עדכונים</string>
+    <string name="about_check_updates_summary">משווה את הגרסה הזאת לגרסה האחרונה</string>
+    <string name="about_checking">בודק…</string>
+    <string name="about_donate">קנה לי קפה</string>
+    <string name="about_donate_summary">תמיכה בעבודה שמאחורי האפליקציה</string>
+    <string name="about_no_update">אתה בגרסה האחרונה</string>
+    <string name="about_update_check_failed">לא ניתן לבדוק עדכונים</string>
+    <string name="about_section_project">פרויקט</string>
+    <string name="about_section_updates">עדכונים</string>
+    <string name="about_source_code">קוד מקור</string>
+    <string name="about_source_code_summary">עיון בפרויקט ב-GitHub</string>
+    <string name="about_tagline">כונן הענן שלך, מאוחסן בערוץ Telegram פרטי.</string>
+    <string name="about_telegram">ערוץ Telegram</string>
+    <string name="about_telegram_summary">הכרזות גרסאות ודיון</string>
+    <string name="about_update_download">הורדה</string>
+    <string name="about_update_from">מותקן %1$s, זמין %2$s</string>
+    <string name="about_update_later">אחר כך</string>
+    <string name="about_update_ready">גרסה %1$s מוכנה להורדה</string>
+    <string name="about_update_title">עדכון ל-%1$s</string>
+    <string name="about_version">גרסה %1$s</string>
+
+    <!-- Snackbar messages -->
+    <string name="message_backing_up_new_folder">מגבה תיקייה חדשה</string>
+    <string name="message_cache_cleared">המטמון נוקה</string>
+    <string name="message_created_drive">נוצר %1$s</string>
+    <string name="message_download_queued">ההורדה נכנסה לתור</string>
+    <string name="message_key_backup_saved">גיבוי המפתח נשמר ב־Telegram</string>
+    <string name="message_key_restored">מפתח ההצפנה שוחזר, מאנדקס מחדש</string>
+    <string name="message_moved_count">הועברו %1$d</string>
+    <string name="message_moved_to_trash">הועבר לאשפה</string>
+    <string name="message_folder_deleted">התיקייה הזו נמחקה</string>
+    <string name="message_folder_merged">התיקייה הזאת מוזגה עם תיקייה אחרת בעלת אותו שם</string>
+    <string name="message_file_deleted">הקובץ הזה נמחק</string>
+    <string name="message_moved_to_trash_count">%1$d הועברו לאשפה</string>
+    <string name="message_nothing_to_download">אין מה להוריד</string>
+    <string name="message_rebuild_done">נבנה מחדש: %1$d נוספו, %2$d עודכנו, %3$d הוסרו</string>
+    <string name="message_renamed">שם שונה</string>
+    <string name="message_thumbnails_cleared">התמונות הממוזערות נוקו</string>
+    <string name="message_trash_emptied">האשפה רוקנה</string>
+    <string name="message_upload_queued">ההעלאה נכנסה לתור</string>
+    <string name="message_wrong_passphrase">ביטוי סיסמה שגוי</string>
+
+    <!-- Error messages -->
+    <string name="error_authentication_failed">האימות נכשל</string>
+    <string name="error_backup_running">גיבוי כבר פועל</string>
+    <string name="error_channel_limit">חשבון ה־Telegram שלך הגיע למגבלת הערוצים והקבוצות. צא או מחק כמה ב־Telegram ונסה שוב.</string>
+    <string name="error_encryption_failed">ההצפנה נכשלה</string>
+    <string name="error_file_too_large">הקובץ בגודל %1$s. המגבלה היא %2$s</string>
+    <string name="error_folder_exists">תיקייה בשם הזה כבר קיימת</string>
+    <string name="error_folder_into_itself">אי אפשר להעביר תיקייה לתוך עצמה</string>
+    <string name="error_incorrect_code">קוד שגוי</string>
+    <string name="error_incorrect_password">סיסמה שגויה</string>
+    <string name="error_insufficient_storage">אין מספיק מקום. נדרשים %1$s, פנויים %2$s</string>
+    <string name="error_invalid_api">API ID או API hash לא תקינים</string>
+    <string name="error_invalid_phone">מספר טלפון לא תקין</string>
+    <string name="error_key_unreadable">המכשיר הזה לא יכול לקרוא את מפתח ההצפנה שלו. שחזר קודם את גיבוי המפתח עם סיסמת השחזור שלו.</string>
+    <string name="error_last_drive">זה הכונן היחיד שלך. צור כונן נוסף לפני המחיקה שלו.</string>
+    <string name="error_no_internet">אין חיבור לאינטרנט</string>
+    <string name="error_no_local_copy">לקובץ אין עותק מקומי</string>
+    <string name="error_no_remote_copy">לקובץ אין עותק מרוחק</string>
+    <string name="error_not_found">לא נמצא</string>
+    <string name="error_not_supported">לא נתמך</string>
+    <string name="error_backup_folders_unreadable">לא ניתן לקרוא את תיקיות הגיבוי שנבחרו. תן גישה לכל הקבצים בהגדרות.</string>
+    <string name="error_permission_denied">ההרשאה נדחתה</string>
+    <string name="error_rate_limited">הגבלת קצב של Telegram. נסה שוב בעוד %1$ds</string>
+    <string name="error_sign_in_required">התחבר ל־Telegram כדי להמשיך</string>
+    <string name="error_telegram">שגיאת Telegram: %1$s</string>
+    <string name="error_timed_out">הפעולה חרגה מהזמן</string>
+    <string name="error_transfer_incomplete">ההעברה לא הסתיימה</string>
+    <string name="error_unknown">משהו השתבש</string>
+    <string name="error_image_unreadable">לא ניתן לקרוא את התמונה הזו</string>
+
+    <!-- Settings choice labels -->
+    <string-array name="backup_interval_labels">
+        <item>כל שעה</item>
+        <item>כל שעתיים</item>
+        <item>כל 4 שעות</item>
+        <item>כל 6 שעות</item>
+        <item>כל 12 שעות</item>
+        <item>יומי</item>
+        <item>כל יומיים</item>
+    </string-array>
+    <string-array name="backup_size_limit_labels">
+        <item>ללא הגבלה</item>
+        <item>100 MB</item>
+        <item>500 MB</item>
+        <item>1 GB</item>
+        <item>2 GB</item>
+        <item>4 GB</item>
+    </string-array>
+    <string-array name="lock_timeout_labels">
+        <item>מיד</item>
+        <item>אחרי דקה</item>
+        <item>אחרי 5 דקות</item>
+        <item>אחרי 10 דקות</item>
+        <item>אחרי 15 דקות</item>
+        <item>אחרי 30 דקות</item>
+    </string-array>
+    <string-array name="trash_clear_labels">
+        <item>אף פעם</item>
+        <item>אחרי יום</item>
+        <item>אחרי שבוע</item>
+        <item>אחרי חודש</item>
+        <item>אחרי 3 חודשים</item>
+        <item>אחרי שנה</item>
+    </string-array>
+    <string-array name="theme_labels">
+        <item>בהיר</item>
+        <item>כהה</item>
+        <item>לפי המערכת</item>
+    </string-array>
+    <string-array name="language_labels">
+        <item>ברירת מחדל של המערכת</item>
+        <item>English</item>
+        <item>Русский</item>
+        <item>Português (Brasil)</item>
+        <item>简体中文</item>
+        <item>Español</item>
+        <item>Bahasa Indonesia</item>
+        <item>Italiano</item>
+        <item>Türkçe</item>
+        <item>Deutsch</item>
+        <item>Français</item>
+        <item>Українська</item>
+        <item>Polski</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Tiếng Việt</item>
+        <item>हिन्दी</item>
+        <item>العربية</item>
+        <item>فارسی</item>
+        <item>עברית</item>
+    </string-array>
+    <string-array name="launcher_icon_labels">
+        <item>קלאסי</item>
+        <item>בהיר</item>
+        <item>חצות</item>
+        <item>זכוכית מט</item>
+        <item>חימר</item>
+        <item>ניאון</item>
+        <item>שרטוט</item>
+        <item>נייר</item>
+        <item>פיקסל</item>
+        <item>שקיעה</item>
+        <item>זוהר</item>
+        <item>זהב</item>
+        <item>מונה</item>
+    </string-array>
+    <string-array name="theme_color_labels">
+        <item>מערכת</item>
+        <item>כחול</item>
+        <item>טורקיז</item>
+        <item>ירוק</item>
+        <item>צהוב</item>
+        <item>כתום</item>
+        <item>אדום</item>
+        <item>ורוד</item>
+        <item>סגול</item>
+        <item>אינדיגו</item>
+        <item>חום</item>
+    </string-array>
+    <string-array name="theme_style_labels">
+        <item>נקודת גוון</item>
+        <item>חי</item>
+        <item>אקספרסיבי</item>
+        <item>ניטרלי</item>
+        <item>מונוכרום</item>
+        <item>נאמנות</item>
+        <item>תוכן</item>
+        <item>קשת</item>
+        <item>סלט פירות</item>
+    </string-array>
+</resources>
