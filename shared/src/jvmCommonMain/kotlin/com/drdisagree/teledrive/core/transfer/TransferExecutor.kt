@@ -11,6 +11,7 @@ import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.LocalCopyDeleter
 import com.drdisagree.teledrive.core.files.PartialDownload
 import com.drdisagree.teledrive.core.media.ThumbnailStore
+import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.core.telegram.TelegramException
@@ -76,7 +77,8 @@ class TransferExecutor(
     private val partDownloader: PartDownloader,
     private val previewUploader: PreviewUploader,
     private val localCopyDeleter: LocalCopyDeleter,
-    private val uploadVerifier: UploadVerifier
+    private val uploadVerifier: UploadVerifier,
+    private val publishScheduler: PublishScheduler
 ) {
 
     /**
@@ -289,6 +291,7 @@ class TransferExecutor(
                             encrypted = encrypt
                         )
                         fileDao.setRemoteBase(entity.id, FileBase.of(manifest).toText())
+                        publishChangesMadeDuringUpload(entity.id, manifest)
                         if (transfer.type == TransferType.BACKUP) {
                             backupDao.upsertRecord(
                                 BackupRecordEntity(
@@ -332,6 +335,13 @@ class TransferExecutor(
         } finally {
             stagingFile?.delete()
         }
+    }
+
+    private suspend fun publishChangesMadeDuringUpload(id: String, uploaded: RemoteFileManifest) {
+        val current = fileDao.byId(id) ?: return
+        if (FileBase.of(current) == FileBase.of(uploaded)) return
+        fileDao.markPendingPublish(listOf(id))
+        publishScheduler.kick()
     }
 
     private suspend fun finishPreview(preview: PendingPreview, messageId: Long?) {
@@ -443,6 +453,7 @@ class TransferExecutor(
                                 encrypted = encrypt
                             )
                             fileDao.setRemoteBase(entity.id, FileBase.of(manifest).toText())
+                            publishChangesMadeDuringUpload(entity.id, manifest)
                             if (transfer.type == TransferType.BACKUP) {
                                 backupDao.upsertRecord(
                                     BackupRecordEntity(

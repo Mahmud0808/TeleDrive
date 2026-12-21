@@ -19,6 +19,7 @@ import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.TransferEntity
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.repository.ActiveChannel
+import com.drdisagree.teledrive.data.repository.CountingScheduler
 import com.drdisagree.teledrive.data.repository.FakeSettings
 import com.drdisagree.teledrive.data.repository.FolderPathResolver
 import com.drdisagree.teledrive.data.repository.SyncHarness
@@ -37,11 +38,13 @@ import kotlin.random.Random
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -58,6 +61,8 @@ class EncryptedUploadRoundTripTest {
     private val key = ByteArray(32) { it.toByte() }
     private val deleted = mutableListOf<Long>()
     private var corruptUpload = false
+    private var duringUpload: suspend () -> Unit = {}
+    private val scheduler = CountingScheduler()
 
     @After
     fun tearDown() {
@@ -98,6 +103,35 @@ class EncryptedUploadRoundTripTest {
             assertEquals(source.absolutePath, row.localPath)
             assertTrue(source.isFile)
         }
+
+    @Test
+    fun `a rename made while uploading is published once the upload finishes`() = runBlocking {
+        record()
+        transfer("up", TransferType.UPLOAD)
+        duringUpload = {
+            database.fileDao().rename("f1", "renamed.mp3", "renamed.mp3", 2)
+            database.fileDao().clearPendingPublish("f1")
+        }
+
+        assertEquals(TransferOutcome.Completed, executor().execute(byId("up")))
+
+        val row = database.fileDao().byId("f1")!!
+        assertEquals("renamed.mp3", row.name)
+        assertEquals(10L, row.messageId)
+        assertTrue(row.pendingPublish)
+        assertEquals(1, scheduler.kicks)
+    }
+
+    @Test
+    fun `an upload with no changes made meanwhile queues no caption edit`() = runBlocking {
+        record()
+        transfer("up", TransferType.UPLOAD)
+
+        assertEquals(TransferOutcome.Completed, executor().execute(byId("up")))
+
+        assertFalse(database.fileDao().byId("f1")!!.pendingPublish)
+        assertEquals(0, scheduler.kicks)
+    }
 
     private fun storedInfo() = TelegramFileInfo(
         fileId = 5,
@@ -184,8 +218,9 @@ class EncryptedUploadRoundTripTest {
                     bytes[40] = (bytes[40] + 1).toByte()
                     uploaded.writeBytes(bytes)
                 }
-                return flowOf(
-                    TelegramUploadEvent.Completed(
+                return flow {
+                    duringUpload()
+                    emit(TelegramUploadEvent.Completed(
                         RemoteDocument(
                             chatId = chatId,
                             messageId = 10,
@@ -197,8 +232,8 @@ class EncryptedUploadRoundTripTest {
                             caption = caption,
                             dateSeconds = 1
                         )
-                    )
-                )
+                    ))
+                }
             }
 
             override fun downloadDocument(remoteFileId: String): Flow<TelegramDownloadEvent> =
@@ -307,7 +342,8 @@ class EncryptedUploadRoundTripTest {
             ),
             previewUploader = testPreviewUploader(database, telegram, thumbnails),
             localCopyDeleter = unused(),
-            uploadVerifier = UploadVerifier(telegram, StreamCrypto(), driveKeys)
+            uploadVerifier = UploadVerifier(telegram, StreamCrypto(), driveKeys),
+            publishScheduler = scheduler
         )
     }
 }
