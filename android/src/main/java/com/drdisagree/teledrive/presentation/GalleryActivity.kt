@@ -60,15 +60,15 @@ private data class Media(
     val name: String = "", val size: Long = 0, val cloud: DriveFile? = null
 )
 
-private var theme by mutableStateOf("Dark")
-private val fg get() = if (theme == "Light") Color(0xFF111111) else Color.White
-private val Card get() = when (theme) {
+private var appTheme by mutableStateOf("Dark")
+private val fg get() = if (appTheme == "Light") Color(0xFF111111) else Color.White
+private val Card get() = when (appTheme) {
     "Light" -> Color(0xFFEDEDED)
     "Glass" -> Color.White.copy(alpha = .16f)
     else -> Color(0xFF242424)
 }
 private val Background get() = Brush.verticalGradient(
-    when (theme) {
+    when (appTheme) {
         "Light" -> listOf(Color.White, Color.White)
         "Glass" -> listOf(Color(0xFF283593), Color(0xFF6A1B9A), Color(0xFF00695C))
         else -> listOf(Color.Black, Color.Black)
@@ -90,16 +90,16 @@ class GalleryActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        theme = getPreferences(MODE_PRIVATE).getString("theme", "Dark")!!
+        appTheme = getPreferences(MODE_PRIVATE).getString("appTheme", "Dark")!!
         enableEdgeToEdge()
         setContent {
             val cloud by remember {
                 files.observeFiles(FileQuerySpec(categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO)))
             }.collectAsState(emptyList())
-            LaunchedEffect(theme) {
-                getPreferences(MODE_PRIVATE).edit().putString("theme", theme).apply()
+            LaunchedEffect(appTheme) {
+                getPreferences(MODE_PRIVATE).edit().putString("appTheme", appTheme).apply()
                 WindowCompat.getInsetsController(window, window.decorView)
-                    .isAppearanceLightStatusBars = theme == "Light"
+                    .isAppearanceLightStatusBars = appTheme == "Light"
             }
             CompositionLocalProvider(
                 LocalCloudThumb provides { f ->
@@ -214,7 +214,7 @@ private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
         }
         if (album == null) Row(
             Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp)
-                .clip(RoundedCornerShape(32.dp)).background(Card.compositeOver(if (theme == "Light") Color.White else Color(0xFF1A1A2E)))
+                .clip(RoundedCornerShape(32.dp)).background(Card.compositeOver(if (appTheme == "Light") Color.White else Color(0xFF1A1A2E)))
         ) {
             listOf("Photos" to false, "Albums" to true).forEach { (name, tab) ->
                 Text(
@@ -258,8 +258,8 @@ private fun Photos(media: List<Media>, title: String?) {
                         Text("Connect cloud ›", color = Color(0xFF1E88E5), modifier = Modifier
                             .clickable { context.startActivity(Intent(context, MainActivity::class.java)) }
                             .padding(8.dp))
-                        Text("Theme: $theme", color = fg, modifier = Modifier.clickable {
-                            theme = when (theme) { "Dark" -> "Light"; "Light" -> "Glass"; else -> "Dark" }
+                        Text("Theme: $appTheme", color = fg, modifier = Modifier.clickable {
+                            appTheme = when (appTheme) { "Dark" -> "Light"; "Light" -> "Glass"; else -> "Dark" }
                         }.padding(8.dp))
                     }
                 }
