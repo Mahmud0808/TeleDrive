@@ -9,12 +9,15 @@ import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.telegram.TelegramUploadEvent
+import com.drdisagree.teledrive.data.local.dao.CaptionOverrideDao
 import com.drdisagree.teledrive.data.local.dao.FolderDao
 import com.drdisagree.teledrive.data.local.dao.FolderTombstoneDao
+import com.drdisagree.teledrive.data.local.entity.CaptionOverrideEntity
 import com.drdisagree.teledrive.data.local.entity.FolderEntity
 import com.drdisagree.teledrive.data.local.entity.FolderTombstoneEntity
 import com.drdisagree.teledrive.data.remote.telegram.ExtraFields
 import com.drdisagree.teledrive.data.remote.telegram.FolderStateCodec
+import com.drdisagree.teledrive.data.remote.telegram.RemoteCaptionOverride
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFolderEntry
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFolderState
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFolderTombstone
@@ -36,7 +39,8 @@ class FolderStateSynchronizer(
     private val settingsRepository: SettingsRepository,
     private val streamCrypto: StreamCrypto,
     private val driveKeys: DriveKeys,
-    private val folderMerger: FolderMerger
+    private val folderMerger: FolderMerger,
+    private val captionOverrideDao: CaptionOverrideDao
 ) {
 
     private val mutex = Mutex()
@@ -64,11 +68,18 @@ class FolderStateSynchronizer(
                 RemoteFolderRead.Unavailable -> error("Folder state download failed")
             }
         }
+        val localOverrides = captionOverrideDao.inChat(chatId)
+        val overrides = CaptionOverrideMerge.merge(
+            localOverrides.map { it.toRemote() },
+            remote?.captionOverrides.orEmpty()
+        ).filter { it.caption.isNotEmpty() || it.clock >= deletionCutoff() }
         val state = merged(chatId, remote).copy(
             indexMessageId = pointIndexAt ?: remote?.indexMessageId,
+            captionOverrides = overrides,
             extra = remote?.extra.orEmpty()
         )
         applyLocally(chatId, state)
+        applyOverrides(chatId, overrides, localOverrides)
 
         val staging = File(storagePaths.cacheDir, RemoteFolderState.FILE_NAME)
         val payload = FolderStateCodec.encode(state).toByteArray(Charsets.UTF_8)
@@ -88,6 +99,7 @@ class FolderStateSynchronizer(
             ).collect { event ->
                 if (event is TelegramUploadEvent.Completed) Unit
             }
+            overrides.forEach { captionOverrideDao.clearPendingPublish(chatId, it.messageId, it.clock) }
             if (existing.isNotEmpty()) {
                 telegramClient.deleteMessages(chatId, existing.map { it.messageId })
             }
@@ -95,6 +107,7 @@ class FolderStateSynchronizer(
             staging.delete()
         }
         tombstoneDao.deleteOlderThan(deletionCutoff())
+        captionOverrideDao.deleteRemovalsOlderThan(chatId, deletionCutoff())
         indexMessageId = state.indexMessageId
     }
 
@@ -120,18 +133,56 @@ class FolderStateSynchronizer(
     }
 
     /** Never publishes, so applying other devices' changes cannot echo back. */
-    suspend fun pull(): Int = mutex.withLock {
-        if (folderDao.pendingPublishCount() > 0) return@withLock 0
+    suspend fun pull(): FolderStatePull = mutex.withLock {
         val chatId = storageChatId()
         var remote: RemoteFolderState? = null
         for (document in findStateDocuments(chatId)) {
             val read = read(document, chatId) as? RemoteFolderRead.Ok ?: continue
             remote = combined(remote, read.state)
         }
-        val found = remote ?: return@withLock 0
+        val found = remote ?: return@withLock FolderStatePull()
+        val localOverrides = captionOverrideDao.inChat(chatId)
+        val changedOverrides = applyOverrides(
+            chatId,
+            CaptionOverrideMerge.merge(localOverrides.map { it.toRemote() }, found.captionOverrides),
+            localOverrides
+        )
+        if (folderDao.pendingPublishCount() > 0) {
+            return@withLock FolderStatePull(changedOverrides = changedOverrides)
+        }
         indexMessageId = found.indexMessageId
-        applyLocally(chatId, merged(chatId, found))
+        FolderStatePull(applyLocally(chatId, merged(chatId, found)), changedOverrides)
     }
+
+    suspend fun hasPendingOverrides(): Boolean {
+        val chatId = settingsRepository.preferences.first().storageChatId ?: return false
+        return captionOverrideDao.pendingCount(chatId) > 0
+    }
+
+    private suspend fun applyOverrides(
+        chatId: Long,
+        merged: List<RemoteCaptionOverride>,
+        local: List<CaptionOverrideEntity>
+    ): Set<Long> {
+        val byMessage = local.associateBy { it.messageId }
+        return merged.mapNotNullTo(mutableSetOf()) { entry ->
+            val current = byMessage[entry.messageId]
+            val applied = when {
+                current == null -> captionOverrideDao.insertIfAbsent(
+                    CaptionOverrideEntity(chatId, entry.messageId, entry.caption, entry.clock)
+                ) != -1L
+                current.clock < entry.clock ||
+                        (current.clock == entry.clock && current.caption != entry.caption) ->
+                    captionOverrideDao.replaceIfUnchanged(
+                        chatId, entry.messageId, entry.caption, entry.clock, false, current.clock, current.caption
+                    ) > 0
+                else -> false
+            }
+            entry.messageId.takeIf { applied }
+        }
+    }
+
+    private fun CaptionOverrideEntity.toRemote() = RemoteCaptionOverride(messageId, caption, clock)
 
     private suspend fun read(document: RemoteDocument, chatId: Long): RemoteFolderRead {
         var localPath: String? = null
@@ -156,6 +207,7 @@ class FolderStateSynchronizer(
                 keepDeletionsSince = deletionCutoff()
             ).copy(
                 indexMessageId = listOfNotNull(first.indexMessageId, next.indexMessageId).maxOrNull(),
+                captionOverrides = CaptionOverrideMerge.merge(first.captionOverrides, next.captionOverrides),
                 extra = next.extra + first.extra
             )
         }

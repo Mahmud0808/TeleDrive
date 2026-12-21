@@ -76,7 +76,9 @@ class PublishOutboxDrainer(
         }
 
         repeat(MAX_FOLDER_PUSHES) {
-            if (folderDao.pendingPublishCount() == 0) return true
+            if (folderDao.pendingPublishCount() == 0 && !folderStateSynchronizer.hasPendingOverrides()) {
+                return true
+            }
             val before = folderSnapshot()
             val pushed = runCatching { folderStateSynchronizer.push() }
                 .onFailure { SafeLog.w(TAG, "Folder state push failed", it) }
@@ -89,7 +91,7 @@ class PublishOutboxDrainer(
                 }
             }
         }
-        return folderDao.pendingPublishCount() == 0
+        return folderDao.pendingPublishCount() == 0 && !folderStateSynchronizer.hasPendingOverrides()
     }
 
     private suspend fun waitOut(

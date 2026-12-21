@@ -118,7 +118,7 @@ class FieldMergeTest {
         database.folderDao(),
         database.pendingDeleteDao(),
         telegram,
-        FileManifestPublisher(telegram, harness.codec, harness.folderPaths, database.filePartDao()),
+        FileManifestPublisher(telegram, harness.codec, harness.folderPaths, database.filePartDao(), database.captionOverrideDao()),
         harness.folderState,
         database.folderTombstoneDao(),
         database

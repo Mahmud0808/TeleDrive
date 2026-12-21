@@ -21,6 +21,7 @@ import com.drdisagree.teledrive.data.local.database.MIGRATION_25_26
 import com.drdisagree.teledrive.data.local.database.MIGRATION_26_27
 import com.drdisagree.teledrive.data.local.database.MIGRATION_27_28
 import com.drdisagree.teledrive.data.local.database.MIGRATION_28_29
+import com.drdisagree.teledrive.data.local.database.MIGRATION_29_30
 import com.drdisagree.teledrive.data.local.database.TeleDriveDatabase
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -71,7 +72,8 @@ class ReleaseUpgradeMigrationTest {
                 MIGRATION_23_24, MIGRATION_24_25, MIGRATION_25_26,
                 MIGRATION_26_27,
                 MIGRATION_27_28,
-                MIGRATION_28_29
+                MIGRATION_28_29,
+                MIGRATION_29_30
             )
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
@@ -89,6 +91,7 @@ class ReleaseUpgradeMigrationTest {
             assertEquals("/storage/emulated/0/DCIM", drive.backupFolders)
             assertEquals("", drive.pausedBackupFolders)
             assertEquals("", drive.replacingBackupFolders)
+            assertEquals(0, database.captionOverrideDao().pendingCount(7))
         } finally {
             database.close()
             file.delete()

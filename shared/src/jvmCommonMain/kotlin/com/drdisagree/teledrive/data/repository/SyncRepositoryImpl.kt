@@ -13,6 +13,7 @@ import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.transfer.FileParts
+import com.drdisagree.teledrive.data.local.dao.CaptionOverrideDao
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.FilePartDao
 import com.drdisagree.teledrive.data.local.dao.FolderDao
@@ -69,6 +70,7 @@ class SyncRepositoryImpl(
     private val settingsRepository: SettingsRepository,
     private val noteStore: NoteStore,
     private val transferDao: TransferDao,
+    private val captionOverrideDao: CaptionOverrideDao,
     private val database: TeleDriveDatabase
 ) : SyncRepository {
 
@@ -157,6 +159,7 @@ class SyncRepositoryImpl(
             if (fileDao.fileCount(chatId) == 0) fromSnapshot = applySnapshot(chatId, quiet)
         }
 
+        val scanStartedAt = System.currentTimeMillis()
         val pendingDeletes = pendingDeleteDao.messageIdsIn(chatId).toSet()
         val mappedBeforeScan = if (incremental) {
             emptyMap()
@@ -193,9 +196,11 @@ class SyncRepositoryImpl(
             }
 
             var reachedKnown = false
-            val known = existingForPage(page.documents)
+            val overrides = overridesFor(chatId, page.documents)
+            val documents = page.documents.map { it.withOverride(overrides) }
+            val known = existingForPage(documents)
             database.inImmediateTransaction {
-                for (document in page.documents) {
+                for (document in documents) {
                     seenMessageIds.add(document.messageId)
                     // Still in the chat, but a delete is owed for it.
                     if (document.messageId in pendingDeletes) continue
@@ -243,6 +248,7 @@ class SyncRepositoryImpl(
             partial = incremental || !complete
         )
         if (!incremental && complete) {
+            pruneOverrides(chatId, seenMessageIds, scanStartedAt)
             runCatching { indexSnapshot.refresh(chatId, channelDocuments, snapshots) }
                 .onFailure { SafeLog.w(TAG, "Index snapshot refresh failed", it) }
         }
@@ -250,10 +256,13 @@ class SyncRepositoryImpl(
     }
 
     private suspend fun applySnapshot(chatId: Long, quiet: Boolean): Int {
-        val documents = runCatching { indexSnapshot.load(chatId) }
+        val loaded = runCatching { indexSnapshot.load(chatId) }
             .onFailure { SafeLog.w(TAG, "Index snapshot load failed", it) }
             .getOrNull()
             .orEmpty()
+        val overrides = overridesFor(chatId, loaded)
+        val documents = loaded
+            .map { it.withOverride(overrides) }
             .onEach { noteKeyScope(it) }
             .filter { !isInternalDocument(it) && !manifestCodec.isLocked(it.caption, it.chatId) }
         if (documents.isEmpty()) return 0
@@ -337,15 +346,23 @@ class SyncRepositoryImpl(
     ) = syncMutex.withLock {
         try {
             val pendingDeletes = pendingDeleteDao.messageIdsIn(chatId).toSet()
-            val documents = updated.sortedDescending()
+            var documents = updated.sortedDescending()
                 .filter { it !in pendingDeletes }
                 .mapNotNull { telegramClient.getDocument(chatId, it) }
 
             if (documents.any { it.isFolderState() }) {
-                runCatching { folderStateSynchronizer.pull() }
+                val pulled = runCatching { folderStateSynchronizer.pull() }
                     .onFailure { SafeLog.w(TAG, "Folder state pull failed", it) }
+                    .getOrNull()
                 if (folderDao.pendingPublishCount() > 0) publishScheduler.kick()
+                val fetched = documents.mapTo(mutableSetOf()) { it.messageId }
+                documents = documents + pulled?.changedOverrides.orEmpty()
+                    .filter { it !in fetched && it !in pendingDeletes }
+                    .sortedDescending()
+                    .mapNotNull { telegramClient.getDocument(chatId, it) }
             }
+            val overrides = overridesFor(chatId, documents)
+            documents = documents.map { it.withOverride(overrides) }
 
             documents.forEach { noteKeyScope(it) }
             val files = documents.filter {
@@ -368,6 +385,32 @@ class SyncRepositoryImpl(
         } catch (e: TelegramException) {
             SafeLog.w(TAG, "Applying remote changes failed: ${e.code}")
         }
+    }
+
+    private suspend fun overridesFor(chatId: Long, documents: List<RemoteDocument>): Map<Long, String> =
+        documents.map { it.messageId }.chunked(SQL_BATCH)
+            .flatMap { captionOverrideDao.inMessages(chatId, it) }
+            .filter { it.caption.isNotEmpty() }
+            .associate { it.messageId to it.caption }
+
+    private fun RemoteDocument.withOverride(overrides: Map<Long, String>): RemoteDocument =
+        overrides[messageId]?.let { copy(caption = it) } ?: this
+
+    private suspend fun pruneOverrides(chatId: Long, seen: Set<Long>, scanStartedAt: Long) {
+        val newestSeen = seen.maxOrNull() ?: return
+        val now = System.currentTimeMillis()
+        val gone = captionOverrideDao.inChat(chatId).filter {
+            it.caption.isNotEmpty() && !it.pendingPublish && it.clock < scanStartedAt &&
+                    it.messageId !in seen && it.messageId < newestSeen
+        }
+        val dropped = gone.count {
+            captionOverrideDao.replaceIfUnchanged(
+                chatId, it.messageId, "", maxOf(now, it.clock + 1), true, it.clock, it.caption
+            ) > 0
+        }
+        if (dropped == 0) return
+        publishScheduler.kick()
+        SafeLog.d(TAG, "Dropping $dropped caption overrides of deleted messages")
     }
 
     private fun RemoteDocument.isFolderState(): Boolean =

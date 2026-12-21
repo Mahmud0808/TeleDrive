@@ -70,7 +70,8 @@ class UnknownFieldsTest {
         telegram,
         harness.codec,
         harness.folderPaths,
-        database.filePartDao()
+        database.filePartDao(),
+        database.captionOverrideDao()
     )
 
     private companion object {

@@ -36,6 +36,7 @@ internal fun testPreviewUploader(
             ActiveChannel(unused()),
             database.folderTombstoneDao()
         ),
-        database.filePartDao()
+        database.filePartDao(),
+        database.captionOverrideDao()
     )
 )

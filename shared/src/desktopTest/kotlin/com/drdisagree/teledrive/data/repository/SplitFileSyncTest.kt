@@ -114,7 +114,8 @@ class SplitFileSyncTest {
         telegram.documents = splitFile(damagedFirstPart = false)
         sync.fullResync()
         val publisher = FileManifestPublisher(
-            telegram, harness.codec, harness.folderPaths, database.filePartDao()
+            telegram, harness.codec, harness.folderPaths, database.filePartDao(),
+            database.captionOverrideDao()
         )
         val row = database.fileDao().byId(SPLIT_ID)!!.copy(name = "renamed.mkv", iconFileId = "icon-1")
 
@@ -135,7 +136,8 @@ class SplitFileSyncTest {
         telegram.documents = listOf(document(20, harness.caption(manifest("single", "photo.jpg"))))
         sync.fullResync()
         val publisher = FileManifestPublisher(
-            telegram, harness.codec, harness.folderPaths, database.filePartDao()
+            telegram, harness.codec, harness.folderPaths, database.filePartDao(),
+            database.captionOverrideDao()
         )
 
         publisher.publish(database.fileDao().byId("single")!!)

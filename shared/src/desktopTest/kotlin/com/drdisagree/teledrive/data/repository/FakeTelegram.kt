@@ -12,6 +12,7 @@ import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.serialization.json.Json
 
@@ -27,6 +28,7 @@ internal class FakeTelegram : TelegramClient by unused() {
     private var nextMessageId = 2_000_000L
     var uploadDateSeconds = 100
     var onFetch: suspend (fromMessageId: Long) -> Unit = {}
+    var onUpload: suspend () -> Unit = {}
     private val stateFiles = mutableListOf<File>()
     private var folderStateDocument: RemoteDocument? = null
     private var folderStateFile: File? = null
@@ -126,7 +128,10 @@ internal class FakeTelegram : TelegramClient by unused() {
             File(localPath).copyTo(copy, overwrite = true)
             storedFiles[uploaded] = copy
         }
-        return flowOf(TelegramUploadEvent.Completed(uploaded))
+        return flow {
+            onUpload()
+            emit(TelegramUploadEvent.Completed(uploaded))
+        }
     }
 
     override suspend fun deleteMessages(chatId: Long, messageIds: List<Long>) {
