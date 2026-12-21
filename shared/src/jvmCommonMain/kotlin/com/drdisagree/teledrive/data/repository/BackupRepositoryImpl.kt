@@ -5,6 +5,7 @@ import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.AppStoragePaths
+import com.drdisagree.teledrive.core.files.DownloadWriter
 import com.drdisagree.teledrive.core.files.DriveFolderMapper
 import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.MimeTypes
@@ -61,7 +62,8 @@ class BackupRepositoryImpl(
     private val channelRepository: ChannelRepository,
     private val storagePaths: AppStoragePaths,
     private val dispatchers: DispatcherProvider,
-    private val emptyBackupFolders: EmptyBackupFolders
+    private val emptyBackupFolders: EmptyBackupFolders,
+    private val downloadWriter: DownloadWriter
 ) : BackupRepository {
 
     private val scanLock = Mutex()
@@ -98,19 +100,22 @@ class BackupRepositoryImpl(
         val candidates = mutableListOf<Pair<File, Long>>()
         val replacingCandidates = mutableSetOf<Pair<File, Long>>()
         var unreadable = 0
+        val downloads = downloadWriter.downloadRoot()?.let(::pathOf)
         for (channel in channels) {
             val skipHidden = exclusionsByChat[channel.chatId].orEmpty()
                 .any { it.type == ExclusionType.HIDDEN }
             for (folderPath in channel.backingUpFolders) {
                 val root = File(folderPath)
-                if (!root.exists()) continue
+                if (!root.exists() || root.isWithin(downloads)) continue
                 if (root.listFiles() == null) {
                     unreadable++
                     SafeLog.w(TAG, "Backup folder cannot be read: $folderPath")
                     continue
                 }
                 root.walkTopDown()
-                    .onEnter { dir -> dir == root || !skipHidden || !isHiddenName(dir) }
+                    .onEnter { dir ->
+                        dir == root || (!dir.isWithin(downloads) && (!skipHidden || !isHiddenName(dir)))
+                    }
                     .filter { it.isFile && it.length() > 0 }
                     .forEach { file ->
                         val candidate = file to channel.chatId
@@ -452,6 +457,14 @@ class BackupRepositoryImpl(
      * so only the item itself is hidden.
      */
     private fun isHiddenName(file: File): Boolean = file.name.startsWith('.')
+
+    private fun File.isWithin(directory: String?): Boolean {
+        if (directory == null) return false
+        val path = pathOf(this)
+        return path == directory || path.startsWith(directory + File.separator)
+    }
+
+    private fun pathOf(file: File): String = runCatching { file.canonicalPath }.getOrDefault(file.absolutePath)
 
     private fun storageUnreadable(): Boolean {
         val root = storagePaths.externalStorageRoot ?: return false

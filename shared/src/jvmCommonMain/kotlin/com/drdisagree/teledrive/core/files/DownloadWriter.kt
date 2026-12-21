@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.core.files
 
+import java.io.File
 import java.io.OutputStream
 
 interface DownloadWriter {
@@ -26,4 +27,6 @@ interface DownloadWriter {
         sizeBytes: Long,
         contentHash: String
     ): String? = null
+
+    fun downloadRoot(): File? = null
 }

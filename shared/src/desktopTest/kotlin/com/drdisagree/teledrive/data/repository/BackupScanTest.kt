@@ -3,6 +3,7 @@ package com.drdisagree.teledrive.data.repository
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.AppStoragePaths
+import com.drdisagree.teledrive.core.files.DownloadWriter
 import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.StorageInspector
 import com.drdisagree.teledrive.core.media.MediaInfo
@@ -55,6 +56,7 @@ class BackupScanTest {
     private val database = harness.database
     private val root: File = Files.createTempDirectory("storage").toFile()
     private val media = File(root, "WhatsApp/Media").apply { mkdirs() }
+    private val downloads = File(media, "TeleDrive")
     private var kicks = 0
 
     @After
@@ -327,6 +329,41 @@ class BackupScanTest {
         assertNotNull(database.fileDao().byLocalPath(path.absolutePath, TEST_CHAT))
     }
 
+    @Test
+    fun `files saved by TeleDrive downloads are not backed up`() = runBlocking {
+        val kept = File(media, "a.jpg").apply { writeText("a") }
+        val downloaded = File(downloads, "Docs/b.pdf").apply { parentFile.mkdirs(); writeText("b") }
+        File(downloads, "c.pdf").writeText("c")
+
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+
+        assertNotNull(database.fileDao().byLocalPath(kept.absolutePath, TEST_CHAT))
+        assertNull(database.fileDao().byLocalPath(downloaded.absolutePath, TEST_CHAT))
+        assertNull(database.fileDao().byLocalPath(File(downloads, "c.pdf").absolutePath, TEST_CHAT))
+        assertTrue(database.folderDao().allFolders(TEST_CHAT).none { it.name == "TeleDrive" || it.name == "Docs" })
+    }
+
+    @Test
+    fun `a backup folder inside the TeleDrive downloads is skipped`() = runBlocking {
+        val music = File(downloads, "Music").apply { mkdirs() }
+        val song = File(music, "s.mp3").apply { writeText("s") }
+        File(media, "a.jpg").writeText("a")
+
+        backups(exclude = null, otherFolders = mapOf(OTHER_CHAT to music)).startBackup(BackupTrigger.MANUAL)
+
+        assertNull(database.fileDao().byLocalPath(song.absolutePath, OTHER_CHAT))
+        assertNotNull(database.fileDao().byLocalPath(File(media, "a.jpg").absolutePath, TEST_CHAT))
+    }
+
+    @Test
+    fun `a folder that only shares the TeleDrive downloads prefix is backed up`() = runBlocking {
+        val similar = File(media, "TeleDriveOld/a.jpg").apply { parentFile.mkdirs(); writeText("a") }
+
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+
+        assertNotNull(database.fileDao().byLocalPath(similar.absolutePath, TEST_CHAT))
+    }
+
     private fun remoteCopy(source: File, name: String, folderId: String?) = FileEntity(
         id = "remote",
         folderId = folderId,
@@ -483,7 +520,10 @@ class BackupScanTest {
             database.fileDao(),
             database.folderTombstoneDao(),
             harness.scheduler
-        )
+        ),
+        downloadWriter = object : DownloadWriter by unused() {
+            override fun downloadRoot() = downloads
+        }
     )
 
     private fun channel(chatId: Long, folder: File, replacing: Boolean) = DriveChannel(

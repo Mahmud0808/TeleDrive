@@ -36,6 +36,8 @@ class MediaStoreDownloadWriter(
             writeDirectly(fileName, folderPath, body)
         }
 
+    override fun downloadRoot(): File = directoryFor(null)
+
     override fun openPartial(
         fileName: String,
         mimeType: String,

@@ -53,6 +53,8 @@ class DesktopDownloadWriter(
         target.usableSpace.takeIf { it > 0 }
     }.getOrNull()
 
+    override fun downloadRoot(): File = directoryFor(null)
+
     override fun findCopy(
         fileName: String,
         folderPath: String?,
