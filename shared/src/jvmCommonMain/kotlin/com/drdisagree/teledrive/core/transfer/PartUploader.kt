@@ -51,8 +51,14 @@ class PartUploader(
     ): Flow<PartUploadEvent> = flow {
         val totalSize = source.length()
         val partCount = FileParts.countFor(totalSize)
-        val done = filePartDao.partsOf(entity.id)
-            .filter { it.messageId != null }
+        val recorded = filePartDao.partsOf(entity.id).filter { it.messageId != null }
+        val sourceChanged = entity.messageId == null && recorded.any { part ->
+            part.plainOffset != FileParts.offsetOf(part.partIndex) ||
+                    part.plainSize != FileParts.sizeOf(part.partIndex, totalSize) ||
+                    part.uploadedAt < source.lastModified()
+        }
+        if (sourceChanged) discardParts(entity.id)
+        val done = recorded.takeUnless { sourceChanged }.orEmpty()
             .associateBy { it.partIndex }
             .toMutableMap()
 
