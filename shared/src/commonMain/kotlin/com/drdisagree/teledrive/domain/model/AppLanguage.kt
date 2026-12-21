@@ -23,10 +23,13 @@ enum class AppLanguage(val code: String, val rightToLeft: Boolean = false) {
     HEBREW("he", rightToLeft = true);
 
     companion object {
+        private val LEGACY_CODES = mapOf("iw" to "he", "in" to "id")
+
         fun fromCode(code: String?): AppLanguage {
             if (code == null) return SYSTEM
+            val current = LEGACY_CODES[code.lowercase()] ?: code
             return entries.firstOrNull {
-                it.code.equals(code, ignoreCase = true) || it.name.equals(code, ignoreCase = true)
+                it.code.equals(current, ignoreCase = true) || it.name.equals(current, ignoreCase = true)
             } ?: SYSTEM
         }
     }

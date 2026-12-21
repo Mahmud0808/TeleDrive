@@ -480,7 +480,7 @@
     <string name="preview_archived">בארכיון</string>
     <string name="preview_back_10_seconds">חזרה 10 שניות</string>
     <string name="preview_chevron">חץ</string>
-    <string name="preview_confirm_trash_file_message">\"%1$s\" יעבור לאשפה. תוכל לשחזר אותו מאוחר יותר.</string>
+    <string name="preview_confirm_trash_file_message">"%1$s" יעבור לאשפה. תוכל לשחזר אותו מאוחר יותר.</string>
     <string name="preview_download_view">הורדה לצפייה</string>
     <string name="preview_extraction_supported_yet_download">חילוץ עדיין לא נתמך. הורד את הארכיון כדי לפתוח אותו.</string>
     <string name="preview_fetch_failed">לא ניתן להביא את הקובץ</string>
@@ -881,7 +881,7 @@
     <string name="settings_choose_folder_device">בחר כל תיקייה במכשיר הזה</string>
     <string name="settings_drive_own_key">לכונן הזה יש מפתח משלו</string>
     <string name="settings_excluded_files_folders_skipped">קבצים ותיקיות שהוחרגו מדולגים בגיבוי האוטומטי.</string>
-    <string name="settings_exclusion_remove_message">\"%1$s\" ייכלל שוב בגיבויים.</string>
+    <string name="settings_exclusion_remove_message">"%1$s" ייכלל שוב בגיבויים.</string>
     <string name="settings_exclusions">חריגים</string>
     <string name="settings_files_folders_skipped_backup">קבצים ותיקיות שדולגו בגיבוי</string>
     <string name="settings_item_lives_app_cloud">הפריט הזה נמצא באפליקציה או בספק ענן בלי נתיב במכשיר. הוסף במקום זה כלל תבנית.</string>
