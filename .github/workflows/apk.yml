@@ -13,6 +13,6 @@ jobs:
       - run: ./gradlew :android:assembleDebug -PsplitAbis=false
       - uses: actions/upload-artifact@v7
         with:
-          name: TeleDrive-azma
+          name: Gallery
           path: android/build/outputs/apk/debug/*.apk
           if-no-files-found: error
