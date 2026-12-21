@@ -20,6 +20,13 @@ class ViewerActivity : Activity() {
         val uri = intent.data ?: return finish()
         val type = intent.type ?: contentResolver.getType(uri).orEmpty()
         if (type.startsWith("video/")) showVideo(uri) else showImage(uri)
+        val button = android.widget.Button(this).apply {
+            text = "Share"
+            setOnClickListener { share(this@ViewerActivity, uri, type.startsWith("video/")) }
+        }
+        val top = FrameLayout.LayoutParams(-2, -2, android.view.Gravity.TOP or android.view.Gravity.END)
+        top.topMargin = (40 * resources.displayMetrics.density).toInt()
+        addContentView(button, top)
     }
 
     private fun showVideo(uri: Uri) {

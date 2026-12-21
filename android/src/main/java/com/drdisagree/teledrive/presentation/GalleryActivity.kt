@@ -1,6 +1,26 @@
 package com.drdisagree.teledrive.presentation
 
 import android.Manifest
+import android.graphics.BitmapFactory
+import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.compositeOver
+import androidx.core.content.FileProvider
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.lifecycleScope
+import com.drdisagree.teledrive.core.telegram.TelegramClient
+import com.drdisagree.teledrive.domain.model.DriveFile
+import com.drdisagree.teledrive.domain.model.FileCategory
+import com.drdisagree.teledrive.domain.model.FileQuerySpec
+import com.drdisagree.teledrive.domain.repository.FileRepository
+import com.drdisagree.teledrive.domain.repository.TransferRepository
+import java.io.File
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import org.koin.android.ext.android.inject
 import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
@@ -36,13 +56,31 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 private data class Media(
-    val uri: Uri, val video: Boolean, val time: Long, val duration: Long, val album: String
+    val uri: Uri, val video: Boolean, val time: Long, val duration: Long, val album: String,
+    val name: String = "", val size: Long = 0, val cloud: DriveFile? = null
 )
 
-private val Card = Color(0xFF242424)
+private var theme by mutableStateOf("Dark")
+private val fg get() = if (theme == "Light") Color(0xFF111111) else Color.White
+private val Card get() = when (theme) {
+    "Light" -> Color(0xFFEDEDED)
+    "Glass" -> Color.White.copy(alpha = .16f)
+    else -> Color(0xFF242424)
+}
+private val Background get() = Brush.verticalGradient(
+    when (theme) {
+        "Light" -> listOf(Color.White, Color.White)
+        "Glass" -> listOf(Color(0xFF283593), Color(0xFF6A1B9A), Color(0xFF00695C))
+        else -> listOf(Color.Black, Color.Black)
+    }
+)
 private val Full: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
 
 class GalleryActivity : ComponentActivity() {
+    private val files: FileRepository by inject()
+    private val transfers: TransferRepository by inject()
+    private val telegram: TelegramClient by inject()
+
     private var refresh by mutableIntStateOf(0)
 
     override fun onResume() {
@@ -52,14 +90,60 @@ class GalleryActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { Gallery(refresh) { refresh++ } }
+        theme = getPreferences(MODE_PRIVATE).getString("theme", "Dark")!!
+        enableEdgeToEdge()
+        setContent {
+            val cloud by remember {
+                files.observeFiles(FileQuerySpec(categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO)))
+            }.collectAsState(emptyList())
+            LaunchedEffect(theme) {
+                getPreferences(MODE_PRIVATE).edit().putString("theme", theme).apply()
+                WindowCompat.getInsetsController(window, window.decorView)
+                    .isAppearanceLightStatusBars = theme == "Light"
+            }
+            CompositionLocalProvider(
+                LocalCloudThumb provides { f ->
+                    val chat = f.chatId; val message = f.messageId
+                    if (chat == null || message == null) null else telegram.fetchThumbnail(chat, message)
+                },
+                LocalCloudShare provides { f -> shareCloud(f) }
+            ) { Gallery(refresh, cloud) { refresh++ } }
+        }
+    }
+    private fun shareCloud(file: DriveFile) {
+        lifecycleScope.launch {
+            Toast.makeText(this@GalleryActivity, "Downloading…", Toast.LENGTH_SHORT).show()
+            var path = file.localPath?.takeIf { File(it).isFile }
+            if (path == null) {
+                transfers.enqueueDownload(file.id)
+                path = withTimeoutOrNull(300_000) {
+                    files.observeFile(file.id)
+                        .mapNotNull { f -> f?.localPath?.takeIf { File(it).isFile } }.first()
+                }
+            }
+            if (path == null) {
+                Toast.makeText(this@GalleryActivity, "Download didn't finish", Toast.LENGTH_LONG).show()
+                return@launch
+            }
+            runCatching {
+                val uri = FileProvider.getUriForFile(
+                    this@GalleryActivity, "$packageName.fileprovider", File(path!!)
+                )
+                share(this@GalleryActivity, uri, file.category == FileCategory.VIDEO)
+            }.onFailure {
+                Toast.makeText(this@GalleryActivity, "Couldn't share this file", Toast.LENGTH_LONG).show()
+            }
+        }
     }
 }
+
+private val LocalCloudThumb = staticCompositionLocalOf<suspend (DriveFile) -> ByteArray?> { { null } }
+private val LocalCloudShare = staticCompositionLocalOf<(DriveFile) -> Unit> { {} }
 
 private fun load(context: Context): List<Media> {
     val files = MediaStore.Files.getContentUri("external")
     val columns = arrayOf(
-        "_id", "media_type", "date_modified", "duration", "bucket_display_name"
+        "_id", "media_type", "date_modified", "duration", "bucket_display_name", "_display_name", "_size"
     )
     val list = mutableListOf<Media>()
     // duration and bucket_display_name exist on every file row from Android 10
@@ -72,7 +156,8 @@ private fun load(context: Context): List<Media> {
             else MediaStore.Images.Media.EXTERNAL_CONTENT_URI
             list += Media(
                 ContentUris.withAppendedId(base, c.getLong(0)), video,
-                c.getLong(2) * 1000, c.getLong(3), c.getString(4) ?: "Other"
+                c.getLong(2) * 1000, c.getLong(3), c.getString(4) ?: "Other",
+                c.getString(5).orEmpty(), c.getLong(6)
             )
         }
     }
@@ -80,9 +165,20 @@ private fun load(context: Context): List<Media> {
 }
 
 @Composable
-private fun Gallery(refresh: Int, reload: () -> Unit) {
+private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
     val context = LocalContext.current
-    var media by remember { mutableStateOf(emptyList<Media>()) }
+    var local by remember { mutableStateOf(emptyList<Media>()) }
+    val media = remember(local, cloud) {
+        val onPhone = local.map { it.name to it.size }.toHashSet()
+        local + cloud.filter {
+            it.messageId != null && !it.isHidden && it.trashedAt == null && (it.name to it.sizeBytes) !in onPhone
+        }.map {
+            Media(
+                Uri.parse("cloud:${it.id}"), it.category == FileCategory.VIDEO, it.modifiedAt,
+                it.durationMs ?: 0, "Cloud", it.name, it.sizeBytes, it
+            )
+        }
+    }.sortedByDescending { it.time }
     var albumsTab by remember { mutableStateOf(false) }
     var open by remember { mutableStateOf<String?>(null) }
     val permission = rememberLauncherForActivityResult(
@@ -96,14 +192,14 @@ private fun Gallery(refresh: Int, reload: () -> Unit) {
         )
     }
     LaunchedEffect(refresh) {
-        media = withContext(Dispatchers.IO) {
+        local = withContext(Dispatchers.IO) {
             runCatching { load(context) }.getOrDefault(emptyList())
         }
     }
     BackHandler(open != null) { open = null }
 
     val albums = remember(media) { media.groupBy { it.album } }
-    Box(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
+    Box(Modifier.fillMaxSize().background(Background).systemBarsPadding()) {
         val album = open
         when {
             album != null -> Photos(
@@ -118,12 +214,12 @@ private fun Gallery(refresh: Int, reload: () -> Unit) {
         }
         if (album == null) Row(
             Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp)
-                .clip(RoundedCornerShape(32.dp)).background(Card.copy(alpha = .95f))
+                .clip(RoundedCornerShape(32.dp)).background(Card.compositeOver(if (theme == "Light") Color.White else Color(0xFF1A1A2E)))
         ) {
             listOf("Photos" to false, "Albums" to true).forEach { (name, tab) ->
                 Text(
                     name,
-                    color = if (albumsTab == tab) Color.White else Color.Gray,
+                    color = if (albumsTab == tab) fg else Color.Gray,
                     fontSize = 16.sp,
                     modifier = Modifier.clickable { albumsTab = tab }
                         .padding(horizontal = 32.dp, vertical = 18.dp)
@@ -153,20 +249,25 @@ private fun Photos(media: List<Media>, title: String?) {
     ) {
         item(span = Full) {
             if (title != null) Heading(title) else Column {
-                Text("Photos", color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.Light,
+                Text("Photos", color = fg, fontSize = 34.sp, fontWeight = FontWeight.Light,
                     modifier = Modifier.padding(start = 26.dp, top = 56.dp, bottom = 40.dp))
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     val videos = media.count { it.video }
-                    Text("${media.size - videos} photos and $videos videos", color = Color.White)
-                    Text("Open TeleDrive ›", color = Color(0xFF1E88E5), modifier = Modifier
-                        .clickable { context.startActivity(Intent(context, MainActivity::class.java)) }
-                        .padding(8.dp))
+                    Text("${media.size - videos} photos and $videos videos", color = fg)
+                    Row {
+                        Text("Connect cloud ›", color = Color(0xFF1E88E5), modifier = Modifier
+                            .clickable { context.startActivity(Intent(context, MainActivity::class.java)) }
+                            .padding(8.dp))
+                        Text("Theme: $theme", color = fg, modifier = Modifier.clickable {
+                            theme = when (theme) { "Dark" -> "Light"; "Light" -> "Glass"; else -> "Dark" }
+                        }.padding(8.dp))
+                    }
                 }
             }
         }
         days.forEach { (day, items) ->
             item(span = Full) {
-                Text(day, color = Color.White, fontSize = 16.sp,
+                Text(day, color = fg, fontSize = 16.sp,
                     modifier = Modifier.padding(start = 26.dp, top = 24.dp, bottom = 16.dp))
             }
             items(items, key = { it.uri.toString() }) { Tile(it) }
@@ -177,20 +278,29 @@ private fun Photos(media: List<Media>, title: String?) {
 @Composable
 private fun Tile(item: Media, modifier: Modifier = Modifier, clickable: Boolean = true) {
     val context = LocalContext.current
+    val cloudThumb = LocalCloudThumb.current
+    val cloudShare = LocalCloudShare.current
     val bitmap by produceState<ImageBitmap?>(null, item.uri) {
         value = withContext(Dispatchers.IO) {
-            if (Build.VERSION.SDK_INT < 29) null else runCatching {
-                context.contentResolver.loadThumbnail(item.uri, Size(256, 256), null).asImageBitmap()
+            runCatching {
+                val file = item.cloud
+                if (file != null) cloudThumb(file)?.let {
+                    BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap()
+                } else if (Build.VERSION.SDK_INT < 29) null else context.contentResolver.loadThumbnail(item.uri, Size(256, 256), null).asImageBitmap()
             }.getOrNull()
         }
     }
-    Box(modifier.aspectRatio(1f).background(Card).clickable(enabled = clickable) {
-        context.startActivity(
+    Box(modifier.aspectRatio(1f).background(Card).combinedClickable(enabled = clickable, onLongClick = {
+        item.cloud?.let(cloudShare) ?: share(context, item.uri, item.video)
+    }) {
+        if (item.cloud != null) cloudShare(item.cloud) else context.startActivity(
             Intent(context, ViewerActivity::class.java)
                 .setDataAndType(item.uri, if (item.video) "video/*" else "image/*")
         )
     }) {
         bitmap?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+        if (item.cloud != null) Text("☁", color = Color.White, fontSize = 14.sp,
+            modifier = Modifier.align(Alignment.TopEnd).padding(4.dp))
         if (item.video && clickable) Text(
             "▷ " + DateUtils.formatElapsedTime(item.duration / 1000),
             color = Color.White, fontSize = 11.sp,
@@ -201,7 +311,7 @@ private fun Tile(item: Media, modifier: Modifier = Modifier, clickable: Boolean 
 
 @Composable
 private fun Heading(text: String) {
-    Text(text, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Medium,
+    Text(text, color = fg, fontSize = 20.sp, fontWeight = FontWeight.Medium,
         modifier = Modifier.padding(start = 24.dp, top = 28.dp, bottom = 16.dp))
 }
 
@@ -229,7 +339,7 @@ private fun Albums(media: List<Media>, albums: Map<String, List<Media>>, open: (
                 val thumb = Modifier.size(56.dp).clip(RoundedCornerShape(10.dp))
                 list.firstOrNull()?.let { Tile(it, thumb, false) } ?: Box(thumb)
                 Column(Modifier.padding(start = 10.dp)) {
-                    Text(name, color = Color.White, maxLines = 1)
+                    Text(name, color = fg, maxLines = 1)
                     Text("${list.size}", color = Color.Gray, fontSize = 12.sp)
                 }
             }
@@ -238,9 +348,13 @@ private fun Albums(media: List<Media>, albums: Map<String, List<Media>>, open: (
         items(albums.entries.toList(), span = { GridItemSpan(2) }) { (name, list) ->
             Column(Modifier.clickable { open(name) }) {
                 Tile(list.first(), Modifier.clip(RoundedCornerShape(18.dp)), false)
-                Text(name, color = Color.White, modifier = Modifier.padding(start = 8.dp, top = 6.dp))
+                Text(name, color = fg, modifier = Modifier.padding(start = 8.dp, top = 6.dp))
                 Text("${list.size}", color = Color.Gray, fontSize = 12.sp, modifier = Modifier.padding(start = 8.dp))
             }
+        }
+        item(span = Full) {
+            Text("© 2026 Gallery by Azma Refanda", color = Color.Gray, fontSize = 12.sp,
+                modifier = Modifier.padding(12.dp))
         }
     }
 }

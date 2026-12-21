@@ -102,7 +102,7 @@ androidComponents {
             val extension = output.outputFileName.get().substringAfterLast('.')
             output.outputFileName.set(
                 output.versionName.map { version ->
-                    "${rootProject.name}-$version-$abi-${variant.buildType}.$extension"
+                    "Gallery-$version-$abi-${variant.buildType}.$extension"
                 }
             )
         }
