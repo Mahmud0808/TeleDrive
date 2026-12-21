@@ -109,6 +109,9 @@ interface TransferDao {
     @Query("SELECT EXISTS(SELECT 1 FROM transfers WHERE state = 'QUEUED' AND type = :type)")
     suspend fun hasQueued(type: TransferType): Boolean
 
+    @Query("SELECT EXISTS(SELECT 1 FROM transfers WHERE state = 'RUNNING')")
+    suspend fun hasRunning(): Boolean
+
     @Query("SELECT COUNT(*) FROM transfers WHERE state IN ('QUEUED', 'RUNNING') AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)")
     fun observeActiveCount(chatId: Long?): Flow<Int>
 

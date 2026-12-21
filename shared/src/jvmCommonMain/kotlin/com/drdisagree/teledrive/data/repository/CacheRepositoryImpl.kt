@@ -7,6 +7,7 @@ import com.drdisagree.teledrive.core.media.ThumbnailMemoryCache
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.data.local.dao.CacheDao
 import com.drdisagree.teledrive.data.local.dao.ThumbnailDao
+import com.drdisagree.teledrive.data.local.dao.TransferDao
 import com.drdisagree.teledrive.data.local.entity.CacheEntryType
 import com.drdisagree.teledrive.domain.repository.CacheRepository
 import com.drdisagree.teledrive.domain.repository.CacheStats
@@ -20,6 +21,7 @@ class CacheRepositoryImpl(
     private val storagePaths: AppStoragePaths,
     private val telegramClient: TelegramClient,
     private val cacheDao: CacheDao,
+    private val transferDao: TransferDao,
     private val thumbnailDao: ThumbnailDao,
     private val storageInspector: StorageInspector,
     private val thumbnailMemoryCache: ThumbnailMemoryCache
@@ -58,9 +60,11 @@ class CacheRepositoryImpl(
 
     override suspend fun clearTemp(): Unit = withContext(Dispatchers.IO) {
         clearType(CacheEntryType.TEMP)
-        stagingDir().deleteRecursively()
-        assemblyDir().deleteRecursively()
-        uploadThumbsDir().deleteRecursively()
+        if (!transferDao.hasRunning()) {
+            stagingDir().deleteRecursively()
+            assemblyDir().deleteRecursively()
+            uploadThumbsDir().deleteRecursively()
+        }
         refreshStats()
     }
 
