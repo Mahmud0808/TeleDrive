@@ -30,6 +30,7 @@ import com.drdisagree.teledrive.core.media.ApkIconExtractor
 import com.drdisagree.teledrive.core.media.AudioArtwork
 import com.drdisagree.teledrive.core.media.EmbeddedPreview
 import com.drdisagree.teledrive.core.media.ThumbnailSupport
+import com.drdisagree.teledrive.core.media.readFully
 import org.apache.pdfbox.Loader
 import org.apache.pdfbox.rendering.ImageType
 import org.apache.pdfbox.rendering.PDFRenderer
@@ -102,7 +103,7 @@ class DesktopThumbnailStore(
         val isVideo = fileDao.byId(fileId)?.let { MimeTypes.isVideo(it.mimeType) } == true
         val semaphore = if (isVideo) videoSemaphore else generationSemaphore
         return semaphore.withPermit { generate(fileId) }
-            ?: streamVideoThumbnail(fileId)
+            ?: streamedThumbnail(fileId)
     }
 
     private suspend fun cachedBytes(fileId: String): ByteArray? {
@@ -328,16 +329,21 @@ class DesktopThumbnailStore(
         return runCatching { telegramClient.fetchThumbnail(chatId, messageId) }.getOrNull()
     }
 
-    private suspend fun streamVideoThumbnail(fileId: String): ByteArray? {
-        if (!VlcPlayback.available) return null
+    private suspend fun streamedThumbnail(fileId: String): ByteArray? {
         val entity = fileDao.byId(fileId) ?: return null
+        val isImage = MimeTypes.isImage(entity.mimeType)
+        if (!isImage && !VlcPlayback.available) return null
         val image = streamedFrameSource.grab(entity) { source ->
             withContext(Dispatchers.IO) {
-                try {
-                    val url = streamServer.serve(entity.name, entity.mimeType) { source }
-                    VlcFrameGrabber.grabStream(url)
-                } finally {
-                    streamServer.stop()
+                if (isImage) {
+                    source.readFully()?.let(::decodeBytesThumbnail)
+                } else {
+                    try {
+                        val url = streamServer.serve(entity.name, entity.mimeType) { source }
+                        VlcFrameGrabber.grabStream(url)
+                    } finally {
+                        streamServer.stop()
+                    }
                 }
             }
         } ?: return null

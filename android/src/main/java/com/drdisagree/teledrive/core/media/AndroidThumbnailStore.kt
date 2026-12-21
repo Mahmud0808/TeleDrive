@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ImageDecoder
 import android.graphics.pdf.PdfRenderer
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
@@ -38,6 +39,7 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.nio.ByteBuffer
 
 /**
  * Cache files are sealed when thumbnail encryption is on, so private media never sits readable in
@@ -111,8 +113,11 @@ class AndroidThumbnailStore(
     private suspend fun streamedThumbnail(fileId: String): ByteArray? {
         val entity = fileDao.byId(fileId) ?: return null
         if (entity.localPath?.let { File(it).exists() } == true) return null
+        val isImage = MimeTypes.isImage(entity.mimeType)
         val frame = streamedFrameSource.grab(entity) { source ->
-            withContext(Dispatchers.IO) { streamedVideoFrame(source) }
+            withContext(Dispatchers.IO) {
+                if (isImage) source.readFully()?.let(::decodeImageBytes) else streamedVideoFrame(source)
+            }
         } ?: return null
         return save(fileId, toJpeg(frame))
     }
@@ -309,6 +314,23 @@ class AndroidThumbnailStore(
         val options = BitmapFactory.Options().apply { inSampleSize = sample }
         return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
             ?.let { scaledToFit(it, maxEdge) }
+    }
+
+    private fun decodeImageBytes(bytes: ByteArray): Bitmap? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return decodeBytesThumbnail(bytes)
+        return runCatching {
+            ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
+                decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                val longest = maxOf(info.size.width, info.size.height)
+                if (longest > MAX_DIMENSION) {
+                    val scale = MAX_DIMENSION.toFloat() / longest
+                    decoder.setTargetSize(
+                        (info.size.width * scale).toInt().coerceAtLeast(1),
+                        (info.size.height * scale).toInt().coerceAtLeast(1)
+                    )
+                }
+            }
+        }.getOrNull()
     }
 
     private fun decodeApkIcon(file: File): Bitmap? {
