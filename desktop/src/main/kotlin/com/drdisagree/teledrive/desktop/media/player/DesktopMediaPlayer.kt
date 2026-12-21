@@ -56,7 +56,9 @@ import java.awt.Point
 import java.awt.Toolkit
 import java.awt.image.BufferedImage
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 import uk.co.caprica.vlcj.media.TrackType
 import uk.co.caprica.vlcj.player.base.MediaPlayer
@@ -152,12 +154,16 @@ fun DesktopMediaPlayer(
     }
 
     val fullscreenController = LocalFullscreenController.current
+    var demuxOptions by remember(mrl) { mutableStateOf(emptyArray<String>()) }
     LaunchedEffect(mrl) {
+        if (!isAudio) {
+            demuxOptions = withContext(Dispatchers.IO) { FragmentedMp4.playbackOptions(mrl) }
+        }
         val startAt = resumePosition()
         if (startAt > 0) {
-            player.media().play(mrl, ":start-time=${startAt / 1000.0}")
+            player.media().play(mrl, ":start-time=${startAt / 1000.0}", *demuxOptions)
         } else {
-            player.media().play(mrl)
+            player.media().play(mrl, *demuxOptions)
         }
     }
 
@@ -366,7 +372,7 @@ fun DesktopMediaPlayer(
                     failed = false
                     finished = false
                     buffering = true
-                    player.media().play(mrl, ":start-time=${timeMs / 1000.0}")
+                    player.media().play(mrl, ":start-time=${timeMs / 1000.0}", *demuxOptions)
                 }) {
                     Text(stringResource(Res.string.common_try_again))
                 }
