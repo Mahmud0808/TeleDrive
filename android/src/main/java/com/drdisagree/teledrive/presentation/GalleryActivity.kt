@@ -1,6 +1,9 @@
 package com.drdisagree.teledrive.presentation
 
 import android.Manifest
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -232,7 +235,12 @@ private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
             localShapes[(c.width ?: 0) to (c.height ?: 0)]?.any { kotlin.math.abs(it - c.modifiedAt) < 3000 } == true
         fun backedUp(m: Media) = m.size in cloudSizes || m.path in cloudPaths ||
             cloudShapes[m.w to m.h]?.any { kotlin.math.abs(it - m.time) < 3000 } == true
-        val phone = local.map { it.copy(backedUp = backedUp(it)) }
+        // The same file saved in two folders (same bytes and dimensions) shows once
+        val distinctLocal = local.groupBy { Triple(it.size, it.w, it.h) }.flatMap { (key, copies) ->
+            if (key.first > 0 && key.second > 0) copies.sortedBy { if (it.album == "Camera") 0 else 1 }.take(1)
+            else copies
+        }
+        val phone = distinctLocal.map { it.copy(backedUp = backedUp(it)) }
         (phone + stored.filter {
             !onPhone(it)
         }.distinctBy { it.sizeBytes }.map {
@@ -264,18 +272,29 @@ private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
     BackHandler(open != null) { open = null }
 
     val albums = remember(media) { media.groupBy { it.album } }
-    Box(Modifier.fillMaxSize().background(Background).systemBarsPadding()) {
+    Box(
+        Modifier.fillMaxSize().background(Background).systemBarsPadding().pointerInput(Unit) {
+            var total = 0f
+            detectHorizontalDragGestures(
+                onDragStart = { total = 0f },
+                onDragEnd = {
+                    if (open == null && picks.isEmpty()) {
+                        if (total < -120f) albumsTab = true else if (total > 120f) albumsTab = false
+                    }
+                },
+                onDragCancel = { total = 0f }
+            ) { _, amount -> total += amount }
+        }
+    ) {
         val album = open
-        when {
-            album != null -> Photos(
-                when (album) {
-                    "All photos" -> media
-                    "Videos" -> media.filter { it.video }
-                    else -> albums[album].orEmpty()
-                }, album
-            )
-            albumsTab -> Albums(media, albums) { open = it }
-            else -> Photos(media, null)
+        if (album != null) Photos(
+            when (album) {
+                "All photos" -> media
+                "Videos" -> media.filter { it.video }
+                else -> albums[album].orEmpty()
+            }, album
+        ) else Crossfade(albumsTab, animationSpec = tween(220)) { tab ->
+            if (tab) Albums(media, albums) { open = it } else Photos(media, null)
         }
         if (album == null && picks.isEmpty()) Row(
             Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp)

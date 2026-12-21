@@ -92,7 +92,8 @@ class ViewerActivity : Activity() {
             override fun dispatchTouchEvent(e: MotionEvent): Boolean {
                 pinch.onTouchEvent(e)
                 taps.onTouchEvent(e)
-                return super.dispatchTouchEvent(e)
+                super.dispatchTouchEvent(e)
+                return true
             }
         }
         stage.addView(ProgressBar(this), FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
