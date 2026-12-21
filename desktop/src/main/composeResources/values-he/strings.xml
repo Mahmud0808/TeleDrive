@@ -1,0 +1,86 @@
+<resources>
+    <!-- App-wide -->
+    <string name="app_name">TeleDrive</string>
+    <string name="app_already_running">TeleDrive כבר פועל.</string>
+
+    <!-- Navigation -->
+    <string name="nav_files">קבצים</string>
+    <string name="nav_gallery">גלריה</string>
+    <string name="nav_transfers">העברות</string>
+    <string name="nav_trash">אשפה</string>
+    <string name="nav_channels">כוננים</string>
+    <string name="nav_proxy">פרוקסי</string>
+
+    <!-- Sign in -->
+    <string name="auth_credentials_prompt">הזינו את פרטי ה־API של Telegram מ־my.telegram.org</string>
+    <string name="auth_api_id">API ID</string>
+    <string name="auth_api_hash">API hash</string>
+    <string name="auth_continue">המשך</string>
+    <string name="auth_connecting">מתחבר ל־Telegram</string>
+    <string name="auth_phone_number">מספר טלפון</string>
+    <string name="auth_send_code">שליחת קוד</string>
+    <string name="auth_code_sent_to">הזינו את הקוד שנשלח אל %1$s</string>
+    <string name="auth_code">קוד</string>
+    <string name="auth_verify">אימות</string>
+    <string name="auth_email_address">כתובת אימייל</string>
+    <string name="auth_password">סיסמה</string>
+    <string name="auth_password_prompt">סיסמת אימות דו־שלבי</string>
+    <string name="auth_password_hint">סיסמת אימות דו־שלבי (רמז: %1$s)</string>
+    <string name="auth_sign_in">התחברות</string>
+    <string name="auth_confirm_other_device">אישור במכשיר אחר</string>
+    <string name="auth_registration_required">למספר הזה אין חשבון Telegram. הירשמו קודם בטלפון.</string>
+    <string name="auth_signed_in_as">מחובר בתור %1$s</string>
+    <string name="auth_signing_out">מתנתק</string>
+    <string name="auth_session_closed">ההפעלה נסגרה. הפעילו מחדש את האפליקציה.</string>
+    <string name="auth_failed">ההתחברות נכשלה: %1$s</string>
+    <string name="auth_your_account">החשבון שלך</string>
+    <string name="auth_sign_out">התנתקות</string>
+
+    <!-- Drive -->
+    <string name="drive_loading">טוען את הכוננים שלך</string>
+    <string name="drive_pick_title">בחירת כונן</string>
+    <string name="drive_pick_subtitle">הקבצים נשמרים בערוץ Telegram פרטי</string>
+    <string name="drive_create">יצירת כונן חדש</string>
+    <string name="drive_open">פתיחה</string>
+    <string name="drive_file_count">%1$d קבצים</string>
+    <string name="drive_syncing">מסנכרן עם Telegram</string>
+    <string name="drive_empty">עדיין אין קבצים בכונן הזה</string>
+    <string name="drive_sync">סנכרון</string>
+    <string name="drive_upload">העלאה</string>
+    <string name="drive_download">הורדה</string>
+    <string name="drive_downloaded">הורד</string>
+    <string name="drive_queued">בתור</string>
+    <string name="drive_upload_chooser_title">בחירת קובץ להעלאה</string>
+
+    <!-- Preview -->
+    <string name="preview_open_externally">פתיחה עם אפליקציית המערכת</string>
+    <string name="preview_stream">ניגון בנגן המערכת</string>
+    <string name="preview_open_failed">לא ניתן לפתוח את הקובץ עם אפליקציית מערכת</string>
+
+    <!-- Transfer errors -->
+    <string name="transfer_error_key_missing">מפתח ההצפנה חסר. שחזרו אותו בהגדרות.</string>
+    <string name="transfer_error_no_file_reference">להעברה אין הפניה לקובץ</string>
+    <string name="transfer_error_file_record_missing">רישום הקובץ חסר</string>
+    <string name="transfer_error_no_local_copy">אין עותק מקומי להעלאה</string>
+    <string name="transfer_error_local_file_gone">הקובץ המקומי נעלם</string>
+    <string name="transfer_error_upload_ended">ההעלאה הסתיימה באופן לא צפוי</string>
+    <string name="transfer_error_upload_stalled">ההעלאה הפסיקה להגיב</string>
+    <string name="transfer_error_upload_damaged">ההעלאה לא תאמה לקובץ המקורי. נסו להעלות אותו שוב.</string>
+    <string name="transfer_error_download_ended">ההורדה הסתיימה באופן לא צפוי</string>
+    <string name="transfer_error_download_stalled">ההורדה הפסיקה להגיב</string>
+    <string name="transfer_error_downloaded_missing">הקובץ שהורד חסר</string>
+    <string name="transfer_error_no_remote_copy">לקובץ אין עותק מרוחק</string>
+    <string name="transfer_error_decryption_failed">הפענוח נכשל</string>
+    <string name="transfer_error_save_failed">לא ניתן לשמור את ההורדה</string>
+    <string name="transfer_error_verify_failed">הקובץ שהורד לא תואם למקור. נסו להוריד אותו שוב.</string>
+    <string name="transfer_error_unexpected">ההעברה נעצרה בגלל שגיאה לא צפויה. נסו שוב.</string>
+    <string name="transfer_error_destination_full">אין מספיק מקום פנוי במקום שבו נשמרות ההורדות. נדרש %1$s.</string>
+    <string name="transfer_error_cache_full">אין מספיק מקום פנוי לקבצים הזמניים של TeleDrive. נדרש %1$s.</string>
+    <string name="tray_open">פתיחת TeleDrive</string>
+    <string name="tray_back_up_now">גיבוי עכשיו</string>
+    <string name="tray_quit">יציאה</string>
+    <string name="tray_running_title">TeleDrive עדיין פועל</string>
+    <string name="tray_running_message">גיבויים והעברות ממשיכים ברקע. השתמשו בסמל מגש המערכת כדי לפתוח או לצאת.</string>
+    <string name="tray_update_message">%1$s %2$s מוכן להורדה</string>
+    <string name="tray_update_title">עדכון זמין</string>
+</resources>
