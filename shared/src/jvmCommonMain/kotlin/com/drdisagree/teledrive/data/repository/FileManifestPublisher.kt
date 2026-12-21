@@ -23,9 +23,15 @@ class FileManifestPublisher(
     private val captionOverrideDao: CaptionOverrideDao
 ) {
 
-    suspend fun publish(entity: FileEntity): AppResult<Unit> {
+    suspend fun publish(entity: FileEntity): AppResult<Unit> = publish(entity, manifestOf(entity))
+
+    suspend fun publish(entity: FileEntity, manifest: RemoteFileManifest): AppResult<Unit> {
         val chatId = entity.chatId ?: return AppResult.Success(Unit)
         val messageId = entity.messageId ?: return AppResult.Success(Unit)
+        return publishCaption(chatId, messageId, manifestCodec.encode(manifest, entity.isEncrypted, chatId))
+    }
+
+    suspend fun manifestOf(entity: FileEntity): RemoteFileManifest {
         val fileManifest = RemoteFileManifest(
             fileId = entity.id,
             name = entity.name,
@@ -48,12 +54,14 @@ class FileManifestPublisher(
             extra = ExtraFields.fromText(entity.manifestExtra)
         )
         val partCount = maxOf(filePartDao.countOf(entity.id), entity.partCount)
-        val manifest = if (partCount > 1) {
-            FileParts.asFirstPart(fileManifest, partCount)
-        } else {
-            fileManifest
-        }
-        val caption = manifestCodec.encode(manifest, entity.isEncrypted, chatId)
+        return if (partCount > 1) FileParts.asFirstPart(fileManifest, partCount) else fileManifest
+    }
+
+    private suspend fun publishCaption(
+        chatId: Long,
+        messageId: Long,
+        caption: String
+    ): AppResult<Unit> {
         if (captionOverrideDao.byMessage(chatId, messageId) != null) {
             saveOverride(chatId, messageId, caption)
             return AppResult.Success(Unit)
