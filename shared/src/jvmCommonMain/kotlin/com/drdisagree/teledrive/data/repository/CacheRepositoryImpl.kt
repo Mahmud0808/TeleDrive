@@ -51,7 +51,7 @@ class CacheRepositoryImpl(
 
     override suspend fun clearLinkThumbnails(): Unit = withContext(Dispatchers.IO) {
         for (thumbnail in thumbnailDao.textFileThumbnails()) {
-            File(thumbnail.path).delete()
+            if (!removeFile(thumbnail.path)) continue
             thumbnailDao.delete(thumbnail.fileId)
             thumbnailMemoryCache.remove(thumbnail.fileId)
         }
@@ -83,25 +83,39 @@ class CacheRepositoryImpl(
         var total = stats.value.totalBytes
         if (total <= maxBytes) return@withContext
 
+        var batch = 32
         while (total > maxBytes) {
-            val victims = cacheDao.leastRecentlyUsed(32)
+            val victims = cacheDao.leastRecentlyUsed(batch)
             if (victims.isEmpty()) break
+            var removed = 0
             for (victim in victims) {
-                File(victim.path).delete()
+                if (!removeFile(victim.path)) continue
                 cacheDao.delete(victim.path)
+                removed++
                 total -= victim.sizeBytes
                 if (total <= maxBytes) break
             }
+            if (removed == 0) {
+                if (victims.size < batch) break
+                batch *= 2
+            }
         }
 
+        batch = 64
         while (total > maxBytes) {
-            val victims = thumbnailDao.leastRecentlyUsed(64)
+            val victims = thumbnailDao.leastRecentlyUsed(batch)
             if (victims.isEmpty()) break
+            var removed = 0
             for (victim in victims) {
-                File(victim.path).delete()
+                if (!removeFile(victim.path)) continue
                 thumbnailDao.delete(victim.fileId)
+                removed++
                 total -= victim.sizeBytes
                 if (total <= maxBytes) break
+            }
+            if (removed == 0) {
+                if (victims.size < batch) break
+                batch *= 2
             }
         }
         refreshStats()
@@ -109,10 +123,11 @@ class CacheRepositoryImpl(
 
     private suspend fun clearType(type: CacheEntryType) {
         for (entry in cacheDao.byType(type)) {
-            File(entry.path).delete()
-            cacheDao.delete(entry.path)
+            if (removeFile(entry.path)) cacheDao.delete(entry.path)
         }
     }
+
+    private fun removeFile(path: String): Boolean = File(path).let { it.delete() || !it.exists() }
 
     private fun thumbnailDir(): File = File(storagePaths.cacheDir, "thumbnails")
 

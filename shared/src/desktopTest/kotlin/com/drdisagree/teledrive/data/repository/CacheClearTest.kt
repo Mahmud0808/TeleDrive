@@ -3,6 +3,8 @@ package com.drdisagree.teledrive.data.repository
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.StorageInspector
 import com.drdisagree.teledrive.core.media.ThumbnailMemoryCache
+import com.drdisagree.teledrive.data.local.entity.CacheEntryEntity
+import com.drdisagree.teledrive.data.local.entity.CacheEntryType
 import com.drdisagree.teledrive.data.local.entity.TransferEntity
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferType
@@ -11,6 +13,7 @@ import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.runBlocking
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -47,6 +50,36 @@ class CacheClearTest {
         repository().clearTemp()
 
         assertFalse(staged.exists())
+    }
+
+    @Test
+    fun `a cache file that cannot be deleted keeps its row and the rest is still trimmed`() = runBlocking {
+        val stuck = File(workDir, "stuck").apply {
+            mkdirs()
+            File(this, "inside").writeBytes(ByteArray(1))
+        }
+        val loose = File(workDir, "loose.bin").apply { writeBytes(ByteArray(8)) }
+        entry(stuck, lastAccessAt = 1)
+        entry(loose, lastAccessAt = 2)
+
+        repository().enforceLimit(0)
+
+        assertFalse(loose.exists())
+        assertEquals(listOf(stuck.absolutePath), database.cacheDao().leastRecentlyUsed(10).map { it.path })
+    }
+
+    private suspend fun entry(file: File, lastAccessAt: Long) {
+        database.cacheDao().upsert(
+            CacheEntryEntity(
+                path = file.absolutePath,
+                fileId = null,
+                type = CacheEntryType.PREVIEW,
+                sizeBytes = 8,
+                encrypted = false,
+                createdAt = 1,
+                lastAccessAt = lastAccessAt
+            )
+        )
     }
 
     private suspend fun transfer(state: TransferState) {
