@@ -754,6 +754,8 @@
     <string name="settings_free_up_space_title">¿Liberar %1$s?</string>
     <string name="settings_keep_folder_structure">Mantener estructura de carpetas</string>
     <string name="settings_keep_folder_structure_summary">Recrea tus carpetas de TeleDrive al descargar. Si está desactivado, los archivos se guardan directamente en la carpeta TeleDrive.</string>
+    <string name="settings_auto_download">Descargar automáticamente al abrir</string>
+    <string name="settings_auto_download_wifi_only">Descargar automáticamente solo con Wi-Fi</string>
     <string name="settings_delete_after_upload">Eliminar la copia local después del respaldo</string>
     <string name="settings_delete_after_upload_summary">Quita el archivo de este dispositivo una vez guardado en el canal y si su hash sigue coincidiendo. Los archivos disponibles sin conexión nunca se quitan.</string>
     <string name="settings_delete_after_upload_confirm">¿Eliminar las copias locales tras la copia de seguridad?</string>
@@ -1064,6 +1066,15 @@
         <item>1 GB</item>
         <item>2 GB</item>
         <item>4 GB</item>
+    </string-array>
+    <string-array name="auto_download_limit_labels">
+        <item>Desactivado</item>
+        <item>5 MB</item>
+        <item>10 MB</item>
+        <item>25 MB</item>
+        <item>50 MB</item>
+        <item>100 MB</item>
+        <item>Sin límite</item>
     </string-array>
     <string-array name="lock_timeout_labels">
         <item>Inmediatamente</item>

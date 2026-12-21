@@ -754,6 +754,8 @@
     <string name="settings_free_up_space_title">%1$s खाली करें?</string>
     <string name="settings_keep_folder_structure">फ़ोल्डर स्ट्रक्चर रखें</string>
     <string name="settings_keep_folder_structure_summary">डाउनलोड करते समय आपके TeleDrive फ़ोल्डर दोबारा बनाता है। बंद होने पर फ़ाइलें सीधे TeleDrive फ़ोल्डर में सेव होती हैं।</string>
+    <string name="settings_auto_download">खोलने पर अपने आप डाउनलोड करें</string>
+    <string name="settings_auto_download_wifi_only">सिर्फ़ Wi-Fi पर अपने आप डाउनलोड करें</string>
     <string name="settings_delete_after_upload">बैकअप के बाद लोकल कॉपी डिलीट करें</string>
     <string name="settings_delete_after_upload_summary">फ़ाइल चैनल में सेव होने और उसका हैश मैच होने के बाद उसे इस डिवाइस से हटा देता है। ऑफ़लाइन उपलब्ध फ़ाइलें कभी नहीं हटाई जातीं।</string>
     <string name="settings_delete_after_upload_confirm">बैकअप के बाद स्थानीय कॉपी हटाएँ?</string>
@@ -1064,6 +1066,15 @@
         <item>1 GB</item>
         <item>2 GB</item>
         <item>4 GB</item>
+    </string-array>
+    <string-array name="auto_download_limit_labels">
+        <item>बंद</item>
+        <item>5 MB</item>
+        <item>10 MB</item>
+        <item>25 MB</item>
+        <item>50 MB</item>
+        <item>100 MB</item>
+        <item>कोई सीमा नहीं</item>
     </string-array>
     <string-array name="lock_timeout_labels">
         <item>तुरंत</item>

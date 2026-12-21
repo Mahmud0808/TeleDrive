@@ -794,6 +794,8 @@
     <string name="settings_free_up_space_title">Zwolnić %1$s?</string>
     <string name="settings_keep_folder_structure">Zachowaj strukturę folderów</string>
     <string name="settings_keep_folder_structure_summary">Odtwarza foldery TeleDrive przy pobieraniu. Gdy wyłączone, pliki trafiają bezpośrednio do folderu TeleDrive.</string>
+    <string name="settings_auto_download">Automatyczne pobieranie przy otwieraniu</string>
+    <string name="settings_auto_download_wifi_only">Automatyczne pobieranie tylko przez Wi-Fi</string>
     <string name="settings_delete_after_upload">Usuń kopię lokalną po utworzeniu kopii zapasowej</string>
     <string name="settings_delete_after_upload_summary">Usuwa plik z tego urządzenia, gdy jest już w kanale i jego hash się zgadza. Pliki dostępne offline nigdy nie są usuwane.</string>
     <string name="settings_delete_after_upload_confirm">Usuwać lokalne kopie po utworzeniu kopii zapasowej?</string>
@@ -1104,6 +1106,15 @@
         <item>1 GB</item>
         <item>2 GB</item>
         <item>4 GB</item>
+    </string-array>
+    <string-array name="auto_download_limit_labels">
+        <item>Wyłączone</item>
+        <item>5 MB</item>
+        <item>10 MB</item>
+        <item>25 MB</item>
+        <item>50 MB</item>
+        <item>100 MB</item>
+        <item>Bez limitu</item>
     </string-array>
     <string-array name="lock_timeout_labels">
         <item>Natychmiast</item>

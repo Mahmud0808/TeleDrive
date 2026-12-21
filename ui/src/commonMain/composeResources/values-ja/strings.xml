@@ -734,6 +734,8 @@
     <string name="settings_free_up_space_title">%1$s を解放しますか？</string>
     <string name="settings_keep_folder_structure">フォルダ構成を維持</string>
     <string name="settings_keep_folder_structure_summary">ダウンロード時に TeleDrive のフォルダ構成を再現します。オフにすると、ファイルは TeleDrive フォルダに直接保存されます。</string>
+    <string name="settings_auto_download">開くときに自動ダウンロード</string>
+    <string name="settings_auto_download_wifi_only">Wi-Fi 接続時のみ自動ダウンロード</string>
     <string name="settings_delete_after_upload">バックアップ後にローカルコピーを削除</string>
     <string name="settings_delete_after_upload_summary">チャンネルに保存され、ハッシュが一致することを確認した後、このデバイスからファイルを削除します。オフラインで使用可能なファイルは削除されません。</string>
     <string name="settings_delete_after_upload_confirm">バックアップ後にローカルのコピーを削除しますか？</string>
@@ -1044,6 +1046,15 @@
         <item>1 GB</item>
         <item>2 GB</item>
         <item>4 GB</item>
+    </string-array>
+    <string-array name="auto_download_limit_labels">
+        <item>オフ</item>
+        <item>5 MB</item>
+        <item>10 MB</item>
+        <item>25 MB</item>
+        <item>50 MB</item>
+        <item>100 MB</item>
+        <item>制限なし</item>
     </string-array>
     <string-array name="lock_timeout_labels">
         <item>すぐに</item>

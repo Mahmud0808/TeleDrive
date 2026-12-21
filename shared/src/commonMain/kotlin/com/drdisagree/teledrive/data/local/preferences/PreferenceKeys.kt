@@ -20,6 +20,8 @@ object PreferenceKeys {
     val BACKUP_WIFI_ONLY = booleanPreferencesKey("backup_wifi_only")
     val DOWNLOAD_DIRECTORY = stringPreferencesKey("download_directory")
     val KEEP_FOLDER_STRUCTURE = booleanPreferencesKey("keep_folder_structure")
+    val AUTO_DOWNLOAD_LIMIT_MB = intPreferencesKey("auto_download_limit_mb")
+    val AUTO_DOWNLOAD_WIFI_ONLY = booleanPreferencesKey("auto_download_wifi_only")
     val BACKUP_CHARGING_ONLY = booleanPreferencesKey("backup_charging_only")
     val BACKUP_INTERVAL_HOURS = intPreferencesKey("backup_interval_hours")
     val BACKUP_MAX_FILE_SIZE_MB = intPreferencesKey("backup_max_file_size_mb")

@@ -5,16 +5,19 @@ import androidx.compose.material.icons.filled.AccountTree
 import androidx.compose.material.icons.filled.AutoDelete
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.ClearAll
+import androidx.compose.material.icons.filled.Downloading
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.HideImage
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.SdStorage
+import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.drdisagree.teledrive.domain.model.AutoDownload
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.components.ChoiceDialog
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
@@ -29,8 +32,11 @@ import com.drdisagree.teledrive.presentation.settings.SettingsUiState
 import com.drdisagree.teledrive.presentation.settings.SettingsViewModel
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_clear
+import com.drdisagree.teledrive.resources.auto_download_limit_labels
 import com.drdisagree.teledrive.resources.common_free_space
 import com.drdisagree.teledrive.resources.settings_auto_clear_trash
+import com.drdisagree.teledrive.resources.settings_auto_download
+import com.drdisagree.teledrive.resources.settings_auto_download_wifi_only
 import com.drdisagree.teledrive.resources.settings_cache_current_size
 import com.drdisagree.teledrive.resources.settings_cache_limit
 import com.drdisagree.teledrive.resources.settings_clear_cache_action
@@ -60,6 +66,7 @@ internal fun StorageSection(
     val prefs = state.preferences
     val reclaimable by viewModel.reclaimableBytes.collectAsStateWithLifecycle()
     var showTrashDialog by remember { mutableStateOf(false) }
+    var showAutoDownloadDialog by remember { mutableStateOf(false) }
     var confirmFreeUpSpace by remember { mutableStateOf(false) }
     var confirmClearThumbnails by remember { mutableStateOf(false) }
 
@@ -106,6 +113,19 @@ internal fun StorageSection(
         )
     }
 
+    if (showAutoDownloadDialog) {
+        ChoiceDialog(
+            title = stringResource(Res.string.settings_auto_download),
+            options = autoDownloadOptions.map { it to autoDownloadLabel(it) },
+            selected = prefs.autoDownloadLimitMb,
+            onSelect = { limit ->
+                showAutoDownloadDialog = false
+                viewModel.update { it.copy(autoDownloadLimitMb = limit) }
+            },
+            onDismiss = { showAutoDownloadDialog = false }
+        )
+    }
+
     val downloadLocationConfigurable = LocalDownloadLocationConfigurable.current
     val downloadFolderPicker = LocalFolderPicker.current
     SettingsGroup(stringResource(Res.string.settings_group_files)) {
@@ -140,6 +160,24 @@ internal fun StorageSection(
                 checked = prefs.keepFolderStructure,
                 onChange = { value ->
                     viewModel.update { it.copy(keepFolderStructure = value) }
+                }
+            )
+        }
+        add {
+            SettingsClickRow(
+                icon = Icons.Filled.Downloading,
+                title = stringResource(Res.string.settings_auto_download),
+                subtitle = autoDownloadLabel(prefs.autoDownloadLimitMb),
+                onClick = { showAutoDownloadDialog = true }
+            )
+        }
+        add(visible = prefs.autoDownloadLimitMb != AutoDownload.OFF) {
+            SettingsSwitchRow(
+                icon = Icons.Filled.Wifi,
+                title = stringResource(Res.string.settings_auto_download_wifi_only),
+                checked = prefs.autoDownloadWifiOnly,
+                onChange = { value ->
+                    viewModel.update { it.copy(autoDownloadWifiOnly = value) }
                 }
             )
         }
@@ -207,6 +245,12 @@ internal fun StorageSection(
         }
     }
 }
+
+private val autoDownloadOptions = listOf(AutoDownload.OFF, 5, 10, 25, 50, 100, AutoDownload.NO_LIMIT)
+
+@Composable
+private fun autoDownloadLabel(mb: Int): String =
+    labelFor(Res.array.auto_download_limit_labels, autoDownloadOptions, mb) { "$it MB" }
 
 private val trashDayOptions = listOf(0, 1, 7, 30, 90, 365)
 

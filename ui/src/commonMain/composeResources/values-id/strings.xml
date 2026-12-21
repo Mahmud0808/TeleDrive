@@ -756,6 +756,8 @@
     <string name="settings_free_up_space_title">Kosongkan %1$s?</string>
     <string name="settings_keep_folder_structure">Pertahankan struktur folder</string>
     <string name="settings_keep_folder_structure_summary">Membuat ulang folder TeleDrive saat mengunduh. Jika nonaktif, file disimpan langsung di folder TeleDrive.</string>
+    <string name="settings_auto_download">Unduh otomatis saat dibuka</string>
+    <string name="settings_auto_download_wifi_only">Unduh otomatis hanya pakai Wi-Fi</string>
     <string name="settings_delete_after_upload">Hapus salinan lokal setelah dicadangkan</string>
     <string name="settings_delete_after_upload_summary">Hapus file dari perangkat setelah tersimpan di channel dan jika hash-nya masih cocok. File yang dijadikan offline tidak akan pernah dihapus.</string>
     <string name="settings_delete_after_upload_confirm">Hapus salinan lokal setelah dicadangkan?</string>
@@ -1066,6 +1068,15 @@
         <item>1 GB</item>
         <item>2 GB</item>
         <item>4 GB</item>
+    </string-array>
+    <string-array name="auto_download_limit_labels">
+        <item>Nonaktif</item>
+        <item>5 MB</item>
+        <item>10 MB</item>
+        <item>25 MB</item>
+        <item>50 MB</item>
+        <item>100 MB</item>
+        <item>Tanpa Batas</item>
     </string-array>
     <string-array name="lock_timeout_labels">
         <item>Langsung (Segera)</item>

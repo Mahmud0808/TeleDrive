@@ -734,6 +734,8 @@
     <string name="settings_free_up_space_title">释放 %1$s？</string>
     <string name="settings_keep_folder_structure">保留文件夹结构</string>
     <string name="settings_keep_folder_structure_summary">下载时重建 TeleDrive 中的文件夹。关闭后，文件直接保存到 TeleDrive 文件夹。</string>
+    <string name="settings_auto_download">打开时自动下载</string>
+    <string name="settings_auto_download_wifi_only">仅在 Wi-Fi 下自动下载</string>
     <string name="settings_delete_after_upload">备份后删除本地副本</string>
     <string name="settings_delete_after_upload_summary">文件存入频道且哈希仍匹配后，将从本设备移除。离线可用的文件不会被移除。</string>
     <string name="settings_delete_after_upload_confirm">备份后删除本地副本？</string>
@@ -1044,6 +1046,15 @@
         <item>1 GB</item>
         <item>2 GB</item>
         <item>4 GB</item>
+    </string-array>
+    <string-array name="auto_download_limit_labels">
+        <item>关闭</item>
+        <item>5 MB</item>
+        <item>10 MB</item>
+        <item>25 MB</item>
+        <item>50 MB</item>
+        <item>100 MB</item>
+        <item>无限制</item>
     </string-array>
     <string-array name="lock_timeout_labels">
         <item>立即</item>

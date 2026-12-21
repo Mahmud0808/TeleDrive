@@ -754,6 +754,8 @@
     <string name="settings_free_up_space_title">%1$s آزاد شود؟</string>
     <string name="settings_keep_folder_structure">حفظ ساختار پوشه‌ها</string>
     <string name="settings_keep_folder_structure_summary">هنگام بارگیری، پوشه‌های TeleDrive شما را دوباره می‌سازد. اگر خاموش باشد، فایل‌ها مستقیماً در پوشه TeleDrive ذخیره می‌شوند.</string>
+    <string name="settings_auto_download">دانلود خودکار هنگام باز کردن</string>
+    <string name="settings_auto_download_wifi_only">دانلود خودکار فقط با Wi-Fi</string>
     <string name="settings_delete_after_upload">حذف نسخه محلی پس از پشتیبان‌گیری</string>
     <string name="settings_delete_after_upload_summary">وقتی فایل در کانال ذخیره شد و هش آن هنوز مطابقت داشت، آن را از این دستگاه حذف می‌کند. فایل‌های آفلاین هرگز حذف نمی‌شوند.</string>
     <string name="settings_delete_after_upload_confirm">نسخه‌های محلی پس از پشتیبان‌گیری حذف شوند؟</string>
@@ -1064,6 +1066,15 @@
         <item>۱ گیگابایت</item>
         <item>۲ گیگابایت</item>
         <item>۴ گیگابایت</item>
+    </string-array>
+    <string-array name="auto_download_limit_labels">
+        <item>خاموش</item>
+        <item>۵ مگابایت</item>
+        <item>۱۰ مگابایت</item>
+        <item>۲۵ مگابایت</item>
+        <item>۵۰ مگابایت</item>
+        <item>۱۰۰ مگابایت</item>
+        <item>بدون محدودیت</item>
     </string-array>
     <string-array name="lock_timeout_labels">
         <item>فوراً</item>

@@ -754,6 +754,8 @@
     <string name="settings_free_up_space_title">%1$s yer açılsın mı?</string>
     <string name="settings_keep_folder_structure">Klasör yapısını koru</string>
     <string name="settings_keep_folder_structure_summary">İndirirken TeleDrive klasörlerinizi yeniden oluşturur. Kapalıyken dosyalar doğrudan TeleDrive klasörüne kaydedilir.</string>
+    <string name="settings_auto_download">Açarken otomatik indir</string>
+    <string name="settings_auto_download_wifi_only">Yalnızca Wi-Fi ile otomatik indir</string>
     <string name="settings_delete_after_upload">Yedeklemeden sonra yerel kopyayı sil</string>
     <string name="settings_delete_after_upload_summary">Dosya kanalda saklandıktan ve hash değeri hâlâ eşleştikten sonra onu bu cihazdan kaldırır. Çevrimdışı kullanılabilir dosyalar asla kaldırılmaz.</string>
     <string name="settings_delete_after_upload_confirm">Yedeklemeden sonra yerel kopyalar silinsin mi?</string>
@@ -1064,6 +1066,15 @@
         <item>1 GB</item>
         <item>2 GB</item>
         <item>4 GB</item>
+    </string-array>
+    <string-array name="auto_download_limit_labels">
+        <item>Kapalı</item>
+        <item>5 MB</item>
+        <item>10 MB</item>
+        <item>25 MB</item>
+        <item>50 MB</item>
+        <item>100 MB</item>
+        <item>Sınır yok</item>
     </string-array>
     <string-array name="lock_timeout_labels">
         <item>Hemen</item>

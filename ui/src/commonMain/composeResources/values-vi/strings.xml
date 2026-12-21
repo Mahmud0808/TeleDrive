@@ -734,6 +734,8 @@
     <string name="settings_free_up_space_title">Giải phóng %1$s?</string>
     <string name="settings_keep_folder_structure">Giữ cấu trúc thư mục</string>
     <string name="settings_keep_folder_structure_summary">Tạo lại các thư mục TeleDrive khi tải xuống. Khi tắt, tệp được lưu trực tiếp vào thư mục TeleDrive.</string>
+    <string name="settings_auto_download">Tự động tải xuống khi mở</string>
+    <string name="settings_auto_download_wifi_only">Chỉ tự động tải xuống qua Wi-Fi</string>
     <string name="settings_delete_after_upload">Xóa khỏi thiết bị sau khi sao lưu</string>
     <string name="settings_delete_after_upload_summary">Xóa tệp khỏi thiết bị này khi tệp đã được lưu trong kênh và mã hash vẫn khớp. Tệp dùng khi không có mạng không bao giờ bị xóa.</string>
     <string name="settings_delete_after_upload_confirm">Xóa bản sao cục bộ sau khi sao lưu?</string>
@@ -1044,6 +1046,15 @@
         <item>1 GB</item>
         <item>2 GB</item>
         <item>4 GB</item>
+    </string-array>
+    <string-array name="auto_download_limit_labels">
+        <item>Tắt</item>
+        <item>5 MB</item>
+        <item>10 MB</item>
+        <item>25 MB</item>
+        <item>50 MB</item>
+        <item>100 MB</item>
+        <item>Không giới hạn</item>
     </string-array>
     <string-array name="lock_timeout_labels">
         <item>Ngay lập tức</item>

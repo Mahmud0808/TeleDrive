@@ -794,6 +794,8 @@
     <string name="settings_free_up_space_title">Звільнити %1$s?</string>
     <string name="settings_keep_folder_structure">Зберігати структуру папок</string>
     <string name="settings_keep_folder_structure_summary">Відтворює папки TeleDrive під час завантаження. Якщо вимкнено, файли зберігаються просто в папці TeleDrive.</string>
+    <string name="settings_auto_download">Автозавантаження під час відкриття</string>
+    <string name="settings_auto_download_wifi_only">Автозавантаження лише через Wi-Fi</string>
     <string name="settings_delete_after_upload">Видаляти локальну копію після копіювання</string>
     <string name="settings_delete_after_upload_summary">Видаляє файл із цього пристрою, щойно він збережений у каналі і його хеш збігається. Файли, доступні офлайн, ніколи не видаляються.</string>
     <string name="settings_delete_after_upload_confirm">Видаляти локальні копії після резервного копіювання?</string>
@@ -1104,6 +1106,15 @@
         <item>1 ГБ</item>
         <item>2 ГБ</item>
         <item>4 ГБ</item>
+    </string-array>
+    <string-array name="auto_download_limit_labels">
+        <item>Вимкнено</item>
+        <item>5 МБ</item>
+        <item>10 МБ</item>
+        <item>25 МБ</item>
+        <item>50 МБ</item>
+        <item>100 МБ</item>
+        <item>Без обмежень</item>
     </string-array>
     <string-array name="lock_timeout_labels">
         <item>Одразу</item>

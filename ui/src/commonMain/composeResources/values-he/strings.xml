@@ -754,6 +754,8 @@
     <string name="settings_free_up_space_title">לפנות %1$s?</string>
     <string name="settings_keep_folder_structure">שמירת מבנה תיקיות</string>
     <string name="settings_keep_folder_structure_summary">משחזר את תיקיות ה־TeleDrive שלך בהורדה. כשהאפשרות כבויה, קבצים נשמרים ישירות בתיקיית TeleDrive.</string>
+    <string name="settings_auto_download">הורדה אוטומטית בעת פתיחה</string>
+    <string name="settings_auto_download_wifi_only">הורדה אוטומטית רק ב־Wi-Fi</string>
     <string name="settings_delete_after_upload">מחק עותק מקומי אחרי גיבוי</string>
     <string name="settings_delete_after_upload_summary">מסיר את הקובץ מהמכשיר הזה ברגע שהוא שמור בערוץ והגיבוב שלו עדיין תואם. קבצים שזמינים לא מקוון לעולם לא מוסרים.</string>
     <string name="settings_delete_after_upload_confirm">למחוק עותקים מקומיים אחרי הגיבוי?</string>
@@ -1064,6 +1066,15 @@
         <item>1 GB</item>
         <item>2 GB</item>
         <item>4 GB</item>
+    </string-array>
+    <string-array name="auto_download_limit_labels">
+        <item>כבוי</item>
+        <item>5 MB</item>
+        <item>10 MB</item>
+        <item>25 MB</item>
+        <item>50 MB</item>
+        <item>100 MB</item>
+        <item>ללא הגבלה</item>
     </string-array>
     <string-array name="lock_timeout_labels">
         <item>מיד</item>

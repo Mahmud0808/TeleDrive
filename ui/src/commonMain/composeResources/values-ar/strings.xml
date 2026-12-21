@@ -834,6 +834,8 @@
     <string name="settings_free_up_space_title">تحرير %1$s؟</string>
     <string name="settings_keep_folder_structure">الحفاظ على بنية المجلدات</string>
     <string name="settings_keep_folder_structure_summary">يعيد إنشاء مجلدات TeleDrive عند التنزيل. عند إيقافه، تُحفظ الملفات مباشرةً في مجلد TeleDrive.</string>
+    <string name="settings_auto_download">التنزيل التلقائي عند الفتح</string>
+    <string name="settings_auto_download_wifi_only">التنزيل التلقائي عبر Wi-Fi فقط</string>
     <string name="settings_delete_after_upload">حذف النسخة المحلية بعد النسخ الاحتياطي</string>
     <string name="settings_delete_after_upload_summary">يزيل الملف من هذا الجهاز بعد حفظه في القناة وتطابق التجزئة. لا تُزال الملفات المتاحة بلا إنترنت أبدًا.</string>
     <string name="settings_delete_after_upload_confirm">حذف النسخ المحلية بعد النسخ الاحتياطي؟</string>
@@ -1144,6 +1146,15 @@
         <item>1 غيغابايت</item>
         <item>2 غيغابايت</item>
         <item>4 غيغابايت</item>
+    </string-array>
+    <string-array name="auto_download_limit_labels">
+        <item>إيقاف</item>
+        <item>5 ميغابايت</item>
+        <item>10 ميغابايت</item>
+        <item>25 ميغابايت</item>
+        <item>50 ميغابايت</item>
+        <item>100 ميغابايت</item>
+        <item>بلا حد</item>
     </string-array>
     <string-array name="lock_timeout_labels">
         <item>فورًا</item>

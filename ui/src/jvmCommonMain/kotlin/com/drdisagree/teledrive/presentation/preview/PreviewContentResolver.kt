@@ -24,12 +24,14 @@ import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.media.ApkIconExtractor
 import com.drdisagree.teledrive.core.media.MediaPart
+import com.drdisagree.teledrive.core.network.NetworkMonitor
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.data.local.dao.CacheDao
 import com.drdisagree.teledrive.data.local.dao.FilePartDao
 import com.drdisagree.teledrive.data.local.entity.CacheEntryEntity
 import com.drdisagree.teledrive.data.local.entity.CacheEntryType
+import com.drdisagree.teledrive.domain.model.AutoDownload
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
@@ -51,6 +53,7 @@ class PreviewContentResolver(
     private val filePartDao: FilePartDao,
     private val settingsRepository: SettingsRepository,
     private val thumbnailStore: ThumbnailStore,
+    private val networkMonitor: NetworkMonitor,
     private val dispatchers: DispatcherProvider
 ) {
 
@@ -127,7 +130,11 @@ class PreviewContentResolver(
 
         // Only small files are fetched on open, so browsing stays instant and a large transfer
         // never starts unasked.
-        val autoFetchable = file.sizeBytes <= AUTO_PREVIEW_LIMIT &&
+        val autoFetchable = AutoDownload.allows(
+            settingsRepository.preferences.first(),
+            file.sizeBytes,
+            networkMonitor.currentStatus()
+        ) &&
                 (MimeTypes.isImage(file.mimeType) ||
                         isTextFile(file) ||
                         MimeTypes.isPdf(file.mimeType) ||
@@ -331,7 +338,6 @@ class PreviewContentResolver(
     companion object {
         private const val TAG = "PreviewContent"
         private const val MAX_FILE_NAME_BYTES = 255
-        private const val AUTO_PREVIEW_LIMIT = 10L * 1024 * 1024
         private const val TEXT_LIMIT = 256 * 1024
     }
 }

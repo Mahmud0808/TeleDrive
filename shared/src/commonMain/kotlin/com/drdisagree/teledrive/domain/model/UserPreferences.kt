@@ -11,6 +11,8 @@ data class UserPreferences(
     val backupWifiOnly: Boolean = false,
     val downloadDirectory: String? = null,
     val keepFolderStructure: Boolean = true,
+    val autoDownloadLimitMb: Int = AutoDownload.DEFAULT_LIMIT_MB,
+    val autoDownloadWifiOnly: Boolean = false,
     val backupChargingOnly: Boolean = false,
     val backupIntervalHours: Int = 24,
     val backupMaxFileSizeMb: Int = 0,
