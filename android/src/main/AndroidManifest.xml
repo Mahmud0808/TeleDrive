@@ -50,7 +50,7 @@
         android:requestLegacyExternalStorage="true"
         android:supportsRtl="true"
         android:theme="@style/Theme.TeleDrive"
-        tools:replace="android:allowBackup"
+        tools:replace="android:allowBackup,android:label"
         tools:targetApi="33">
 
         <activity
