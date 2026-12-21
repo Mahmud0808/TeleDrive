@@ -38,6 +38,8 @@ import com.drdisagree.teledrive.resources.about_section_project
 import com.drdisagree.teledrive.resources.about_section_updates
 import com.drdisagree.teledrive.resources.about_source_code
 import com.drdisagree.teledrive.resources.about_source_code_summary
+import com.drdisagree.teledrive.resources.about_based_on
+import com.drdisagree.teledrive.resources.about_creator
 import com.drdisagree.teledrive.resources.about_tagline
 import com.drdisagree.teledrive.resources.about_telegram
 import com.drdisagree.teledrive.resources.about_telegram_summary
@@ -80,6 +82,13 @@ fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.primary
         )
+        listOf(Res.string.about_creator, Res.string.about_based_on).forEach {
+            Text(
+                text = stringResource(it),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
         Text(
             text = stringResource(Res.string.about_tagline),
             style = MaterialTheme.typography.bodyMedium,

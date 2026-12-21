@@ -78,6 +78,33 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".presentation.ViewerActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.Black.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="com.android.camera.action.REVIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".presentation.GalleryActivity"
+            android:exported="true"
+            android:label="Galeri"
+            android:taskAffinity=".gallery"
+            android:theme="@android:style/Theme.Black.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.APP_GALLERY" />
+            </intent-filter>
+        </activity>
+
         <activity-alias
             android:name=".presentation.LauncherIconClassic"
             android:enabled="true"
