@@ -55,6 +55,7 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".azma"
+            isDebuggable = false
             if (ciKeystore != null) {
                 signingConfig = signingConfigs.getByName("release")
             }

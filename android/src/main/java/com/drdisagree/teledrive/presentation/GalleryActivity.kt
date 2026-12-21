@@ -1,6 +1,17 @@
 package com.drdisagree.teledrive.presentation
 
 import android.Manifest
+import android.util.LruCache
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.transform
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import com.drdisagree.teledrive.core.telegram.TelegramAuthState
+import com.drdisagree.teledrive.domain.repository.SyncRepository
+import kotlinx.coroutines.flow.collectLatest
 import android.graphics.BitmapFactory
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -80,6 +91,7 @@ class GalleryActivity : ComponentActivity() {
     private val files: FileRepository by inject()
     private val transfers: TransferRepository by inject()
     private val telegram: TelegramClient by inject()
+    private val sync: SyncRepository by inject()
 
     private var refresh by mutableIntStateOf(0)
 
@@ -92,9 +104,22 @@ class GalleryActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         appTheme = getPreferences(MODE_PRIVATE).getString("appTheme", "Dark")!!
         enableEdgeToEdge()
+        cleanShared(this)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                telegram.authState.collectLatest { state ->
+                    signedIn = state == TelegramAuthState.Ready
+                    if (signedIn) {
+                        sync.syncOnStart()
+                        sync.followRemoteChanges()
+                    }
+                }
+            }
+        }
         setContent {
             val cloud by remember {
                 files.observeFiles(FileQuerySpec(categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO)))
+                    .conflate().transform { emit(it); delay(1500) }
             }.collectAsState(emptyList())
             LaunchedEffect(appTheme) {
                 getPreferences(MODE_PRIVATE).edit().putString("appTheme", appTheme).apply()
@@ -106,11 +131,11 @@ class GalleryActivity : ComponentActivity() {
                     val chat = f.chatId; val message = f.messageId
                     if (chat == null || message == null) null else telegram.fetchThumbnail(chat, message)
                 },
-                LocalCloudShare provides { f -> shareCloud(f) }
+                LocalCloudOpen provides { f, send -> openCloud(f, send) }
             ) { Gallery(refresh, cloud) { refresh++ } }
         }
     }
-    private fun shareCloud(file: DriveFile) {
+    private fun openCloud(file: DriveFile, send: Boolean) {
         lifecycleScope.launch {
             Toast.makeText(this@GalleryActivity, "Downloading…", Toast.LENGTH_SHORT).show()
             var path = file.localPath?.takeIf { File(it).isFile }
@@ -129,16 +154,25 @@ class GalleryActivity : ComponentActivity() {
                 val uri = FileProvider.getUriForFile(
                     this@GalleryActivity, "$packageName.fileprovider", File(path!!)
                 )
-                share(this@GalleryActivity, uri, file.category == FileCategory.VIDEO)
+                val video = file.category == FileCategory.VIDEO
+                if (send) share(this@GalleryActivity, uri, video) else startActivity(
+                    Intent(this@GalleryActivity, ViewerActivity::class.java)
+                        .setDataAndType(uri, if (video) "video/*" else "image/*")
+                )
             }.onFailure {
-                Toast.makeText(this@GalleryActivity, "Couldn't share this file", Toast.LENGTH_LONG).show()
+                Toast.makeText(this@GalleryActivity, "Couldn't open this file", Toast.LENGTH_LONG).show()
             }
         }
     }
 }
 
 private val LocalCloudThumb = staticCompositionLocalOf<suspend (DriveFile) -> ByteArray?> { { null } }
-private val LocalCloudShare = staticCompositionLocalOf<(DriveFile) -> Unit> { {} }
+private val LocalCloudOpen = staticCompositionLocalOf<(DriveFile, Boolean) -> Unit> { { _, _ -> } }
+private var signedIn by mutableStateOf(false)
+private val decoding = Semaphore(4)
+private val thumbs = object : LruCache<Uri, ImageBitmap>((Runtime.getRuntime().maxMemory() / 8).toInt()) {
+    override fun sizeOf(key: Uri, value: ImageBitmap) = value.width * value.height * 4
+}
 
 private fun load(context: Context): List<Media> {
     val files = MediaStore.Files.getContentUri("external")
@@ -168,17 +202,21 @@ private fun load(context: Context): List<Media> {
 private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
     val context = LocalContext.current
     var local by remember { mutableStateOf(emptyList<Media>()) }
-    val media = remember(local, cloud) {
-        val onPhone = local.map { it.name to it.size }.toHashSet()
-        local + cloud.filter {
-            it.messageId != null && !it.isHidden && it.trashedAt == null && (it.name to it.sizeBytes) !in onPhone
-        }.map {
+    val media by produceState(emptyList<Media>(), local, cloud) {
+        value = withContext(Dispatchers.Default) {
+        // Same byte size means the same photo or video, even if it was renamed on upload
+        val onPhone = local.map { it.size }.toHashSet()
+        (local + cloud.filter {
+            it.messageId != null && !it.isHidden && it.trashedAt == null && it.sizeBytes !in onPhone
+        }.distinctBy { it.sizeBytes }.map {
             Media(
                 Uri.parse("cloud:${it.id}"), it.category == FileCategory.VIDEO, it.modifiedAt,
                 it.durationMs ?: 0, "Cloud", it.name, it.sizeBytes, it
             )
         }
-    }.sortedByDescending { it.time }
+        ).sortedByDescending { it.time }
+        }
+    }
     var albumsTab by remember { mutableStateOf(false) }
     var open by remember { mutableStateOf<String?>(null) }
     val permission = rememberLauncherForActivityResult(
@@ -212,7 +250,7 @@ private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
             albumsTab -> Albums(media, albums) { open = it }
             else -> Photos(media, null)
         }
-        if (album == null) Row(
+        if (album == null && picks.isEmpty()) Row(
             Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp)
                 .clip(RoundedCornerShape(32.dp)).background(Card.compositeOver(if (appTheme == "Light") Color.White else Color(0xFF1A1A2E)))
         ) {
@@ -226,20 +264,21 @@ private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
                 )
             }
         }
+        ShareBar(Modifier.align(Alignment.BottomCenter))
     }
 }
 
 @Composable
 private fun Photos(media: List<Media>, title: String?) {
     val context = LocalContext.current
-    val days = remember(media) {
-        media.groupBy {
+    val days by produceState(emptyMap<String, List<Media>>(), media) {
+        value = withContext(Dispatchers.Default) { media.groupBy {
             when {
                 DateUtils.isToday(it.time) -> "Today"
                 DateUtils.isToday(it.time + DateUtils.DAY_IN_MILLIS) -> "Yesterday"
                 else -> DateUtils.formatDateTime(context, it.time, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR)
             }
-        }
+        } }
     }
     LazyVerticalGrid(
         GridCells.Fixed(5),
@@ -255,13 +294,14 @@ private fun Photos(media: List<Media>, title: String?) {
                     val videos = media.count { it.video }
                     Text("${media.size - videos} photos and $videos videos", color = fg)
                     Row {
-                        Text("Connect cloud ›", color = Color(0xFF1E88E5), modifier = Modifier
+                        if (!signedIn) Text("Sign in to cloud ›", color = Color(0xFF1E88E5), modifier = Modifier
                             .clickable { context.startActivity(Intent(context, MainActivity::class.java)) }
                             .padding(8.dp))
                         Text("Theme: $appTheme", color = fg, modifier = Modifier.clickable {
                             appTheme = when (appTheme) { "Dark" -> "Light"; "Light" -> "Glass"; else -> "Dark" }
                         }.padding(8.dp))
                     }
+                    CleanButton()
                 }
             }
         }
@@ -279,26 +319,32 @@ private fun Photos(media: List<Media>, title: String?) {
 private fun Tile(item: Media, modifier: Modifier = Modifier, clickable: Boolean = true) {
     val context = LocalContext.current
     val cloudThumb = LocalCloudThumb.current
-    val cloudShare = LocalCloudShare.current
-    val bitmap by produceState<ImageBitmap?>(null, item.uri) {
-        value = withContext(Dispatchers.IO) {
+    val cloudOpen = LocalCloudOpen.current
+    val bitmap by produceState<ImageBitmap?>(thumbs.get(item.uri), item.uri) {
+        if (value == null) value = withContext(Dispatchers.IO) { decoding.withPermit {
             runCatching {
                 val file = item.cloud
                 if (file != null) cloudThumb(file)?.let {
                     BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap()
-                } else if (Build.VERSION.SDK_INT < 29) null else context.contentResolver.loadThumbnail(item.uri, Size(256, 256), null).asImageBitmap()
-            }.getOrNull()
-        }
+                } else if (Build.VERSION.SDK_INT < 29) null else context.contentResolver.loadThumbnail(item.uri, Size(200, 200), null).asImageBitmap()
+            }.getOrNull()?.also { thumbs.put(item.uri, it) }
+        } }
     }
-    Box(modifier.aspectRatio(1f).background(Card).combinedClickable(enabled = clickable, onLongClick = {
-        item.cloud?.let(cloudShare) ?: share(context, item.uri, item.video)
-    }) {
-        if (item.cloud != null) cloudShare(item.cloud) else context.startActivity(
+    Box(modifier.aspectRatio(1f).background(Card).combinedClickable(enabled = clickable, onLongClick = { togglePick(Pick(item.uri, item.video, item.cloud)) }) {
+        if (picks.isNotEmpty()) togglePick(Pick(item.uri, item.video, item.cloud))
+        else if (item.cloud != null) context.startActivity(
+            Intent(context, ViewerActivity::class.java)
+                .putExtra("cloudId", item.cloud.id)
+                .setType(if (item.video) "video/*" else "image/*")
+        ) else context.startActivity(
             Intent(context, ViewerActivity::class.java)
                 .setDataAndType(item.uri, if (item.video) "video/*" else "image/*")
         )
     }) {
         bitmap?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+        if (clickable && item.uri in picks) Box(
+            Modifier.fillMaxSize().background(Color(0x801E88E5)), contentAlignment = Alignment.Center
+        ) { Text("✓", color = Color.White, fontSize = 28.sp) }
         if (item.cloud != null) Text("☁", color = Color.White, fontSize = 14.sp,
             modifier = Modifier.align(Alignment.TopEnd).padding(4.dp))
         if (item.video && clickable) Text(
