@@ -16,6 +16,7 @@ import android.text.format.DateFormat
 import android.text.format.Formatter
 import android.view.Gravity
 import android.widget.*
+import com.drdisagree.teledrive.R
 import androidx.core.content.FileProvider
 import com.drdisagree.teledrive.core.media.LocalStreamServer
 import com.drdisagree.teledrive.core.media.MediaSourceFactory
@@ -51,33 +52,49 @@ class ViewerActivity : Activity() {
         stage = FrameLayout(this)
         stage.addView(ProgressBar(this), FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
         val bar = LinearLayout(this)
-        fun button(label: String, action: () -> Unit) = bar.addView(Button(this).apply {
-            text = label
-            isAllCaps = false
-            textSize = 12f
-            setOnClickListener {
-                runCatching(action).onFailure { toast("Not available for this file") }
-            }
-        }, LinearLayout.LayoutParams(0, -2, 1f))
-        button("Share") { withUri { uri, type -> share(this, uri, type.startsWith("video")) } }
+        fun button(icon: Int, label: String, action: () -> Unit) = bar.addView(icon(icon, label, action),
+            LinearLayout.LayoutParams(0, dp(64), 1f))
+        button(R.drawable.ic_g_share, "Share") { withUri { uri, type -> share(this, uri, type.startsWith("video")) } }
         if (id == null) {
-            button("Edit") { withUri { uri, type -> open(Intent.ACTION_EDIT, uri, type) } }
-            button("♡") { favorite() }
-            button("Delete") { trash() }
+            button(R.drawable.ic_g_edit, "Edit") { withUri { uri, type -> open(Intent.ACTION_EDIT, uri, type) } }
+            button(R.drawable.ic_g_heart, "Favorite") { favorite() }
+            button(R.drawable.ic_g_trash, "Delete") { trash() }
         } else {
-            button("Download") {
+            button(R.drawable.ic_g_download, "Download") {
                 scope.launch { transfers.enqueueDownload(id) }
                 toast("Download queued")
             }
         }
-        button("More") { more(bar) }
+        button(R.drawable.ic_g_more, "More") { more(bar) }
+
+        heading = TextView(this).apply {
+            setTextColor(-1)
+            textSize = 18f
+            setPadding(dp(8), 0, 0, 0)
+        }
+        val top = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
+        top.addView(icon(R.drawable.ic_g_back, "Back") { finish() }, LinearLayout.LayoutParams(dp(56), dp(64)))
+        top.addView(heading, LinearLayout.LayoutParams(0, -2, 1f))
+        top.addView(icon(R.drawable.ic_g_rotate, "Rotate") { rotate() }, LinearLayout.LayoutParams(dp(56), dp(64)))
 
         val root = FrameLayout(this)
-        root.setPadding(0, 0, 0, 0)
+        root.setBackgroundColor(-16777216)
         root.fitsSystemWindows = true
         root.addView(stage, FrameLayout.LayoutParams(-1, -1))
+        root.addView(top, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
         root.addView(bar, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
         setContentView(root)
+        @Suppress("DEPRECATION")
+        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        var shown = true
+        toggle = {
+            shown = !shown
+            listOf(top, bar).forEach { view ->
+                if (shown) view.visibility = android.view.View.VISIBLE
+                view.animate().alpha(if (shown) 1f else 0f).setDuration(200)
+                    .withEndAction { if (!shown) view.visibility = android.view.View.INVISIBLE }
+            }
+        }
 
         scope.launch {
             runCatching {
@@ -86,6 +103,7 @@ class ViewerActivity : Activity() {
                 val url = file?.let {
                     server.serve(it.name, it.mimeType, checkNotNull(sources.sourceFor(it)))
                 }
+                heading.text = info().let { (_, _, time) -> if (time > 0) DateFormat.format("MMMM d, yyyy\nHH:mm", time) else "" }
                 if (video) showVideo(url?.let(Uri::parse) ?: local!!) else showImage(url)
             }.onFailure {
                 if (it is CancellationException) throw it
@@ -127,7 +145,10 @@ class ViewerActivity : Activity() {
             (drawable as? Animatable)?.start()
         } else image.setImageURI(local)
         stage.removeAllViews()
+        image.setOnClickListener { toggle() }
+        image.alpha = 0f
         stage.addView(image)
+        image.animate().alpha(1f).setDuration(220)
     }
 
     /** Runs [action] with a shareable uri, fetching a temporary copy for cloud files. */
@@ -209,48 +230,82 @@ class ViewerActivity : Activity() {
         if (requestCode == 2) finish() else toast("Favorite updated")
     }
 
+    private lateinit var heading: TextView
+    private var toggle: () -> Unit = {}
+
+    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
+
+    private fun icon(res: Int, label: String, action: () -> Unit) = ImageButton(this).apply {
+        setImageResource(res)
+        contentDescription = label
+        val ripple = android.util.TypedValue()
+        context.theme.resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, ripple, true)
+        setBackgroundResource(ripple.resourceId)
+        setOnClickListener { runCatching(action).onFailure { toast("Not available for this file") } }
+    }
+
+    private fun rotate() {
+        if (video) return
+        stage.getChildAt(0)?.let {
+            val angle = it.rotation + 90f
+            val scale = if (angle % 180f == 0f) 1f else it.width.toFloat() / it.height
+            it.animate().rotation(angle).scaleX(scale).scaleY(scale).setDuration(250)
+        }
+    }
+
+    /** Rounded dark menu in the style of the phone gallery. */
     private fun more(anchor: android.view.View) {
-        val menu = PopupMenu(this, anchor, Gravity.END)
-        val items = buildList {
-            add("Details")
-            if (!video) addAll(listOf("Set as wallpaper", "Rotate view", "Google Lens"))
-            if (local != null && Build.VERSION.SDK_INT >= 29) add("Add to album")
-            add("Cast")
-        }
-        items.forEach { menu.menu.add(it) }
-        menu.setOnMenuItemClickListener { item ->
-            when (item.title) {
-                "Details" -> details()
-                "Set as wallpaper" -> withUri { uri, type -> open(Intent.ACTION_ATTACH_DATA, uri, type) }
-                "Rotate view" -> stage.getChildAt(0)?.let {
-                    it.rotation += 90f
-                    val scale = if (it.rotation % 180f == 0f) 1f else it.width.toFloat() / it.height
-                    it.scaleX = scale
-                    it.scaleY = scale
-                }
-                "Google Lens" -> withUri { uri, type ->
-                    open(Intent.ACTION_SEND, uri, type, "com.google.android.googlequicksearchbox")
-                }
-                "Add to album" -> askAlbum()
-                "Cast" -> runCatching { startActivity(Intent(Settings.ACTION_CAST_SETTINGS)) }
-                    .onFailure { toast("Cast isn't available") }
+        val list = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(8), 0, dp(8))
+            background = android.graphics.drawable.GradientDrawable().apply {
+                setColor(0xF22C2C2E.toInt())
+                cornerRadius = dp(20).toFloat()
             }
-            true
         }
-        menu.show()
+        val menu = PopupWindow(list, dp(240), -2, true)
+        fun item(title: String, action: () -> Unit) = list.addView(TextView(this).apply {
+            text = title
+            textSize = 16f
+            setTextColor(-1)
+            setPadding(dp(24), dp(14), dp(24), dp(14))
+            setOnClickListener {
+                menu.dismiss()
+                runCatching(action).onFailure { toast("Not available for this file") }
+            }
+        }, LinearLayout.LayoutParams(-1, -2))
+        if (local != null && Build.VERSION.SDK_INT >= 29) item("Add to album") { askAlbum() }
+        if (!video) item("Set as wallpaper") {
+            withUri { uri, type -> open(Intent.ACTION_ATTACH_DATA, uri, type) }
+        }
+        item("Details") { details() }
+        if (!video) item("Google Lens") {
+            withUri { uri, type -> open(Intent.ACTION_SEND, uri, type, "com.google.android.googlequicksearchbox") }
+        }
+        item("Cast") { startActivity(Intent(Settings.ACTION_CAST_SETTINGS)) }
+        menu.animationStyle = android.R.style.Animation_Dialog
+        menu.showAtLocation(anchor, Gravity.BOTTOM or Gravity.END, dp(16), dp(120))
+    }
+
+    private fun info(): Triple<String, Long, Long> {
+        cloud?.let { return Triple(it.name, it.sizeBytes, it.modifiedAt) }
+        var result = Triple("", 0L, 0L)
+        runCatching {
+            contentResolver.query(local!!, null, null, null, null)?.use {
+                if (!it.moveToFirst()) return@use
+                fun column(name: String) = it.getColumnIndex(name)
+                result = Triple(
+                    it.getString(column("_display_name")).orEmpty(),
+                    it.getLong(column("_size")),
+                    if (column("date_modified") >= 0) it.getLong(column("date_modified")) * 1000 else 0L
+                )
+            }
+        }
+        return result
     }
 
     private fun details() {
-        var name = cloud?.name.orEmpty()
-        var size = cloud?.sizeBytes ?: 0L
-        var time = cloud?.modifiedAt ?: 0L
-        if (cloud == null) contentResolver.query(local!!, null, null, null, null)?.use {
-            if (!it.moveToFirst()) return@use
-            name = it.getString(it.getColumnIndexOrThrow("_display_name"))
-            size = it.getLong(it.getColumnIndexOrThrow("_size"))
-            val date = it.getColumnIndex("date_modified")
-            if (date >= 0) time = it.getLong(date) * 1000
-        }
+        val (name, size, time) = info()
         val text = "$name\n${Formatter.formatFileSize(this, size)}" +
             (if (time > 0) "\n" + DateFormat.getMediumDateFormat(this).format(time) else "") +
             "\n" + if (cloud != null) "Stored in TeleDrive" else "On this phone"

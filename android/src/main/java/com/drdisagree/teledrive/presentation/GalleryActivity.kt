@@ -1,6 +1,10 @@
 package com.drdisagree.teledrive.presentation
 
 import android.Manifest
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import android.util.LruCache
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.conflate
@@ -68,7 +72,7 @@ import kotlinx.coroutines.withContext
 
 private data class Media(
     val uri: Uri, val video: Boolean, val time: Long, val duration: Long, val album: String,
-    val name: String = "", val size: Long = 0, val cloud: DriveFile? = null
+    val name: String = "", val size: Long = 0, val cloud: DriveFile? = null, val backedUp: Boolean = false
 )
 
 private var appTheme by mutableStateOf("Dark")
@@ -81,7 +85,7 @@ private val Card get() = when (appTheme) {
 private val Background get() = Brush.verticalGradient(
     when (appTheme) {
         "Light" -> listOf(Color.White, Color.White)
-        "Glass" -> listOf(Color(0xFF283593), Color(0xFF6A1B9A), Color(0xFF00695C))
+        "Glass" -> listOf(Color(0xFF0E1630), Color(0xFF231236), Color(0xFF062624))
         else -> listOf(Color.Black, Color.Black)
     }
 )
@@ -102,8 +106,10 @@ class GalleryActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        appTheme = getPreferences(MODE_PRIVATE).getString("appTheme", "Dark")!!
+        appTheme = getPreferences(MODE_PRIVATE).getString("appTheme", "Dark")!!.let { if (it == "Glass") it else "Dark" }
         enableEdgeToEdge()
+        columns = getPreferences(MODE_PRIVATE).getInt("columns", 5)
+        val firstOpen = savedInstanceState == null
         cleanShared(this)
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -132,7 +138,13 @@ class GalleryActivity : ComponentActivity() {
                     if (chat == null || message == null) null else telegram.fetchThumbnail(chat, message)
                 },
                 LocalCloudOpen provides { f, send -> openCloud(f, send) }
-            ) { Gallery(refresh, cloud) { refresh++ } }
+            ) {
+                Gallery(refresh, cloud) { refresh++ }
+                if (firstOpen) Welcome()
+            }
+            LaunchedEffect(columns) {
+                getPreferences(MODE_PRIVATE).edit().putInt("columns", columns).apply()
+            }
         }
     }
     private fun openCloud(file: DriveFile, send: Boolean) {
@@ -168,6 +180,7 @@ class GalleryActivity : ComponentActivity() {
 
 private val LocalCloudThumb = staticCompositionLocalOf<suspend (DriveFile) -> ByteArray?> { { null } }
 private val LocalCloudOpen = staticCompositionLocalOf<(DriveFile, Boolean) -> Unit> { { _, _ -> } }
+private var columns by mutableIntStateOf(5)
 private var signedIn by mutableStateOf(false)
 private val decoding = Semaphore(4)
 private val thumbs = object : LruCache<Uri, ImageBitmap>((Runtime.getRuntime().maxMemory() / 8).toInt()) {
@@ -205,9 +218,19 @@ private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
     val media by produceState(emptyList<Media>(), local, cloud) {
         value = withContext(Dispatchers.Default) {
         // Same byte size means the same photo or video, even if it was renamed on upload
-        val onPhone = local.map { it.size }.toHashSet()
-        (local + cloud.filter {
-            it.messageId != null && !it.isHidden && it.trashedAt == null && it.sizeBytes !in onPhone
+        val stored = cloud.filter { it.messageId != null && !it.isHidden && it.trashedAt == null }
+        // Names are only trusted when they carry a long timestamp, so "image.jpg" never matches
+        val stamped = Regex("\\d{8}")
+        fun key(name: String) = name.lowercase().takeIf { stamped.containsMatchIn(it) }
+        val cloudSizes = stored.map { it.sizeBytes }.toHashSet()
+        val cloudNames = stored.mapNotNull { key(it.name) }.toHashSet()
+        val phoneSizes = local.map { it.size }.toHashSet()
+        val phoneNames = local.mapNotNull { key(it.name) }.toHashSet()
+        val phone = local.map {
+            it.copy(backedUp = it.size in cloudSizes || key(it.name) in cloudNames)
+        }
+        (phone + stored.filter {
+            it.sizeBytes !in phoneSizes && key(it.name).let { n -> n == null || n !in phoneNames }
         }.distinctBy { it.sizeBytes }.map {
             Media(
                 Uri.parse("cloud:${it.id}"), it.category == FileCategory.VIDEO, it.modifiedAt,
@@ -281,7 +304,8 @@ private fun Photos(media: List<Media>, title: String?) {
         } }
     }
     LazyVerticalGrid(
-        GridCells.Fixed(5),
+        GridCells.Fixed(columns),
+        modifier = Modifier.pinchColumns(),
         contentPadding = PaddingValues(bottom = 96.dp),
         horizontalArrangement = Arrangement.spacedBy(1.5.dp),
         verticalArrangement = Arrangement.spacedBy(1.5.dp)
@@ -297,8 +321,8 @@ private fun Photos(media: List<Media>, title: String?) {
                         if (!signedIn) Text("Sign in to cloud ›", color = Color(0xFF1E88E5), modifier = Modifier
                             .clickable { context.startActivity(Intent(context, MainActivity::class.java)) }
                             .padding(8.dp))
-                        Text("Theme: $appTheme", color = fg, modifier = Modifier.clickable {
-                            appTheme = when (appTheme) { "Dark" -> "Light"; "Light" -> "Glass"; else -> "Dark" }
+                        Text(if (appTheme == "Glass") "Theme: Dark Glass" else "Theme: Dark", color = fg, modifier = Modifier.clickable {
+                            appTheme = when (appTheme) { "Dark" -> "Glass"; else -> "Dark" }
                         }.padding(8.dp))
                     }
                     CleanButton()
@@ -310,7 +334,7 @@ private fun Photos(media: List<Media>, title: String?) {
                 Text(day, color = fg, fontSize = 16.sp,
                     modifier = Modifier.padding(start = 26.dp, top = 24.dp, bottom = 16.dp))
             }
-            items(items, key = { it.uri.toString() }) { Tile(it) }
+            items(items, key = { it.uri.toString() }) { Tile(it, Modifier.animateItem()) }
         }
     }
 }
@@ -345,7 +369,7 @@ private fun Tile(item: Media, modifier: Modifier = Modifier, clickable: Boolean 
         if (clickable && item.uri in picks) Box(
             Modifier.fillMaxSize().background(Color(0x801E88E5)), contentAlignment = Alignment.Center
         ) { Text("✓", color = Color.White, fontSize = 28.sp) }
-        if (item.cloud != null) Text("☁", color = Color.White, fontSize = 14.sp,
+        if (item.cloud != null || item.backedUp) Text("☁", color = Color.White, fontSize = 14.sp,
             modifier = Modifier.align(Alignment.TopEnd).padding(4.dp))
         if (item.video && clickable) Text(
             "▷ " + DateUtils.formatElapsedTime(item.duration / 1000),
@@ -402,5 +426,20 @@ private fun Albums(media: List<Media>, albums: Map<String, List<Media>>, open: (
             Text("© 2026 Gallery by Azma Refanda", color = Color.Gray, fontSize = 12.sp,
                 modifier = Modifier.padding(12.dp))
         }
+    }
+}
+
+private fun Modifier.pinchColumns() = pointerInput(Unit) {
+    awaitEachGesture {
+        var zoom = 1f
+        do {
+            val event = awaitPointerEvent(PointerEventPass.Initial)
+            if (event.changes.size > 1) {
+                zoom *= event.calculateZoom()
+                event.changes.forEach { it.consume() }
+                if (zoom > 1.25f) { columns = (columns - 1).coerceAtLeast(3); zoom = 1f }
+                if (zoom < 0.8f) { columns = (columns + 1).coerceAtMost(7); zoom = 1f }
+            }
+        } while (event.changes.any { it.pressed })
     }
 }
