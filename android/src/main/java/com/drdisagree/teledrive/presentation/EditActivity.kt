@@ -69,17 +69,27 @@ class EditActivity : Activity() {
             fitsSystemWindows = true
             setBackgroundColor(-16777216)
             addView(preview, LinearLayout.LayoutParams(-1, 0, 1f))
-            addView(panel, LinearLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
+            addView(panel, LinearLayout.LayoutParams(-1, -2, 0f).apply { gravity = Gravity.BOTTOM })
         }
         setContentView(root)
         scope.launch {
             base = withContext(Dispatchers.IO) {
                 runCatching {
-                    contentResolver.openInputStream(uri)!!.use { BitmapFactory.decodeStream(it, null,
-                        BitmapFactory.Options().apply { inSampleSize = 2 }) }
+                    contentResolver.openInputStream(uri)!!.use {
+                        BitmapFactory.decodeStream(
+                            it,
+                            null,
+                            BitmapFactory.Options().apply { inSampleSize = 2 }
+                        )
+                    }
                 }.getOrNull()
             }
-            if (base == null) { toast("Couldn't open this photo"); finish() } else render()
+            if (base == null) {
+                toast("Couldn't open this photo")
+                finish()
+            } else {
+                render()
+            }
         }
     }
 
@@ -111,11 +121,23 @@ class EditActivity : Activity() {
             4 -> colors.setSaturation(1.6f)
         }
         val shift = bright.toFloat() * 1.2f
-        colors.postConcat(ColorMatrix(floatArrayOf(
-            1f, 0f, 0f, 0f, shift, 0f, 1f, 0f, 0f, shift, 0f, 0f, 1f, 0f, shift, 0f, 0f, 0f, 1f, 0f
-        )))
+        colors.postConcat(
+            ColorMatrix(
+                floatArrayOf(
+                    1f, 0f, 0f, 0f, shift,
+                    0f, 1f, 0f, 0f, shift,
+                    0f, 0f, 1f, 0f, shift,
+                    0f, 0f, 0f, 1f, 0f
+                )
+            )
+        )
         val finished = Bitmap.createBitmap(out.width, out.height, Bitmap.Config.ARGB_8888)
-        Canvas(finished).drawBitmap(out, 0f, 0f, Paint().apply { colorFilter = ColorMatrixColorFilter(colors) })
+        Canvas(finished).drawBitmap(
+            out,
+            0f,
+            0f,
+            Paint().apply { colorFilter = ColorMatrixColorFilter(colors) }
+        )
         return finished
     }
 
@@ -131,8 +153,11 @@ class EditActivity : Activity() {
                         put("mime_type", "image/jpeg")
                         put("relative_path", "Pictures/Gallery")
                     }
-                    val target = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)!!
-                    contentResolver.openOutputStream(target)!!.use { bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+                    val target =
+                        contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)!!
+                    contentResolver.openOutputStream(target)!!.use {
+                        bitmap.compress(Bitmap.CompressFormat.JPEG, 95, it)
+                    }
                 }.isSuccess
             }
             toast(if (ok) "Saved a copy to Pictures/Gallery" else "Couldn't save")
