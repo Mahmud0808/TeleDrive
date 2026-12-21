@@ -33,8 +33,11 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.paging.compose.collectAsLazyPagingItems
+import androidx.paging.compose.itemKey
 import com.drdisagree.teledrive.presentation.common.AppBackHandler
 import com.drdisagree.teledrive.presentation.common.dateFor
+import com.drdisagree.teledrive.presentation.common.isInitialLoad
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
@@ -94,6 +97,7 @@ fun SearchScreen(
     viewModel: SearchViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val results = viewModel.pagedResults.collectAsLazyPagingItems()
 
     val listState = rememberLazyListState()
     val lifted by rememberToolbarLift(listState)
@@ -105,11 +109,14 @@ fun SearchScreen(
 
     val folderStart = if (state.folders.isNotEmpty()) 1 else 0
     val fileStart = if (state.folders.isNotEmpty()) {
-        folderStart + state.folders.size + if (state.results.isNotEmpty()) 1 else 0
+        folderStart + state.folders.size + if (results.itemCount > 0) 1 else 0
     } else {
         0
     }
-    val fileIdAt: (Int) -> String? = { index -> state.results.getOrNull(index - fileStart)?.id }
+    val resultIdAt: (Int) -> String? = { index ->
+        if (index in 0 until results.itemCount) results.peek(index)?.id else null
+    }
+    val fileIdAt: (Int) -> String? = { index -> resultIdAt(index - fileStart) }
     val keyboard = rememberKeyboardCollection(listState) { index ->
         index >= fileStart || index in folderStart until folderStart + state.folders.size
     }
@@ -143,11 +150,10 @@ fun SearchScreen(
     var contextMenuAt by remember { mutableStateOf<Offset?>(null) }
     var screenOrigin by remember { mutableStateOf(Offset.Zero) }
     var contextCreatedSelection by remember { mutableStateOf(false) }
-    val resultIdAt: (Int) -> String? = { index -> state.results.getOrNull(index)?.id }
     val openResult: (Int) -> Unit = { index ->
-        state.results.getOrNull(index)?.let { file ->
+        resultIdAt(index)?.let { fileId ->
             onOpenFile(
-                file.id,
+                fileId,
                 PreviewSequence(
                     nameQuery = state.query.takeIf { it.isNotBlank() },
                     categories = state.filters.category
@@ -164,7 +170,7 @@ fun SearchScreen(
     val pointerItems = rememberPointerItems(
         resetKey = state.query,
         selectionActive = state.selectionMode,
-        itemCount = state.results.size,
+        itemCount = results.itemCount,
         clickSelection = clickSelection,
         isSelected = { index -> resultIdAt(index) in state.selection },
         selectOnly = { index, byClick ->
@@ -275,7 +281,7 @@ fun SearchScreen(
             val topPadding = padding.calculateTopPadding()
             Box(modifier = Modifier.fillMaxSize()) {
                 when {
-                    state.searching -> CollectionSkeleton(
+                    state.searched && results.isInitialLoad -> CollectionSkeleton(
                         columns = 1,
                         contentPadding = PaddingValues(
                             start = 12.dp,
@@ -291,7 +297,7 @@ fun SearchScreen(
                         modifier = Modifier.padding(top = topPadding)
                     )
 
-                    state.results.isEmpty() && state.folders.isEmpty() -> EmptyState(
+                    results.itemCount == 0 && state.folders.isEmpty() -> EmptyState(
                         icon = Icons.Outlined.Search,
                         title = stringResource(Res.string.app_no_results),
                         description = stringResource(Res.string.app_nothing_matches_search),
@@ -305,7 +311,7 @@ fun SearchScreen(
                                 .fillMaxSize()
                                 .keyboardCollection(
                                     keyboard,
-                                    state.folders.size + state.results.size,
+                                    state.folders.size + results.itemCount,
                                     shortcuts
                                 )
                                 .then(locator.modifier)
@@ -338,7 +344,7 @@ fun SearchScreen(
                                             .animateItem()
                                     )
                                 }
-                                if (state.results.isNotEmpty()) {
+                                if (results.itemCount > 0) {
                                     item(key = "files_header") {
                                         SearchSectionHeader(
                                             title = stringResource(Res.string.search_section_files),
@@ -347,7 +353,11 @@ fun SearchScreen(
                                     }
                                 }
                             }
-                            itemsIndexed(state.results, key = { _, it -> it.id }) { index, file ->
+                            items(
+                                count = results.itemCount,
+                                key = results.itemKey { it.id }
+                            ) { index ->
+                                val file = results[index] ?: return@items
                                 FileListItem(
                                     file = file,
                                     date = file.dateFor(state.filters.sortField),

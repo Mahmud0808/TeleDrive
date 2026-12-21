@@ -7,16 +7,14 @@ import com.drdisagree.teledrive.presentation.components.SelectionCapabilities
 data class SearchUiState(
     val query: String = "",
     val filters: SearchFilters = SearchFilters(),
-    val results: List<DriveFile> = emptyList(),
     val folders: List<DriveFolder> = emptyList(),
-    val searching: Boolean = false,
     val searched: Boolean = false,
     val selection: Set<String> = emptySet(),
+    val selectedFiles: List<DriveFile> = emptyList(),
     val scopeName: String? = null,
     val scoped: Boolean = false
 ) {
     val selectionMode: Boolean get() = selection.isNotEmpty()
-    val selectedFiles: List<DriveFile> get() = results.filter { it.id in selection }
     val capabilities: SelectionCapabilities get() = SelectionCapabilities.of(selectedFiles)
     val allSelectedAvailableOffline: Boolean get() = selectionMode && !capabilities.anyNotAvailableOffline
     val soleFolderId: String? get() = selectedFiles.singleOrNull()?.folderId
