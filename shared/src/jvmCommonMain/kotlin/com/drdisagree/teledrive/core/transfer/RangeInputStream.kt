@@ -1,5 +1,7 @@
 package com.drdisagree.teledrive.core.transfer
 
+import java.io.EOFException
+import java.io.File
 import java.io.InputStream
 
 internal class RangeInputStream(
@@ -8,6 +10,8 @@ internal class RangeInputStream(
 ) : InputStream() {
 
     private var read = 0L
+
+    val isExhausted: Boolean get() = read >= limit
 
     override fun read(): Int {
         if (read >= limit) return -1
@@ -25,4 +29,22 @@ internal class RangeInputStream(
     }
 
     override fun available(): Int = minOf(delegate.available().toLong(), limit - read).toInt()
+}
+
+internal fun File.readRange(offset: Long, size: Long, consume: (InputStream) -> Unit) {
+    inputStream().use { input ->
+        var remaining = offset
+        while (remaining > 0) {
+            val skipped = input.skip(remaining)
+            if (skipped > 0) {
+                remaining -= skipped
+            } else {
+                if (input.read() == -1) throw EOFException("Source ended before the range")
+                remaining--
+            }
+        }
+        val ranged = RangeInputStream(input, size)
+        consume(ranged)
+        if (!ranged.isExhausted) throw EOFException("Source ended inside the range")
+    }
 }

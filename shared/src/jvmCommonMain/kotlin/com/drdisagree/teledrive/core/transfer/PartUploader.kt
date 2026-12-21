@@ -18,7 +18,6 @@ import com.drdisagree.teledrive.data.local.entity.PendingDeleteEntity
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
 import java.io.File
-import java.io.InputStream
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
@@ -171,9 +170,7 @@ class PartUploader(
         hasher: HashAccumulator?
     ) {
         target.parentFile?.mkdirs()
-        source.inputStream().use { input ->
-            skipExactly(input, plainOffset)
-            val ranged = RangeInputStream(input, plainSize)
+        source.readRange(plainOffset, plainSize) { ranged ->
             val hashed = hasher?.wrap(ranged) ?: ranged
             target.outputStream().buffered().use { output ->
                 if (encrypt) {
@@ -182,19 +179,6 @@ class PartUploader(
                 } else {
                     hashed.copyTo(output)
                 }
-            }
-        }
-    }
-
-    private fun skipExactly(input: InputStream, count: Long) {
-        var remaining = count
-        while (remaining > 0) {
-            val skipped = input.skip(remaining)
-            if (skipped <= 0) {
-                if (input.read() == -1) return
-                remaining--
-            } else {
-                remaining -= skipped
             }
         }
     }
