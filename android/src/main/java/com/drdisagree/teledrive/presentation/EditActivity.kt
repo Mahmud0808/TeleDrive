@@ -110,7 +110,7 @@ class EditActivity : Activity() {
             3 -> colors.setScale(0.9f, 1f, 1.1f, 1f)
             4 -> colors.setSaturation(1.6f)
         }
-        val shift = bright * 1.2f
+        val shift = bright.toFloat() * 1.2f
         colors.postConcat(ColorMatrix(floatArrayOf(
             1f, 0f, 0f, 0f, shift, 0f, 1f, 0f, 0f, shift, 0f, 0f, 1f, 0f, shift, 0f, 0f, 0f, 1f, 0f
         )))
