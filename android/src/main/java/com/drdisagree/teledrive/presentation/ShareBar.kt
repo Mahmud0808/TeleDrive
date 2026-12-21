@@ -10,6 +10,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -32,6 +36,9 @@ data class Pick(val uri: Uri, val video: Boolean, val cloud: DriveFile?)
 
 val picks = mutableStateMapOf<Uri, Pick>()
 
+/** Items of the screen being browsed, so the viewer can swipe between them. */
+var viewerQueue: List<Pick> = emptyList()
+
 fun togglePick(pick: Pick) {
     if (picks.remove(pick.uri) == null) picks[pick.uri] = pick
 }
@@ -49,10 +56,22 @@ fun cleanShared(context: Context, maxAge: Long = 24 * 60 * 60 * 1000L) {
 @Composable
 fun CleanButton() {
     val context = LocalContext.current
-    Text("Delete temporary share files", color = Color(0xFF1E88E5), modifier = Modifier.clickable {
-        cleanShared(context, 0)
-        Toast.makeText(context, "Temporary files deleted", Toast.LENGTH_SHORT).show()
-    }.padding(8.dp))
+    var ask by remember { mutableStateOf(false) }
+    Text("Delete temporary share files", color = Color(0xFF1E88E5),
+        modifier = Modifier.clickable { ask = true }.padding(8.dp))
+    if (ask) AlertDialog(
+        onDismissRequest = { ask = false },
+        title = { Text("Delete temporary files?") },
+        text = { Text("Copies prepared for sharing will be removed. Your photos are not affected.") },
+        confirmButton = {
+            TextButton(onClick = {
+                cleanShared(context, 0)
+                ask = false
+                Toast.makeText(context, "Temporary files deleted", Toast.LENGTH_SHORT).show()
+            }) { Text("Delete") }
+        },
+        dismissButton = { TextButton(onClick = { ask = false }) { Text("Cancel") } }
+    )
 }
 
 @Composable
@@ -126,10 +145,14 @@ fun ShareBar(modifier: Modifier) {
     }
 
     BackHandler(picks.isNotEmpty()) { picks.clear() }
-    if (picks.isNotEmpty()) Surface(modifier.fillMaxWidth()) {
-        Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            TextButton(onClick = { picks.clear() }) { Text("Cancel") }
-            Button(onClick = { start() }, enabled = job == null) { Text("Share (${picks.size})") }
+    if (picks.isNotEmpty()) Row(
+        modifier.padding(bottom = 16.dp).clip(RoundedCornerShape(32.dp)).background(Color(0xF2242424))
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        TextButton(onClick = { picks.clear() }) { Text("Cancel", color = Color.White) }
+        Button(onClick = { start() }, enabled = job == null, shape = RoundedCornerShape(24.dp)) {
+            Text("Share (${picks.size})")
         }
     }
     if (job != null) AlertDialog(

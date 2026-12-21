@@ -14,7 +14,10 @@ import android.provider.MediaStore
 import android.provider.Settings
 import android.text.format.DateFormat
 import android.text.format.Formatter
+import android.view.GestureDetector
 import android.view.Gravity
+import android.view.MotionEvent
+import android.view.ScaleGestureDetector
 import android.widget.*
 import com.drdisagree.teledrive.R
 import androidx.core.content.FileProvider
@@ -49,16 +52,60 @@ class ViewerActivity : Activity() {
         if (id == null && local == null) return finish()
         video = (intent.type ?: local?.let(contentResolver::getType)).orEmpty().startsWith("video/")
 
-        stage = FrameLayout(this)
+        val pinch = ScaleGestureDetector(this, object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            override fun onScale(d: ScaleGestureDetector): Boolean {
+                zoomView()?.let { v ->
+                    val next = (v.scaleX * d.scaleFactor).coerceIn(1f, 6f)
+                    v.scaleX = next
+                    v.scaleY = next
+                }
+                return true
+            }
+        })
+        val taps = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onDown(e: MotionEvent) = true
+            override fun onSingleTapConfirmed(e: MotionEvent): Boolean { toggle(); return true }
+            override fun onDoubleTap(e: MotionEvent): Boolean {
+                zoomView()?.let { v ->
+                    val target = if (v.scaleX > 1.05f) 1f else 2.5f
+                    v.animate().scaleX(target).scaleY(target).translationX(0f).translationY(0f).setDuration(220)
+                }
+                return true
+            }
+            override fun onScroll(a: MotionEvent?, b: MotionEvent, dx: Float, dy: Float): Boolean {
+                val v = zoomView() ?: return false
+                if (v.scaleX <= 1.05f) return false
+                val limitX = v.width * (v.scaleX - 1) / 2
+                val limitY = v.height * (v.scaleY - 1) / 2
+                v.translationX = (v.translationX - dx).coerceIn(-limitX, limitX)
+                v.translationY = (v.translationY - dy).coerceIn(-limitY, limitY)
+                return true
+            }
+            override fun onFling(a: MotionEvent?, b: MotionEvent, vx: Float, vy: Float): Boolean {
+                val flat = zoomView()?.scaleX ?: 1f
+                if (flat > 1.05f || Math.abs(vx) < 1200 || Math.abs(vx) < Math.abs(vy)) return false
+                step(if (vx < 0) 1 else -1)
+                return true
+            }
+        })
+        stage = object : FrameLayout(this) {
+            override fun dispatchTouchEvent(e: MotionEvent): Boolean {
+                pinch.onTouchEvent(e)
+                taps.onTouchEvent(e)
+                return super.dispatchTouchEvent(e)
+            }
+        }
         stage.addView(ProgressBar(this), FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
         val bar = LinearLayout(this)
-        fun button(icon: Int, label: String, action: () -> Unit) = bar.addView(icon(icon, label, action),
-            LinearLayout.LayoutParams(0, dp(64), 1f))
+        fun button(icon: Int, label: String, action: () -> Unit) = icon(icon, label, action).also {
+            bar.addView(it, LinearLayout.LayoutParams(0, dp(64), 1f))
+        }
         button(R.drawable.ic_g_share, "Share") { withUri { uri, type -> share(this, uri, type.startsWith("video")) } }
         if (id == null) {
-            button(R.drawable.ic_g_edit, "Edit") { withUri { uri, type -> open(Intent.ACTION_EDIT, uri, type) } }
-            button(R.drawable.ic_g_heart, "Favorite") { favorite() }
-            button(R.drawable.ic_g_trash, "Delete") { trash() }
+            button(R.drawable.ic_g_edit, "Edit") { startActivity(Intent(this, EditActivity::class.java).setData(local)) }
+            heart = button(R.drawable.ic_g_heart, "Favorite") { favorite() }
+            paintHeart()
+            button(R.drawable.ic_g_trash, "Delete") { confirmTrash() }
         } else {
             button(R.drawable.ic_g_download, "Download") {
                 scope.launch { transfers.enqueueDownload(id) }
@@ -145,7 +192,6 @@ class ViewerActivity : Activity() {
             (drawable as? Animatable)?.start()
         } else image.setImageURI(local)
         stage.removeAllViews()
-        image.setOnClickListener { toggle() }
         image.alpha = 0f
         stage.addView(image)
         image.animate().alpha(1f).setDuration(220)
@@ -210,10 +256,7 @@ class ViewerActivity : Activity() {
     private fun favorite() {
         if (Build.VERSION.SDK_INT < 30) return toast("Needs Android 11")
         val uri = local!!
-        val current = contentResolver.query(
-            uri, arrayOf(MediaStore.MediaColumns.IS_FAVORITE), null, null, null
-        )?.use { it.moveToFirst() && it.getInt(0) == 1 } ?: false
-        val request = MediaStore.createFavoriteRequest(contentResolver, listOf(uri), !current)
+        val request = MediaStore.createFavoriteRequest(contentResolver, listOf(uri), !isFavorite)
         startIntentSenderForResult(request.intentSender, 1, null, 0, 0, 0)
     }
 
@@ -227,10 +270,45 @@ class ViewerActivity : Activity() {
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (resultCode != RESULT_OK) return
-        if (requestCode == 2) finish() else toast("Favorite updated")
+        if (requestCode == 2) finish() else { isFavorite = !isFavorite; paintHeart() }
     }
 
     private lateinit var heading: TextView
+    private var heart: ImageButton? = null
+    private var isFavorite = false
+
+    private fun zoomView() = if (video) null else stage.getChildAt(0)
+
+    private fun step(by: Int) {
+        val queue = viewerQueue
+        val here = queue.indexOfFirst { if (cloud != null) it.cloud?.id == cloud!!.id else it.uri == local }
+        val next = queue.getOrNull(here + by)?.takeIf { here >= 0 } ?: return
+        val type = if (next.video) "video/*" else "image/*"
+        startActivity(Intent(this, ViewerActivity::class.java).apply {
+            if (next.cloud != null) putExtra("cloudId", next.cloud.id).setType(type)
+            else setDataAndType(next.uri, type)
+        })
+        @Suppress("DEPRECATION")
+        if (by > 0) overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
+        else overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
+        finish()
+    }
+
+    private fun paintHeart() {
+        if (Build.VERSION.SDK_INT >= 30 && local != null) isFavorite = runCatching {
+            contentResolver.query(local!!, arrayOf(MediaStore.MediaColumns.IS_FAVORITE), null, null, null)
+                ?.use { it.moveToFirst() && it.getInt(0) == 1 } ?: false
+        }.getOrDefault(false)
+        heart?.setColorFilter(if (isFavorite) 0xFFFF3B5C.toInt() else -1)
+        heart?.setImageResource(if (isFavorite) R.drawable.ic_g_heart_fill else R.drawable.ic_g_heart)
+    }
+
+    private fun confirmTrash() {
+        AlertDialog.Builder(this).setTitle("Move to trash?")
+            .setMessage("This item will be moved to the trash and can be restored from there.")
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Move to trash") { _, _ -> trash() }.show()
+    }
     private var toggle: () -> Unit = {}
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()

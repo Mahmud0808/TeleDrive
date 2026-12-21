@@ -115,6 +115,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".presentation.EditActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+
         <activity-alias
             android:name=".presentation.LauncherIconClassic"
             android:enabled="true"

@@ -72,7 +72,8 @@ import kotlinx.coroutines.withContext
 
 private data class Media(
     val uri: Uri, val video: Boolean, val time: Long, val duration: Long, val album: String,
-    val name: String = "", val size: Long = 0, val cloud: DriveFile? = null, val backedUp: Boolean = false
+    val name: String = "", val size: Long = 0, val cloud: DriveFile? = null, val backedUp: Boolean = false,
+    val w: Int = 0, val h: Int = 0, val path: String = ""
 )
 
 private var appTheme by mutableStateOf("Dark")
@@ -106,7 +107,7 @@ class GalleryActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        appTheme = getPreferences(MODE_PRIVATE).getString("appTheme", "Dark")!!.let { if (it == "Glass") it else "Dark" }
+        appTheme = getPreferences(MODE_PRIVATE).getString("appTheme", "Dark")!!.let { if (it == "Light") it else "Dark" }
         enableEdgeToEdge()
         columns = getPreferences(MODE_PRIVATE).getInt("columns", 5)
         val firstOpen = savedInstanceState == null
@@ -190,7 +191,7 @@ private val thumbs = object : LruCache<Uri, ImageBitmap>((Runtime.getRuntime().m
 private fun load(context: Context): List<Media> {
     val files = MediaStore.Files.getContentUri("external")
     val columns = arrayOf(
-        "_id", "media_type", "date_modified", "duration", "bucket_display_name", "_display_name", "_size"
+        "_id", "media_type", "date_modified", "duration", "bucket_display_name", "_display_name", "_size", "width", "height", "_data"
     )
     val list = mutableListOf<Media>()
     // duration and bucket_display_name exist on every file row from Android 10
@@ -204,7 +205,8 @@ private fun load(context: Context): List<Media> {
             list += Media(
                 ContentUris.withAppendedId(base, c.getLong(0)), video,
                 c.getLong(2) * 1000, c.getLong(3), c.getString(4) ?: "Other",
-                c.getString(5).orEmpty(), c.getLong(6)
+                c.getString(5).orEmpty(), c.getLong(6),
+                w = c.getInt(7), h = c.getInt(8), path = c.getString(9).orEmpty()
             )
         }
     }
@@ -219,18 +221,20 @@ private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
         value = withContext(Dispatchers.Default) {
         // Same byte size means the same photo or video, even if it was renamed on upload
         val stored = cloud.filter { it.messageId != null && !it.isHidden && it.trashedAt == null }
-        // Names are only trusted when they carry a long timestamp, so "image.jpg" never matches
-        val stamped = Regex("\\d{8}")
-        fun key(name: String) = name.lowercase().takeIf { stamped.containsMatchIn(it) }
+        val localSizes = local.map { it.size }.toHashSet()
+        val localPaths = local.map { it.path }.filter { it.isNotEmpty() }.toHashSet()
+        val localShapes = local.filter { it.w > 0 }.groupBy({ it.w to it.h }, { it.time })
         val cloudSizes = stored.map { it.sizeBytes }.toHashSet()
-        val cloudNames = stored.mapNotNull { key(it.name) }.toHashSet()
-        val phoneSizes = local.map { it.size }.toHashSet()
-        val phoneNames = local.mapNotNull { key(it.name) }.toHashSet()
-        val phone = local.map {
-            it.copy(backedUp = it.size in cloudSizes || key(it.name) in cloudNames)
-        }
+        val cloudPaths = stored.mapNotNull { it.localPath }.toHashSet()
+        val cloudShapes = stored.filter { (it.width ?: 0) > 0 }
+            .groupBy({ it.width!! to it.height!! }, { it.modifiedAt })
+        fun onPhone(c: DriveFile) = c.sizeBytes in localSizes || c.localPath in localPaths ||
+            localShapes[(c.width ?: 0) to (c.height ?: 0)]?.any { kotlin.math.abs(it - c.modifiedAt) < 3000 } == true
+        fun backedUp(m: Media) = m.size in cloudSizes || m.path in cloudPaths ||
+            cloudShapes[m.w to m.h]?.any { kotlin.math.abs(it - m.time) < 3000 } == true
+        val phone = local.map { it.copy(backedUp = backedUp(it)) }
         (phone + stored.filter {
-            it.sizeBytes !in phoneSizes && key(it.name).let { n -> n == null || n !in phoneNames }
+            !onPhone(it)
         }.distinctBy { it.sizeBytes }.map {
             Media(
                 Uri.parse("cloud:${it.id}"), it.category == FileCategory.VIDEO, it.modifiedAt,
@@ -282,7 +286,7 @@ private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
                     name,
                     color = if (albumsTab == tab) fg else Color.Gray,
                     fontSize = 16.sp,
-                    modifier = Modifier.clickable { albumsTab = tab }
+                    modifier = Modifier.clip(RoundedCornerShape(32.dp)).clickable { albumsTab = tab }
                         .padding(horizontal = 32.dp, vertical = 18.dp)
                 )
             }
@@ -293,6 +297,7 @@ private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
 
 @Composable
 private fun Photos(media: List<Media>, title: String?) {
+    SideEffect { viewerQueue = media.map { Pick(it.uri, it.video, it.cloud) } }
     val context = LocalContext.current
     val days by produceState(emptyMap<String, List<Media>>(), media) {
         value = withContext(Dispatchers.Default) { media.groupBy {
@@ -321,8 +326,8 @@ private fun Photos(media: List<Media>, title: String?) {
                         if (!signedIn) Text("Sign in to cloud ›", color = Color(0xFF1E88E5), modifier = Modifier
                             .clickable { context.startActivity(Intent(context, MainActivity::class.java)) }
                             .padding(8.dp))
-                        Text(if (appTheme == "Glass") "Theme: Dark Glass" else "Theme: Dark", color = fg, modifier = Modifier.clickable {
-                            appTheme = when (appTheme) { "Dark" -> "Glass"; else -> "Dark" }
+                        Text("Theme: $appTheme", color = fg, modifier = Modifier.clickable {
+                            appTheme = when (appTheme) { "Dark" -> "Light"; else -> "Dark" }
                         }.padding(8.dp))
                     }
                     CleanButton()
@@ -354,7 +359,7 @@ private fun Tile(item: Media, modifier: Modifier = Modifier, clickable: Boolean 
             }.getOrNull()?.also { thumbs.put(item.uri, it) }
         } }
     }
-    Box(modifier.aspectRatio(1f).background(Card).combinedClickable(enabled = clickable, onLongClick = { togglePick(Pick(item.uri, item.video, item.cloud)) }) {
+    Box(modifier.aspectRatio(1f).background(Card).then(if (!clickable) Modifier else Modifier.combinedClickable(onLongClick = { togglePick(Pick(item.uri, item.video, item.cloud)) }) {
         if (picks.isNotEmpty()) togglePick(Pick(item.uri, item.video, item.cloud))
         else if (item.cloud != null) context.startActivity(
             Intent(context, ViewerActivity::class.java)
@@ -364,7 +369,7 @@ private fun Tile(item: Media, modifier: Modifier = Modifier, clickable: Boolean 
             Intent(context, ViewerActivity::class.java)
                 .setDataAndType(item.uri, if (item.video) "video/*" else "image/*")
         )
-    }) {
+    })) {
         bitmap?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
         if (clickable && item.uri in picks) Box(
             Modifier.fillMaxSize().background(Color(0x801E88E5)), contentAlignment = Alignment.Center
