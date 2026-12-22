@@ -8,7 +8,6 @@ import com.drdisagree.teledrive.presentation.platform.PlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.PowerSaveMonitor
 import com.drdisagree.teledrive.presentation.platform.StandardFolderPaths
 import org.koin.core.module.dsl.singleOf
-import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
 

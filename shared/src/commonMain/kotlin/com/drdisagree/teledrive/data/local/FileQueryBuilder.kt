@@ -1,7 +1,6 @@
 package com.drdisagree.teledrive.data.local
 
 import androidx.room.RoomRawQuery
-import com.drdisagree.teledrive.data.local.FileQueryBuilder.build
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField

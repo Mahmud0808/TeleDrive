@@ -114,5 +114,4 @@ class FileManifestPublisher(
         const val BAD_REQUEST = 400
         const val MESSAGE_ID_INVALID = "MESSAGE_ID_INVALID"
     }
-
 }

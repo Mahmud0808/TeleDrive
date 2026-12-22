@@ -34,6 +34,7 @@ kitepdf = "0.15.0"
 koinBom = "4.2.2"
 kotlin = "2.5.0"
 ksp = "2.3.16"
+ktlint = "1.8.0"
 lifecycle = "2.11.1"
 markdownRenderer = "0.46.0"
 #noinspection GradleDependency
@@ -45,6 +46,7 @@ paging = "3.5.3"
 pdfbox = "3.0.8"
 room = "2.8.5"
 serializationJson = "1.13.0"
+spotless = "8.9.0"
 sqlite = "2.7.1"
 tdlib = "1.8.56"
 tdlight = "3.5.5+td.1.8.66"
@@ -156,3 +158,4 @@ kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref 
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 room = { id = "androidx.room", version.ref = "room" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
