@@ -116,13 +116,18 @@ class HomeViewModel(
             .debounce(COUNTS_DEBOUNCE_MS.milliseconds)
             .distinctUntilChanged()
             .map { aggregates ->
+                val unavailable = if (aggregates.localOnly > 0) {
+                    transferRepository.unavailablePendingCount(chatId)
+                } else {
+                    0
+                }
                 HomeCounts(
                     total = aggregates.total,
                     remoteBytes = aggregates.remoteBytes,
                     backedUp = aggregates.backedUp,
                     pending = aggregates.queued,
                     failed = aggregates.failed,
-                    localOnly = aggregates.localOnly,
+                    localOnly = (aggregates.localOnly - unavailable).coerceAtLeast(0),
                     offlineBytes = aggregates.offlineBytes
                 )
             }

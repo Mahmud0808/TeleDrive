@@ -30,6 +30,8 @@ interface TransferRepository {
 
     suspend fun enqueuePendingUploads(): AppResult<PendingUploads>
 
+    suspend fun unavailablePendingCount(chatId: Long?): Int
+
     /**
      * Checks are answered once per run and rows written in batches, so a large scan avoids a round
      * trip per file.

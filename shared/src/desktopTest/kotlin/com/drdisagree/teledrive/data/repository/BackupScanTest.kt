@@ -188,6 +188,11 @@ class BackupScanTest {
 
         assertEquals(PendingUploads(queued = 0, unavailable = 1), result)
         assertNotNull(database.fileDao().byId(fileId))
+        assertEquals(1, transfers().unavailablePendingCount(TEST_CHAT))
+
+        drive.mkdirs()
+        photo.writeText("p")
+        assertEquals(0, transfers().unavailablePendingCount(TEST_CHAT))
     }
 
     @Test

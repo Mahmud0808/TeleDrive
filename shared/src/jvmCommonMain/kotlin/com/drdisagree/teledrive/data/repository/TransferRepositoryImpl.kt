@@ -26,12 +26,14 @@ import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.usecase.ValidateUploadUseCase
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.UUID
 
@@ -150,6 +152,14 @@ class TransferRepositoryImpl(
             if (rejection == null) rejection = it
         }
         return AppResult.Success(PendingUploads(queued, removed, unavailable, rejection))
+    }
+
+    override suspend fun unavailablePendingCount(chatId: Long?): Int = withContext(Dispatchers.IO) {
+        fileDao.localOnlyFileIds(chatId).chunked(SQL_BATCH).sumOf { chunk ->
+            fileDao.byIds(chunk).count { entity ->
+                entity.remoteFileId == null && entity.localPath?.let { File(it).isFile } == false
+            }
+        }
     }
 
     override suspend fun enqueueDownload(fileId: String, priority: Int): AppResult<String> {
