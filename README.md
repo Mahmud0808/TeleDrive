@@ -1,10 +1,33 @@
+<div align="center">
+
 ## Contributors & Credits
 
-| Contributor | Role |
-| :---: | :--- |
-| <img src="https://github.com/azmarefanda.png" width="32" /> **azmarefanda** | Gallery modification, UI & workflow adjustments |
-| <img src="https://github.com/Mahmud0808.png" width="32" /> **Mahmud0808** | Original TeleDrive repository (Apache 2.0) |
+<table width="100%">
+  <thead>
+    <tr>
+      <th align="center">Contributor</th>
+      <th align="left">Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center" width="35%">
+        <img src="https://github.com/azmarefanda.png" width="48" alt="azmarefanda" /><br />
+        <strong>azmarefanda</strong>
+      </td>
+      <td align="left">Gallery modification, UI &amp; workflow adjustments</td>
+    </tr>
+    <tr>
+      <td align="center" width="35%">
+        <img src="https://github.com/Mahmud0808.png" width="48" alt="Mahmud0808" /><br />
+        <strong>Mahmud0808</strong>
+      </td>
+      <td align="left">Original TeleDrive repository (Apache 2.0)</td>
+    </tr>
+  </tbody>
+</table>
 
+</div>
 
 <p align="center">
   <img src="assets/readme/banner.png" alt="Gallery by Azma Refanda" width="100%">
