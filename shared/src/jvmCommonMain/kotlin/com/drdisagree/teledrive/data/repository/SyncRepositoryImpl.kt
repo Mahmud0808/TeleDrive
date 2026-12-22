@@ -94,7 +94,10 @@ class SyncRepositoryImpl(
 
     override suspend fun syncOnStart(): AppResult<SyncStats> {
         fileDao.repairBackedUpStates()
-        return runSync(incremental = fileDao.fileCount(activeChannel.id()) > 0)
+        // A local index can be only partially populated (for example after a failed setup or
+        // interrupted migration). An incremental scan stops at the first known message and would
+        // leave older cloud media missing. Rebuild the remote index on startup instead.
+        return runSync(incremental = false)
     }
 
     override suspend fun catchUpWithRemote(): AppResult<SyncStats>? {
