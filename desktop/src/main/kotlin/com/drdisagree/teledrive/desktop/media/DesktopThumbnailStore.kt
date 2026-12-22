@@ -10,8 +10,8 @@ import com.drdisagree.teledrive.core.files.Urls
 import com.drdisagree.teledrive.core.media.MediaPart
 import com.drdisagree.teledrive.core.media.StreamedFrameSource
 import com.drdisagree.teledrive.core.media.ThumbnailStore
+import com.drdisagree.teledrive.core.media.downloadIcon
 import com.drdisagree.teledrive.core.telegram.TelegramClient
-import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.ThumbnailDao
 import com.drdisagree.teledrive.data.local.entity.FileEntity
@@ -301,16 +301,7 @@ class DesktopThumbnailStore(
     }
 
     private suspend fun fetchIconBytes(entity: FileEntity, iconFileId: String): ByteArray? {
-        var readyPath: String? = null
-        val rawRemoteFileId = iconFileId.substringBefore(":")
-        runCatching {
-            telegramClient.downloadDocument(rawRemoteFileId).collect { event ->
-                if (event is TelegramDownloadEvent.Completed) {
-                    readyPath = event.localPath
-                }
-            }
-        }
-        val path = readyPath ?: return null
+        val path = telegramClient.downloadIcon(entity.chatId, iconFileId) ?: return null
         val rawBytes = runCatching { File(path).readBytes() }.getOrNull() ?: return null
         return if (entity.isEncrypted) {
             val key = driveKeys.get(entity.chatId) ?: return null
