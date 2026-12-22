@@ -43,16 +43,8 @@ class PartedMediaByteSource(
 
     override suspend fun size(): Long = totalSize
 
-    override suspend fun read(position: Long, count: Int): ByteArray {
-        if (!bounded) return readRange(position, count)
-        return try {
-            readRange(position, count)
-        } catch (e: IOException) {
-            ByteArray(0)
-        } catch (e: TimeoutCancellationException) {
-            ByteArray(0)
-        }
-    }
+    override suspend fun read(position: Long, count: Int): ByteArray =
+        readRange(position, count)
 
     private suspend fun readRange(position: Long, count: Int): ByteArray {
         val part = parts.firstOrNull {

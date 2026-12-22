@@ -3,6 +3,7 @@ package com.drdisagree.teledrive.core.media
 import com.drdisagree.teledrive.core.common.SafeLog
 import java.io.BufferedInputStream
 import java.io.BufferedOutputStream
+import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.net.InetAddress
@@ -114,10 +115,23 @@ class LocalStreamServer {
         if (request.method == "HEAD") return
 
         var position = start
+        var emptyReads = 0
         while (position <= end && !stream.closed) {
             val count = minOf(CHUNK.toLong(), end - position + 1).toInt()
             val data = stream.locked { read(position, count) }
-            if (data.isEmpty()) break
+            if (data.isEmpty()) {
+                if (stream.closed) break
+                if (emptyReads >= MAX_EMPTY_READ_RETRIES) {
+                    throw IOException("Media source ended before byte $end (stopped at $position)")
+                }
+                emptyReads++
+                Thread.sleep(EMPTY_READ_RETRY_DELAY_MS)
+                continue
+            }
+            if (data.size > count) {
+                throw IOException("Media source returned ${data.size} bytes for a $count-byte read")
+            }
+            emptyReads = 0
             output.write(data)
             position += data.size
             lastActivityAt = System.currentTimeMillis()
@@ -191,6 +205,8 @@ class LocalStreamServer {
         const val MAX_STREAMS = 3
         const val MAX_LINE = 8 * 1024
         const val READ_TIMEOUT_MS = 60_000
+        const val MAX_EMPTY_READ_RETRIES = 3
+        const val EMPTY_READ_RETRY_DELAY_MS = 150L
         const val RANGE_PREFIX = "bytes="
         const val FALLBACK_MIME = "application/octet-stream"
         const val TAG = "LocalStreamServer"
