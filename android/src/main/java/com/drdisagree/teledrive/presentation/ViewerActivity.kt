@@ -14,7 +14,11 @@ import android.provider.MediaStore
 import android.provider.Settings
 import android.text.format.DateFormat
 import android.text.format.Formatter
+import android.content.res.ColorStateList
+import android.media.MediaPlayer
+import android.text.format.DateUtils
 import android.view.GestureDetector
+import android.view.View
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
@@ -125,19 +129,38 @@ class ViewerActivity : Activity() {
         top.addView(heading, LinearLayout.LayoutParams(0, -2, 1f))
         top.addView(icon(R.drawable.ic_g_rotate, "Rotate") { rotate() }, LinearLayout.LayoutParams(dp(56), dp(64)))
 
+        controls = LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12), 0, dp(12), dp(4))
+            visibility = View.GONE
+        }
+        playBtn = icon(R.drawable.ic_g_play, "Play") {}
+        muteBtn = icon(R.drawable.ic_g_volume, "Mute") {}
+        seek = SeekBar(this).apply {
+            progressTintList = ColorStateList.valueOf(-1)
+            thumbTintList = ColorStateList.valueOf(-1)
+            progressBackgroundTintList = ColorStateList.valueOf(0x55FFFFFF)
+        }
+        clock = TextView(this).apply { setTextColor(-1); textSize = 12f; setPadding(dp(4), 0, dp(4), 0) }
+        controls.addView(playBtn, LinearLayout.LayoutParams(dp(44), dp(44)))
+        controls.addView(seek, LinearLayout.LayoutParams(0, -2, 1f))
+        controls.addView(clock)
+        controls.addView(muteBtn, LinearLayout.LayoutParams(dp(44), dp(44)))
+
         val root = FrameLayout(this)
         root.setBackgroundColor(-16777216)
         root.fitsSystemWindows = true
         root.addView(stage, FrameLayout.LayoutParams(-1, -1))
         root.addView(top, FrameLayout.LayoutParams(-1, -2, Gravity.TOP))
         root.addView(bar, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
+        root.addView(controls, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM).apply { bottomMargin = dp(64) })
         setContentView(root)
         @Suppress("DEPRECATION")
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
         var shown = true
         toggle = {
             shown = !shown
-            listOf(top, bar).forEach { view ->
+            listOfNotNull(top, bar, if (video) controls else null).forEach { view ->
                 if (shown) view.visibility = android.view.View.VISIBLE
                 view.animate().alpha(if (shown) 1f else 0f).setDuration(200)
                     .withEndAction { if (!shown) view.visibility = android.view.View.INVISIBLE }
@@ -149,13 +172,17 @@ class ViewerActivity : Activity() {
                 val file = id?.let { files.getFiles(listOf(it)).first() }
                 cloud = file
                 val url = file?.let {
-                    server.serve(it.name, it.mimeType, checkNotNull(sources.sourceFor(it)))
+                    server.serve(
+                        it.name, it.mimeType,
+                        sources.sourceFor(it) ?: error("not fully synced yet, open TeleDrive once")
+                    )
                 }
                 heading.text = info().let { (_, _, time) -> if (time > 0) DateFormat.format("MMMM d, yyyy\nHH:mm", time) else "" }
                 if (video) showVideo(url?.let(Uri::parse) ?: local!!) else showImage(url)
             }.onFailure {
                 if (it is CancellationException) throw it
-                toast("Couldn't open this file")
+                Toast.makeText(this@ViewerActivity,
+                    "Couldn't open this file: ${it.message ?: it::class.simpleName}", Toast.LENGTH_LONG).show()
                 finish()
             }
         }
@@ -168,13 +195,64 @@ class ViewerActivity : Activity() {
 
     private fun toast(text: String) = Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
 
+    private lateinit var controls: LinearLayout
+    private lateinit var playBtn: ImageButton
+    private lateinit var muteBtn: ImageButton
+    private lateinit var seek: SeekBar
+    private lateinit var clock: TextView
+
+    /** Minimal player: play button and thin progress bar above the action bar. */
     private fun showVideo(uri: Uri) {
         val view = VideoView(this)
-        view.setMediaController(MediaController(this).also { it.setAnchorView(view) })
-        view.setVideoURI(uri)
         stage.removeAllViews()
-        stage.addView(view, FrameLayout.LayoutParams(-1, -2, Gravity.CENTER))
-        view.start()
+        stage.addView(view, FrameLayout.LayoutParams(-1, -1, Gravity.CENTER))
+        controls.visibility = View.VISIBLE
+        var player: MediaPlayer? = null
+        var muted = false
+        var dragging = false
+        fun time(ms: Int) = DateUtils.formatElapsedTime(ms / 1000L)
+        view.setOnPreparedListener { mp ->
+            player = mp
+            seek.max = view.duration
+            view.start()
+            playBtn.setImageResource(R.drawable.ic_g_pause)
+        }
+        view.setOnCompletionListener { playBtn.setImageResource(R.drawable.ic_g_play) }
+        view.setOnErrorListener { _, what, extra ->
+            toast("This video can't be played here ($what/$extra)")
+            true
+        }
+        playBtn.setOnClickListener {
+            if (view.isPlaying) {
+                view.pause()
+                playBtn.setImageResource(R.drawable.ic_g_play)
+            } else {
+                view.start()
+                playBtn.setImageResource(R.drawable.ic_g_pause)
+            }
+        }
+        muteBtn.setOnClickListener {
+            muted = !muted
+            player?.setVolume(if (muted) 0f else 1f, if (muted) 0f else 1f)
+            muteBtn.setImageResource(if (muted) R.drawable.ic_g_mute else R.drawable.ic_g_volume)
+        }
+        seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(bar: SeekBar, value: Int, user: Boolean) {
+                if (user) view.seekTo(value)
+            }
+            override fun onStartTrackingTouch(bar: SeekBar) { dragging = true }
+            override fun onStopTrackingTouch(bar: SeekBar) { dragging = false }
+        })
+        view.setVideoURI(uri)
+        scope.launch {
+            while (isActive) {
+                if (view.duration > 0) {
+                    if (!dragging) seek.progress = view.currentPosition
+                    clock.text = "${time(view.currentPosition)} / ${time(view.duration)}"
+                }
+                delay(250)
+            }
+        }
     }
 
     private suspend fun showImage(url: String?) {
