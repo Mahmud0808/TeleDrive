@@ -56,7 +56,6 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.compose.animatedimage)
     implementation(libs.telephoto.zoomable)
-    implementation(libs.telephoto.zoomable)
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.core)
     implementation(libs.koin.compose)
