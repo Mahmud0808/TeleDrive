@@ -95,6 +95,17 @@
         </activity>
 
         <provider
+            android:name=".presentation.CloudMediaProviderImpl"
+            android:authorities="${applicationId}.cloudmedia"
+            android:enabled="@bool/cloud_media_supported"
+            android:exported="true"
+            android:permission="com.android.providers.media.permission.MANAGE_CLOUD_MEDIA_PROVIDERS">
+            <intent-filter>
+                <action android:name="android.content.action.CLOUD_MEDIA_PROVIDER" />
+            </intent-filter>
+        </provider>
+
+        <provider
             android:name=".presentation.CloudDocumentsProvider"
             android:authorities="${applicationId}.cloudocs"
             android:exported="true"

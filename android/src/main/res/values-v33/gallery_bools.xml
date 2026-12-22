@@ -1,0 +1,3 @@
+<resources>
+    <bool name="cloud_media_supported">true</bool>
+</resources>

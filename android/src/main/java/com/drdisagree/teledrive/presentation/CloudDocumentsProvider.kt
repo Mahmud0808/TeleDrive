@@ -20,6 +20,9 @@ import com.drdisagree.teledrive.domain.repository.FileRepository
 import java.io.File
 import java.io.FileNotFoundException
 import java.net.URL
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -46,6 +49,11 @@ class CloudDocumentsProvider : DocumentsProvider() {
     )
 
     override fun onCreate() = true
+
+    private fun month(ms: Long): String = SimpleDateFormat("yyyy-MM", Locale.US).format(Date(ms))
+    private fun monthName(m: String): String = runCatching {
+        SimpleDateFormat("MMMM yyyy", Locale.getDefault()).format(SimpleDateFormat("yyyy-MM", Locale.US).parse(m)!!)
+    }.getOrDefault(m)
 
     private fun cloud(category: FileCategory? = null): List<DriveFile> = runBlocking {
         files.observeFiles(FileQuerySpec(categories = listOfNotNull(
@@ -90,7 +98,9 @@ class CloudDocumentsProvider : DocumentsProvider() {
                 "root" -> folder("root", "Gallery")
                 "photos" -> folder("photos", "Photos")
                 "videos" -> folder("videos", "Videos")
-                else -> file(find(documentId) ?: throw FileNotFoundException(documentId))
+                else -> if (documentId.startsWith("photos/") || documentId.startsWith("videos/"))
+                    folder(documentId, monthName(documentId.substringAfter('/')))
+                else file(find(documentId) ?: throw FileNotFoundException(documentId))
             }
         }
 
@@ -99,8 +109,17 @@ class CloudDocumentsProvider : DocumentsProvider() {
     ): Cursor = MatrixCursor(projection ?: docColumns).apply {
         when (parentDocumentId) {
             "root" -> { folder("photos", "Photos"); folder("videos", "Videos") }
-            "photos" -> cloud(FileCategory.IMAGE).forEach { file(it) }
-            "videos" -> cloud(FileCategory.VIDEO).forEach { file(it) }
+            "photos", "videos" -> {
+                val category = if (parentDocumentId == "photos") FileCategory.IMAGE else FileCategory.VIDEO
+                cloud(category).groupBy { month(it.modifiedAt) }.forEach { (m, list) ->
+                    folder("$parentDocumentId/$m", "${monthName(m)} (${list.size})")
+                }
+            }
+            else -> {
+                val category = if (parentDocumentId.startsWith("photos/")) FileCategory.IMAGE else FileCategory.VIDEO
+                val m = parentDocumentId.substringAfter('/')
+                cloud(category).filter { month(it.modifiedAt) == m }.forEach { file(it) }
+            }
         }
     }
 
