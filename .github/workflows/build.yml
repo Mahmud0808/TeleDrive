@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: build-${{ github.ref }}
+  group: build-${{ github.ref }}-${{ github.event.action == 'labeled' && github.event.label.name != 'build' && github.run_id || 'main' }}
   cancel-in-progress: true
 
 jobs:
