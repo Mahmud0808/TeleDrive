@@ -43,6 +43,12 @@ android {
 
     val ciKeystore = System.getenv("KEYSTORE_FILE")?.takeIf { it.isNotBlank() }
     signingConfigs {
+        create("azma") {
+            storeFile = file("azma-debug.keystore")
+            storePassword = "android"
+            keyAlias = "azma"
+            keyPassword = "android"
+        }
         create("release") {
             if (ciKeystore != null) {
                 storeFile = file(ciKeystore)
@@ -56,9 +62,8 @@ android {
         debug {
             applicationIdSuffix = ".azma"
             isDebuggable = false
-            if (ciKeystore != null) {
-                signingConfig = signingConfigs.getByName("release")
-            }
+            // Same key on every build, so new versions install over the old one
+            signingConfig = signingConfigs.getByName(if (ciKeystore != null) "release" else "azma")
         }
         release {
             isMinifyEnabled = true

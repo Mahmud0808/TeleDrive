@@ -120,7 +120,8 @@ class GalleryActivity : ComponentActivity() {
                 telegram.authState.collectLatest { state ->
                     signedIn = state == TelegramAuthState.Ready
                     if (signedIn) {
-                        sync.syncOnStart()
+                        onResync = { lifecycleScope.launch { runSync() } }
+                        runSync()
                         sync.followRemoteChanges()
                     }
                 }
@@ -151,6 +152,12 @@ class GalleryActivity : ComponentActivity() {
             }
         }
     }
+    private suspend fun runSync() {
+        cloudStatus = "syncing…"
+        cloudStatus = runCatching { sync.syncOnStart() }
+            .fold({ "" }, { "sync error: ${it.message ?: it::class.simpleName}" })
+    }
+
     private fun openCloud(file: DriveFile, send: Boolean) {
         lifecycleScope.launch {
             Toast.makeText(this@GalleryActivity, "Downloading…", Toast.LENGTH_SHORT).show()
@@ -185,6 +192,9 @@ class GalleryActivity : ComponentActivity() {
 private val LocalCloudThumb = staticCompositionLocalOf<suspend (DriveFile) -> ByteArray?> { { null } }
 private val LocalCloudOpen = staticCompositionLocalOf<(DriveFile, Boolean) -> Unit> { { _, _ -> } }
 private var columns by mutableIntStateOf(5)
+private var cloudStatus by mutableStateOf("")
+private var cloudCount by mutableIntStateOf(0)
+private var onResync: () -> Unit = {}
 private var signedIn by mutableStateOf(false)
 private val decoding = Semaphore(4)
 private val thumbs = object : LruCache<Uri, ImageBitmap>((Runtime.getRuntime().maxMemory() / 8).toInt()) {
@@ -221,6 +231,7 @@ private fun load(context: Context): List<Media> {
 private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
     val context = LocalContext.current
     var local by remember { mutableStateOf(emptyList<Media>()) }
+    SideEffect { cloudCount = cloud.size }
     val media by produceState(emptyList<Media>(), local, cloud) {
         value = withContext(Dispatchers.Default) {
         // Same byte size means the same photo or video, even if it was renamed on upload
@@ -342,6 +353,11 @@ private fun Photos(media: List<Media>, title: String?) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                     val videos = media.count { it.video }
                     Text("${media.size - videos} photos and $videos videos", color = fg)
+                    if (signedIn) Text(
+                        "Cloud: $cloudCount files" + if (cloudStatus.isNotEmpty()) " · $cloudStatus" else " · tap to sync",
+                        color = fg.copy(alpha = 0.6f), fontSize = 13.sp,
+                        modifier = Modifier.clickable { onResync() }.padding(8.dp)
+                    )
                     Row {
                         if (!signedIn) Text("Sign in to cloud ›", color = Color(0xFF1E88E5), modifier = Modifier
                             .clickable { context.startActivity(Intent(context, MainActivity::class.java)) }
