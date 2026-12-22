@@ -36,6 +36,11 @@ data class Pick(val uri: Uri, val video: Boolean, val cloud: DriveFile?, val bac
 
 val picks = mutableStateMapOf<Uri, Pick>()
 
+/** Set when another app opened Gallery to choose a photo or video. */
+var pickerMode = false
+var pickerMultiple = false
+var onPick: (List<Pick>) -> Unit = {}
+
 /** Items of the screen being browsed, so the viewer can swipe between them. */
 var viewerQueue: List<Pick> = emptyList()
 
@@ -151,8 +156,11 @@ fun ShareBar(modifier: Modifier) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         TextButton(onClick = { picks.clear() }) { Text("Cancel", color = Color.White) }
-        Button(onClick = { start() }, enabled = job == null, shape = RoundedCornerShape(24.dp)) {
-            Text("Share (${picks.size})")
+        Button(
+            onClick = { if (pickerMode) onPick(picks.values.toList()) else start() },
+            enabled = job == null, shape = RoundedCornerShape(24.dp)
+        ) {
+            Text((if (pickerMode) "Select (" else "Share (") + "${picks.size})")
         }
     }
     if (job != null) AlertDialog(

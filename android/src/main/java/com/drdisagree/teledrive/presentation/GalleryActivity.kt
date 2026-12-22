@@ -1,6 +1,8 @@
 package com.drdisagree.teledrive.presentation
 
 import android.Manifest
+import android.content.ClipData
+import android.provider.DocumentsContract
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -115,6 +117,10 @@ class GalleryActivity : ComponentActivity() {
         columns = getPreferences(MODE_PRIVATE).getInt("columns", 5)
         val firstOpen = savedInstanceState == null
         cleanShared(this)
+        pickerMode = intent.action == Intent.ACTION_GET_CONTENT || intent.action == Intent.ACTION_PICK
+        pickerMultiple = pickerMode && intent.getBooleanExtra(Intent.EXTRA_ALLOW_MULTIPLE, false)
+        picks.clear()
+        onPick = { chosen -> deliver(chosen) }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 telegram.authState.collectLatest { state ->
@@ -145,13 +151,29 @@ class GalleryActivity : ComponentActivity() {
                 LocalCloudOpen provides { f, send -> openCloud(f, send) }
             ) {
                 Gallery(refresh, cloud) { refresh++ }
-                if (firstOpen) Welcome()
+                if (firstOpen && !pickerMode) Welcome()
             }
             LaunchedEffect(columns) {
                 getPreferences(MODE_PRIVATE).edit().putInt("columns", columns).apply()
             }
         }
     }
+    /** Hands the chosen items back to the app that asked for them. */
+    private fun deliver(chosen: List<Pick>) {
+        val uris = chosen.map { pick ->
+            pick.cloud?.let { DocumentsContract.buildDocumentUri("$packageName.cloudocs", "f:${it.id}") } ?: pick.uri
+        }
+        if (uris.isEmpty()) return
+        val result = Intent().addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        result.data = uris[0]
+        result.clipData = ClipData.newRawUri("Gallery", uris[0]).apply {
+            uris.drop(1).forEach { addItem(ClipData.Item(it)) }
+        }
+        setResult(RESULT_OK, result)
+        picks.clear()
+        finish()
+    }
+
     private suspend fun runSync() {
         cloudStatus = "syncing…"
         cloudStatus = runCatching { sync.syncOnStart() }
@@ -396,7 +418,8 @@ private fun Tile(item: Media, modifier: Modifier = Modifier, clickable: Boolean 
         } }
     }
     Box(modifier.aspectRatio(1f).background(Card).then(if (!clickable) Modifier else Modifier.combinedClickable(onLongClick = { togglePick(Pick(item.uri, item.video, item.cloud)) }) {
-        if (picks.isNotEmpty()) togglePick(Pick(item.uri, item.video, item.cloud))
+        if (pickerMode && !pickerMultiple && picks.isEmpty()) onPick(listOf(Pick(item.uri, item.video, item.cloud)))
+        else if (pickerMode || picks.isNotEmpty()) togglePick(Pick(item.uri, item.video, item.cloud))
         else if (item.cloud != null) context.startActivity(
             Intent(context, ViewerActivity::class.java)
                 .putExtra("cloudId", item.cloud.id)
