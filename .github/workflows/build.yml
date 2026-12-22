@@ -36,7 +36,7 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Run tests
         run: ./gradlew :shared:desktopTest :ui:desktopTest :desktop:test testDebugUnitTest
@@ -60,7 +60,7 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Build FFmpeg audio decoder
         uses: ./.github/actions/build-ffmpeg-decoder
@@ -96,7 +96,7 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Desktop tests
         run: ./gradlew :desktop:test
@@ -135,7 +135,7 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Desktop tests
         run: ./gradlew :desktop:test
@@ -183,7 +183,7 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Install packaging tools and libVLC
         run: |
@@ -233,7 +233,7 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: gradle/actions/setup-gradle@v5
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Desktop tests
         run: ./gradlew :desktop:test
