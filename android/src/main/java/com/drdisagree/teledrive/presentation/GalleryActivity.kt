@@ -199,7 +199,8 @@ private fun load(context: Context): List<Media> {
     val list = mutableListOf<Media>()
     // duration and bucket_display_name exist on every file row from Android 10
     context.contentResolver.query(
-        files, columns, "media_type IN (1,3)", null, "date_modified DESC"
+        files, columns, "media_type IN (1,3) AND _data NOT LIKE '%/.%'" +
+            if (Build.VERSION.SDK_INT >= 30) " AND is_trashed = 0 AND is_pending = 0" else "", null, "date_modified DESC"
     )?.use { c ->
         while (c.moveToNext()) {
             val video = c.getInt(1) == 3
@@ -316,7 +317,7 @@ private fun Gallery(refresh: Int, cloud: List<DriveFile>, reload: () -> Unit) {
 
 @Composable
 private fun Photos(media: List<Media>, title: String?) {
-    SideEffect { viewerQueue = media.map { Pick(it.uri, it.video, it.cloud) } }
+    SideEffect { viewerQueue = media.map { Pick(it.uri, it.video, it.cloud, it.backedUp) } }
     val context = LocalContext.current
     val days by produceState(emptyMap<String, List<Media>>(), media) {
         value = withContext(Dispatchers.Default) { media.groupBy {

@@ -32,7 +32,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 
-data class Pick(val uri: Uri, val video: Boolean, val cloud: DriveFile?)
+data class Pick(val uri: Uri, val video: Boolean, val cloud: DriveFile?, val backedUp: Boolean = false)
 
 val picks = mutableStateMapOf<Uri, Pick>()
 

@@ -26,6 +26,7 @@ import android.widget.*
 import com.drdisagree.teledrive.R
 import androidx.core.content.FileProvider
 import com.drdisagree.teledrive.core.media.LocalStreamServer
+import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.media.MediaSourceFactory
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.repository.FileRepository
@@ -42,6 +43,7 @@ class ViewerActivity : Activity() {
     private val transfers: TransferRepository by inject()
     private val sources: MediaSourceFactory by inject()
     private val server: LocalStreamServer by inject()
+    private val telegram: TelegramClient by inject()
     private val scope = MainScope()
 
     private var cloud: DriveFile? = null
@@ -179,11 +181,23 @@ class ViewerActivity : Activity() {
                 }
                 heading.text = info().let { (_, _, time) -> if (time > 0) DateFormat.format("MMMM d, yyyy\nHH:mm", time) else "" }
                 if (video) showVideo(url?.let(Uri::parse) ?: local!!) else showImage(url)
-            }.onFailure {
-                if (it is CancellationException) throw it
+            }.onFailure { error ->
+                if (error is CancellationException) throw error
+                val reason = error.message ?: error::class.simpleName
+                // Streaming failed: show the small preview Telegram keeps, instead of closing
+                val preview = cloud?.let { f ->
+                    val chat = f.chatId
+                    val message = f.messageId
+                    if (chat == null || message == null) null
+                    else runCatching { telegram.fetchThumbnail(chat, message) }.getOrNull()
+                }?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) }
                 Toast.makeText(this@ViewerActivity,
-                    "Couldn't open this file: ${it.message ?: it::class.simpleName}", Toast.LENGTH_LONG).show()
-                finish()
+                    (if (preview != null) "Preview only: " else "Couldn't open this file: ") + reason,
+                    Toast.LENGTH_LONG).show()
+                if (preview == null) finish() else {
+                    stage.removeAllViews()
+                    stage.addView(ImageView(this@ViewerActivity).apply { setImageBitmap(preview) })
+                }
             }
         }
     }
@@ -465,7 +479,11 @@ class ViewerActivity : Activity() {
         val (name, size, time) = info()
         val text = "$name\n${Formatter.formatFileSize(this, size)}" +
             (if (time > 0) "\n" + DateFormat.getMediumDateFormat(this).format(time) else "") +
-            "\n" + if (cloud != null) "Stored in TeleDrive" else "On this phone"
+            "\n" + when {
+                cloud != null -> "Cloud only (stored in TeleDrive)"
+                viewerQueue.firstOrNull { it.uri == local }?.backedUp == true -> "On this phone and backed up to TeleDrive"
+                else -> "On this phone only (not backed up)"
+            }
         AlertDialog.Builder(this).setTitle("Details").setMessage(text)
             .setPositiveButton("OK", null).show()
     }
