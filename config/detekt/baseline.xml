@@ -1,0 +1,912 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:BackupRepositoryImpl.kt:BackupRepositoryImpl$backupDao.recordByPath(candidate.absolutePath, chatId) == null &amp;&amp; (adoptLinkedUpload(candidate, chatId) || reviveTrashedUpload(candidate, chatId) || adoptUploadedCopy(candidate, chatId))</ID>
+    <ID>ComplexCondition:CsvReader.kt:CsvReader$!stopped &amp;&amp; (field.isNotEmpty() || fieldStarted || row.isNotEmpty())</ID>
+    <ID>ComplexCondition:CsvReader.kt:CsvReader$bytes.size &gt;= 3 &amp;&amp; (bytes[0].toInt() and 0xFF) == 0xEF &amp;&amp; (bytes[1].toInt() and 0xFF) == 0xBB &amp;&amp; (bytes[2].toInt() and 0xFF) == 0xBF</ID>
+    <ID>ComplexCondition:FileThumbnail.kt:supportsThumbnail &amp;&amp; (file.hasLocalCopy || file.hasRemoteCopy) &amp;&amp; !failed</ID>
+    <ID>ComplexCondition:MediaPlayer.kt:!controlsVisible || controlsHeld || !playing || !activePage || audioOnly</ID>
+    <ID>ComplexCondition:PartedMediaByteSource.kt:PartedMediaByteSource$!(info.hasLocalCopy || info.isDownloadingActive) || readPosition &lt; info.downloadOffset || readPosition &gt; info.downloadOffset + info.downloadedPrefixSize</ID>
+    <ID>ComplexCondition:SearchViewModel.kt:SearchViewModel$text.isBlank() &amp;&amp; filterValues.category == null &amp;&amp; !filterValues.backedUpOnly &amp;&amp; !filterValues.notBackedUpOnly &amp;&amp; filterValues.minSizeMb == null</ID>
+    <ID>CyclomaticComplexMethod:AccountSection.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun AccountSection</ID>
+    <ID>CyclomaticComplexMethod:AddExclusionDialog.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun AddExclusionDialog</ID>
+    <ID>CyclomaticComplexMethod:AndroidPlatformProviders.kt:@Composable fun ProvidePlatformActions</ID>
+    <ID>CyclomaticComplexMethod:ApkIconExtractor.kt:ApkIconExtractor$private fun zipEntryIconBytes: ByteArray?</ID>
+    <ID>CyclomaticComplexMethod:AppErrorText.kt:fun AppError.toUiText: UiText</ID>
+    <ID>CyclomaticComplexMethod:AppNavHost.kt:@Composable fun AppNavHost</ID>
+    <ID>CyclomaticComplexMethod:AppearanceSection.kt:@Composable internal fun AppearanceSection</ID>
+    <ID>CyclomaticComplexMethod:AudioArtwork.kt:AudioArtwork$private fun id3Picture: ByteArray?</ID>
+    <ID>CyclomaticComplexMethod:BackupCard.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun BackupCard</ID>
+    <ID>CyclomaticComplexMethod:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun runBackup: AppResult&lt;String?&gt;</ID>
+    <ID>CyclomaticComplexMethod:BackupSection.kt:@Composable internal fun BackupSection</ID>
+    <ID>CyclomaticComplexMethod:CacheRepositoryImpl.kt:CacheRepositoryImpl$override suspend fun enforceLimit: Unit</ID>
+    <ID>CyclomaticComplexMethod:ChannelSelectStep.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun ChannelSelectStep</ID>
+    <ID>CyclomaticComplexMethod:CollectionScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CollectionFiles</ID>
+    <ID>CyclomaticComplexMethod:CsvReader.kt:CsvReader$fun read: List&lt;SheetContent&gt;</ID>
+    <ID>CyclomaticComplexMethod:DesktopMediaPlayer.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun DesktopMediaPlayer</ID>
+    <ID>CyclomaticComplexMethod:DesktopPreviewScreen.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun DesktopPreviewScreen</ID>
+    <ID>CyclomaticComplexMethod:DesktopTelegramClient.kt:DesktopTelegramClient$@OptIn(DelicateCoroutinesApi::class) override fun downloadDocument: Flow&lt;TelegramDownloadEvent&gt;</ID>
+    <ID>CyclomaticComplexMethod:DesktopTelegramClient.kt:DesktopTelegramClient$private fun handleAuthorizationState</ID>
+    <ID>CyclomaticComplexMethod:FastScroller.kt:@Composable private fun FastScroller</ID>
+    <ID>CyclomaticComplexMethod:FileCategory.kt:FileCategory.Companion$fun fromMimeType: FileCategory</ID>
+    <ID>CyclomaticComplexMethod:FileIcon.kt:fun iconFor: ImageVector</ID>
+    <ID>CyclomaticComplexMethod:FileInfoSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun FileInfoSheet</ID>
+    <ID>CyclomaticComplexMethod:FileQueryBuilder.kt:FileQueryBuilder$private fun filters: QueryFilters</ID>
+    <ID>CyclomaticComplexMethod:FileSystemFolderPickerDialog.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun FileSystemFolderPickerDialog</ID>
+    <ID>CyclomaticComplexMethod:FilesContent.kt:@OptIn(ExperimentalFoundationApi::class) @Composable internal fun FilesContent</ID>
+    <ID>CyclomaticComplexMethod:FilesScreen.kt:@OptIn( ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class ) @Composable fun FilesScreen</ID>
+    <ID>CyclomaticComplexMethod:FilesViewModel.kt:FilesViewModel$private fun importSummary: UiText</ID>
+    <ID>CyclomaticComplexMethod:FilesViewModel.kt:FilesViewModel$private suspend fun runImport</ID>
+    <ID>CyclomaticComplexMethod:FolderStateSynchronizer.kt:FolderStateSynchronizer$private suspend fun applyLocally: Int</ID>
+    <ID>CyclomaticComplexMethod:GalleryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun GalleryScreen</ID>
+    <ID>CyclomaticComplexMethod:HomeScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class) @Composable fun HomeScreen</ID>
+    <ID>CyclomaticComplexMethod:IconTooltip.kt:@OptIn(ExperimentalMaterial3Api::class) private fun Modifier.longPressOrHoverShows: Modifier</ID>
+    <ID>CyclomaticComplexMethod:KeyboardCollectionState.kt:KeyboardCollectionState$internal fun handle: Boolean</ID>
+    <ID>CyclomaticComplexMethod:LocalStreamServer.kt:LocalStreamServer$private fun respond</ID>
+    <ID>CyclomaticComplexMethod:Main.kt:fun main</ID>
+    <ID>CyclomaticComplexMethod:MainScaffold.kt:@Composable internal fun MainScaffold</ID>
+    <ID>CyclomaticComplexMethod:MediaPlayer.kt:@OptIn(UnstableApi::class) @Composable fun MediaPlayer</ID>
+    <ID>CyclomaticComplexMethod:OnboardingScreen.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun OnboardingScreen</ID>
+    <ID>CyclomaticComplexMethod:OnboardingViewModel.kt:OnboardingViewModel$private fun onAuthStateChanged</ID>
+    <ID>CyclomaticComplexMethod:PartUploader.kt:PartUploader$fun upload: Flow&lt;PartUploadEvent&gt;</ID>
+    <ID>CyclomaticComplexMethod:PdfViewer.kt:@Composable private fun PdfDocumentView</ID>
+    <ID>CyclomaticComplexMethod:PlayerControls.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun PlayerControls</ID>
+    <ID>CyclomaticComplexMethod:PlayerControlsBar.kt:@Composable internal fun PlayerControlsBar</ID>
+    <ID>CyclomaticComplexMethod:PlayerTracks.kt:private fun codecLabel: String?</ID>
+    <ID>CyclomaticComplexMethod:PointerSelection.kt:fun Modifier.pointerSelection: Modifier</ID>
+    <ID>CyclomaticComplexMethod:PreviewContentResolver.kt:PreviewContentResolver$fun resolve: Flow&lt;PreviewContent&gt;</ID>
+    <ID>CyclomaticComplexMethod:PreviewContentResolver.kt:PreviewContentResolver$private suspend fun fetchToCache: File?</ID>
+    <ID>CyclomaticComplexMethod:PreviewOverflowMenu.kt:@Composable internal fun PreviewOverflowMenu</ID>
+    <ID>CyclomaticComplexMethod:PreviewPage.kt:@androidx.annotation.OptIn(UnstableApi::class) @OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun PreviewPage</ID>
+    <ID>CyclomaticComplexMethod:PreviewPane.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun PreviewPane</ID>
+    <ID>CyclomaticComplexMethod:PreviewScreen.kt:@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter") @androidx.annotation.OptIn(UnstableApi::class) @OptIn(ExperimentalMaterial3Api::class) @Composable fun PreviewScreen</ID>
+    <ID>CyclomaticComplexMethod:ProxyEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun ProxyEditorSheet</ID>
+    <ID>CyclomaticComplexMethod:ProxyLink.kt:ProxyLink$fun parse: TelegramProxy?</ID>
+    <ID>CyclomaticComplexMethod:ProxyProbe.kt:ProxyProbe$private fun socks5: ProxyProbeResult</ID>
+    <ID>CyclomaticComplexMethod:PublishOutboxDrainer.kt:PublishOutboxDrainer$suspend fun drain: Boolean</ID>
+    <ID>CyclomaticComplexMethod:RememberPointerItems.kt:@Composable fun rememberPointerItems: PointerItems</ID>
+    <ID>CyclomaticComplexMethod:SearchScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun SearchScreen</ID>
+    <ID>CyclomaticComplexMethod:SecuritySection.kt:@Composable internal fun SecuritySection</ID>
+    <ID>CyclomaticComplexMethod:SettingsRepositoryImpl.kt:SettingsRepositoryImpl$private fun Preferences.toUserPreferences: UserPreferences</ID>
+    <ID>CyclomaticComplexMethod:SettingsSectionScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class) @Composable fun SettingsSectionScreen</ID>
+    <ID>CyclomaticComplexMethod:SortMenu.kt:@Composable internal fun SortMenu</ID>
+    <ID>CyclomaticComplexMethod:SyncRepositoryImpl.kt:SyncRepositoryImpl$private suspend fun doSync: AppResult&lt;SyncStats&gt;</ID>
+    <ID>CyclomaticComplexMethod:SyncRepositoryImpl.kt:SyncRepositoryImpl$private suspend fun reconcile: ReconcileResult</ID>
+    <ID>CyclomaticComplexMethod:TdLibTelegramClient.kt:TdLibTelegramClient$@OptIn(DelicateCoroutinesApi::class) override fun downloadDocument: Flow&lt;TelegramDownloadEvent&gt;</ID>
+    <ID>CyclomaticComplexMethod:TdLibTelegramClient.kt:TdLibTelegramClient$private fun handleAuthorizationState</ID>
+    <ID>CyclomaticComplexMethod:TeleDriveApp.kt:@Composable fun TeleDriveApp</ID>
+    <ID>CyclomaticComplexMethod:TransferExecutor.kt:TransferExecutor$private suspend fun executeDownload: TransferOutcome</ID>
+    <ID>CyclomaticComplexMethod:TransferExecutor.kt:TransferExecutor$private suspend fun executeUpload: TransferOutcome</ID>
+    <ID>CyclomaticComplexMethod:TransferExecutor.kt:TransferExecutor$private suspend fun finalizeDownload: TransferOutcome</ID>
+    <ID>CyclomaticComplexMethod:TransferExecutor.kt:TransferExecutor$private suspend fun uploadInParts: TransferOutcome</ID>
+    <ID>CyclomaticComplexMethod:TransferQueueDrainer.kt:TransferQueueDrainer$private suspend fun runTransfer</ID>
+    <ID>CyclomaticComplexMethod:TransferQueueDrainer.kt:TransferQueueDrainer$suspend fun drain: TransferDrainResult</ID>
+    <ID>CyclomaticComplexMethod:TransferRepositoryImpl.kt:TransferRepositoryImpl$override suspend fun enqueuePendingUploads: AppResult&lt;PendingUploads&gt;</ID>
+    <ID>CyclomaticComplexMethod:TransferRepositoryImpl.kt:TransferRepositoryImpl$private suspend fun enqueueBatch: Int</ID>
+    <ID>CyclomaticComplexMethod:TransfersScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun TransfersScreen</ID>
+    <ID>CyclomaticComplexMethod:TrashRepositoryImpl.kt:TrashRepositoryImpl$override suspend fun deleteFilesPermanently: AppResult&lt;Unit&gt;</ID>
+    <ID>CyclomaticComplexMethod:TrashScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class) @Composable fun TrashScreen</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:HomeViewModel.kt:HomeViewModel$val (syncing, session, connection, network, missing, drive) = misc</ID>
+    <ID>EmptyFunctionBlock:NoopThumbnailMemoryCache.kt:NoopThumbnailMemoryCache${ }</ID>
+    <ID>EmptyFunctionBlock:PlatformThemeSideEffects.desktop.kt:{ }</ID>
+    <ID>ExplicitItLambdaMultipleParameters:ChannelsScreen.kt:{ _, it -&gt; it.chatId }</ID>
+    <ID>ExplicitItLambdaMultipleParameters:CollectionScreen.kt:{ _, it -&gt; "folder-${it.id}" }</ID>
+    <ID>ExplicitItLambdaMultipleParameters:ExclusionsScreen.kt:{ _, it -&gt; it.id }</ID>
+    <ID>ExplicitItLambdaMultipleParameters:FileSystemFolderPickerDialog.kt:{ _, it -&gt; it.path }</ID>
+    <ID>ExplicitItLambdaMultipleParameters:FolderPickerDialog.kt:{ _, it -&gt; it.id }</ID>
+    <ID>ExplicitItLambdaMultipleParameters:HomeScreen.kt:{ _, it -&gt; it.id }</ID>
+    <ID>ExplicitItLambdaMultipleParameters:ProxyScreen.kt:{ _, it -&gt; it.id }</ID>
+    <ID>ExplicitItLambdaMultipleParameters:SearchScreen.kt:{ _, it -&gt; "folder_${it.id}" }</ID>
+    <ID>FunctionNaming:Kernel32Battery.kt:Kernel32Battery$fun GetSystemPowerStatus: Boolean</ID>
+    <ID>FunctionNaming:Kernel32Power.kt:Kernel32Power$fun SetThreadExecutionState: Int</ID>
+    <ID>LargeClass:DesktopTelegramClient.kt:DesktopTelegramClient : TelegramClient</ID>
+    <ID>LargeClass:FileRepositoryImpl.kt:FileRepositoryImpl : FileRepository</ID>
+    <ID>LargeClass:FilesViewModel.kt:FilesViewModel : ViewModel</ID>
+    <ID>LargeClass:TdLibTelegramClient.kt:TdLibTelegramClient : TelegramClient</ID>
+    <ID>LargeClass:TransferExecutor.kt:TransferExecutor</ID>
+    <ID>LongMethod:AboutSection.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun AboutSection</ID>
+    <ID>LongMethod:AccountSection.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun AccountSection</ID>
+    <ID>LongMethod:ActionMenu.kt:@Composable fun ActionMenu</ID>
+    <ID>LongMethod:AddExclusionDialog.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun AddExclusionDialog</ID>
+    <ID>LongMethod:AdvancedSection.kt:@Composable internal fun AdvancedSection</ID>
+    <ID>LongMethod:AlbumGrid.kt:@Composable internal fun AlbumGrid</ID>
+    <ID>LongMethod:AndroidPlatformProviders.kt:@Composable fun ProvidePlatformActions</ID>
+    <ID>LongMethod:AppNavHost.kt:@Composable fun AppNavHost</ID>
+    <ID>LongMethod:AppearanceSection.kt:@Composable internal fun AppearanceSection</ID>
+    <ID>LongMethod:ArchiveList.kt:@Composable internal fun ArchiveList</ID>
+    <ID>LongMethod:ArchiveRow.kt:@Composable internal fun ArchiveRow</ID>
+    <ID>LongMethod:ArticleCard.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun ArticleCard</ID>
+    <ID>LongMethod:AudioStage.kt:@Composable internal fun AudioStage</ID>
+    <ID>LongMethod:BackupCard.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun BackupCard</ID>
+    <ID>LongMethod:BackupHoldDrainTest.kt:BackupHoldDrainTest$private fun drainer: TransferQueueDrainer</ID>
+    <ID>LongMethod:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun runBackup: AppResult&lt;String?&gt;</ID>
+    <ID>LongMethod:BackupSection.kt:@Composable internal fun BackupSection</ID>
+    <ID>LongMethod:ChannelRow.kt:@Composable internal fun ChannelRow</ID>
+    <ID>LongMethod:ChannelSelectStep.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun ChannelSelectStep</ID>
+    <ID>LongMethod:ChannelsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class) @Composable fun ChannelsScreen</ID>
+    <ID>LongMethod:CollectionScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun CollectionFiles</ID>
+    <ID>LongMethod:ConflictChoiceDialog.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun &lt;T&gt; ConflictChoiceDialog</ID>
+    <ID>LongMethod:CountryPickerSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable internal fun CountryPickerSheet</ID>
+    <ID>LongMethod:CsvReader.kt:CsvReader$fun read: List&lt;SheetContent&gt;</ID>
+    <ID>LongMethod:DesktopMediaPlayer.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun DesktopMediaPlayer</ID>
+    <ID>LongMethod:DesktopPlatformProviders.kt:@Composable fun ProvideDesktopPlatformActions</ID>
+    <ID>LongMethod:DesktopPreviewScreen.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun DesktopPreviewScreen</ID>
+    <ID>LongMethod:DesktopTelegramClient.kt:DesktopTelegramClient$@OptIn(DelicateCoroutinesApi::class) override fun downloadDocument: Flow&lt;TelegramDownloadEvent&gt;</ID>
+    <ID>LongMethod:DesktopTelegramClient.kt:DesktopTelegramClient$override fun uploadDocument: Flow&lt;TelegramUploadEvent&gt;</ID>
+    <ID>LongMethod:DriveAvatarSwitcher.kt:@Composable fun DriveAvatarSwitcher</ID>
+    <ID>LongMethod:DrivePictureDialog.kt:@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun DrivePictureDialog</ID>
+    <ID>LongMethod:EncryptedUploadRoundTripTest.kt:EncryptedUploadRoundTripTest$private fun executor: TransferExecutor</ID>
+    <ID>LongMethod:ExclusionsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ExclusionsScreen</ID>
+    <ID>LongMethod:FastScroller.kt:@Composable private fun FastScroller</ID>
+    <ID>LongMethod:FileGridItem.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun FileGridItem</ID>
+    <ID>LongMethod:FileInfoSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun FileInfoSheet</ID>
+    <ID>LongMethod:FileListItem.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun FileListItem</ID>
+    <ID>LongMethod:FileQueryBuilder.kt:FileQueryBuilder$private fun filters: QueryFilters</ID>
+    <ID>LongMethod:FileSystemFolderPickerDialog.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun FileSystemFolderPickerDialog</ID>
+    <ID>LongMethod:FileThumbnail.kt:@Composable fun FileThumbnail</ID>
+    <ID>LongMethod:FilesContent.kt:@OptIn(ExperimentalFoundationApi::class) @Composable internal fun FilesContent</ID>
+    <ID>LongMethod:FilesFabHost.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun FilesFabHost</ID>
+    <ID>LongMethod:FilesScreen.kt:@OptIn( ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class ) @Composable fun FilesScreen</ID>
+    <ID>LongMethod:FloatingNavigationBar.kt:@Composable internal fun FloatingNavigationBar</ID>
+    <ID>LongMethod:FolderGridItem.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun FolderGridItem</ID>
+    <ID>LongMethod:FolderIconDialog.kt:@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3ExpressiveApi::class) @Composable fun FolderIconDialog</ID>
+    <ID>LongMethod:FolderPickerDialog.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun FolderPickerDialog</ID>
+    <ID>LongMethod:FolderRow.kt:@Composable fun FolderRow</ID>
+    <ID>LongMethod:FolderStateSynchronizer.kt:FolderStateSynchronizer$private suspend fun applyLocally: Int</ID>
+    <ID>LongMethod:GalleryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun GalleryScreen</ID>
+    <ID>LongMethod:HomeScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class) @Composable fun HomeScreen</ID>
+    <ID>LongMethod:KeyBackupDialog.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun KeyBackupDialog</ID>
+    <ID>LongMethod:KeyRestoreDialog.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun KeyRestoreDialog</ID>
+    <ID>LongMethod:Main.kt:fun main</ID>
+    <ID>LongMethod:MainScaffold.kt:@Composable internal fun MainScaffold</ID>
+    <ID>LongMethod:MediaPlayer.kt:@OptIn(UnstableApi::class) @Composable fun MediaPlayer</ID>
+    <ID>LongMethod:Migrations.kt:&lt;no name provided&gt;$override fun migrate</ID>
+    <ID>LongMethod:NoteEditorScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun NoteEditorScreen</ID>
+    <ID>LongMethod:OnboardingScreen.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun OnboardingScreen</ID>
+    <ID>LongMethod:OnboardingViewModel.kt:OnboardingViewModel$private fun onAuthStateChanged</ID>
+    <ID>LongMethod:PartUploader.kt:PartUploader$fun upload: Flow&lt;PartUploadEvent&gt;</ID>
+    <ID>LongMethod:PdfScrollIndicator.kt:@Composable internal fun BoxScope.PdfScrollIndicator</ID>
+    <ID>LongMethod:PdfSearchBar.kt:@Composable internal fun PdfSearchBar</ID>
+    <ID>LongMethod:PdfViewer.kt:@Composable private fun PdfDocumentView</ID>
+    <ID>LongMethod:PermissionsStep.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun PermissionsStep</ID>
+    <ID>LongMethod:PhoneStep.kt:@Composable internal fun PhoneStep</ID>
+    <ID>LongMethod:PlayerControls.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun PlayerControls</ID>
+    <ID>LongMethod:PlayerControlsBar.kt:@Composable internal fun PlayerControlsBar</ID>
+    <ID>LongMethod:PlayerGestures.kt:@Composable fun PlayerGestureArea</ID>
+    <ID>LongMethod:PreviewContentResolver.kt:PreviewContentResolver$fun resolve: Flow&lt;PreviewContent&gt;</ID>
+    <ID>LongMethod:PreviewContentResolver.kt:PreviewContentResolver$private suspend fun fetchToCache: File?</ID>
+    <ID>LongMethod:PreviewOverflowMenu.kt:@Composable internal fun PreviewOverflowMenu</ID>
+    <ID>LongMethod:PreviewPage.kt:@androidx.annotation.OptIn(UnstableApi::class) @OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun PreviewPage</ID>
+    <ID>LongMethod:PreviewPane.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun PreviewPane</ID>
+    <ID>LongMethod:PreviewScreen.kt:@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter") @androidx.annotation.OptIn(UnstableApi::class) @OptIn(ExperimentalMaterial3Api::class) @Composable fun PreviewScreen</ID>
+    <ID>LongMethod:ProxyCard.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun ProxyCard</ID>
+    <ID>LongMethod:ProxyEditorSheet.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun ProxyEditorSheet</ID>
+    <ID>LongMethod:ProxyScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun ProxyScreen</ID>
+    <ID>LongMethod:QrStep.kt:@Composable internal fun QrStep</ID>
+    <ID>LongMethod:ReleaseUpgradeMigrationTest.kt:ReleaseUpgradeMigrationTest$@Test fun `a 1_4_2 database upgrades to the current schema with its rows intact`</ID>
+    <ID>LongMethod:RoutingCard.kt:@Composable internal fun RoutingCard</ID>
+    <ID>LongMethod:SearchScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun SearchScreen</ID>
+    <ID>LongMethod:SearchSelectionActions.kt:@Composable internal fun searchSelectionActions: List&lt;MenuAction&gt;</ID>
+    <ID>LongMethod:SecuritySection.kt:@Composable internal fun SecuritySection</ID>
+    <ID>LongMethod:SettingsRepositoryImpl.kt:SettingsRepositoryImpl$private fun Preferences.toUserPreferences: UserPreferences</ID>
+    <ID>LongMethod:SettingsRepositoryImpl.kt:SettingsRepositoryImpl$private fun androidx.datastore.preferences.core.MutablePreferences.write</ID>
+    <ID>LongMethod:SettingsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun SettingsScreen</ID>
+    <ID>LongMethod:SettingsSectionScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class) @Composable fun SettingsSectionScreen</ID>
+    <ID>LongMethod:SheetGrid.kt:@Composable internal fun SheetGrid</ID>
+    <ID>LongMethod:SplitReuploadCancelTest.kt:SplitReuploadCancelTest$private fun executor: TransferExecutor</ID>
+    <ID>LongMethod:StorageSection.kt:@Composable internal fun StorageSection</ID>
+    <ID>LongMethod:SyncRepositoryImpl.kt:SyncRepositoryImpl$private suspend fun doSync: AppResult&lt;SyncStats&gt;</ID>
+    <ID>LongMethod:SyncRepositoryImpl.kt:SyncRepositoryImpl$private suspend fun reconcile: ReconcileResult</ID>
+    <ID>LongMethod:TdLibTelegramClient.kt:TdLibTelegramClient$@OptIn(DelicateCoroutinesApi::class) override fun downloadDocument: Flow&lt;TelegramDownloadEvent&gt;</ID>
+    <ID>LongMethod:TdLibTelegramClient.kt:TdLibTelegramClient$override fun uploadDocument: Flow&lt;TelegramUploadEvent&gt;</ID>
+    <ID>LongMethod:TeleDriveApp.kt:@Composable fun TeleDriveApp</ID>
+    <ID>LongMethod:TransferExecutor.kt:TransferExecutor$private suspend fun downloadInParts: TransferOutcome</ID>
+    <ID>LongMethod:TransferExecutor.kt:TransferExecutor$private suspend fun executeUpload: TransferOutcome</ID>
+    <ID>LongMethod:TransferExecutor.kt:TransferExecutor$private suspend fun uploadInParts: TransferOutcome</ID>
+    <ID>LongMethod:TransferQueueDrainer.kt:TransferQueueDrainer$suspend fun drain: TransferDrainResult</ID>
+    <ID>LongMethod:TransferRepositoryImpl.kt:TransferRepositoryImpl$private suspend fun enqueueBatch: Int</ID>
+    <ID>LongMethod:TransferRow.kt:@Composable internal fun TransferRow</ID>
+    <ID>LongMethod:TransfersScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun TransfersScreen</ID>
+    <ID>LongMethod:TransportRow.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun TransportRow</ID>
+    <ID>LongMethod:TrashRepositoryImpl.kt:TrashRepositoryImpl$override suspend fun deleteFilesPermanently: AppResult&lt;Unit&gt;</ID>
+    <ID>LongMethod:TrashScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class) @Composable fun TrashScreen</ID>
+    <ID>LoopWithTooManyJumpStatements:AudioArtwork.kt:AudioArtwork$while</ID>
+    <ID>LoopWithTooManyJumpStatements:BackupRepositoryImpl.kt:BackupRepositoryImpl$for</ID>
+    <ID>LoopWithTooManyJumpStatements:CacheRepositoryImpl.kt:CacheRepositoryImpl$for</ID>
+    <ID>LoopWithTooManyJumpStatements:CacheRepositoryImpl.kt:CacheRepositoryImpl$while</ID>
+    <ID>LoopWithTooManyJumpStatements:DesktopTelegramClient.kt:DesktopTelegramClient$while</ID>
+    <ID>LoopWithTooManyJumpStatements:DragSelect.kt:while</ID>
+    <ID>LoopWithTooManyJumpStatements:EmptyBackupFolders.kt:EmptyBackupFolders$while</ID>
+    <ID>LoopWithTooManyJumpStatements:FilesViewModel.kt:FilesViewModel$for</ID>
+    <ID>LoopWithTooManyJumpStatements:FolderOwnershipRepair.kt:FolderOwnershipRepair$for</ID>
+    <ID>LoopWithTooManyJumpStatements:FolderOwnershipRepair.kt:FolderOwnershipRepair$while</ID>
+    <ID>LoopWithTooManyJumpStatements:FolderStateSynchronizer.kt:FolderStateSynchronizer$for</ID>
+    <ID>LoopWithTooManyJumpStatements:FolderStateSynchronizer.kt:FolderStateSynchronizer$while</ID>
+    <ID>LoopWithTooManyJumpStatements:FreeUpSpaceWorker.kt:FreeUpSpaceWorker$while</ID>
+    <ID>LoopWithTooManyJumpStatements:GridZoom.kt:while</ID>
+    <ID>LoopWithTooManyJumpStatements:LocalStreamServer.kt:LocalStreamServer$while</ID>
+    <ID>LoopWithTooManyJumpStatements:MediaStoreDownloadWriter.kt:MediaStoreDownloadWriter$while</ID>
+    <ID>LoopWithTooManyJumpStatements:PdfPageUnderlay.kt:for</ID>
+    <ID>LoopWithTooManyJumpStatements:PointerBackground.kt:while</ID>
+    <ID>LoopWithTooManyJumpStatements:PointerSelection.kt:while</ID>
+    <ID>LoopWithTooManyJumpStatements:PublishOutboxDrainer.kt:PublishOutboxDrainer$while</ID>
+    <ID>LoopWithTooManyJumpStatements:SyncRepositoryImpl.kt:SyncRepositoryImpl$for</ID>
+    <ID>LoopWithTooManyJumpStatements:SyncRepositoryImpl.kt:SyncRepositoryImpl$while</ID>
+    <ID>LoopWithTooManyJumpStatements:TdLibTelegramClient.kt:TdLibTelegramClient$while</ID>
+    <ID>LoopWithTooManyJumpStatements:TransferQueueDrainer.kt:TransferQueueDrainer$while</ID>
+    <ID>LoopWithTooManyJumpStatements:TransferRepositoryImpl.kt:TransferRepositoryImpl$for</ID>
+    <ID>LoopWithTooManyJumpStatements:WheelToHorizontalScroll.kt:while</ID>
+    <ID>MagicNumber:AlbumCardSkeleton.kt:0.4f</ID>
+    <ID>MagicNumber:AlbumCardSkeleton.kt:0.7f</ID>
+    <ID>MagicNumber:AndroidChannelPhotoPreparer.kt:AndroidChannelPhotoPreparer$180</ID>
+    <ID>MagicNumber:AndroidChannelPhotoPreparer.kt:AndroidChannelPhotoPreparer$270</ID>
+    <ID>MagicNumber:AndroidChannelPhotoPreparer.kt:AndroidChannelPhotoPreparer$90</ID>
+    <ID>MagicNumber:AndroidFileImporter.kt:AndroidFileImporter$1000</ID>
+    <ID>MagicNumber:ApkIconExtractor.android.kt:100</ID>
+    <ID>MagicNumber:AppLockManager.kt:AppLockManager$1_000_000</ID>
+    <ID>MagicNumber:ArchiveListingTest.kt:ArchiveListingTest$100</ID>
+    <ID>MagicNumber:ArchiveListingTest.kt:ArchiveListingTest$1024</ID>
+    <ID>MagicNumber:ArchiveListingTest.kt:ArchiveListingTest$108</ID>
+    <ID>MagicNumber:ArchiveListingTest.kt:ArchiveListingTest$116</ID>
+    <ID>MagicNumber:ArchiveListingTest.kt:ArchiveListingTest$11L</ID>
+    <ID>MagicNumber:ArchiveListingTest.kt:ArchiveListingTest$124</ID>
+    <ID>MagicNumber:ArchiveListingTest.kt:ArchiveListingTest$136</ID>
+    <ID>MagicNumber:ArchiveListingTest.kt:ArchiveListingTest$148</ID>
+    <ID>MagicNumber:ArchiveListingTest.kt:ArchiveListingTest$156</ID>
+    <ID>MagicNumber:ArchiveListingTest.kt:ArchiveListingTest$257</ID>
+    <ID>MagicNumber:ArchiveListingTest.kt:ArchiveListingTest$263</ID>
+    <ID>MagicNumber:ArchiveListingTest.kt:ArchiveListingTest$5L</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$0x40</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$0x7F</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$0xFF</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$14</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$16</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$16L</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$21</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$24</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$3</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$4</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$6</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$7</ID>
+    <ID>MagicNumber:AudioArtwork.kt:AudioArtwork$8</ID>
+    <ID>MagicNumber:AudioArtworkTest.kt:AudioArtworkTest$0x7F</ID>
+    <ID>MagicNumber:AudioArtworkTest.kt:AudioArtworkTest$14</ID>
+    <ID>MagicNumber:AudioArtworkTest.kt:AudioArtworkTest$16</ID>
+    <ID>MagicNumber:AudioArtworkTest.kt:AudioArtworkTest$21</ID>
+    <ID>MagicNumber:AudioArtworkTest.kt:AudioArtworkTest$7</ID>
+    <ID>MagicNumber:AudioArtworkTest.kt:AudioArtworkTest$8</ID>
+    <ID>MagicNumber:AutoDownloadTest.kt:AutoDownloadTest$10</ID>
+    <ID>MagicNumber:AutoDownloadTest.kt:AutoDownloadTest$50_000</ID>
+    <ID>MagicNumber:AvailableOfflineMigrationTest.kt:AvailableOfflineMigrationTest$1_000L</ID>
+    <ID>MagicNumber:AvailableOfflineMigrationTest.kt:AvailableOfflineMigrationTest$7</ID>
+    <ID>MagicNumber:BackupRecordDriveMigrationTest.kt:BackupRecordDriveMigrationTest$7</ID>
+    <ID>MagicNumber:BackupRecordDriveMigrationTest.kt:BackupRecordDriveMigrationTest$8</ID>
+    <ID>MagicNumber:BackupScanTest.kt:BackupScanTest$100L</ID>
+    <ID>MagicNumber:BackupScanTest.kt:BackupScanTest$10L</ID>
+    <ID>MagicNumber:BackupScanTest.kt:BackupScanTest$500L</ID>
+    <ID>MagicNumber:BackupScanTest.kt:BackupScanTest$60_000</ID>
+    <ID>MagicNumber:BackupSessionAdoptionTest.kt:BackupSessionAdoptionTest$5</ID>
+    <ID>MagicNumber:BackupSessionCountsTest.kt:BackupSessionCountsTest$120L</ID>
+    <ID>MagicNumber:BackupSessionCountsTest.kt:BackupSessionCountsTest$50L</ID>
+    <ID>MagicNumber:BufferedMediaByteSourceTest.kt:BufferedMediaByteSourceTest$10</ID>
+    <ID>MagicNumber:BufferedMediaByteSourceTest.kt:BufferedMediaByteSourceTest$10_000</ID>
+    <ID>MagicNumber:BufferedMediaByteSourceTest.kt:BufferedMediaByteSourceTest$3</ID>
+    <ID>MagicNumber:BufferedMediaByteSourceTest.kt:BufferedMediaByteSourceTest$4</ID>
+    <ID>MagicNumber:BufferedMediaByteSourceTest.kt:BufferedMediaByteSourceTest$50</ID>
+    <ID>MagicNumber:BufferedMediaByteSourceTest.kt:BufferedMediaByteSourceTest$500</ID>
+    <ID>MagicNumber:BufferedMediaByteSourceTest.kt:BufferedMediaByteSourceTest$550</ID>
+    <ID>MagicNumber:BufferedMediaByteSourceTest.kt:BufferedMediaByteSourceTest$6</ID>
+    <ID>MagicNumber:BufferedMediaByteSourceTest.kt:BufferedMediaByteSourceTest$9_000</ID>
+    <ID>MagicNumber:BufferedMediaByteSourceTest.kt:BufferedMediaByteSourceTest$9_004</ID>
+    <ID>MagicNumber:CacheClearTest.kt:CacheClearTest$10</ID>
+    <ID>MagicNumber:CacheRepositoryImpl.kt:CacheRepositoryImpl$64</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$10</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$11</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$12</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$14</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$15</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$16</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$16L</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$17</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$17L</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$18</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$20</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$20L</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$3</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$30</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$40</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$400</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$5</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$50</ID>
+    <ID>MagicNumber:CaptionOverrideTest.kt:CaptionOverrideTest$5_000</ID>
+    <ID>MagicNumber:CaptureTimeTest.kt:CaptureTimeTest$1_683_864_930_000L</ID>
+    <ID>MagicNumber:CaptureTimeTest.kt:CaptureTimeTest$1_683_886_530_000L</ID>
+    <ID>MagicNumber:CaptureTimeTest.kt:CaptureTimeTest$2_000_000_000_000L</ID>
+    <ID>MagicNumber:ChangeBatcherTest.kt:ChangeBatcherTest$10</ID>
+    <ID>MagicNumber:ChangeBatcherTest.kt:ChangeBatcherTest$20</ID>
+    <ID>MagicNumber:ChangeBatcherTest.kt:ChangeBatcherTest$3</ID>
+    <ID>MagicNumber:ClaimQueuedTest.kt:ClaimQueuedTest$3</ID>
+    <ID>MagicNumber:CollectionRowSkeleton.kt:0.5f</ID>
+    <ID>MagicNumber:CollectionRowSkeleton.kt:0.7f</ID>
+    <ID>MagicNumber:CollectionSectionsTest.kt:CollectionSectionsTest$5000</ID>
+    <ID>MagicNumber:ConnectionDot.kt:0.5f</ID>
+    <ID>MagicNumber:ConnectionDot.kt:0.85f</ID>
+    <ID>MagicNumber:ConnectionDot.kt:1.6f</ID>
+    <ID>MagicNumber:ConnectionStatusTest.kt:ConnectionStatusTest$100</ID>
+    <ID>MagicNumber:ConnectionStatusTest.kt:ConnectionStatusTest$2_500</ID>
+    <ID>MagicNumber:ConnectionStatusTest.kt:ConnectionStatusTest$3_000</ID>
+    <ID>MagicNumber:ConnectionStatusTest.kt:ConnectionStatusTest$5_000</ID>
+    <ID>MagicNumber:CrossDriveFolderTest.kt:CrossDriveFolderTest$20</ID>
+    <ID>MagicNumber:CsvReader.kt:CsvReader$0xFE</ID>
+    <ID>MagicNumber:CsvReader.kt:CsvReader$0xFF</ID>
+    <ID>MagicNumber:DayBucketTest.kt:DayBucketTest$12</ID>
+    <ID>MagicNumber:DayBucketTest.kt:DayBucketTest$2026</ID>
+    <ID>MagicNumber:DayBucketTest.kt:DayBucketTest$28</ID>
+    <ID>MagicNumber:DayBucketTest.kt:DayBucketTest$29</ID>
+    <ID>MagicNumber:DayBucketTest.kt:DayBucketTest$3</ID>
+    <ID>MagicNumber:DayBucketTest.kt:DayBucketTest$30</ID>
+    <ID>MagicNumber:DebugLogRecorderTest.kt:DebugLogRecorderTest$2_200_000</ID>
+    <ID>MagicNumber:DebugLogRecorderTest.kt:DebugLogRecorderTest$2_500</ID>
+    <ID>MagicNumber:DesktopMaintenanceScheduler.kt:DesktopMaintenanceScheduler$1024</ID>
+    <ID>MagicNumber:DesktopMediaPlayer.kt:1000.0</ID>
+    <ID>MagicNumber:DesktopTelegramClient.kt:DesktopTelegramClient$1000L</ID>
+    <ID>MagicNumber:DesktopTelegramClient.kt:DesktopTelegramClient$400</ID>
+    <ID>MagicNumber:DesktopTelegramClient.kt:DesktopTelegramClient$500</ID>
+    <ID>MagicNumber:DuplicateFolderMergeTest.kt:DuplicateFolderMergeTest$4_000</ID>
+    <ID>MagicNumber:EncryptedUploadRoundTripTest.kt:EncryptedUploadRoundTripTest$10L</ID>
+    <ID>MagicNumber:FastScroller.kt:50</ID>
+    <ID>MagicNumber:FieldMergeTest.kt:FieldMergeTest$20</ID>
+    <ID>MagicNumber:FieldMergeTest.kt:FieldMergeTest$2_500</ID>
+    <ID>MagicNumber:FieldMergeTest.kt:FieldMergeTest$500L</ID>
+    <ID>MagicNumber:FieldMergeTest.kt:FieldMergeTest$5_000</ID>
+    <ID>MagicNumber:FieldMergeTest.kt:FieldMergeTest$5_500</ID>
+    <ID>MagicNumber:FileCopyFinderTest.kt:FileCopyFinderTest$3</ID>
+    <ID>MagicNumber:FileCopyFinderTest.kt:FileCopyFinderTest$9</ID>
+    <ID>MagicNumber:FileInfoSheet.kt:0.35f</ID>
+    <ID>MagicNumber:FileInfoSheet.kt:0.65f</ID>
+    <ID>MagicNumber:FileNameUtils.kt:FileNameUtils$255</ID>
+    <ID>MagicNumber:FileNameUtilsTest.kt:FileNameUtilsTest$255</ID>
+    <ID>MagicNumber:FileNameUtilsTest.kt:FileNameUtilsTest$30</ID>
+    <ID>MagicNumber:FileNameUtilsTest.kt:FileNameUtilsTest$6</ID>
+    <ID>MagicNumber:FileNameUtilsTest.kt:FileNameUtilsTest$96</ID>
+    <ID>MagicNumber:FileParts.kt:FileParts$3</ID>
+    <ID>MagicNumber:FileThumbnail.kt:0.66f</ID>
+    <ID>MagicNumber:FocusRingTest.kt:FocusRingTest$16</ID>
+    <ID>MagicNumber:FocusRingTest.kt:FocusRingTest$40</ID>
+    <ID>MagicNumber:FocusRingTest.kt:FocusRingTest$96</ID>
+    <ID>MagicNumber:FolderClockMigrationTest.kt:FolderClockMigrationTest$1_234L</ID>
+    <ID>MagicNumber:FolderClockMigrationTest.kt:FolderClockMigrationTest$42L</ID>
+    <ID>MagicNumber:FolderClockMigrationTest.kt:FolderClockMigrationTest$7L</ID>
+    <ID>MagicNumber:FolderIconsTest.kt:FolderIconsTest$15</ID>
+    <ID>MagicNumber:FolderIconsTest.kt:FolderIconsTest$3</ID>
+    <ID>MagicNumber:FolderInfoSheet.kt:0.35f</ID>
+    <ID>MagicNumber:FolderInfoSheet.kt:0.65f</ID>
+    <ID>MagicNumber:FolderMergeSyncTest.kt:FolderMergeSyncTest$1_000</ID>
+    <ID>MagicNumber:FolderMergeSyncTest.kt:FolderMergeSyncTest$1_500</ID>
+    <ID>MagicNumber:FolderMergeSyncTest.kt:FolderMergeSyncTest$2_000</ID>
+    <ID>MagicNumber:FolderMergeSyncTest.kt:FolderMergeSyncTest$900L</ID>
+    <ID>MagicNumber:FolderStateMergeTest.kt:FolderStateMergeTest$2_000</ID>
+    <ID>MagicNumber:FolderStateMergeTest.kt:FolderStateMergeTest$4_000</ID>
+    <ID>MagicNumber:FolderStateRaceTest.kt:FolderStateRaceTest$10L</ID>
+    <ID>MagicNumber:FolderStateRaceTest.kt:FolderStateRaceTest$1_000_000L</ID>
+    <ID>MagicNumber:FolderStateRaceTest.kt:FolderStateRaceTest$999_999L</ID>
+    <ID>MagicNumber:Formatters.kt:Formatters$100</ID>
+    <ID>MagicNumber:Formatters.kt:Formatters$24L</ID>
+    <ID>MagicNumber:Formatters.kt:Formatters$30L</ID>
+    <ID>MagicNumber:Formatters.kt:Formatters$60L</ID>
+    <ID>MagicNumber:Formatters.kt:Formatters$7</ID>
+    <ID>MagicNumber:FragmentedMp4.kt:FragmentedMp4$0xFF</ID>
+    <ID>MagicNumber:FragmentedMp4.kt:FragmentedMp4$4</ID>
+    <ID>MagicNumber:FragmentedMp4.kt:FragmentedMp4$8</ID>
+    <ID>MagicNumber:GalleryQueryTest.kt:GalleryQueryTest$10</ID>
+    <ID>MagicNumber:GalleryQueryTest.kt:GalleryQueryTest$12</ID>
+    <ID>MagicNumber:GalleryQueryTest.kt:GalleryQueryTest$18</ID>
+    <ID>MagicNumber:GalleryQueryTest.kt:GalleryQueryTest$2026</ID>
+    <ID>MagicNumber:GalleryQueryTest.kt:GalleryQueryTest$27</ID>
+    <ID>MagicNumber:GalleryQueryTest.kt:GalleryQueryTest$3</ID>
+    <ID>MagicNumber:GalleryQueryTest.kt:GalleryQueryTest$4</ID>
+    <ID>MagicNumber:GalleryQueryTest.kt:GalleryQueryTest$5</ID>
+    <ID>MagicNumber:GalleryQueryTest.kt:GalleryQueryTest$6</ID>
+    <ID>MagicNumber:GalleryQueryTest.kt:GalleryQueryTest$8</ID>
+    <ID>MagicNumber:GalleryQueryTest.kt:GalleryQueryTest$9</ID>
+    <ID>MagicNumber:GlassStyles.kt:GlassStyles$0.5f</ID>
+    <ID>MagicNumber:GlassStyles.kt:GlassStyles$0x04FFFFFF</ID>
+    <ID>MagicNumber:GlassStyles.kt:GlassStyles$0x06FFFFFF</ID>
+    <ID>MagicNumber:GlassStyles.kt:GlassStyles$0x11000000</ID>
+    <ID>MagicNumber:GlassStyles.kt:GlassStyles$0x11FFFFFF</ID>
+    <ID>MagicNumber:GlassStyles.kt:GlassStyles$0x14FFFFFF</ID>
+    <ID>MagicNumber:GlassStyles.kt:GlassStyles$0x16333333</ID>
+    <ID>MagicNumber:GlassStyles.kt:GlassStyles$0x20000000</ID>
+    <ID>MagicNumber:GlassStyles.kt:GlassStyles$0x20FFFFFF</ID>
+    <ID>MagicNumber:GlassStyles.kt:GlassStyles$0xFFFFFFFF</ID>
+    <ID>MagicNumber:GlassTuning.kt:GlassTuning$0.57735f</ID>
+    <ID>MagicNumber:GlassTuning.kt:GlassTuning$0.5f</ID>
+    <ID>MagicNumber:GoneDriveRemovalTest.kt:GoneDriveRemovalTest.&lt;no name provided&gt;$400</ID>
+    <ID>MagicNumber:GridItemSkeleton.kt:0.4f</ID>
+    <ID>MagicNumber:GridItemSkeleton.kt:0.7f</ID>
+    <ID>MagicNumber:HarmonizeColor.desktop.kt:0xFF</ID>
+    <ID>MagicNumber:HarmonizeColor.desktop.kt:0xFF000000L</ID>
+    <ID>MagicNumber:HarmonizeColor.desktop.kt:0xFFFFFF</ID>
+    <ID>MagicNumber:HarmonizeColor.desktop.kt:16</ID>
+    <ID>MagicNumber:HarmonizeColor.desktop.kt:180f</ID>
+    <ID>MagicNumber:HarmonizeColor.desktop.kt:360f</ID>
+    <ID>MagicNumber:HarmonizeColor.desktop.kt:8</ID>
+    <ID>MagicNumber:HomeScreen.kt:5</ID>
+    <ID>MagicNumber:IconFileEncoder.kt:IconFileEncoder$32</ID>
+    <ID>MagicNumber:IconFileEncoder.kt:IconFileEncoder$8</ID>
+    <ID>MagicNumber:IdenticalContentSyncTest.kt:IdenticalContentSyncTest$20L</ID>
+    <ID>MagicNumber:IdenticalContentSyncTest.kt:IdenticalContentSyncTest$21L</ID>
+    <ID>MagicNumber:IndexSnapshotTest.kt:IndexSnapshotTest$1000</ID>
+    <ID>MagicNumber:IndexSnapshotTest.kt:IndexSnapshotTest$100L</ID>
+    <ID>MagicNumber:IndexSnapshotTest.kt:IndexSnapshotTest$120</ID>
+    <ID>MagicNumber:IndexSnapshotTest.kt:IndexSnapshotTest$121</ID>
+    <ID>MagicNumber:IndexSnapshotTest.kt:IndexSnapshotTest$20</ID>
+    <ID>MagicNumber:IndexSnapshotTest.kt:IndexSnapshotTest$200</ID>
+    <ID>MagicNumber:KeyBackupCodec.kt:KeyBackupCodec$10_000</ID>
+    <ID>MagicNumber:KeyBackupCodec.kt:KeyBackupCodec$10_000_000</ID>
+    <ID>MagicNumber:KeyBackupCodec.kt:KeyBackupCodec$4</ID>
+    <ID>MagicNumber:KeyBackupCodecTest.kt:KeyBackupCodecTest$64</ID>
+    <ID>MagicNumber:KeyBackupScopeTest.kt:KeyBackupScopeTest$32</ID>
+    <ID>MagicNumber:KeyBackupScopeTest.kt:KeyBackupScopeTest$7</ID>
+    <ID>MagicNumber:KeyboardCollectionTest.kt:KeyboardCollectionTest$3</ID>
+    <ID>MagicNumber:KeyboardCollectionTest.kt:KeyboardCollectionTest$5</ID>
+    <ID>MagicNumber:KeyboardCollectionTest.kt:KeyboardCollectionTest$6</ID>
+    <ID>MagicNumber:KeystoreManager.kt:KeystoreManager$256</ID>
+    <ID>MagicNumber:LargeDownloadTest.kt:LargeDownloadTest$100</ID>
+    <ID>MagicNumber:LargeDownloadTest.kt:LargeDownloadTest$64</ID>
+    <ID>MagicNumber:LargeIdListTest.kt:LargeIdListTest$1_000_000</ID>
+    <ID>MagicNumber:LineModelTest.kt:LineModelTest$3</ID>
+    <ID>MagicNumber:LineModelTest.kt:LineModelTest$4</ID>
+    <ID>MagicNumber:LineModelTest.kt:LineModelTest$5</ID>
+    <ID>MagicNumber:LineModelTest.kt:LineModelTest$6</ID>
+    <ID>MagicNumber:LineModelTest.kt:LineModelTest$7</ID>
+    <ID>MagicNumber:LineModelTest.kt:LineModelTest$9</ID>
+    <ID>MagicNumber:ListItemSkeleton.kt:0.3f</ID>
+    <ID>MagicNumber:ListItemSkeleton.kt:0.6f</ID>
+    <ID>MagicNumber:LiveSyncTest.kt:LiveSyncTest$100L</ID>
+    <ID>MagicNumber:LiveSyncTest.kt:LiveSyncTest$20</ID>
+    <ID>MagicNumber:LiveSyncTest.kt:LiveSyncTest$21</ID>
+    <ID>MagicNumber:LiveSyncTest.kt:LiveSyncTest$30</ID>
+    <ID>MagicNumber:LiveSyncTest.kt:LiveSyncTest$30L</ID>
+    <ID>MagicNumber:LiveSyncTest.kt:LiveSyncTest$3_000</ID>
+    <ID>MagicNumber:LiveSyncTest.kt:LiveSyncTest$50</ID>
+    <ID>MagicNumber:LocalStreamServerTest.kt:LocalStreamServerTest$1000</ID>
+    <ID>MagicNumber:LocalStreamServerTest.kt:LocalStreamServerTest$200</ID>
+    <ID>MagicNumber:LocalStreamServerTest.kt:LocalStreamServerTest$206</ID>
+    <ID>MagicNumber:LocalStreamServerTest.kt:LocalStreamServerTest$300_000</ID>
+    <ID>MagicNumber:LocalStreamServerTest.kt:LocalStreamServerTest$404</ID>
+    <ID>MagicNumber:LocalStreamServerTest.kt:LocalStreamServerTest$500</ID>
+    <ID>MagicNumber:LocalStreamServerTest.kt:LocalStreamServerTest$5_000</ID>
+    <ID>MagicNumber:LockedFilesCountTest.kt:LockedFilesCountTest$20</ID>
+    <ID>MagicNumber:LockedFilesCountTest.kt:LockedFilesCountTest$21</ID>
+    <ID>MagicNumber:LockedFilesCountTest.kt:LockedFilesCountTest$22</ID>
+    <ID>MagicNumber:Main.kt:512f</ID>
+    <ID>MagicNumber:MarkdownTextTest.kt:MarkdownTextTest$5_000</ID>
+    <ID>MagicNumber:MediaStreamServer.kt:MediaStreamServer$200</ID>
+    <ID>MagicNumber:MediaStreamServer.kt:MediaStreamServer$206</ID>
+    <ID>MagicNumber:MediaStreamServer.kt:MediaStreamServer$404</ID>
+    <ID>MagicNumber:MessageThumbnailsTest.kt:MessageThumbnailsTest$3</ID>
+    <ID>MagicNumber:MessageThumbnailsTest.kt:MessageThumbnailsTest$7</ID>
+    <ID>MagicNumber:MessageThumbnailsTest.kt:MessageThumbnailsTest$9</ID>
+    <ID>MagicNumber:NavigationTransitions.kt:NavigationTransitions$4</ID>
+    <ID>MagicNumber:NoteEditSyncTest.kt:NoteEditSyncTest$20</ID>
+    <ID>MagicNumber:NoteEditSyncTest.kt:NoteEditSyncTest$21</ID>
+    <ID>MagicNumber:NoteEditSyncTest.kt:NoteEditSyncTest$21L</ID>
+    <ID>MagicNumber:OffsetRefreshPagingSourceTest.kt:OffsetRefreshPagingSourceTest$1_000</ID>
+    <ID>MagicNumber:OffsetRefreshPagingSourceTest.kt:OffsetRefreshPagingSourceTest$630</ID>
+    <ID>MagicNumber:OnboardingViewModel.kt:OnboardingViewModel$16</ID>
+    <ID>MagicNumber:OwnWritesTest.kt:OwnWritesTest$10</ID>
+    <ID>MagicNumber:OwnWritesTest.kt:OwnWritesTest$3</ID>
+    <ID>MagicNumber:OwnWritesTest.kt:OwnWritesTest$3L</ID>
+    <ID>MagicNumber:PartDiscardTest.kt:PartDiscardTest$10</ID>
+    <ID>MagicNumber:PartDiscardTest.kt:PartDiscardTest$11L</ID>
+    <ID>MagicNumber:PartDiscardTest.kt:PartDiscardTest$12L</ID>
+    <ID>MagicNumber:PartDownloaderTest.kt:PartDownloaderTest$120</ID>
+    <ID>MagicNumber:PartDownloaderTest.kt:PartDownloaderTest$9</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$0.1f</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$0.95f</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$0.9f</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$120</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$15</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$1_000</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$20</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$330f</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$3_000</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$4</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$500</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$5_000</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$60f</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$7</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$8</ID>
+    <ID>MagicNumber:PdfPageUnderlayTest.kt:PdfPageUnderlayTest$9</ID>
+    <ID>MagicNumber:PdfViewerTest.kt:PdfViewerTest$10</ID>
+    <ID>MagicNumber:PdfViewerTest.kt:PdfViewerTest$120f</ID>
+    <ID>MagicNumber:PdfViewerTest.kt:PdfViewerTest$2_000</ID>
+    <ID>MagicNumber:PdfViewerTest.kt:PdfViewerTest$3</ID>
+    <ID>MagicNumber:PdfViewerTest.kt:PdfViewerTest$3_000</ID>
+    <ID>MagicNumber:PdfViewerTest.kt:PdfViewerTest$5_000</ID>
+    <ID>MagicNumber:PipController.kt:100</ID>
+    <ID>MagicNumber:PipController.kt:239</ID>
+    <ID>MagicNumber:PlayerControlsBar.kt:0.5f</ID>
+    <ID>MagicNumber:PlayerControlsBar.kt:0.75f</ID>
+    <ID>MagicNumber:PlayerControlsBar.kt:1.25f</ID>
+    <ID>MagicNumber:PlayerControlsBar.kt:1.5f</ID>
+    <ID>MagicNumber:PlayerTracks.kt:6</ID>
+    <ID>MagicNumber:PreviewUploaderTest.kt:PreviewUploaderTest$10L</ID>
+    <ID>MagicNumber:PreviewUploaderTest.kt:PreviewUploaderTest$500L</ID>
+    <ID>MagicNumber:PreviewViewModel.kt:PreviewViewModel$5_000</ID>
+    <ID>MagicNumber:ProxyProbe.kt:ProxyProbe$0xFF</ID>
+    <ID>MagicNumber:ProxyProbe.kt:ProxyProbe$8</ID>
+    <ID>MagicNumber:ProxyRepositoryTest.kt:ProxyRepositoryTest$10</ID>
+    <ID>MagicNumber:ProxyRepositoryTest.kt:ProxyRepositoryTest$5_000</ID>
+    <ID>MagicNumber:PublishDuringEditTest.kt:PublishDuringEditTest$10</ID>
+    <ID>MagicNumber:PublishDuringEditTest.kt:PublishDuringEditTest$10L</ID>
+    <ID>MagicNumber:PublishDuringEditTest.kt:PublishDuringEditTest$20</ID>
+    <ID>MagicNumber:PublishDuringEditTest.kt:PublishDuringEditTest$20L</ID>
+    <ID>MagicNumber:PublishDuringEditTest.kt:PublishDuringEditTest$30L</ID>
+    <ID>MagicNumber:PublishDuringEditTest.kt:PublishDuringEditTest$40L</ID>
+    <ID>MagicNumber:PublishDuringEditTest.kt:PublishDuringEditTest$5</ID>
+    <ID>MagicNumber:PublishDuringEditTest.kt:PublishDuringEditTest$50L</ID>
+    <ID>MagicNumber:PublishDuringEditTest.kt:PublishDuringEditTest$5L</ID>
+    <ID>MagicNumber:PublishDuringEditTest.kt:PublishDuringEditTest$5_000</ID>
+    <ID>MagicNumber:PublishDuringEditTest.kt:PublishDuringEditTest$6_000</ID>
+    <ID>MagicNumber:PublishDuringEditTest.kt:PublishDuringEditTest$9_000</ID>
+    <ID>MagicNumber:PublishOutboxDrainer.kt:PublishOutboxDrainer$1000L</ID>
+    <ID>MagicNumber:PureBlack.kt:0.3f</ID>
+    <ID>MagicNumber:PureBlack.kt:0.4f</ID>
+    <ID>MagicNumber:PureBlack.kt:0.5f</ID>
+    <ID>MagicNumber:PureBlack.kt:0.6f</ID>
+    <ID>MagicNumber:QrStep.kt:3</ID>
+    <ID>MagicNumber:RangeReadTest.kt:RangeReadTest$10</ID>
+    <ID>MagicNumber:RangeReadTest.kt:RangeReadTest$150</ID>
+    <ID>MagicNumber:RangeReadTest.kt:RangeReadTest$30</ID>
+    <ID>MagicNumber:RangeReadTest.kt:RangeReadTest$80</ID>
+    <ID>MagicNumber:RangeReadTest.kt:RangeReadTest$90</ID>
+    <ID>MagicNumber:RecentTileSkeleton.kt:0.8f</ID>
+    <ID>MagicNumber:ReleaseUpgradeMigrationTest.kt:ReleaseUpgradeMigrationTest$7</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$100_000L</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$1_000L</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$1_700_000_000_000L</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$20</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$25L</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$2_000</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$2_000L</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$30L</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$3_000</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$3_000L</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$4_000</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$4_000L</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$5_000</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$5_000L</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$6_000</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$6_000L</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$7_000</ID>
+    <ID>MagicNumber:RemoteChangesSyncTest.kt:RemoteChangesSyncTest$7_000L</ID>
+    <ID>MagicNumber:RepeatSyncTest.kt:RepeatSyncTest$20</ID>
+    <ID>MagicNumber:RepeatSyncTest.kt:RepeatSyncTest$21</ID>
+    <ID>MagicNumber:RepeatSyncTest.kt:RepeatSyncTest$22</ID>
+    <ID>MagicNumber:RepeatSyncTest.kt:RepeatSyncTest$23</ID>
+    <ID>MagicNumber:RepeatSyncTest.kt:RepeatSyncTest$24</ID>
+    <ID>MagicNumber:RepeatSyncTest.kt:RepeatSyncTest$30</ID>
+    <ID>MagicNumber:RepeatSyncTest.kt:RepeatSyncTest$31</ID>
+    <ID>MagicNumber:RunCatchingCancellableTest.kt:RunCatchingCancellableTest$42</ID>
+    <ID>MagicNumber:ScrollbarDefaults.kt:50</ID>
+    <ID>MagicNumber:SearchPagingTest.kt:SearchPagingTest$5000</ID>
+    <ID>MagicNumber:SearchPagingTest.kt:SearchPagingTest$600</ID>
+    <ID>MagicNumber:SettingsClickRow.kt:0.38f</ID>
+    <ID>MagicNumber:SheetGrid.kt:14</ID>
+    <ID>MagicNumber:SheetGrid.kt:26</ID>
+    <ID>MagicNumber:SheetGrid.kt:260</ID>
+    <ID>MagicNumber:SheetGrid.kt:56</ID>
+    <ID>MagicNumber:SheetGrid.kt:7</ID>
+    <ID>MagicNumber:SplitFileMoveRebuildTest.kt:SplitFileMoveRebuildTest$10</ID>
+    <ID>MagicNumber:SplitFileMoveRebuildTest.kt:SplitFileMoveRebuildTest$10L</ID>
+    <ID>MagicNumber:SplitFileMoveRebuildTest.kt:SplitFileMoveRebuildTest$11</ID>
+    <ID>MagicNumber:SplitFileMoveRebuildTest.kt:SplitFileMoveRebuildTest$12</ID>
+    <ID>MagicNumber:SplitFileSyncTest.kt:SplitFileSyncTest$10</ID>
+    <ID>MagicNumber:SplitFileSyncTest.kt:SplitFileSyncTest$10L</ID>
+    <ID>MagicNumber:SplitFileSyncTest.kt:SplitFileSyncTest$11</ID>
+    <ID>MagicNumber:SplitFileSyncTest.kt:SplitFileSyncTest$12</ID>
+    <ID>MagicNumber:SplitFileSyncTest.kt:SplitFileSyncTest$20</ID>
+    <ID>MagicNumber:SplitFileSyncTest.kt:SplitFileSyncTest$3</ID>
+    <ID>MagicNumber:SplitReuploadCancelTest.kt:SplitReuploadCancelTest$10L</ID>
+    <ID>MagicNumber:SpreadsheetPreviewTest.kt:SpreadsheetPreviewTest$400f</ID>
+    <ID>MagicNumber:StaleLocalCopyTest.kt:StaleLocalCopyTest$1024</ID>
+    <ID>MagicNumber:StaleLocalCopyTest.kt:StaleLocalCopyTest$1536</ID>
+    <ID>MagicNumber:StaleLocalCopyTest.kt:StaleLocalCopyTest$512</ID>
+    <ID>MagicNumber:StepHeader.kt:100</ID>
+    <ID>MagicNumber:StorageSection.kt:1024</ID>
+    <ID>MagicNumber:StorageSection.kt:256L</ID>
+    <ID>MagicNumber:StreamCrypto.kt:StreamCrypto$4</ID>
+    <ID>MagicNumber:StreamCrypto.kt:StreamCrypto$9</ID>
+    <ID>MagicNumber:StreamCryptoTest.kt:StreamCryptoTest$100</ID>
+    <ID>MagicNumber:StreamCryptoTest.kt:StreamCryptoTest$1000</ID>
+    <ID>MagicNumber:StreamCryptoTest.kt:StreamCryptoTest$5</ID>
+    <ID>MagicNumber:StreamedFrameSource.kt:StreamedFrameSource$1024</ID>
+    <ID>MagicNumber:StreamedImageTest.kt:StreamedImageTest$10</ID>
+    <ID>MagicNumber:TdLibTelegramClient.kt:TdLibTelegramClient$1000L</ID>
+    <ID>MagicNumber:TdLibTelegramClient.kt:TdLibTelegramClient$400</ID>
+    <ID>MagicNumber:TdLibTelegramClient.kt:TdLibTelegramClient$500</ID>
+    <ID>MagicNumber:TelegramAuthRepositoryImpl.kt:TelegramAuthRepositoryImpl$16</ID>
+    <ID>MagicNumber:TelegramAuthRepositoryImpl.kt:TelegramAuthRepositoryImpl$401</ID>
+    <ID>MagicNumber:TransferQueueDrainer.kt:TransferQueueDrainer$1000L</ID>
+    <ID>MagicNumber:TransferQueueWorker.kt:TransferQueueWorker$100</ID>
+    <ID>MagicNumber:TransferTaskTest.kt:TransferTaskTest$0.5f</ID>
+    <ID>MagicNumber:TransferTaskTest.kt:TransferTaskTest$100</ID>
+    <ID>MagicNumber:TransferTaskTest.kt:TransferTaskTest$1000</ID>
+    <ID>MagicNumber:TransferTaskTest.kt:TransferTaskTest$150</ID>
+    <ID>MagicNumber:TransferTaskTest.kt:TransferTaskTest$50</ID>
+    <ID>MagicNumber:TransferTaskTest.kt:TransferTaskTest$500</ID>
+    <ID>MagicNumber:TransferTaskTest.kt:TransferTaskTest$50L</ID>
+    <ID>MagicNumber:TransferTotalsTest.kt:TransferTotalsTest$400L</ID>
+    <ID>MagicNumber:TransferTotalsTest.kt:TransferTotalsTest$40L</ID>
+    <ID>MagicNumber:TrashExpiryCalculatorTest.kt:TrashExpiryCalculatorTest$30</ID>
+    <ID>MagicNumber:TrashExpiryCalculatorTest.kt:TrashExpiryCalculatorTest$7</ID>
+    <ID>MagicNumber:TrashExpiryCalculatorTest.kt:TrashExpiryCalculatorTest$70</ID>
+    <ID>MagicNumber:UnhideActionTest.kt:UnhideActionTest$5000</ID>
+    <ID>MagicNumber:UnhideTest.kt:UnhideTest$4</ID>
+    <ID>MagicNumber:UnknownFieldsTest.kt:UnknownFieldsTest$20</ID>
+    <ID>MagicNumber:UnknownFieldsTest.kt:UnknownFieldsTest$3_000</ID>
+    <ID>MagicNumber:UploadVerifierTest.kt:UploadVerifierTest$10</ID>
+    <ID>MagicNumber:ValidateUploadUseCaseTest.kt:ValidateUploadUseCaseTest$4</ID>
+    <ID>MagicNumber:ValidateUploadUseCaseTest.kt:ValidateUploadUseCaseTest$4000</ID>
+    <ID>MagicNumber:ValidateUploadUseCaseTest.kt:ValidateUploadUseCaseTest$8000</ID>
+    <ID>MagicNumber:VlcTracks.kt:3</ID>
+    <ID>MagicNumber:VlcTracks.kt:6</ID>
+    <ID>MatchingDeclarationName:DeleteConsentRequest.desktop.kt:DeleteConsentRequest</ID>
+    <ID>NestedBlockDepth:PublishOutboxDrainer.kt:PublishOutboxDrainer$suspend fun drain: Boolean</ID>
+    <ID>ReturnCount:AndroidFileImporter.kt:AndroidFileImporter$private fun import: ImportedFile?</ID>
+    <ID>ReturnCount:AndroidThumbnailStore.kt:AndroidThumbnailStore$override suspend fun telegramThumbnailFile: File?</ID>
+    <ID>ReturnCount:AndroidThumbnailStore.kt:AndroidThumbnailStore$override suspend fun thumbnailBytes: ByteArray?</ID>
+    <ID>ReturnCount:AndroidThumbnailStore.kt:AndroidThumbnailStore$private fun decodeApkIcon: Bitmap?</ID>
+    <ID>ReturnCount:AndroidThumbnailStore.kt:AndroidThumbnailStore$private suspend fun fetchIconBytes: ByteArray?</ID>
+    <ID>ReturnCount:AndroidThumbnailStore.kt:AndroidThumbnailStore$private suspend fun fetchRemoteThumbnail: ByteArray?</ID>
+    <ID>ReturnCount:AndroidThumbnailStore.kt:AndroidThumbnailStore$private suspend fun generate: ByteArray?</ID>
+    <ID>ReturnCount:AndroidThumbnailStore.kt:AndroidThumbnailStore$private suspend fun linkThumbnail: Bitmap?</ID>
+    <ID>ReturnCount:AndroidThumbnailStore.kt:AndroidThumbnailStore$private suspend fun streamedThumbnail: ByteArray?</ID>
+    <ID>ReturnCount:AnimatedGif.kt:internal fun decodeAnimatedGif: AnimatedImage?</ID>
+    <ID>ReturnCount:ApkIconExtractor.kt:ApkIconExtractor$fun extractIconBytes: ByteArray?</ID>
+    <ID>ReturnCount:AudioArtwork.kt:AudioArtwork$private fun findAtom: Pair&lt;Long, Long&gt;?</ID>
+    <ID>ReturnCount:AudioArtwork.kt:AudioArtwork$private fun flacPicture: ByteArray?</ID>
+    <ID>ReturnCount:AudioArtwork.kt:AudioArtwork$private fun id3Picture: ByteArray?</ID>
+    <ID>ReturnCount:AudioArtwork.kt:AudioArtwork$private fun terminatorEnd: Int</ID>
+    <ID>ReturnCount:AutoDownload.kt:AutoDownload$fun allows: Boolean</ID>
+    <ID>ReturnCount:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun adoptLinkedUpload: Boolean</ID>
+    <ID>ReturnCount:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun adoptUploadedCopy: Boolean</ID>
+    <ID>ReturnCount:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun reviveTrashedUpload: Boolean</ID>
+    <ID>ReturnCount:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun runBackup: AppResult&lt;String?&gt;</ID>
+    <ID>ReturnCount:BufferedMediaByteSource.kt:BufferedMediaByteSource$override suspend fun read: ByteArray</ID>
+    <ID>ReturnCount:ByteSourceMediaDataSource.kt:ByteSourceMediaDataSource$override fun readAt: Int</ID>
+    <ID>ReturnCount:CaptureTime.kt:CaptureTime$private fun parse: Long?</ID>
+    <ID>ReturnCount:ChannelRepositoryImpl.kt:ChannelRepositoryImpl$override suspend fun backupFolders: Set&lt;String&gt;</ID>
+    <ID>ReturnCount:ChannelRepositoryImpl.kt:ChannelRepositoryImpl$override suspend fun setPhoto: AppResult&lt;Unit&gt;</ID>
+    <ID>ReturnCount:ChannelRepositoryImpl.kt:ChannelRepositoryImpl$override suspend fun switchTo: AppResult&lt;Unit&gt;</ID>
+    <ID>ReturnCount:CountingBackupSessionTracker.kt:CountingBackupSessionTracker$override suspend fun refresh</ID>
+    <ID>ReturnCount:CsvReader.kt:CsvReader$private fun decode: String</ID>
+    <ID>ReturnCount:DecideBackupActionUseCase.kt:DecideBackupActionUseCase$operator fun invoke: BackupDecision</ID>
+    <ID>ReturnCount:DesktopFileRevealer.kt:DesktopFileRevealer$override fun reveal: Boolean</ID>
+    <ID>ReturnCount:DesktopMaintenanceScheduler.kt:DesktopMaintenanceScheduler$private suspend fun checkForUpdate</ID>
+    <ID>ReturnCount:DesktopTelegramClient.kt:DesktopTelegramClient$override suspend fun fetchThumbnail: ByteArray?</ID>
+    <ID>ReturnCount:DesktopTelegramClient.kt:DesktopTelegramClient$private fun TdApi.Message.remoteDocument: RemoteDocument?</ID>
+    <ID>ReturnCount:DesktopTelegramClient.kt:DesktopTelegramClient$private suspend fun matchStorageChat: Long?</ID>
+    <ID>ReturnCount:DesktopTelegramClient.kt:DesktopTelegramClient$private suspend fun previewImagePath: String?</ID>
+    <ID>ReturnCount:DesktopTelegramClient.kt:private fun TdApi.File.readyPath: String?</ID>
+    <ID>ReturnCount:DesktopThumbnailStore.kt:DesktopThumbnailStore$override suspend fun telegramThumbnailFile: File?</ID>
+    <ID>ReturnCount:DesktopThumbnailStore.kt:DesktopThumbnailStore$override suspend fun thumbnailBytes: ByteArray?</ID>
+    <ID>ReturnCount:DesktopThumbnailStore.kt:DesktopThumbnailStore$private suspend fun cachedBytes: ByteArray?</ID>
+    <ID>ReturnCount:DesktopThumbnailStore.kt:DesktopThumbnailStore$private suspend fun fetchIconBytes: ByteArray?</ID>
+    <ID>ReturnCount:DesktopThumbnailStore.kt:DesktopThumbnailStore$private suspend fun fetchRemoteThumbnail: ByteArray?</ID>
+    <ID>ReturnCount:DesktopThumbnailStore.kt:DesktopThumbnailStore$private suspend fun generate: ByteArray?</ID>
+    <ID>ReturnCount:DesktopThumbnailStore.kt:DesktopThumbnailStore$private suspend fun linkThumbnail: BufferedImage?</ID>
+    <ID>ReturnCount:DesktopThumbnailStore.kt:DesktopThumbnailStore$private suspend fun streamedThumbnail: ByteArray?</ID>
+    <ID>ReturnCount:DirectoryExpansion.kt:fun expandDirectory: List&lt;ImportSource&gt;?</ID>
+    <ID>ReturnCount:DocumentTreePaths.kt:DocumentTreePaths$fun treeToFilePath: String?</ID>
+    <ID>ReturnCount:DocumentTreePaths.kt:DocumentTreePaths$private fun removableVolumeRoot: String?</ID>
+    <ID>ReturnCount:DriveFolderMapper.kt:DriveFolderMapper$fun relativeFolder: String</ID>
+    <ID>ReturnCount:EmbeddedPreview.kt:EmbeddedPreview$private fun epubCover: ByteArray?</ID>
+    <ID>ReturnCount:EmbeddedPreview.kt:EmbeddedPreview$private fun readEntry: ByteArray?</ID>
+    <ID>ReturnCount:FakeTelegram.kt:FakeTelegram$override fun downloadDocument: Flow&lt;TelegramDownloadEvent&gt;</ID>
+    <ID>ReturnCount:FieldChoice.kt:FieldChoice$fun keepsLocal: Boolean</ID>
+    <ID>ReturnCount:FieldChoice.kt:FieldChoice$fun remoteChanged: Boolean</ID>
+    <ID>ReturnCount:FileManifestPublisher.kt:FileManifestPublisher$suspend fun publish: AppResult&lt;Unit&gt;</ID>
+    <ID>ReturnCount:FileNameUtils.kt:FileNameUtils$fun isCopyOf: Boolean</ID>
+    <ID>ReturnCount:FilePartialDownload.kt:FilePartialDownload.Companion$fun open: FilePartialDownload?</ID>
+    <ID>ReturnCount:FileRepositoryImpl.kt:FileRepositoryImpl$override suspend fun deleteLocalCopy: AppResult&lt;LocalCleanup&gt;</ID>
+    <ID>ReturnCount:FileRepositoryImpl.kt:FileRepositoryImpl$override suspend fun findDuplicate: DriveFile?</ID>
+    <ID>ReturnCount:FileRepositoryImpl.kt:FileRepositoryImpl$override suspend fun importLocalFile: AppResult&lt;DriveFile&gt;</ID>
+    <ID>ReturnCount:FileRepositoryImpl.kt:FileRepositoryImpl$override suspend fun readNote: AppResult&lt;String&gt;</ID>
+    <ID>ReturnCount:FileRepositoryImpl.kt:FileRepositoryImpl$override suspend fun renameFile: AppResult&lt;Unit&gt;</ID>
+    <ID>ReturnCount:FileRepositoryImpl.kt:FileRepositoryImpl$override suspend fun renameFolder: AppResult&lt;Unit&gt;</ID>
+    <ID>ReturnCount:FileRepositoryImpl.kt:FileRepositoryImpl$override suspend fun reviveTrashedCopy: DriveFile?</ID>
+    <ID>ReturnCount:FileRepositoryImpl.kt:FileRepositoryImpl$private fun holdsSameContent: Boolean</ID>
+    <ID>ReturnCount:FileRepositoryImpl.kt:FileRepositoryImpl$private suspend fun fetchNoteBody: String?</ID>
+    <ID>ReturnCount:FileWrappedKeyRepository.kt:FileWrappedKeyRepository$@Synchronized override fun get: ByteArray?</ID>
+    <ID>ReturnCount:FileWrappedKeyRepository.kt:FileWrappedKeyRepository$@Synchronized override fun getOrCreate: ByteArray</ID>
+    <ID>ReturnCount:FileWrappedKeyRepository.kt:FileWrappedKeyRepository$private fun cachedOrNull: ByteArray?</ID>
+    <ID>ReturnCount:FolderIcons.kt:FolderIcons$fun indicesOf: Pair&lt;Int, Int?&gt;?</ID>
+    <ID>ReturnCount:FolderOwnershipRepair.kt:FolderOwnershipRepair$private suspend fun repair: Int</ID>
+    <ID>ReturnCount:FolderPathResolver.kt:FolderPathResolver$suspend fun resolveExisting: String?</ID>
+    <ID>ReturnCount:FolderStateMerge.kt:FolderStateMerge$private fun survivorOf: String?</ID>
+    <ID>ReturnCount:FolderStateSynchronizer.kt:FolderStateSynchronizer$private fun survivorIn: String?</ID>
+    <ID>ReturnCount:FolderStateSynchronizer.kt:FolderStateSynchronizer$private suspend fun read: RemoteFolderRead</ID>
+    <ID>ReturnCount:FragmentedMp4.kt:FragmentedMp4$fun isFragmented: Boolean</ID>
+    <ID>ReturnCount:FragmentedMp4.kt:FragmentedMp4$private fun boxAt: Box?</ID>
+    <ID>ReturnCount:FragmentedMp4.kt:FragmentedMp4$private fun hasChild: Boolean</ID>
+    <ID>ReturnCount:FragmentedMp4.kt:FragmentedMp4$private fun readHttp: ByteArray?</ID>
+    <ID>ReturnCount:IndexSnapshot.kt:IndexSnapshot$suspend fun load: List&lt;RemoteDocument&gt;</ID>
+    <ID>ReturnCount:IndexSnapshot.kt:IndexSnapshot$suspend fun refresh</ID>
+    <ID>ReturnCount:InstanceSignal.kt:InstanceSignal$fun requestShow: Boolean</ID>
+    <ID>ReturnCount:KeyBackupRepositoryImpl.kt:KeyBackupRepositoryImpl$private suspend fun backupForUnmarkedDrive: RemoteDocument?</ID>
+    <ID>ReturnCount:KeyBackupRepositoryImpl.kt:KeyBackupRepositoryImpl$private suspend fun existingBackup: RemoteDocument?</ID>
+    <ID>ReturnCount:KeyboardCollectionState.kt:KeyboardCollectionState$internal fun handle: Boolean</ID>
+    <ID>ReturnCount:KeyboardCollectionState.kt:KeyboardCollectionState$private fun acrossMove: Boolean</ID>
+    <ID>ReturnCount:KeyboardCollectionState.kt:KeyboardCollectionState$private fun atVerticalEdge: Boolean</ID>
+    <ID>ReturnCount:LinuxMeteredProbe.kt:LinuxMeteredProbe$override fun isMetered: Boolean?</ID>
+    <ID>ReturnCount:LocalStreamServer.kt:LocalStreamServer$private fun parseRange: LongRange?</ID>
+    <ID>ReturnCount:LocalStreamServer.kt:LocalStreamServer$private fun readLine: String?</ID>
+    <ID>ReturnCount:LocalStreamServer.kt:LocalStreamServer$private fun readRequest: StreamRequest?</ID>
+    <ID>ReturnCount:LocalStreamServer.kt:LocalStreamServer$private fun respond</ID>
+    <ID>ReturnCount:MainScaffold.kt:private fun NavDestination?.belongsTo: Boolean</ID>
+    <ID>ReturnCount:MakeAvailableOfflineUseCase.kt:MakeAvailableOfflineUseCase$suspend operator fun invoke: Int</ID>
+    <ID>ReturnCount:MediaByteSourceReading.kt:suspend fun MediaByteSource.readFully: ByteArray?</ID>
+    <ID>ReturnCount:MediaSourceFactory.kt:MediaSourceFactory$fun sourceFor: MediaByteSource?</ID>
+    <ID>ReturnCount:MediaSourceFactory.kt:MediaSourceFactory$suspend fun sourceFor: MediaByteSource?</ID>
+    <ID>ReturnCount:MediaStoreDownloadWriter.kt:MediaStoreDownloadWriter$@RequiresApi(Build.VERSION_CODES.Q) private fun writeThroughMediaStore: String?</ID>
+    <ID>ReturnCount:MediaStoreLocalCopyDeleter.kt:MediaStoreLocalCopyDeleter$override fun delete: LocalCleanup</ID>
+    <ID>ReturnCount:MediaStoreLocalCopyDeleter.kt:MediaStoreLocalCopyDeleter$private fun deleteOne: Boolean</ID>
+    <ID>ReturnCount:MediaStorePartialDownload.kt:MediaStorePartialDownload.Companion$fun open: MediaStorePartialDownload?</ID>
+    <ID>ReturnCount:MediaStreamServer.kt:MediaStreamServer$private fun parseRange: Pair&lt;Long, Long&gt;?</ID>
+    <ID>ReturnCount:MediaSweepWorker.kt:MediaSweepWorker$override suspend fun doWork: Result</ID>
+    <ID>ReturnCount:MediaWatchWorker.kt:MediaWatchWorker$override suspend fun doWork: Result</ID>
+    <ID>ReturnCount:MergedFolders.kt:MergedFolders$fun survivorOf: String?</ID>
+    <ID>ReturnCount:NavigationTransitions.kt:NavigationTransitions$fun AnimatedContentTransitionScope&lt;NavBackStackEntry&gt;.movesForward: Boolean</ID>
+    <ID>ReturnCount:PageWindow.kt:PageWindow$fun keepAround: Boolean</ID>
+    <ID>ReturnCount:PartedMediaByteSource.kt:PartedMediaByteSource$private suspend fun preloadNext</ID>
+    <ID>ReturnCount:PartedMediaByteSource.kt:PartedMediaByteSource$private suspend fun readEncrypted: ByteArray</ID>
+    <ID>ReturnCount:PartedMediaByteSource.kt:PartedMediaByteSource$private suspend fun readRange: ByteArray</ID>
+    <ID>ReturnCount:PartedTelegramDataSource.kt:PartedTelegramDataSource$override fun read: Int</ID>
+    <ID>ReturnCount:PipController.kt:PipController$fun enter: Boolean</ID>
+    <ID>ReturnCount:PlayerGestures.kt:private fun systemBrightness: Float</ID>
+    <ID>ReturnCount:PreviewContentResolver.kt:PreviewContentResolver$private suspend fun fetchToCache: File?</ID>
+    <ID>ReturnCount:PreviewViewModel.kt:PreviewViewModel$fun copyableImagePath: String?</ID>
+    <ID>ReturnCount:PreviewViewModel.kt:PreviewViewModel$fun onPageShown</ID>
+    <ID>ReturnCount:ProxyLink.kt:ProxyLink$fun parse: TelegramProxy?</ID>
+    <ID>ReturnCount:ProxyProbe.kt:ProxyProbe$private fun socks5: ProxyProbeResult</ID>
+    <ID>ReturnCount:ProxyRepositoryImpl.kt:ProxyRepositoryImpl$private fun unseal: String?</ID>
+    <ID>ReturnCount:PublishOutboxDrainer.kt:PublishOutboxDrainer$private suspend fun replayDeletes: Boolean</ID>
+    <ID>ReturnCount:PublishOutboxDrainer.kt:PublishOutboxDrainer$suspend fun drain: Boolean</ID>
+    <ID>ReturnCount:ScheduledBackupWorker.kt:ScheduledBackupWorker$override suspend fun doWork: Result</ID>
+    <ID>ReturnCount:SettingsRepositoryImpl.kt:SettingsRepositoryImpl$override suspend fun getTelegramCredentials: TelegramCredentials?</ID>
+    <ID>ReturnCount:StreamedFrameSource.kt:StreamedFrameSource$private suspend fun &lt;T : Any&gt; grabFrom: T?</ID>
+    <ID>ReturnCount:StreamedFrameSource.kt:StreamedFrameSource$private suspend fun partsOf: List&lt;MediaPart&gt;?</ID>
+    <ID>ReturnCount:StreamedFrameSource.kt:StreamedFrameSource$suspend fun &lt;T : Any&gt; grab: T?</ID>
+    <ID>ReturnCount:SyncRepositoryImpl.kt:SyncRepositoryImpl$override suspend fun catchUpWithRemote: AppResult&lt;SyncStats&gt;?</ID>
+    <ID>ReturnCount:SyncRepositoryImpl.kt:SyncRepositoryImpl$private fun splitCountOfDamagedFirstPart: Int?</ID>
+    <ID>ReturnCount:SyncRepositoryImpl.kt:SyncRepositoryImpl$private suspend fun reconcile: ReconcileResult</ID>
+    <ID>ReturnCount:SyncRepositoryImpl.kt:SyncRepositoryImpl$private suspend fun resolveFolder: String?</ID>
+    <ID>ReturnCount:TdLibTelegramClient.kt:TdLibTelegramClient$override suspend fun fetchThumbnail: ByteArray?</ID>
+    <ID>ReturnCount:TdLibTelegramClient.kt:TdLibTelegramClient$private fun TdApi.Message.remoteDocument: RemoteDocument?</ID>
+    <ID>ReturnCount:TdLibTelegramClient.kt:TdLibTelegramClient$private fun currentNetworkType: TdApi.NetworkType</ID>
+    <ID>ReturnCount:TdLibTelegramClient.kt:TdLibTelegramClient$private suspend fun matchStorageChat: Long?</ID>
+    <ID>ReturnCount:TdLibTelegramClient.kt:TdLibTelegramClient$private suspend fun previewImagePath: String?</ID>
+    <ID>ReturnCount:TdLibTelegramClient.kt:private fun TdApi.File.readyPath: String?</ID>
+    <ID>ReturnCount:TelegramDataSource.kt:TelegramDataSource$override fun read: Int</ID>
+    <ID>ReturnCount:TelegramMediaByteSource.kt:TelegramMediaByteSource$override suspend fun read: ByteArray</ID>
+    <ID>ReturnCount:TelegramSession.kt:TelegramSession$suspend fun ensureReady: Boolean</ID>
+    <ID>ReturnCount:TransferExecutor.kt:TransferExecutor$private suspend fun downloadInParts: TransferOutcome</ID>
+    <ID>ReturnCount:TransferExecutor.kt:TransferExecutor$private suspend fun executeDownload: TransferOutcome</ID>
+    <ID>ReturnCount:TransferExecutor.kt:TransferExecutor$private suspend fun executeUpload: TransferOutcome</ID>
+    <ID>ReturnCount:TransferExecutor.kt:TransferExecutor$private suspend fun finalizeDownload: TransferOutcome</ID>
+    <ID>ReturnCount:TransferExecutor.kt:TransferExecutor$private suspend fun finishParts: TransferOutcome</ID>
+    <ID>ReturnCount:TransferExecutor.kt:TransferExecutor$private suspend fun releaseLocalCopy</ID>
+    <ID>ReturnCount:TransferExecutor.kt:TransferExecutor$private suspend fun reuseExistingCopy: TransferOutcome?</ID>
+    <ID>ReturnCount:TransferExecutor.kt:TransferExecutor$private suspend fun sourceGone: Boolean</ID>
+    <ID>ReturnCount:TransferQueueDrainer.kt:TransferQueueDrainer$private suspend fun runTransfer</ID>
+    <ID>ReturnCount:TransferQueueWorker.kt:TransferQueueWorker$override suspend fun doWork: Result</ID>
+    <ID>ReturnCount:TransferQueueWorker.kt:TransferQueueWorker$private suspend fun driveNameOf: String?</ID>
+    <ID>ReturnCount:TransferRepositoryImpl.kt:TransferRepositoryImpl$override suspend fun enqueueDownload: AppResult&lt;String&gt;</ID>
+    <ID>ReturnCount:TransferRepositoryImpl.kt:TransferRepositoryImpl$private suspend fun enqueue: AppResult&lt;String&gt;</ID>
+    <ID>ReturnCount:TransferRow.kt:@Composable private fun transferRate: String</ID>
+    <ID>ReturnCount:TrashRepositoryImpl.kt:TrashRepositoryImpl$override suspend fun clearExpired: AppResult&lt;Int&gt;</ID>
+    <ID>ReturnCount:TrashRepositoryImpl.kt:TrashRepositoryImpl$override suspend fun deleteFilesPermanently: AppResult&lt;Unit&gt;</ID>
+    <ID>ReturnCount:TrashRepositoryImpl.kt:TrashRepositoryImpl$private suspend fun restoreAncestors</ID>
+    <ID>ReturnCount:UpdateCheckWorker.kt:UpdateCheckWorker$override suspend fun doWork: Result</ID>
+    <ID>ReturnCount:UpdateChecker.kt:UpdateChecker$private fun isNewer: Boolean</ID>
+    <ID>ReturnCount:UploadVerifier.kt:UploadVerifier$private suspend fun checkPiece: UploadCheck</ID>
+    <ID>ReturnCount:VlcFrameGrabber.kt:VlcFrameGrabber$fun grab: BufferedImage?</ID>
+    <ID>ReturnCount:VlcFrameGrabber.kt:VlcFrameGrabber$private fun grabAt: BufferedImage?</ID>
+    <ID>ReturnCount:VlcPlayback.kt:VlcPlayback$private fun appImageBundle: VlcBundle?</ID>
+    <ID>ReturnCount:VlcPlayback.kt:VlcPlayback$private fun bundled: VlcBundle?</ID>
+    <ID>ReturnCount:WindowsFullscreen.kt:WindowsFullscreen$private fun enter</ID>
+    <ID>ReturnCount:WindowsMeteredProbe.kt:WindowsMeteredProbe$override fun isMetered: Boolean?</ID>
+    <ID>StringShouldBeRawString:DesktopAutoStart.kt:DesktopAutoStart.Companion$"Software\\Microsoft\\Windows\\CurrentVersion\\Run"</ID>
+    <ID>StringShouldBeRawString:DriveFolderMapperTest.kt:DriveFolderMapperTest$"C:\\Users\\you\\Pictures\\Trip"</ID>
+    <ID>StringShouldBeRawString:DriveFolderMapperTest.kt:DriveFolderMapperTest$"C:\\Users\\you\\Pictures\\a.jpg"</ID>
+    <ID>StringShouldBeRawString:DriveFolderMapperTest.kt:DriveFolderMapperTest$"\\\\nas\\media\\Photos"</ID>
+    <ID>StringShouldBeRawString:DriveFolderMapperTest.kt:DriveFolderMapperTest$"c:\\users\\YOU\\Pictures"</ID>
+    <ID>StringShouldBeRawString:DriveFolderMapperTest.kt:DriveFolderMapperTest$"c:\\users\\you\\Pictures"</ID>
+    <ID>StringShouldBeRawString:ExternalMediaPlayer.kt:ExternalMediaPlayer$"$programFilesX86\\DAUM\\PotPlayer\\PotPlayerMini.exe"</ID>
+    <ID>StringShouldBeRawString:ExternalMediaPlayer.kt:ExternalMediaPlayer$"$programFilesX86\\VideoLAN\\VLC\\vlc.exe"</ID>
+    <ID>StringShouldBeRawString:ExternalMediaPlayer.kt:ExternalMediaPlayer$"$programFiles\\DAUM\\PotPlayer\\PotPlayerMini64.exe"</ID>
+    <ID>StringShouldBeRawString:ExternalMediaPlayer.kt:ExternalMediaPlayer$"$programFiles\\VideoLAN\\VLC\\vlc.exe"</ID>
+    <ID>StringShouldBeRawString:FileNameUtils.kt:FileNameUtils$"[\\\\/:*?\"&lt;&gt;|\\x00-\\x1F]"</ID>
+    <ID>StringShouldBeRawString:MarkdownTextTest.kt:MarkdownTextTest$"# Title\n\n- first item\n\n" + "| Name | Size |\n|---|---|\n| a.txt | 12 KB |\n\n" + "[Site](https://example.com)"</ID>
+    <ID>StringShouldBeRawString:OwnWritesTest.kt:OwnWritesTest$"td1:{\"n\":\"a.jpg\"}"</ID>
+    <ID>StringShouldBeRawString:OwnWritesTest.kt:OwnWritesTest$"td1:{\"n\":\"b.jpg\"}"</ID>
+    <ID>StringShouldBeRawString:TestPdf.kt:TestPdf$"${index + 1} 0 obj\n$body\nendobj\n"</ID>
+    <ID>StringShouldBeRawString:TestPdf.kt:TestPdf$"trailer\n&lt;&lt; /Size ${objects.size + 1} /Root 1 0 R &gt;&gt;\nstartxref\n$xref\n%%EOF\n"</ID>
+    <ID>StringShouldBeRawString:TestPdf.kt:TestPdf$"xref\n0 ${objects.size + 1}\n0000000000 65535 f \n"</ID>
+    <ID>StringShouldBeRawString:TestPdf.kt:TestPdf$objects += "&lt;&lt; /Length ${stream.length} &gt;&gt;\nstream\n$stream\nendstream"</ID>
+    <ID>SwallowedException:PartedMediaByteSource.kt:PartedMediaByteSource$e: IOException</ID>
+    <ID>SwallowedException:PartedMediaByteSource.kt:PartedMediaByteSource$e: TimeoutCancellationException</ID>
+    <ID>ThrowsCount:DesktopTelegramClient.kt:DesktopTelegramClient$override suspend fun copyDocument: RemoteDocument</ID>
+    <ID>ThrowsCount:StreamCrypto.kt:StreamCrypto$fun decryptStream</ID>
+    <ID>ThrowsCount:TdLibTelegramClient.kt:TdLibTelegramClient$override suspend fun copyDocument: RemoteDocument</ID>
+    <ID>TooGenericExceptionCaught:KeyBackupRepositoryImpl.kt:KeyBackupRepositoryImpl$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:LocalStreamServer.kt:LocalStreamServer$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:OpenedPdf.kt:OpenedPdf.Companion$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:PartUploader.kt:PartUploader$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:PartedTelegramDataSource.kt:PartedTelegramDataSource$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:RunCatchingCancellable.kt:e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:TelegramDataSource.kt:TelegramDataSource$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:TelegramMediaByteSource.kt:TelegramMediaByteSource$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:TransferExecutor.kt:TransferExecutor$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:TransferQueueDrainer.kt:TransferQueueDrainer$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:UploadVerifier.kt:UploadVerifier$e: Exception</ID>
+    <ID>TooManyFunctions:AndroidThumbnailStore.kt:AndroidThumbnailStore : ThumbnailStore</ID>
+    <ID>TooManyFunctions:BackupDao.kt:BackupDao</ID>
+    <ID>TooManyFunctions:BackupRepositoryImpl.kt:BackupRepositoryImpl : BackupRepository</ID>
+    <ID>TooManyFunctions:BackupScanTest.kt:BackupScanTest</ID>
+    <ID>TooManyFunctions:CacheRepositoryImpl.kt:CacheRepositoryImpl : CacheRepository</ID>
+    <ID>TooManyFunctions:CaptionOverrideTest.kt:CaptionOverrideTest</ID>
+    <ID>TooManyFunctions:ChannelRepository.kt:ChannelRepository</ID>
+    <ID>TooManyFunctions:ChannelRepositoryImpl.kt:ChannelRepositoryImpl : ChannelRepository</ID>
+    <ID>TooManyFunctions:CrossDriveFolderTest.kt:CrossDriveFolderTest</ID>
+    <ID>TooManyFunctions:DesktopTelegramClient.kt:DesktopTelegramClient : TelegramClient</ID>
+    <ID>TooManyFunctions:DesktopThumbnailStore.kt:DesktopThumbnailStore : ThumbnailStore</ID>
+    <ID>TooManyFunctions:DriveKeys.kt:DriveKeys</ID>
+    <ID>TooManyFunctions:EvaluateExclusionsUseCaseTest.kt:EvaluateExclusionsUseCaseTest</ID>
+    <ID>TooManyFunctions:FakeTelegram.kt:FakeTelegram : TelegramClient</ID>
+    <ID>TooManyFunctions:FileDao.kt:FileDao</ID>
+    <ID>TooManyFunctions:FileQueryBuilder.kt:FileQueryBuilder</ID>
+    <ID>TooManyFunctions:FileRepository.kt:FileRepository</ID>
+    <ID>TooManyFunctions:FileRepositoryImpl.kt:FileRepositoryImpl : FileRepository</ID>
+    <ID>TooManyFunctions:FilesViewModel.kt:FilesViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:FolderDao.kt:FolderDao</ID>
+    <ID>TooManyFunctions:FolderMergeSyncTest.kt:FolderMergeSyncTest</ID>
+    <ID>TooManyFunctions:FolderStateMergeTest.kt:FolderStateMergeTest</ID>
+    <ID>TooManyFunctions:FolderStateSynchronizer.kt:FolderStateSynchronizer</ID>
+    <ID>TooManyFunctions:GalleryQueryTest.kt:GalleryQueryTest</ID>
+    <ID>TooManyFunctions:GalleryViewModel.kt:GalleryViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:HomeViewModel.kt:HomeViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:KeyBackupRepositoryImpl.kt:KeyBackupRepositoryImpl : KeyBackupRepository</ID>
+    <ID>TooManyFunctions:KeyboardCollectionState.kt:KeyboardCollectionState</ID>
+    <ID>TooManyFunctions:NavigationTransitions.kt:NavigationTransitions</ID>
+    <ID>TooManyFunctions:OnboardingViewModel.kt:OnboardingViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:PartedMediaByteSource.kt:PartedMediaByteSource : MediaByteSource</ID>
+    <ID>TooManyFunctions:PreviewContentResolver.kt:PreviewContentResolver</ID>
+    <ID>TooManyFunctions:PreviewViewModel.kt:PreviewViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:ProxyRepositoryImpl.kt:ProxyRepositoryImpl : ProxyRepository</ID>
+    <ID>TooManyFunctions:RemoteChangesSyncTest.kt:RemoteChangesSyncTest</ID>
+    <ID>TooManyFunctions:SearchViewModel.kt:SearchViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:SettingsViewModel.kt:SettingsViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:SplitFileMoveRebuildTest.kt:SplitFileMoveRebuildTest</ID>
+    <ID>TooManyFunctions:StorageChannelDao.kt:StorageChannelDao</ID>
+    <ID>TooManyFunctions:StreamCrypto.kt:StreamCrypto</ID>
+    <ID>TooManyFunctions:SyncRepositoryImpl.kt:SyncRepositoryImpl : SyncRepository</ID>
+    <ID>TooManyFunctions:TdLibTelegramClient.kt:TdLibTelegramClient : TelegramClient</ID>
+    <ID>TooManyFunctions:TeleDriveDatabase.kt:TeleDriveDatabase : RoomDatabase</ID>
+    <ID>TooManyFunctions:TelegramAuthRepository.kt:TelegramAuthRepository</ID>
+    <ID>TooManyFunctions:TelegramAuthRepositoryImpl.kt:TelegramAuthRepositoryImpl : TelegramAuthRepository</ID>
+    <ID>TooManyFunctions:TelegramClient.kt:TelegramClient</ID>
+    <ID>TooManyFunctions:TransferDao.kt:TransferDao</ID>
+    <ID>TooManyFunctions:TransferExecutor.kt:TransferExecutor</ID>
+    <ID>TooManyFunctions:TransferQueueDrainer.kt:TransferQueueDrainer</ID>
+    <ID>TooManyFunctions:TransferRepository.kt:TransferRepository</ID>
+    <ID>TooManyFunctions:TransferRepositoryImpl.kt:TransferRepositoryImpl : TransferRepository</ID>
+    <ID>TooManyFunctions:TrashRepository.kt:TrashRepository</ID>
+    <ID>TooManyFunctions:TrashRepositoryImpl.kt:TrashRepositoryImpl : TrashRepository</ID>
+    <ID>TooManyFunctions:TrashViewModel.kt:TrashViewModel : ViewModel</ID>
+  </CurrentIssues>
+</SmellBaseline>

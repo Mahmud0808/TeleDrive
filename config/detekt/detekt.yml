@@ -1,0 +1,7 @@
+naming:
+  FunctionNaming:
+    ignoreAnnotated:
+      - 'Composable'
+    excludes:
+      - '**/*Test/**'
+      - '**/test/**'

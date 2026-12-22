@@ -21,6 +21,7 @@ coroutines = "1.11.0"
 coroutinesTest = "1.11.0"
 datastore = "1.3.0"
 datatable = "0.14.0"
+detekt = "2.0.0-alpha.8"
 documentfile = "1.1.0"
 espressoCore = "3.7.0"
 exifinterface = "1.4.2"
@@ -152,6 +153,7 @@ zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing" 
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
