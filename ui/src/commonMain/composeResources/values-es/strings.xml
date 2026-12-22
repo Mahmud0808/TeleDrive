@@ -72,6 +72,14 @@
         <item quantity="one">%1$d archivo en cola</item>
         <item quantity="other">%1$d archivos en cola</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="one">Se quitó %1$d archivo faltante o vacío de la lista de copia de seguridad</item>
+        <item quantity="other">Se quitaron %1$d archivos faltantes o vacíos de la lista de copia de seguridad</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="one">%1$d archivo está en una carpeta que falta o en una unidad desconectada</item>
+        <item quantity="other">%1$d archivos están en una carpeta que falta o en una unidad desconectada</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="one">%1$d transferencia en curso</item>
         <item quantity="other">%1$d transferencias en curso</item>

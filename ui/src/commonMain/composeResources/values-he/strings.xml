@@ -72,6 +72,14 @@
         <item quantity="one">קובץ %1$d בתור</item>
         <item quantity="other">%1$d קבצים בתור</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="one">קובץ %1$d חסר או ריק הוסר מרשימת הגיבוי</item>
+        <item quantity="other">%1$d קבצים חסרים או ריקים הוסרו מרשימת הגיבוי</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="one">קובץ %1$d נמצא בתיקייה חסרה או בכונן מנותק</item>
+        <item quantity="other">%1$d קבצים נמצאים בתיקייה חסרה או בכונן מנותק</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="one">%1$d העברה בתהליך</item>
         <item quantity="other">%1$d העברות בתהליך</item>

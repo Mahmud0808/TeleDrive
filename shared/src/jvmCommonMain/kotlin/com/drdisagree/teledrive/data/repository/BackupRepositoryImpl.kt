@@ -206,8 +206,9 @@ class BackupRepositoryImpl(
         backupDao.upsertSession(session)
 
         for (batch in toBackup.chunked(ENQUEUE_BATCH)) {
-            val fileIds = batch.map { entry ->
+            val fileIds = batch.mapNotNull { entry ->
                 val (source, chatId) = entry
+                if (!source.isFile || source.length() <= 0) return@mapNotNull null
                 replacedVersions[entry]?.let { trashReplacedVersion(it, source) }
                 registerFile(source, backupFolderIdFor(source, chatId), chatId)
             }

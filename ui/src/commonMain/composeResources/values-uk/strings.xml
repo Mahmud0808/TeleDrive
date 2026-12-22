@@ -102,6 +102,18 @@
         <item quantity="many">%1$d файлів у черзі</item>
         <item quantity="other">%1$d файлу в черзі</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="one">%1$d відсутній або порожній файл вилучено зі списку резервного копіювання</item>
+        <item quantity="few">%1$d відсутні або порожні файли вилучено зі списку резервного копіювання</item>
+        <item quantity="many">%1$d відсутніх або порожніх файлів вилучено зі списку резервного копіювання</item>
+        <item quantity="other">%1$d відсутніх або порожніх файлів вилучено зі списку резервного копіювання</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="one">%1$d файл у відсутній папці або на від’єднаному диску</item>
+        <item quantity="few">%1$d файли у відсутній папці або на від’єднаному диску</item>
+        <item quantity="many">%1$d файлів у відсутній папці або на від’єднаному диску</item>
+        <item quantity="other">%1$d файлів у відсутній папці або на від’єднаному диску</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="one">%1$d передавання триває</item>
         <item quantity="few">%1$d передавання тривають</item>

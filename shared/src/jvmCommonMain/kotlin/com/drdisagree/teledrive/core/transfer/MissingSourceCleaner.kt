@@ -18,13 +18,14 @@ class MissingSourceCleaner(
     private val backupSessionTracker: BackupSessionTracker
 ) {
 
-    suspend fun sweep() {
+    suspend fun sweep(): Int {
         val missing = fileDao.unsentLocalCopies()
             .filter { isGone(File(it.localPath)) }
             .map { it.id }
-        if (missing.isEmpty()) return
+        if (missing.isEmpty()) return 0
         SafeLog.w(TAG, "Removing ${missing.size} unsent files whose source is gone")
         purge(missing)
+        return missing.size
     }
 
     suspend fun purge(fileIds: List<String>) {

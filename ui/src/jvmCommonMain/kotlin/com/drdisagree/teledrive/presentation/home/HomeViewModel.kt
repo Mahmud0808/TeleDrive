@@ -15,6 +15,7 @@ import com.drdisagree.teledrive.data.local.dao.FolderDao
 import com.drdisagree.teledrive.data.repository.ActiveChannel
 import com.drdisagree.teledrive.domain.model.BackupTrigger
 import com.drdisagree.teledrive.domain.model.DriveChannel
+import com.drdisagree.teledrive.domain.model.PendingUploads
 import com.drdisagree.teledrive.domain.model.StorageSlice
 import com.drdisagree.teledrive.domain.model.TransferProgress
 import com.drdisagree.teledrive.domain.model.TransferSection
@@ -32,6 +33,8 @@ import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.home_backing_up_new_files
 import com.drdisagree.teledrive.resources.home_nothing_new_to_back_up
 import com.drdisagree.teledrive.resources.home_queued_files
+import com.drdisagree.teledrive.resources.home_removed_files
+import com.drdisagree.teledrive.resources.home_unavailable_files
 import com.drdisagree.teledrive.resources.home_switched_drive
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.time.Duration.Companion.milliseconds
@@ -217,20 +220,32 @@ class HomeViewModel(
         if (_scanning.value) return
         viewModelScope.launch {
             _scanning.value = true
-            val message = when (val result = transferRepository.enqueuePendingUploads()) {
-                is AppResult.Success -> if (result.value == 0) {
-                    UiText.Resource(Res.string.home_nothing_new_to_back_up)
-                } else {
-                    UiText.PluralResource(
-                        Res.plurals.home_queued_files, result.value,
-                        result.value
-                    )
-                }
-
-                is AppResult.Failure -> result.error.toUiText()
+            val messages = when (val result = transferRepository.enqueuePendingUploads()) {
+                is AppResult.Success -> pendingUploadMessages(result.value)
+                is AppResult.Failure -> listOf(result.error.toUiText())
             }
             _scanning.value = false
-            _messages.tryEmit(message)
+            messages.forEach { _messages.tryEmit(it) }
+        }
+    }
+
+    private fun pendingUploadMessages(result: PendingUploads): List<UiText> = buildList {
+        if (result.removed > 0) {
+            add(UiText.PluralResource(Res.plurals.home_removed_files, result.removed, result.removed))
+        }
+        if (result.unavailable > 0) {
+            add(
+                UiText.PluralResource(
+                    Res.plurals.home_unavailable_files, result.unavailable,
+                    result.unavailable
+                )
+            )
+        }
+        result.rejection?.let { add(it.toUiText()) }
+        if (result.queued > 0) {
+            add(UiText.PluralResource(Res.plurals.home_queued_files, result.queued, result.queued))
+        } else if (isEmpty()) {
+            add(UiText.Resource(Res.string.home_nothing_new_to_back_up))
         }
     }
 

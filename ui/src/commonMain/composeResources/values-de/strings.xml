@@ -72,6 +72,14 @@
         <item quantity="one">%1$d Datei in der Warteschlange</item>
         <item quantity="other">%1$d Dateien in der Warteschlange</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="one">%1$d fehlende oder leere Datei aus der Backup-Liste entfernt</item>
+        <item quantity="other">%1$d fehlende oder leere Dateien aus der Backup-Liste entfernt</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="one">%1$d Datei liegt in einem fehlenden Ordner oder auf einem getrennten Laufwerk</item>
+        <item quantity="other">%1$d Dateien liegen in einem fehlenden Ordner oder auf einem getrennten Laufwerk</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="one">%1$d Übertragung läuft</item>
         <item quantity="other">%1$d Übertragungen laufen</item>

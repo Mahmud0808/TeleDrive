@@ -132,6 +132,22 @@
         <item quantity="many">%1$d ملفًا في قائمة الانتظار</item>
         <item quantity="other">%1$d ملف في قائمة الانتظار</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="zero">تمت إزالة %1$d ملف مفقود أو فارغ من قائمة النسخ الاحتياطي</item>
+        <item quantity="one">تمت إزالة ملف واحد مفقود أو فارغ من قائمة النسخ الاحتياطي</item>
+        <item quantity="two">تمت إزالة ملفين مفقودين أو فارغين من قائمة النسخ الاحتياطي</item>
+        <item quantity="few">تمت إزالة %1$d ملفات مفقودة أو فارغة من قائمة النسخ الاحتياطي</item>
+        <item quantity="many">تمت إزالة %1$d ملفًا مفقودًا أو فارغًا من قائمة النسخ الاحتياطي</item>
+        <item quantity="other">تمت إزالة %1$d ملف مفقود أو فارغ من قائمة النسخ الاحتياطي</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="zero">%1$d ملف في مجلد مفقود أو محرك غير متصل</item>
+        <item quantity="one">ملف واحد في مجلد مفقود أو محرك غير متصل</item>
+        <item quantity="two">ملفان في مجلد مفقود أو محرك غير متصل</item>
+        <item quantity="few">%1$d ملفات في مجلد مفقود أو محرك غير متصل</item>
+        <item quantity="many">%1$d ملفًا في مجلد مفقود أو محرك غير متصل</item>
+        <item quantity="other">%1$d ملف في مجلد مفقود أو محرك غير متصل</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="zero">لا توجد عمليات نقل جارية</item>
         <item quantity="one">عملية نقل واحدة جارية</item>

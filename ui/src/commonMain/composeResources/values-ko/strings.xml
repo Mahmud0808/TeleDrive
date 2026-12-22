@@ -57,6 +57,12 @@
     <plurals name="home_queued_files">
         <item quantity="other">파일 %1$d개 대기 중</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="other">없거나 비어 있는 파일 %1$d개를 백업 목록에서 삭제했습니다</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="other">파일 %1$d개가 없는 폴더나 연결되지 않은 드라이브에 있습니다</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="other">전송 %1$d개 진행 중</item>
     </plurals>

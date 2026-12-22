@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.domain.repository
 
 import com.drdisagree.teledrive.core.common.AppResult
+import com.drdisagree.teledrive.domain.model.PendingUploads
 import com.drdisagree.teledrive.domain.model.TransferProgress
 import com.drdisagree.teledrive.domain.model.TransferTask
 import com.drdisagree.teledrive.domain.model.TransferSection
@@ -27,7 +28,7 @@ interface TransferRepository {
 
     suspend fun enqueueUpload(fileId: String, priority: Int = 0): AppResult<String>
 
-    suspend fun enqueuePendingUploads(): AppResult<Int>
+    suspend fun enqueuePendingUploads(): AppResult<PendingUploads>
 
     /**
      * Checks are answered once per run and rows written in batches, so a large scan avoids a round

@@ -57,6 +57,12 @@
     <plurals name="home_queued_files">
         <item quantity="other">%1$d tệp đang chờ</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="other">Đã xóa %1$d tệp bị thiếu hoặc trống khỏi danh sách sao lưu</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="other">%1$d tệp nằm trong thư mục bị thiếu hoặc ổ đĩa đã ngắt kết nối</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="other">%1$d lượt truyền đang chạy</item>
     </plurals>

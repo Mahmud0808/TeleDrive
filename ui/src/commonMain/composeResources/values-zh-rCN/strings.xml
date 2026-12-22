@@ -57,6 +57,12 @@
     <plurals name="home_queued_files">
         <item quantity="other">%1$d 个文件已排队</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="other">已从备份列表中移除 %1$d 个缺失或空的文件</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="other">%1$d 个文件位于缺失的文件夹或未连接的驱动器中</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="other">%1$d 个传输进行中</item>
     </plurals>

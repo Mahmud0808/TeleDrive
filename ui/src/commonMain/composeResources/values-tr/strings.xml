@@ -72,6 +72,14 @@
         <item quantity="one">%1$d dosya sırada</item>
         <item quantity="other">%1$d dosya sırada</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="one">Eksik veya boş %1$d dosya yedekleme listesinden kaldırıldı</item>
+        <item quantity="other">Eksik veya boş %1$d dosya yedekleme listesinden kaldırıldı</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="one">%1$d dosya eksik bir klasörde veya bağlantısı kesilmiş bir sürücüde</item>
+        <item quantity="other">%1$d dosya eksik bir klasörde veya bağlantısı kesilmiş bir sürücüde</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="one">%1$d aktarım sürüyor</item>
         <item quantity="other">%1$d aktarım sürüyor</item>

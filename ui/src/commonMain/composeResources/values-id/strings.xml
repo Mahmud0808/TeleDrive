@@ -68,6 +68,14 @@
         <item quantity="one">%1$d file dalam antrean</item>
         <item quantity="other">%1$d file dalam antrean</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="one">%1$d file yang hilang atau kosong dihapus dari daftar cadangan</item>
+        <item quantity="other">%1$d file yang hilang atau kosong dihapus dari daftar cadangan</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="one">%1$d file ada di folder yang hilang atau drive yang terputus</item>
+        <item quantity="other">%1$d file ada di folder yang hilang atau drive yang terputus</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="one">%1$d transfer sedang berjalan</item>
         <item quantity="other">%1$d transfer sedang berjalan</item>

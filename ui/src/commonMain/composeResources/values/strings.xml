@@ -72,6 +72,14 @@
         <item quantity="one">%1$d file queued</item>
         <item quantity="other">%1$d files queued</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="one">Removed %1$d missing or empty file from the backup list</item>
+        <item quantity="other">Removed %1$d missing or empty files from the backup list</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="one">%1$d file is in a missing folder or disconnected drive</item>
+        <item quantity="other">%1$d files are in a missing folder or disconnected drive</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="one">%1$d transfer in progress</item>
         <item quantity="other">%1$d transfers in progress</item>

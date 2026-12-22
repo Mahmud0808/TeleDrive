@@ -87,6 +87,16 @@
         <item quantity="many">%1$d fichiers en attente</item>
         <item quantity="other">%1$d fichiers en attente</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="one">%1$d fichier manquant ou vide retiré de la liste de sauvegarde</item>
+        <item quantity="many">%1$d fichiers manquants ou vides retirés de la liste de sauvegarde</item>
+        <item quantity="other">%1$d fichiers manquants ou vides retirés de la liste de sauvegarde</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="one">%1$d fichier se trouve dans un dossier manquant ou sur un lecteur déconnecté</item>
+        <item quantity="many">%1$d fichiers se trouvent dans un dossier manquant ou sur un lecteur déconnecté</item>
+        <item quantity="other">%1$d fichiers se trouvent dans un dossier manquant ou sur un lecteur déconnecté</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="one">%1$d transfert en cours</item>
         <item quantity="many">%1$d transferts en cours</item>

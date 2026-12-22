@@ -57,6 +57,12 @@
     <plurals name="home_queued_files">
         <item quantity="other">%1$d 個のファイルが待機中</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="other">見つからないか空のファイル %1$d 件をバックアップリストから削除しました</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="other">%1$d 件のファイルが、見つからないフォルダか接続されていないドライブにあります</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="other">%1$d 件の転送を実行中</item>
     </plurals>

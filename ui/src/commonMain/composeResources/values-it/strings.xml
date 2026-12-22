@@ -72,6 +72,14 @@
         <item quantity="one">%1$d file in coda</item>
         <item quantity="other">%1$d file in coda</item>
     </plurals>
+    <plurals name="home_removed_files">
+        <item quantity="one">%1$d file mancante o vuoto rimosso dall'elenco di backup</item>
+        <item quantity="other">%1$d file mancanti o vuoti rimossi dall'elenco di backup</item>
+    </plurals>
+    <plurals name="home_unavailable_files">
+        <item quantity="one">%1$d file si trova in una cartella mancante o in un'unità scollegata</item>
+        <item quantity="other">%1$d file si trovano in una cartella mancante o in un'unità scollegata</item>
+    </plurals>
     <plurals name="home_transfers_in_progress">
         <item quantity="one">%1$d trasferimento in corso</item>
         <item quantity="other">%1$d trasferimenti in corso</item>

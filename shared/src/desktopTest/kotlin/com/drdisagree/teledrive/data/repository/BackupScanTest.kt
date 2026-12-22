@@ -25,6 +25,7 @@ import com.drdisagree.teledrive.domain.model.BackupTrigger
 import com.drdisagree.teledrive.domain.model.DriveChannel
 import com.drdisagree.teledrive.domain.model.Exclusion
 import com.drdisagree.teledrive.domain.model.ExclusionType
+import com.drdisagree.teledrive.domain.model.PendingUploads
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
@@ -154,8 +155,9 @@ class BackupScanTest {
         val goneId = database.fileDao().byLocalPath(gone.absolutePath, TEST_CHAT)!!.id
         gone.delete()
 
-        transfers().enqueuePendingUploads()
+        val result = (transfers().enqueuePendingUploads() as AppResult.Success).value
 
+        assertEquals(1, result.removed)
         assertNull(database.fileDao().byId(goneId))
         val names = database.transferDao().bySession(sessionId).map { it.displayName }
         assertEquals(listOf("kept.jpg"), names)
@@ -172,6 +174,47 @@ class BackupScanTest {
         transfers().enqueuePendingUploads()
 
         assertNotNull(database.fileDao().byId(fileId))
+    }
+
+    @Test
+    fun `a pending file in a folder that is gone is reported and kept`() = runBlocking {
+        val drive = File(media, "USB").apply { mkdirs() }
+        val photo = File(drive, "p.jpg").apply { writeText("p") }
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+        val fileId = localOnly(photo)
+        drive.deleteRecursively()
+
+        val result = (transfers().enqueuePendingUploads() as AppResult.Success).value
+
+        assertEquals(PendingUploads(queued = 0, unavailable = 1), result)
+        assertNotNull(database.fileDao().byId(fileId))
+    }
+
+    @Test
+    fun `a pending file saved with no size is measured again and queued`() = runBlocking {
+        val photo = File(media, "s.jpg").apply { writeText("size") }
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+        val fileId = localOnly(photo)
+        database.fileDao().setSize(fileId, 0)
+
+        val result = (transfers().enqueuePendingUploads() as AppResult.Success).value
+
+        assertEquals(PendingUploads(queued = 1), result)
+        assertEquals(photo.length(), database.fileDao().byId(fileId)!!.sizeBytes)
+    }
+
+    @Test
+    fun `a pending file that became empty is removed from the list and kept on disk`() = runBlocking {
+        val photo = File(media, "e.jpg").apply { writeText("e") }
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+        val fileId = localOnly(photo)
+        photo.writeText("")
+
+        val result = (transfers().enqueuePendingUploads() as AppResult.Success).value
+
+        assertEquals(PendingUploads(queued = 0, removed = 1), result)
+        assertNull(database.fileDao().byId(fileId))
+        assertTrue(photo.exists())
     }
 
     @Test
@@ -409,6 +452,13 @@ class BackupScanTest {
                 chatId = TEST_CHAT
             )
         )
+    }
+
+    private suspend fun localOnly(file: File): String {
+        val id = database.fileDao().byLocalPath(file.absolutePath, TEST_CHAT)!!.id
+        database.transferDao().deleteForFiles(listOf(id))
+        database.fileDao().setBackupState(id, BackupState.FAILED)
+        return id
     }
 
     private fun transfers() = TransferRepositoryImpl(

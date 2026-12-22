@@ -209,6 +209,9 @@ interface FileDao {
     @Query("UPDATE files SET name = :name, nameKey = :nameKey, modifiedAt = :modifiedAt WHERE id = :id")
     suspend fun rename(id: String, name: String, nameKey: String, modifiedAt: Long)
 
+    @Query("UPDATE files SET sizeBytes = :sizeBytes WHERE id = :id")
+    suspend fun setSize(id: String, sizeBytes: Long)
+
     @Query("UPDATE files SET category = :category WHERE id = :id")
     suspend fun setCategory(id: String, category: FileCategory)
 
