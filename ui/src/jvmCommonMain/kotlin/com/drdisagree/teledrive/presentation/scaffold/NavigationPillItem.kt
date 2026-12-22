@@ -50,6 +50,13 @@ internal fun NavigationPillItem(
             .padding(horizontal = ITEM_PADDING, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        val label = stringResource(destination.labelRes)
+        Icon(
+            imageVector = if (selected) destination.selectedIcon else destination.icon,
+            contentDescription = if (selected) null else label,
+            tint = contentColor,
+            modifier = Modifier.size(ICON_SIZE)
+        )
         AnimatedVisibility(
             visible = selected,
             enter = expandHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) +
@@ -57,22 +64,17 @@ internal fun NavigationPillItem(
             exit = shrinkHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) + fadeOut()
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = destination.selectedIcon,
-                    contentDescription = null,
-                    tint = contentColor,
-                    modifier = Modifier.size(20.dp)
-                )
                 Spacer(Modifier.width(6.dp))
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = contentColor,
+                    maxLines = 1
+                )
             }
         }
-        Text(
-            text = stringResource(destination.labelRes),
-            style = MaterialTheme.typography.labelLarge,
-            color = contentColor,
-            maxLines = 1
-        )
     }
 }
 
-private val ITEM_PADDING = 12.dp
+private val ITEM_PADDING = 14.dp
+private val ICON_SIZE = 22.dp
