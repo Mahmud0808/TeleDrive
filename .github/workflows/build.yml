@@ -10,6 +10,7 @@ on:
       - .github/screenshots/**
       - website/**
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
     paths-ignore:
       - "**.md"
       - "**.yml"
@@ -23,8 +24,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  android:
-    name: Android
+  tests:
+    name: Tests
+    if: ${{ github.event.action != 'labeled' || github.event.label.name == 'build' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -36,8 +38,29 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
-      - name: Unit tests
-        run: ./gradlew testDebugUnitTest
+      - name: Run tests
+        run: ./gradlew :shared:desktopTest :ui:desktopTest :desktop:test testDebugUnitTest
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: test-reports
+          path: "**/build/reports/tests/"
+
+  android:
+    name: Android
+    needs: tests
+    if: ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'build') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v5
 
       - name: Build FFmpeg audio decoder
         uses: ./.github/actions/build-ffmpeg-decoder
@@ -62,6 +85,8 @@ jobs:
 
   windows:
     name: Windows
+    needs: tests
+    if: ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'build') }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -99,6 +124,8 @@ jobs:
 
   linux:
     name: Linux
+    needs: tests
+    if: ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'build') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -145,6 +172,8 @@ jobs:
 
   appimage:
     name: Linux AppImage
+    needs: tests
+    if: ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'build') }}
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v7
@@ -193,6 +222,8 @@ jobs:
 
   macos:
     name: macOS
+    needs: tests
+    if: ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'build') }}
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
