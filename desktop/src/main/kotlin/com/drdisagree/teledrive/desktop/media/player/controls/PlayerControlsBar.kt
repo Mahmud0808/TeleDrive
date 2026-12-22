@@ -31,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -114,8 +115,12 @@ internal fun PlayerControlsBar(
             .padding(horizontal = 12.dp, vertical = 4.dp)
     ) {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            val seekRange = 0f..durationMs.coerceAtLeast(1).toFloat()
+            val seekState = remember(seekRange) { SliderState(trackRange = seekRange) }
+            seekState.value = scrubTarget ?: if (durationMs > 0) timeMs.toFloat() else 0f
+
             Slider(
-                value = scrubTarget ?: if (durationMs > 0) timeMs.toFloat() else 0f,
+                state = seekState,
                 onValueChange = { value ->
                     onInteraction()
                     scrubTarget = value
@@ -124,7 +129,6 @@ internal fun PlayerControlsBar(
                     scrubTarget?.let { target -> onSeekTo(target.toLong()) }
                     scrubTarget = null
                 },
-                valueRange = 0f..durationMs.coerceAtLeast(1).toFloat(),
                 thumb = {
                     Box(
                         modifier = Modifier

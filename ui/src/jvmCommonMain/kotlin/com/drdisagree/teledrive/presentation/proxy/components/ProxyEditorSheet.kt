@@ -112,7 +112,7 @@ internal fun ProxyEditorSheet(
                                     types.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
                                     else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
                                 },
-                                colors = ToggleButtonDefaults.toggleButtonColors(
+                                colors = ToggleButtonDefaults.colors(
                                     containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
                                 ),
                                 contentPadding = ButtonDefaults.ContentPadding,

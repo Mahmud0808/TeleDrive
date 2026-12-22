@@ -31,6 +31,7 @@ kotlin {
                 implementation(libs.datatable)
                 implementation(libs.markdown.renderer.m3)
                 implementation(libs.kitepdf.compose.viewer)
+                implementation(libs.kitepdf.epub)
             }
         }
         named("androidMain") {

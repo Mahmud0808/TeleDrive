@@ -39,6 +39,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -418,8 +419,12 @@ fun PlayerControls(
                     )
                 }
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    val seekRange = 0f..duration.coerceAtLeast(1).toFloat()
+                    val seekState = remember(seekRange) { SliderState(trackRange = seekRange) }
+                    seekState.value = scrubTarget ?: position.toFloat()
+
                     Slider(
-                        value = scrubTarget ?: position.toFloat(),
+                        state = seekState,
                         onValueChange = { value ->
                             onInteraction()
                             scrubTarget = value
@@ -433,7 +438,6 @@ fun PlayerControls(
                             }
                             scrubTarget = null
                         },
-                        valueRange = 0f..duration.coerceAtLeast(1).toFloat(),
                         thumb = {
                             Box(
                                 modifier = Modifier

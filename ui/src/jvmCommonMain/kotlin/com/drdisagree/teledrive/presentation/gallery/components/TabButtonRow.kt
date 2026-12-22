@@ -53,7 +53,7 @@ internal fun TabButtonRow(
                 colors = if (backdrop != null) {
                     translucentToggleColors()
                 } else {
-                    ToggleButtonDefaults.toggleButtonColors()
+                    ToggleButtonDefaults.colors()
                 },
                 modifier = (if (compact) Modifier else Modifier.weight(1f)).then(
                     if (backdrop != null && checked) {
@@ -80,7 +80,7 @@ internal fun TabButtonRow(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun translucentToggleColors(): ToggleButtonColors {
-    val colors = ToggleButtonDefaults.toggleButtonColors()
+    val colors = ToggleButtonDefaults.colors()
     return colors.copy(
         containerColor = colors.containerColor.copy(alpha = TAB_ALPHA),
         checkedContainerColor = Color.Transparent,
