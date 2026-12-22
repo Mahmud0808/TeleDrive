@@ -49,6 +49,7 @@ internal fun SectionRow(section: SettingsSectionType, onClick: () -> Unit) {
                 tint = MaterialTheme.colorScheme.onPrimaryContainer
             )
         }
+
         Spacer(Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(stringResource(section.titleRes), style = MaterialTheme.typography.bodyLarge)
@@ -58,6 +59,7 @@ internal fun SectionRow(section: SettingsSectionType, onClick: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
+
         Icon(
             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,

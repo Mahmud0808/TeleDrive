@@ -23,6 +23,7 @@ internal class OpenedPdf private constructor(
             if (DocumentFormat.of(file.name) == DocumentFormat.EPUB) {
                 return OpenedPdf(null, EpubDocument.open(file.readBytes(), EpubSettings()))
             }
+
             val source = KiteFileSource(file)
             return try {
                 OpenedPdf(source, PdfDocument.open(source, null))

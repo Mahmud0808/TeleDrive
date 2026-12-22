@@ -73,6 +73,7 @@ class LargeDownloadTest {
         val outcome = executor().execute(transfer())
 
         assertEquals(TransferOutcome.Completed, outcome)
+
         val saved = File(database.fileDao().byId("f1")!!.localPath!!)
         assertEquals("big.vhdx", saved.name)
         assertEquals(destination, saved.parentFile)
@@ -128,6 +129,7 @@ class LargeDownloadTest {
                 addedAt = 1
             )
         )
+
         var offset = 0L
         contents.forEachIndexed { index, bytes ->
             database.filePartDao().upsert(
@@ -144,8 +146,10 @@ class LargeDownloadTest {
                     uploadedAt = 1
                 )
             )
+
             offset += bytes.size
         }
+
         database.transferDao().upsert(
             TransferEntity(
                 id = "t1",
@@ -169,6 +173,7 @@ class LargeDownloadTest {
     private fun executor(): TransferExecutor {
         val settings = FakeSettings(UserPreferences())
         val codec = ManifestCodec(StreamCrypto(), testDriveKeys())
+
         val telegram = object : TelegramClient by unused() {
             override fun downloadDocument(remoteFileId: String): Flow<TelegramDownloadEvent> {
                 downloaded += remoteFileId
@@ -181,6 +186,7 @@ class LargeDownloadTest {
                 File(workDir, "tdlib-$remoteFileId").delete()
             }
         }
+
         val writer = object : DownloadWriter {
             override fun write(
                 fileName: String,
@@ -198,14 +204,17 @@ class LargeDownloadTest {
 
             override fun freeBytes(folderPath: String?): Long? = free
         }
+
         val paths = object : AppStoragePaths by unused() {
             override val filesDir: File = workDir
         }
+
         val dispatchers = object : DispatcherProvider {
             override val main = Dispatchers.Unconfined
             override val io = Dispatchers.IO
             override val default = Dispatchers.Default
         }
+
         return TransferExecutor(
             messages = namedErrorMessages(),
             storagePaths = paths,
@@ -227,11 +236,23 @@ class LargeDownloadTest {
             settingsRepository = settings,
             filePartDao = database.filePartDao(),
             partUploader = PartUploader(
-                unused(), unused(), database.filePartDao(), codec, StreamCrypto(), testDriveKeys(),
-                unused(), unused<DispatcherProvider>(), database.pendingDeleteDao(), unused()
+                storagePaths = unused(),
+                telegramClient = unused(),
+                filePartDao = database.filePartDao(),
+                manifestCodec = codec,
+                streamCrypto = StreamCrypto(),
+                driveKeys = testDriveKeys(),
+                thumbnailStore = unused(),
+                dispatchers = unused<DispatcherProvider>(),
+                pendingDeleteDao = database.pendingDeleteDao(),
+                publishScheduler = unused()
             ),
             partDownloader = PartDownloader(
-                telegram, database.filePartDao(), StreamCrypto(), testDriveKeys(), dispatchers
+                telegramClient = telegram,
+                filePartDao = database.filePartDao(),
+                streamCrypto = StreamCrypto(),
+                driveKeys = testDriveKeys(),
+                dispatchers = dispatchers
             ),
             previewUploader = testPreviewUploader(database),
             localCopyDeleter = unused(),

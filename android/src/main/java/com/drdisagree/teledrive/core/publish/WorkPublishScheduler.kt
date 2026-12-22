@@ -18,12 +18,14 @@ class WorkPublishScheduler(
     override fun kick() {
         val workManager = WorkManager.getInstance(context)
         val existing = workManager.getWorkInfosForUniqueWork(PublishOutboxWorker.UNIQUE_NAME)
+
         existing.addListener(
             {
                 val running = runCatching { existing.get() }
                     .getOrNull()
                     .orEmpty()
                     .any { it.state == WorkInfo.State.RUNNING }
+
                 workManager.enqueueUniqueWork(
                     PublishOutboxWorker.UNIQUE_NAME,
                     if (running) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.REPLACE,

@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.VpnKey
 @Composable
 internal fun BlockedNetworkCard(onOpenProxy: () -> Unit) {
     val shape = MaterialTheme.shapes.extraLarge
+
     Surface(
         shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -64,6 +65,7 @@ internal fun BlockedNetworkCard(onOpenProxy: () -> Unit) {
                     modifier = Modifier.size(20.dp)
                 )
             }
+
             Spacer(Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -77,6 +79,7 @@ internal fun BlockedNetworkCard(onOpenProxy: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+
             Spacer(Modifier.width(8.dp))
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,

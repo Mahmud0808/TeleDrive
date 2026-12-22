@@ -37,6 +37,7 @@ class CrossDriveFolderTest {
                 harness.caption(manifest("f1", "msgstore.db", folderPath = "WhatsApp/Databases"))
             )
         )
+
         telegram.onFetch = {
             harness.settings.update { it.copy(storageChatId = OTHER_CHAT) }
         }

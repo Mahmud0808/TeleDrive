@@ -23,6 +23,7 @@ internal fun NavigationBarContainer(backdrop: GlassBackdrop?, content: @Composab
     val placement = Modifier
         .windowInsetsPadding(WindowInsets.navigationBars)
         .padding(horizontal = BAR_MARGIN, vertical = BAR_MARGIN)
+
     if (backdrop == null) {
         Surface(
             shape = RoundedCornerShape(BAR_CORNER),
@@ -34,6 +35,7 @@ internal fun NavigationBarContainer(backdrop: GlassBackdrop?, content: @Composab
         )
         return
     }
+
     Box(
         modifier = placement
             .liquidGlass(

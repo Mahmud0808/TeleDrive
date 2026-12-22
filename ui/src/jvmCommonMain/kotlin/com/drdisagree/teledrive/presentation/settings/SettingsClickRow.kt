@@ -45,6 +45,7 @@ fun SettingsClickRow(
                 style = MaterialTheme.typography.bodyLarge,
                 color = titleColor ?: MaterialTheme.colorScheme.onSurface
             )
+
             subtitle?.let {
                 Text(
                     it,
@@ -53,6 +54,7 @@ fun SettingsClickRow(
                 )
             }
         }
+
         trailing?.let {
             Spacer(Modifier.width(16.dp))
             it()

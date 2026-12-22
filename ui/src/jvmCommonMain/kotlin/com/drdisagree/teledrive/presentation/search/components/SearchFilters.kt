@@ -29,12 +29,14 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun SearchFilters(state: SearchUiState, viewModel: SearchViewModel) {
     val glass = LocalGlassBackdrop.current != null
+
     Column(
         modifier = Modifier.background(
             if (glass) Color.Transparent else MaterialTheme.colorScheme.background
         )
     ) {
         val filterScroll = rememberScrollState()
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -50,16 +52,19 @@ internal fun SearchFilters(state: SearchUiState, viewModel: SearchViewModel) {
                     leadingIcon = Icons.Outlined.Folder
                 )
             }
+
             SearchFilterChip(
                 selected = state.filters.backedUpOnly,
                 onClick = { viewModel.setBackedUpOnly(!state.filters.backedUpOnly) },
                 label = stringResource(Res.string.app_backed_up)
             )
+
             SearchFilterChip(
                 selected = state.filters.notBackedUpOnly,
                 onClick = { viewModel.setNotBackedUpOnly(!state.filters.notBackedUpOnly) },
                 label = stringResource(Res.string.app_not_backed_up)
             )
+
             FileCategory.entries.forEach { category ->
                 SearchFilterChip(
                     selected = state.filters.category == category,
@@ -72,6 +77,7 @@ internal fun SearchFilters(state: SearchUiState, viewModel: SearchViewModel) {
                 )
             }
         }
+
         HorizontalScrollbar(filterScroll)
     }
 }

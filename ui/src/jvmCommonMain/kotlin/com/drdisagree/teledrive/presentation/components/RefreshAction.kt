@@ -17,6 +17,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun RefreshAction(refreshing: Boolean, onRefresh: () -> Unit) {
     if (LocalPlatformCapabilities.current.supportsPullToRefresh) return
+
     IconTooltip(label = stringResource(Res.string.common_refresh)) {
         IconButton(onClick = onRefresh, enabled = !refreshing) {
             if (refreshing) {

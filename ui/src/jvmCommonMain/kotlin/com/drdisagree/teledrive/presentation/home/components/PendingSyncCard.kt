@@ -63,6 +63,7 @@ internal fun PendingSyncCard(pending: PendingSync, onSyncNow: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+
                 TextButton(onClick = onSyncNow, shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(Res.string.home_sync_now))
                 }

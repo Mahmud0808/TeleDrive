@@ -26,6 +26,7 @@ class DesktopMediaMetadataExtractor : MediaMetadataExtractor {
             val readers = ImageIO.getImageReaders(stream)
             if (!readers.hasNext()) return@runCatching MediaInfo(null, null, null)
             val reader = readers.next()
+
             try {
                 reader.input = stream
                 MediaInfo(reader.getWidth(0), reader.getHeight(0), null)
@@ -56,6 +57,7 @@ class DesktopMediaMetadataExtractor : MediaMetadataExtractor {
             ?.getDate(Mp4Directory.TAG_CREATION_TIME)
         val quickTime = metadata.getFirstDirectoryOfType(QuickTimeDirectory::class.java)
             ?.getDate(QuickTimeDirectory.TAG_CREATION_TIME)
+
         return CaptureTime.plausible((mp4 ?: quickTime)?.time)
     }
 }

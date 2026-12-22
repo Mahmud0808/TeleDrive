@@ -111,6 +111,7 @@ class LiveSyncTest {
             document(100L + index, harness.caption(manifest(id, "$id.jpg")))
         }
         sync.fullResync()
+
         telegram.documents = names.mapIndexed { index, id ->
             document(100L + index, harness.caption(manifest(id, "$id-renamed.jpg", modifiedAt = 3_000)))
         }

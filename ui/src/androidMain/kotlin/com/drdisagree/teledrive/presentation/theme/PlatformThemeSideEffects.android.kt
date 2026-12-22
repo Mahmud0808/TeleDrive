@@ -10,6 +10,7 @@ import androidx.core.view.WindowCompat
 internal actual fun PlatformThemeSideEffects(darkTheme: Boolean) {
     val view = LocalView.current
     if (view.isInEditMode) return
+
     SideEffect {
         val window = (view.context as Activity).window
         WindowCompat.getInsetsController(window, view).apply {

@@ -35,10 +35,12 @@ import org.jetbrains.compose.resources.stringResource
 internal fun AdjustmentHud(adjustment: AdjustmentLevel) {
     val brightnessLabel = stringResource(Res.string.player_brightness)
     val volumeLabel = stringResource(Res.string.player_volume)
+
     val label = when (adjustment.kind) {
         Adjustment.BRIGHTNESS -> brightnessLabel
         Adjustment.VOLUME -> volumeLabel
     }
+
     val icon = when (adjustment.kind) {
         Adjustment.BRIGHTNESS -> when {
             adjustment.level <= MIN_BRIGHTNESS -> Icons.Filled.BrightnessLow
@@ -68,10 +70,12 @@ internal fun AdjustmentHud(adjustment: AdjustmentLevel) {
                 contentDescription = label,
                 modifier = Modifier.size(24.dp)
             )
+
             LinearProgressIndicator(
                 progress = { adjustment.level },
                 modifier = Modifier.width(HUD_BAR_WIDTH)
             )
+
             Text(
                 text = "${(adjustment.level * 100).roundToInt()}%",
                 style = MaterialTheme.typography.labelLarge

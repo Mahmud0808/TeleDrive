@@ -48,6 +48,7 @@ fun GlassModalBottomSheet(
                 content = content
             )
         }
+
         return
     }
 

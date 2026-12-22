@@ -28,6 +28,7 @@ class OffsetRefreshPagingSourceTest {
     @Test
     fun `a reload after scrolling deep returns the rows that were on screen`() = runBlocking {
         repeat(1_000) { files.upsert(file(it)) }
+
         val first = OffsetRefreshPagingSource(files.pagingSource(spec))
         val window = first.load(LoadParams.Refresh(600, config.initialLoadSize, false))
             as LoadResult.Page

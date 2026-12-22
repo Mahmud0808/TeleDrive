@@ -45,6 +45,7 @@ class PartedMediaByteSource(
 
     override suspend fun read(position: Long, count: Int): ByteArray {
         if (!bounded) return readRange(position, count)
+
         return try {
             readRange(position, count)
         } catch (e: IOException) {
@@ -58,6 +59,7 @@ class PartedMediaByteSource(
         val part = parts.firstOrNull {
             position < it.plainOffset + it.plainSize && position >= it.plainOffset
         } ?: return ByteArray(0)
+
         val within = position - part.plainOffset
         val available = part.plainSize - within
         val toRead = minOf(count.toLong(), available).toInt()
@@ -94,6 +96,7 @@ class PartedMediaByteSource(
         if (wanted != frameIndex) {
             val start = streamCrypto.frameStart(wanted)
             if (start >= active.storedSize) return ByteArray(0)
+
             val span = minOf(
                 streamCrypto.frameStoredSize(StreamCrypto.CHUNK_SIZE).toLong(),
                 active.storedSize - start
@@ -102,6 +105,7 @@ class PartedMediaByteSource(
                 awaitAvailable(active.fileId, start, span)
                 telegramClient.readFilePart(active.fileId, start, span)
             }
+
             frame = streamCrypto.decryptFrame(key, salt, wanted, sealed)
             frameIndex = wanted
         }
@@ -123,6 +127,7 @@ class PartedMediaByteSource(
         if (!info.hasLocalCopy && !bounded) {
             telegramClient.requestFileRange(info.fileId, 0, 0)
         }
+
         val salt = if (encrypted) {
             val headerSize = streamCrypto.headerSize().toLong()
             awaitAvailable(info.fileId, 0, headerSize)
@@ -159,6 +164,7 @@ class PartedMediaByteSource(
             if (interfered() || requestedBytes + count > byteBudget) {
                 throw IOException("Stream budget used up")
             }
+
             val limit = minOf(maxOf(count, BOUNDED_CHUNK_BYTES), byteBudget - requestedBytes)
             telegramClient.requestFileRange(fileId, readPosition, limit)
             requestedBytes += limit
@@ -168,6 +174,7 @@ class PartedMediaByteSource(
         ) {
             telegramClient.requestFileRange(fileId, readPosition, 0)
         }
+
         withTimeout(BUFFER_TIMEOUT_MS.milliseconds) {
             while (!covers(telegramClient.getFileInfo(fileId), readPosition, count)) {
                 withTimeoutOrNull(RECHECK_INTERVAL_MS.milliseconds) {
@@ -179,6 +186,7 @@ class PartedMediaByteSource(
 
     private fun covers(info: TelegramFileInfo, readPosition: Long, count: Long): Boolean {
         if (info.isDownloadingCompleted) return info.hasLocalCopy
+
         val start = info.downloadOffset
         val end = start + info.downloadedPrefixSize
         return readPosition >= start && readPosition + count <= end

@@ -58,11 +58,13 @@ class TransferQueueDrainer(
                                 interrupted = true
                                 return@launch
                             }
+
                             val prefs = settingsRepository.preferences.first()
                             if (slot >= concurrencyOf(prefs)) {
                                 if (!awaitSlot(slot)) return@launch
                                 continue
                             }
+
                             val status = networkMonitor.currentStatus()
                             val blocked = status == NetworkStatus.UNAVAILABLE ||
                                     (status == NetworkStatus.METERED &&
@@ -71,6 +73,7 @@ class TransferQueueDrainer(
                                 interrupted = true
                                 return@launch
                             }
+
                             val hold = BackupGate.hold(prefs, status, powerMonitor.isCharging())
                             val next = claimNextQueued(includeBackups = hold == null)
                             if (next == null) {
@@ -83,6 +86,7 @@ class TransferQueueDrainer(
                                 }
                                 return@launch
                             }
+
                             try {
                                 runTransfer(next, prefs.transferRetryCount, onTerminalFailure)
                             } finally {
@@ -100,6 +104,7 @@ class TransferQueueDrainer(
             SafeLog.w(TAG, "Draining the transfer queue failed", e)
             interrupted = true
         }
+
         if (backupsHeld) scheduleResume()
         if (interrupted) {
             withContext(NonCancellable) {
@@ -139,6 +144,7 @@ class TransferQueueDrainer(
             settingsRepository.preferences.first { slot < concurrencyOf(it) }
         }
         if (widened != null) return true
+
         val hold = currentHold(settingsRepository.preferences.first())
         return nextClaimable(includeBackups = hold == null) != null
     }
@@ -163,6 +169,7 @@ class TransferQueueDrainer(
             next = nextClaimable(includeBackups, executing.keys, includeUploads = !uploading)
                 ?: return@withLock null
         } while (transferDao.claimQueued(next.id, System.currentTimeMillis()) == 0)
+
         executing[next.id] = next.type
         next.id
     }
@@ -215,18 +222,22 @@ class TransferQueueDrainer(
                                 outcome.message,
                                 System.currentTimeMillis()
                             )
+
                             current.fileId?.let { fileId ->
                                 fileDao.setBackupStateIfLocalOnly(fileId, BackupState.FAILED)
                             }
+
                             if (outcome.damaged) {
                                 damagedUploadNotifier.report(current.displayName)
                             } else {
                                 onTerminalFailure(current)
                             }
                         }
+
                         refreshSession(current.backupSessionId)
                         return
                     }
+
                     val backoffSeconds = outcome.retryAfterSeconds
                         ?: (BASE_BACKOFF_SECONDS shl (attempt - 1)).coerceAtMost(MAX_BACKOFF_SECONDS)
                     delay((backoffSeconds * 1000L).milliseconds)

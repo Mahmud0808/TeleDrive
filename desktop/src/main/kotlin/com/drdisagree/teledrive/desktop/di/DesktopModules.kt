@@ -136,10 +136,12 @@ val desktopModule = module {
     )
 
     singleOf(::DesktopStoragePaths) bind AppStoragePaths::class
+
     single<CredentialCipher> {
         val os = System.getProperty("os.name").orEmpty().lowercase()
         if (os.contains("win")) DpapiCredentialCipher() else LocalKeyCredentialCipher(get())
     }
+
     singleOf(::FileWrappedKeyRepository) bind WrappedKeyRepository::class
     singleOf(::TdlibDatabaseKeyProviderImpl) bind TdlibDatabaseKeyProvider::class
     singleOf(::DefaultDispatcherProvider) bind DispatcherProvider::class
@@ -181,9 +183,11 @@ val desktopModule = module {
     singleOf(::DesktopBackgroundPolicy)
     singleOf(::DesktopLocalDataWiper) bind LocalDataWiper::class
     singleOf(::DesktopPublishScheduler) bind PublishScheduler::class
+
     single<TelegramClient> {
         DesktopTelegramClient(get(), get(), get(), BuildInfo.VERSION)
     }
+
     single<DataStore<Preferences>> {
         val storagePaths = get<AppStoragePaths>()
         PreferenceDataStoreFactory.createWithPath {
@@ -192,6 +196,7 @@ val desktopModule = module {
                 .toOkioPath()
         }
     }
+
     single<TeleDriveDatabase> {
         val storagePaths = get<AppStoragePaths>()
         Room.databaseBuilder<TeleDriveDatabase>(

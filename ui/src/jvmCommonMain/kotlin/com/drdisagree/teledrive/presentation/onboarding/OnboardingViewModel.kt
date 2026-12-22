@@ -76,6 +76,7 @@ class OnboardingViewModel(
                     codeChannel = state.channel,
                     codeLength = state.codeLength
                 )
+
                 is TelegramAuthState.WaitingForQrScan -> current.copy(
                     working = false,
                     qrLink = state.link
@@ -151,16 +152,20 @@ class OnboardingViewModel(
             _uiState.update { it.copy(error = UiText.Resource(Res.string.onboarding_api_id_number)) }
             return
         }
+
         if (apiHash.trim().length < 16) {
             _uiState.update { it.copy(error = UiText.Resource(Res.string.onboarding_api_hash_short)) }
             return
         }
+
         runAction {
             val result =
                 telegramAuthRepository.configure(TelegramCredentials(apiId, apiHash.trim()))
+
             if (result is AppResult.Success) {
                 onAuthStateChanged(telegramAuthRepository.authState.value)
             }
+
             result
         }
     }
@@ -171,15 +176,18 @@ class OnboardingViewModel(
      */
     fun loadCountries() {
         if (_uiState.value.countries.isNotEmpty()) return
+
         _uiState.update { it.copy(countryLoadState = CountryLoadState.LOADING) }
         viewModelScope.launch {
             val fetched = withTimeoutOrNull(COUNTRY_LOAD_TIMEOUT_MS.milliseconds) {
                 telegramAuthRepository.countries()
             }
+
             if (fetched == null) {
                 _uiState.update { it.copy(countryLoadState = CountryLoadState.FAILED) }
                 return@launch
             }
+
             when (fetched) {
                 is AppResult.Success -> _uiState.update { current ->
                     current.copy(
@@ -209,6 +217,7 @@ class OnboardingViewModel(
             _uiState.update { it.copy(error = UiText.Resource(Res.string.onboarding_enter_phone)) }
             return
         }
+
         _uiState.update { it.copy(qrLink = null, qrMode = false) }
         runAction { telegramAuthRepository.submitPhoneNumber(phone.trim()) }
     }
@@ -267,6 +276,7 @@ class OnboardingViewModel(
 
     fun retryDriveSetup() {
         if (_uiState.value.working) return
+
         _uiState.update { it.copy(working = true, error = null) }
         viewModelScope.launch { loadOrCreateDrive() }
     }
@@ -281,18 +291,22 @@ class OnboardingViewModel(
         var channels = refreshed.getOrNull().orEmpty()
         var created = false
         var failure: UiText? = null
+
         if (channels.isEmpty()) {
             when (val result = channelRepository.create(DEFAULT_DRIVE_LABEL)) {
                 is AppResult.Success -> created = true
                 is AppResult.Failure -> failure = result.error.toUiText()
             }
+
             val afterCreate = channelRepository.refresh()
             afterCreate.errorOrNull()?.let { error ->
                 showDriveFailure(error)
                 return
             }
+
             channels = afterCreate.getOrNull().orEmpty()
         }
+
         _uiState.update {
             it.copy(
                 step = OnboardingStep.CHANNEL_SELECT,
@@ -331,6 +345,7 @@ class OnboardingViewModel(
             advancePastChannel()
             return
         }
+
         _uiState.update { it.copy(working = true) }
         viewModelScope.launch {
             channelRepository.switchTo(chatId, index = false)
@@ -372,6 +387,7 @@ class OnboardingViewModel(
                 if (state.backupPictures) standardFolderPaths.pictures?.let(::add)
                 if (state.backupMovies) standardFolderPaths.movies?.let(::add)
             }
+
             settingsRepository.update {
                 it.copy(
                     onboardingComplete = true,
@@ -379,6 +395,7 @@ class OnboardingViewModel(
                     backupWifiOnly = state.wifiOnly
                 )
             }
+
             maintenanceScheduler.scheduleAll(
                 backupEnabled = state.autoBackupEnabled,
                 backupIntervalHours = 24,
@@ -386,11 +403,13 @@ class OnboardingViewModel(
                 chargingOnly = false,
                 instantBackup = state.autoBackupEnabled
             )
+
             syncRepository.fullResync()
             channelRepository.refresh()
             settingsRepository.preferences.first().storageChatId?.let { chatId ->
                 channelRepository.setBackupFolders(chatId, folders)
             }
+
             _uiState.update { it.copy(step = OnboardingStep.DONE, finishing = false) }
         }
     }

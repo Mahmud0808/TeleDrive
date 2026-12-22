@@ -14,12 +14,14 @@ class SingleInstanceLock(private val directory: File) {
 
     fun acquire(): Boolean = runCatching {
         directory.mkdirs()
+
         val opened = FileChannel.open(
             File(directory, LOCK_FILE).toPath(),
             StandardOpenOption.CREATE,
             StandardOpenOption.WRITE
         )
         val lock = opened.tryLock()
+
         if (lock == null) {
             opened.close()
             false

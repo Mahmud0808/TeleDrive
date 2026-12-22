@@ -61,6 +61,7 @@ fun TeleDriveApp(
                 else -> Unit
             }
         }
+
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
@@ -84,11 +85,13 @@ fun TeleDriveApp(
             else -> LocaleList(Locale(state.language.code))
         }
     }
+
     val layoutDirection = remember(state.language, targetLocaleList) {
         val effective = when (state.language) {
             AppLanguage.SYSTEM -> AppLanguage.fromCode(targetLocaleList.localeList.firstOrNull()?.language)
             else -> state.language
         }
+
         if (effective.rightToLeft) LayoutDirection.Rtl else LayoutDirection.Ltr
     }
 
@@ -147,18 +150,21 @@ fun TeleDriveApp(
                     )
                 }
             }
+
             if (sessionBroken || sessionRevoked) {
                 SessionBrokenDialog(
                     revoked = sessionRevoked && !sessionBroken,
                     onSignInAgain = viewModel::resetSession
                 )
             }
+
             if (damagedUploadNames.isNotEmpty() && !state.loading && !state.locked) {
                 DamagedUploadsDialog(
                     fileNames = damagedUploadNames,
                     onDismiss = viewModel::dismissDamagedUploads
                 )
             }
+
             pendingUpdate?.takeIf { !state.loading && !state.locked }?.let { release ->
                 UpdateDialog(
                     currentVersion = LocalAppVersion.current,

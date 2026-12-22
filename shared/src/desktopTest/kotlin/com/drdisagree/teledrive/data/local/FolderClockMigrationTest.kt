@@ -12,6 +12,7 @@ class FolderClockMigrationTest {
     fun `upgrading from version 11 keeps every row and seeds the folder clock`() = runBlocking {
         val file = File.createTempFile("teledrive-v11", ".db")
         file.delete()
+
         createLegacyDatabase(
             file,
             version = 11,

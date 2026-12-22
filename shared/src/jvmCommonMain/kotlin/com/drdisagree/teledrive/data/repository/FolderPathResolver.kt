@@ -20,27 +20,33 @@ class FolderPathResolver(
 
     suspend fun pathOf(folderId: String?): String {
         if (folderId == null) return ""
+
         val segments = ArrayDeque<String>()
         var current = folderDao.byId(folderId)
         var guard = 0
+
         while (current != null && guard++ < MAX_DEPTH) {
             segments.addFirst(current.name)
             val parent = current.parentId ?: current.preTrashParentId
             current = parent?.let { folderDao.byId(it) }
         }
+
         return segments.joinToString("/")
     }
 
     suspend fun resolveExisting(path: String, chatId: Long? = null): String? {
         if (path.isBlank()) return null
+
         val owner = chatId ?: activeChannel.id()
         var parentId: String? = null
+
         for (segment in path.split('/').filter { it.isNotBlank() }.take(MAX_DEPTH)) {
             val match = folderDao.childrenOf(parentId, owner)
                 .firstOrNull { it.name.equals(segment, ignoreCase = true) }
                 ?: return null
             parentId = match.id
         }
+
         return parentId
     }
 
@@ -60,16 +66,20 @@ class FolderPathResolver(
         chatId: Long? = null
     ): String? {
         if (path.isBlank()) return startParentId
+
         val owner = chatId ?: activeChannel.id()
         return creationMutex.withLock {
             val reusableLeafId = leafId?.takeIf {
                 tombstoneDao.idIfDeleted(it) == null && folderDao.byId(it) == null
             }
+
             var parentId: String? = startParentId
             val segments = path.split('/').filter { it.isNotBlank() }.take(MAX_DEPTH)
+
             for ((index, segment) in segments.withIndex()) {
                 val existing = folderDao.childrenOf(parentId, owner)
                     .firstOrNull { it.name.equals(segment, ignoreCase = true) }
+
                 parentId = existing?.id ?: run {
                     val now = System.currentTimeMillis()
                     val folder = FolderEntity(
@@ -81,10 +91,12 @@ class FolderPathResolver(
                         createdAt = now,
                         modifiedAt = now
                     )
+
                     folderDao.upsert(folder)
                     folder.id
                 }
             }
+
             parentId
         }
     }

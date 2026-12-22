@@ -15,6 +15,7 @@ class DesktopAutoStart {
 
     fun apply(enabled: Boolean) {
         val path = launcher ?: return
+
         runCatching {
             when {
                 Platform.isWindows() -> applyWindows(path, enabled)
@@ -26,6 +27,7 @@ class DesktopAutoStart {
 
     private fun applyWindows(path: String, enabled: Boolean) {
         val exists = Advapi32Util.registryValueExists(WinReg.HKEY_CURRENT_USER, RUN_KEY, ENTRY_NAME)
+
         if (enabled) {
             Advapi32Util.registrySetStringValue(
                 WinReg.HKEY_CURRENT_USER,
@@ -44,6 +46,7 @@ class DesktopAutoStart {
             file.delete()
             return
         }
+
         file.parentFile?.mkdirs()
         file.writeText(
             """
@@ -73,6 +76,7 @@ class DesktopAutoStart {
             file.delete()
             return
         }
+
         file.parentFile?.mkdirs()
         file.writeText(
             """

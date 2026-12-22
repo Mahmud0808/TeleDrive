@@ -109,6 +109,7 @@ class PartResumeTest {
                 thumbnailPath: String?
             ): Flow<TelegramUploadEvent> {
                 uploads += fileName
+
                 return flowOf(
                     TelegramUploadEvent.Completed(
                         RemoteDocument(
@@ -130,14 +131,17 @@ class PartResumeTest {
                 deleted += messageIds
             }
         }
+
         val paths = object : AppStoragePaths by unused() {
             override val cacheDir: File = workDir
         }
+
         val dispatchers = object : DispatcherProvider {
             override val main = Dispatchers.Unconfined
             override val io = Dispatchers.IO
             override val default = Dispatchers.Default
         }
+
         return PartUploader(
             storagePaths = paths,
             telegramClient = telegram,

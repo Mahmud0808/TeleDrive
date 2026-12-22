@@ -109,6 +109,7 @@ internal fun PreviewPage(
     LaunchedEffect(storedTextScale) {
         if (storedTextScale != textScale) textScale = storedTextScale
     }
+
     val pinchToScale = Modifier.pointerInput(file.id) {
         awaitEachGesture {
             do {
@@ -123,6 +124,7 @@ internal fun PreviewPage(
             } while (event.changes.any { it.pressed })
         }
     }
+
     // Written once the pinch settles, not on every frame of the gesture.
     LaunchedEffect(textScale) {
         if (textScale != storedTextScale) {
@@ -130,8 +132,10 @@ internal fun PreviewPage(
             onTextScaleChange(textScale)
         }
     }
+
     when (content) {
         is PreviewContent.Loading -> LoadingState()
+
         is PreviewContent.DownloadProgress -> Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -148,6 +152,7 @@ internal fun PreviewPage(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(bottom = 20.dp)
             )
+
             if (content.total > 0) {
                 LinearWavyProgressIndicator(
                     progress = {
@@ -158,6 +163,7 @@ internal fun PreviewPage(
             } else {
                 LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
             }
+
             Text(
                 text = stringResource(
                     Res.string.preview_progress_bytes,
@@ -211,6 +217,7 @@ internal fun PreviewPage(
         is PreviewContent.PlainText -> if (soleUrlOf(content.text) != null) {
             val url = normalizeUrl(soleUrlOf(content.text).orEmpty())
             val linkContext = LocalContext.current
+
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -233,6 +240,7 @@ internal fun PreviewPage(
                 .padding(previewContentPadding())
         ) {
             val linkContext = LocalContext.current
+
             if (MimeTypes.isMarkdown(file.mimeType)) {
                 MarkdownText(
                     text = content.text,
@@ -250,6 +258,7 @@ internal fun PreviewPage(
                     onOpenUrl = { url -> openUrl(linkContext, url) }
                 )
             }
+
             if (content.truncated) {
                 Text(
                     text = stringResource(Res.string.preview_truncated_download_view),
@@ -260,6 +269,7 @@ internal fun PreviewPage(
         }
 
         is PreviewContent.Archive -> ArchiveList(content)
+
         is PreviewContent.Spreadsheet -> SpreadsheetPreview(
             sheets = content.sheets,
             contentPadding = previewContentPadding()
@@ -279,6 +289,7 @@ internal fun PreviewPage(
         is PreviewContent.OpenExternally -> {
             val openContext = LocalContext.current
             val chooserTitle = stringResource(Res.string.preview_open_with)
+
             EmptyState(
                 icon = iconFor(file.name, file.mimeType),
                 title = stringResource(Res.string.preview_no_preview),

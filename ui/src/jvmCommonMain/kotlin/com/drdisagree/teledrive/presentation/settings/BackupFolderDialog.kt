@@ -46,6 +46,7 @@ internal fun BackupFolderDialog(
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
+
                     Spacer(Modifier.height(8.dp))
                     ModeOption(
                         label = stringResource(Res.string.backup_folder_keep_versions),
@@ -53,12 +54,14 @@ internal fun BackupFolderDialog(
                         selected = !replacing,
                         onClick = { onSelectReplacing(false) }
                     )
+
                     ModeOption(
                         label = stringResource(Res.string.backup_folder_replace),
                         summary = stringResource(Res.string.backup_folder_replace_summary),
                         selected = replacing,
                         onClick = { onSelectReplacing(true) }
                     )
+
                     if (onRemove != null) {
                         HorizontalDivider(Modifier.padding(vertical = 8.dp))
                         RemoveRow(onClick = onRemove)

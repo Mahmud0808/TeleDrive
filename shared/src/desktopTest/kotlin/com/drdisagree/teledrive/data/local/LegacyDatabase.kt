@@ -34,6 +34,7 @@ import kotlinx.serialization.json.jsonPrimitive
 fun createLegacyDatabase(file: File, version: Int, vararg inserts: String) {
     val schema = Json.parseToJsonElement(schemaFile(version).readText())
         .jsonObject.getValue("database").jsonObject
+
     BundledSQLiteDriver().open(file.absolutePath).use { connection ->
         schema.getValue("entities").jsonArray.forEach { entity ->
             val table = entity.jsonObject.getValue("tableName").jsonPrimitive.content
@@ -41,6 +42,7 @@ fun createLegacyDatabase(file: File, version: Int, vararg inserts: String) {
                 entity.jsonObject.getValue("createSql").jsonPrimitive.content
                     .replace("\${TABLE_NAME}", table)
             )
+
             entity.jsonObject["indices"]?.jsonArray?.forEach { index ->
                 connection.execSQL(
                     index.jsonObject.getValue("createSql").jsonPrimitive.content
@@ -48,9 +50,11 @@ fun createLegacyDatabase(file: File, version: Int, vararg inserts: String) {
                 )
             }
         }
+
         schema.getValue("setupQueries").jsonArray.forEach {
             connection.execSQL(it.jsonPrimitive.content)
         }
+
         inserts.forEach { connection.execSQL(it) }
         connection.execSQL("PRAGMA user_version = $version")
     }

@@ -30,11 +30,14 @@ class IndexSnapshot(
         val document = telegramClient.getDocument(chatId, messageId)
             ?.takeIf(::isSnapshot)
             ?: return emptyList()
+
         var localPath: String? = null
         telegramClient.downloadDocument(document.remoteFileId).collect { event ->
             if (event is TelegramDownloadEvent.Completed) localPath = event.localPath
         }
+
         val file = localPath?.let(::File)?.takeIf { it.exists() } ?: return emptyList()
+
         val snapshot = runCatching {
             GZIPInputStream(file.inputStream()).use { input ->
                 json.decodeFromString(
@@ -43,9 +46,11 @@ class IndexSnapshot(
                 )
             }
         }.getOrNull() ?: return emptyList()
+
         if (snapshot.version != IndexSnapshotFile.VERSION || snapshot.chatId != chatId) {
             return emptyList()
         }
+
         return snapshot.entries.map { it.toDocument(chatId) }
     }
 
@@ -55,9 +60,11 @@ class IndexSnapshot(
         snapshots: List<RemoteDocument>
     ) {
         if (documents.size < MIN_ENTRIES) return
+
         val newest = snapshots.maxByOrNull { it.messageId }
         val ageSeconds = newest?.let { System.currentTimeMillis() / 1000 - it.dateSeconds }
         if (ageSeconds != null && ageSeconds < REFRESH_SECONDS) return
+
         val fingerprint = fingerprintOf(documents)
         if (newest != null && newest.caption.endsWith(fingerprint) &&
             folderStateSynchronizer.indexMessageId == newest.messageId
@@ -73,6 +80,7 @@ class IndexSnapshot(
                 )
             )
             GZIPOutputStream(staging.outputStream()).use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+
             var uploaded: RemoteDocument? = null
             telegramClient.uploadDocument(
                 chatId = chatId,
@@ -83,8 +91,10 @@ class IndexSnapshot(
             ).collect { event ->
                 if (event is TelegramUploadEvent.Completed) uploaded = event.document
             }
+
             val written = uploaded ?: return
             folderStateSynchronizer.pointIndexAt(written.messageId)
+
             if (snapshots.isNotEmpty()) {
                 telegramClient.deleteMessages(chatId, snapshots.map { it.messageId })
             }
@@ -101,6 +111,7 @@ class IndexSnapshot(
                     .toByteArray(Charsets.UTF_8)
             )
         }
+
         return digest.digest().take(FINGERPRINT_BYTES).joinToString("") { "%02x".format(it) }
     }
 

@@ -28,7 +28,9 @@ class TelegramMediaByteSource(
         resolve()
         val toRead = minOf(count.toLong(), totalSize - position)
         if (toRead <= 0) return ByteArray(0)
+
         readDownloaded(fileId, position, toRead)?.let { return it }
+
         awaitAvailable(position, toRead)
         return telegramClient.readFilePart(fileId, position, toRead)
     }
@@ -43,6 +45,7 @@ class TelegramMediaByteSource(
 
     private suspend fun resolve() {
         if (totalSize >= 0) return
+
         val info = try {
             telegramClient.resolveFile(remoteFileId)
         } catch (e: Exception) {
@@ -51,6 +54,7 @@ class TelegramMediaByteSource(
             }
             throw e
         }
+
         fileId = info.fileId
         totalSize = info.sizeBytes
         telegramClient.claimFile(fileId)
@@ -70,6 +74,7 @@ class TelegramMediaByteSource(
         ) {
             telegramClient.requestFileRange(fileId, readPosition, 0)
         }
+
         try {
             withTimeout(BUFFER_TIMEOUT_MS.milliseconds) {
                 while (!covers(telegramClient.getFileInfo(fileId), readPosition, count)) {
@@ -92,6 +97,7 @@ class TelegramMediaByteSource(
 
     private fun covers(info: TelegramFileInfo, readPosition: Long, count: Long): Boolean {
         if (info.isDownloadingCompleted) return info.hasLocalCopy
+
         val start = info.downloadOffset
         val end = start + info.downloadedPrefixSize
         return readPosition >= start && readPosition + count <= end

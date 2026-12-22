@@ -42,6 +42,7 @@ internal fun PreviewOverflowMenu(
     onCopyImage: (String, String) -> Unit
 ) {
     val fileRevealer = LocalFileRevealer.current
+
     GlassDropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
         DropdownMenuItem(
             text = {
@@ -55,6 +56,7 @@ internal fun PreviewOverflowMenu(
                 viewModel.setFavorite(file, !file.isFavorite)
             }
         )
+
         if (file.category == FileCategory.VIDEO || file.category == FileCategory.AUDIO) {
             DropdownMenuItem(
                 text = { Text(stringResource(Res.string.preview_play_in_another_app)) },
@@ -64,6 +66,7 @@ internal fun PreviewOverflowMenu(
                 }
             )
         }
+
         val openablePath = viewModel.openablePath(file)
         if (openablePath != null &&
             file.category != FileCategory.VIDEO &&
@@ -77,6 +80,7 @@ internal fun PreviewOverflowMenu(
                 }
             )
         }
+
         val imagePath = viewModel.copyableImagePath(file)
         if (imagePath != null) {
             DropdownMenuItem(
@@ -87,6 +91,7 @@ internal fun PreviewOverflowMenu(
                 }
             )
         }
+
         val localPath = file.localPath
         if (fileRevealer != null && localPath != null) {
             DropdownMenuItem(
@@ -98,6 +103,7 @@ internal fun PreviewOverflowMenu(
                 }
             )
         }
+
         if (file.hasRemoteCopy && !file.hasLocalCopy) {
             DropdownMenuItem(
                 text = { Text(stringResource(Res.string.common_download)) },
@@ -107,6 +113,7 @@ internal fun PreviewOverflowMenu(
                 }
             )
         }
+
         if (!file.hasRemoteCopy) {
             DropdownMenuItem(
                 text = { Text(stringResource(Res.string.common_upload)) },
@@ -116,6 +123,7 @@ internal fun PreviewOverflowMenu(
                 }
             )
         }
+
         if (file.hasRemoteCopy && file.hasLocalCopy) {
             DropdownMenuItem(
                 text = { Text(stringResource(Res.string.common_free_space)) },
@@ -125,6 +133,7 @@ internal fun PreviewOverflowMenu(
                 }
             )
         }
+
         DropdownMenuItem(
             text = {
                 Text(
@@ -137,6 +146,7 @@ internal fun PreviewOverflowMenu(
                 viewModel.setHidden(file, !file.isHidden)
             }
         )
+
         DropdownMenuItem(
             text = {
                 Text(
@@ -149,6 +159,7 @@ internal fun PreviewOverflowMenu(
                 viewModel.setArchived(file, !file.isArchived)
             }
         )
+
         DropdownMenuItem(
             text = { Text(stringResource(Res.string.common_rename)) },
             onClick = {
@@ -156,6 +167,7 @@ internal fun PreviewOverflowMenu(
                 onRename(file)
             }
         )
+
         DropdownMenuItem(
             text = { Text(stringResource(Res.string.common_move_trash)) },
             onClick = {

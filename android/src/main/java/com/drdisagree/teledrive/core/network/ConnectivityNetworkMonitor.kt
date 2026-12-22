@@ -35,11 +35,14 @@ class ConnectivityNetworkMonitor(
                 trySend(currentStatus())
             }
         }
+
         val request = NetworkRequest.Builder()
             .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
             .build()
+
         connectivityManager.registerNetworkCallback(request, callback)
         trySend(currentStatus())
+
         awaitClose { connectivityManager.unregisterNetworkCallback(callback) }
     }
         .conflate()

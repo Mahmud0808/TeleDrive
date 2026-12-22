@@ -8,5 +8,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 internal class FakeNetworkMonitor(initial: NetworkStatus) : NetworkMonitor {
     private val state = MutableStateFlow(initial)
     override val status: Flow<NetworkStatus> = state
+
     override fun currentStatus(): NetworkStatus = state.value
 }

@@ -80,6 +80,7 @@ class RemoteChangesSyncTest {
             telegram.onFetch = {}
             nested = sync.catchUpWithRemote()
         }
+
         sync.fullResync()
         assertNull(nested)
 
@@ -124,6 +125,7 @@ class RemoteChangesSyncTest {
                 )
             }
         }
+
         sync.fullResync()
 
         val uploaded = database.fileDao().byId("uploading")!!

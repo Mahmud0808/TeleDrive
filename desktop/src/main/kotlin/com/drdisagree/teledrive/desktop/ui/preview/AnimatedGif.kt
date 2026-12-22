@@ -18,13 +18,16 @@ private const val GIF_MIME = "image/gif"
 internal fun rememberAnimatedGif(model: Any, mimeType: String): AnimatedImage? {
     val image by produceState<AnimatedImage?>(null, model, mimeType) {
         if (!mimeType.equals(GIF_MIME, ignoreCase = true)) return@produceState
+
         value = withContext(Dispatchers.IO) {
             runCatching { decodeAnimatedGif(model) }
                 .onFailure { SafeLog.w(TAG, "GIF decode failed", it) }
                 .getOrNull()
         }
+
         awaitDispose { value?.codec?.close() }
     }
+
     return image
 }
 
@@ -34,10 +37,12 @@ internal fun decodeAnimatedGif(model: Any): AnimatedImage? {
         is ByteArray -> model
         else -> return null
     }
+
     val codec = Codec.makeFromData(Data.makeFromBytes(bytes))
     if (codec.frameCount < 2) {
         codec.close()
         return null
     }
+
     return AnimatedImage(codec)
 }

@@ -55,6 +55,7 @@ class CacheRepositoryImpl(
             thumbnailDao.delete(thumbnail.fileId)
             thumbnailMemoryCache.remove(thumbnail.fileId)
         }
+
         refreshStats()
     }
 
@@ -65,6 +66,7 @@ class CacheRepositoryImpl(
             assemblyDir().deleteRecursively()
             uploadThumbsDir().deleteRecursively()
         }
+
         refreshStats()
     }
 
@@ -75,6 +77,7 @@ class CacheRepositoryImpl(
         clearTemp()
         runCatching { telegramClient.clearDownloadedFiles() }
             .onFailure { SafeLog.w(TAG, "Clearing Telegram's downloads failed", it) }
+
         refreshStats()
     }
 
@@ -87,6 +90,7 @@ class CacheRepositoryImpl(
         while (total > maxBytes) {
             val victims = cacheDao.leastRecentlyUsed(batch)
             if (victims.isEmpty()) break
+
             var removed = 0
             for (victim in victims) {
                 if (!removeFile(victim.path)) continue
@@ -95,6 +99,7 @@ class CacheRepositoryImpl(
                 total -= victim.sizeBytes
                 if (total <= maxBytes) break
             }
+
             if (removed == 0) {
                 if (victims.size < batch) break
                 batch *= 2
@@ -105,6 +110,7 @@ class CacheRepositoryImpl(
         while (total > maxBytes) {
             val victims = thumbnailDao.leastRecentlyUsed(batch)
             if (victims.isEmpty()) break
+
             var removed = 0
             for (victim in victims) {
                 if (!removeFile(victim.path)) continue
@@ -113,11 +119,13 @@ class CacheRepositoryImpl(
                 total -= victim.sizeBytes
                 if (total <= maxBytes) break
             }
+
             if (removed == 0) {
                 if (victims.size < batch) break
                 batch *= 2
             }
         }
+
         refreshStats()
     }
 

@@ -15,6 +15,7 @@ class KeystoreManager : CredentialCipher {
 
     private fun masterKey(): SecretKey {
         (keyStore.getKey(MASTER_KEY_ALIAS, null) as? SecretKey)?.let { return it }
+
         val generator = KeyGenerator.getInstance(
             KeyProperties.KEY_ALGORITHM_AES,
             ANDROID_KEYSTORE
@@ -29,6 +30,7 @@ class KeystoreManager : CredentialCipher {
                 .setKeySize(256)
                 .build()
         )
+
         return generator.generateKey()
     }
 
@@ -42,6 +44,7 @@ class KeystoreManager : CredentialCipher {
 
     override fun decrypt(ciphertext: ByteArray): ByteArray {
         require(ciphertext.size > IV_LENGTH) { "Encrypted blob too short" }
+
         val cipher = Cipher.getInstance(TRANSFORMATION)
         val spec = GCMParameterSpec(TAG_BITS, ciphertext, 0, IV_LENGTH)
         cipher.init(Cipher.DECRYPT_MODE, masterKey(), spec)

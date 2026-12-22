@@ -10,6 +10,7 @@ object Hashing {
 
     fun sha256(stream: InputStream): String? = runCatching {
         val digest = MessageDigest.getInstance("SHA-256")
+
         stream.use { input ->
             val buffer = ByteArray(128 * 1024)
             while (true) {
@@ -18,6 +19,7 @@ object Hashing {
                 digest.update(buffer, 0, read)
             }
         }
+
         digest.digest().joinToString("") { "%02x".format(it) }
     }.getOrNull()
 }

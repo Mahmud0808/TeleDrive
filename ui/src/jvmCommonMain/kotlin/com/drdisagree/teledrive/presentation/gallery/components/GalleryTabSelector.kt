@@ -25,6 +25,7 @@ internal fun GalleryTabSelector(
 ) {
     val backdrop = LocalGlassBackdrop.current
     val compact = LocalPlatformCapabilities.current.usesPointerSelection
+
     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         if (backdrop != null) {
             GlassToolbarItem(

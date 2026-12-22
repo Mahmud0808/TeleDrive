@@ -23,6 +23,7 @@ class AndroidFileImporter(
         if (direct != null) {
             return ImportedFile(direct.absolutePath, direct.name, direct.length())
         }
+
         return import(reference.toUri())
     }
 
@@ -33,6 +34,7 @@ class AndroidFileImporter(
                 return ImportedFile(direct.absolutePath, direct.name, direct.length())
             }
         }
+
         readablePath(uri)?.let { source ->
             return ImportedFile(source.absolutePath, source.name, source.length())
         }
@@ -41,6 +43,7 @@ class AndroidFileImporter(
             SafeLog.w(TAG, "Import failed: the provider returned no metadata")
             return null
         }
+
         val displayName = FileNameUtils.sanitize(metadata.name)
         val targetDir = File(context.filesDir, IMPORT_DIR).apply { mkdirs() }
 
@@ -60,6 +63,7 @@ class AndroidFileImporter(
                 SafeLog.w(TAG, "Import failed: the provider refused to open the document")
                 return null
             }
+
             metadata.modifiedAt?.let(target::setLastModified)
             ImportedFile(target.absolutePath, displayName, target.length())
         }.getOrElse {
@@ -81,6 +85,7 @@ class AndroidFileImporter(
 
     override fun sweepOrphans(referencedPaths: Set<String>) {
         val staged = File(context.filesDir, IMPORT_DIR).listFiles() ?: return
+
         staged.filter { it.isFile && it.absolutePath !in referencedPaths }
             .forEach { orphan ->
                 SafeLog.d(TAG, "Dropping an orphaned import of ${orphan.length()} bytes")
@@ -97,12 +102,15 @@ class AndroidFileImporter(
     private fun queryMetadata(uri: Uri): ProviderMetadata? =
         context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
             if (!cursor.moveToFirst()) return@use null
+
             fun long(column: String): Long? = cursor.getColumnIndex(column)
                 .takeIf { it >= 0 && !cursor.isNull(it) }
                 ?.let(cursor::getLong)
                 ?.takeIf { it > 0 }
+
             val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
             val name = if (nameIndex >= 0) cursor.getString(nameIndex) else null
+
             ProviderMetadata(
                 name = name ?: uri.lastPathSegment ?: "file",
                 size = long(OpenableColumns.SIZE) ?: 0L,

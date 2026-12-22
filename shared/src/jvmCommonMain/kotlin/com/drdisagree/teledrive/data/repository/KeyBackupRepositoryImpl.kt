@@ -40,6 +40,7 @@ class KeyBackupRepositoryImpl(
         if (driveKeys.usesSharedKey(chatId)) {
             return@runTelegram backUpSharedKey(chatId, passphrase, hint)
         }
+
         val previous = existingBackup(chatId, ownKey = true)
         val key = driveKeys.ownKey(chatId)
             ?: if (previous != null || driveKeys.usesOwnKey(chatId)) {
@@ -47,12 +48,14 @@ class KeyBackupRepositoryImpl(
             } else {
                 driveKeys.createOwnKey(chatId)
             }
+
         val result = replaceBackup(
             chatId = chatId,
             blob = keyBackupCodec.encode(key, passphrase, hint, ownKey = true),
             ownKey = true,
             previous = previous
         )
+
         if (result is AppResult.Success) driveKeys.markOwnKey(chatId)
         result
     }
@@ -68,17 +71,21 @@ class KeyBackupRepositoryImpl(
         ) {
             return AppResult.Failure(restoreFirst())
         }
+
         val contentKey = wrappedKeyRepository.getOrCreate(CryptoKeys.CONTENT)
         previous?.let { keepForOtherDrives(chatId, it) }
+
         val result = replaceBackup(
             chatId = chatId,
             blob = keyBackupCodec.encode(contentKey, passphrase, hint),
             ownKey = false,
             previous = previous
         )
+
         if (result is AppResult.Success) {
             settingsRepository.update { it.copy(keyBackupCreated = true) }
         }
+
         return result
     }
 
@@ -94,6 +101,7 @@ class KeyBackupRepositoryImpl(
                 ?: return@runTelegram AppResult.Failure(AppError.NotFound)
             val key = keyBackupCodec.decode(blob, passphrase)
                 ?: return@runTelegram AppResult.Success(false)
+
             if (keyBackupCodec.readInfo(blob)?.ownKey == true) {
                 driveKeys.store(driveKeys.ownAlias(chatId), key)
                 driveKeys.markOwnKey(chatId)
@@ -101,6 +109,7 @@ class KeyBackupRepositoryImpl(
                 driveKeys.store(CryptoKeys.CONTENT, key)
                 settingsRepository.update { it.copy(keyBackupCreated = true) }
             }
+
             AppResult.Success(true)
         }
 
@@ -119,6 +128,7 @@ class KeyBackupRepositoryImpl(
         if (!upload(chatId, blob, ownKey)) {
             return AppResult.Failure(AppError.UnsupportedOperation("Key backup upload did not complete"))
         }
+
         previous?.let { runCatching { telegramClient.deleteMessages(chatId, listOf(it.messageId)) } }
         return AppResult.Success(Unit)
     }
@@ -127,6 +137,7 @@ class KeyBackupRepositoryImpl(
         var uploaded = false
         val staging = File(storagePaths.cacheDir, KeyBackupCodec.BACKUP_FILE_NAME)
         staging.writeBytes(blob)
+
         try {
             telegramClient.uploadDocument(
                 chatId = chatId,
@@ -140,6 +151,7 @@ class KeyBackupRepositoryImpl(
         } finally {
             staging.delete()
         }
+
         return uploaded
     }
 
@@ -148,6 +160,7 @@ class KeyBackupRepositoryImpl(
             .filter { it != chatId && driveKeys.usesSharedKey(it) }
             .filter { existingBackup(it, ownKey = false) == null }
         if (others.isEmpty()) return
+
         val blob = download(previous) ?: return
         others.forEach { other -> runCatching { upload(other, blob, ownKey = false) } }
     }
@@ -165,30 +178,38 @@ class KeyBackupRepositoryImpl(
         var holdsSharedKeyFiles = false
         var fromMessageId = 0L
         var pages = 0
+
         while (pages++ < MAX_PAGES) {
             val page = telegramClient.fetchDocuments(chatId, fromMessageId, PAGE_SIZE)
             page.documents.firstOrNull { isOwnKeyBackup(it) }?.let { return it }
+
             if (sharedBackup == null) {
                 sharedBackup = page.documents.firstOrNull { isBackup(it) }
             }
+
             if (!holdsSharedKeyFiles) {
                 holdsSharedKeyFiles = page.documents.any { manifestCodec.usesSharedKey(it.caption) }
             }
+
             if (page.nextFromMessageId == 0L) {
                 return sharedBackup
                     ?: if (holdsSharedKeyFiles) sharedBackupElsewhere(chatId) else null
             }
+
             fromMessageId = page.nextFromMessageId
         }
+
         return sharedBackup ?: sharedBackupElsewhere(chatId)
     }
 
     private suspend fun sharedBackupElsewhere(chatId: Long): RemoteDocument? {
         val others = channelDao.all().map { it.chatId }
             .filter { it != chatId && !driveKeys.usesOwnKey(it) }
+
         for (other in others) {
             existingBackup(other, ownKey = false)?.let { return it }
         }
+
         return null
     }
 
@@ -197,21 +218,26 @@ class KeyBackupRepositoryImpl(
         telegramClient.downloadDocument(document.remoteFileId).collect { event ->
             if (event is TelegramDownloadEvent.Completed) localPath = event.localPath
         }
+
         val bytes = localPath?.let(::File)?.takeIf { it.exists() }?.readBytes()
         runCatching { telegramClient.deleteLocalCopy(document.remoteFileId) }
+
         return bytes
     }
 
     private suspend fun existingBackup(chatId: Long, ownKey: Boolean): RemoteDocument? {
         var fromMessageId = 0L
         var pages = 0
+
         while (pages++ < MAX_PAGES) {
             val page = telegramClient.fetchDocuments(chatId, fromMessageId, PAGE_SIZE)
             page.documents.firstOrNull { isBackup(it) && isOwnKeyBackup(it) == ownKey }
                 ?.let { return it }
+
             if (page.nextFromMessageId == 0L) return null
             fromMessageId = page.nextFromMessageId
         }
+
         return null
     }
 

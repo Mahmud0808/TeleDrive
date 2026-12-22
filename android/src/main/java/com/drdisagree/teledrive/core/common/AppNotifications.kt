@@ -23,6 +23,7 @@ class AppNotifications(
     @SuppressLint("MissingPermission")
     fun notifyFailure(title: String, message: String) {
         if (!hasPermission()) return
+
         val notification = NotificationCompat.Builder(context, CHANNEL_FAILURES)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
@@ -30,6 +31,7 @@ class AppNotifications(
             .setContentIntent(screenIntent(DESTINATION_TRANSFERS, REQUEST_FAILURE))
             .setAutoCancel(true)
             .build()
+
         runCatching {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID_FAILURE, notification)
         }
@@ -38,6 +40,7 @@ class AppNotifications(
     @SuppressLint("MissingPermission")
     fun notifyBackupResult(title: String, message: String) {
         if (!hasPermission()) return
+
         val notification = NotificationCompat.Builder(context, CHANNEL_BACKUP)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
@@ -45,6 +48,7 @@ class AppNotifications(
             .setContentIntent(screenIntent(DESTINATION_TRANSFERS, REQUEST_BACKUP))
             .setAutoCancel(true)
             .build()
+
         runCatching {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID_BACKUP, notification)
         }
@@ -53,6 +57,7 @@ class AppNotifications(
     @SuppressLint("MissingPermission")
     fun notifyUpdate(title: String, message: String, version: String) {
         if (!hasPermission()) return
+
         val notification = NotificationCompat.Builder(context, CHANNEL_UPDATES)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
@@ -65,6 +70,7 @@ class AppNotifications(
             )
             .setAutoCancel(true)
             .build()
+
         runCatching {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID_UPDATE, notification)
         }
@@ -73,6 +79,7 @@ class AppNotifications(
     private fun skipIntent(version: String): PendingIntent {
         val intent = Intent(context, UpdateSkipReceiver::class.java)
             .putExtra(EXTRA_VERSION, version)
+
         return PendingIntent.getBroadcast(
             context,
             REQUEST_SKIP,
@@ -87,6 +94,7 @@ class AppNotifications(
             putExtra(EXTRA_DESTINATION, destination)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
+
         return PendingIntent.getActivity(
             context,
             requestCode,
@@ -104,6 +112,7 @@ class AppNotifications(
 
     fun createChannels() {
         val manager = NotificationManagerCompat.from(context)
+
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_TRANSFERS,
@@ -113,6 +122,7 @@ class AppNotifications(
                 description = context.getString(R.string.notification_channel_transfers_desc)
             }
         )
+
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_BACKUP,
@@ -120,6 +130,7 @@ class AppNotifications(
                 NotificationManager.IMPORTANCE_LOW
             ).apply { description = context.getString(R.string.notification_channel_backup_desc) }
         )
+
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_UPDATES,
@@ -127,6 +138,7 @@ class AppNotifications(
                 NotificationManager.IMPORTANCE_LOW
             ).apply { description = context.getString(R.string.notification_channel_updates_desc) }
         )
+
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_STREAMING,
@@ -136,6 +148,7 @@ class AppNotifications(
                 description = context.getString(R.string.notification_channel_streaming_desc)
             }
         )
+
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_FAILURES,

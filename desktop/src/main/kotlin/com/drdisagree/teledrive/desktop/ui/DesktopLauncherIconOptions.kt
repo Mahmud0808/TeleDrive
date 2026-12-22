@@ -43,15 +43,18 @@ object DesktopLauncherIconOptions : LauncherIconOptions {
             val dialog = FileDialog(null as Frame?, "", FileDialog.SAVE)
             dialog.file = "TeleDrive.$extension"
             dialog.isVisible = true
+
             val name = dialog.file ?: return@thread
             val target = File(
                 dialog.directory,
                 if (name.endsWith(".$extension", ignoreCase = true)) name else "$name.$extension"
             )
+
             runCatching {
                 val bytes = runBlocking {
                     getDrawableResourceBytes(getSystemResourceEnvironment(), icon.drawable)
                 }
+
                 val source = ImageIO.read(ByteArrayInputStream(bytes))
                 target.writeBytes(IconFileEncoder.encode(source, extension))
             }.onFailure { SafeLog.w(TAG, "Icon export failed", it) }

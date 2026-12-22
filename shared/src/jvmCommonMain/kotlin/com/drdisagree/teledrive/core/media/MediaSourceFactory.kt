@@ -20,6 +20,7 @@ class MediaSourceFactory(
             part.remoteFileId?.let { MediaPart(it, part.plainOffset, part.plainSize) }
         }
         if (parts.size != stored.size) return null
+
         return when {
             parts.isNotEmpty() -> sourceFor(remoteFileId, parts, file.isEncrypted, file.chatId)
             file.isEncrypted -> sourceFor(
@@ -40,6 +41,7 @@ class MediaSourceFactory(
         chatId: Long?
     ): MediaByteSource? {
         if (parts.isEmpty()) return TelegramMediaByteSource(telegramClient, remoteFileId)
+
         val key = if (encrypted) driveKeys.get(chatId) ?: return null else null
         return PartedMediaByteSource(
             telegramClient = telegramClient,

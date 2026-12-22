@@ -50,6 +50,7 @@ fun BackupStateBadge(file: DriveFile, modifier: Modifier = Modifier) {
             stringResource(Res.string.common_backup_not_backed_up)
         )
     }
+
     Icon(
         imageVector = icon,
         contentDescription = label,

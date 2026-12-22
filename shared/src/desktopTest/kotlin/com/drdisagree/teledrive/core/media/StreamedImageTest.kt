@@ -48,6 +48,7 @@ class StreamedImageTest {
         override fun fileClaimCount(fileId: Int) = 0L
         override suspend fun cancelFileDownload(fileId: Int) = Unit
         override suspend fun deleteLocalCopy(remoteFileId: String) = Unit
+
         override suspend fun readFilePart(fileId: Int, offset: Long, count: Long): ByteArray {
             reads++
             val end = minOf(data.size.toLong(), offset + count).toInt()
@@ -115,6 +116,7 @@ class StreamedImageTest {
     fun `a stream that ends early gives no bytes`() = runBlocking {
         val short = object : MediaByteSource {
             override suspend fun size() = 10L
+
             override suspend fun read(position: Long, count: Int) =
                 if (position < 4) ByteArray(4) else ByteArray(0)
 

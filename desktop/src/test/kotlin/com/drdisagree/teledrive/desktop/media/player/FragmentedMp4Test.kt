@@ -46,15 +46,21 @@ class FragmentedMp4Test {
         val bytes = fragmented()
         val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0).apply {
             createContext("/v") { exchange ->
-                val (start, end) = exchange.requestHeaders.getFirst("Range").removePrefix("bytes=").split("-").map { it.toInt() }
+                val (start, end) = exchange.requestHeaders.getFirst("Range")
+                    .removePrefix("bytes=")
+                    .split("-")
+                    .map { it.toInt() }
                 val last = minOf(end, bytes.size - 1)
                 val body = bytes.copyOfRange(start, last + 1)
+
                 exchange.responseHeaders.add("Content-Range", "bytes $start-$last/${bytes.size}")
                 exchange.sendResponseHeaders(206, body.size.toLong())
                 exchange.responseBody.use { it.write(body) }
             }
+
             start()
         }
+
         try {
             assertTrue(FragmentedMp4.isFragmented("http://127.0.0.1:${server.address.port}/v"))
         } finally {
@@ -66,10 +72,12 @@ class FragmentedMp4Test {
     fun `a non mp4 header is rejected without reading far into the file`() {
         val mkv = byteArrayOf(0x1A, 0x45, 0xDF.toByte(), 0xA3.toByte()) + ByteArray(60)
         val offsets = mutableListOf<Long>()
+
         assertFalse(FragmentedMp4.isFragmented { offset, count ->
             offsets += offset
             if (offset >= mkv.size) null else mkv.copyOfRange(offset.toInt(), minOf(mkv.size, offset.toInt() + count))
         })
+
         assertEquals(listOf(0L), offsets)
     }
 
@@ -87,8 +95,10 @@ class FragmentedMp4Test {
                 exchange.sendResponseHeaders(200, bytes.size.toLong())
                 exchange.responseBody.use { it.write(bytes) }
             }
+
             start()
         }
+
         try {
             assertFalse(FragmentedMp4.isFragmented("http://127.0.0.1:${server.address.port}/v"))
         } finally {
@@ -103,12 +113,16 @@ class FragmentedMp4Test {
                 Thread.sleep(10_000)
                 exchange.close()
             }
+
             executor = java.util.concurrent.Executors.newCachedThreadPool()
             start()
         }
+
         try {
             val started = System.currentTimeMillis()
-            assertArrayEquals(emptyArray<String>(), FragmentedMp4.playbackOptions("http://127.0.0.1:${server.address.port}/v"))
+            val url = "http://127.0.0.1:${server.address.port}/v"
+
+            assertArrayEquals(emptyArray<String>(), FragmentedMp4.playbackOptions(url))
             assertTrue(System.currentTimeMillis() - started < 4_500)
         } finally {
             server.stop(0)
@@ -127,6 +141,7 @@ class FragmentedMp4Test {
 
     private fun box(type: String, body: ByteArray): ByteArray {
         val size = body.size + 8
+
         return ByteArrayOutputStream().apply {
             write(byteArrayOf((size ushr 24).toByte(), (size ushr 16).toByte(), (size ushr 8).toByte(), size.toByte()))
             write(type.toByteArray(Charsets.ISO_8859_1))

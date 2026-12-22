@@ -25,6 +25,7 @@ class UnknownFieldsTest {
         val decoded = harness.codec.decode(NEWER_CAPTION, TEST_CHAT)!!
 
         assertEquals("a.jpg", decoded.name)
+
         val written = Json.parseToJsonElement(
             harness.codec.encode(decoded, encrypt = false, chatId = TEST_CHAT).removePrefix("td1:")
         ).jsonObject

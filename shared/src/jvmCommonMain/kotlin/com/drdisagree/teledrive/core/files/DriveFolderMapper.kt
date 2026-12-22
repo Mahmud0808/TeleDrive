@@ -18,21 +18,25 @@ object DriveFolderMapper {
         val path = normalize(absolutePath)
         val windows = DRIVE_LETTER.containsMatchIn(path)
         val root = primaryRoot?.let(::normalize)?.takeIf { it.isNotEmpty() }
+
         if (root != null) {
             if (path.equals(root, ignoreCase = windows)) return ""
             if (path.startsWith("$root/", ignoreCase = windows)) {
                 return path.substring(root.length + 1)
             }
         }
+
         if (windows) {
             val rest = path.substring(2).trimStart('/')
             val disk = "$DRIVE_PREFIX${path[0].uppercaseChar()}"
             return if (rest.isEmpty()) disk else "$disk/$rest"
         }
+
         if (path.startsWith("//")) return dropSegments(path.removePrefix("//"), 1)
         for ((prefix, depth) in VOLUME_ROOTS) {
             if (path.startsWith(prefix)) return dropSegments(path.removePrefix(prefix), depth)
         }
+
         return path.trimStart('/')
     }
 

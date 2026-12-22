@@ -43,6 +43,7 @@ internal fun File.readRange(offset: Long, size: Long, consume: (InputStream) -> 
                 remaining--
             }
         }
+
         val ranged = RangeInputStream(input, size)
         consume(ranged)
         if (!ranged.isExhausted) throw EOFException("Source ended inside the range")

@@ -12,11 +12,13 @@ internal actual fun harmonizeColor(argb: Int, primaryArgb: Int): Int {
         primaryArgb and 0xFF,
         target
     )
+
     val sourceDegrees = source[0] * 360f
     val targetDegrees = target[0] * 360f
     var delta = targetDegrees - sourceDegrees
     if (delta > 180f) delta -= 360f
     if (delta < -180f) delta += 360f
+
     val shift = delta.coerceIn(-MAX_SHIFT_DEGREES, MAX_SHIFT_DEGREES)
     val hue = ((sourceDegrees + shift + 360f) % 360f) / 360f
     val rgb = AwtColor.HSBtoRGB(hue, source[1], source[2])

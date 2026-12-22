@@ -33,6 +33,7 @@ fun LauncherIconPicker(
     val listState = rememberLazyListState(
         initialFirstVisibleItemIndex = options.icons.indexOf(selected).coerceAtLeast(0)
     )
+
     Column(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
         Text(
             text = stringResource(options.note),
@@ -40,6 +41,7 @@ fun LauncherIconPicker(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 16.dp)
         )
+
         Spacer(Modifier.height(8.dp))
         Column {
             LazyRow(
@@ -61,6 +63,7 @@ fun LauncherIconPicker(
                     )
                 }
             }
+
             HorizontalScrollbar(listState)
         }
     }

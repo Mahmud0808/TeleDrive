@@ -10,6 +10,7 @@ fun expandDirectory(reference: String): List<ImportSource>? {
     val root = runCatching { File(reference) }.getOrNull() ?: return null
     if (!root.isDirectory) return null
     val base = root.parentFile ?: return null
+
     return root.walkTopDown()
         .filter { it.isFile && it.length() > 0 }
         .map { file ->

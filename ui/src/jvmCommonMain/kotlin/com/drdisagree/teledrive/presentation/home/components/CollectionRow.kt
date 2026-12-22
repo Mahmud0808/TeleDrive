@@ -31,6 +31,7 @@ internal fun CollectionRow(
     onClick: () -> Unit
 ) {
     val tint = MaterialTheme.colorScheme.primary
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -51,6 +52,7 @@ internal fun CollectionRow(
                 modifier = Modifier.size(ICON_SIZE)
             )
         }
+
         Spacer(Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -67,6 +69,7 @@ internal fun CollectionRow(
                 overflow = TextOverflow.Ellipsis
             )
         }
+
         Spacer(Modifier.width(12.dp))
         Icon(
             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,

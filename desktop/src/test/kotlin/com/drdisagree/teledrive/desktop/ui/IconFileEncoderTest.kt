@@ -26,8 +26,10 @@ class IconFileEncoderTest {
     fun `ico holds every size as a readable png`() {
         val bytes = IconFileEncoder.ico(source)
         val buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+
         assertEquals(0, buffer.getShort(0).toInt())
         assertEquals(1, buffer.getShort(2).toInt())
+
         val count = buffer.getShort(4).toInt()
         val sizes = (0 until count).map { index ->
             val entry = 6 + index * 16
@@ -35,10 +37,12 @@ class IconFileEncoderTest {
             val length = buffer.getInt(entry + 8)
             val offset = buffer.getInt(entry + 12)
             val image = decode(bytes, offset, length)
+
             assertEquals(side, image.width)
             assertEquals(side, image.height)
             side
         }
+
         assertEquals(listOf(16, 24, 32, 48, 64, 128, 256), sizes)
     }
 
@@ -46,8 +50,10 @@ class IconFileEncoderTest {
     fun `icns entries add up and decode`() {
         val bytes = IconFileEncoder.icns(source)
         val buffer = ByteBuffer.wrap(bytes)
+
         assertEquals("icns", String(bytes, 0, 4, Charsets.US_ASCII))
         assertEquals(bytes.size, buffer.getInt(4))
+
         var position = 8
         val types = mutableListOf<String>()
         while (position < bytes.size) {
@@ -58,6 +64,7 @@ class IconFileEncoderTest {
             types += type
             position += length
         }
+
         assertEquals(bytes.size, position)
         assertEquals(
             listOf("icp4", "icp5", "ic11", "ic12", "ic07", "ic13", "ic08", "ic14", "ic09"),
@@ -70,6 +77,7 @@ class IconFileEncoderTest {
         val small = IconFileEncoder.scaled(source, 256)
         val bytes = IconFileEncoder.ico(small)
         assertEquals(7, ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).getShort(4).toInt())
+
         val icns = IconFileEncoder.icns(small)
         assertEquals(icns.size, ByteBuffer.wrap(icns).getInt(4))
     }

@@ -89,6 +89,7 @@ class DownloadCacheCleanupTest {
                 addedAt = 1
             )
         )
+
         database.transferDao().upsert(
             TransferEntity(
                 id = "t1",
@@ -110,6 +111,7 @@ class DownloadCacheCleanupTest {
     private fun executor(writes: Boolean): TransferExecutor {
         val settings = FakeSettings(UserPreferences())
         val codec = ManifestCodec(StreamCrypto(), testDriveKeys())
+
         val telegram = object : TelegramClient by unused() {
             override fun downloadDocument(remoteFileId: String): Flow<TelegramDownloadEvent> {
                 val file = File(workDir, "tdlib-$remoteFileId").apply { writeBytes(byteArrayOf(1, 2, 3)) }
@@ -120,6 +122,7 @@ class DownloadCacheCleanupTest {
                 freed += remoteFileId
             }
         }
+
         val writer = object : DownloadWriter {
             override fun write(
                 fileName: String,
@@ -141,14 +144,17 @@ class DownloadCacheCleanupTest {
 
             override fun freeBytes(folderPath: String?): Long? = null
         }
+
         val paths = object : AppStoragePaths by unused() {
             override val filesDir: File = workDir
         }
+
         val dispatchers = object : DispatcherProvider {
             override val main = Dispatchers.Unconfined
             override val io = Dispatchers.IO
             override val default = Dispatchers.Default
         }
+
         return TransferExecutor(
             messages = namedErrorMessages(),
             storagePaths = paths,
@@ -170,11 +176,23 @@ class DownloadCacheCleanupTest {
             settingsRepository = settings,
             filePartDao = database.filePartDao(),
             partUploader = PartUploader(
-                unused(), unused(), database.filePartDao(), codec, StreamCrypto(), testDriveKeys(),
-                unused(), unused<DispatcherProvider>(), database.pendingDeleteDao(), unused()
+                storagePaths = unused(),
+                telegramClient = unused(),
+                filePartDao = database.filePartDao(),
+                manifestCodec = codec,
+                streamCrypto = StreamCrypto(),
+                driveKeys = testDriveKeys(),
+                thumbnailStore = unused(),
+                dispatchers = unused<DispatcherProvider>(),
+                pendingDeleteDao = database.pendingDeleteDao(),
+                publishScheduler = unused()
             ),
             partDownloader = PartDownloader(
-                telegram, database.filePartDao(), StreamCrypto(), testDriveKeys(), dispatchers
+                telegramClient = telegram,
+                filePartDao = database.filePartDao(),
+                streamCrypto = StreamCrypto(),
+                driveKeys = testDriveKeys(),
+                dispatchers = dispatchers
             ),
             previewUploader = testPreviewUploader(database),
             localCopyDeleter = unused(),

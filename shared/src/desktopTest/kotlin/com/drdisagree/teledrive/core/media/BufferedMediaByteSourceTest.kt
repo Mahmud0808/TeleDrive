@@ -11,13 +11,16 @@ class BufferedMediaByteSourceTest {
 
     private class CountingSource(private val bytes: ByteArray) : MediaByteSource {
         var reads = 0
+
         override suspend fun size(): Long = bytes.size.toLong()
+
         override suspend fun read(position: Long, count: Int): ByteArray {
             reads++
             if (position >= bytes.size) return ByteArray(0)
             val end = minOf(position + count, bytes.size.toLong()).toInt()
             return bytes.copyOfRange(position.toInt(), end)
         }
+
         override fun close() = Unit
     }
 

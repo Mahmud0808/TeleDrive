@@ -38,8 +38,10 @@ object VlcPlayback {
 
     private fun createFactory(): MediaPlayerFactory {
         val bundle = bundled()
+
         return if (bundle != null) {
             bundle.plugins?.let { setPluginPath(it) }
+
             NativeLibrary.addSearchPath(
                 RuntimeUtil.getLibVlcLibraryName(),
                 bundle.libraries.absolutePath
@@ -48,6 +50,7 @@ object VlcPlayback {
                 RuntimeUtil.getLibVlcCoreLibraryName(),
                 bundle.libraries.absolutePath
             )
+
             MediaPlayerFactory(null as NativeDiscovery?, LIBVLC_ARGS)
         } else {
             MediaPlayerFactory(NativeDiscovery(), LIBVLC_ARGS)
@@ -56,6 +59,7 @@ object VlcPlayback {
 
     private fun bundled(): VlcBundle? {
         appImageBundle()?.let { return it }
+
         val root = System.getProperty("compose.application.resources.dir")
             ?.let { File(it, "vlc") }
             ?: return null

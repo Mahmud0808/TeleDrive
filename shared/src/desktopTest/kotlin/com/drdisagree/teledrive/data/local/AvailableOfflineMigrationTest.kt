@@ -15,6 +15,7 @@ class AvailableOfflineMigrationTest {
         runBlocking {
             val file = File.createTempFile("teledrive-v13", ".db")
             file.delete()
+
             createLegacyDatabase(
                 file,
                 version = 13,

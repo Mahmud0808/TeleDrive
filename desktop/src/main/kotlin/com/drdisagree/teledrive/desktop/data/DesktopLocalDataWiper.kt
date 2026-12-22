@@ -17,10 +17,12 @@ class DesktopLocalDataWiper(
 
     override suspend fun wipe() = withContext(Dispatchers.IO) {
         runCatching { clearTables() }
+
         val files = storagePaths.filesDir
         for (name in WIPED_DIRS) {
             runCatching { File(files, name).deleteRecursively() }
         }
+
         runCatching { storagePaths.cacheDir.deleteRecursively() }
         Unit
     }
@@ -34,6 +36,7 @@ class DesktopLocalDataWiper(
                 ) { statement ->
                     buildList { while (statement.step()) add(statement.getText(0)) }
                 }
+
                 execSQL("PRAGMA defer_foreign_keys = TRUE")
                 tables.forEach { execSQL("DELETE FROM `$it`") }
             }

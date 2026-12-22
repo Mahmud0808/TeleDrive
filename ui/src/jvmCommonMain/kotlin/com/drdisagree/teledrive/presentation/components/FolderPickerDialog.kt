@@ -82,7 +82,9 @@ fun FolderPickerDialog(
                     }
                     Spacer(Modifier.width(4.dp))
                 }
+
                 Text(title, modifier = Modifier.weight(1f))
+
                 if (onCreateFolder != null) {
                     IconTooltip(label = stringResource(Res.string.files_new_folder)) {
                         IconButton(onClick = { naming = true }) {
@@ -116,6 +118,7 @@ fun FolderPickerDialog(
                             overflow = TextOverflow.Ellipsis
                         )
                     }
+
                     if (children.isEmpty()) {
                         Text(
                             text = stringResource(Res.string.common_no_subfolders),
@@ -125,6 +128,7 @@ fun FolderPickerDialog(
                     } else {
                         val listState = remember(currentId) { LazyListState() }
                         val keyboard = rememberKeyboardCollection(listState)
+
                         Box {
                             LazyColumn(
                                 state = listState,
@@ -152,6 +156,7 @@ fun FolderPickerDialog(
                                     }
                                 }
                             }
+
                             VerticalScrollbar(listState)
                         }
                     }
@@ -178,6 +183,7 @@ fun FolderPickerDialog(
 
     if (naming && onCreateFolder != null) {
         var name by remember { mutableStateOf("") }
+
         GlassAlertDialog(
             onDismissRequest = { naming = false },
             title = { Text(stringResource(Res.string.files_new_folder)) },

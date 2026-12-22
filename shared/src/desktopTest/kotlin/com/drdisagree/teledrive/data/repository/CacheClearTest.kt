@@ -106,6 +106,7 @@ class CacheClearTest {
             override val filesDir: File = workDir
             override val cacheDir: File = workDir
         }
+
         return CacheRepositoryImpl(
             storagePaths = paths,
             telegramClient = unused(),

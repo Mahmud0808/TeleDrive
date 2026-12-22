@@ -42,10 +42,12 @@ class LocalStreamServer {
             server = it
             pool.execute { accept(it) }
         }
+
         val token = UUID.randomUUID().toString().replace("-", "")
         streams[token] = LocalStream(source, mimeType.ifBlank { FALLBACK_MIME })
         order.addLast(token)
         while (order.size > MAX_STREAMS) order.removeFirst().let { streams.remove(it)?.close() }
+
         lastActivityAt = System.currentTimeMillis()
         val name = URLEncoder.encode(fileName, StandardCharsets.UTF_8.name()).replace("+", "%20")
         return "http://$LOOPBACK:${socket.localPort}/$token/$name"
@@ -92,6 +94,7 @@ class LocalStreamServer {
             writeHead(output, "404 Not Found", listOf("Content-Length" to "0"))
             return
         }
+
         val size = stream.locked { size() }
         val range = parseRange(request.range, size)
         if (request.range != null && range == null) {
@@ -102,6 +105,7 @@ class LocalStreamServer {
             )
             return
         }
+
         val start = range?.first ?: 0L
         val end = range?.last ?: (size - 1)
         val headers = buildList {
@@ -110,6 +114,7 @@ class LocalStreamServer {
             add("Content-Length" to (end - start + 1).coerceAtLeast(0).toString())
             if (range != null) add("Content-Range" to "bytes $start-$end/$size")
         }
+
         writeHead(output, if (range != null) "206 Partial Content" else "200 OK", headers)
         if (request.method == "HEAD") return
 
@@ -122,6 +127,7 @@ class LocalStreamServer {
             position += data.size
             lastActivityAt = System.currentTimeMillis()
         }
+
         output.flush()
     }
 
@@ -131,6 +137,7 @@ class LocalStreamServer {
             headers.forEach { (name, value) -> append(name).append(": ").append(value).append("\r\n") }
             append("Connection: close\r\n\r\n")
         }
+
         output.write(head.toByteArray(StandardCharsets.US_ASCII))
         output.flush()
     }
@@ -139,6 +146,7 @@ class LocalStreamServer {
         val requestLine = readLine(input) ?: return null
         val parts = requestLine.split(" ")
         if (parts.size < 2) return null
+
         var range: String? = null
         while (true) {
             val line = readLine(input) ?: break
@@ -148,6 +156,7 @@ class LocalStreamServer {
                 range = line.substring(colon + 1).trim()
             }
         }
+
         return StreamRequest(parts[0].uppercase(), parts[1], range)
     }
 
@@ -168,14 +177,17 @@ class LocalStreamServer {
             ?.substringBefore(',')
             ?.trim()
             ?: return null
+
         val dash = spec.indexOf('-')
         if (dash < 0 || size <= 0) return null
         val startText = spec.take(dash)
         val endText = spec.substring(dash + 1)
+
         if (startText.isEmpty()) {
             val suffix = endText.toLongOrNull() ?: return null
             return (size - suffix).coerceAtLeast(0)..(size - 1)
         }
+
         val start = startText.toLongOrNull() ?: return null
         val end = endText.toLongOrNull()?.coerceAtMost(size - 1) ?: (size - 1)
         return if (start > end) null else start..end

@@ -70,6 +70,7 @@ object FileQueryBuilder {
     fun buildFavoritesAlbum(chatId: Long?, sortField: FileSortField): RoomRawQuery {
         val spec = FileQuerySpec(chatId = chatId, favoritesOnly = true, sortField = sortField)
         val filters = filters(spec.copy(categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO)))
+
         val sql = """WITH RECURSIVE ${filters.trees.joinToString(", ")},
             media AS (
                 SELECT id, ${dateColumn(spec)} AS sortValue FROM files WHERE ${filters.where}
@@ -80,12 +81,14 @@ object FileQueryBuilder {
                        (SELECT c.id FROM media c ORDER BY c.sortValue DESC, c.id LIMIT 1) AS coverFileId
                   FROM media
             ) WHERE itemCount > 0"""
+
         return raw(sql, filters.args)
     }
 
     private fun buildMediaAlbums(spec: FileQuerySpec): RoomRawQuery {
         val filters = filters(spec.copy(categories = listOf(FileCategory.IMAGE, FileCategory.VIDEO)))
         val scope = if (spec.chatId == null) " AND chatId IS NULL" else ""
+
         val sql = """WITH RECURSIVE ${filters.trees.joinToString(", ")},
             media AS (
                 SELECT id, folderId, ${dateColumn(spec)} AS sortValue FROM files WHERE ${filters.where}$scope
@@ -96,14 +99,17 @@ object FileQueryBuilder {
                     ORDER BY c.sortValue DESC, c.id LIMIT 1) AS coverFileId
               FROM media m LEFT JOIN folders f ON f.id = m.folderId
              GROUP BY m.folderId ORDER BY ${albumOrder(spec)}"""
+
         return raw(sql, filters.args)
     }
 
     fun buildGalleryDays(spec: FileQuerySpec): RoomRawQuery {
         val filters = filters(spec)
         val tables = filters.trees + galleryBase(spec, filters)
+
         val sql = "WITH RECURSIVE ${tables.joinToString(", ")} " +
                 "SELECT day, COUNT(*) AS count FROM base GROUP BY day ORDER BY day ${directionOf(spec)}"
+
         return raw(sql, filters.args)
     }
 
@@ -134,11 +140,13 @@ object FileQueryBuilder {
             "entries AS (SELECT 0 AS isHeader, day, sortValue, id AS fileId FROM base " +
                     "UNION ALL SELECT 1, day, NULL, NULL FROM base GROUP BY day)"
         )
+
         val sql = "WITH RECURSIVE ${tables.joinToString(", ")} " +
                 "SELECT entries.isHeader AS isHeader, entries.day AS day, files.* " +
                 "FROM entries LEFT JOIN files ON files.id = entries.fileId " +
                 "ORDER BY entries.day $direction, entries.isHeader DESC, " +
                 "entries.sortValue $direction, entries.fileId ASC"
+
         return raw(sql, filters.args)
     }
 
@@ -153,13 +161,16 @@ object FileQueryBuilder {
             FileSortField.TYPE -> "mimeType"
             FileSortField.BACKUP_STATUS -> "backupState"
         }
+
         val prefix = if (filters.trees.isEmpty()) {
             ""
         } else {
             "WITH RECURSIVE ${filters.trees.joinToString(", ")} "
         }
+
         val sql = prefix + "SELECT $projection FROM files WHERE ${filters.where} " +
                 "ORDER BY $orderColumn ${directionOf(spec)}, nameKey ASC, id ASC"
+
         return raw(sql, filters.args)
     }
 
@@ -201,65 +212,79 @@ object FileQueryBuilder {
                 args.add(folderId)
             }
         }
+
         spec.underFolderId?.let { rootId ->
             trees += "scope_folders(id) AS (SELECT ? UNION " +
                     "SELECT folders.id FROM folders JOIN scope_folders ON folders.parentId = scope_folders.id)"
             args.add(0, rootId)
             where.append(" AND folderId IN (SELECT id FROM scope_folders)")
         }
+
         if (spec.categories.isNotEmpty()) {
             where.append(" AND category IN (${spec.categories.joinToString(",") { "?" }})")
             args.addAll(spec.categories.map { it.name })
         }
+
         spec.nameQuery?.takeIf { it.isNotBlank() }?.let {
             where.append(" AND name LIKE ? ESCAPE '\\'")
             args.add("%${escapeLike(it)}%")
         }
+
         spec.extension?.takeIf { it.isNotBlank() }?.let {
             where.append(" AND name LIKE ? ESCAPE '\\'")
             args.add("%.${escapeLike(it)}")
         }
+
         spec.minSizeBytes?.let {
             where.append(" AND sizeBytes >= ?")
             args.add(it)
         }
+
         spec.maxSizeBytes?.let {
             where.append(" AND sizeBytes <= ?")
             args.add(it)
         }
+
         spec.modifiedAfter?.let {
             where.append(" AND modifiedAt >= ?")
             args.add(it)
         }
+
         spec.modifiedBefore?.let {
             where.append(" AND modifiedAt <= ?")
             args.add(it)
         }
+
         if (spec.backedUpOnly) where.append(" AND backupState = 'BACKED_UP'")
         if (spec.notBackedUpOnly) where.append(" AND backupState != 'BACKED_UP'")
         if (spec.favoritesOnly) where.append(" AND isFavorite = 1")
         if (spec.availableOfflineOnly) where.append(" AND isAvailableOffline = 1")
+
         if (spec.hiddenMedia) {
             trees += folderTree("hidden_media_folders", "isHidden")
             where.append(" AND (isHidden = 1 OR folderId IN (SELECT id FROM hidden_media_folders))")
         } else if (spec.hiddenOnly) {
             where.append(" AND isHidden = 1")
         }
+
         if (spec.archivedMedia) {
             trees += folderTree("archived_media_folders", "isArchived")
             where.append(" AND (isArchived = 1 OR folderId IN (SELECT id FROM archived_media_folders))")
         } else if (spec.archivedOnly) {
             where.append(" AND isArchived = 1")
         }
+
         coveringColumn(spec)?.let { column ->
             trees += folderTree("covering_folders", column)
             where.append(notUnder("covering_folders"))
         }
+
         if (!spec.showHidden) {
             where.append(" AND isHidden = 0")
             trees += folderTree("hidden_folders", "isHidden")
             where.append(notUnder("hidden_folders"))
         }
+
         if (!spec.showArchived) {
             where.append(" AND isArchived = 0")
             trees += folderTree("archived_folders", "isArchived")

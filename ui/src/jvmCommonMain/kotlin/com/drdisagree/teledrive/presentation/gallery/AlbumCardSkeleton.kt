@@ -29,6 +29,7 @@ fun AlbumCardSkeleton(brush: Brush, modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth().aspectRatio(1f),
             shape = MaterialTheme.shapes.medium
         )
+
         Column(
             modifier = Modifier
                 .padding(horizontal = 2.dp, vertical = 6.dp)

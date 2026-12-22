@@ -85,6 +85,7 @@ class BackupScanTest {
         val backupDao = database.backupDao()
         backupDao.upsertRecord(BackupRecordEntity("r1", "/a", null, 1, 1, null, backedUpAt = 100, chatId = TEST_CHAT))
         backupDao.upsertRecord(BackupRecordEntity("r2", "/b", null, 1, 1, null, backedUpAt = 500, chatId = OTHER_CHAT))
+
         assertEquals(100L, backupDao.observeLastBackupAt(TEST_CHAT).first())
         assertEquals(500L, backupDao.observeLastBackupAt(OTHER_CHAT).first())
     }
@@ -93,6 +94,7 @@ class BackupScanTest {
     fun `canceling a backup removes the empty folders it created`() = runBlocking {
         File(media, "Images").mkdirs()
         File(media, "Images/a.jpg").writeText("a")
+
         val repository = backups(exclude = null)
         val sessionId = (repository.startBackup(BackupTrigger.MANUAL) as AppResult.Success).value!!
         assertTrue(database.folderDao().allFolders(TEST_CHAT).isNotEmpty())
@@ -159,6 +161,7 @@ class BackupScanTest {
 
         assertEquals(1, result.removed)
         assertNull(database.fileDao().byId(goneId))
+
         val names = database.transferDao().bySession(sessionId).map { it.displayName }
         assertEquals(listOf("kept.jpg"), names)
     }
@@ -274,6 +277,7 @@ class BackupScanTest {
             assertEquals(10L, kept.messageId)
             assertEquals("doc.pdf", kept.name)
             assertNull(kept.localPath)
+
             val added = database.fileDao().byLocalPath(path.absolutePath, TEST_CHAT)!!
             assertNotEquals(old.id, added.id)
             assertEquals("doc (1).pdf", added.name)
@@ -295,6 +299,7 @@ class BackupScanTest {
             val trashed = database.fileDao().byId(old.id)!!
             assertNotNull(trashed.trashedAt)
             assertNull(trashed.localPath)
+
             val added = database.fileDao().byLocalPath(path.absolutePath, TEST_CHAT)!!
             assertNotEquals(old.id, added.id)
             assertEquals("doc.pdf", added.name)
@@ -321,6 +326,7 @@ class BackupScanTest {
         backups(exclude = null).startBackup(BackupTrigger.MANUAL)
         val old = database.fileDao().byLocalPath(path.absolutePath, TEST_CHAT)!!
         markBackedUp(old.id, path)
+
         database.fileDao().setContentHash(old.id, Hashing.sha256(path)!!)
         val record = database.backupDao().recordByPath(path.absolutePath, TEST_CHAT)!!
         database.backupDao().upsertRecord(record.copy(contentHash = null))
@@ -330,6 +336,7 @@ class BackupScanTest {
             AppResult.Success(null),
             backups(exclude = null).startBackup(BackupTrigger.MANUAL)
         )
+
         val refreshed = database.backupDao().recordByPath(path.absolutePath, TEST_CHAT)!!
         assertEquals(path.lastModified(), refreshed.modifiedAt)
         assertNotNull(refreshed.contentHash)
@@ -341,6 +348,7 @@ class BackupScanTest {
         backups(exclude = null).startBackup(BackupTrigger.MANUAL)
         val firstFile = database.fileDao().byLocalPath(first.absolutePath, TEST_CHAT)!!
         markBackedUp(firstFile.id, first)
+
         val folderId = firstFile.folderId
         val path = File(media, "photo.jpg").apply { writeText("pixels") }
         database.fileDao().upsert(remoteCopy(path, name = "photo.jpg", folderId = folderId))
@@ -356,6 +364,7 @@ class BackupScanTest {
         backups(exclude = null).startBackup(BackupTrigger.MANUAL)
         val firstFile = database.fileDao().byLocalPath(first.absolutePath, TEST_CHAT)!!
         markBackedUp(firstFile.id, first)
+
         val folderId = firstFile.folderId
         val path = File(media, "photo.jpg").apply { writeText("pixels") }
         database.fileDao().upsert(remoteCopy(path, name = "photo (1).jpg", folderId = folderId))
@@ -435,6 +444,7 @@ class BackupScanTest {
         database.backupDao().activeSession()?.let {
             database.backupDao().setSessionStatus(it.id, BackupSessionStatus.COMPLETED, 1)
         }
+
         database.fileDao().setRemoteMapping(
             id = fileId,
             chatId = TEST_CHAT,
@@ -445,6 +455,7 @@ class BackupScanTest {
             encrypted = false,
             iconFileId = null
         )
+
         database.backupDao().upsertRecord(
             BackupRecordEntity(
                 id = "record",
@@ -463,6 +474,7 @@ class BackupScanTest {
         val id = database.fileDao().byLocalPath(file.absolutePath, TEST_CHAT)!!.id
         database.transferDao().deleteForFiles(listOf(id))
         database.fileDao().setBackupState(id, BackupState.FAILED)
+
         return id
     }
 

@@ -15,17 +15,20 @@ class InstanceSignal(directory: File) {
     fun requestShow(): Boolean {
         runCatching { request.writeText(System.currentTimeMillis().toString()) }
             .onFailure { return false }
+
         val deadline = System.currentTimeMillis() + ANSWER_TIMEOUT_MS
         while (System.currentTimeMillis() < deadline) {
             if (!request.exists()) return true
             Thread.sleep(POLL_MS)
         }
+
         request.delete()
         return false
     }
 
     fun showRequests(): Flow<Unit> = flow {
         request.delete()
+
         while (true) {
             if (request.exists() && request.delete()) emit(Unit)
             delay(POLL_MS.milliseconds)

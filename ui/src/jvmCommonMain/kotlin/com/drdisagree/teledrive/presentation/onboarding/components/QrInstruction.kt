@@ -34,6 +34,7 @@ internal fun QrInstruction(number: Int, text: String) {
                 )
             }
         }
+
         Spacer(Modifier.width(14.dp))
         Text(
             text = text,

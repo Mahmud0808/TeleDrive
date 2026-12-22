@@ -96,6 +96,7 @@ class PreviewViewModel(
                 _uiState.update { it.copy(closed = true) }
                 return@launch
             }
+
             val prefs = settingsRepository.preferences.first()
             val categories = route.categories
                 ?.split(CATEGORY_SEPARATOR)
@@ -104,6 +105,7 @@ class PreviewViewModel(
             val sortField = route.sortField
                 ?.let { name -> runCatching { FileSortField.valueOf(name) }.getOrNull() }
                 ?: prefs.sortField
+
             val spec = FileQuerySpec(
                 folderId = route.folderId,
                 filterByFolder = route.filterByFolder,
@@ -122,6 +124,7 @@ class PreviewViewModel(
                     SortDirection.ASCENDING
                 }
             )
+
             val ids = fileRepository.fileIds(spec)
             val position = ids.indexOf(target.id)
             val files = if (position < 0) {
@@ -131,6 +134,7 @@ class PreviewViewModel(
                 window = opened
                 filesFor(opened.initial)
             }
+
             _uiState.update {
                 it.copy(
                     files = files,
@@ -154,31 +158,38 @@ class PreviewViewModel(
         val files = _uiState.value.files
         val index = files.indexOfFirst { it.id == fileId }
         if (index < 0) return
+
         val nearby = files.subList(
             (index - CONTENT_KEPT).coerceAtLeast(0),
             (index + CONTENT_KEPT + 1).coerceAtMost(files.size)
         ).mapTo(HashSet()) { it.id }
         contentCache.keys.retainAll(nearby)
+
         val window = window ?: return
         if (extending) return
+
         if (window.keepAround(fileId, PAGE_WINDOW * 2)) {
             _uiState.update { state -> state.copy(files = state.files.filter { window.covers(it.id) }) }
         }
+
         val kept = _uiState.value.files
         val position = kept.indexOfFirst { it.id == fileId }
         val forward = position >= kept.size - PAGE_MARGIN && window.hasAfter
         val backward = position < PAGE_MARGIN && window.hasBefore
         if (!forward && !backward) return
+
         extending = true
         viewModelScope.launch {
             if (forward) {
                 val more = filesFor(window.after())
                 _uiState.update { state -> state.copy(files = state.files + more) }
             }
+
             if (backward) {
                 val more = filesFor(window.before())
                 _uiState.update { state -> state.copy(files = more + state.files) }
             }
+
             extending = false
         }
     }
@@ -272,8 +283,10 @@ class PreviewViewModel(
         if (fileId in removedHere) return
         val files = _uiState.value.files
         if (files.none { it.id == fileId }) return
+
         removedHere += fileId
         notices.post(UiText.Resource(Res.string.message_file_deleted))
+
         val remaining = files.filterNot { it.id == fileId }
         _uiState.update { it.copy(files = remaining, closed = remaining.isEmpty()) }
     }
@@ -321,6 +334,7 @@ class PreviewViewModel(
             when (val result = fileRepository.deleteLocalCopy(listOf(fileId))) {
                 is AppResult.Success -> {
                     val consent = result.value.consentRequest
+
                     if (consent != null) {
                         pendingLocalCopyId = fileId
                         _deleteConsentRequests.tryEmit(consent)
@@ -334,6 +348,7 @@ class PreviewViewModel(
                             }
                         )
                     }
+
                     refreshFile(fileId)
                 }
 
@@ -393,9 +408,11 @@ class PreviewViewModel(
 
     fun moveToTrash(file: DriveFile) {
         removedHere += file.id
+
         viewModelScope.launch {
             trashRepository.moveFilesToTrash(listOf(file.id))
             _messages.tryEmit(UiText.Resource(Res.string.message_moved_to_trash))
+
             val remaining = _uiState.value.files.filterNot { it.id == file.id }
             if (remaining.isEmpty()) {
                 _uiState.update { it.copy(closed = true) }

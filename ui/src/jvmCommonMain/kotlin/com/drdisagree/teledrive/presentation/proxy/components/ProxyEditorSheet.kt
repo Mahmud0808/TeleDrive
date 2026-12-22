@@ -83,6 +83,7 @@ internal fun ProxyEditorSheet(
         FocusRingHost {
             Box {
                 val addScroll = rememberScrollState()
+
                 Column(
                     modifier = Modifier
                         .verticalScroll(addScroll)
@@ -95,6 +96,7 @@ internal fun ProxyEditorSheet(
                         ),
                         style = MaterialTheme.typography.headlineSmallEmphasized
                     )
+
                     Spacer(Modifier.height(20.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -122,6 +124,7 @@ internal fun ProxyEditorSheet(
                             }
                         }
                     }
+
                     Spacer(Modifier.height(16.dp))
                     OutlinedTextField(
                         value = label,
@@ -130,6 +133,7 @@ internal fun ProxyEditorSheet(
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth().dpadExit()
                     )
+
                     Spacer(Modifier.height(12.dp))
                     Row(modifier = Modifier.fillMaxWidth()) {
                         OutlinedTextField(
@@ -139,6 +143,7 @@ internal fun ProxyEditorSheet(
                             singleLine = true,
                             modifier = Modifier.weight(2f).dpadExit()
                         )
+
                         Spacer(Modifier.width(12.dp))
                         OutlinedTextField(
                             value = port,
@@ -149,6 +154,7 @@ internal fun ProxyEditorSheet(
                             modifier = Modifier.weight(1f).dpadExit()
                         )
                     }
+
                     Spacer(Modifier.height(12.dp))
                     AnimatedContent(
                         targetState = type == TelegramProxyType.MTPROTO,
@@ -171,6 +177,7 @@ internal fun ProxyEditorSheet(
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth().dpadExit()
                                 )
+
                                 Spacer(Modifier.height(12.dp))
                                 OutlinedTextField(
                                     value = password,
@@ -182,6 +189,7 @@ internal fun ProxyEditorSheet(
                             }
                         }
                     }
+
                     Spacer(Modifier.height(24.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -192,6 +200,7 @@ internal fun ProxyEditorSheet(
                             shapes = ButtonDefaults.shapes(),
                             modifier = Modifier.weight(1f)
                         ) { Text(stringResource(Res.string.common_cancel)) }
+
                         Button(
                             onClick = {
                                 onSave(
@@ -220,6 +229,7 @@ internal fun ProxyEditorSheet(
                         ) { Text(stringResource(Res.string.common_save)) }
                     }
                 }
+
                 VerticalScrollbar(addScroll)
             }
         }

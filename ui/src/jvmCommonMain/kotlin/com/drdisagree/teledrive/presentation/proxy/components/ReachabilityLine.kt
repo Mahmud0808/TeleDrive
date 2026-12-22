@@ -36,12 +36,14 @@ internal fun ReachabilityLine(reachability: ProxyReachability) {
         ProxyReachability.REACHABLE -> MaterialTheme.colorScheme.tertiary
         ProxyReachability.UNREACHABLE -> MaterialTheme.colorScheme.error
     }
+
     Row(
         modifier = Modifier.padding(top = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         when (reachability) {
             ProxyReachability.TESTING -> LoadingIndicator(modifier = Modifier.size(16.dp))
+
             ProxyReachability.ANSWERED -> Icon(
                 imageVector = Icons.Filled.CheckCircle,
                 contentDescription = null,
@@ -63,6 +65,7 @@ internal fun ReachabilityLine(reachability: ProxyReachability) {
                 modifier = Modifier.size(16.dp)
             )
         }
+
         Spacer(Modifier.width(6.dp))
         Text(
             text = stringResource(

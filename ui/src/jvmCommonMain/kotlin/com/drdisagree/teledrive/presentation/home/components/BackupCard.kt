@@ -109,6 +109,7 @@ internal fun BackupCard(
         val idle = state.activeBackup == null && !state.rebuilding
         val transfersRunning = idle && state.transferProgress.count > 0
         val transfersFailedOnly = idle && !transfersRunning && state.failedTransferCount > 0
+
         val statusIcon = when {
             state.rebuilding -> Icons.Filled.CloudSync
             transfersRunning -> Icons.Filled.SwapVert
@@ -120,10 +121,12 @@ internal fun BackupCard(
             state.offline -> Icons.Filled.CloudOff
             else -> Icons.Filled.CloudDone
         }
+
         val alert = transfersFailedOnly || (idle && state.failedCount > 0)
         val accent = if (alert) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
         val surface = MaterialTheme.colorScheme.surfaceContainer
         val tint = MaterialTheme.colorScheme.primary
+
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -157,6 +160,7 @@ internal fun BackupCard(
                         tint = accent
                     )
                 }
+
                 Spacer(Modifier.width(16.dp))
                 Column {
                     Text(
@@ -205,7 +209,9 @@ internal fun BackupCard(
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.onSurface
                     )
+
                     val session = state.activeBackup
+
                     Text(
                         text = when {
                             session != null -> stringResource(
@@ -239,6 +245,7 @@ internal fun BackupCard(
                     )
                 }
             }
+
             HeroTransfers(
                 progress = state.transferProgress,
                 showProgress = transfersRunning,
@@ -246,8 +253,10 @@ internal fun BackupCard(
                 onOpenTransfers = onOpenTransfers,
                 onRetryFailed = onRetryFailedTransfers
             )
+
             var lastSession by remember { mutableStateOf(state.activeBackup) }
             state.activeBackup?.let { lastSession = it }
+
             AnimatedVisibility(
                 visible = state.activeBackup != null,
                 enter = fadeIn() + expandVertically(),
@@ -263,6 +272,7 @@ internal fun BackupCard(
                             },
                             modifier = Modifier.fillMaxWidth()
                         )
+
                         HeroTransfers(
                             progress = state.transferProgress,
                             showProgress = false,
@@ -270,6 +280,7 @@ internal fun BackupCard(
                             onOpenTransfers = onOpenTransfers,
                             onRetryFailed = onRetryFailedTransfers
                         )
+
                         Spacer(Modifier.height(16.dp))
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -286,6 +297,7 @@ internal fun BackupCard(
                                     shapes = ButtonDefaults.shapes()
                                 ) { Text(stringResource(Res.string.common_pause)) }
                             }
+
                             OutlinedButton(
                                 onClick = { onCancel(session.id) },
                                 shapes = ButtonDefaults.shapes()
@@ -294,6 +306,7 @@ internal fun BackupCard(
                     }
                 }
             }
+
             AnimatedVisibility(
                 visible = state.rebuilding && state.activeBackup == null,
                 enter = fadeIn() + expandVertically(),
@@ -304,6 +317,7 @@ internal fun BackupCard(
                     LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
                 }
             }
+
             AnimatedVisibility(
                 visible = state.activeBackup == null && !transfersRunning,
                 enter = fadeIn() + expandVertically(),
@@ -313,6 +327,7 @@ internal fun BackupCard(
                     Spacer(Modifier.height(16.dp))
                     val foldersSelected = state.backupFoldersSelected
                     val pending = state.localOnlyCount
+
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -340,6 +355,7 @@ internal fun BackupCard(
                                 }
                             )
                         }
+
                         if (transfersFailedOnly) {
                             OutlinedButton(
                                 onClick = onRetryFailedTransfers,

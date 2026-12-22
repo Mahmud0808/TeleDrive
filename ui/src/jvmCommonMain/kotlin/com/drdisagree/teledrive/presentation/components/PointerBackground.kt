@@ -25,6 +25,7 @@ fun Modifier.pointerBackground(
     val contextMenu by rememberUpdatedState(onContextMenu)
     val back by rememberUpdatedState(onBack)
     val coordinates = remember { arrayOfNulls<LayoutCoordinates>(1) }
+
     this
         .onGloballyPositioned { coordinates[0] = it }
         .pointerInput(Unit) {
@@ -33,6 +34,7 @@ fun Modifier.pointerBackground(
                     val event = awaitPointerEvent(PointerEventPass.Main)
                     if (event.type != PointerEventType.Press) continue
                     val change = event.changes.firstOrNull() ?: continue
+
                     when {
                         event.buttons.isBackPressed -> back?.invoke()
                         change.isConsumed -> Unit

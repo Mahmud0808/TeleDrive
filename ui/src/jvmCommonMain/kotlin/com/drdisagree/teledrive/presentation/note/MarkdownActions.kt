@@ -19,6 +19,7 @@ private fun TextFieldValue.wrap(
     val body = selected.ifEmpty { placeholder }
     val updated = text.replaceRange(selection.min, selection.max, "$prefix$body$suffix")
     val start = selection.min + prefix.length
+
     return copy(text = updated, selection = TextRange(start, start + body.length))
 }
 
@@ -28,6 +29,7 @@ private fun TextFieldValue.wrapLink(placeholder: String, url: String): TextField
     val markup = "[$label]($url)"
     val updated = text.replaceRange(selection.min, selection.max, markup)
     val urlStart = selection.min + label.length + 3
+
     return copy(text = updated, selection = TextRange(urlStart, urlStart + url.length))
 }
 
@@ -35,6 +37,7 @@ private fun TextFieldValue.wrapLink(placeholder: String, url: String): TextField
 private fun TextFieldValue.prefixLine(prefix: String): TextFieldValue {
     val lineStart = text.lastIndexOf('\n', (selection.min - 1).coerceAtLeast(0))
         .let { if (it < 0) 0 else it + 1 }
+
     if (text.startsWith(prefix, lineStart)) {
         val updated = text.removeRange(lineStart, lineStart + prefix.length)
         return copy(
@@ -42,6 +45,7 @@ private fun TextFieldValue.prefixLine(prefix: String): TextFieldValue {
             selection = TextRange((selection.min - prefix.length).coerceAtLeast(lineStart))
         )
     }
+
     val updated = text.replaceRange(lineStart, lineStart, prefix)
     return copy(text = updated, selection = TextRange(selection.min + prefix.length))
 }

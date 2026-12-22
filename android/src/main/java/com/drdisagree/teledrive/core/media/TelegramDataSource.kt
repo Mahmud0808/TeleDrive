@@ -64,6 +64,7 @@ class TelegramDataSource(
             runCatching { source.close() }
             transferEnded()
         }
+
         uri = null
     }
 

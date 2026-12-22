@@ -68,6 +68,7 @@ class TdLibTelegramClient(
 
     @Volatile
     private var databaseDropped = false
+
     private var clientGeneration = 0
 
     private val _authState = MutableStateFlow<TelegramAuthState>(TelegramAuthState.Uninitialized)
@@ -87,17 +88,20 @@ class TdLibTelegramClient(
         extraBufferCapacity = 4096,
         onBufferOverflow = BufferOverflow.DROP_OLDEST
     )
+
     private val ownWrites = OwnWrites()
 
     override suspend fun start(credentials: TelegramCredentials) {
         clientMutex.withLock {
             this.credentials = credentials
             val failed = _authState.value is TelegramAuthState.Failed
+
             if (client == null || failed || _authState.value == TelegramAuthState.Closed) {
                 if (failed) {
                     client?.let { stale -> runCatching { stale.send(TdApi.Close()) { } } }
                     client = null
                 }
+
                 _authState.value = TelegramAuthState.Initializing
                 parametersReady = false
                 client = createClient()
@@ -107,6 +111,7 @@ class TdLibTelegramClient(
 
     private fun createClient(): Client {
         runCatching { Client.execute(TdApi.SetLogVerbosityLevel(1)) }
+
         val generation = ++clientGeneration
         return Client.create(
             { update -> handleUpdate(generation, update) },
@@ -119,7 +124,9 @@ class TdLibTelegramClient(
         if (update is TdApi.UpdateMessageSendSucceeded) {
             ownWrites.wroteCaption(update.message.id, update.message.content.captionText().orEmpty())
         }
+
         updates.tryEmit(update)
+
         when (update) {
             is TdApi.UpdateAuthorizationState ->
                 handleAuthorizationState(generation, update.authorizationState)
@@ -141,6 +148,7 @@ class TdLibTelegramClient(
 
     private fun handleAuthorizationState(generation: Int, state: TdApi.AuthorizationState) {
         SafeLog.d(TAG, "Auth state ${state::class.simpleName} gen=$generation/$clientGeneration")
+
         when (state) {
             is TdApi.AuthorizationStateWaitTdlibParameters ->
                 scope.launch { sendTdlibParameters() }
@@ -209,6 +217,7 @@ class TdLibTelegramClient(
 
     private suspend fun sendTdlibParameters() {
         val creds = credentials ?: return
+
         var activeClient = client
         var waitedMs = 0
         while (activeClient == null && waitedMs < CLIENT_WAIT_LIMIT_MS) {
@@ -216,10 +225,12 @@ class TdLibTelegramClient(
             waitedMs += CLIENT_WAIT_STEP_MS.toInt()
             activeClient = client
         }
+
         if (activeClient == null) {
             _authState.value = TelegramAuthState.Failed("Telegram client did not start")
             return
         }
+
         val base = File(context.filesDir, "tdlib")
         val parameters = TdApi.SetTdlibParameters().apply {
             useTestDc = false
@@ -237,6 +248,7 @@ class TdLibTelegramClient(
             systemVersion = "Android ${Build.VERSION.RELEASE}"
             applicationVersion = BuildConfig.VERSION_NAME
         }
+
         activeClient.send(parameters) { result ->
             if (result is TdApi.Error) {
                 SafeLog.e(TAG, "SetTdlibParameters failed: ${result.code}")
@@ -254,7 +266,6 @@ class TdLibTelegramClient(
             }
         }
     }
-
 
     /**
      * TDLib answers a queued request only when it reconnects, which can be never, so every request
@@ -320,14 +331,17 @@ class TdLibTelegramClient(
 
     override suspend fun restartAuthentication() {
         val current = credentials ?: return
+
         runCatching { send(TdApi.Close()) }
         withTimeoutOrNull(CLOSE_WAIT_LIMIT_MS.milliseconds) {
             _authState.first { it == TelegramAuthState.Closed }
         }
+
         clientMutex.withLock {
             client = null
             parametersReady = false
         }
+
         File(context.filesDir, "tdlib").deleteRecursively()
         start(current)
     }
@@ -364,11 +378,13 @@ class TdLibTelegramClient(
         withTimeoutOrNull(CLOSE_WAIT_LIMIT_MS.milliseconds) {
             _authState.first { it == TelegramAuthState.Closed }
         }
+
         clientMutex.withLock {
             client = null
             credentials = null
             _authState.value = TelegramAuthState.Closed
         }
+
         File(context.filesDir, "tdlib").deleteRecursively()
     }
 
@@ -395,14 +411,17 @@ class TdLibTelegramClient(
     override suspend fun applyProxy(proxy: TelegramProxy?) {
         if (client == null) return
         awaitAuthorizedOrParameters()
+
         runCatching {
             val existing = send<TdApi.Proxies>(TdApi.GetProxies())
             existing.proxies.forEach { send<TdApi.Ok>(TdApi.RemoveProxy(it.id)) }
         }
+
         if (proxy == null) {
             runCatching { send<TdApi.Ok>(TdApi.DisableProxy()) }
             return
         }
+
         send<TdApi.Proxy>(
             TdApi.AddProxy(proxy.host, proxy.port, true, proxy.toTdType())
         )
@@ -420,6 +439,7 @@ class TdLibTelegramClient(
             PROXY_NEEDS_CLIENT_CODE,
             "Telegram is not initialized yet"
         )
+
         awaitAuthorizedOrParameters()
         sendVia(active, request)
     }
@@ -439,6 +459,7 @@ class TdLibTelegramClient(
             ?: return TdApi.NetworkTypeOther()
         val capabilities = manager.activeNetwork?.let { manager.getNetworkCapabilities(it) }
             ?: return TdApi.NetworkTypeNone()
+
         return when {
             capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> TdApi.NetworkTypeWiFi()
             capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ->
@@ -465,6 +486,7 @@ class TdLibTelegramClient(
                 secret.length % 2 == 0 &&
                 secret.all { it.isDigit() || it in 'a'..'f' || it in 'A'..'F' }
         if (isHex) return secret.lowercase()
+
         return runCatching {
             Base64.decode(secret, Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP)
                 .joinToString("") { "%02x".format(it) }
@@ -477,6 +499,7 @@ class TdLibTelegramClient(
      */
     private suspend fun awaitAuthorizedOrParameters() {
         if (_authState.value == TelegramAuthState.Ready) return
+
         withTimeoutOrNull(PROXY_READY_WAIT_MS.milliseconds) {
             authState.first { it != TelegramAuthState.Initializing }
         }
@@ -494,13 +517,16 @@ class TdLibTelegramClient(
                         val chat = send<TdApi.Chat>(TdApi.GetChat(candidate))
                         SafeLog.d(TAG, "Using drive '${chat.title}' #$candidate")
                     }
+
                     return@withLock candidate
                 }
             }
+
             repeat(DISCOVERY_ATTEMPTS) { attempt ->
                 findStorageChat()?.let { return@withLock it }
                 if (attempt < DISCOVERY_ATTEMPTS - 1) delay(DISCOVERY_RETRY_MS.milliseconds)
             }
+
             val chat = send(
                 TdApi.CreateNewSupergroupChat(
                     STORAGE_CHAT_TITLE,
@@ -512,6 +538,7 @@ class TdLibTelegramClient(
                     false
                 )
             )
+
             SafeLog.d(TAG, "Created a new storage channel")
             chat.id
         }
@@ -530,6 +557,7 @@ class TdLibTelegramClient(
                 false
             )
         )
+
         SafeLog.d(TAG, "Created an additional storage channel")
         return StorageChannel(chatId = chat.id, title = title, documentCount = 0)
     }
@@ -556,6 +584,7 @@ class TdLibTelegramClient(
                 )
             )
         }
+
         return edited.toRemoteDocument()
             ?: throw TelegramException(500, "Edited message is not a document")
     }
@@ -565,6 +594,7 @@ class TdLibTelegramClient(
         val preview = send<TdApi.LinkPreview>(
             TdApi.GetLinkPreview(TdApi.FormattedText(url, emptyArray()), null)
         )
+
         LinkMetadata(
             url = url,
             siteName = preview.siteName.takeIf { it.isNotEmpty() },
@@ -580,9 +610,11 @@ class TdLibTelegramClient(
             is TdApi.LinkPreviewTypePhoto -> type.photo
             else -> null
         } ?: return null
+
         val size = photo.sizes.lastOrNull() ?: return null
         val local = size.photo.local
         if (local?.isDownloadingCompleted == true) return local.path
+
         val file = send<TdApi.File>(
             TdApi.DownloadFile(size.photo.id, PREVIEW_PRIORITY, 0, 0, true)
         )
@@ -602,12 +634,15 @@ class TdLibTelegramClient(
         val photo = path?.let { TdApi.InputChatPhotoStatic(TdApi.InputFileLocal(it)) }
         send<TdApi.Ok>(TdApi.SetChatPhoto(chatId, photo))
         if (path == null) return null
+
         val changed = withTimeoutOrNull(PHOTO_UPDATE_WAIT_MS.milliseconds) {
             while (send<TdApi.Chat>(TdApi.GetChat(chatId)).photo?.small?.id == before) {
                 delay(PHOTO_UPDATE_POLL_MS.milliseconds)
             }
+
             true
         } ?: false
+
         return if (changed) fetchChannelPhoto(chatId) else null
     }
 
@@ -620,6 +655,7 @@ class TdLibTelegramClient(
 
     private suspend fun downloadedPhoto(photo: TdApi.File): String? {
         photo.local?.path?.takeIf { it.isNotEmpty() && File(it).exists() }?.let { return it }
+
         val downloaded = send<TdApi.File>(
             TdApi.DownloadFile(photo.id, PHOTO_PRIORITY, 0, 0, true)
         )
@@ -651,12 +687,12 @@ class TdLibTelegramClient(
         SafeLog.d(TAG, "Deleted a storage channel")
     }
 
-
     private fun driveTitle(label: String): String {
         val trimmed = label.trim()
             .removePrefix(STORAGE_CHAT_TITLE)
             .trim()
             .take(MAX_LABEL_LENGTH)
+
         return if (trimmed.isEmpty()) STORAGE_CHAT_TITLE else "$STORAGE_CHAT_TITLE $trimmed"
     }
 
@@ -665,6 +701,7 @@ class TdLibTelegramClient(
 
     private suspend fun awaitAuthorized() {
         if (_authState.value == TelegramAuthState.Ready) return
+
         withTimeoutOrNull(AUTH_WAIT_MS.milliseconds) {
             authState.first { it == TelegramAuthState.Ready }
         }
@@ -683,14 +720,17 @@ class TdLibTelegramClient(
         val candidates = LinkedHashSet<Long>()
         runCatching { send(TdApi.SearchChatsOnServer(STORAGE_CHAT_TITLE, CHAT_SEARCH_LIMIT)) }
             .getOrNull()?.chatIds?.forEach { candidates.add(it) }
+
         for (chatList in listOf(TdApi.ChatListMain(), TdApi.ChatListArchive())) {
             loadEveryChat(chatList)
             runCatching { send(TdApi.GetChats(chatList, CHAT_LIST_LIMIT)) }
                 .getOrNull()?.chatIds?.forEach { candidates.add(it) }
         }
+
         val discovered = validateCandidates(
             candidates.filterNot { it in knownIds }.toSet()
         )
+
         return (known + discovered)
             .sortedByDescending { it.documentCount }
             .also { found ->
@@ -708,6 +748,7 @@ class TdLibTelegramClient(
                 if (!isDriveTitle(chat.title) && !hasStorageMarker(type.supergroupId)) {
                     return@runCatching null
                 }
+
                 StorageChannel(
                     chatId = chatId,
                     title = chat.title,
@@ -742,10 +783,12 @@ class TdLibTelegramClient(
         SafeLog.d(TAG, "Validating stored storage chat")
         val type = chat.type as? TdApi.ChatTypeSupergroup ?: return@runCatching false
         if (!type.isChannel) return@runCatching false
+
         val fullInfo = send(TdApi.GetSupergroupFullInfo(type.supergroupId))
         if (fullInfo.description.contains(STORAGE_CHAT_MARKER)) return@runCatching true
         if (!isDriveTitle(chat.title)) return@runCatching false
         if (!isOwnPrivateChannel(type.supergroupId)) return@runCatching false
+
         writeMarker(chatId, fullInfo.description)
         true
     }.onFailure { SafeLog.d(TAG, "Stored storage chat rejected: ${it.message}") }
@@ -759,11 +802,13 @@ class TdLibTelegramClient(
 
     private suspend fun writeMarker(chatId: Long, description: String) {
         if (description.contains(STORAGE_CHAT_MARKER)) return
+
         val updated = if (description.isBlank()) {
             STORAGE_CHAT_MARKER
         } else {
             description + MARKER_SEPARATOR + STORAGE_CHAT_MARKER
         }
+
         runCatching { send(TdApi.SetChatDescription(chatId, updated)) }
             .onSuccess { SafeLog.d(TAG, "Restored storage marker on existing channel") }
             .onFailure { SafeLog.w(TAG, "Could not restore storage marker", it) }
@@ -791,6 +836,7 @@ class TdLibTelegramClient(
                 .onFailure { SafeLog.d(TAG, "Chat list read failed: ${it.message}") }
                 .getOrNull()?.chatIds?.forEach { candidates.add(it) }
         }
+
         SafeLog.d(TAG, "Storage chat scan checked ${candidates.size} chats")
         return matchStorageChat(candidates) ?: adoptStorageChat(candidates)
     }
@@ -811,6 +857,7 @@ class TdLibTelegramClient(
                 }
             }.getOrNull()
         }
+
         if (titled.isEmpty()) return null
         SafeLog.d(TAG, "Found ${titled.size} channels named like the drive")
 
@@ -819,11 +866,13 @@ class TdLibTelegramClient(
             titled.filter { (_, supergroupId) -> isOwnPrivateChannel(supergroupId) }
         }
         val chosen = usable.minByOrNull { it.second } ?: return null
+
         if (marked.isEmpty()) {
             val fullInfo = runCatching { send(TdApi.GetSupergroupFullInfo(chosen.second)) }
                 .getOrNull()
             writeMarker(chosen.first, fullInfo?.description.orEmpty())
         }
+
         return chosen.first
     }
 
@@ -845,6 +894,7 @@ class TdLibTelegramClient(
                 SafeLog.d(TAG, "Chat list page $page ended: ${loaded.exceptionOrNull()?.message}")
                 return
             }
+
             delay(CHAT_LIST_SETTLE_MS.milliseconds)
         }
     }
@@ -858,13 +908,16 @@ class TdLibTelegramClient(
                 val type = chat.type as? TdApi.ChatTypeSupergroup ?: return@runCatching null
                 if (!type.isChannel) return@runCatching null
                 if (!isOwnPrivateChannel(type.supergroupId)) return@runCatching null
+
                 val fullInfo = send(TdApi.GetSupergroupFullInfo(type.supergroupId))
                 writeMarker(chatId, fullInfo.description)
                 SafeLog.d(TAG, "Adopted existing storage channel")
                 chatId
             }.getOrNull()
+
             if (adopted != null) return adopted
         }
+
         return null
     }
 
@@ -885,6 +938,7 @@ class TdLibTelegramClient(
             true,
             TdApi.FormattedText(caption, emptyArray())
         )
+
         var finished = false
         var sentMessageId: Long
         val subscribed = CompletableDeferred<Unit>()
@@ -895,6 +949,7 @@ class TdLibTelegramClient(
             updates.onSubscription { subscribed.complete(Unit) }.collect { update ->
                 val pendingId = pendingMessageId.await()
                 val pendingFileId = pendingFile.await()
+
                 when (update) {
                     is TdApi.UpdateFile -> {
                         if (pendingFileId != null && update.file.id == pendingFileId) {
@@ -939,6 +994,7 @@ class TdLibTelegramClient(
         }
 
         subscribed.await()
+
         val pending: TdApi.Message =
             paced { send(TdApi.SendMessage(chatId, null, null, null, null, content)) }
         sentMessageId = pending.id
@@ -969,6 +1025,7 @@ class TdLibTelegramClient(
             false,
             TdApi.FormattedText(caption, emptyArray())
         )
+
         val subscribed = CompletableDeferred<Unit>()
         val pendingMessageId = CompletableDeferred<Long>()
 
@@ -984,12 +1041,14 @@ class TdLibTelegramClient(
                     }
                 }
             }
+
             subscribed.await()
             val pending: TdApi.Message =
                 paced { send(TdApi.SendMessage(chatId, null, null, null, null, content)) }
             pendingMessageId.complete(pending.id)
             outcome.await() ?: pending
         }
+
         return when (sent) {
             is TdApi.UpdateMessageSendSucceeded ->
                 sent.message.toRemoteDocument()
@@ -1018,6 +1077,7 @@ class TdLibTelegramClient(
                     .collect { update ->
                         val local = update.file.local
                         val readyPath = update.file.readyPath()
+
                         if (readyPath != null) {
                             trySend(
                                 TelegramDownloadEvent.Completed(readyPath, update.file.size)
@@ -1036,10 +1096,12 @@ class TdLibTelegramClient(
             }
 
             subscribed.await()
+
             val file: TdApi.File = remoteFile(remoteFileId)
             val fileId = file.id
             downloadedFileId.complete(fileId)
             claimFile(fileId)
+
             try {
                 file.readyPath()?.let { path ->
                     trySend(TelegramDownloadEvent.Completed(path, file.size))
@@ -1050,6 +1112,7 @@ class TdLibTelegramClient(
                     if (file.local?.isDownloadingCompleted == true) {
                         send<TdApi.Ok>(TdApi.DeleteFile(fileId))
                     }
+
                     val started: TdApi.File =
                         send(TdApi.DownloadFile(fileId, DOWNLOAD_PRIORITY, 0, 0, false))
                     started.readyPath()?.let { path ->
@@ -1064,6 +1127,7 @@ class TdLibTelegramClient(
                         val current = runCatching { send<TdApi.File>(TdApi.GetFile(fileId)) }.getOrNull()
                             ?: continue
                         if (current.local?.isDownloadingCompleted == true) break
+
                         if (current.local?.isDownloadingActive != true) {
                             SafeLog.w(
                                 TAG,
@@ -1103,6 +1167,7 @@ class TdLibTelegramClient(
                 runCatching { File(path).readBytes() }.getOrNull()?.let { return it }
             }
         }
+
         return content.miniThumbnailData()
     }
 
@@ -1151,6 +1216,7 @@ class TdLibTelegramClient(
             File(File(context.filesDir, "tdlib"), "files").deleteRecursively()
             return
         }
+
         send(TdApi.OptimizeStorage(0, 0, 0, 0, null, null, null, false, 0))
     }
 
@@ -1178,6 +1244,7 @@ class TdLibTelegramClient(
 
         var found = searchMessages(chatId, fromMessageId, limit)
         var attempts = 0
+
         while (fromMessageId == 0L && found.messages.isEmpty() && attempts++ < HISTORY_RETRIES) {
             delay(HISTORY_RETRY_MS.milliseconds)
             found = searchMessages(chatId, fromMessageId, limit)
@@ -1190,6 +1257,7 @@ class TdLibTelegramClient(
             "Page from=$fromMessageId messages=${found.messages.size} " +
                     "mapped=${documents.size} next=$oldest"
         )
+
         return RemoteDocumentPage(
             documents = documents,
             nextFromMessageId = if (found.messages.isEmpty()) 0L else oldest
@@ -1235,6 +1303,7 @@ class TdLibTelegramClient(
     override suspend fun deleteMessages(chatId: Long, messageIds: List<Long>) {
         if (messageIds.isEmpty()) return
         ownWrites.deleted(messageIds)
+
         messageIds.chunked(DELETE_BATCH).forEach { batch ->
             paced { send(TdApi.DeleteMessages(chatId, batch.toLongArray(), true)) }
         }
@@ -1295,6 +1364,7 @@ class TdLibTelegramClient(
 
     private suspend fun <T> withRateLimitRetry(block: suspend () -> T): T {
         var attempt = 0
+
         while (true) {
             try {
                 return block()
@@ -1365,6 +1435,7 @@ class TdLibTelegramClient(
     ): RemoteDocument? {
         val remote = file.remote ?: return null
         if (remote.id.isNullOrEmpty()) return null
+
         return RemoteDocument(
             chatId = chatId,
             messageId = id,
@@ -1457,5 +1528,6 @@ private fun TdApi.File.readyPath(): String? {
     if (!local.isDownloadingCompleted) return null
     val path = local.path
     if (path.isNullOrEmpty()) return null
+
     return path.takeIf { File(it).exists() }
 }

@@ -3,6 +3,7 @@ package com.drdisagree.teledrive.core.media
 suspend fun MediaByteSource.readFully(): ByteArray? {
     val total = size()
     if (total <= 0 || total > Int.MAX_VALUE) return null
+
     val bytes = ByteArray(total.toInt())
     var position = 0
     while (position < total) {
@@ -11,6 +12,7 @@ suspend fun MediaByteSource.readFully(): ByteArray? {
         chunk.copyInto(bytes, position)
         position += chunk.size
     }
+
     return bytes
 }
 

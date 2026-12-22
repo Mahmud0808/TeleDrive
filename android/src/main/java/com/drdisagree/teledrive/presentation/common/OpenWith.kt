@@ -10,5 +10,6 @@ fun openWith(context: Context, path: String, mimeType: String, chooserTitle: Str
     val intent = Intent(Intent.ACTION_VIEW)
         .setDataAndType(uri, mimeType.ifBlank { "*/*" })
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+
     context.startActivity(Intent.createChooser(intent, chooserTitle))
 }

@@ -81,6 +81,7 @@ class FileQueryBuilderTest {
     fun `backup filters are mutually exclusive clauses`() {
         val backed = FileQueryBuilder.build(FileQuerySpec(backedUpOnly = true)).sql
         assertTrue(backed.contains("backupState = 'BACKED_UP'"))
+
         val notBacked = FileQueryBuilder.build(FileQuerySpec(notBackedUpOnly = true)).sql
         assertTrue(notBacked.contains("backupState != 'BACKED_UP'"))
     }

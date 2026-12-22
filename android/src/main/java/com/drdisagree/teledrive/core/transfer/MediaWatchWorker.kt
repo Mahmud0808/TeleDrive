@@ -33,6 +33,7 @@ class MediaWatchWorker(
             "Media change seen: auto=${prefs.autoBackupEnabled} " +
                     "instant=${prefs.instantBackupEnabled} wifiOnly=${prefs.backupWifiOnly}"
         )
+
         if (!prefs.autoBackupEnabled || !prefs.instantBackupEnabled) {
             return Result.success()
         }

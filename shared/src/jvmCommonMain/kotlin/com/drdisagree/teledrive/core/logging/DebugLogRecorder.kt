@@ -23,11 +23,13 @@ class DebugLogRecorder(private val storagePaths: AppStoragePaths) : LogSink {
                     append(level).append('/').append(tag).append(": ").append(message).append('\n')
                     throwable?.let { append(it.stackTraceToString()).append('\n') }
                 }
+
                 directory.mkdirs()
                 if (current.length() > MAX_FILE_BYTES) {
                     previous.delete()
                     current.renameTo(previous)
                 }
+
                 current.appendText(line)
             }
         }
@@ -36,10 +38,12 @@ class DebugLogRecorder(private val storagePaths: AppStoragePaths) : LogSink {
     fun export(): File? = synchronized(lock) {
         val sources = listOf(previous, current).filter { it.isFile && it.length() > 0 }
         if (sources.isEmpty()) return null
+
         val target = File(storagePaths.cacheDir, EXPORT_FILE)
         target.outputStream().use { output ->
             sources.forEach { source -> source.inputStream().use { it.copyTo(output) } }
         }
+
         target
     }
 

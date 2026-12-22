@@ -75,12 +75,14 @@ fun SettingsScreen(
                     .verticalScroll(scrollState)
             ) {
                 Spacer(Modifier.height(padding.calculateTopPadding() + 8.dp))
+
                 val capabilities = LocalPlatformCapabilities.current
                 val hiddenSections = buildSet {
                     if (!capabilities.supportsAutoBackup) add(SettingsSectionType.BACKUP)
                     if (!capabilities.requiresPermissions) add(SettingsSectionType.PERMISSIONS)
                     if (!capabilities.supportsNotificationSettings) add(SettingsSectionType.NOTIFICATIONS)
                 }
+
                 SECTION_GROUPS
                     .map { group -> group.filterNot { it in hiddenSections } }
                     .filter { it.isNotEmpty() }
@@ -92,13 +94,21 @@ fun SettingsScreen(
                             }
                         }
                     }
+
                 Spacer(
                     Modifier.height(
                         24.dp + padding.calculateBottomPadding() + LocalBottomBarInset.current
                     )
                 )
             }
-            VerticalScrollbar(scrollState, PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()))
+
+            VerticalScrollbar(
+                scrollState,
+                PaddingValues(
+                    top = padding.calculateTopPadding(),
+                    bottom = padding.calculateBottomPadding()
+                )
+            )
         }
     }
 }

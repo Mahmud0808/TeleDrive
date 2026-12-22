@@ -6,5 +6,6 @@ import kotlinx.coroutines.flow.flowOf
 
 class DesktopPowerMonitor : PowerMonitor {
     override val charging: Flow<Boolean> = flowOf(true)
+
     override fun isCharging(): Boolean = true
 }

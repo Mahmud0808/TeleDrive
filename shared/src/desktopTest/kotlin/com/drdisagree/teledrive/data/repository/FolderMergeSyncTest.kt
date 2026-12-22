@@ -138,6 +138,7 @@ class FolderMergeSyncTest {
     fun `merging duplicate folders records the survivor on the deletion`() = runBlocking {
         folders.upsert(folder("a", "Photos", changedAt = recent + 1_000))
         folders.upsert(folder("b", "photos", changedAt = recent + 1_000).copy(createdAt = recent + 500))
+
         harness.folderMerger.mergeDuplicates(TEST_CHAT)
         harness.folderState.push()
 
@@ -170,7 +171,10 @@ class FolderMergeSyncTest {
         database.fileDao().upsert(file("f1", folderId = "p"))
         telegram.publishFolderState(
             RemoteFolderState(
-                folders = listOf(entry("p", "Renamed", recent + 2_000), entry("c", "Child", recent + 1_000, parentId = "p"))
+                folders = listOf(
+                    entry("p", "Renamed", recent + 2_000),
+                    entry("c", "Child", recent + 1_000, parentId = "p")
+                )
             )
         )
 

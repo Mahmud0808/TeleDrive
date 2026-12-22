@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 @Composable
 fun FolderGlyph(icon: String?, modifier: Modifier = Modifier) {
     val style = FolderIcons.styleOf(icon)
+
     Icon(
         imageVector = style?.icon ?: Icons.Filled.Folder,
         contentDescription = null,

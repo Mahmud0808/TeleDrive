@@ -10,12 +10,14 @@ class NoteStore(
         val directory = directory().apply { mkdirs() }
         val target = existingPath?.let(::File)?.takeIf { it.parentFile == directory }
             ?: File(directory, name)
+
         if (target.name != name) {
             val renamed = File(directory, name)
             target.renameTo(renamed)
             renamed.writeText(body)
             return renamed
         }
+
         target.writeText(body)
         return target
     }

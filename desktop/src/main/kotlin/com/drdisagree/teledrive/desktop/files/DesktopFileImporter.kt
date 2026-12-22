@@ -19,6 +19,7 @@ class DesktopFileImporter(
     override fun import(reference: String): ImportedFile? {
         val file = File(reference)
         if (!file.isFile || !file.canRead()) return null
+
         return ImportedFile(
             path = file.absolutePath,
             name = FileNameUtils.sanitize(file.name),

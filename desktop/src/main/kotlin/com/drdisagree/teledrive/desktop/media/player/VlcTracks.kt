@@ -13,9 +13,11 @@ internal fun MediaPlayer.audioTracks(fallbackPrefix: String): List<VlcTrack> {
         .getOrDefault(emptyList<AudioTrackInfo>())
     val current = runCatching { audio().track() }.getOrDefault(VLC_TRACK_DISABLED)
     val descriptions = runCatching { audio().trackDescriptions() }.getOrDefault(emptyList())
+
     return descriptions.filter { it.id() != VLC_TRACK_DISABLED }
         .mapIndexed { position, description ->
             val track = info.firstOrNull { it.id() == description.id() }
+
             VlcTrack(
                 id = description.id(),
                 label = trackLabel(
@@ -35,9 +37,11 @@ internal fun MediaPlayer.textTracks(fallbackPrefix: String): List<VlcTrack> {
         .getOrDefault(emptyList<TextTrackInfo>())
     val current = runCatching { subpictures().track() }.getOrDefault(VLC_TRACK_DISABLED)
     val descriptions = runCatching { subpictures().trackDescriptions() }.getOrDefault(emptyList())
+
     return descriptions.filter { it.id() != VLC_TRACK_DISABLED }
         .mapIndexed { position, description ->
             val track = info.firstOrNull { it.id() == description.id() }
+
             VlcTrack(
                 id = description.id(),
                 label = trackLabel(
@@ -62,12 +66,14 @@ private fun trackLabel(
         .takeIf { it.isNotEmpty() }
         ?.let { Locale.forLanguageTag(it).displayLanguage }
         ?.takeIf { it.isNotBlank() }
+
     val parts = buildList {
         add(language ?: description?.takeIf { it.isNotBlank() } ?: fallback)
         track?.description()?.takeIf { it.isNotBlank() }?.let { add(it) }
         channelLabel(channels)?.let { add(it) }
         track?.codecDescription()?.takeIf { it.isNotBlank() }?.let { add(it) }
     }
+
     return parts.distinct().joinToString(" · ")
 }
 

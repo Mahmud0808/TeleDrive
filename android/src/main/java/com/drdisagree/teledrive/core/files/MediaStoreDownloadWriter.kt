@@ -85,6 +85,7 @@ class MediaStoreDownloadWriter(
         val path = relativePath(folderPath)
         val names = setOf(fileName, FileNameUtils.sanitize(fileName))
         val resolver = context.contentResolver
+
         val candidates = resolver.query(
             collection,
             arrayOf(
@@ -100,11 +101,13 @@ class MediaStoreDownloadWriter(
                 while (cursor.moveToNext()) {
                     val name = cursor.getString(1) ?: continue
                     if (names.none { FileNameUtils.isCopyOf(name, it) }) continue
+
                     val uri = ContentUris.withAppendedId(collection, cursor.getLong(0))
                     add(Triple(name, uri, cursor.getString(2) ?: uri.toString()))
                 }
             }
         }.orEmpty()
+
         return candidates
             .sortedBy { it.first.length }
             .firstOrNull { (_, uri, _) ->
@@ -170,6 +173,7 @@ class MediaStoreDownloadWriter(
 
         val existingNames = directory.list()?.toSet().orEmpty()
         val target = File(directory, FileNameUtils.uniqueName(fileName) { it in existingNames })
+
         return runCatching {
             target.outputStream().buffered().use(body)
             target.absolutePath
@@ -185,6 +189,7 @@ class MediaStoreDownloadWriter(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
             FOLDER_NAME
         )
+
         return folderPath?.takeIf { it.isNotBlank() }?.let { File(root, it) } ?: root
     }
 

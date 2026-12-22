@@ -26,11 +26,13 @@ class ConnectionStatusTest {
     private fun start(alreadyAnnounced: Boolean = false) {
         firstConnectClaimed = alreadyAnnounced
         rule.mainClock.autoAdvance = false
+
         rule.setContent {
             status = rememberConnectionStatus(offline, connection, known = true) {
                 (!firstConnectClaimed).also { firstConnectClaimed = true }
             }
         }
+
         rule.mainClock.advanceTimeByFrame()
     }
 

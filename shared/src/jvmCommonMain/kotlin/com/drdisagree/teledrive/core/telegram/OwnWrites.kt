@@ -10,6 +10,7 @@ class OwnWrites(private val capacity: Int = DEFAULT_CAPACITY) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Long, String>?) =
             size > capacity
     }
+
     private val deletions = object : LinkedHashMap<Long, Unit>() {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Long, Unit>?) =
             size > capacity

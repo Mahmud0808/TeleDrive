@@ -77,8 +77,11 @@ class PreviewUploaderTest {
         thumbnailDao = database.thumbnailDao(),
         thumbnailMemoryCache = unused(),
         manifestPublisher = FileManifestPublisher(
-            telegram, harness.codec, harness.folderPaths, database.filePartDao(),
-            database.captionOverrideDao()
+            telegramClient = telegram,
+            manifestCodec = harness.codec,
+            folderPathResolver = harness.folderPaths,
+            filePartDao = database.filePartDao(),
+            captionOverrideDao = database.captionOverrideDao()
         )
     )
 

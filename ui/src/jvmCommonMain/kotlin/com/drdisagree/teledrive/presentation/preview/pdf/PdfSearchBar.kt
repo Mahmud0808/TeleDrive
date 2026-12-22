@@ -52,6 +52,7 @@ internal fun PdfSearchBar(
 ) {
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(focusRequester) { focusRequester.requestFocus() }
+
     Surface(
         modifier = modifier,
         shape = MaterialTheme.shapes.extraLarge,
@@ -77,6 +78,7 @@ internal fun PdfSearchBar(
                     .focusRequester(focusRequester)
                     .onPreviewKeyEvent { event ->
                         if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+
                         when (event.key) {
                             Key.Enter, Key.NumPadEnter -> {
                                 if (event.isShiftPressed) onPrevious() else onNext()
@@ -92,6 +94,7 @@ internal fun PdfSearchBar(
                         }
                     }
             )
+
             matchLabel?.let {
                 Text(
                     text = it,
@@ -100,18 +103,21 @@ internal fun PdfSearchBar(
                     modifier = Modifier.padding(horizontal = 4.dp)
                 )
             }
+
             val previousLabel = stringResource(Res.string.preview_pdf_previous_match)
             IconTooltip(previousLabel) {
                 IconButton(onClick = onPrevious, enabled = hasMatches) {
                     Icon(Icons.Filled.KeyboardArrowUp, contentDescription = previousLabel)
                 }
             }
+
             val nextLabel = stringResource(Res.string.preview_pdf_next_match)
             IconTooltip(nextLabel) {
                 IconButton(onClick = onNext, enabled = hasMatches) {
                     Icon(Icons.Filled.KeyboardArrowDown, contentDescription = nextLabel)
                 }
             }
+
             val closeLabel = stringResource(Res.string.preview_pdf_close_search)
             IconTooltip(closeLabel) {
                 IconButton(onClick = onClose) {

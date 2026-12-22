@@ -23,14 +23,17 @@ class DesktopFolderWatcher {
     fun changes(folders: Set<String>): Flow<Unit> = callbackFlow {
         val service = FileSystems.getDefault().newWatchService()
         val keys = ConcurrentHashMap<WatchKey, Path>()
+
         folders.mapNotNull { runCatching { Paths.get(it) }.getOrNull() }
             .filter { Files.isDirectory(it) }
             .forEach { registerTree(service, keys, it) }
+
         val worker = thread(isDaemon = true, name = THREAD_NAME) {
             try {
                 while (true) {
                     val key = service.take()
                     val directory = keys[key]
+
                     for (event in key.pollEvents()) {
                         val child = (event.context() as? Path)?.let { directory?.resolve(it) }
                         if (event.kind() == StandardWatchEventKinds.ENTRY_CREATE &&
@@ -38,14 +41,17 @@ class DesktopFolderWatcher {
                         ) {
                             registerTree(service, keys, child)
                         }
+
                         trySend(Unit)
                     }
+
                     if (!key.reset()) keys.remove(key)
                 }
             } catch (_: ClosedWatchServiceException) {
             } catch (_: InterruptedException) {
             }
         }
+
         awaitClose {
             runCatching { service.close() }
             worker.interrupt()
@@ -62,6 +68,7 @@ class DesktopFolderWatcher {
                     if (dir != root && dir.fileName?.toString()?.startsWith('.') == true) {
                         return FileVisitResult.SKIP_SUBTREE
                     }
+
                     runCatching {
                         val key = dir.register(
                             service,
@@ -70,6 +77,7 @@ class DesktopFolderWatcher {
                         )
                         keys[key] = dir
                     }
+
                     return FileVisitResult.CONTINUE
                 }
 

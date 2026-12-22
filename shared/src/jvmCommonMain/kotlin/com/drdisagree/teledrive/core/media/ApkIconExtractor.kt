@@ -23,6 +23,7 @@ object ApkIconExtractor {
             var bestEntry: ZipEntry? = null
             var maxScore = -1L
             val entries = zip.entries()
+
             while (entries.hasMoreElements()) {
                 val entry = entries.nextElement()
                 val name = entry.name.lowercase()
@@ -37,12 +38,14 @@ object ApkIconExtractor {
                     name.contains("res/mipmap") || name.contains("res/drawable") -> 10
                     else -> 1
                 }
+
                 val score = priority * 1_000_000L + entry.size
                 if (score > maxScore) {
                     maxScore = score
                     bestEntry = entry
                 }
             }
+
             bestEntry?.let { entry ->
                 zip.getInputStream(entry).use { stream -> stream.readBytes() }
             }

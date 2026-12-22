@@ -26,9 +26,11 @@ class AndroidLocalDataWiper(
         for (name in APP_DIRECTORIES) {
             runCatching { File(context.filesDir, name).deleteRecursively() }
         }
+
         for (name in CACHE_ENTRIES) {
             runCatching { File(context.cacheDir, name).deleteRecursively() }
         }
+
         SafeLog.d(TAG, "Local drive data cleared")
     }
 

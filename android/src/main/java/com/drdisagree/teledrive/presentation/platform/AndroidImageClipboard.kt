@@ -20,12 +20,15 @@ class AndroidImageClipboard(private val context: Context) : ImageClipboard {
                 deleteRecursively()
                 mkdirs()
             }
+
             val target = File(folder, "image.${source.extension.ifBlank { "jpg" }}")
             source.copyTo(target, overwrite = true)
         }
+
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", copy)
         val clipboard = context.getSystemService(ClipboardManager::class.java)
         val clip = ClipData(copy.name, arrayOf(mimeType), ClipData.Item(uri))
+
         clipboard.setPrimaryClip(clip)
         true
     }.getOrDefault(false)

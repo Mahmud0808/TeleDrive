@@ -13,9 +13,11 @@ fun Modifier.pinchZoom(onZoomIn: () -> Unit, onZoomOut: () -> Unit): Modifier =
         awaitEachGesture {
             var accumulated = 1f
             var multitouch = false
+
             do {
                 val event = awaitPointerEvent(PointerEventPass.Initial)
                 val pressed = event.changes.count { it.pressed }
+
                 if (pressed >= 2) {
                     multitouch = true
                     accumulated *= event.calculateZoom()
@@ -31,6 +33,7 @@ fun Modifier.pinchZoom(onZoomIn: () -> Unit, onZoomOut: () -> Unit): Modifier =
                         }
                     }
                 }
+
                 if (multitouch) event.changes.forEach { it.consume() }
             } while (event.changes.any { it.pressed })
         }
@@ -48,6 +51,7 @@ private fun Modifier.wheelZoom(onZoomIn: () -> Unit, onZoomOut: () -> Unit): Mod
                     delta < 0f -> onZoomIn()
                     delta > 0f -> onZoomOut()
                 }
+
                 event.changes.forEach { it.consume() }
             }
         }

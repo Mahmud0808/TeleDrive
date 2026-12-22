@@ -89,7 +89,9 @@ class FolderStateMergeTest {
     fun `deletions past the retention window are forgotten`() {
         val merged = merge(
             local = emptyList(),
-            remote = RemoteFolderState(deleted = listOf(RemoteFolderTombstone("old", 10), RemoteFolderTombstone("new", 5_000))),
+            remote = RemoteFolderState(
+                deleted = listOf(RemoteFolderTombstone("old", 10), RemoteFolderTombstone("new", 5_000))
+            ),
             keepDeletionsSince = 1_000
         )
 

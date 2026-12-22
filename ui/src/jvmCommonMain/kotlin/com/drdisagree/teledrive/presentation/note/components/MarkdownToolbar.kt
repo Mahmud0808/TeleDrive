@@ -36,6 +36,7 @@ import com.drdisagree.teledrive.resources.note_strikethrough
 internal fun MarkdownToolbar(enabled: Boolean, onAction: (MarkdownAction) -> Unit) {
     Column {
         val toolbarScroll = rememberScrollState()
+
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -73,6 +74,7 @@ internal fun MarkdownToolbar(enabled: Boolean, onAction: (MarkdownAction) -> Uni
                 onAction(MarkdownAction.LinePrefix("> "))
             }
         }
+
         HorizontalScrollbar(toolbarScroll)
     }
 }

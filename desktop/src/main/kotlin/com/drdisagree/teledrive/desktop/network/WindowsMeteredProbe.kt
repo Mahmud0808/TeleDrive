@@ -16,6 +16,7 @@ class WindowsMeteredProbe : MeteredProbe {
         val initialized = COMUtils.SUCCEEDED(
             Ole32.INSTANCE.CoInitializeEx(null, Ole32.COINIT_MULTITHREADED)
         )
+
         try {
             val manager = PointerByReference()
             val created = Ole32.INSTANCE.CoCreateInstance(
@@ -26,6 +27,7 @@ class WindowsMeteredProbe : MeteredProbe {
                 manager
             )
             if (COMUtils.FAILED(created)) return null
+
             val instance = manager.value
             try {
                 val cost = IntByReference()

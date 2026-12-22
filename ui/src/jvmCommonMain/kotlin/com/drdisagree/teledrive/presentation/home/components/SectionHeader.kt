@@ -29,6 +29,7 @@ internal fun SectionHeader(
                 .weight(1f)
                 .semantics { heading() }
         )
+
         if (actionLabel != null) {
             TextButton(onClick = onAction) { Text(actionLabel) }
         }

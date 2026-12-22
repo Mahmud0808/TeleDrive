@@ -27,6 +27,7 @@ class TelegramException(
             val retryAfter = if (code == 429) {
                 floodWaitRegex.find(message)?.groupValues?.get(1)?.toIntOrNull()
             } else null
+
             return TelegramException(code, message, retryAfter)
         }
     }

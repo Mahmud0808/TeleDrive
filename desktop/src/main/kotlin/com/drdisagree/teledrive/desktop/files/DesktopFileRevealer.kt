@@ -15,11 +15,13 @@ class DesktopFileRevealer : FileRevealer {
     override fun reveal(path: String): Boolean {
         val target = File(path)
         if (!target.exists()) return false
+
         if (Platform.isWindows()) {
             return runCatching {
                 ProcessBuilder("explorer.exe", "/select,", target.absolutePath).start()
             }.isSuccess
         }
+
         return runCatching {
             val desktop = Desktop.getDesktop()
             if (desktop.isSupported(Desktop.Action.BROWSE_FILE_DIR)) {

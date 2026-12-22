@@ -23,7 +23,9 @@ class TransferTotalsTest {
         transfers.upsert(transfer("b", TransferState.QUEUED, size = 300, done = 0))
         transfers.upsert(transfer("c", TransferState.FAILED, size = 500, done = 200))
         transfers.upsert(transfer("d", TransferState.COMPLETED, size = 700, done = 700))
+
         val totals = transfers.observeActiveTotals(TEST_CHAT).first()
+
         assertEquals(2, totals.count)
         assertEquals(400L, totals.totalBytes)
         assertEquals(40L, totals.doneBytes)
@@ -33,7 +35,9 @@ class TransferTotalsTest {
     fun `retry failed queues every failed transfer again`() = runBlocking {
         transfers.upsert(transfer("a", TransferState.FAILED, size = 100, done = 30))
         transfers.upsert(transfer("b", TransferState.COMPLETED, size = 100, done = 100))
+
         assertEquals(1, transfers.retryFailed(now = 5, chatId = TEST_CHAT))
+
         val retried = transfers.byId("a")!!
         assertEquals(TransferState.QUEUED, retried.state)
         assertEquals(0L, retried.transferredBytes)

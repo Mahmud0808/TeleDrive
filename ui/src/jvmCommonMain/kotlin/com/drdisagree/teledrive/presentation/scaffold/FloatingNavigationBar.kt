@@ -48,6 +48,7 @@ internal fun FloatingNavigationBar(
         animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
         label = "pillX"
     )
+
     val pillWidth by animateDpAsState(
         targetValue = selectedSlot?.width ?: 0.dp,
         animationSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
@@ -82,6 +83,7 @@ internal fun FloatingNavigationBar(
                         )
                 )
             }
+
             Row(
                 modifier = Modifier.fillMaxHeight(),
                 horizontalArrangement = Arrangement.spacedBy(ITEM_SPACING),
@@ -97,6 +99,7 @@ internal fun FloatingNavigationBar(
                                 coordinates.positionInParent().x.toDp()
                             }
                             val width = with(density) { coordinates.size.width.toDp() }
+
                             onSlotMeasured(index, DpRect(left, width))
                         }
                     )

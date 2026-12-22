@@ -70,15 +70,19 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
     val keyBackupWorking by viewModel.keyBackupWorking.collectAsStateWithLifecycle()
     val lockPromptTitle = stringResource(Res.string.settings_turn_off_app_lock)
     val lockPromptSubtitle = stringResource(Res.string.settings_confirm_removing_lock)
+
     var showLockTimeoutDialog by remember { mutableStateOf(false) }
     var showKeyBackupDialog by remember { mutableStateOf(false) }
     var showKeyRestoreDialog by remember { mutableStateOf(false) }
+
     val keyHint by viewModel.keyHint.collectAsStateWithLifecycle()
     var enablingEncryption by remember { mutableStateOf(false) }
+
     val drive by viewModel.currentDrive.collectAsStateWithLifecycle()
     val encrypting = drive?.encryptUploads == true
     val keyReady = drive?.keyReady == true
     var checkingBackup by remember { mutableStateOf(false) }
+
     val needKey: (Boolean) -> Unit = { enable ->
         enablingEncryption = enable
         checkingBackup = true
@@ -91,6 +95,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
 
     LaunchedEffect(checkingBackup, keyHint) {
         if (!checkingBackup) return@LaunchedEffect
+
         when (keyHint) {
             is KeyHint.Loaded -> {
                 checkingBackup = false
@@ -124,6 +129,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
             }
         )
     }
+
     if (showKeyRestoreDialog) {
         KeyRestoreDialog(
             working = keyBackupWorking,
@@ -162,6 +168,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
     }
 
     val capabilities = LocalPlatformCapabilities.current
+
     SettingsGroup(stringResource(Res.string.settings_group_privacy)) {
         add(visible = capabilities.supportsAppLock) {
             SettingsSwitchRow(
@@ -186,6 +193,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
                 }
             )
         }
+
         add(visible = capabilities.supportsAppLock && prefs.appLockEnabled) {
             SettingsClickRow(
                 icon = Icons.Filled.LockClock,
@@ -194,6 +202,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
                 onClick = { showLockTimeoutDialog = true }
             )
         }
+
         add(visible = capabilities.supportsScreenCaptureBlocking) {
             SettingsSwitchRow(
                 icon = Icons.Filled.NoPhotography,
@@ -210,6 +219,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
                 }
             )
         }
+
         add {
             SettingsSwitchRow(
                 icon = Icons.Filled.Image,
@@ -222,7 +232,9 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
             )
         }
     }
+
     val current = drive ?: return
+
     SettingsGroup(stringResource(Res.string.settings_group_encryption)) {
         add {
             SettingsSwitchRow(
@@ -240,6 +252,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
                 }
             )
         }
+
         add(visible = encrypting || current.ownKey) {
             SettingsClickRow(
                 icon = Icons.Filled.Password,
@@ -263,6 +276,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
                 }
             )
         }
+
         add {
             SettingsClickRow(
                 icon = Icons.Filled.SettingsBackupRestore,

@@ -36,6 +36,7 @@ internal fun SheetGrid(sheet: SheetContent, bottomPadding: Dp, modifier: Modifie
     val widths = remember(sheet) { sheetColumnWidths(sheet, columnCount) }
     val rowHeaderWidth = remember(sheet) { (sheet.rows.size.toString().length * 9 + 16).coerceAtLeast(36).dp }
     val state = rememberDataTableState()
+
     val headerStyle = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium)
     val headerColor = MaterialTheme.colorScheme.onSurfaceVariant
     val columns = remember(sheet, headerStyle, headerColor) {
@@ -53,6 +54,7 @@ internal fun SheetGrid(sheet: SheetContent, bottomPadding: Dp, modifier: Modifie
             )
         }
     }
+
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -85,6 +87,7 @@ internal fun SheetGrid(sheet: SheetContent, bottomPadding: Dp, modifier: Modifie
                 ) {
                     rows(sheet.rows.size) { index ->
                         val row = sheet.rows[index]
+
                         cell {
                             Text(
                                 text = (index + 1).toString(),
@@ -92,6 +95,7 @@ internal fun SheetGrid(sheet: SheetContent, bottomPadding: Dp, modifier: Modifie
                                 color = headerColor
                             )
                         }
+
                         for (column in 0 until columnCount) {
                             cell {
                                 Text(
@@ -106,14 +110,17 @@ internal fun SheetGrid(sheet: SheetContent, bottomPadding: Dp, modifier: Modifie
                     }
                 }
             }
+
             VerticalScrollbar(state.verticalScrollState)
         }
+
         HorizontalScrollbar(state.horizontalScrollState)
     }
 }
 
 private fun sheetColumnWidths(sheet: SheetContent, columns: Int): List<Dp> {
     val sample = sheet.rows.take(300)
+
     return (0 until columns).map { column ->
         val longest = sample.maxOfOrNull { row ->
             row.getOrNull(column).orEmpty().lineSequence().maxOfOrNull { it.length } ?: 0
@@ -125,10 +132,12 @@ private fun sheetColumnWidths(sheet: SheetContent, columns: Int): List<Dp> {
 private fun columnName(index: Int): String {
     val name = StringBuilder()
     var value = index + 1
+
     while (value > 0) {
         val remainder = (value - 1) % 26
         name.insert(0, 'A' + remainder)
         value = (value - 1) / 26
     }
+
     return name.toString()
 }

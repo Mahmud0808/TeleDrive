@@ -21,14 +21,17 @@ import androidx.compose.ui.unit.dp
 fun Modifier.horizontalFadingEdges(state: ScrollableState, length: Dp = 32.dp): Modifier {
     val start by animateFloatAsState(if (state.canScrollBackward) 1f else 0f)
     val end by animateFloatAsState(if (state.canScrollForward) 1f else 0f)
+
     return this
         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         .drawWithContent {
             drawContent()
+
             val edge = length.toPx().coerceAtMost(size.width / 2)
             val rtl = layoutDirection == LayoutDirection.Rtl
             val left = if (rtl) end else start
             val right = if (rtl) start else end
+
             if (left > 0f) {
                 drawRect(
                     brush = Brush.horizontalGradient(
@@ -40,6 +43,7 @@ fun Modifier.horizontalFadingEdges(state: ScrollableState, length: Dp = 32.dp): 
                     blendMode = BlendMode.DstIn
                 )
             }
+
             if (right > 0f) {
                 drawRect(
                     brush = Brush.horizontalGradient(
@@ -59,11 +63,14 @@ fun Modifier.horizontalFadingEdges(state: ScrollableState, length: Dp = 32.dp): 
 fun Modifier.verticalFadingEdges(state: ScrollableState, length: Dp = 32.dp): Modifier {
     val top by animateFloatAsState(if (state.canScrollBackward) 1f else 0f)
     val bottom by animateFloatAsState(if (state.canScrollForward) 1f else 0f)
+
     return this
         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         .drawWithContent {
             drawContent()
+
             val edge = length.toPx().coerceAtMost(size.height / 2)
+
             if (top > 0f) {
                 drawRect(
                     brush = Brush.verticalGradient(
@@ -75,6 +82,7 @@ fun Modifier.verticalFadingEdges(state: ScrollableState, length: Dp = 32.dp): Mo
                     blendMode = BlendMode.DstIn
                 )
             }
+
             if (bottom > 0f) {
                 drawRect(
                     brush = Brush.verticalGradient(

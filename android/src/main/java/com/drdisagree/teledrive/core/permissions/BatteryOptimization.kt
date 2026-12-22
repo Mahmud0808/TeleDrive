@@ -12,6 +12,7 @@ fun openBatteryOptimization(context: Context) {
         Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
         Uri.fromParts("package", context.packageName, null)
     )
+
     runCatching { context.startActivity(request) }
         .recoverCatching {
             context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))

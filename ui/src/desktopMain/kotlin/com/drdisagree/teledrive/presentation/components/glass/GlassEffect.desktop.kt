@@ -26,11 +26,13 @@ internal actual fun liquidGlassEffect(spec: GlassEffectSpec): RenderEffect? {
         uniform("index", GlassTuning.REFRACT_INDEX)
         uniform("tint", spec.tintRed, spec.tintGreen, spec.tintBlue, spec.tintAlpha)
     }
+
     val saturated = ImageFilter.makeColorFilter(
         ColorFilter.makeMatrix(saturationMatrix(spec.saturation)),
         blur(spec.blurSigma),
         null
     )
+
     return ImageFilter.makeRuntimeShader(builder, "content", saturated).asComposeRenderEffect()
 }
 
@@ -45,6 +47,7 @@ private fun saturationMatrix(saturation: Float): ColorMatrix {
     val r = 0.213f * inverse
     val g = 0.715f * inverse
     val b = 0.072f * inverse
+
     return ColorMatrix(
         r + saturation, g, b, 0f, 0f,
         r, g + saturation, b, 0f, 0f,

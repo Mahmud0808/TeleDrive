@@ -10,8 +10,10 @@ class TelegramSession(private val telegramAuthRepository: TelegramAuthRepository
 
     suspend fun ensureReady(): Boolean {
         if (telegramAuthRepository.authState.value == TelegramAuthState.Ready) return true
+
         val started = telegramAuthRepository.startFromStoredCredentials()
         if (started !is AppResult.Success || !started.value) return false
+
         return withTimeoutOrNull(READY_TIMEOUT_MS.milliseconds) {
             telegramAuthRepository.authState.first { it == TelegramAuthState.Ready }
         } != null

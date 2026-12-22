@@ -30,6 +30,7 @@ fun SettingsSliderRow(
     icon: ImageVector? = null
 ) {
     var position by remember(value) { mutableFloatStateOf(value.toFloat()) }
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -48,12 +49,14 @@ fun SettingsSliderRow(
                     style = MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.weight(1f)
                 )
+
                 Text(
                     valueLabel(position.roundToInt()),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+
             Slider(
                 value = position,
                 onValueChange = { position = it },

@@ -87,14 +87,17 @@ internal fun BackupSection(
 ) {
     val prefs = state.preferences
     val capabilities = LocalPlatformCapabilities.current
+
     var folderToRemove by remember { mutableStateOf<String?>(null) }
     var folderToEdit by remember { mutableStateOf<String?>(null) }
     var folderJustAdded by remember { mutableStateOf(false) }
+
     val addFolder: (String) -> Unit = { path ->
         viewModel.addBackupFolder(path)
         folderJustAdded = true
         folderToEdit = path
     }
+
     val folderUnreadableMessage = UiText.Resource(Res.string.settings_folder_unreadable)
     val folderPicker = LocalFolderPicker.current
     val onPickBackupFolder = {
@@ -106,6 +109,7 @@ internal fun BackupSection(
             }
         }
     }
+
     var showIntervalDialog by remember { mutableStateOf(false) }
     var showSizeLimitDialog by remember { mutableStateOf(false) }
     var confirmDeleteAfterUpload by remember { mutableStateOf(false) }
@@ -122,6 +126,7 @@ internal fun BackupSection(
             onDismiss = { showIntervalDialog = false }
         )
     }
+
     if (showSizeLimitDialog) {
         ChoiceDialog(
             title = stringResource(Res.string.settings_skip_files_larger_than),
@@ -153,6 +158,7 @@ internal fun BackupSection(
 
     folderToEdit?.let { folder ->
         val standard = LocalStandardFolders.current.firstOrNull { it.path == folder }
+
         BackupFolderDialog(
             title = standard?.let { stringResource(it.label) } ?: folderName(folder),
             replacing = folder in replacingFolders,
@@ -201,6 +207,7 @@ internal fun BackupSection(
                 }
             )
         }
+
         add(visible = prefs.autoBackupEnabled) {
             SettingsSwitchRow(
                 icon = Icons.Filled.Bolt,
@@ -224,6 +231,7 @@ internal fun BackupSection(
                 }
             )
         }
+
         add(visible = prefs.autoBackupEnabled && capabilities.supportsStartWithComputer) {
             SettingsSwitchRow(
                 icon = Icons.Filled.PowerSettingsNew,
@@ -235,6 +243,7 @@ internal fun BackupSection(
                 }
             )
         }
+
         add(visible = prefs.autoBackupEnabled) {
             SettingsClickRow(
                 icon = Icons.Filled.Schedule,
@@ -251,6 +260,7 @@ internal fun BackupSection(
             )
         }
     }
+
     SettingsGroup(stringResource(Res.string.settings_group_rules)) {
         add(visible = capabilities.supportsBackupConditions) {
             SettingsSwitchRow(
@@ -261,6 +271,7 @@ internal fun BackupSection(
                 onChange = { value -> viewModel.update { it.copy(backupWifiOnly = value) } }
             )
         }
+
         add(visible = capabilities.supportsBackupConditions) {
             SettingsSwitchRow(
                 icon = Icons.Filled.BatteryChargingFull,
@@ -271,6 +282,7 @@ internal fun BackupSection(
                 }
             )
         }
+
         add {
             SettingsClickRow(
                 icon = Icons.Filled.DataUsage,
@@ -279,6 +291,7 @@ internal fun BackupSection(
                 onClick = { showSizeLimitDialog = true }
             )
         }
+
         add {
             SettingsSwitchRow(
                 icon = Icons.Filled.DeleteSweep,
@@ -294,6 +307,7 @@ internal fun BackupSection(
                 }
             )
         }
+
         add {
             SettingsClickRow(
                 icon = Icons.Filled.Block,
@@ -303,6 +317,7 @@ internal fun BackupSection(
             )
         }
     }
+
     SettingsSectionTitle(stringResource(Res.string.settings_backup_folders_title))
 
     val backupFolders by viewModel.backupFolders.collectAsStateWithLifecycle()
@@ -323,16 +338,19 @@ internal fun BackupSection(
                 modifier = Modifier.padding(16.dp)
             )
         }
+
         Spacer(Modifier.height(8.dp))
     }
 
     val standardFolders = LocalStandardFolders.current
     val standardPaths = standardFolders.map { it.path }.toSet()
     val customFolders = backupFolders.filterNot { it in standardPaths }
+
     SettingsGroup {
         standardFolders.forEach { folder ->
             add {
                 val selected = folder.path in backupFolders
+
                 SettingsClickRow(
                     icon = Icons.Filled.Folder,
                     title = stringResource(folder.label),
@@ -362,6 +380,7 @@ internal fun BackupSection(
                 )
             }
         }
+
         customFolders.forEach { folder ->
             add {
                 SettingsClickRow(
@@ -381,6 +400,7 @@ internal fun BackupSection(
                 )
             }
         }
+
         add {
             SettingsClickRow(
                 icon = Icons.Filled.CreateNewFolder,

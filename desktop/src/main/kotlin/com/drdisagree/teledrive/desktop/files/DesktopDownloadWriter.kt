@@ -24,11 +24,13 @@ class DesktopDownloadWriter(
         val destination = runCatching {
             val target = directoryFor(folderPath)
             target.mkdirs()
+
             val unique = FileNameUtils.uniqueName(FileNameUtils.sanitize(fileName)) { candidate ->
                 File(target, candidate).exists()
             }
             File(target, unique)
         }.getOrNull() ?: return null
+
         return runCatching {
             destination.outputStream().use(body)
             destination.absolutePath
@@ -74,6 +76,7 @@ class DesktopDownloadWriter(
         val base = configured?.let(::File)
             ?: File(System.getProperty("user.home"), "Downloads")
         val root = File(base, ROOT_DIR)
+
         return folderPath
             ?.split('/')
             ?.filter { it.isNotBlank() }

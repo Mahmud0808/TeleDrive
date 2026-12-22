@@ -25,6 +25,7 @@ class NoteEditSyncTest {
     private suspend fun savedNote(): File {
         telegram.documents = listOf(document(20, harness.caption(note("old"))))
         sync.fullResync()
+
         val file = harness.noteStore.write("todo.md", "old text", null)
         database.fileDao().setLocalPath("n1", file.absolutePath)
         return file
@@ -97,6 +98,7 @@ class NoteEditSyncTest {
 
         assertEquals(own.absolutePath, database.fileDao().byId("n1")!!.localPath)
         assertTrue(own.exists())
+
         own.delete()
         Unit
     }

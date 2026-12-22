@@ -44,6 +44,7 @@ internal fun RoutingCard(
         animationSpec = ColorSpec,
         label = COLOR_LABEL
     )
+
     val onContainer by animateColorAsState(
         targetValue = if (enabled) {
             MaterialTheme.colorScheme.onPrimaryContainer
@@ -53,6 +54,7 @@ internal fun RoutingCard(
         animationSpec = ColorSpec,
         label = COLOR_LABEL
     )
+
     val onContainerVariant by animateColorAsState(
         targetValue = if (enabled) {
             MaterialTheme.colorScheme.onPrimaryContainer
@@ -62,7 +64,9 @@ internal fun RoutingCard(
         animationSpec = ColorSpec,
         label = COLOR_LABEL
     )
+
     val shape = MaterialTheme.shapes.extraLarge
+
     Surface(
         shape = shape,
         color = container,
@@ -82,12 +86,15 @@ internal fun RoutingCard(
                     style = MaterialTheme.typography.titleMedium,
                     color = onContainer
                 )
+
                 Spacer(Modifier.height(4.dp))
+
                 val summary = when {
                     !hasProxies -> Res.string.proxy_route_needs_one
                     enabled -> Res.string.proxy_route_on_summary
                     else -> Res.string.proxy_route_off_summary
                 }
+
                 AnimatedContent(targetState = summary, label = SUMMARY_LABEL) { line ->
                     Text(
                         text = stringResource(line),
@@ -96,6 +103,7 @@ internal fun RoutingCard(
                     )
                 }
             }
+
             Spacer(Modifier.width(16.dp))
             Switch(checked = enabled, onCheckedChange = null)
         }

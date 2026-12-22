@@ -15,6 +15,7 @@ class StorageInspector(
 
     fun directorySize(directory: File): Long {
         if (!directory.exists()) return 0L
+
         return directory.walkTopDown()
             .filter { it.isFile }
             .sumOf { it.length() }

@@ -14,14 +14,27 @@ class ClaimQueuedTest {
     fun `claiming a stale row cannot restart a cancelled file`() = runBlocking {
         SyncHarness().use { harness ->
             val dao = harness.database.transferDao()
+
             dao.upsert(
                 TransferEntity(
-                    "cancelled", TransferType.DOWNLOAD, "id", "fixture", null, 1, null, "remote",
-                    sizeBytes = 16, state = TransferState.QUEUED, createdAt = 1, updatedAt = 1
+                    id = "cancelled",
+                    type = TransferType.DOWNLOAD,
+                    fileId = "id",
+                    displayName = "fixture",
+                    localPath = null,
+                    chatId = 1,
+                    messageId = null,
+                    remoteFileId = "remote",
+                    sizeBytes = 16,
+                    state = TransferState.QUEUED,
+                    createdAt = 1,
+                    updatedAt = 1
                 )
             )
+
             val row = dao.nextQueuedOf(listOf(TransferType.DOWNLOAD), 1).single()
             dao.setState(row.id, TransferState.CANCELLED, 2)
+
             assertEquals(0, dao.claimQueued(row.id, 3))
             assertEquals(TransferState.CANCELLED, dao.byId(row.id)!!.state)
         }

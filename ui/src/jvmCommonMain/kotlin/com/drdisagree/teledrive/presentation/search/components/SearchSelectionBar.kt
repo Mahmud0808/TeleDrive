@@ -68,6 +68,7 @@ internal fun SearchSelectionBar(
                             )
                         }
                     }
+
                     IconTooltip(label = stringResource(Res.string.files_move)) {
                         IconButton(onClick = onMove) {
                             Icon(
@@ -76,6 +77,7 @@ internal fun SearchSelectionBar(
                             )
                         }
                     }
+
                     Box {
                         IconTooltip(label = stringResource(Res.string.common_actions)) {
                             IconButton(onClick = { onMenuExpandedChange(true) }) {
@@ -85,6 +87,7 @@ internal fun SearchSelectionBar(
                                 )
                             }
                         }
+
                         ActionMenu(
                             expanded = menuExpanded,
                             onDismissRequest = { onMenuExpandedChange(false) },

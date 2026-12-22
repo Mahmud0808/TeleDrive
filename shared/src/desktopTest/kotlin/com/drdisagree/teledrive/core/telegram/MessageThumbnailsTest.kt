@@ -16,6 +16,7 @@ class MessageThumbnailsTest {
                 minithumbnail = mini(byteArrayOf(1))
             }
         }
+
         assertEquals(3, content.thumbnailFile()?.id)
         assertArrayEquals(byteArrayOf(1), content.miniThumbnailData())
     }
@@ -25,6 +26,7 @@ class MessageThumbnailsTest {
         val content = TdApi.MessagePhoto().apply {
             photo = TdApi.Photo().apply { sizes = arrayOf(size(1, 90, 67), size(2, 320, 240)) }
         }
+
         assertEquals(2, content.thumbnailFile()?.id)
     }
 
@@ -36,6 +38,7 @@ class MessageThumbnailsTest {
                 minithumbnail = mini(byteArrayOf(2))
             }
         }
+
         assertEquals(7, content.thumbnailFile()?.id)
         assertArrayEquals(byteArrayOf(2), content.miniThumbnailData())
     }
@@ -48,6 +51,7 @@ class MessageThumbnailsTest {
                 minithumbnail = mini(byteArrayOf(3))
             }
         }
+
         assertNull(content.thumbnailFile())
         assertArrayEquals(byteArrayOf(3), content.miniThumbnailData())
     }
@@ -57,6 +61,7 @@ class MessageThumbnailsTest {
         val content = TdApi.MessageDocument().apply {
             document = TdApi.Document().apply { thumbnail = thumb(9, TdApi.ThumbnailFormatJpeg()) }
         }
+
         assertEquals(9, content.thumbnailFile()?.id)
     }
 

@@ -29,6 +29,7 @@ class DecideBackupActionUseCaseTest {
             maxFileSizeBytes = 0,
             contentHashProvider = { error("hash must not be computed for new files") }
         )
+
         assertEquals(BackupDecision.BACKUP, decision)
     }
 
@@ -43,6 +44,7 @@ class DecideBackupActionUseCaseTest {
             maxFileSizeBytes = 0,
             contentHashProvider = { hashed = true; "abc" }
         )
+
         assertEquals(BackupDecision.SKIP_UNCHANGED, decision)
         assertFalse(hashed)
     }
@@ -58,6 +60,7 @@ class DecideBackupActionUseCaseTest {
             maxFileSizeBytes = 0,
             contentHashProvider = { hashed = true; "abc" }
         )
+
         assertEquals(BackupDecision.SKIP_UNCHANGED, decision)
         assertTrue(hashed)
     }
@@ -72,6 +75,7 @@ class DecideBackupActionUseCaseTest {
             maxFileSizeBytes = 0,
             contentHashProvider = { "different" }
         )
+
         assertEquals(BackupDecision.BACKUP, decision)
     }
 
@@ -85,6 +89,7 @@ class DecideBackupActionUseCaseTest {
             maxFileSizeBytes = 0,
             contentHashProvider = { error("hash not needed when size changed") }
         )
+
         assertEquals(BackupDecision.BACKUP, decision)
     }
 
@@ -100,6 +105,7 @@ class DecideBackupActionUseCaseTest {
             maxFileSizeBytes = 0,
             contentHashProvider = { null }
         )
+
         assertEquals(BackupDecision.SKIP_EXCLUDED, decision)
     }
 
@@ -113,6 +119,7 @@ class DecideBackupActionUseCaseTest {
             maxFileSizeBytes = 4000,
             contentHashProvider = { null }
         )
+
         assertEquals(BackupDecision.SKIP_TOO_LARGE, decision)
     }
 
@@ -126,6 +133,7 @@ class DecideBackupActionUseCaseTest {
             maxFileSizeBytes = 0,
             contentHashProvider = { null }
         )
+
         assertEquals(BackupDecision.BACKUP, decision)
     }
 }

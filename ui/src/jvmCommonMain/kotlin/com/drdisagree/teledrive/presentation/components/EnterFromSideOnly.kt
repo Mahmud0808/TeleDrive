@@ -9,7 +9,9 @@ import androidx.compose.ui.focus.focusProperties
 @Composable
 fun Modifier.enterFromSideOnly(): Modifier {
     if (!LocalFocusRing.current) return this
+
     val appHasFocus = LocalAppHasFocus.current
+
     return focusProperties {
         onEnter = {
             val vertical = requestedFocusDirection == FocusDirection.Up ||

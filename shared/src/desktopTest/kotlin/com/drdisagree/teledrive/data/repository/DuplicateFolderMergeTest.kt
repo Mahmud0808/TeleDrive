@@ -30,6 +30,7 @@ class DuplicateFolderMergeTest {
         folders.upsert(folder("dcim-b", "dcim", createdAt = 2_000))
         folders.upsert(folder("cam-a", "Camera", parentId = "dcim-a", createdAt = 1_000))
         folders.upsert(folder("cam-b", "Camera", parentId = "dcim-b", createdAt = 2_000))
+
         files.upsert(file("a", "dcim-a"))
         files.upsert(file("b", "dcim-b"))
         files.upsert(file("c", "cam-b"))
@@ -51,6 +52,7 @@ class DuplicateFolderMergeTest {
         runBlocking {
             folders.upsert(folder("local", "DCIM", createdAt = 2_000))
             files.upsert(file("photo", "local"))
+
             harness.telegram.publishFolderState(
                 RemoteFolderState(
                     folders = listOf(

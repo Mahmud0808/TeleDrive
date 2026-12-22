@@ -17,6 +17,7 @@ data class TelegramLimits(
             maxFileBytes = MAX_PARTS * MAX_PART_BYTES,
             maxCaptionLength = 1024
         )
+
         val PREMIUM = TelegramLimits(
             maxFileBytes = MAX_PARTS_PREMIUM * MAX_PART_BYTES,
             maxCaptionLength = 2048

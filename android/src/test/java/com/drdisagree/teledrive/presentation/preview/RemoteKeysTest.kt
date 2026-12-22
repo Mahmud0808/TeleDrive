@@ -14,10 +14,12 @@ class RemoteKeysTest {
                 RemoteAction.TOGGLE_PLAY,
                 RemoteKeys.playerAction(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, visible)
             )
+
             assertEquals(
                 RemoteAction.SEEK_FORWARD,
                 RemoteKeys.playerAction(KeyEvent.KEYCODE_MEDIA_FAST_FORWARD, visible)
             )
+
             assertEquals(
                 RemoteAction.SEEK_BACK,
                 RemoteKeys.playerAction(KeyEvent.KEYCODE_MEDIA_REWIND, visible)
@@ -31,14 +33,17 @@ class RemoteKeysTest {
             RemoteAction.SEEK_BACK,
             RemoteKeys.playerAction(KeyEvent.KEYCODE_DPAD_LEFT, controlsVisible = false)
         )
+
         assertEquals(
             RemoteAction.SEEK_FORWARD,
             RemoteKeys.playerAction(KeyEvent.KEYCODE_DPAD_RIGHT, controlsVisible = false)
         )
+
         assertEquals(
             RemoteAction.SHOW_CONTROLS,
             RemoteKeys.playerAction(KeyEvent.KEYCODE_DPAD_CENTER, controlsVisible = false)
         )
+
         assertEquals(
             RemoteAction.SHOW_CONTROLS,
             RemoteKeys.playerAction(KeyEvent.KEYCODE_DPAD_DOWN, controlsVisible = false)

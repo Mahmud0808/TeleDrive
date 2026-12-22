@@ -20,6 +20,7 @@ object ScreenAwake {
     fun keepAwake(enabled: Boolean) {
         if (enabled == active) return
         active = enabled
+
         runCatching { if (enabled) acquire() else release() }
             .onFailure { SafeLog.w(TAG, "Could not hold the screen awake: ${it.message}") }
     }
@@ -31,6 +32,7 @@ object ScreenAwake {
             )
             return
         }
+
         val command = if (Platform.isMac()) {
             listOf("caffeinate", "-d")
         } else {
@@ -44,6 +46,7 @@ object ScreenAwake {
                 "infinity"
             )
         }
+
         inhibitor = ProcessBuilder(command)
             .redirectOutput(ProcessBuilder.Redirect.DISCARD)
             .redirectError(ProcessBuilder.Redirect.DISCARD)
@@ -54,6 +57,7 @@ object ScreenAwake {
         if (Platform.isWindows()) {
             Kernel32Power.INSTANCE.SetThreadExecutionState(ES_CONTINUOUS)
         }
+
         inhibitor?.destroy()
         inhibitor = null
     }

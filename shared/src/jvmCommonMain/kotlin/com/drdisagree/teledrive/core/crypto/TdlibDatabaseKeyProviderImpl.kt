@@ -16,6 +16,7 @@ class TdlibDatabaseKeyProviderImpl(
      */
     override fun databaseKey(): ByteArray {
         val key = wrappedKeyRepository.getOrCreate(CryptoKeys.TDLIB_DATABASE)
+
         if (wrappedKeyRepository.wasRecreated(CryptoKeys.TDLIB_DATABASE)) {
             val database = File(storagePaths.filesDir, TDLIB_DIR)
             if (database.exists()) {
@@ -23,6 +24,7 @@ class TdlibDatabaseKeyProviderImpl(
                 database.deleteRecursively()
             }
         }
+
         return key
     }
 

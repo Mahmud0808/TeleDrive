@@ -17,6 +17,7 @@ class AndroidMediaMetadataExtractor : MediaMetadataExtractor {
     private fun imageInfo(file: File): MediaInfo = runCatching {
         val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(file.absolutePath, options)
+
         MediaInfo(
             width = options.outWidth.takeIf { it > 0 },
             height = options.outHeight.takeIf { it > 0 },

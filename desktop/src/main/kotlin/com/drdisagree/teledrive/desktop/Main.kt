@@ -92,8 +92,10 @@ fun main(args: Array<String>) {
     startKoin {
         modules(desktopModule)
     }
+
     val storagePaths = getKoin().get<AppStoragePaths>()
     val instanceSignal = InstanceSignal(storagePaths.filesDir)
+
     if (!SingleInstanceLock(storagePaths.filesDir).acquire()) {
         if (!instanceSignal.requestShow()) {
             JOptionPane.showMessageDialog(
@@ -105,21 +107,25 @@ fun main(args: Array<String>) {
         }
         exitProcess(0)
     }
+
     val settingsRepository = getKoin().get<SettingsRepository>()
     val startHidden = DesktopAutoStart.BACKGROUND_ARG in args && runBlocking {
         settingsRepository.preferences.first().let { it.onboardingComplete && it.autoBackupEnabled }
     }
+
     val backgroundScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     getKoin().get<DebugLogController>().start(
         backgroundScope,
         alwaysVerbose = System.getenv("TELEDRIVE_DEBUG") == "1"
     )
+
     backgroundScope.launch {
         runCatching { getKoin().get<TransferRepository>().recoverOrphanedTransfers() }
         runCatching { getKoin().get<FileRepository>().sweepImportOrphans() }
         runCatching { getKoin().get<FolderOwnershipRepair>().refileStrayFiles() }
         getKoin().get<PublishScheduler>().kick()
         runCatching { getKoin().get<TrashRepository>().repairTrashTree() }
+
         val prefs = settingsRepository.preferences.first()
         getKoin().get<MaintenanceScheduler>().scheduleAll(
             backupEnabled = prefs.autoBackupEnabled && prefs.backupIntervalHours > 0,
@@ -130,14 +136,17 @@ fun main(args: Array<String>) {
             updateChecks = prefs.updateCheckEnabled
         )
     }
+
     val autoStart = getKoin().get<DesktopAutoStart>()
     settingsRepository.preferences
         .map { it.onboardingComplete && it.autoBackupEnabled && it.startWithComputer }
         .distinctUntilChanged()
         .onEach { autoStart.apply(it) }
         .launchIn(backgroundScope)
+
     val backgroundPolicy = getKoin().get<DesktopBackgroundPolicy>()
     val trayHint = TrayHint(storagePaths.filesDir)
+
     application {
         val windowState = rememberWindowState(width = 1200.dp, height = 800.dp)
         var windowVisible by remember { mutableStateOf(!startHidden) }
@@ -145,14 +154,17 @@ fun main(args: Array<String>) {
         val keepRunning by remember { backgroundPolicy.keepRunning }
             .collectAsState(initial = null)
         val trayState = rememberTrayState()
+
         val showWindow: () -> Unit = {
             windowVisible = true
             windowState.isMinimized = false
             focusRequests += 1
         }
+
         LaunchedEffect(Unit) {
             instanceSignal.showRequests().collect { showWindow() }
         }
+
         LaunchedEffect(Unit) {
             getKoin().get<UpdateNotices>().found.collect { release ->
                 if (!windowVisible) {
@@ -169,13 +181,16 @@ fun main(args: Array<String>) {
                 }
             }
         }
+
         LaunchedEffect(windowVisible, keepRunning) {
             if (!windowVisible && keepRunning == false) exitApplication()
         }
+
         val launcherIcon by remember {
             settingsRepository.preferences.map { it.launcherIcon }.distinctUntilChanged()
         }.collectAsState(initial = LauncherIcon.CLASSIC)
         val appIcon = painterResource(launcherIcon.drawable)
+
         LaunchedEffect(appIcon) {
             if (Taskbar.isTaskbarSupported() &&
                 Taskbar.getTaskbar().isSupported(Taskbar.Feature.ICON_IMAGE)
@@ -186,8 +201,10 @@ fun main(args: Array<String>) {
                 }
             }
         }
+
         val hintTitle = stringResource(DesktopRes.string.tray_running_title)
         val hintMessage = stringResource(DesktopRes.string.tray_running_message)
+
         if (keepRunning == true || !windowVisible) {
             Tray(
                 icon = appIcon,
@@ -206,6 +223,7 @@ fun main(args: Array<String>) {
                 }
             )
         }
+
         Window(
             onCloseRequest = {
                 if (keepRunning == true) {
@@ -223,6 +241,7 @@ fun main(args: Array<String>) {
             state = windowState
         ) {
             window.minimumSize = Dimension(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)
+
             val fullscreenController = remember(window) {
                 if (Platform.isWindows()) {
                     val windowsFullscreen = WindowsFullscreen(window)
@@ -244,9 +263,11 @@ fun main(args: Array<String>) {
                     )
                 }
             }
+
             LaunchedEffect(focusRequests) {
                 if (focusRequests > 0) window.toFront()
             }
+
             setSingletonImageLoaderFactory { context ->
                 ImageLoader.Builder(context)
                     .components {
@@ -258,6 +279,7 @@ fun main(args: Array<String>) {
                     .crossfade(true)
                     .build()
             }
+
             val theme by remember {
                 settingsRepository.preferences.map { it.theme }.distinctUntilChanged()
             }.collectAsState(initial = AppTheme.SYSTEM)
@@ -267,7 +289,9 @@ fun main(args: Array<String>) {
                 AppTheme.DARK -> true
                 AppTheme.SYSTEM -> systemDark
             }
+
             LaunchedEffect(darkTitleBar) { WindowsTitleBar.setDark(window, darkTitleBar) }
+
             CompositionLocalProvider(LocalFullscreenController provides fullscreenController) {
                 ProvideDesktopPlatformActions {
                     TeleDriveApp(

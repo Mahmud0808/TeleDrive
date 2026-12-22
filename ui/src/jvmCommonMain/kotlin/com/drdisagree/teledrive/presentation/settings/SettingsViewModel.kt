@@ -124,6 +124,7 @@ class SettingsViewModel(
         viewModelScope.launch {
             cacheRepository.refreshStats()
             loadUser()
+
             telegramAuthRepository.connectionState.collect { state ->
                 if (state == TelegramConnectionState.READY && user.value == null) loadUser()
             }
@@ -142,9 +143,11 @@ class SettingsViewModel(
             val previous = settingsRepository.preferences.first()
             settingsRepository.update(transform)
             val current = settingsRepository.preferences.first()
+
             if (current.linkPreviews != previous.linkPreviews) {
                 cacheRepository.clearLinkThumbnails()
             }
+
             if (current.allowMeteredTransfers != previous.allowMeteredTransfers) {
                 transferScheduler.rekick(current.allowMeteredTransfers)
             } else if (current.backupChargingOnly != previous.backupChargingOnly ||
@@ -155,12 +158,15 @@ class SettingsViewModel(
                     networkMonitor.currentStatus(),
                     powerMonitor.isCharging()
                 )
+
                 if (hold != null) transferRepository.requeueRunningBackups()
                 transferScheduler.kick(current.allowMeteredTransfers)
             }
+
             if (current.updateCheckEnabled != previous.updateCheckEnabled) {
                 maintenanceScheduler.scheduleUpdateCheck(current.updateCheckEnabled)
             }
+
             backupRepository.syncActiveSessionWithSelection()
             if (current.scheduleKey() != previous.scheduleKey()) rescheduleWork()
         }
@@ -186,6 +192,7 @@ class SettingsViewModel(
 
     private suspend fun rescheduleWork() {
         val prefs = settingsRepository.preferences.first()
+
         maintenanceScheduler.scheduleAll(
             backupEnabled = prefs.autoBackupEnabled && prefs.backupIntervalHours > 0,
             backupIntervalHours = prefs.backupIntervalHours,
@@ -238,6 +245,7 @@ class SettingsViewModel(
     fun setBackupFolderPaused(path: String, paused: Boolean) {
         viewModelScope.launch {
             val chatId = settingsRepository.preferences.first().storageChatId ?: return@launch
+
             channelRepository.setBackupFolderPaused(chatId, path, paused)
             backupRepository.syncActiveSessionWithSelection()
             rescheduleWork()
@@ -251,6 +259,7 @@ class SettingsViewModel(
             val before = channelRepository.backupFolders(chatId)
             val after = transform(before)
             if (after == before) return@launch
+
             channelRepository.setBackupFolders(chatId, after)
             backupRepository.syncActiveSessionWithSelection()
             rescheduleWork()
@@ -269,6 +278,7 @@ class SettingsViewModel(
     fun backUpEncryptionKey(passphrase: String, hint: String, enableEncryption: Boolean) {
         val chatId = currentDrive.value?.chatId ?: return
         _keyBackupWorking.value = true
+
         viewModelScope.launch {
             val result = try {
                 keyBackupRepository.createBackup(
@@ -279,6 +289,7 @@ class SettingsViewModel(
             } finally {
                 _keyBackupWorking.value = false
             }
+
             when (result) {
                 is AppResult.Success -> {
                     if (enableEncryption) channelRepository.setEncryptUploads(chatId, true)
@@ -308,6 +319,7 @@ class SettingsViewModel(
         val chatId = currentDrive.value?.chatId ?: return
         keyHintJob?.cancel()
         _keyHint.value = KeyHint.Loading
+
         keyHintJob = viewModelScope.launch {
             _keyHint.value = when (val result = keyBackupRepository.backupHint(chatId)) {
                 is AppResult.Success -> KeyHint.Loaded(result.value)
@@ -321,12 +333,14 @@ class SettingsViewModel(
     fun restoreEncryptionKey(passphrase: String, enableEncryption: Boolean = false) {
         val chatId = currentDrive.value?.chatId ?: return
         _keyBackupWorking.value = true
+
         viewModelScope.launch {
             val result = try {
                 keyBackupRepository.restore(chatId, passphrase.toCharArray())
             } finally {
                 _keyBackupWorking.value = false
             }
+
             when (result) {
                 is AppResult.Success -> {
                     if (result.value) {
@@ -362,10 +376,12 @@ class SettingsViewModel(
             _messages.tryEmit(UiText.Resource(Res.string.settings_free_up_space_started))
             return
         }
+
         viewModelScope.launch {
             when (val result = fileRepository.freeUpSpace()) {
                 is AppResult.Success -> {
                     val consent = result.value.consentRequest
+
                     if (consent != null) {
                         _deleteConsentRequests.tryEmit(consent)
                     } else {
@@ -404,15 +420,19 @@ class SettingsViewModel(
 
     fun checkForUpdates() {
         if (_updateState.value is UpdateState.Checking) return
+
         viewModelScope.launch {
             _updateState.value = UpdateState.Checking
+
             val release = updateChecker.newerRelease().getOrElse {
                 _messages.tryEmit(UiText.Resource(Res.string.about_update_check_failed))
                 _updateState.value = UpdateState.Idle
                 return@launch
             }
+
             settingsRepository.update { it.copy(notifiedUpdateVersion = release?.version ?: "") }
             settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }
+
             _updateState.value = if (release == null) {
                 _messages.tryEmit(UiText.Resource(Res.string.about_no_update))
                 UpdateState.Idle
@@ -429,6 +449,7 @@ class SettingsViewModel(
     fun shareDebugLog() {
         viewModelScope.launch {
             val log = withContext(Dispatchers.IO) { debugLogRecorder.export() }
+
             if (log == null) {
                 _messages.tryEmit(UiText.Resource(Res.string.settings_debug_log_empty))
             } else {
@@ -465,6 +486,7 @@ class SettingsViewModel(
     fun logout(onLoggedOut: () -> Unit) {
         if (_loggingOut.value) return
         _loggingOut.value = true
+
         viewModelScope.launch {
             try {
                 when (val result = telegramAuthRepository.logout()) {
@@ -480,6 +502,7 @@ class SettingsViewModel(
                                 )
                             }
                         }
+
                         onLoggedOut()
                     }
 

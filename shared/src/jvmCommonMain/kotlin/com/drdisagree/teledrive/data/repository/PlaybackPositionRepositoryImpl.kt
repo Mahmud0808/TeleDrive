@@ -27,6 +27,7 @@ class PlaybackPositionRepositoryImpl(
             val worthKeeping = durationMs >= MIN_DURATION_MS &&
                     positionMs >= MIN_POSITION_MS &&
                     positionMs < durationMs * FINISHED_FRACTION
+
             if (worthKeeping) {
                 dao.upsert(PlaybackPositionEntity(fileId, positionMs, System.currentTimeMillis()))
             } else {

@@ -116,18 +116,22 @@ private fun dragSelect(
 
             var anchor = currentIndexAt(down.position)
             currentOnStart()
+
             while (true) {
                 val event = awaitPointerEvent(PointerEventPass.Initial)
                 val change = event.changes.fastFirstOrNull { it.id == down.id } ?: break
                 change.consume()
                 if (!change.pressed) break
+
                 val current = currentIndexAt(change.position)
                 if (current != null) {
                     val start = anchor ?: current.also { anchor = it }
                     currentOnRange(minOf(start, current)..maxOf(start, current))
                 }
+
                 autoScroll = edgeScroll(change.position.y, size.height, edgePx, maxScrollPx)
             }
+
             autoScroll = 0f
             currentOnEnd()
         }
@@ -142,12 +146,14 @@ private suspend fun AwaitPointerEventScope.awaitLongPress(down: PointerInputChan
     try {
         withTimeout(viewConfiguration.longPressTimeoutMillis) {
             var held = true
+
             while (held) {
                 val event = awaitPointerEvent(PointerEventPass.Initial)
                 val change = event.changes.fastFirstOrNull { it.id == down.id }
                 held = change != null && change.pressed &&
                         (change.position - down.position).getDistance() <= viewConfiguration.touchSlop
             }
+
             false
         }
     } catch (_: PointerEventTimeoutCancellationException) {

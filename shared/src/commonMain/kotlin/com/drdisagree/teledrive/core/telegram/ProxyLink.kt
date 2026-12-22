@@ -6,6 +6,7 @@ object ProxyLink {
         val trimmed = link.trim()
         val schemeEnd = trimmed.indexOf("://")
         if (schemeEnd <= 0) return null
+
         val scheme = trimmed.substring(0, schemeEnd)
         val rest = trimmed.substring(schemeEnd + 3)
         val queryStart = rest.indexOf('?')
@@ -14,6 +15,7 @@ object ProxyLink {
         val slash = authorityAndPath.indexOf('/')
         val authority = if (slash >= 0) authorityAndPath.substring(0, slash) else authorityAndPath
         val path = if (slash >= 0) authorityAndPath.substring(slash) else ""
+
         val parameters = query.split('&').mapNotNull { pair ->
             val eq = pair.indexOf('=')
             if (eq <= 0) null else pair.substring(0, eq) to urlDecode(pair.substring(eq + 1))
@@ -69,6 +71,7 @@ object ProxyLink {
                 null
             }
             val decoded = hex?.toIntOrNull(16)
+
             when {
                 char == '+' -> append(' ')
                 decoded != null -> {
@@ -78,6 +81,7 @@ object ProxyLink {
 
                 else -> append(char)
             }
+
             index++
         }
     }

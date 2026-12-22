@@ -20,6 +20,7 @@ class TrashExpiryCalculatorTest {
     @Test
     fun `expires exactly after configured days`() {
         val trashedAt = 1_000_000L
+
         assertFalse(calculator.isExpired(trashedAt, 7, now = trashedAt + 7 * day - 1))
         assertTrue(calculator.isExpired(trashedAt, 7, now = trashedAt + 7 * day))
     }
@@ -27,6 +28,7 @@ class TrashExpiryCalculatorTest {
     @Test
     fun `threshold matches cutoff`() {
         val now = 100 * day
+
         assertEquals(70 * day, calculator.expiryThreshold(30, now))
     }
 }

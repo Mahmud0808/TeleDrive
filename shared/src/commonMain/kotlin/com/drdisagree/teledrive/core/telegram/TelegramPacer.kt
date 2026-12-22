@@ -26,12 +26,14 @@ class TelegramPacer {
 
     suspend fun <T> paced(block: suspend () -> T): T {
         awaitClearance()
+
         return try {
             block()
         } catch (e: TelegramException) {
             if (e.isRateLimit) {
                 recordFloodWait(e.retryAfterSeconds ?: FALLBACK_SECONDS)
             }
+
             throw e
         }
     }
@@ -43,6 +45,7 @@ class TelegramPacer {
                 delay(remaining.milliseconds)
                 continue
             }
+
             val wait = mutex.withLock { takeToken() }
             if (wait <= 0) return
             delay(wait.milliseconds)
@@ -54,10 +57,12 @@ class TelegramPacer {
         val elapsed = (now - lastRefillAt).coerceAtLeast(0)
         lastRefillAt = now
         tokens = (tokens + elapsed * TOKENS_PER_MS).coerceAtMost(BURST.toDouble())
+
         if (tokens >= 1.0) {
             tokens -= 1.0
             return 0
         }
+
         return ((1.0 - tokens) / TOKENS_PER_MS).toLong().coerceAtLeast(MIN_WAIT_MS)
     }
 

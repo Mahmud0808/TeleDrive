@@ -28,6 +28,7 @@ internal fun CrumbRow(
                     current = false,
                     onClick = { onShowCollapsed(true) }
                 )
+
                 GlassDropdownMenu(
                     expanded = showCollapsed,
                     onDismissRequest = { onShowCollapsed(false) }
@@ -47,6 +48,7 @@ internal fun CrumbRow(
             }
             CrumbSeparator()
         }
+
         inline.forEachIndexed { index, crumb ->
             if (index > 0) CrumbSeparator()
             CrumbLabel(

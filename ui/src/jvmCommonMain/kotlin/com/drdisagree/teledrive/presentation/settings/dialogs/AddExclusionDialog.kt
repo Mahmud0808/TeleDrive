@@ -63,8 +63,10 @@ internal fun AddExclusionDialog(
     var type by remember { mutableStateOf(ExclusionType.FOLDER_PATH) }
     var value by remember { mutableStateOf("") }
     var pickerError by remember { mutableStateOf(false) }
+
     val folderPicker = LocalFolderPicker.current
     val filePicker = LocalFilePicker.current
+
     val onPick: (PickResult) -> Unit = { result ->
         pickerError = result is PickResult.Unreadable
         if (result is PickResult.Picked) value = result.path
@@ -78,6 +80,7 @@ internal fun AddExclusionDialog(
                 Column {
                     Column {
                         val chipsScroll = rememberScrollState()
+
                         Row(
                             modifier = Modifier.horizontalScroll(chipsScroll),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -98,14 +101,17 @@ internal fun AddExclusionDialog(
                                             value = ""
                                             pickerError = false
                                         }
+
                                         type = option
                                     },
                                     label = { Text(labelFor(option)) }
                                 )
                             }
                         }
+
                         HorizontalScrollbar(chipsScroll)
                     }
+
                     if (type == ExclusionType.HIDDEN) {
                         Text(
                             text = stringResource(Res.string.settings_skips_every_file_folder),
@@ -115,6 +121,7 @@ internal fun AddExclusionDialog(
                         )
                     } else if (type == ExclusionType.FILE_PATH || type == ExclusionType.FOLDER_PATH) {
                         val isFile = type == ExclusionType.FILE_PATH
+
                         FilledTonalButton(
                             onClick = {
                                 pickerError = false
@@ -142,6 +149,7 @@ internal fun AddExclusionDialog(
                                 }
                             )
                         }
+
                         if (value.isNotEmpty()) {
                             Text(
                                 text = value,
@@ -150,6 +158,7 @@ internal fun AddExclusionDialog(
                                 modifier = Modifier.padding(top = 8.dp)
                             )
                         }
+
                         if (pickerError) {
                             Text(
                                 text = stringResource(Res.string.settings_item_lives_app_cloud),
@@ -160,6 +169,7 @@ internal fun AddExclusionDialog(
                         }
                     } else {
                         val sizeInput = type == ExclusionType.MAX_SIZE
+
                         OutlinedTextField(
                             value = value,
                             onValueChange = { input ->

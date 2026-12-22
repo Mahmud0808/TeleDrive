@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun CollectSnackbarMessages(messages: Flow<UiText>, hostState: SnackbarHostState) {
     val scope = rememberCoroutineScope()
+
     LaunchedEffect(messages, hostState) {
         messages.collect { message ->
             val text = message.load()

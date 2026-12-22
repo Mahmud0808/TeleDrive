@@ -25,6 +25,7 @@ class MediaTriggerService : JobService() {
             ExistingWorkPolicy.REPLACE,
             OneTimeWorkRequestBuilder<MediaWatchWorker>().build()
         )
+
         return false
     }
 

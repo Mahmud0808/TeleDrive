@@ -35,6 +35,7 @@ internal fun CodeStep(
     onResend: () -> Unit
 ) {
     var code by rememberSaveable { mutableStateOf("") }
+
     OnboardingPage(
         icon = Icons.Filled.Sms,
         title = stringResource(Res.string.onboarding_enter_code),
@@ -51,6 +52,7 @@ internal fun CodeStep(
             keyboardType = KeyboardType.NumberPassword,
             enabled = !working
         )
+
         ErrorAndAction(
             working = working,
             error = error,
@@ -58,6 +60,7 @@ internal fun CodeStep(
             enabled = code.isNotBlank(),
             onAction = { onSubmit(code) }
         )
+
         TextButton(
             onClick = onResend,
             enabled = !working,

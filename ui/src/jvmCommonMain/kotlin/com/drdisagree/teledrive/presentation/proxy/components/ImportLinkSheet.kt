@@ -50,6 +50,7 @@ internal fun ImportLinkSheet(onImport: (String) -> Unit, onDismiss: () -> Unit) 
         FocusRingHost {
             Box {
                 val editScroll = rememberScrollState()
+
                 Column(
                     modifier = Modifier
                         .verticalScroll(editScroll)
@@ -60,12 +61,14 @@ internal fun ImportLinkSheet(onImport: (String) -> Unit, onDismiss: () -> Unit) 
                         text = stringResource(Res.string.proxy_paste_link),
                         style = MaterialTheme.typography.headlineSmallEmphasized
                     )
+
                     Spacer(Modifier.height(8.dp))
                     Text(
                         text = stringResource(Res.string.proxy_paste_link_summary),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+
                     Spacer(Modifier.height(20.dp))
                     OutlinedTextField(
                         value = link,
@@ -74,6 +77,7 @@ internal fun ImportLinkSheet(onImport: (String) -> Unit, onDismiss: () -> Unit) 
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth().dpadExit()
                     )
+
                     Spacer(Modifier.height(24.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -84,6 +88,7 @@ internal fun ImportLinkSheet(onImport: (String) -> Unit, onDismiss: () -> Unit) 
                             shapes = ButtonDefaults.shapes(),
                             modifier = Modifier.weight(1f)
                         ) { Text(stringResource(Res.string.common_cancel)) }
+
                         Button(
                             onClick = { onImport(link) },
                             shapes = ButtonDefaults.shapes(),
@@ -92,6 +97,7 @@ internal fun ImportLinkSheet(onImport: (String) -> Unit, onDismiss: () -> Unit) 
                         ) { Text(stringResource(Res.string.proxy_import)) }
                     }
                 }
+
                 VerticalScrollbar(editScroll)
             }
         }

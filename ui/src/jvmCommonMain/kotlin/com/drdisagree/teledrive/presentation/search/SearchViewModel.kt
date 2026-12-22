@@ -69,19 +69,23 @@ class SearchViewModel(
 
     private val route = savedStateHandle.toRoute<Route.Search>()
     private val query = MutableStateFlow("")
+
     private val filters = MutableStateFlow(
         SearchFilters(
             category = route.category
                 ?.let { name -> FileCategory.entries.firstOrNull { it.name == name } }
         )
     )
+
     private val scoped = MutableStateFlow(route.folderId != null)
     private val scopePath = route.folderId
         ?.let { fileRepository.observeFolderPath(it) }
         ?: flowOf(emptyList())
+
     private val scope = combine(scoped, scopePath) { on, path ->
         path.lastOrNull()?.takeIf { on }?.let { SearchScope(it.id, path.any { folder -> folder.isHidden }) }
     }.distinctUntilChanged()
+
     private val searchSpec: Flow<FileQuerySpec?> = combine(
         query.debounce(250.milliseconds).distinctUntilChanged(),
         filters,
@@ -126,6 +130,7 @@ class SearchViewModel(
                     filterValues.backedUpOnly ||
                     filterValues.notBackedUpOnly ||
                     filterValues.minSizeMb != null
+
             if (text.isBlank() || fileOnlyFilterActive) {
                 flowOf(emptyList())
             } else {
@@ -226,6 +231,7 @@ class SearchViewModel(
     fun moveSelected(targetFolderId: String?) {
         val ids = selection.value.toList()
         clearSelection()
+
         viewModelScope.launch {
             when (val result = fileRepository.moveFiles(ids, targetFolderId)) {
                 is AppResult.Success ->
@@ -239,6 +245,7 @@ class SearchViewModel(
     fun copySelected(targetFolderId: String?) {
         val ids = selection.value.toList()
         clearSelection()
+
         viewModelScope.launch {
             when (val result = fileRepository.copyFiles(ids, targetFolderId)) {
                 is AppResult.Success -> notices.post(
@@ -257,12 +264,16 @@ class SearchViewModel(
     fun shareSelected() {
         val files = uiState.value.selectedFiles
         if (files.isEmpty()) return
+
         clearSelection()
+
         val paths = files.mapNotNull { it.localPath }
         if (paths.size < files.size) {
             notices.post(UiText.Resource(Res.string.files_share_needs_local))
         }
+
         if (paths.isEmpty()) return
+
         val mimeType = files.map { it.mimeType }.distinct().singleOrNull() ?: "*/*"
         _shareRequests.tryEmit(ShareRequest(paths, mimeType))
     }
@@ -280,6 +291,7 @@ class SearchViewModel(
         val target = _renameTarget.value ?: return
         _renameTarget.value = null
         clearSelection()
+
         viewModelScope.launch {
             val result = fileRepository.renameFile(target.id, newName)
             if (result is AppResult.Failure) notices.post(result.error.toUiText())

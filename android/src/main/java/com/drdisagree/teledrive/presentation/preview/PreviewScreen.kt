@@ -173,11 +173,13 @@ fun PreviewScreen(
     }
 
     CollectSnackbarMessages(viewModel.messages, snackbarHostState)
+
     LaunchedEffect(Unit) {
         viewModel.deleteConsentRequests.collect { request ->
             deleteConsentLauncher.launch(IntentSenderRequest.Builder(request).build())
         }
     }
+
     LaunchedEffect(state.closed) {
         if (state.closed) onBack()
     }
@@ -186,6 +188,7 @@ fun PreviewScreen(
         LoadingState()
         return
     }
+
     if (state.files.isEmpty()) {
         onBack()
         return
@@ -196,7 +199,9 @@ fun PreviewScreen(
         pageCount = { state.files.size }
     )
     val pagedFile = state.files[pagerState.currentPage.coerceAtMost(state.files.lastIndex)]
+
     LaunchedEffect(pagedFile.id) { viewModel.onPageShown(pagedFile.id) }
+
     // The pager holds a snapshot, so the open row is read live and edits made elsewhere show at
     // once.
     val liveFile by remember(pagedFile.id) { viewModel.observeFile(pagedFile.id) }
@@ -207,6 +212,7 @@ fun PreviewScreen(
             currentFile.category == FileCategory.VIDEO ||
             MimeTypes.isPdf(currentFile.mimeType) ||
             DocumentFormat.of(currentFile.name) == DocumentFormat.EPUB
+
     var chromeVisible by remember { mutableStateOf(true) }
     val playerSession = remember { PlayerSession() }
     val inPipMode by koinInject<PipController>().inPipMode.collectAsStateWithLifecycle()
@@ -220,6 +226,7 @@ fun PreviewScreen(
         val controller = WindowInsetsControllerCompat(window, view)
         controller.systemBarsBehavior =
             WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+
         if (chromeShown) controller.show(WindowInsetsCompat.Type.systemBars())
         else controller.hide(WindowInsetsCompat.Type.systemBars())
     }
@@ -229,9 +236,11 @@ fun PreviewScreen(
             val window = activity?.window ?: return@onDispose
             WindowInsetsControllerCompat(window, view)
                 .show(WindowInsetsCompat.Type.systemBars())
+
             if (activity?.requestedOrientation != ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED) {
                 activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
             }
+
             if (window.attributes.screenBrightness >= 0f) {
                 window.attributes = window.attributes.apply {
                     screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
@@ -247,17 +256,21 @@ fun PreviewScreen(
     val pageScope = rememberCoroutineScope()
     var stageFocused by remember { mutableStateOf(false) }
     var focusTopBarOnShow by remember { mutableStateOf(false) }
+
     LaunchedEffect(tv) {
         if (tv) runCatching { stageFocus.requestFocus() }
     }
+
     LaunchedEffect(chromeShown, focusTopBarOnShow) {
         if (!chromeShown || !focusTopBarOnShow) return@LaunchedEffect
+
         focusTopBarOnShow = false
         withFrameNanos { }
         runCatching { backFocus.requestFocus() }
     }
 
     val previewBackdrop = if (LocalLiquidGlass.current) rememberGlassBackdrop() else null
+
     Scaffold(
         contentWindowInsets = WindowInsets(0),
         snackbarHost = { SnackbarHost(snackbarHostState) }
@@ -276,17 +289,20 @@ fun PreviewScreen(
                         if (!stageFocused || event.type != KeyEventType.KeyDown) {
                             return@onKeyEvent false
                         }
+
                         val keyCode = event.nativeKeyEvent.keyCode
                         val target = when (keyCode) {
                             KeyEvent.KEYCODE_DPAD_LEFT -> pagerState.currentPage - 1
                             KeyEvent.KEYCODE_DPAD_RIGHT -> pagerState.currentPage + 1
                             else -> null
                         }
+
                         when {
                             target != null -> {
                                 if (target in state.files.indices) {
                                     pageScope.launch { pagerState.animateScrollToPage(target) }
                                 }
+
                                 true
                             }
 
@@ -309,6 +325,7 @@ fun PreviewScreen(
             ) { page ->
                 val file = state.files[page]
                 val content by viewModel.contentFor(file).collectAsStateWithLifecycle()
+
                 PreviewPage(
                     loadLinkMetadata = { url -> if (file.isEncrypted) null else viewModel.linkPreview(url) },
                     storedTextScale = storedTextScale,
@@ -347,6 +364,7 @@ fun PreviewScreen(
                         if (!down || focusManager.moveFocus(FocusDirection.Down)) {
                             return@onPreviewKeyEvent down
                         }
+
                         runCatching { stageFocus.requestFocus() }
                         true
                     }
@@ -401,6 +419,7 @@ fun PreviewScreen(
                                             }
                                         }
                                     }
+
                                     IconTooltip(label = stringResource(Res.string.preview_file_info)) {
                                         IconButton(onClick = { viewModel.showInfo(currentFile) }) {
                                             Icon(
@@ -409,6 +428,7 @@ fun PreviewScreen(
                                             )
                                         }
                                     }
+
                                     Box {
                                         IconTooltip(label = stringResource(Res.string.common_actions)) {
                                             IconButton(onClick = { showOverflow = true }) {
@@ -418,6 +438,7 @@ fun PreviewScreen(
                                                 )
                                             }
                                         }
+
                                         GlassDropdownMenu(
                                             expanded = showOverflow,
                                             onDismissRequest = { showOverflow = false }
@@ -426,8 +447,13 @@ fun PreviewScreen(
                                                 DropdownMenuItem(
                                                     text = {
                                                         Text(
-                                                            if (currentFile.isFavorite) stringResource(Res.string.preview_remove_favorites)
-                                                            else stringResource(Res.string.preview_add_favorites)
+                                                            stringResource(
+                                                                if (currentFile.isFavorite) {
+                                                                    Res.string.preview_remove_favorites
+                                                                } else {
+                                                                    Res.string.preview_add_favorites
+                                                                }
+                                                            )
                                                         )
                                                     },
                                                     onClick = {
@@ -438,6 +464,7 @@ fun PreviewScreen(
                                                         )
                                                     }
                                                 )
+
                                                 if (currentFile.category == FileCategory.VIDEO ||
                                                     currentFile.category == FileCategory.AUDIO
                                                 ) {
@@ -454,6 +481,7 @@ fun PreviewScreen(
                                                                     target,
                                                                     viewModel
                                                                 )
+
                                                                 when (failure) {
                                                                     PlayFailure.NO_APP -> noPlayerMessage
                                                                     PlayFailure.NO_STREAM -> streamFailedMessage
@@ -467,6 +495,7 @@ fun PreviewScreen(
                                                         }
                                                     )
                                                 }
+
                                                 val imagePath = viewModel.copyableImagePath(currentFile)
                                                 if (imagePath != null) {
                                                     DropdownMenuItem(
@@ -481,6 +510,7 @@ fun PreviewScreen(
                                                                     imageClipboard.confirmsCopy -> null
                                                                     else -> imageCopiedMessage
                                                                 }
+
                                                                 message?.let {
                                                                     Toast
                                                                         .makeText(context, it, Toast.LENGTH_SHORT)
@@ -490,6 +520,7 @@ fun PreviewScreen(
                                                         }
                                                     )
                                                 }
+
                                                 val openablePath = viewModel.openablePath(currentFile)
                                                 if (openablePath != null &&
                                                     currentFile.category != FileCategory.VIDEO &&
@@ -508,6 +539,7 @@ fun PreviewScreen(
                                                         }
                                                     )
                                                 }
+
                                                 if (currentFile.hasLocalCopy) {
                                                     DropdownMenuItem(
                                                         text = { Text(stringResource(Res.string.preview_share_copy)) },
@@ -517,6 +549,7 @@ fun PreviewScreen(
                                                         }
                                                     )
                                                 }
+
                                                 if (currentFile.hasRemoteCopy && !currentFile.hasLocalCopy) {
                                                     DropdownMenuItem(
                                                         text = { Text(stringResource(Res.string.common_download)) },
@@ -526,6 +559,7 @@ fun PreviewScreen(
                                                         }
                                                     )
                                                 }
+
                                                 if (!currentFile.hasRemoteCopy) {
                                                     DropdownMenuItem(
                                                         text = { Text(stringResource(Res.string.common_upload)) },
@@ -535,6 +569,7 @@ fun PreviewScreen(
                                                         }
                                                     )
                                                 }
+
                                                 if (currentFile.hasRemoteCopy && currentFile.hasLocalCopy) {
                                                     DropdownMenuItem(
                                                         text = { Text(stringResource(Res.string.common_free_space)) },
@@ -544,11 +579,17 @@ fun PreviewScreen(
                                                         }
                                                     )
                                                 }
+
                                                 DropdownMenuItem(
                                                     text = {
                                                         Text(
-                                                            if (currentFile.isHidden) stringResource(Res.string.files_unhide)
-                                                            else stringResource(Res.string.files_hide)
+                                                            stringResource(
+                                                                if (currentFile.isHidden) {
+                                                                    Res.string.files_unhide
+                                                                } else {
+                                                                    Res.string.files_hide
+                                                                }
+                                                            )
                                                         )
                                                     },
                                                     onClick = {
@@ -556,11 +597,17 @@ fun PreviewScreen(
                                                         viewModel.setHidden(currentFile, !currentFile.isHidden)
                                                     }
                                                 )
+
                                                 DropdownMenuItem(
                                                     text = {
                                                         Text(
-                                                            if (currentFile.isArchived) stringResource(Res.string.preview_unarchive)
-                                                            else stringResource(Res.string.preview_archive)
+                                                            stringResource(
+                                                                if (currentFile.isArchived) {
+                                                                    Res.string.preview_unarchive
+                                                                } else {
+                                                                    Res.string.preview_archive
+                                                                }
+                                                            )
                                                         )
                                                     },
                                                     onClick = {
@@ -571,6 +618,7 @@ fun PreviewScreen(
                                                         )
                                                     }
                                                 )
+
                                                 DropdownMenuItem(
                                                     text = { Text(stringResource(Res.string.common_rename)) },
                                                     onClick = {
@@ -578,6 +626,7 @@ fun PreviewScreen(
                                                         renameTarget = currentFile
                                                     }
                                                 )
+
                                                 DropdownMenuItem(
                                                     text = { Text(stringResource(Res.string.common_move_trash)) },
                                                     onClick = {
@@ -616,6 +665,7 @@ fun PreviewScreen(
             onDismiss = { renameTarget = null }
         )
     }
+
     deleteTarget?.let { file ->
         ConfirmDialog(
             title = stringResource(Res.string.preview_move_to_trash),
@@ -629,6 +679,7 @@ fun PreviewScreen(
             onDismiss = { deleteTarget = null }
         )
     }
+
     infoTarget?.let { file ->
         FileInfoSheet(file = file, onDismiss = viewModel::dismissInfo)
     }
@@ -647,9 +698,11 @@ private suspend fun playInAnotherApp(
         StreamingService.start(context, file.name)
         Uri.parse(url)
     }
+
     val intent = Intent(Intent.ACTION_VIEW)
         .setDataAndType(uri, file.mimeType.ifBlank { "video/*" })
         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+
     return try {
         context.startActivity(intent)
         null
@@ -660,6 +713,7 @@ private suspend fun playInAnotherApp(
 
 private fun shareFile(context: Context, file: DriveFile, chooserTitle: String) {
     val localPath = file.localPath ?: return
+
     val uri = FileProvider.getUriForFile(
         context,
         "${context.packageName}.fileprovider",
@@ -670,6 +724,7 @@ private fun shareFile(context: Context, file: DriveFile, chooserTitle: String) {
         putExtra(Intent.EXTRA_STREAM, uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
+
     context.startActivity(
         Intent.createChooser(
             intent,

@@ -163,6 +163,7 @@ private fun CollectionFiles(
                         } else {
                             stringResource(Res.string.common_back)
                         }
+
                         IconTooltip(label = navigationLabel) {
                             IconButton(
                                 onClick = { if (selectionMode) viewModel.clearSelection() else onBack() }
@@ -183,6 +184,7 @@ private fun CollectionFiles(
                     if (!selectionMode && onShowGallery != null) {
                         GlassToolbarItem {
                             val galleryLabel = stringResource(TopLevelDestination.GALLERY.labelRes)
+
                             IconTooltip(label = galleryLabel) {
                                 IconButton(onClick = onShowGallery) {
                                     Icon(
@@ -193,9 +195,11 @@ private fun CollectionFiles(
                             }
                         }
                     }
+
                     if (!selectionMode) {
                         GlassToolbarItem {
                             var showSortMenu by remember { mutableStateOf(false) }
+
                             Box {
                                 IconTooltip(label = stringResource(Res.string.files_sort)) {
                                     IconButton(onClick = { showSortMenu = true }) {
@@ -205,6 +209,7 @@ private fun CollectionFiles(
                                         )
                                     }
                                 }
+
                                 SortMenu(
                                     expanded = showSortMenu,
                                     current = sort.first,
@@ -218,6 +223,7 @@ private fun CollectionFiles(
                             }
                         }
                     }
+
                     if (selectionMode || missingCount > 0) {
                         GlassToolbarItem {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -226,23 +232,25 @@ private fun CollectionFiles(
                                     enter = fadeIn() + scaleIn(),
                                     exit = fadeOut() + scaleOut()
                                 ) {
-                                    IconTooltip(label = stringResource(Res.string.collection_offline_download_missing)) {
+                                    val downloadLabel = stringResource(Res.string.collection_offline_download_missing)
+
+                                    IconTooltip(label = downloadLabel) {
                                         IconButton(onClick = viewModel::downloadMissing) {
                                             Icon(
                                                 Icons.Filled.CloudDownload,
-                                                contentDescription = stringResource(
-                                                    Res.string.collection_offline_download_missing
-                                                )
+                                                contentDescription = downloadLabel
                                             )
                                         }
                                     }
                                 }
+
                                 if (selectionMode) {
                                     val selectAllLabel = if (allSelected) {
                                         stringResource(Res.string.common_deselect_all)
                                     } else {
                                         stringResource(Res.string.common_select_all)
                                     }
+
                                     IconTooltip(label = selectAllLabel) {
                                         IconButton(
                                             onClick = {
@@ -259,6 +267,7 @@ private fun CollectionFiles(
                                             )
                                         }
                                     }
+
                                     if (viewModel.type == CollectionType.HIDDEN) {
                                         IconTooltip(label = stringResource(Res.string.files_unhide)) {
                                             IconButton(onClick = viewModel::removeFromCollection) {
@@ -273,6 +282,7 @@ private fun CollectionFiles(
                                             Res.string.collection_remove_from,
                                             stringResource(viewModel.type.titleRes)
                                         )
+
                                         IconTooltip(label = removeLabel) {
                                             IconButton(onClick = viewModel::removeFromCollection) {
                                                 Icon(
@@ -282,6 +292,7 @@ private fun CollectionFiles(
                                             }
                                         }
                                     }
+
                                     IconTooltip(label = stringResource(Res.string.common_move_trash)) {
                                         IconButton(onClick = { confirmTrash = true }) {
                                             Icon(
@@ -310,6 +321,7 @@ private fun CollectionFiles(
             )
             return@GlassScaffold
         }
+
         if (files.itemCount == 0 && folders.isEmpty()) {
             EmptyState(
                 icon = viewModel.type.icon,
@@ -322,12 +334,14 @@ private fun CollectionFiles(
             )
             return@GlassScaffold
         }
+
         val dragSelect = rememberDragSelect(
             listState = listState,
             onStart = viewModel::startRangeSelection,
             onRange = { range ->
                 val folderIds = mutableListOf<String>()
                 val fileIds = mutableListOf<String>()
+
                 for (index in range) {
                     if (index < folders.size) {
                         folderIds += folders[index].id
@@ -338,11 +352,14 @@ private fun CollectionFiles(
                         }
                     }
                 }
+
                 viewModel.extendRangeSelection(fileIds, folderIds)
             },
             onEnd = viewModel::endRangeSelection
         )
+
         val keyboard = rememberKeyboardCollection(listState)
+
         val toggleAt: (Int) -> Unit = { index ->
             if (index < folders.size) {
                 viewModel.toggleFolderSelection(folders[index].id)
@@ -350,6 +367,7 @@ private fun CollectionFiles(
                 files.peek(index - folders.size)?.let { viewModel.toggleSelection(it.id) }
             }
         }
+
         val shortcuts = CollectionShortcuts(
             onToggleSelect = toggleAt,
             onSelectAll = viewModel::selectAll,
@@ -360,6 +378,7 @@ private fun CollectionFiles(
             onBack = onBack,
             onClear = if (selectionMode) viewModel::clearSelection else null
         )
+
         Box {
             LazyColumn(
                 state = listState,
@@ -390,11 +409,13 @@ private fun CollectionFiles(
                             .animateItem()
                     )
                 }
+
                 items(
                     count = files.itemCount,
                     key = files.itemKey { it.id }
                 ) { index ->
                     val file = files[index] ?: return@items
+
                     FileListItem(
                         file = file,
                         date = file.dateFor(sort.first),
@@ -424,7 +445,14 @@ private fun CollectionFiles(
                     )
                 }
             }
-            VerticalScrollbar(listState, PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()))
+
+            VerticalScrollbar(
+                listState,
+                PaddingValues(
+                    top = padding.calculateTopPadding(),
+                    bottom = padding.calculateBottomPadding()
+                )
+            )
         }
     }
 }

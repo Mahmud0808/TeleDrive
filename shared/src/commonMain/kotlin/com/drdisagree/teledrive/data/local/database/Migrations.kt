@@ -28,9 +28,11 @@ val MIGRATION_28_29 = object : Migration(28, 29) {
 val MIGRATION_27_28 = object : Migration(27, 28) {
     override fun migrate(connection: SQLiteConnection) {
         connection.execSQL("ALTER TABLE `files` ADD COLUMN `nameKey` TEXT NOT NULL DEFAULT ''")
+
         val names = connection.prepare("SELECT id, name FROM files").use { statement ->
             buildList { while (statement.step()) add(statement.getText(0) to statement.getText(1)) }
         }
+
         connection.prepare("UPDATE files SET nameKey = ? WHERE id = ?").use { statement ->
             names.forEach { (id, name) ->
                 statement.bindText(1, NameSortKey.of(name))
@@ -57,6 +59,7 @@ val MIGRATION_25_26 = object : Migration(25, 26) {
         connection.execSQL(
             "ALTER TABLE `storage_channels` ADD COLUMN `sharedKey` INTEGER NOT NULL DEFAULT 0"
         )
+
         connection.execSQL(
             "UPDATE `storage_channels` SET `sharedKey` = 1 WHERE `ownKey` = 0 AND `chatId` IN " +
                     "(SELECT `chatId` FROM `files` WHERE `isEncrypted` = 1)"
@@ -82,6 +85,7 @@ val MIGRATION_23_24 = object : Migration(23, 24) {
                 if (category != rows.getText(3)) changes += rows.getText(0) to category
             }
         }
+
         connection.prepare("UPDATE `files` SET `category` = ? WHERE `id` = ?").use { update ->
             changes.forEach { (id, category) ->
                 update.bindText(1, category)
@@ -163,6 +167,7 @@ val MIGRATION_14_15 = object : Migration(14, 15) {
             "UPDATE `backup_records` SET `chatId` = " +
                     "(SELECT `chatId` FROM `files` WHERE `files`.`id` = `backup_records`.`fileId`)"
         )
+
         connection.execSQL("DROP INDEX IF EXISTS `index_backup_records_sourcePath`")
         connection.execSQL(
             "CREATE UNIQUE INDEX IF NOT EXISTS `index_backup_records_sourcePath_chatId` " +
@@ -196,8 +201,10 @@ val MIGRATION_13_14 = object : Migration(13, 14) {
                     "`preTrashParentId`, `pendingPublish`, `createdAt`, `modifiedAt`, " +
                     "`changedAt` FROM `folders`"
         )
+
         connection.execSQL("DROP TABLE `folders`")
         connection.execSQL("ALTER TABLE `folders_new` RENAME TO `folders`")
+
         connection.execSQL(
             "CREATE INDEX IF NOT EXISTS `index_folders_parentId` ON `folders` " +
                     "(`parentId`)"
@@ -209,6 +216,7 @@ val MIGRATION_13_14 = object : Migration(13, 14) {
             "CREATE INDEX IF NOT EXISTS `index_folders_chatId` ON `folders` " +
                     "(`chatId`)"
         )
+
         connection.execSQL(
             "CREATE TABLE IF NOT EXISTS `files_new` (`id` TEXT NOT NULL, `folderId` " +
                     "TEXT, `name` TEXT NOT NULL, `sizeBytes` INTEGER NOT NULL, `mimeType` " +
@@ -239,8 +247,10 @@ val MIGRATION_13_14 = object : Migration(13, 14) {
                     "`pendingPublish`, `partCount`, `iconFileId`, `createdAt`, `modifiedAt`, " +
                     "`addedAt` FROM `files`"
         )
+
         connection.execSQL("DROP TABLE `files`")
         connection.execSQL("ALTER TABLE `files_new` RENAME TO `files`")
+
         connection.execSQL(
             "CREATE INDEX IF NOT EXISTS `index_files_folderId` ON `files` " +
                     "(`folderId`)"
@@ -348,11 +358,13 @@ val MIGRATION_6_7 = object : Migration(6, 7) {
                     "uploadedAt INTEGER NOT NULL, " +
                     "PRIMARY KEY(fileId, partIndex))"
         )
+
         connection.execSQL("CREATE INDEX IF NOT EXISTS index_file_parts_fileId ON file_parts(fileId)")
         connection.execSQL(
             "CREATE INDEX IF NOT EXISTS index_file_parts_remoteUniqueId " +
                     "ON file_parts(remoteUniqueId)"
         )
+
         connection.execSQL("ALTER TABLE files ADD COLUMN partCount INTEGER NOT NULL DEFAULT 0")
     }
 }
@@ -374,6 +386,7 @@ val MIGRATION_4_5 = object : Migration(4, 5) {
     override fun migrate(connection: SQLiteConnection) {
         connection.execSQL("ALTER TABLE files ADD COLUMN pendingPublish INTEGER NOT NULL DEFAULT 0")
         connection.execSQL("ALTER TABLE folders ADD COLUMN pendingPublish INTEGER NOT NULL DEFAULT 0")
+
         connection.execSQL(
             "CREATE INDEX IF NOT EXISTS index_files_pendingPublish " +
                     "ON files(pendingPublish)"

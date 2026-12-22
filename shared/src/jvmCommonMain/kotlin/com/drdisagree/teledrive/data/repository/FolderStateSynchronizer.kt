@@ -61,6 +61,7 @@ class FolderStateSynchronizer(
         val chatId = storageChatId()
         val existing = findStateDocuments(chatId)
         var remote: RemoteFolderState? = null
+
         for (document in existing) {
             when (val read = read(document, chatId)) {
                 is RemoteFolderRead.Ok -> remote = combined(remote, read.state)
@@ -68,16 +69,19 @@ class FolderStateSynchronizer(
                 RemoteFolderRead.Unavailable -> error("Folder state download failed")
             }
         }
+
         val localOverrides = captionOverrideDao.inChat(chatId)
         val overrides = CaptionOverrideMerge.merge(
             localOverrides.map { it.toRemote() },
             remote?.captionOverrides.orEmpty()
         ).filter { it.caption.isNotEmpty() || it.clock >= deletionCutoff() }
+
         val state = merged(chatId, remote).copy(
             indexMessageId = pointIndexAt ?: remote?.indexMessageId,
             captionOverrides = overrides,
             extra = remote?.extra.orEmpty()
         )
+
         applyLocally(chatId, state)
         applyOverrides(chatId, overrides, localOverrides)
 
@@ -88,7 +92,9 @@ class FolderStateSynchronizer(
         } else {
             payload
         }
+
         staging.writeBytes(sealed)
+
         try {
             telegramClient.uploadDocument(
                 chatId = chatId,
@@ -99,13 +105,16 @@ class FolderStateSynchronizer(
             ).collect { event ->
                 if (event is TelegramUploadEvent.Completed) Unit
             }
+
             overrides.forEach { captionOverrideDao.clearPendingPublish(chatId, it.messageId, it.clock) }
+
             if (existing.isNotEmpty()) {
                 telegramClient.deleteMessages(chatId, existing.map { it.messageId })
             }
         } finally {
             staging.delete()
         }
+
         tombstoneDao.deleteOlderThan(deletionCutoff())
         captionOverrideDao.deleteRemovalsOlderThan(chatId, deletionCutoff())
         indexMessageId = state.indexMessageId
@@ -124,6 +133,7 @@ class FolderStateSynchronizer(
         if (!blob.copyOfRange(0, minOf(MAGIC.size, blob.size)).contentEquals(MAGIC)) {
             return String(blob, Charsets.UTF_8)
         }
+
         val sealed = blob.copyOfRange(MAGIC.size, blob.size)
         return listOfNotNull(driveKeys.ownKey(chatId), driveKeys.sharedKey())
             .firstNotNullOfOrNull { key ->
@@ -136,20 +146,25 @@ class FolderStateSynchronizer(
     suspend fun pull(): FolderStatePull = mutex.withLock {
         val chatId = storageChatId()
         var remote: RemoteFolderState? = null
+
         for (document in findStateDocuments(chatId)) {
             val read = read(document, chatId) as? RemoteFolderRead.Ok ?: continue
             remote = combined(remote, read.state)
         }
+
         val found = remote ?: return@withLock FolderStatePull()
+
         val localOverrides = captionOverrideDao.inChat(chatId)
         val changedOverrides = applyOverrides(
             chatId,
             CaptionOverrideMerge.merge(localOverrides.map { it.toRemote() }, found.captionOverrides),
             localOverrides
         )
+
         if (folderDao.pendingPublishCount() > 0) {
             return@withLock FolderStatePull(changedOverrides = changedOverrides)
         }
+
         indexMessageId = found.indexMessageId
         FolderStatePull(applyLocally(chatId, merged(chatId, found)), changedOverrides)
     }
@@ -165,19 +180,23 @@ class FolderStateSynchronizer(
         local: List<CaptionOverrideEntity>
     ): Set<Long> {
         val byMessage = local.associateBy { it.messageId }
+
         return merged.mapNotNullTo(mutableSetOf()) { entry ->
             val current = byMessage[entry.messageId]
             val applied = when {
                 current == null -> captionOverrideDao.insertIfAbsent(
                     CaptionOverrideEntity(chatId, entry.messageId, entry.caption, entry.clock)
                 ) != -1L
+
                 current.clock < entry.clock ||
                         (current.clock == entry.clock && current.caption != entry.caption) ->
                     captionOverrideDao.replaceIfUnchanged(
                         chatId, entry.messageId, entry.caption, entry.clock, false, current.clock, current.caption
                     ) > 0
+
                 else -> false
             }
+
             entry.messageId.takeIf { applied }
         }
     }
@@ -189,9 +208,11 @@ class FolderStateSynchronizer(
         telegramClient.downloadDocument(document.remoteFileId).collect { event ->
             if (event is TelegramDownloadEvent.Completed) localPath = event.localPath
         }
+
         val blob = localPath?.let(::File)?.takeIf { it.exists() }?.readBytes()
             ?: return RemoteFolderRead.Unavailable
         val payload = unseal(blob, chatId) ?: return RemoteFolderRead.Unreadable
+
         return runCatching { FolderStateCodec.decode(payload) }
             .fold({ RemoteFolderRead.Ok(it) }, { RemoteFolderRead.Unreadable })
     }
@@ -228,17 +249,20 @@ class FolderStateSynchronizer(
      */
     private suspend fun applyLocally(chatId: Long, state: RemoteFolderState): Int {
         var changed = 0
+
         for (entry in state.folders.sortedBy { depthOf(it, state.folders) }) {
             val existing = folderDao.byId(entry.id)
             if (existing?.chatId != null && existing.chatId != chatId) continue
             if (existing != null && existing.changedAt >= entry.clock &&
                 existing.parentId == entry.parentId
             ) continue
+
             if (existing != null && existing.changedAt >= entry.clock) {
                 folderDao.update(existing.copy(parentId = entry.parentId))
                 changed++
                 continue
             }
+
             val row = FolderEntity(
                 id = entry.id,
                 chatId = chatId,
@@ -257,12 +281,14 @@ class FolderStateSynchronizer(
                 changedAt = entry.clock,
                 extra = ExtraFields.toText(entry.extra)
             )
+
             if (existing == null) {
                 folderDao.upsert(row)
                 SafeLog.d(TAG, "Folder state added folder ${entry.id}")
             } else {
                 folderDao.update(row)
             }
+
             changed++
         }
 
@@ -270,16 +296,20 @@ class FolderStateSynchronizer(
         tombstoneDao.inChat(chatId).map { it.id }.filterNot { it in keep }
             .chunked(SQL_BATCH)
             .forEach { tombstoneDao.delete(chatId, it) }
+
         val pending = tombstoneDao.pendingIds().toSet()
         tombstoneDao.upsert(
             state.deleted.map {
                 FolderTombstoneEntity(it.id, chatId, it.deletedAt, it.mergedInto, pendingPublish = it.id in pending)
             }
         )
+
         changed += folderMerger.mergeDuplicates(chatId)
+
         val all = folderDao.allFolders(chatId)
         val survivors = state.deleted.mapNotNull { deletion -> deletion.mergedInto?.let { deletion.id to it } }.toMap()
         val deletedIds = state.deleted.mapTo(mutableSetOf()) { it.id }
+
         for (deletion in state.deleted) {
             val folder = all.firstOrNull { it.id == deletion.id } ?: continue
             if (folder.changedAt > deletion.deletedAt ||
@@ -293,9 +323,11 @@ class FolderStateSynchronizer(
                 folderMerger.moveContents(folder.id, survivor)
                 SafeLog.d(TAG, "Moved the contents of merged folder ${folder.id} into $survivor")
             }
+
             folderDao.delete(folder.id)
             changed++
         }
+
         return changed
     }
 
@@ -310,6 +342,7 @@ class FolderStateSynchronizer(
             if (current !in deletedIds && all.any { it.id == current }) return current
             current = survivors[current] ?: return null
         }
+
         return null
     }
 
@@ -320,11 +353,13 @@ class FolderStateSynchronizer(
     ): Boolean {
         var frontier = listOf(folderId)
         var guard = 0
+
         while (frontier.isNotEmpty() && guard++ < MAX_DEPTH) {
             val children = all.filter { it.parentId in frontier || it.preTrashParentId in frontier }
             if (children.any { it.changedAt > deletedAt }) return true
             frontier = children.map { it.id }
         }
+
         return false
     }
 
@@ -353,10 +388,12 @@ class FolderStateSynchronizer(
         var depth = 0
         var parentId = entry.parentId
         var guard = 0
+
         while (parentId != null && guard++ < MAX_DEPTH) {
             depth++
             parentId = all.firstOrNull { it.id == parentId }?.parentId
         }
+
         return depth
     }
 
@@ -365,6 +402,7 @@ class FolderStateSynchronizer(
         var fromMessageId = 0L
         var pages = 0
         var pagesAfterFirst = 0
+
         while (pages++ < MAX_PAGES) {
             val page = try {
                 telegramClient.fetchDocuments(chatId, fromMessageId, PAGE_SIZE)
@@ -372,14 +410,17 @@ class FolderStateSynchronizer(
                 SafeLog.w(TAG, "Folder state lookup failed: ${e.code}")
                 break
             }
+
             found += page.documents.filter {
                 it.fileName == RemoteFolderState.FILE_NAME ||
                         it.caption.startsWith(RemoteFolderState.MARKER)
             }
+
             if (found.isNotEmpty() && pagesAfterFirst++ >= EXTRA_PAGES) break
             if (page.nextFromMessageId == 0L) break
             fromMessageId = page.nextFromMessageId
         }
+
         val newest = found.maxByOrNull { it.messageId } ?: return emptyList()
         return found
             .filter { newest.dateSeconds - it.dateSeconds <= SAME_BURST_SECONDS }
@@ -392,6 +433,7 @@ class FolderStateSynchronizer(
         if (chatId != prefs.storageChatId) {
             settingsRepository.update { it.copy(storageChatId = chatId) }
         }
+
         return chatId
     }
 

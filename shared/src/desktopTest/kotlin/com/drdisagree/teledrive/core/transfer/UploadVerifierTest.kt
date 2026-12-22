@@ -95,6 +95,7 @@ class UploadVerifierTest {
         } else {
             plain
         }
+
         reportedSize = stored.size.toLong()
         return UploadedPiece(1, 10, offset, size, stored.size.toLong())
     }

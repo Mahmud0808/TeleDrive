@@ -24,6 +24,7 @@ class UploadVerifier(
 
     suspend fun verify(source: File, pieces: List<UploadedPiece>, encrypted: Boolean): UploadCheck {
         var unverified = false
+
         for (piece in pieces) {
             val check = try {
                 checkPiece(source, piece, encrypted)
@@ -33,12 +34,14 @@ class UploadVerifier(
                 SafeLog.w(TAG, "Could not verify an uploaded piece", e)
                 UploadCheck.UNVERIFIED
             }
+
             when (check) {
                 UploadCheck.DAMAGED -> return UploadCheck.DAMAGED
                 UploadCheck.UNVERIFIED -> unverified = true
                 UploadCheck.VERIFIED -> Unit
             }
         }
+
         return if (unverified) UploadCheck.UNVERIFIED else UploadCheck.VERIFIED
     }
 
@@ -60,14 +63,17 @@ class UploadVerifier(
         } else {
             sampleSize.toLong()
         }
+
         val remote = fetchPrefix(document.remoteFileId, fetchSize)
             ?: return UploadCheck.UNVERIFIED
+
         val plain = if (encrypted) {
             val key = driveKeys.get(piece.chatId) ?: return UploadCheck.UNVERIFIED
             decryptFirstFrame(key, remote) ?: return UploadCheck.DAMAGED
         } else {
             remote
         }
+
         return if (plain.contentEquals(readLocal(source, piece.plainOffset, sampleSize))) {
             UploadCheck.VERIFIED
         } else {
@@ -85,6 +91,7 @@ class UploadVerifier(
 
     private suspend fun fetchPrefix(remoteFileId: String, length: Long): ByteArray? {
         val info = telegramClient.resolveFile(remoteFileId)
+
         return try {
             telegramClient.requestFileRange(info.fileId, 0, length)
             withTimeoutOrNull(fetchTimeout) {
@@ -94,6 +101,7 @@ class UploadVerifier(
                     }
                 }
             } ?: return null
+
             telegramClient.readFilePart(info.fileId, 0, length)
         } finally {
             runCatching { telegramClient.cancelFileDownload(info.fileId) }

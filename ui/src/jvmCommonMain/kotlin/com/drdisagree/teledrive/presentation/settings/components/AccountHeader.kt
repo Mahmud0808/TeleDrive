@@ -61,6 +61,7 @@ internal fun AccountHeader(photoPath: String?, name: String, details: String) {
             style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Center
         )
+
         Text(
             text = details,
             style = MaterialTheme.typography.bodyMedium,

@@ -22,7 +22,9 @@ fun ProvideTvFocus(content: @Composable () -> Unit) {
         content()
         return
     }
+
     val appHasFocus = remember { mutableStateOf(false) }
+
     CompositionLocalProvider(
         LocalRippleConfiguration provides RippleConfiguration(rippleAlpha = TvRippleAlpha),
         LocalFocusRing provides true,

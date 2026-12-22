@@ -76,6 +76,7 @@ fun ProxyScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+
     var editing by remember { mutableStateOf<ProxyServer?>(null) }
     var editorOpen by remember { mutableStateOf(false) }
     var importOpen by remember { mutableStateOf(false) }
@@ -141,6 +142,7 @@ fun ProxyScreen(
             onDelete = { index -> state.proxies.getOrNull(index - proxyStart)?.let { pendingDelete = it } },
             onBack = onBack
         )
+
         Box {
             LazyColumn(
                 state = listState,
@@ -157,9 +159,11 @@ fun ProxyScreen(
                         modifier = Modifier.animateItem()
                     )
                 }
+
                 if (state.loading) {
                     return@LazyColumn
                 }
+
                 if (state.proxies.isEmpty()) {
                     item(key = EMPTY_STATE_KEY) {
                         EmptyState(
@@ -183,6 +187,7 @@ fun ProxyScreen(
                                 .semantics { heading() }
                         )
                     }
+
                     itemsIndexed(state.proxies, key = { _, it -> it.id }) { index, proxy ->
                         ProxyCard(
                             proxy = proxy,
@@ -203,7 +208,14 @@ fun ProxyScreen(
                     }
                 }
             }
-            VerticalScrollbar(listState, PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()))
+
+            VerticalScrollbar(
+                listState,
+                PaddingValues(
+                    top = padding.calculateTopPadding(),
+                    bottom = padding.calculateBottomPadding()
+                )
+            )
         }
     }
 

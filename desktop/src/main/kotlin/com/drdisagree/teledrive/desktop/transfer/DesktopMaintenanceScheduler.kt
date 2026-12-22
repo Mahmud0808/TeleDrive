@@ -56,6 +56,7 @@ class DesktopMaintenanceScheduler(
         updateJob?.cancel()
         updateJob = null
         if (!enabled) return
+
         updateJob = scope.launch {
             while (isActive) {
                 runCatching { checkForUpdate() }
@@ -67,15 +68,18 @@ class DesktopMaintenanceScheduler(
     private suspend fun checkForUpdate() {
         val prefs = settingsRepository.preferences.first()
         if (!prefs.onboardingComplete || !prefs.updateCheckEnabled) return
+
         val elapsed = System.currentTimeMillis() - prefs.lastUpdateCheckAt
         if (elapsed < UPDATE_INTERVAL_HOURS.hours.inWholeMilliseconds) return
 
         val result = updateChecker.newerRelease()
         if (result.isFailure) return
         settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }
+
         val release = result.getOrNull() ?: return
         if (release.version == prefs.notifiedUpdateVersion) return
         if (release.version == prefs.skippedUpdateVersion) return
+
         settingsRepository.update { it.copy(notifiedUpdateVersion = release.version) }
         updateNotices.post(release)
     }
@@ -90,6 +94,7 @@ class DesktopMaintenanceScheduler(
         updateChecks: Boolean
     ) {
         if (updateChecks != (updateJob != null)) scheduleUpdateCheck(updateChecks)
+
         if (housekeepingJob == null) {
             housekeepingJob = scope.launch {
                 while (isActive) {
@@ -99,9 +104,11 @@ class DesktopMaintenanceScheduler(
                 }
             }
         }
+
         val params = listOf(backupEnabled, backupIntervalHours, instantBackup)
         if (params == scheduled) return
         scheduled = params
+
         jobs.forEach { it.cancel() }
         jobs.clear()
         if (!backupEnabled) return
@@ -113,6 +120,7 @@ class DesktopMaintenanceScheduler(
                 backUp(BackupTrigger.SCHEDULED)
             }
         }
+
         if (instantBackup) {
             jobs += scope.launch {
                 while (isActive) {
@@ -120,6 +128,7 @@ class DesktopMaintenanceScheduler(
                     backUp(BackupTrigger.AUTOMATIC)
                 }
             }
+
             jobs += scope.launch {
                 backupFolders()
                     .flatMapLatest { folderWatcher.changes(it) }
@@ -132,7 +141,9 @@ class DesktopMaintenanceScheduler(
     private suspend fun keepHouse() {
         val prefs = settingsRepository.preferences.first()
         cacheRepository.enforceLimit(prefs.maxCacheSizeMb.toLong() * 1024 * 1024)
+
         if (!prefs.onboardingComplete || prefs.trashAutoClearDays <= 0) return
+
         val ready = withTimeoutOrNull(AUTH_TIMEOUT_SECONDS.seconds) {
             telegramAuthRepository.authState.first { it == TelegramAuthState.Ready }
         } != null
@@ -146,10 +157,12 @@ class DesktopMaintenanceScheduler(
     private suspend fun backUp(trigger: BackupTrigger) {
         val prefs = settingsRepository.preferences.first()
         if (!prefs.onboardingComplete || !prefs.autoBackupEnabled) return
+
         val ready = withTimeoutOrNull(AUTH_TIMEOUT_SECONDS.seconds) {
             telegramAuthRepository.authState.first { it == TelegramAuthState.Ready }
         } != null
         if (!ready) return
+
         backupRepository.startBackup(trigger)
     }
 

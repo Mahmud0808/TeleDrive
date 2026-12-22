@@ -40,15 +40,18 @@ actual fun FileDropArea(
 
             override fun onDrop(event: DragAndDropEvent): Boolean {
                 indication = DropIndication.NONE
+
                 val paths = draggedFiles(event)
                     .filter { it.isFile || it.isDirectory }
                     .map { it.absolutePath }
                 if (paths.isEmpty()) return false
+
                 onDropped(paths)
                 return true
             }
         }
     }
+
     Box(
         modifier = modifier.dragAndDropTarget(
             shouldStartDragAndDrop = { event ->
@@ -77,6 +80,7 @@ private fun draggedFiles(event: DragAndDropEvent): List<File> = runCatching {
     if (!transferable.isDataFlavorSupported(DataFlavor.javaFileListFlavor)) {
         return emptyList()
     }
+
     @Suppress("UNCHECKED_CAST")
     transferable.getTransferData(DataFlavor.javaFileListFlavor) as List<File>
 }.getOrNull().orEmpty()

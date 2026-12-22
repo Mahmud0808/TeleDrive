@@ -41,11 +41,13 @@ class TransferQueueWorker(
     override suspend fun doWork(): Result {
         if (!drainer.hasRunnableWork()) return Result.success()
         if (!telegramSession.ensureReady()) return Result.retry()
+
         appNotifications.createChannels()
         runCatching { setForeground(getForegroundInfo()) }
 
         val result = coroutineScope {
             val progress = launch { showProgress() }
+
             drainer.drain(
                 isStopped = { isStopped },
                 onTerminalFailure = { transfer ->
@@ -66,6 +68,7 @@ class TransferQueueWorker(
                 }
             ).also { progress.cancel() }
         }
+
         return when (result) {
             TransferDrainResult.COMPLETED -> Result.success()
             TransferDrainResult.INTERRUPTED -> Result.retry()
@@ -81,19 +84,23 @@ class TransferQueueWorker(
 
     private suspend fun showProgress() {
         val seen = mutableMapOf<String, TransferEntity>()
+
         transferDao.observeActive(PROGRESS_ROW_LIMIT, null).conflate().collect { active ->
             active.forEach { seen[it.id] = it }
             progressNotification(active, seen.values, driveNameOf(active))?.let { notification ->
                 runCatching { setForeground(foregroundInfo(notification)) }
             }
+
             delay(PROGRESS_INTERVAL_MS.milliseconds)
         }
     }
 
     private suspend fun driveNameOf(active: List<TransferEntity>): String? {
         val chatId = active.firstOrNull { it.state == TransferState.RUNNING }?.chatId ?: return null
+
         val channels = channelDao.all()
         if (channels.size < 2) return null
+
         return channels.firstOrNull { it.chatId == chatId }
             ?.let { DriveChannel.displayNameOf(it.title) }
     }
@@ -105,6 +112,7 @@ class TransferQueueWorker(
     ): Notification? {
         val running = active.filter { it.state == TransferState.RUNNING }
         if (running.isEmpty()) return null
+
         val activeIds = active.mapTo(HashSet()) { it.id }
         val finished = seen.filter { it.id !in activeIds }
         val total = seen.size
@@ -121,6 +129,7 @@ class TransferQueueWorker(
                 applicationContext.getString(R.string.notification_uploading_one)
 
             total == 1 -> applicationContext.getString(R.string.notification_downloading_one)
+
             uploading -> applicationContext.getString(
                 R.string.notification_uploading_many, position, total
             )
@@ -129,6 +138,7 @@ class TransferQueueWorker(
                 R.string.notification_downloading_many, position, total
             )
         }
+
         val titleWithDrive = driveName?.let { "$title · $it" } ?: title
         val current = running.first().displayName
         val text = if (running.size > 1) {

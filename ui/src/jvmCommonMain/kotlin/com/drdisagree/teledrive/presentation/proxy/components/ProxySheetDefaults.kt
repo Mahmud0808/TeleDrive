@@ -35,11 +35,13 @@ internal fun sheetBottomPadding(): Dp {
     val keyboard = imeTargetBottomInset()
     val navigation = WindowInsets.navigationBars.getBottom(density)
     val target = with(density) { maxOf(keyboard, navigation).toDp() }
+
     val padding by animateDpAsState(
         targetValue = target,
         animationSpec = InsetSpec,
         label = INSET_LABEL
     )
+
     return padding
 }
 

@@ -43,11 +43,14 @@ class KeyboardCollectionTest {
 
     private fun setGrid(columns: Int, count: Int = 12) {
         items.addAll((0 until count).map { "item-$it" })
+
         rule.setContent {
             Column {
                 BasicText("before", Modifier.testTag("before").clickable {})
+
                 val gridState = rememberLazyGridState()
                 val keyboard = rememberKeyboardCollection(gridState, columns)
+
                 LazyVerticalGrid(
                     state = gridState,
                     columns = GridCells.Fixed(columns),
@@ -76,6 +79,7 @@ class KeyboardCollectionTest {
                         )
                     }
                 }
+
                 BasicText("after", Modifier.testTag("after").clickable {})
             }
         }
@@ -87,6 +91,7 @@ class KeyboardCollectionTest {
             Column {
                 val listState = rememberLazyListState()
                 val keyboard = rememberKeyboardCollection(listState, horizontal = true)
+
                 LazyRow(
                     state = listState,
                     modifier = Modifier
@@ -104,9 +109,11 @@ class KeyboardCollectionTest {
                         )
                     }
                 }
+
                 BasicText("below", Modifier.testTag("below").clickable {})
             }
         }
+
         rule.onNodeWithTag("row-0").requestFocus()
 
         rule.onNodeWithTag("row-0").performKeyInput { pressKey(Key.DirectionDown) }
@@ -127,8 +134,10 @@ class KeyboardCollectionTest {
         rule.setContent {
             Column {
                 BasicText("before", Modifier.testTag("before").clickable {})
+
                 val gridState = rememberLazyGridState()
                 val keyboard = rememberKeyboardCollection(gridState, 3)
+
                 LazyVerticalGrid(
                     state = gridState,
                     columns = GridCells.Fixed(3),
@@ -148,9 +157,11 @@ class KeyboardCollectionTest {
                         )
                     }
                 }
+
                 BasicText("after", Modifier.testTag("after").clickable {})
             }
         }
+
         rule.onNodeWithTag("before").requestFocus()
 
         rule.onNodeWithTag("before").performKeyInput { pressKey(Key.Tab) }
@@ -217,11 +228,14 @@ class KeyboardCollectionTest {
     @Test
     fun `focus follows enter into a folder and backspace returns to it`() {
         var screen by mutableStateOf("root")
+
         rule.setContent {
             val holder = rememberSaveableStateHolder()
+
             holder.SaveableStateProvider(screen) {
                 val listState = rememberLazyListState()
                 val keyboard = rememberKeyboardCollection(listState)
+
                 LazyColumn(
                     state = listState,
                     modifier = Modifier
@@ -247,6 +261,7 @@ class KeyboardCollectionTest {
                 }
             }
         }
+
         rule.onNodeWithTag("root-0").requestFocus()
         rule.onNodeWithTag("root-0").performKeyInput { pressKey(Key.DirectionDown) }
         rule.onNodeWithTag("root-1").performKeyInput { pressKey(Key.DirectionDown) }
@@ -265,8 +280,10 @@ class KeyboardCollectionTest {
         rule.setContent {
             Column {
                 BasicText("before", Modifier.testTag("before").clickable {})
+
                 val listState = rememberLazyListState()
                 val keyboard = rememberKeyboardCollection(listState) { it != 0 }
+
                 LazyColumn(
                     state = listState,
                     modifier = Modifier
@@ -286,6 +303,7 @@ class KeyboardCollectionTest {
                 }
             }
         }
+
         rule.onNodeWithTag("before").requestFocus()
 
         rule.onNodeWithTag("before").performKeyInput { pressKey(Key.Tab) }

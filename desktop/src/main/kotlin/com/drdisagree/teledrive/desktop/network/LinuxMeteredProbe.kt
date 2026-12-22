@@ -14,11 +14,14 @@ class LinuxMeteredProbe : MeteredProbe {
                 "Metered"
             ).redirectErrorStream(true).start()
         }.getOrNull() ?: return null
+
         if (!process.waitFor(TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
             process.destroy()
             return null
         }
+
         if (process.exitValue() != 0) return null
+
         val value = process.inputStream.bufferedReader().use { it.readText() }
             .trim().substringAfterLast(' ').toIntOrNull() ?: return null
         return value == METERED_YES || value == METERED_GUESS_YES

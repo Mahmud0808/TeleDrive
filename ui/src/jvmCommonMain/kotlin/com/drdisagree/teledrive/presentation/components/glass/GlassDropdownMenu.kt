@@ -29,6 +29,7 @@ fun GlassDropdownMenu(
         )
         return
     }
+
     DropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,

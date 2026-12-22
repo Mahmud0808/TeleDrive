@@ -37,6 +37,7 @@ internal fun RemoveRow(onClick: () -> Unit) {
             contentDescription = null,
             tint = MaterialTheme.colorScheme.error
         )
+
         Spacer(Modifier.width(12.dp))
         Text(
             text = stringResource(Res.string.settings_remove_backup_folder_action),

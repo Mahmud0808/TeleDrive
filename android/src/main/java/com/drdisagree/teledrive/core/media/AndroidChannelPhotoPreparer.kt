@@ -12,13 +12,16 @@ class AndroidChannelPhotoPreparer : ChannelPhotoPreparer {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(source.absolutePath, bounds)
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return false
+
         val shortest = minOf(bounds.outWidth, bounds.outHeight)
         var sample = 1
         while (shortest / (sample * 2) >= ChannelPhotoPreparer.SIZE) sample *= 2
+
         val decoded = BitmapFactory.decodeFile(
             source.absolutePath,
             BitmapFactory.Options().apply { inSampleSize = sample }
         ) ?: return false
+
         val side = minOf(decoded.width, decoded.height)
         val size = minOf(side, ChannelPhotoPreparer.SIZE)
         val matrix = Matrix().apply {
@@ -26,6 +29,7 @@ class AndroidChannelPhotoPreparer : ChannelPhotoPreparer {
             postScale(scale, scale)
             postRotate(rotationOf(source).toFloat())
         }
+
         val squared = Bitmap.createBitmap(
             decoded,
             (decoded.width - side) / 2,
@@ -62,6 +66,7 @@ class AndroidChannelPhotoPreparer : ChannelPhotoPreparer {
         target.outputStream().use { output ->
             bitmap.compress(Bitmap.CompressFormat.JPEG, ChannelPhotoPreparer.JPEG_QUALITY, output)
         }
+
         return target.length() > 0
     }
 }

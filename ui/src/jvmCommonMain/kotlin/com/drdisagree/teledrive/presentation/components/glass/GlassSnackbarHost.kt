@@ -93,6 +93,7 @@ private fun GlassSnackbar(data: SnackbarData, backdrop: GlassBackdrop) {
                     .weight(1f)
                     .padding(vertical = 14.dp)
             )
+
             action?.invoke()
             dismissAction?.let {
                 CompositionLocalProvider(

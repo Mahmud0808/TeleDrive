@@ -178,6 +178,7 @@ class CollectionViewModel(
 
     fun extendRangeSelection(fileIds: List<String>, folderIds: List<String>) {
         val base = rangeBase ?: return
+
         _allSelected.update { false }
         _selection.update { base.first + fileIds }
         _folderSelection.update { base.second + folderIds }
@@ -191,6 +192,7 @@ class CollectionViewModel(
         val ids = _selection.value.toList()
         val folderIds = _folderSelection.value.toList()
         clearSelection()
+
         viewModelScope.launch {
             when (type) {
                 CollectionType.FAVORITES -> {
@@ -218,6 +220,7 @@ class CollectionViewModel(
         val ids = _selection.value.toList()
         val folderIds = _folderSelection.value.toList()
         clearSelection()
+
         viewModelScope.launch {
             if (ids.isNotEmpty()) trashRepository.moveFilesToTrash(ids)
             folderIds.forEach { trashRepository.moveFolderToTrash(it) }

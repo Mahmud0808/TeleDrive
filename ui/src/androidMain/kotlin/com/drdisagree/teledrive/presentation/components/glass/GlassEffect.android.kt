@@ -33,10 +33,12 @@ private fun lensEffect(spec: GlassEffectSpec): RenderEffect {
         setFloatUniform("index", GlassTuning.REFRACT_INDEX)
         setFloatUniform("tint", spec.tintRed, spec.tintGreen, spec.tintBlue, spec.tintAlpha)
     }
+
     val saturated = android.graphics.RenderEffect.createColorFilterEffect(
         ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(spec.saturation) }),
         blur(spec.blurSigma)
     )
+
     return android.graphics.RenderEffect.createChainEffect(
         android.graphics.RenderEffect.createRuntimeShaderEffect(shader, "content"),
         saturated

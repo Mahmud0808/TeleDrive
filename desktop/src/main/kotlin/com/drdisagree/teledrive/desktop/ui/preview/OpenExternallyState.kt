@@ -42,6 +42,7 @@ internal fun OpenExternallyState(
             openFailed = false
         }
     }
+
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
@@ -53,11 +54,13 @@ internal fun OpenExternallyState(
             modifier = Modifier.size(56.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
         Text(
             text = Formatters.bytes(file.sizeBytes),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
         Button(onClick = { if (!openExternally(path)) openFailed = true }) {
             Text(stringResource(DesktopRes.string.preview_open_externally))
         }

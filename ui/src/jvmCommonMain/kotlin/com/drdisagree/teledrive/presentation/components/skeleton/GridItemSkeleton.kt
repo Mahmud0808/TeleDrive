@@ -32,6 +32,7 @@ fun GridItemSkeleton(
             modifier = Modifier.fillMaxWidth().aspectRatio(1f),
             shape = RectangleShape
         )
+
         if (!compact) {
             Column(
                 modifier = Modifier

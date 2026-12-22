@@ -15,6 +15,7 @@ object AudioArtwork {
                 val magic = ByteArray(8)
                 if (raf.length() < magic.size) return@use null
                 raf.readFully(magic)
+
                 when {
                     magic.startsWith("ID3") -> id3Picture(raf)
                     magic.startsWith("fLaC") -> flacPicture(raf)
@@ -32,14 +33,17 @@ object AudioArtwork {
         val flags = header[5].toInt()
         val tagSize = syncSafe(header, 6)
         if (tagSize <= 0 || tagSize > MAX_TAG_BYTES) return null
+
         val tag = ByteArray(tagSize).also(raf::readFully)
         var position = 0
         if (major >= 3 && flags and 0x40 != 0) {
             val extended = if (major == 4) syncSafe(tag, 0) else int32(tag, 0) + 4
             position += extended
         }
+
         val idLength = if (major == 2) 3 else 4
         val headerLength = if (major == 2) 6 else 10
+
         while (position + headerLength <= tag.size) {
             val id = String(tag, position, idLength, Charsets.ISO_8859_1)
             if (id[0] == '\u0000') break
@@ -48,13 +52,16 @@ object AudioArtwork {
                 4 -> syncSafe(tag, position + 4)
                 else -> int32(tag, position + 4)
             }
+
             val start = position + headerLength
             if (size <= 0 || start + size > tag.size) break
             if (id == "APIC" || id == "PIC") {
                 return id3PictureData(tag, start, size, major == 2)
             }
+
             position = start + size
         }
+
         return null
     }
 
@@ -82,6 +89,7 @@ object AudioArtwork {
                 index++
             }
         }
+
         return end
     }
 
@@ -92,6 +100,7 @@ object AudioArtwork {
             val last = header[0].toInt() and 0x80 != 0
             val type = header[0].toInt() and 0x7F
             val length = int24(header, 1)
+
             if (type == 6) {
                 if (length > MAX_TAG_BYTES) return null
                 val block = ByteArray(length).also(raf::readFully)
@@ -104,9 +113,11 @@ object AudioArtwork {
                 if (dataLength <= 0 || cursor + dataLength > block.size) return null
                 return block.copyOfRange(cursor, cursor + dataLength)
             }
+
             if (last) break
             raf.seek(raf.filePointer + length)
         }
+
         return null
     }
 
@@ -126,8 +137,10 @@ object AudioArtwork {
         depth: Int
     ): Pair<Long, Long>? {
         if (path.isEmpty() || depth > MAX_ATOM_DEPTH) return null
+
         var position = from
         val header = ByteArray(8)
+
         while (position + 8 <= to) {
             raf.seek(position)
             raf.readFully(header)
@@ -140,6 +153,7 @@ object AudioArtwork {
             } else if (size == 0L) {
                 size = to - position
             }
+
             if (size < headerSize || position + size > to) return null
             if (type == path.first()) {
                 val bodyStart = position + headerSize + if (type == "meta") 4 else 0
@@ -150,8 +164,10 @@ object AudioArtwork {
                     findAtom(raf, bodyStart, position + size, path.drop(1), depth + 1)
                 }
             }
+
             position += size
         }
+
         return null
     }
 

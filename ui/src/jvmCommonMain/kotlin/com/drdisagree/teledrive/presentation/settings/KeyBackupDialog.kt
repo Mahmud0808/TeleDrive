@@ -50,6 +50,7 @@ fun KeyBackupDialog(
     var passphrase by remember { mutableStateOf("") }
     var repeated by remember { mutableStateOf("") }
     var hint by remember { mutableStateOf("") }
+
     val mismatch = repeated.isNotEmpty() && passphrase != repeated
     val tooShort = passphrase.isNotEmpty() && passphrase.length < MIN_LENGTH
 
@@ -70,6 +71,7 @@ fun KeyBackupDialog(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+
                     Spacer(Modifier.height(16.dp))
                     OutlinedTextField(
                         value = passphrase,
@@ -91,6 +93,7 @@ fun KeyBackupDialog(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth().dpadExit()
                     )
+
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
                         value = repeated,
@@ -105,6 +108,7 @@ fun KeyBackupDialog(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                         modifier = Modifier.fillMaxWidth().dpadExit()
                     )
+
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
                         value = hint,
@@ -126,7 +130,11 @@ fun KeyBackupDialog(
                 ) {
                     Text(
                         stringResource(
-                            if (changing) Res.string.settings_change_passphrase_action else Res.string.settings_save_backup
+                            if (changing) {
+                                Res.string.settings_change_passphrase_action
+                            } else {
+                                Res.string.settings_save_backup
+                            }
                         )
                     )
                 }

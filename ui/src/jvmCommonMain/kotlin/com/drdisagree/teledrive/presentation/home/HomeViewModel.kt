@@ -99,9 +99,12 @@ class HomeViewModel(
         viewModelScope.launch {
             val channels = channelRepository.observeChannels().first()
             if (channels.size < 2) return@launch
+
             val index = channels.indexOfFirst { it.isActive }
             if (index < 0) return@launch
+
             val target = channels[(index + direction).mod(channels.size)]
+
             if (channelRepository.switchTo(target.chatId) is AppResult.Success) {
                 _messages.tryEmit(
                     UiText.Resource(Res.string.home_switched_drive, target.displayName)
@@ -121,6 +124,7 @@ class HomeViewModel(
                 } else {
                     0
                 }
+
                 HomeCounts(
                     total = aggregates.total,
                     remoteBytes = aggregates.remoteBytes,
@@ -166,6 +170,7 @@ class HomeViewModel(
             )
         ) { session, connection, network, missing, settings ->
             val (prefs, syncing, drive, charging) = settings
+
             HomeMisc(
                 syncing,
                 session,
@@ -188,6 +193,7 @@ class HomeViewModel(
         val appLockEnabled = misc.appLockEnabled
         val showArchived = misc.showArchivedSection
         val showHidden = misc.showHiddenSection
+
         HomeUiState(
             loading = false,
             connection = connection,
@@ -223,12 +229,14 @@ class HomeViewModel(
     /** A folder scan never reaches files added by hand, or canceled or failed on their way up. */
     fun backUpPending() {
         if (_scanning.value) return
+
         viewModelScope.launch {
             _scanning.value = true
             val messages = when (val result = transferRepository.enqueuePendingUploads()) {
                 is AppResult.Success -> pendingUploadMessages(result.value)
                 is AppResult.Failure -> listOf(result.error.toUiText())
             }
+
             _scanning.value = false
             messages.forEach { _messages.tryEmit(it) }
         }
@@ -238,15 +246,19 @@ class HomeViewModel(
         if (result.removed > 0) {
             add(UiText.PluralResource(Res.plurals.home_removed_files, result.removed, result.removed))
         }
+
         if (result.unavailable > 0) {
             add(
                 UiText.PluralResource(
-                    Res.plurals.home_unavailable_files, result.unavailable,
+                    Res.plurals.home_unavailable_files,
+                    result.unavailable,
                     result.unavailable
                 )
             )
         }
+
         result.rejection?.let { add(it.toUiText()) }
+
         if (result.queued > 0) {
             add(UiText.PluralResource(Res.plurals.home_queued_files, result.queued, result.queued))
         } else if (isEmpty()) {
@@ -292,6 +304,7 @@ class HomeViewModel(
 
     fun scanNow() {
         if (_scanning.value) return
+
         viewModelScope.launch {
             _scanning.value = true
             val message = when (val result = backupRepository.startBackup(BackupTrigger.MANUAL)) {
@@ -304,6 +317,7 @@ class HomeViewModel(
 
                 is AppResult.Failure -> result.error.toUiText()
             }
+
             _scanning.value = false
             _messages.tryEmit(message)
         }

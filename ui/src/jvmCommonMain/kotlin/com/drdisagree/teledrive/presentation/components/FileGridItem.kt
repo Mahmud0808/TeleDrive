@@ -73,6 +73,7 @@ fun FileGridItem(
                     .fillMaxWidth()
                     .aspectRatio(1f)
             )
+
             if (checked) {
                 Icon(
                     imageVector = Icons.Filled.CheckCircle,
@@ -84,6 +85,7 @@ fun FileGridItem(
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
+
             if (compact && showFavorite && file.isFavorite) {
                 Icon(
                     imageVector = Icons.Filled.Star,
@@ -97,6 +99,7 @@ fun FileGridItem(
                     tint = Color.White
                 )
             }
+
             if (file.backupState != BackupState.BACKED_UP) {
                 BackupStateBadge(
                     file = file,
@@ -107,6 +110,7 @@ fun FileGridItem(
                 )
             }
         }
+
         if (!compact) {
             Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -117,6 +121,7 @@ fun FileGridItem(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
                     )
+
                     if (file.isFavorite && showFavorite) {
                         Spacer(Modifier.width(4.dp))
                         Icon(
@@ -128,6 +133,7 @@ fun FileGridItem(
                             tint = MaterialTheme.colorScheme.tertiary
                         )
                     }
+
                     if (file.isAvailableOffline) {
                         Spacer(Modifier.width(4.dp))
                         Icon(
@@ -140,6 +146,7 @@ fun FileGridItem(
                         )
                     }
                 }
+
                 Text(
                     text = Formatters.bytes(file.sizeBytes),
                     style = MaterialTheme.typography.bodySmall,

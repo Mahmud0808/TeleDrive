@@ -25,9 +25,11 @@ class MakeAvailableOfflineUseCase(
 
         val ids = (fileIds + folderIds.flatMap { fileRepository.fileIdsInTree(it) }).distinct()
         if (ids.isEmpty()) return 0
+
         val missing = fileRepository.filesByIds(ids)
             .filter { it.hasRemoteCopy && !it.hasLocalCopy }
         missing.forEach { transferRepository.enqueueDownload(it.id) }
+
         return missing.size
     }
 

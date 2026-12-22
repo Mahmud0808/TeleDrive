@@ -26,6 +26,7 @@ class TdlibNetworkWatcher(
     fun start() {
         val connectivity = manager ?: return
         if (!started.compareAndSet(false, true)) return
+
         runCatching { connectivity.registerDefaultNetworkCallback(callback) }
             .onFailure {
                 started.set(false)

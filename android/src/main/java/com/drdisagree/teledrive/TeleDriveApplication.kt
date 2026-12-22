@@ -64,20 +64,25 @@ class TeleDriveApplication : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
         SafeLog.verbose = BuildConfig.DEBUG
+
         startKoin {
             androidContext(this@TeleDriveApplication)
             workManagerFactory()
             modules(appModules)
         }
+
         appNotifications.createChannels()
         mediaStoreWatcher.start()
         proxyFailover.start(applicationScope)
+
         ForegroundReconnector(
             scope = applicationScope,
             connectionState = { telegramClient.connectionState.value },
             reconnect = telegramClient::reconnect
         ).register(this)
+
         debugLogController.start(applicationScope, alwaysVerbose = BuildConfig.DEBUG)
+
         applicationScope.launch {
             transferRepository.recoverOrphanedTransfers()
             fileRepository.sweepImportOrphans()
@@ -85,6 +90,7 @@ class TeleDriveApplication : Application(), SingletonImageLoader.Factory {
             folderOwnershipRepair.refileStrayFiles()
             publishScheduler.kick()
             trashRepository.repairTrashTree()
+
             val prefs = settingsRepository.preferences.first()
             maintenanceScheduler.scheduleAll(
                 backupEnabled = prefs.autoBackupEnabled && prefs.backupIntervalHours > 0,

@@ -39,6 +39,7 @@ class BackupSessionCountsTest {
                 transfer("c", TransferState.QUEUED, sizeBytes = 70)
             )
         )
+
         assertEquals(2, counts.totalFiles)
         assertEquals(1, counts.completedFiles)
         assertEquals(120L, counts.totalBytes)
@@ -54,6 +55,7 @@ class BackupSessionCountsTest {
                 transfer("b", TransferState.FAILED)
             )
         )
+
         assertEquals(2, counts.totalFiles)
         assertEquals(1, counts.failedFiles)
         assertTrue(counts.settled)
@@ -67,6 +69,7 @@ class BackupSessionCountsTest {
                 transfer("b", TransferState.CANCELLED)
             )
         )
+
         assertEquals(0, counts.totalFiles)
         assertEquals(0L, counts.totalBytes)
         assertTrue(counts.settled)

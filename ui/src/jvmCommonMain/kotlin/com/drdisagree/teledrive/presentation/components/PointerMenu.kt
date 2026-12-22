@@ -12,8 +12,10 @@ import kotlin.math.roundToInt
 @Composable
 fun PointerMenu(at: Offset?, actions: List<MenuAction>, onDismiss: (Boolean) -> Unit) {
     if (at == null || actions.isEmpty()) return
+
     val acted = remember(at) { booleanArrayOf(false) }
     val tracked = remember(actions, acted) { actions.map { it.tracked(acted) } }
+
     Box(Modifier.offset { IntOffset(at.x.roundToInt(), at.y.roundToInt()) }) {
         ActionMenu(
             expanded = true,

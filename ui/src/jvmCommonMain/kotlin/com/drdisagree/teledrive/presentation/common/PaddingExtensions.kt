@@ -20,6 +20,7 @@ fun PaddingValues.add(
     end: Dp = 0.dp
 ): PaddingValues {
     val layoutDirection = LocalLayoutDirection.current
+
     return PaddingValues(
         start = calculateStartPadding(layoutDirection) + horizontal,
         end = calculateEndPadding(layoutDirection) + horizontal + end,

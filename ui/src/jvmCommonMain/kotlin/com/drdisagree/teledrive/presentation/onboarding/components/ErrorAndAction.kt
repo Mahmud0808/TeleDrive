@@ -38,6 +38,7 @@ internal fun ErrorAndAction(
                 )
             }
         }
+
         Spacer(Modifier.height(28.dp))
         BigButton(
             label = actionLabel,

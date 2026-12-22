@@ -12,6 +12,7 @@ class DesktopLocalCopyDeleter : LocalCopyDeleter {
             val file = File(path)
             if (!file.exists() || file.delete()) deleted++
         }
+
         return LocalCleanup(deletedCount = deleted)
     }
 

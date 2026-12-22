@@ -60,6 +60,7 @@ class TrashViewModel(
         val (items, rootCounts) = tree
         val childMap = loaded.children
         val childCounts = rootCounts + loaded.counts
+
         TrashUiState(
             items = items,
             rows = flatten(items, expandedIds, childMap, childCounts, depth = 0),
@@ -72,8 +73,10 @@ class TrashViewModel(
 
     fun toggleExpanded(folderId: String) {
         val opening = folderId !in expanded.value
+
         if (opening) {
             expanded.update { it + folderId }
+
             if (folderId !in cache.value.children) {
                 viewModelScope.launch {
                     val loaded = trashRepository.trashedChildren(folderId)
@@ -81,6 +84,7 @@ class TrashViewModel(
                         .filterIsInstance<TrashItem.Folder>()
                         .map { it.folder.id }
                     val nestedCounts = trashRepository.trashedChildCounts(nestedFolderIds)
+
                     cache.update { current ->
                         current.copy(
                             children = current.children + (folderId to loaded),
@@ -99,6 +103,7 @@ class TrashViewModel(
         val result = mutableSetOf<String>()
         var frontier = listOf(folderId)
         var guard = 0
+
         while (frontier.isNotEmpty() && guard++ < MAX_TREE_DEPTH) {
             frontier = frontier.flatMap { parent ->
                 cache.value.children[parent]
@@ -108,6 +113,7 @@ class TrashViewModel(
             }
             result += frontier
         }
+
         return result
     }
 
@@ -124,6 +130,7 @@ class TrashViewModel(
             item is TrashItem.Folder -> (childCounts[item.id] ?: 0) > 0
             else -> false
         }
+
         val isOpen = hasChildren && item.id in expandedIds
         val row = TrashRow(
             item = item,
@@ -131,6 +138,7 @@ class TrashViewModel(
             expandable = hasChildren,
             expanded = isOpen
         )
+
         if (isOpen) {
             listOf(row) + flatten(
                 loaded.orEmpty(),
@@ -171,19 +179,23 @@ class TrashViewModel(
         val (fileIds, folderIds) = partitionSelection()
         val total = fileIds.size + folderIds.size
         clearSelection()
+
         viewModelScope.launch {
             working.value = UiText.PluralResource(Res.plurals.trash_restoring_items, total, total)
             var failed = 0
+
             withContext(NonCancellable) {
                 if (fileIds.isNotEmpty() &&
                     trashRepository.restoreFiles(fileIds) is AppResult.Failure
                 ) {
                     failed += fileIds.size
                 }
+
                 folderIds.forEach { folderId ->
                     if (trashRepository.restoreFolder(folderId) is AppResult.Failure) failed++
                 }
             }
+
             working.value = null
             _messages.tryEmit(
                 if (failed == 0) {
@@ -199,10 +211,12 @@ class TrashViewModel(
         val (fileIds, folderIds) = partitionSelection()
         val total = fileIds.size + folderIds.size
         clearSelection()
+
         viewModelScope.launch {
             working.value = UiText.PluralResource(Res.plurals.trash_deleting_items, total, total)
             var failed = 0
             var lastError: UiText? = null
+
             withContext(NonCancellable) {
                 if (fileIds.isNotEmpty()) {
                     val result = trashRepository.deleteFilesPermanently(fileIds)
@@ -211,6 +225,7 @@ class TrashViewModel(
                         lastError = result.error.toUiText()
                     }
                 }
+
                 folderIds.forEach { folderId ->
                     val result = trashRepository.deleteFolderPermanently(folderId)
                     if (result is AppResult.Failure) {
@@ -219,6 +234,7 @@ class TrashViewModel(
                     }
                 }
             }
+
             working.value = null
             _messages.tryEmit(
                 when {
@@ -234,6 +250,7 @@ class TrashViewModel(
         viewModelScope.launch {
             working.value = UiText.Resource(Res.string.trash_emptying)
             val result = withContext(NonCancellable) { trashRepository.emptyTrash() }
+
             working.value = null
             when (result) {
                 is AppResult.Success -> _messages.tryEmit(UiText.Resource(Res.string.message_trash_emptied))
@@ -245,12 +262,14 @@ class TrashViewModel(
     private fun partitionSelection(): Pair<List<String>, List<String>> {
         val selected = selection.value
         val items = uiState.value.items
+
         val fileIds = items.filterIsInstance<TrashItem.File>()
             .map { it.file.id }
             .filter { it in selected }
         val folderIds = items.filterIsInstance<TrashItem.Folder>()
             .map { it.folder.id }
             .filter { it in selected }
+
         return fileIds to folderIds
     }
 

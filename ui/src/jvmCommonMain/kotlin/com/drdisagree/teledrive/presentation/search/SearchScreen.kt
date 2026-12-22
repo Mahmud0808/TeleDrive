@@ -113,13 +113,16 @@ fun SearchScreen(
     } else {
         0
     }
+
     val resultIdAt: (Int) -> String? = { index ->
         if (index in 0 until results.itemCount) results.peek(index)?.id else null
     }
     val fileIdAt: (Int) -> String? = { index -> resultIdAt(index - fileStart) }
+
     val keyboard = rememberKeyboardCollection(listState) { index ->
         index >= fileStart || index in folderStart until folderStart + state.folders.size
     }
+
     val pointerActions = if (state.selectionMode) {
         searchSelectionActions(
             state = state,
@@ -132,6 +135,7 @@ fun SearchScreen(
     } else {
         emptyList()
     }
+
     val selectionActions = if (state.selectionMode) {
         searchSelectionActions(
             state = state,
@@ -144,12 +148,14 @@ fun SearchScreen(
     } else {
         emptyList()
     }
+
     val pointer = LocalPlatformCapabilities.current.usesPointerSelection
     val clickSelected by viewModel.clickSelection.collectAsStateWithLifecycle()
     val plainClick = pointer && clickSelected
     var contextMenuAt by remember { mutableStateOf<Offset?>(null) }
     var screenOrigin by remember { mutableStateOf(Offset.Zero) }
     var contextCreatedSelection by remember { mutableStateOf(false) }
+
     val openResult: (Int) -> Unit = { index ->
         resultIdAt(index)?.let { fileId ->
             onOpenFile(
@@ -165,6 +171,7 @@ fun SearchScreen(
             )
         }
     }
+
     val locator = remember { LazyIndexLocator() }
     val clickSelection by viewModel.clickSelection.collectAsStateWithLifecycle()
     val pointerItems = rememberPointerItems(
@@ -186,8 +193,10 @@ fun SearchScreen(
             contextCreatedSelection = created
         }
     )
+
     val pointerItem = pointerItems.item
     val ticks = !pointerItems.clickSelection
+
     val shortcuts = CollectionShortcuts(
         onToggleSelect = { index -> fileIdAt(index)?.let(viewModel::toggleSelection) },
         onSelectAll = viewModel::selectAll,
@@ -212,6 +221,7 @@ fun SearchScreen(
                 if (!acted && contextCreatedSelection) viewModel.clearSelection()
             }
         )
+
         GlassScaffold(
             topBar = {
                 Column {
@@ -230,6 +240,7 @@ fun SearchScreen(
                         colors = liftedTopAppBarColors(lifted),
                         title = {
                             val glass = LocalGlassBackdrop.current != null
+
                             GlassToolbarItem(contentPadding = PaddingValues(horizontal = 4.dp)) {
                                 OutlinedTextField(
                                     value = state.query,
@@ -274,11 +285,13 @@ fun SearchScreen(
                         }
                     )
                 }
+
                     SearchFilters(state = state, viewModel = viewModel)
                 }
             }
         ) { padding ->
             val topPadding = padding.calculateTopPadding()
+
             Box(modifier = Modifier.fillMaxSize()) {
                 when {
                     state.searched && results.isInitialLoad -> CollectionSkeleton(
@@ -290,6 +303,7 @@ fun SearchScreen(
                             bottom = 12.dp + padding.calculateBottomPadding()
                         )
                     )
+
                     !state.searched -> EmptyState(
                         icon = Icons.Outlined.Search,
                         title = stringResource(Res.string.app_search_drive),
@@ -335,6 +349,7 @@ fun SearchScreen(
                                         modifier = Modifier.animateItem()
                                     )
                                 }
+
                                 itemsIndexed(state.folders, key = { _, it -> "folder_${it.id}" }) { index, folder ->
                                     FolderRow(
                                         folder = folder,
@@ -344,6 +359,7 @@ fun SearchScreen(
                                             .animateItem()
                                     )
                                 }
+
                                 if (results.itemCount > 0) {
                                     item(key = "files_header") {
                                         SearchSectionHeader(
@@ -353,11 +369,13 @@ fun SearchScreen(
                                     }
                                 }
                             }
+
                             items(
                                 count = results.itemCount,
                                 key = results.itemKey { it.id }
                             ) { index ->
                                 val file = results[index] ?: return@items
+
                                 FileListItem(
                                     file = file,
                                     date = file.dateFor(state.filters.sortField),
@@ -393,7 +411,14 @@ fun SearchScreen(
                                 )
                             }
                         }
-                        VerticalScrollbar(listState, PaddingValues(top = topPadding, bottom = padding.calculateBottomPadding()))
+
+                        VerticalScrollbar(
+                            listState,
+                            PaddingValues(
+                                top = topPadding,
+                                bottom = padding.calculateBottomPadding()
+                            )
+                        )
                     }
                 }
             }
@@ -402,6 +427,7 @@ fun SearchScreen(
 
     if (showMovePicker || showCopyPicker) {
         val moving = showMovePicker
+
         FolderPickerHost(
             title = stringResource(
                 if (moving) Res.string.files_move_to else Res.string.files_copy_to
@@ -448,6 +474,7 @@ fun SearchScreen(
 
     val fileSharer = LocalFileSharer.current
     val shareChooserTitle = stringResource(Res.string.preview_share_chooser_title)
+
     LaunchedEffect(Unit) {
         viewModel.shareRequests.collect { request ->
             fileSharer.share(request.paths, request.mimeType, shareChooserTitle)

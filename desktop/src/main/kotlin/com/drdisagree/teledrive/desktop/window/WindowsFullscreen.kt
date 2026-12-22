@@ -26,6 +26,7 @@ class WindowsFullscreen(private val window: Window) {
         val user32 = User32.INSTANCE
         val bounds = WinDef.RECT()
         if (!user32.GetWindowRect(hwnd, bounds)) return
+
         val monitor = WinUser.MONITORINFO()
         val handle = user32.MonitorFromWindow(hwnd, WinUser.MONITOR_DEFAULTTONEAREST)
         if (!user32.GetMonitorInfo(handle, monitor).booleanValue()) return

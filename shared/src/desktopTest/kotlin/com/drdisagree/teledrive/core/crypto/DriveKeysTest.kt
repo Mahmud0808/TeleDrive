@@ -26,13 +26,16 @@ class DriveKeysTest {
         override fun wasRecreated(name: String) = false
         override fun get(name: String) = store[name]
         override fun exists(name: String) = name in store
+
         override fun store(name: String, key: ByteArray) {
             store[name] = key
         }
     }
+
     private val channels = object : StorageChannelDao by unused() {
         val own = mutableSetOf<Long>()
         val shared = mutableSetOf(SHARED)
+
         override suspend fun ownKeyChatIds(): List<Long> = own.toList()
         override suspend fun setOwnKey(chatId: Long, ownKey: Boolean) {
             if (ownKey) own += chatId else own -= chatId
@@ -47,12 +50,15 @@ class DriveKeysTest {
 
         override suspend fun byId(chatId: Long): StorageChannelEntity? = null
     }
+
     private val keys = DriveKeys(
         wrapped,
         channels,
         FakeSettings(UserPreferences(encryptFiles = true, keyBackupCreated = true))
     )
+
     private val codec = ManifestCodec(StreamCrypto(), keys)
+
     private val manifest = RemoteFileManifest(
         fileId = "f",
         name = "a.jpg",
@@ -70,6 +76,7 @@ class DriveKeysTest {
 
         val own = keys.createOwnKey(OWN)
         val shared = keys.forEncryption(SHARED)
+
         assertFalse(own.contentEquals(shared))
         assertTrue(keys.forEncryption(OWN).contentEquals(own))
         assertTrue(keys.get(SHARED)!!.contentEquals(shared))
@@ -82,6 +89,7 @@ class DriveKeysTest {
 
         val ownCaption = codec.encode(manifest, encrypt = true, chatId = OWN)
         val sharedCaption = codec.encode(manifest, encrypt = true, chatId = SHARED)
+
         assertTrue(ownCaption.startsWith("tdk1:"))
         assertTrue(sharedCaption.startsWith("tde1:"))
         assertEquals("a.jpg", codec.decode(ownCaption, OWN)?.name)
@@ -106,6 +114,7 @@ class DriveKeysTest {
         val fresh = DriveKeys(wrapped, channels, FakeSettings(UserPreferences()))
         fresh.markOwnKey(OWN)
         fresh.createOwnKey(OWN)
+
         assertTrue(fresh.shouldEncrypt(OWN))
         assertFalse(fresh.shouldEncrypt(SHARED))
     }
@@ -113,6 +122,7 @@ class DriveKeysTest {
     @Test
     fun `a drive with no key scope never encrypts with the shared key`() = runBlocking<Unit> {
         keys.forEncryption(SHARED)
+
         assertFalse(keys.keyReady(NEW))
         assertFalse(keys.shouldEncrypt(NEW))
         assertThrows(KeyUnavailableException::class.java) { keys.forEncryption(NEW) }

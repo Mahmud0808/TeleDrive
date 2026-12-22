@@ -76,6 +76,7 @@ object FolderIcons {
         val parts = key?.split(SEPARATOR) ?: return null
         val iconIndex = icons.indexOfFirst { it.first == parts[0] }.takeIf { it >= 0 } ?: return null
         val colorIndex = parts.getOrNull(1)?.toIntOrNull()?.takeIf { it in colors.indices }
+
         return iconIndex to colorIndex
     }
 

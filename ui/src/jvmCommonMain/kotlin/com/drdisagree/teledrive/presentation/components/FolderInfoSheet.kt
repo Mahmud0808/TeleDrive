@@ -81,6 +81,7 @@ private fun FolderInfoRow(label: String, value: String) {
                 .padding(end = 16.dp)
                 .weight(0.35f)
         )
+
         Text(
             text = value,
             style = MaterialTheme.typography.bodyMedium,

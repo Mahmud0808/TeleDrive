@@ -31,6 +31,7 @@ internal fun StepHeader(step: OnboardingStep, modifier: Modifier = Modifier) {
     )
     val stepNumber = step.displayNumber(counted)
     val totalSteps = counted.size
+
     Column(modifier = modifier.semantics(mergeDescendants = true) {}) {
         Surface(
             shape = RoundedCornerShape(100),
@@ -43,6 +44,7 @@ internal fun StepHeader(step: OnboardingStep, modifier: Modifier = Modifier) {
                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
             )
         }
+
         Spacer(Modifier.height(14.dp))
         LinearWavyProgressIndicator(
             progress = { stepNumber.toFloat() / totalSteps },

@@ -88,6 +88,7 @@ class PartDownloaderTest {
                     uploadedAt = 1
                 )
             )
+
             offset += bytes.size
         }
     }

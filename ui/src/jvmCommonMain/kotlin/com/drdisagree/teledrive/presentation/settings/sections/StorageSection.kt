@@ -65,6 +65,7 @@ internal fun StorageSection(
 ) {
     val prefs = state.preferences
     val reclaimable by viewModel.reclaimableBytes.collectAsStateWithLifecycle()
+
     var showTrashDialog by remember { mutableStateOf(false) }
     var showAutoDownloadDialog by remember { mutableStateOf(false) }
     var confirmFreeUpSpace by remember { mutableStateOf(false) }
@@ -128,6 +129,7 @@ internal fun StorageSection(
 
     val downloadLocationConfigurable = LocalDownloadLocationConfigurable.current
     val downloadFolderPicker = LocalFolderPicker.current
+
     SettingsGroup(stringResource(Res.string.settings_group_files)) {
         add(visible = downloadLocationConfigurable) {
             SettingsClickRow(
@@ -144,6 +146,7 @@ internal fun StorageSection(
                 }
             )
         }
+
         add(visible = downloadLocationConfigurable && prefs.downloadDirectory != null) {
             SettingsClickRow(
                 icon = Icons.Filled.RestartAlt,
@@ -152,6 +155,7 @@ internal fun StorageSection(
                 onClick = { viewModel.update { it.copy(downloadDirectory = null) } }
             )
         }
+
         add {
             SettingsSwitchRow(
                 icon = Icons.Filled.AccountTree,
@@ -163,6 +167,7 @@ internal fun StorageSection(
                 }
             )
         }
+
         add {
             SettingsClickRow(
                 icon = Icons.Filled.Downloading,
@@ -171,6 +176,7 @@ internal fun StorageSection(
                 onClick = { showAutoDownloadDialog = true }
             )
         }
+
         add(visible = prefs.autoDownloadLimitMb != AutoDownload.OFF) {
             SettingsSwitchRow(
                 icon = Icons.Filled.Wifi,
@@ -182,6 +188,7 @@ internal fun StorageSection(
             )
         }
     }
+
     SettingsGroup(stringResource(Res.string.settings_group_space)) {
         add {
             SettingsClickRow(
@@ -204,6 +211,7 @@ internal fun StorageSection(
                 }
             )
         }
+
         add {
             SettingsClickRow(
                 icon = Icons.Filled.ClearAll,
@@ -215,6 +223,7 @@ internal fun StorageSection(
                 onClick = onClearCache
             )
         }
+
         add {
             SettingsClickRow(
                 icon = Icons.Filled.HideImage,
@@ -223,6 +232,7 @@ internal fun StorageSection(
                 onClick = { confirmClearThumbnails = true }
             )
         }
+
         add {
             SettingsSliderRow(
                 icon = Icons.Filled.SdStorage,
@@ -235,6 +245,7 @@ internal fun StorageSection(
                 valueLabel = { Formatters.bytes(it * 256L * 1024 * 1024) }
             )
         }
+
         add {
             SettingsClickRow(
                 icon = Icons.Filled.AutoDelete,

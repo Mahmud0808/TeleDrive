@@ -30,6 +30,7 @@ class ValidateUploadUseCaseTest {
             limits = TelegramLimits.REGULAR,
             availableLocalBytes = 10 * gib
         )
+
         assertTrue(error is AppError.FileTooLarge)
     }
 
@@ -52,12 +53,14 @@ class ValidateUploadUseCaseTest {
             availableLocalBytes = 500 * 1024 * 1024,
             requiredScratchBytes = 1 * gib
         )
+
         assertTrue(error is AppError.InsufficientStorage)
     }
 
     @Test
     fun `limits follow the part count Telegram allows`() {
         val maxPart = 512L * 1024
+
         assertEquals(4000 * maxPart, TelegramLimits.REGULAR.maxFileBytes)
         assertEquals(8000 * maxPart, TelegramLimits.PREMIUM.maxFileBytes)
     }
@@ -69,6 +72,7 @@ class ValidateUploadUseCaseTest {
             limits = TelegramLimits.REGULAR,
             availableLocalBytes = 10 * gib
         )
+
         assertTrue(error is AppError.FileTooLarge)
         assertTrue(TelegramLimits.REGULAR.maxFileBytes < 2 * gib)
     }
@@ -80,6 +84,7 @@ class ValidateUploadUseCaseTest {
             limits = TelegramLimits.PREMIUM,
             availableLocalBytes = 10 * gib
         )
+
         assertTrue(error is AppError.FileTooLarge)
         assertTrue(TelegramLimits.PREMIUM.maxFileBytes < 4 * gib)
     }

@@ -52,6 +52,7 @@ internal fun LauncherIconTile(
 ) {
     val hoverSource = remember { MutableInteractionSource() }
     val hovered by hoverSource.collectIsHoveredAsState()
+
     Column(
         modifier = Modifier
             .width(84.dp)
@@ -75,12 +76,14 @@ internal fun LauncherIconTile(
             ) {
                 options.Preview(icon, Modifier.fillMaxSize().clip(CircleShape))
             }
+
             ExportBadge(
                 visible = options.exportsIcon && hovered,
                 onClick = { options.exportIcon(icon) },
                 modifier = Modifier.align(Alignment.BottomEnd)
             )
         }
+
         Spacer(Modifier.height(6.dp))
         Text(
             text = label,

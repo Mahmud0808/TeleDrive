@@ -60,6 +60,7 @@ internal fun ArticleCard(
                     .clip(MaterialTheme.shapes.extraLarge)
             )
         }
+
         Column(modifier = Modifier.padding(16.dp)) {
             metadata.title?.let { title ->
                 Text(
@@ -71,6 +72,7 @@ internal fun ArticleCard(
                 )
                 Spacer(Modifier.height(4.dp))
             }
+
             Text(
                 text = metadata.siteName ?: url,
                 style = MaterialTheme.typography.bodySmall.scaledBy(textScale),
@@ -78,6 +80,7 @@ internal fun ArticleCard(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+
             metadata.description?.let { description ->
                 Spacer(Modifier.height(8.dp))
                 Text(
@@ -88,6 +91,7 @@ internal fun ArticleCard(
                     overflow = TextOverflow.Ellipsis
                 )
             }
+
             Spacer(Modifier.height(16.dp))
             Button(onClick = onOpen, shapes = ButtonDefaults.shapes()) {
                 Icon(

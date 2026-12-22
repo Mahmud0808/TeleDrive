@@ -37,13 +37,16 @@ fun iconFor(
     category: FileCategory = FileCategory.fromMimeType(mimeType, fileName)
 ): ImageVector {
     val extension = fileName.substringAfterLast('.', "").lowercase()
+
     return when {
         MimeTypes.isPdf(mimeType) || extension == "pdf" -> Icons.Outlined.PictureAsPdf
         MimeTypes.isApk(mimeType, fileName) || extension in androidPackageExtensions ->
             Icons.Outlined.Android
+
         else -> when (DocumentFormat.of(fileName)) {
             DocumentFormat.XLSX, DocumentFormat.ODS, DocumentFormat.CSV, DocumentFormat.TSV ->
                 Icons.Outlined.TableChart
+
             DocumentFormat.PPTX, DocumentFormat.ODP -> Icons.Outlined.Slideshow
             DocumentFormat.EPUB -> Icons.AutoMirrored.Outlined.MenuBook
             DocumentFormat.DOCX, DocumentFormat.ODT, DocumentFormat.RTF -> Icons.Outlined.Description
@@ -51,6 +54,7 @@ fun iconFor(
                 extension in codeExtensions -> Icons.Outlined.Code
                 MimeTypes.isText(mimeType) || MimeTypes.isTextName(fileName) ->
                     Icons.AutoMirrored.Outlined.Article
+
                 else -> iconFor(category)
             }
         }

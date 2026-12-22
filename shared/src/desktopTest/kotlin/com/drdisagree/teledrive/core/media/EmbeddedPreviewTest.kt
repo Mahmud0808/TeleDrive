@@ -23,8 +23,18 @@ class EmbeddedPreviewTest {
     fun `epub cover comes from the cover-image item`() {
         val epub = zip(
             "book.epub",
-            "META-INF/container.xml" to """<container><rootfiles><rootfile full-path="OEBPS/content.opf"/></rootfiles></container>""",
-            "OEBPS/content.opf" to """<package xmlns="http://www.idpf.org/2007/opf"><manifest><item id="c" href="../images/front%20cover.jpg" media-type="image/jpeg" properties="cover-image"/></manifest></package>"""
+            "META-INF/container.xml" to """
+                <container>
+                  <rootfiles><rootfile full-path="OEBPS/content.opf"/></rootfiles>
+                </container>
+            """.trimIndent(),
+            "OEBPS/content.opf" to """
+                <package xmlns="http://www.idpf.org/2007/opf">
+                  <manifest>
+                    <item id="c" href="../images/front%20cover.jpg" media-type="image/jpeg" properties="cover-image"/>
+                  </manifest>
+                </package>
+            """.trimIndent()
         ) { it.putEntry("images/front cover.jpg", image) }
 
         assertArrayEquals(image, EmbeddedPreview.extract(epub, "book.epub"))
@@ -34,8 +44,17 @@ class EmbeddedPreviewTest {
     fun `epub2 cover comes from the cover meta`() {
         val epub = zip(
             "book.epub",
-            "META-INF/container.xml" to """<container><rootfiles><rootfile full-path="content.opf"/></rootfiles></container>""",
-            "content.opf" to """<package><metadata><meta name="cover" content="img"/></metadata><manifest><item id="img" href="art.png" media-type="image/png"/></manifest></package>"""
+            "META-INF/container.xml" to """
+                <container>
+                  <rootfiles><rootfile full-path="content.opf"/></rootfiles>
+                </container>
+            """.trimIndent(),
+            "content.opf" to """
+                <package>
+                  <metadata><meta name="cover" content="img"/></metadata>
+                  <manifest><item id="img" href="art.png" media-type="image/png"/></manifest>
+                </package>
+            """.trimIndent()
         ) { it.putEntry("art.png", image) }
 
         assertArrayEquals(image, EmbeddedPreview.extract(epub, "book.epub"))
@@ -67,6 +86,7 @@ class EmbeddedPreviewTest {
             texts.forEach { (path, text) -> out.putEntry(path, text.toByteArray()) }
             extra(out)
         }
+
         return file
     }
 

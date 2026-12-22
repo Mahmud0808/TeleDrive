@@ -25,7 +25,9 @@ internal fun NoticeHost(
 ) {
     val notices = koinInject<UserNotices>()
     val hostState = remember { SnackbarHostState() }
+
     CollectSnackbarMessages(notices.messages, hostState)
+
     val inset by animateDpAsState(targetValue = bottomInset, label = "noticeInset")
 
     GlassSnackbarHost(

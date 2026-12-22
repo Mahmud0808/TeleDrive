@@ -62,6 +62,7 @@ fun <T> ConflictChoiceDialog(
                                     maxLines = 1,
                                     overflow = TextOverflow.MiddleEllipsis
                                 )
+
                                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                                     options.forEachIndexed { position, (choice, label) ->
                                         SegmentedButton(

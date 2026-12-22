@@ -46,6 +46,7 @@ class UpdateChecker(
             setRequestProperty("Accept", "application/vnd.github+json")
             setRequestProperty("User-Agent", USER_AGENT)
         }
+
         return try {
             if (connection.responseCode != HttpURLConnection.HTTP_OK) {
                 error("HTTP ${connection.responseCode}")
@@ -61,11 +62,13 @@ class UpdateChecker(
         val left = candidate.numbers()
         val right = current.removePrefix("v").numbers()
         if (left.isEmpty()) return false
+
         for (index in 0 until maxOf(left.size, right.size)) {
             val a = left.getOrElse(index) { 0 }
             val b = right.getOrElse(index) { 0 }
             if (a != b) return a > b
         }
+
         return false
     }
 

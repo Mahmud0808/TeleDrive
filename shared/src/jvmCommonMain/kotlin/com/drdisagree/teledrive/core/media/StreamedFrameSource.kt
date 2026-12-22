@@ -59,6 +59,7 @@ class StreamedFrameSource(
             telegramClient.isFileClaimed(first.fileId) ||
                     telegramClient.fileClaimCount(first.fileId) != claimsBefore
         }
+
         val startedAt = System.currentTimeMillis()
         val source = PartedMediaByteSource(
             telegramClient,
@@ -87,6 +88,7 @@ class StreamedFrameSource(
                     "${source.requestedBytes / 1024} KiB requested of ${entity.sizeBytes / 1024} KiB " +
                     "in ${System.currentTimeMillis() - startedAt} ms"
         )
+
         if (frame == null && !interfered()) failures += entity.id
         return frame
     }
@@ -97,6 +99,7 @@ class StreamedFrameSource(
             MimeTypes.isVideo(entity.mimeType) -> network == NetworkStatus.UNMETERED
             MimeTypes.isImage(entity.mimeType) -> entity.sizeBytes > 0 &&
                     AutoDownload.allows(settingsRepository.preferences.first(), entity.sizeBytes, network)
+
             else -> false
         }
     }

@@ -49,6 +49,7 @@ class DesktopPowerSaveMonitor : PowerSaveMonitor {
             process.destroyForcibly()
             return null
         }
+
         val output = process.inputStream.bufferedReader().use { it.readText() }
         return output.takeIf { process.exitValue() == 0 }
     }

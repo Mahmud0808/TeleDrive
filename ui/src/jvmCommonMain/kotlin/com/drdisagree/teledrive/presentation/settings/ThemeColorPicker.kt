@@ -34,6 +34,7 @@ fun ThemeColorPicker(
     val listState = rememberLazyListState(
         initialFirstVisibleItemIndex = colors.indexOf(selected).coerceAtLeast(0)
     )
+
     Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         LazyRow(
             state = listState,
@@ -53,6 +54,7 @@ fun ThemeColorPicker(
                 )
             }
         }
+
         HorizontalScrollbar(listState)
     }
 }

@@ -42,6 +42,7 @@ object DocumentTreePaths {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> MediaStore.getMediaUri(context, uri)
             else -> null
         } ?: return@runCatching null
+
         context.contentResolver.query(
             mediaUri,
             arrayOf(MediaStore.MediaColumns.DATA),
@@ -56,28 +57,34 @@ object DocumentTreePaths {
     private fun externalDocumentPath(context: Context, uri: Uri): String? = runCatching {
         if (uri.authority != EXTERNAL_STORAGE_AUTHORITY) return@runCatching null
         if (!DocumentsContract.isDocumentUri(context, uri)) return@runCatching null
+
         val parts = DocumentsContract.getDocumentId(uri).split(":", limit = 2)
         val relativePath = parts.getOrNull(1).orEmpty()
         if (relativePath.isEmpty()) return@runCatching null
+
         val root = when (val volumeId = parts[0]) {
             PRIMARY_VOLUME -> Environment.getExternalStorageDirectory().absolutePath
             else -> removableVolumeRoot(context, volumeId)
         } ?: return@runCatching null
+
         "$root/$relativePath".takeIf { File(it).isFile }
     }.getOrNull()
 
     private fun removableVolumeRoot(context: Context, volumeId: String): String? {
         val storageManager = context.getSystemService(StorageManager::class.java)
             ?: return null
+
         storageManager.storageVolumes.forEach { volume ->
             val uuid = volume.uuid ?: return@forEach
             if (uuid.equals(volumeId, ignoreCase = true)) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     volume.directory?.absolutePath?.let { return it }
                 }
+
                 return "$REMOVABLE_MOUNT_ROOT/$uuid"
             }
         }
+
         return "$REMOVABLE_MOUNT_ROOT/$volumeId".takeIf { File(it).isDirectory }
     }
 

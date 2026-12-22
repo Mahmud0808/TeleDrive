@@ -22,6 +22,7 @@ internal object FragmentedMp4 {
         } else {
             val file = File(mrl)
             if (!file.isFile) return false
+
             RandomAccessFile(file, "r").use { input ->
                 isFragmented { offset, count -> readFile(input, offset, count) }
             }
@@ -29,6 +30,7 @@ internal object FragmentedMp4 {
 
     fun isFragmented(read: (Long, Int) -> ByteArray?): Boolean {
         if (boxAt(read, 0L)?.type != "ftyp") return false
+
         var offset = 0L
         repeat(MAX_TOP_BOXES) {
             val box = boxAt(read, offset) ?: return false
@@ -37,9 +39,11 @@ internal object FragmentedMp4 {
                 "mdat" -> return false
                 "moov" -> return hasChild(read, offset + box.headerSize, offset + box.size, "mvex")
             }
+
             if (box.size <= 0) return false
             offset += box.size
         }
+
         return false
     }
 
@@ -52,6 +56,7 @@ internal object FragmentedMp4 {
             if (box.size <= 0) return false
             offset += box.size
         }
+
         return false
     }
 
@@ -62,6 +67,7 @@ internal object FragmentedMp4 {
         val size32 = uint32(header, 0)
         if ((4 until 8).any { header[it] !in PRINTABLE }) return null
         val type = String(header, 4, 4, Charsets.ISO_8859_1)
+
         return when (size32) {
             1L -> if (header.size < HEADER_BYTES) null else Box(type, uint64(header, 8), HEADER_BYTES)
             0L -> Box(type, Long.MAX_VALUE - offset, 8)
@@ -80,7 +86,9 @@ internal object FragmentedMp4 {
     private fun readHttp(url: String, offset: Long, count: Int, deadline: Long): ByteArray? {
         val remaining = (deadline - System.currentTimeMillis()).toInt()
         if (remaining <= 0) return null
+
         val connection = URI(url).toURL().openConnection() as HttpURLConnection
+
         return try {
             connection.connectTimeout = remaining
             connection.readTimeout = remaining

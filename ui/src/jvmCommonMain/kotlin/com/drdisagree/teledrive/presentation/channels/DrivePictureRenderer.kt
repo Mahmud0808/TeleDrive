@@ -20,6 +20,7 @@ internal object DrivePictureRenderer {
         val side = size.toFloat()
         val iconSide = side * ICON_FRACTION
         val inset = (side - iconSide) / 2
+
         CanvasDrawScope().draw(
             Density(1f),
             LayoutDirection.Ltr,
@@ -33,6 +34,7 @@ internal object DrivePictureRenderer {
                 }
             }
         }
+
         val pixels = IntArray(size * size)
         bitmap.readPixels(pixels)
         return pixels

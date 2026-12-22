@@ -28,10 +28,12 @@ class AudioArtworkTest {
             writeBytes("front"); writeByte(0)
             write(image)
         }
+
         val tag = bytes {
             writeBytes("TIT2"); writeInt(3); writeShort(0); writeByte(0); writeBytes("hi")
             writeBytes("APIC"); writeInt(frameBody.size); writeShort(0); write(frameBody)
         }
+
         val file = write("a.mp3", bytes {
             writeBytes("ID3"); writeByte(3); writeByte(0); writeByte(0)
             write(syncSafe(tag.size))
@@ -51,6 +53,7 @@ class AudioArtworkTest {
             writeInt(1); writeInt(1); writeInt(24); writeInt(0)
             writeInt(image.size); write(image)
         }
+
         val file = write("a.flac", bytes {
             writeBytes("fLaC")
             write(byteArrayOf(0, 0, 0, 2)); write(ByteArray(2))

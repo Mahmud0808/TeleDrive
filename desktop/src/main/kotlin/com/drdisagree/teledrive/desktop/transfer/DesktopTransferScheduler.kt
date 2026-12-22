@@ -23,6 +23,7 @@ class DesktopTransferScheduler(
     override fun kick(allowMetered: Boolean) {
         requested.set(true)
         if (!draining.compareAndSet(false, true)) return
+
         scope.launch {
             try {
                 while (requested.getAndSet(false)) {
@@ -37,6 +38,7 @@ class DesktopTransferScheduler(
             } finally {
                 draining.set(false)
             }
+
             if (requested.get()) kick(allowMetered)
         }
     }

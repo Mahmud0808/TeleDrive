@@ -101,9 +101,11 @@ class BackupRepositoryImpl(
         val replacingCandidates = mutableSetOf<Pair<File, Long>>()
         var unreadable = 0
         val downloads = downloadWriter.downloadRoot()?.let(::pathOf)
+
         for (channel in channels) {
             val skipHidden = exclusionsByChat[channel.chatId].orEmpty()
                 .any { it.type == ExclusionType.HIDDEN }
+
             for (folderPath in channel.backingUpFolders) {
                 val root = File(folderPath)
                 if (!root.exists() || root.isWithin(downloads)) continue
@@ -112,6 +114,7 @@ class BackupRepositoryImpl(
                     SafeLog.w(TAG, "Backup folder cannot be read: $folderPath")
                     continue
                 }
+
                 root.walkTopDown()
                     .onEnter { dir ->
                         dir == root || (!dir.isWithin(downloads) && (!skipHidden || !isHiddenName(dir)))
@@ -146,10 +149,12 @@ class BackupRepositoryImpl(
                 skipped++
                 continue
             }
+
             val record = backupDao.recordByPath(candidate.absolutePath, chatId)
             val knownHash = record?.contentHash ?: record?.fileId?.let { fileDao.byId(it)?.contentHash }
             var currentHash: String? = null
             val mime = MimeTypes.fromFileName(candidate.name)
+
             val decision = decideBackupAction(
                 candidate = ExclusionCandidate(
                     absolutePath = candidate.absolutePath,
@@ -167,12 +172,14 @@ class BackupRepositoryImpl(
                 maxFileSizeBytes = maxSizeBytes,
                 contentHashProvider = { Hashing.sha256(candidate).also { hash -> currentHash = hash } }
             )
+
             val hashed = currentHash
             if (decision == BackupDecision.SKIP_UNCHANGED && record != null && hashed != null) {
                 backupDao.upsertRecord(
                     record.copy(modifiedAt = candidate.lastModified(), contentHash = hashed)
                 )
             }
+
             if (decision == BackupDecision.BACKUP) {
                 toBackup.add(entry)
                 totalBytes += candidate.length()
@@ -212,12 +219,15 @@ class BackupRepositoryImpl(
                 replacedVersions[entry]?.let { trashReplacedVersion(it, source) }
                 registerFile(source, backupFolderIdFor(source, chatId), chatId)
             }
+
             transferRepository.enqueueBackupBatch(fileIds, session.id)
         }
+
         backupSessionTracker.refresh(session.id)
         if (backupDao.sessionById(session.id)?.status == BackupSessionStatus.CANCELLED) {
             return AppResult.Success(null)
         }
+
         return AppResult.Success(session.id)
     }
 
@@ -239,6 +249,7 @@ class BackupRepositoryImpl(
         if (existing.messageId == null || existing.backupState != BackupState.BACKED_UP) {
             return false
         }
+
         recordBackedUp(candidate, existing.id, existing.contentHash, chatId)
         SafeLog.d(TAG, "Claimed a manual upload already stored at this path")
         return true
@@ -250,6 +261,7 @@ class BackupRepositoryImpl(
             backupFolderIdFor(candidate, chatId)
         } ?: return false
         if (!revived.hasRemoteCopy) return false
+
         recordBackedUp(candidate, revived.id, revived.contentHash, chatId)
         SafeLog.d(TAG, "Restored a trashed file instead of uploading a copy")
         return true
@@ -266,6 +278,7 @@ class BackupRepositoryImpl(
         } else {
             folderPathResolver.resolveExisting(relative, chatId) ?: return false
         }
+
         val matches = fileDao.unlinkedRemoteMatches(candidate.name, candidate.length(), chatId)
             .filter { it.folderId == folderId }
         if (matches.isEmpty()) return false
@@ -329,9 +342,11 @@ class BackupRepositoryImpl(
     ): String {
         val linked = fileDao.byLocalPath(source.absolutePath, chatId)
         if (linked?.messageId != null) fileDao.setLocalPath(linked.id, null)
+
         linked?.takeIf { it.messageId == null }?.let { existing ->
             val changed = existing.sizeBytes != source.length() ||
                     existing.modifiedAt != source.lastModified()
+
             if (changed) {
                 val media = mediaMetadataExtractor.extract(
                     source, MimeTypes.fromFileName(source.name)
@@ -348,6 +363,7 @@ class BackupRepositoryImpl(
                     )
                 )
             }
+
             return existing.id
         }
 
@@ -375,6 +391,7 @@ class BackupRepositoryImpl(
             modifiedAt = source.lastModified().takeIf { it > 0 } ?: now,
             addedAt = now
         )
+
         fileDao.upsert(entity)
         return entity.id
     }
@@ -397,6 +414,7 @@ class BackupRepositoryImpl(
                 cancelTransfer(transfer)
             }
         }
+
         dropCancelledEntries(backupDao.sessionById(sessionId)?.startedAt)
         backupDao.setSessionStatus(
             sessionId,
@@ -410,6 +428,7 @@ class BackupRepositoryImpl(
         val activeChatId = settingsRepository.preferences.first().storageChatId
         val foldersByChat = channelRepository.observeChannels().first()
             .associate { it.chatId to it.backingUpFolders }
+
         var dropped = 0
         for (transfer in transferDao.bySession(session.id)) {
             if (transfer.state.isTerminal) continue
@@ -421,6 +440,7 @@ class BackupRepositoryImpl(
                 dropped++
             }
         }
+
         if (dropped > 0) {
             dropCancelledEntries(session.startedAt)
             backupSessionTracker.refresh(session.id)

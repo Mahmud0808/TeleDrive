@@ -69,6 +69,7 @@ internal fun PermissionRow(
                 }
             )
         }
+
         Spacer(Modifier.width(16.dp))
         Icon(
             imageVector = if (granted) Icons.Filled.CheckCircle else Icons.Outlined.Cancel,

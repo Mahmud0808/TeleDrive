@@ -41,6 +41,7 @@ internal fun BoxScope.PdfScrollIndicator(
     showPageNumber: Boolean
 ) {
     var shown by remember { mutableStateOf(false) }
+
     LaunchedEffect(state) {
         snapshotFlow { state.isScrollInProgress }.collectLatest { scrolling ->
             if (scrolling) {
@@ -51,6 +52,7 @@ internal fun BoxScope.PdfScrollIndicator(
             }
         }
     }
+
     val aspects by produceState<FloatArray?>(null, document) {
         if (document == null) return@produceState
         value = withContext(Dispatchers.Default) {
@@ -61,9 +63,11 @@ internal fun BoxScope.PdfScrollIndicator(
             }
         }
     }
+
     val heights = aspects
 
     val thumbColor = MaterialTheme.colorScheme.primary
+
     AnimatedVisibility(
         visible = shown,
         enter = fadeIn(),
@@ -79,6 +83,7 @@ internal fun BoxScope.PdfScrollIndicator(
                         val top = contentPadding.calculateTopPadding().toPx()
                         val bottom = contentPadding.calculateBottomPadding().toPx()
                         val maxPage = (size.height - top - bottom).coerceAtLeast(1f)
+
                         val starts = FloatArray(heights.size)
                         var total = top
                         heights.forEachIndexed { index, aspect ->
@@ -87,18 +92,22 @@ internal fun BoxScope.PdfScrollIndicator(
                                 if (index < heights.lastIndex) spacing else 0f
                         }
                         total += bottom
+
                         val track = size.height - top - bottom - 2 * TRACK_INSET.toPx()
                         val thumbLength = (track * size.height / total)
                             .coerceIn(MIN_THUMB.toPx(), track)
                         val width = THUMB_WIDTH.toPx()
                         val x = size.width - width - TRACK_INSET.toPx()
+
                         onDrawBehind {
                             if (track <= 0f || total <= size.height) return@onDrawBehind
+
                             val position = state.currentScrollPosition
                             val leading = position.location.page.coerceIn(0, heights.lastIndex)
                             val scrolled = starts[leading] - top + position.offsetPx
                             val fraction = (scrolled / (total - size.height)).coerceIn(0f, 1f)
                             val y = top + TRACK_INSET.toPx() + (track - thumbLength) * fraction
+
                             drawRoundRect(
                                 color = thumbColor,
                                 topLeft = Offset(x, y),
@@ -108,6 +117,7 @@ internal fun BoxScope.PdfScrollIndicator(
                         }
                     }
             )
+
             if (showPageNumber) {
                 Surface(
                     shape = MaterialTheme.shapes.extraLarge,

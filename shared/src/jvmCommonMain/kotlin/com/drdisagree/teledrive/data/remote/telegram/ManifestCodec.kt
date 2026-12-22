@@ -27,6 +27,7 @@ class ManifestCodec(
             JsonObject.serializer(),
             ExtraFields.appendTo(fields, manifest.extra)
         )
+
         return if (encrypt) {
             val key = driveKeys.forEncryption(chatId)
             val prefix = if (driveKeys.usesOwnKey(chatId)) PREFIX_DRIVE_KEY else PREFIX_ENCRYPTED

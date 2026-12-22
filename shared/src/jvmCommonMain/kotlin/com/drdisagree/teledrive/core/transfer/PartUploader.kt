@@ -150,8 +150,10 @@ class PartUploader(
             val messageId = part.messageId ?: return@mapNotNull null
             PendingDeleteEntity(chatId, messageId, PendingDeleteEntity.NO_FILE)
         }
+
         if (sent.isNotEmpty()) pendingDeleteDao.upsertAll(sent)
         filePartDao.deleteFor(listOf(fileId))
+
         for ((chatId, group) in sent.groupBy { it.chatId }) {
             val messageIds = group.map { it.messageId }
             try {

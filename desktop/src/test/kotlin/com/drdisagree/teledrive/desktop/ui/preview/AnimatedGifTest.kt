@@ -32,6 +32,7 @@ class AnimatedGifTest {
     @Test
     fun `a multi frame gif decodes as animated`() {
         val image = decodeAnimatedGif(gif(java.awt.Color.RED, java.awt.Color.BLUE))
+
         assertNotNull(image)
         assertEquals(2, image!!.codec.frameCount)
     }
@@ -47,18 +48,22 @@ class AnimatedGifTest {
             writeBytes(gif(java.awt.Color.RED, java.awt.Color.BLUE))
             deleteOnExit()
         }
+
         assertNotNull(decodeAnimatedGif(file))
     }
 
     @Test
     fun `frames advance over time`() {
         val image = decodeAnimatedGif(gif(java.awt.Color.RED, java.awt.Color.BLUE))!!
+
         rule.mainClock.autoAdvance = false
         rule.setContent {
             Image(image.animate(), null, Modifier.size(20.dp).testTag("gif"))
         }
+
         rule.waitForIdle()
         assertEquals(Color.Red, centerColor())
+
         rule.mainClock.advanceTimeBy(250)
         rule.waitForIdle()
         assertEquals(Color.Blue, centerColor())
@@ -73,24 +78,31 @@ class AnimatedGifTest {
     private fun gif(vararg colors: java.awt.Color): ByteArray {
         val writer = ImageIO.getImageWritersByFormatName("gif").next()
         val out = ByteArrayOutputStream()
+
         ImageIO.createImageOutputStream(out).use { stream ->
             writer.output = stream
             writer.prepareWriteSequence(null)
+
             colors.forEach { color ->
                 val frame = BufferedImage(8, 8, BufferedImage.TYPE_INT_RGB).apply {
                     createGraphics().apply { this.color = color; fillRect(0, 0, 8, 8); dispose() }
                 }
+
                 val metadata = writer.getDefaultImageMetadata(ImageTypeSpecifier.createFromRenderedImage(frame), null)
                 val format = metadata.nativeMetadataFormatName
                 val root = metadata.getAsTree(format) as IIOMetadataNode
                 val control = root.getElementsByTagName("GraphicControlExtension").item(0) as IIOMetadataNode
+
                 control.setAttribute("delayTime", "20")
                 control.setAttribute("disposalMethod", "none")
                 metadata.setFromTree(format, root)
+
                 writer.writeToSequence(IIOImage(frame, null, metadata), null)
             }
+
             writer.endWriteSequence()
         }
+
         writer.dispose()
         return out.toByteArray()
     }

@@ -8,6 +8,7 @@ plugins {
 
 kotlin {
     jvmToolchain(21)
+
     compilerOptions {
         freeCompilerArgs.add("-Xexpect-actual-classes")
     }
@@ -36,19 +37,25 @@ kotlin {
                 api(libs.androidx.datastore.preferences.core)
             }
         }
+
         val jvmCommonMain = create("jvmCommonMain") {
             dependsOn(commonMain.get())
         }
+
         val jvmCommonTest = create("jvmCommonTest") {
             dependsOn(commonTest.get())
         }
+
         named("androidMain") {
             dependsOn(jvmCommonMain)
         }
+
         named("desktopMain") {
             dependsOn(jvmCommonMain)
+
             dependencies {
                 implementation(libs.tdlight.java)
+
                 // Pick the native for the host so cross-platform packages do not
                 // carry a second, unused native set (Windows: Linux natives, and
                 // vice versa). TDLight loads the matching library at runtime.
@@ -59,11 +66,14 @@ kotlin {
                     hostOs.contains("mac") -> "macos_arm64"
                     else -> "linux_amd64_gnu_ssl3"
                 }
+
                 implementation("it.tdlight:tdlight-natives:${libs.versions.tdlightNatives.get()}:$nativesClassifier")
             }
         }
+
         named("desktopTest") {
             dependsOn(jvmCommonTest)
+
             dependencies {
                 implementation(libs.junit)
             }

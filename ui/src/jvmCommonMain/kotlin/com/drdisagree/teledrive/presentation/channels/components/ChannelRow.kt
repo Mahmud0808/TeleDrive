@@ -79,6 +79,7 @@ internal fun ChannelRow(
     modifier: Modifier = Modifier
 ) {
     var showMenu by remember { mutableStateOf(false) }
+
     val container by animateColorAsState(
         targetValue = if (channel.isActive) {
             MaterialTheme.colorScheme.secondaryContainer
@@ -101,6 +102,7 @@ internal fun ChannelRow(
             .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
         ChannelAvatar(channel = channel)
+
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -113,6 +115,7 @@ internal fun ChannelRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+
             Text(
                 text = channelSubtitle(
                     channel,
@@ -124,6 +127,7 @@ internal fun ChannelRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+
             if (channel.backupPaused) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -144,6 +148,7 @@ internal fun ChannelRow(
                 }
             }
         }
+
         AnimatedVisibility(
             visible = channel.isActive,
             enter = scaleIn() + fadeIn(),
@@ -156,6 +161,7 @@ internal fun ChannelRow(
                 modifier = Modifier.padding(end = 4.dp)
             )
         }
+
         Box {
             IconTooltip(label = stringResource(Res.string.channels_drive_actions)) {
                 IconButton(
@@ -168,6 +174,7 @@ internal fun ChannelRow(
                     )
                 }
             }
+
             GlassDropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                 FocusRingHost {
                     DropdownMenuItem(
@@ -180,6 +187,7 @@ internal fun ChannelRow(
                             onRename()
                         }
                     )
+
                     DropdownMenuItem(
                         text = { Text(stringResource(Res.string.channels_change_picture)) },
                         leadingIcon = { Icon(Icons.Filled.AddAPhoto, contentDescription = null) },
@@ -188,6 +196,7 @@ internal fun ChannelRow(
                             onChangePicture()
                         }
                     )
+
                     if (channel.backupPaused || channel.activeBackupFolders.isNotEmpty()) {
                         DropdownMenuItem(
                             text = {
@@ -213,6 +222,7 @@ internal fun ChannelRow(
                             }
                         )
                     }
+
                     DropdownMenuItem(
                         text = { Text(stringResource(Res.string.channels_delete_telegram)) },
                         leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },
@@ -230,6 +240,7 @@ internal fun ChannelRow(
 
 private fun channelSubtitle(channel: DriveChannel, encrypted: String?): String = buildString {
     val count = if (channel.isIndexed) channel.fileCount else channel.remoteFileCount
+
     if (encrypted != null) {
         append(encrypted)
     } else {
@@ -241,6 +252,7 @@ private fun channelSubtitle(channel: DriveChannel, encrypted: String?): String =
             append(" · opens on first use")
         }
     }
+
     val activeFolders = channel.activeBackupFolders.size
     if (activeFolders > 0) {
         append(" · ")

@@ -98,6 +98,7 @@ class EncryptedUploadRoundTripTest {
 
             assertTrue((outcome as TransferOutcome.Failed).damaged)
             assertEquals(listOf(10L), deleted)
+
             val row = database.fileDao().byId("f1")!!
             assertNull(row.messageId)
             assertEquals(source.absolutePath, row.localPath)
@@ -191,6 +192,7 @@ class EncryptedUploadRoundTripTest {
         val settings = FakeSettings(
             UserPreferences(storageChatId = 1, encryptFiles = true, keyBackupCreated = true)
         )
+
         val keys = object : WrappedKeyRepository {
             override fun getOrCreate(name: String, sizeBytes: Int) = key
             override fun wasRecreated(name: String) = false
@@ -198,8 +200,10 @@ class EncryptedUploadRoundTripTest {
             override fun exists(name: String) = true
             override fun store(name: String, key: ByteArray) = Unit
         }
+
         val driveKeys = testDriveKeys(keys, settings, sharedKeyChannels(setOf(1L)))
         val codec = ManifestCodec(StreamCrypto(), driveKeys)
+
         val telegram = object : TelegramClient by unused() {
             override suspend fun getLimits() = TelegramLimits.REGULAR
 
@@ -218,6 +222,7 @@ class EncryptedUploadRoundTripTest {
                     bytes[40] = (bytes[40] + 1).toByte()
                     uploaded.writeBytes(bytes)
                 }
+
                 return flow {
                     duringUpload()
                     emit(TelegramUploadEvent.Completed(
@@ -270,6 +275,7 @@ class EncryptedUploadRoundTripTest {
                 deleted += messageIds
             }
         }
+
         val thumbnails = object : ThumbnailStore {
             override suspend fun thumbnailBytes(fileId: String): ByteArray? = null
             override suspend fun uploadThumbnailFile(fileId: String): File? = null
@@ -281,6 +287,7 @@ class EncryptedUploadRoundTripTest {
                 encrypted: Boolean
             ) = Unit
         }
+
         val writer = object : DownloadWriter {
             override fun write(
                 fileName: String,
@@ -301,18 +308,22 @@ class EncryptedUploadRoundTripTest {
 
             override fun freeBytes(folderPath: String?): Long? = null
         }
+
         val importer = object : FileImporter by unused() {
             override fun isStaged(path: String) = false
         }
+
         val paths = object : AppStoragePaths by unused() {
             override val filesDir: File = workDir
             override val cacheDir: File = workDir
         }
+
         val dispatchers = object : DispatcherProvider {
             override val main = Dispatchers.Unconfined
             override val io = Dispatchers.IO
             override val default = Dispatchers.Default
         }
+
         return TransferExecutor(
             messages = namedErrorMessages(),
             storagePaths = paths,
@@ -334,11 +345,23 @@ class EncryptedUploadRoundTripTest {
             settingsRepository = settings,
             filePartDao = database.filePartDao(),
             partUploader = PartUploader(
-                paths, telegram, database.filePartDao(), codec, StreamCrypto(), driveKeys,
-                thumbnails, dispatchers, database.pendingDeleteDao(), unused()
+                storagePaths = paths,
+                telegramClient = telegram,
+                filePartDao = database.filePartDao(),
+                manifestCodec = codec,
+                streamCrypto = StreamCrypto(),
+                driveKeys = driveKeys,
+                thumbnailStore = thumbnails,
+                dispatchers = dispatchers,
+                pendingDeleteDao = database.pendingDeleteDao(),
+                publishScheduler = unused()
             ),
             partDownloader = PartDownloader(
-                telegram, database.filePartDao(), StreamCrypto(), driveKeys, dispatchers
+                telegramClient = telegram,
+                filePartDao = database.filePartDao(),
+                streamCrypto = StreamCrypto(),
+                driveKeys = driveKeys,
+                dispatchers = dispatchers
             ),
             previewUploader = testPreviewUploader(database, telegram, thumbnails),
             localCopyDeleter = unused(),

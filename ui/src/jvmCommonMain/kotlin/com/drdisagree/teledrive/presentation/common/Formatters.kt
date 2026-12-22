@@ -16,9 +16,11 @@ object Formatters {
 
     fun bytes(value: Long): String {
         if (value <= 0) return leftToRight("0 B")
+
         val units = arrayOf("B", "KB", "MB", "GB", "TB")
         val exponent = (ln(value.toDouble()) / ln(1024.0)).toInt().coerceIn(0, units.size - 1)
         val scaled = value / 1024.0.pow(exponent)
+
         return leftToRight(
             if (exponent == 0) {
                 "$value B"
@@ -60,6 +62,7 @@ object Formatters {
             Instant.ofEpochMilli(dayStartMillis).atZone(zone).toLocalDate(),
             Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
         ).toInt()
+
         return when {
             days < 0 -> DayBucket.Absolute(date(dayStartMillis))
             days == 0 -> DayBucket.Today
@@ -78,6 +81,7 @@ object Formatters {
         val hours = totalSeconds / 3600
         val minutes = (totalSeconds % 3600) / 60
         val seconds = totalSeconds % 60
+
         return if (hours > 0) {
             String.format(Locale.getDefault(), "%d:%02d:%02d", hours, minutes, seconds)
         } else {
@@ -92,6 +96,7 @@ object Formatters {
         val minutes = elapsed / 60_000L
         val hours = minutes / 60L
         val days = hours / 24L
+
         return when {
             minutes < 1L -> AgeBucket.JustNow
             minutes < 60L -> AgeBucket.Minutes(minutes.toInt())

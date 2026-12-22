@@ -47,6 +47,7 @@ fun AppNavHost(
     val currentEntry by navController.currentBackStackEntryAsState()
     LaunchedEffect(currentEntry) { tabSwitch.end() }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+
     NavHost(
         navController = navController,
         startDestination = startDestination,
@@ -94,6 +95,7 @@ fun AppNavHost(
                 }
             )
         }
+
         composable<Route.Home> {
             UnderBottomBar {
                 HomeScreen(
@@ -127,10 +129,12 @@ fun AppNavHost(
                 )
             }
         }
+
         composable<Route.Files> { entry ->
             UnderBottomBar {
                 val filesRoute = entry.toRoute<Route.Files>()
                 val isRoot = filesRoute.folderId == null
+
                 FilesScreen(
                     focusFileId = filesRoute.focusFileId,
                     onOpenFolder = { navController.navigateOnce(Route.Files(it)) },
@@ -161,10 +165,12 @@ fun AppNavHost(
                 )
             }
         }
+
         composable<Route.Gallery> {
             UnderBottomBar {
                 val unfiledAlbumName = stringResource(Res.string.album_not_in_folder)
                 val favoritesAlbumName = stringResource(Res.string.collection_favorites_title)
+
                 GalleryScreen(
                     onOpenFile = { id, sequence ->
                         navController.navigateOnce(sequence.routeFor(id))
@@ -184,6 +190,7 @@ fun AppNavHost(
                 )
             }
         }
+
         composable<Route.GalleryAlbum> {
             UnderBottomBar {
                 GalleryScreen(
@@ -197,6 +204,7 @@ fun AppNavHost(
                 )
             }
         }
+
         composable<Route.Preview>(
             enterTransition = { NavigationTransitions.previewEnter() },
             exitTransition = { NavigationTransitions.fadeThroughExit() },
@@ -212,9 +220,11 @@ fun AppNavHost(
                 }
             )
         }
+
         composable<Route.Transfers> {
             TransfersScreen(onBack = { navController.popBackStackOnce() })
         }
+
         composable<Route.Search> {
             SearchScreen(
                 onBack = { navController.popBackStackOnce() },
@@ -226,6 +236,7 @@ fun AppNavHost(
                 }
             )
         }
+
         composable<Route.Collection> {
             CollectionScreen(
                 onBack = { navController.popBackStackOnce() },
@@ -235,15 +246,19 @@ fun AppNavHost(
                 onOpenFolder = { navController.navigateOnce(Route.Files(it)) }
             )
         }
+
         composable<Route.NoteEditor> {
             NoteEditorScreen(onBack = { navController.popBackStackOnce() })
         }
+
         composable<Route.Channels> {
             ChannelsScreen(onBack = { navController.popBackStackOnce() })
         }
+
         composable<Route.Trash> {
             TrashScreen(onBack = { navController.popBackStackOnce() })
         }
+
         composable<Route.Settings> {
             UnderBottomBar {
                 SettingsScreen(
@@ -254,11 +269,13 @@ fun AppNavHost(
                 )
             }
         }
+
         composable<Route.SettingsSection> { entry ->
             val route = entry.toRoute<Route.SettingsSection>()
             val section = SettingsSectionType.entries
                 .firstOrNull { it.name == route.section }
                 ?: SettingsSectionType.ACCOUNT
+
             SettingsSectionScreen(
                 section = section,
                 onOpenChannels = { navController.navigateOnce(Route.Channels) },
@@ -272,9 +289,11 @@ fun AppNavHost(
                 }
             )
         }
+
         composable<Route.Exclusions> {
             ExclusionsScreen(onBack = { navController.popBackStackOnce() })
         }
+
         composable<Route.Proxy> {
             ProxyScreen(onBack = { navController.popBackStackOnce() })
         }

@@ -66,6 +66,7 @@ class NoteEditorViewModel(
     fun save() {
         val state = _uiState.value
         if (state.saving || state.body.isBlank()) return
+
         _uiState.update { it.copy(saving = true) }
         viewModelScope.launch {
             val result = fileRepository.saveNote(
@@ -74,6 +75,7 @@ class NoteEditorViewModel(
                 title = state.title.trim(),
                 body = state.body.trim()
             )
+
             when (result) {
                 is AppResult.Success -> {
                     transferRepository.enqueueUpload(result.value)

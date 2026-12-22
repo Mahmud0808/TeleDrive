@@ -28,6 +28,7 @@ fun RenameDialog(
     onDismiss: () -> Unit
 ) {
     var value by rememberSaveable(initialValue) { mutableStateOf(initialValue) }
+
     GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },

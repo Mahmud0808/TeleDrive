@@ -74,6 +74,7 @@ internal fun ProxyCard(
         label = COLOR_LABEL
     )
     val shape = MaterialTheme.shapes.extraLarge
+
     Surface(
         shape = shape,
         color = container,
@@ -89,6 +90,7 @@ internal fun ProxyCard(
         ) {
             RadioButton(selected = proxy.isActive, onClick = null)
             Spacer(Modifier.width(8.dp))
+
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = proxy.label.ifBlank { proxy.host },
@@ -96,6 +98,7 @@ internal fun ProxyCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+
                 Text(
                     text = stringResource(
                         Res.string.proxy_endpoint,
@@ -108,6 +111,7 @@ internal fun ProxyCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
+
                 AnimatedContent(
                     targetState = reachability,
                     label = REACHABILITY_LABEL
@@ -115,6 +119,7 @@ internal fun ProxyCard(
                     if (state == null) Box(Modifier.fillMaxWidth()) else ReachabilityLine(state)
                 }
             }
+
             Spacer(Modifier.width(8.dp))
             Box {
                 IconTooltip(label = stringResource(Res.string.common_actions)) {
@@ -128,6 +133,7 @@ internal fun ProxyCard(
                         )
                     }
                 }
+
                 GlassDropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     FocusRingHost {
                         DropdownMenuItem(
@@ -143,6 +149,7 @@ internal fun ProxyCard(
                                 onTest()
                             }
                         )
+
                         DropdownMenuItem(
                             text = { Text(stringResource(Res.string.proxy_edit)) },
                             leadingIcon = { Icon(Icons.Filled.Edit, contentDescription = null) },
@@ -151,6 +158,7 @@ internal fun ProxyCard(
                                 onEdit()
                             }
                         )
+
                         DropdownMenuItem(
                             text = { Text(stringResource(Res.string.proxy_delete_action)) },
                             leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },

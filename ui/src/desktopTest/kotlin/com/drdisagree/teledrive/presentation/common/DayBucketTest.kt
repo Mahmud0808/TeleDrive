@@ -21,6 +21,7 @@ class DayBucketTest {
     @Test
     fun `days are counted across a clock change`() {
         val now = at(2026, 3, 30, 12)
+
         assertEquals(DayBucket.Today, Formatters.dayBucket(Formatters.dayStart(at(2026, 3, 30, 1)), now))
         assertEquals(DayBucket.Yesterday, Formatters.dayBucket(Formatters.dayStart(at(2026, 3, 29, 12)), now))
         assertEquals(DayBucket.DaysAgo(2), Formatters.dayBucket(Formatters.dayStart(at(2026, 3, 28, 12)), now))
@@ -29,6 +30,7 @@ class DayBucketTest {
     @Test
     fun `future days show their date`() {
         val tomorrow = Formatters.dayStart(at(2026, 3, 31, 12))
+
         assertEquals(DayBucket.Absolute(Formatters.date(tomorrow)), Formatters.dayBucket(tomorrow, at(2026, 3, 30, 12)))
     }
 

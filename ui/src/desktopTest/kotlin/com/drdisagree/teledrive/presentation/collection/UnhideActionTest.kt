@@ -58,11 +58,32 @@ class UnhideActionTest {
     @Test
     fun `selecting two items and pressing Unhide removes them from Hidden without deleting`() {
         val file = DriveFile(
-            "a", null, "a.txt", 12, "text/plain", FileCategory.DOCUMENT, null, null,
-            1, null, null, null, BackupState.NONE, isHidden = true, isArchived = false,
-            isFavorite = true, isEncrypted = false, width = null, height = null, durationMs = null,
-            trashedAt = null, createdAt = 1, modifiedAt = 1, addedAt = 1
+            id = "a",
+            folderId = null,
+            name = "a.txt",
+            sizeBytes = 12,
+            mimeType = "text/plain",
+            category = FileCategory.DOCUMENT,
+            localPath = null,
+            contentHash = null,
+            chatId = 1,
+            messageId = null,
+            remoteFileId = null,
+            remoteUniqueId = null,
+            backupState = BackupState.NONE,
+            isHidden = true,
+            isArchived = false,
+            isFavorite = true,
+            isEncrypted = false,
+            width = null,
+            height = null,
+            durationMs = null,
+            trashedAt = null,
+            createdAt = 1,
+            modifiedAt = 1,
+            addedAt = 1
         )
+
         val rows = MutableStateFlow(listOf(file, file.copy(id = "b", name = "b.txt")))
         val files = object : FileRepository by unused() {
             override fun observeHiddenFolders() = flowOf(emptyList<DriveFolder>())
@@ -74,23 +95,32 @@ class UnhideActionTest {
                 rows.value = rows.value.map { if (it.id in ids) it.copy(isHidden = hidden) else it }
             }
         }
+
         val model = CollectionViewModel(
-            SavedStateHandle(mapOf("type" to CollectionType.HIDDEN.name)),
-            files, unused(), unused(), MakeAvailableOfflineUseCase(files, unused()),
-            object : SettingsRepository by unused() {
+            savedStateHandle = SavedStateHandle(mapOf("type" to CollectionType.HIDDEN.name)),
+            fileRepository = files,
+            trashRepository = unused(),
+            transferRepository = unused(),
+            makeAvailableOffline = MakeAvailableOfflineUseCase(files, unused()),
+            settingsRepository = object : SettingsRepository by unused() {
                 override val preferences = flowOf(UserPreferences())
             }
         )
+
         val label = runBlocking { getString(Res.string.files_unhide) }
+
         rule.setContent {
             CompositionLocalProvider(LocalPlatformCapabilities provides FakeCapabilities) {
                 CollectionScreen({}, { _, _ -> }, {}, model)
             }
         }
+
         rule.waitUntil(5000) { rule.onAllNodes(hasText("b.txt")).fetchSemanticsNodes().isNotEmpty() }
+
         rule.onNodeWithText("a.txt").performSemanticsAction(SemanticsActions.OnLongClick)
         rule.onNodeWithText("b.txt").performClick()
         rule.onNodeWithContentDescription(label).performClick()
+
         rule.waitUntil(5000) { rule.onAllNodes(hasText("a.txt")).fetchSemanticsNodes().isEmpty() }
         rule.onNodeWithText("b.txt").assertDoesNotExist()
         assertEquals(listOf("a", "b"), rows.value.filterNot { it.isHidden }.map { it.id })

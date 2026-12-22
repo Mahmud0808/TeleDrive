@@ -50,6 +50,7 @@ class PdfViewerTest {
             writeText("not a pdf")
             deleteOnExit()
         }
+
         assertTrue(runCatching { OpenedPdf.open(broken) }.isFailure)
     }
 
@@ -59,6 +60,7 @@ class PdfViewerTest {
             writeText("not a pdf")
             deleteOnExit()
         }
+
         rule.setContent { PdfViewer(path = broken.absolutePath) { BasicText("fallback") } }
         rule.waitUntil(5_000) { rule.onAllNodesWithTextExists("fallback") }
     }
@@ -67,9 +69,11 @@ class PdfViewerTest {
     fun `search steps through matches`() {
         rule.setContent { PdfViewer(path = pdf.absolutePath) { BasicText("fallback") } }
         rule.waitUntil(5_000) { rule.onAllNodesWithContentDescriptionExists("Search in document") }
+
         rule.onNodeWithContentDescription("Search in document").performClick()
         rule.onNodeWithText("Search in document").performTextInput("invoice")
         rule.waitUntil(5_000) { rule.onAllNodesWithTextExists("1 of 2") }
+
         rule.onNodeWithContentDescription("Next match").performClick()
         rule.waitUntil(5_000) { rule.onAllNodesWithTextExists("2 of 2") }
         rule.onNodeWithContentDescription("Next match").performClick()
@@ -80,6 +84,7 @@ class PdfViewerTest {
     fun `search reports no matches`() {
         rule.setContent { PdfViewer(path = pdf.absolutePath) { BasicText("fallback") } }
         rule.waitUntil(5_000) { rule.onAllNodesWithContentDescriptionExists("Search in document") }
+
         rule.onNodeWithContentDescription("Search in document").performClick()
         rule.onNodeWithText("Search in document").performTextInput("zebra")
         rule.waitUntil(5_000) { rule.onAllNodesWithTextExists("No matches") }
@@ -89,6 +94,7 @@ class PdfViewerTest {
     fun `full screen button and keys toggle`() {
         var fullscreen by mutableStateOf(false)
         var toggles by mutableIntStateOf(0)
+
         rule.setContent {
             PdfViewer(
                 path = pdf.absolutePath,
@@ -101,6 +107,7 @@ class PdfViewerTest {
             ) { BasicText("fallback") }
         }
         rule.waitUntil(5_000) { rule.onAllNodesWithContentDescriptionExists("Full screen") }
+
         rule.onNodeWithContentDescription("Full screen").performClick()
         rule.waitForIdle()
         assertEquals(1, toggles)
@@ -110,9 +117,11 @@ class PdfViewerTest {
         rule.onNodeWithTag(VIEWER).performKeyInput { pressKey(Key.Escape) }
         rule.waitForIdle()
         assertEquals(2, toggles)
+
         rule.onNodeWithTag(VIEWER).performKeyInput { pressKey(Key.Escape) }
         rule.waitForIdle()
         assertEquals(2, toggles)
+
         rule.onNodeWithTag(VIEWER).performKeyInput { pressKey(Key.F) }
         rule.waitForIdle()
         assertEquals(3, toggles)
@@ -121,6 +130,7 @@ class PdfViewerTest {
     @Test
     fun `typing f in search does not toggle full screen`() {
         var toggles by mutableIntStateOf(0)
+
         rule.setContent {
             PdfViewer(
                 path = pdf.absolutePath,
@@ -129,6 +139,7 @@ class PdfViewerTest {
             ) { BasicText("fallback") }
         }
         rule.waitUntil(5_000) { rule.onAllNodesWithContentDescriptionExists("Search in document") }
+
         rule.onNodeWithContentDescription("Search in document").performClick()
         rule.onNodeWithText("Search in document").performKeyInput { pressKey(Key.F) }
         rule.waitForIdle()
@@ -139,6 +150,7 @@ class PdfViewerTest {
     fun `hidden controls hide the buttons and taps reach the caller`() {
         var taps by mutableIntStateOf(0)
         var controlsVisible by mutableStateOf(true)
+
         rule.setContent {
             PdfViewer(
                 path = pdf.absolutePath,
@@ -149,10 +161,12 @@ class PdfViewerTest {
             ) { BasicText("fallback") }
         }
         rule.waitUntil(5_000) { rule.onAllNodesWithContentDescriptionExists("Full screen") }
+
         controlsVisible = false
         rule.waitForIdle()
         assertTrue(!rule.onAllNodesWithContentDescriptionExists("Search in document"))
         assertTrue(!rule.onAllNodesWithContentDescriptionExists("Full screen"))
+
         rule.onNodeWithTag(VIEWER).performClick()
         rule.waitUntil(5_000) { taps == 1 }
     }
@@ -167,16 +181,19 @@ class PdfViewerTest {
     @Test
     fun `page number shows while scrolling then fades`() {
         val long = TestPdf.write(List(6) { "Page $it" })
+
         rule.setContent {
             PdfViewer(path = long.absolutePath, modifier = Modifier.testTag(VIEWER)) { BasicText("fallback") }
         }
         rule.waitUntil(5_000) { rule.onAllNodesWithContentDescriptionExists("Search in document") }
         rule.mainClock.advanceTimeBy(2_000)
         assertTrue(!rule.onAllNodesWithTextExists("1 / 6"))
+
         rule.mainClock.autoAdvance = false
         rule.onNodeWithTag(VIEWER).performMouseInput { moveTo(center); scroll(120f) }
         repeat(10) { rule.mainClock.advanceTimeByFrame() }
         assertTrue(rule.onAllNodesWithTextMatchesExists(Regex("\\d / 6")))
+
         rule.mainClock.advanceTimeBy(3_000)
         rule.waitForIdle()
         assertTrue(!rule.onAllNodesWithTextMatchesExists(Regex("\\d / 6")))
@@ -186,8 +203,13 @@ class PdfViewerTest {
     fun `an epub opens as a book`() {
         val book = TestEpub.write(listOf("First chapter text", "Second chapter text"))
         OpenedPdf.open(book).use { opened -> assertTrue(opened.document.pageCount >= 2) }
+
         rule.setContent { PdfViewer(path = book.absolutePath) { BasicText("fallback") } }
-        rule.waitUntil(5_000) { rule.onAllNodesWithTextMatchesExists(Regex("Page 1.*")) || rule.onAllNodesWithContentDescriptionMatchesExists(Regex("Page 1.*")) }
+        rule.waitUntil(5_000) {
+            rule.onAllNodesWithTextMatchesExists(Regex("Page 1.*")) ||
+                rule.onAllNodesWithContentDescriptionMatchesExists(Regex("Page 1.*"))
+        }
+
         assertTrue(!rule.onAllNodesWithTextExists("fallback"))
         assertTrue(!rule.onAllNodesWithContentDescriptionExists("Search in document"))
     }

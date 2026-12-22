@@ -36,6 +36,7 @@ class PipController(context: Context) {
         } else {
             this.owner = owner
         }
+
         aspectRatio = ratio
         refresh()
     }
@@ -52,6 +53,7 @@ class PipController(context: Context) {
     fun enter(activity: Activity): Boolean {
         if (!_available.value) return false
         val ratio = aspectRatio ?: return false
+
         return runCatching {
             activity.enterPictureInPictureMode(
                 PictureInPictureParams.Builder().setAspectRatio(ratio.clampedForPip()).build()

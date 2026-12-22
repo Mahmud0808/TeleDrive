@@ -94,6 +94,7 @@ class TransferExecutor(
                 relay.close(e)
             }
         }
+
         while (true) {
             val received =
                 withTimeoutOrNull(STALL_TIMEOUT_MS.milliseconds) { relay.receiveCatching() }
@@ -118,6 +119,7 @@ class TransferExecutor(
             SafeLog.w(TAG, "Transfer ${transfer.id} failed unexpectedly", e)
             TransferOutcome.Failed(messages.unexpected)
         }
+
         return if (outcome is TransferOutcome.Failed && sourceGone(transfer)) {
             TransferOutcome.SourceGone
         } else {
@@ -167,6 +169,7 @@ class TransferExecutor(
         if (sizeChanged || (contentHash != null && contentHash != entity.contentHash)) {
             fileDao.upsert(entity.copy(sizeBytes = uploadSize, contentHash = contentHash))
         }
+
         val contentChanged = entity.messageId != null && (sizeChanged ||
                 (contentHash != null && entity.contentHash != null && contentHash != entity.contentHash))
         val supersededMessageId = entity.messageId
@@ -271,6 +274,7 @@ class TransferExecutor(
                         } else {
                             UploadCheck.VERIFIED
                         }
+
                         if (check == UploadCheck.DAMAGED) {
                             runCatching {
                                 telegramClient.deleteMessages(
@@ -281,6 +285,7 @@ class TransferExecutor(
                             outcome = TransferOutcome.Failed(messages.uploadDamaged, damaged = true)
                             return@collect
                         }
+
                         fileDao.setRemoteMapping(
                             id = entity.id,
                             chatId = document.chatId,
@@ -292,6 +297,7 @@ class TransferExecutor(
                         )
                         fileDao.setRemoteBase(entity.id, FileBase.of(manifest).toText())
                         publishChangesMadeDuringUpload(entity.id, manifest)
+
                         if (transfer.type == TransferType.BACKUP) {
                             backupDao.upsertRecord(
                                 BackupRecordEntity(
@@ -306,6 +312,7 @@ class TransferExecutor(
                                 )
                             )
                         }
+
                         supersededMessageId
                             ?.takeIf { it != document.messageId }
                             ?.let { stale ->
@@ -313,15 +320,18 @@ class TransferExecutor(
                                     telegramClient.deleteMessages(chatId, listOf(stale))
                                 }
                             }
+
                         finishPreview(preview, document.messageId)
                         if (check == UploadCheck.VERIFIED) {
                             releaseLocalCopy(transfer.type, entity, localPath, contentHash)
                         }
+
                         transferDao.setCompleted(transfer.id, System.currentTimeMillis())
                         outcome = TransferOutcome.Completed
                     }
                 }
             }
+
             outcome
         } catch (e: TransferControlException) {
             fileDao.setBackupStateIfLocalOnly(
@@ -340,6 +350,7 @@ class TransferExecutor(
     private suspend fun publishChangesMadeDuringUpload(id: String, uploaded: RemoteFileManifest) {
         val current = fileDao.byId(id) ?: return
         if (FileBase.of(current) == FileBase.of(uploaded)) return
+
         fileDao.markPendingPublish(listOf(id))
         publishScheduler.kick()
     }
@@ -348,8 +359,10 @@ class TransferExecutor(
         val oldMessageId = preview.entity.messageId
         val sameMessage = oldMessageId != null && oldMessageId == messageId
         if (sameMessage && !preview.contentChanged && preview.previousIcon != null) return
+
         val oldMessageKept = oldMessageId != null && !sameMessage &&
                 preview.supersededMessageId == null
+
         withContext(NonCancellable) {
             previewUploader.attach(
                 fileId = preview.entity.id,
@@ -371,9 +384,11 @@ class TransferExecutor(
         encrypt: Boolean
     ): Boolean {
         if (filePartDao.countOf(entity.id) > 0) return true
+
         val limit = runCatching { telegramClient.getLimits() }
             .getOrDefault(TelegramLimits.REGULAR)
             .maxFileBytes
+
         val plainSize = source.length()
         val uploadSize = if (encrypt) streamCrypto.storedSize(plainSize) else plainSize
         return FileParts.splits(uploadSize, limit)
@@ -437,6 +452,7 @@ class TransferExecutor(
                                 )
                                 return@collect
                             }
+
                             val first = event.parts.firstOrNull()
                                 ?: error("Upload finished with no parts")
                             event.contentHash
@@ -468,20 +484,24 @@ class TransferExecutor(
                                     )
                                 )
                             }
+
                             supersededMessageId?.let { stale ->
                                 runCatching {
                                     telegramClient.deleteMessages(chatId, listOf(stale))
                                 }
                             }
+
                             finishPreview(preview, first.messageId)
                             if (check == UploadCheck.VERIFIED) {
                                 releaseLocalCopy(transfer.type, entity, localPath, contentHash)
                             }
+
                             transferDao.setCompleted(transfer.id, System.currentTimeMillis())
                             outcome = TransferOutcome.Completed
                         }
                     }
                 }
+
             outcome
         } catch (e: TransferControlException) {
             fileDao.setBackupStateIfLocalOnly(
@@ -542,6 +562,7 @@ class TransferExecutor(
                         }
                     }
                 }
+
             outcome
         } catch (e: TransferControlException) {
             if (e.paused) TransferOutcome.Paused else TransferOutcome.Canceled
@@ -608,6 +629,7 @@ class TransferExecutor(
                         }
                     }
                 }
+
             outcome
         } catch (e: TransferControlException) {
             if (!e.paused) {
@@ -636,6 +658,7 @@ class TransferExecutor(
         val existing = withContext(Dispatchers.IO) {
             downloadWriter.findCopy(entity.name, folderPath, entity.sizeBytes, contentHash)
         } ?: return null
+
         fileDao.setLocalPath(entity.id, existing)
         transferDao.setCompleted(transfer.id, System.currentTimeMillis())
         return TransferOutcome.Completed
@@ -654,11 +677,13 @@ class TransferExecutor(
                     )
         }
         transferDao.setStage(transfer.id, null, System.currentTimeMillis())
+
         if (!intact) {
             target.discard()
             transferDao.setLocalPath(transfer.id, null)
             return TransferOutcome.Failed(messages.verifyFailed)
         }
+
         val savedPath = target.finish() ?: return TransferOutcome.Failed(messages.saveFailed)
         transferDao.setLocalPath(transfer.id, null)
         fileDao.setLocalPath(entity.id, savedPath)
@@ -709,6 +734,7 @@ class TransferExecutor(
                     }
                 }
             }
+
             source.inputStream().buffered().use { input ->
                 if (key != null) {
                     streamCrypto.decryptStream(key, input, tracked)
@@ -716,7 +742,9 @@ class TransferExecutor(
                     input.copyTo(tracked)
                 }
             }
+
             tracked.flush()
+
             val sizeMismatch = entity.sizeBytes > 0 && writtenBytes != entity.sizeBytes
             val hashMismatch = digest != null && !digest.digest()
                 .joinToString("") { "%02x".format(it) }
@@ -753,6 +781,7 @@ class TransferExecutor(
             fileDao.setLocalPath(entity.id, null)
             return
         }
+
         if (type != TransferType.BACKUP) return
         if (!settingsRepository.preferences.first().deleteAfterUpload) return
         if (fileDao.isKeptOffline(entity.id)) return
@@ -764,6 +793,7 @@ class TransferExecutor(
         ) {
             return
         }
+
         val cleanup = localCopyDeleter.delete(listOf(localPath))
         if (cleanup.deletedCount > 0) fileDao.setLocalPath(entity.id, null)
     }

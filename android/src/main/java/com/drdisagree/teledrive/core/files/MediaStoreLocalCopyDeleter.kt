@@ -35,6 +35,7 @@ class MediaStoreLocalCopyDeleter(
         for (path in paths) {
             if (deleteOne(path)) deleted++
         }
+
         return LocalCleanup(deleted)
     }
 
@@ -48,8 +49,10 @@ class MediaStoreLocalCopyDeleter(
             }.getOrDefault(false)
             if (removed) return true
         }
+
         val file = File(path)
         if (!file.exists()) return file.parentFile?.canRead() == true
+
         return runCatching { file.delete() }.getOrDefault(false).also { success ->
             if (!success) SafeLog.d(TAG, "Local copy could not be removed")
         }
@@ -57,6 +60,7 @@ class MediaStoreLocalCopyDeleter(
 
     private fun mediaUriFor(path: String): Uri? = runCatching {
         val collection = MediaStore.Files.getContentUri(externalVolume())
+
         context.contentResolver.query(
             collection,
             arrayOf(MediaStore.MediaColumns._ID),

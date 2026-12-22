@@ -29,15 +29,18 @@ class ProxyFailover(
                 .collectLatest { state ->
                     if (state != TelegramConnectionState.CONNECTING) return@collectLatest
                     if (!routingEnabled()) return@collectLatest
+
                     var tried = 0
                     while (isActive) {
                         delay(SETTLE_MS)
                         if (!routingEnabled()) return@collectLatest
+
                         val limit = proxyRepository.observeProxies().first().size
                         if (tried >= limit) {
                             SafeLog.w(TAG, "Every saved proxy was tried without connecting")
                             return@collectLatest
                         }
+
                         tried++
                         val rotated = proxyRepository.rotate()
                         if (rotated !is AppResult.Success || !rotated.value) return@collectLatest

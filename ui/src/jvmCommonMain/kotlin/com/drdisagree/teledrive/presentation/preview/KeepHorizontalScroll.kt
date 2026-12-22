@@ -27,5 +27,6 @@ fun Modifier.keepHorizontalScroll(): Modifier {
             }
         }
     }
+
     return nestedScroll(connection)
 }

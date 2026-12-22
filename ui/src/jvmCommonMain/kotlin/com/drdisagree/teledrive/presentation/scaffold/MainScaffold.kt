@@ -102,20 +102,24 @@ internal fun MainScaffold(
                 while (navController.currentBackStackEntry == null) delay(NAV_READY_POLL_MS.milliseconds)
                 true
             } == true
+
             if (graphReady) navController.navigate(Route.Channels)
         }
     }
 
     LaunchedEffect(onboardingComplete) {
         if (onboardingComplete) return@LaunchedEffect
+
         val graphReady = withTimeoutOrNull(NAV_READY_TIMEOUT_MS.milliseconds) {
             while (navController.currentBackStackEntry == null) delay(NAV_READY_POLL_MS.milliseconds)
             true
         } == true
+
         if (!graphReady) return@LaunchedEffect
         if (navController.currentDestination?.hasRoute(Route.Onboarding::class) == true) {
             return@LaunchedEffect
         }
+
         navController.navigate(Route.Onboarding) { popUpTo(0) { inclusive = true } }
     }
 
@@ -127,6 +131,7 @@ internal fun MainScaffold(
             while (navController.currentBackStackEntry == null) delay(NAV_READY_POLL_MS.milliseconds)
             true
         } == true
+
         if (!graphReady) return@LaunchedEffect
 
         when (target) {
@@ -140,11 +145,13 @@ internal fun MainScaffold(
 
             else -> Unit
         }
+
         onDestinationHandled()
     }
 
     val showRail = useRail && isTopLevel
     val railSide = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1 else -1
+
     Row(
         modifier = Modifier
             .fillMaxSize()
@@ -164,6 +171,7 @@ internal fun MainScaffold(
                 TopLevelDestination.entries.forEach { destination ->
                     val selected =
                         currentDestination.belongsTo(destination, useRail)
+
                     NavigationRailItem(
                         selected = selected,
                         onClick = {
@@ -171,6 +179,7 @@ internal fun MainScaffold(
                                 val from = TopLevelDestination.entries.indexOfFirst {
                                     currentDestination.belongsTo(it, useRail)
                                 }
+
                                 navigateTopLevel(navController, tabSwitch, from, destination)
                             }
                         },
@@ -185,6 +194,7 @@ internal fun MainScaffold(
                 }
             }
         }
+
         Box(
             modifier = Modifier
                 .weight(1f)
@@ -192,6 +202,7 @@ internal fun MainScaffold(
         ) {
             val navBackdrop = if (LocalLiquidGlass.current) rememberGlassBackdrop() else null
             val filesFab = remember { FilesFabState() }
+
             CompositionLocalProvider(
                 LocalBottomBarHeight provides if (showRail) 0.dp else BottomBarHeight,
                 LocalFilesFab provides filesFab
@@ -216,8 +227,10 @@ internal fun MainScaffold(
                     verticalTabMotion = useRail
                 )
             }
+
             if (!useRail) {
                 var navSlots by remember { mutableStateOf(emptyMap<Int, DpRect>()) }
+
                 val topLevelIndex = TopLevelDestination.entries.indexOfFirst { destination ->
                     currentDestination.belongsTo(destination, useRail)
                 }
@@ -225,6 +238,7 @@ internal fun MainScaffold(
                 LaunchedEffect(topLevelIndex) {
                     if (topLevelIndex >= 0) selectedNavIndex = topLevelIndex
                 }
+
                 androidx.compose.animation.AnimatedVisibility(
                     visible = isTopLevel,
                     enter = slideInVertically(barSlideSpec()) { height -> height } +
@@ -246,11 +260,13 @@ internal fun MainScaffold(
                     )
                 }
             }
+
             NoticeHost(
                 bottomInset = if (!useRail && isTopLevel) BottomBarHeight else 0.dp,
                 backdrop = navBackdrop,
                 modifier = Modifier.align(Alignment.BottomCenter)
             )
+
             FilesFabHost(
                 state = filesFab,
                 onFilesScreen = currentDestination?.hasRoute(Route.Files::class) == true,
@@ -274,6 +290,7 @@ private fun barSlideSpec() = tween<IntOffset>(
 private fun NavDestination?.belongsTo(destination: TopLevelDestination, rail: Boolean): Boolean {
     if (this == null) return false
     if (hasRoute(destination.route::class)) return true
+
     return when (destination) {
         TopLevelDestination.GALLERY -> hasRoute(Route.GalleryAlbum::class)
         TopLevelDestination.SETTINGS -> rail && (

@@ -24,6 +24,7 @@ class ProxyProbe(
             Socket().use { socket ->
                 socket.connect(InetSocketAddress(proxy.host, proxy.port), CONNECT_TIMEOUT_MS)
                 socket.soTimeout = READ_TIMEOUT_MS
+
                 when (proxy.type) {
                     TelegramProxyType.SOCKS5 -> socks5(socket, proxy)
                     TelegramProxyType.HTTP -> http(socket, proxy)
@@ -47,6 +48,7 @@ class ProxyProbe(
                 byteArrayOf(SOCKS_VERSION, 1, AUTH_NONE)
             }
         )
+
         val greeting = input.readExactly(2) ?: return ProxyProbeResult.REACHABLE
         if (greeting[0] != SOCKS_VERSION) return ProxyProbeResult.REACHABLE
 
@@ -54,6 +56,7 @@ class ProxyProbe(
             AUTH_NONE -> Unit
             AUTH_LOGIN -> {
                 if (!offersLogin) return ProxyProbeResult.REACHABLE
+
                 val login = ByteArrayOutputStream()
                 login.write(1)
                 username.toByteArray().let {
@@ -64,6 +67,7 @@ class ProxyProbe(
                     login.write(it.size)
                     login.write(it)
                 }
+
                 output.writeAll(login.toByteArray())
                 val accepted = input.readExactly(2) ?: return ProxyProbeResult.REACHABLE
                 if (accepted[1] != STATUS_OK) return ProxyProbeResult.REACHABLE
@@ -92,12 +96,14 @@ class ProxyProbe(
         val request = StringBuilder()
             .append("CONNECT ").append(target).append(" HTTP/1.1\r\n")
             .append("Host: ").append(target).append("\r\n")
+
         val username = proxy.username.orEmpty()
         val password = proxy.password.orEmpty()
         if (username.isNotEmpty() || password.isNotEmpty()) {
             val credentials = Base64.encode("$username:$password".toByteArray())
             request.append("Proxy-Authorization: Basic ").append(credentials).append("\r\n")
         }
+
         request.append("\r\n")
         socket.getOutputStream().writeAll(request.toString().toByteArray())
 
@@ -139,6 +145,7 @@ class ProxyProbe(
             if (read == -1) return null
             filled += read
         }
+
         return buffer
     }
 
@@ -150,6 +157,7 @@ class ProxyProbe(
             if (byte == '\n'.code) break
             if (byte != '\r'.code) line.write(byte)
         }
+
         return line.toString(Charsets.ISO_8859_1.name())
     }
 

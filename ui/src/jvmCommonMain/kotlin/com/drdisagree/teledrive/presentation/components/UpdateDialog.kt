@@ -39,6 +39,7 @@ fun UpdateDialog(
             FocusRingHost {
                 Box {
                     val notesScroll = rememberScrollState()
+
                     Column(modifier = Modifier.verticalScroll(notesScroll)) {
                         Text(
                             text = stringResource(
@@ -49,6 +50,7 @@ fun UpdateDialog(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+
                         if (release.notes.isNotBlank()) {
                             Spacer(Modifier.height(12.dp))
                             MarkdownText(
@@ -57,6 +59,7 @@ fun UpdateDialog(
                             )
                         }
                     }
+
                     VerticalScrollbar(notesScroll)
                 }
             }

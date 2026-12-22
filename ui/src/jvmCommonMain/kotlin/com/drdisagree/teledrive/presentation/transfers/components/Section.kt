@@ -25,6 +25,7 @@ internal fun LazyListScope.section(
     content: @Composable (TransferTask) -> Unit
 ) {
     if (transfers.isEmpty()) return
+
     item(key = "header-$sectionKey") {
         Text(
             text = title,
@@ -34,9 +35,11 @@ internal fun LazyListScope.section(
                 .semantics { heading() }
         )
     }
+
     items(transfers, key = { "$sectionKey-${it.id}" }) { transfer ->
         content(transfer)
     }
+
     val hidden = total - transfers.size
     if (hidden > 0) {
         item(key = "more-$sectionKey") {

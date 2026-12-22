@@ -34,6 +34,7 @@ kotlin {
                 implementation(libs.kitepdf.epub)
             }
         }
+
         named("androidMain") {
             dependsOn(jvmCommonMain)
             dependencies {
@@ -41,9 +42,11 @@ kotlin {
                 implementation(libs.google.android.material)
             }
         }
+
         named("desktopMain") {
             dependsOn(jvmCommonMain)
         }
+
         named("desktopTest") {
             dependencies {
                 implementation(compose.desktop.currentOs)
@@ -52,6 +55,7 @@ kotlin {
                 implementation(libs.kotlinx.coroutines.test)
             }
         }
+
         commonMain {
             dependencies {
                 api(project(":shared"))

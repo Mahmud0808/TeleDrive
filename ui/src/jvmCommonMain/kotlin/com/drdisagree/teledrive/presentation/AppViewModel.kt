@@ -71,6 +71,7 @@ class AppViewModel(
 
     @Volatile
     private var driveReady = false
+
     private var following: Job? = null
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -105,19 +106,24 @@ class AppViewModel(
             val started = telegramAuthRepository.startFromStoredCredentials()
             if (started is AppResult.Failure) _sessionBroken.value = true
         }
+
         checkForUpdate()
+
         updateNotices.found
             .onEach { release -> _pendingUpdate.value = release }
             .launchIn(viewModelScope)
+
         telegramAuthRepository.sessionRevoked
             .onEach { if (uiState.value.onboardingComplete) _sessionRevoked.value = true }
             .launchIn(viewModelScope)
+
         combine(telegramAuthRepository.authState, uiState) { auth, ui ->
             !ui.loading && ui.onboardingComplete && auth == TelegramAuthState.WaitingForPhoneNumber
         }
             .filter { it }
             .onEach { _sessionRevoked.value = true }
             .launchIn(viewModelScope)
+
         combine(
             telegramAuthRepository.authState.map { it == TelegramAuthState.Ready },
             uiState.map { it.onboardingComplete }
@@ -132,10 +138,12 @@ class AppViewModel(
             .filter { it }
             .onEach {
                 channelRepository.refreshKnown()
+
                 if (channelRepository.activeDriveMissing()) {
                     _driveMissing.tryEmit(Unit)
                     return@onEach
                 }
+
                 driveReady = true
                 syncRepository.syncOnStart()
                 catchUpBackup()
@@ -207,6 +215,7 @@ class AppViewModel(
                     )
                 }
             }
+
             _sessionBroken.value = false
             _sessionRevoked.value = false
         }

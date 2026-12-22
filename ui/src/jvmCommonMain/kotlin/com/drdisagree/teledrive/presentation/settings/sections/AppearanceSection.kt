@@ -87,19 +87,26 @@ import org.jetbrains.compose.resources.stringResource
 internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewModel) {
     val prefs = state.preferences
     val capabilities = LocalPlatformCapabilities.current
+
     var showThemeDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
+
     val iconOptions = LocalLauncherIconOptions.current
     val iconLabels = LauncherIcon.entries.zip(stringArrayResource(Res.array.launcher_icon_labels)).toMap()
+
     var showStyleDialog by remember { mutableStateOf(false) }
+
     val colorLabels = ThemeColor.entries.zip(stringArrayResource(Res.array.theme_color_labels)).toMap()
     val styleLabels = ThemeStyle.entries.zip(stringArrayResource(Res.array.theme_style_labels))
+
     val languageLabels = stringArrayResource(Res.array.language_labels)
     val languageOptions = remember(languageLabels) {
         val collator = Collator.getInstance(Locale.ROOT)
         val options = AppLanguage.entries.zip(languageLabels)
+
         options.take(1) + options.drop(1).sortedWith(compareBy(collator) { it.second })
     }
+
     val themeColors = ThemeColor.entries.filter { it != ThemeColor.AUTO || capabilities.supportsDynamicColor }
     val themeColor = prefs.themeColor?.takeIf { it in themeColors }
         ?: if (capabilities.supportsDynamicColor) ThemeColor.AUTO else ThemeColor.BLUE
@@ -153,6 +160,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
             )
         }
     }
+
     if (iconOptions != null) {
         SettingsGroup(stringResource(Res.string.settings_app_icon)) {
             add {
@@ -165,6 +173,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
             }
         }
     }
+
     SettingsGroup(stringResource(Res.string.settings_group_colors)) {
         add {
             ThemeColorPicker(
@@ -175,6 +184,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
                 onSelect = { choice -> viewModel.update { it.copy(themeColor = choice) } }
             )
         }
+
         add {
             SettingsClickRow(
                 icon = Icons.Filled.Palette,
@@ -189,6 +199,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
             )
         }
     }
+
     SettingsGroup(stringResource(Res.string.settings_group_display)) {
         add {
             SettingsClickRow(
@@ -202,6 +213,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
                 onClick = { showThemeDialog = true }
             )
         }
+
         add {
             SettingsSwitchRow(
                 icon = Icons.Filled.Contrast,
@@ -212,6 +224,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
                 onChange = { value -> viewModel.update { it.copy(pureBlack = value) } }
             )
         }
+
         add(visible = liquidGlassSupported) {
             SettingsSwitchRow(
                 icon = Icons.Filled.BlurOn,
@@ -221,6 +234,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
                 onChange = { value -> viewModel.update { it.copy(liquidGlass = value) } }
             )
         }
+
         add(visible = liquidGlassSupported && prefs.liquidGlass) {
             SettingsSwitchRow(
                 icon = Icons.Filled.BatterySaver,
@@ -233,6 +247,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
             )
         }
     }
+
     SettingsGroup(stringResource(Res.string.settings_group_layout)) {
         add {
             SettingsSwitchRow(
@@ -246,6 +261,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
                 }
             )
         }
+
         add(visible = prefs.viewMode == ViewMode.GRID) {
             SettingsSliderRow(
                 icon = Icons.Filled.ViewColumn,
@@ -255,6 +271,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
                 onChange = { value -> viewModel.update { it.copy(gridSize = value) } }
             )
         }
+
         add {
             SettingsSwitchRow(
                 icon = Icons.Filled.ViewModule,
@@ -267,6 +284,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
                 }
             )
         }
+
         add(visible = prefs.galleryViewMode == ViewMode.GRID) {
             SettingsSliderRow(
                 icon = Icons.Filled.ViewComfy,
@@ -276,6 +294,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
                 onChange = { value -> viewModel.update { it.copy(galleryGridSize = value) } }
             )
         }
+
         add(visible = prefs.viewMode == ViewMode.LIST || prefs.galleryViewMode == ViewMode.LIST) {
             SettingsSwitchRow(
                 icon = Icons.Filled.UnfoldLess,
@@ -293,6 +312,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
             )
         }
     }
+
     SettingsGroup(stringResource(Res.string.settings_group_content)) {
         add {
             SettingsSwitchRow(
@@ -303,6 +323,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
                 onChange = { value -> viewModel.update { it.copy(linkPreviews = value) } }
             )
         }
+
         add {
             SettingsSwitchRow(
                 icon = Icons.Filled.History,
@@ -312,6 +333,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
                 onChange = { value -> viewModel.update { it.copy(showRecentFiles = value) } }
             )
         }
+
         add {
             SettingsSwitchRow(
                 icon = Icons.Filled.VisibilityOff,
@@ -321,6 +343,7 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
                 onChange = { value -> viewModel.update { it.copy(showHiddenFiles = value) } }
             )
         }
+
         add {
             SettingsSwitchRow(
                 icon = Icons.Filled.Archive,

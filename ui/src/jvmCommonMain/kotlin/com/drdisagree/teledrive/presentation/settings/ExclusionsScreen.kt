@@ -138,6 +138,7 @@ fun ExclusionsScreen(
             )
             return@GlassScaffold
         }
+
         val keyboard = rememberKeyboardCollection(listState)
         val shortcuts = CollectionShortcuts(
             onToggleSelect = { index ->
@@ -146,6 +147,7 @@ fun ExclusionsScreen(
             onDelete = { index -> exclusions.getOrNull(index)?.let { exclusionToRemove = it } },
             onBack = onBack
         )
+
         Box {
             LazyColumn(
                 state = listState,
@@ -157,6 +159,7 @@ fun ExclusionsScreen(
                 itemsIndexed(exclusions, key = { _, it -> it.id }) { index, exclusion ->
                     val interactionSource = remember { MutableInteractionSource() }
                     val actions = Modifier.focusProperties { canFocus = keyboard.current == index }
+
                     Row(
                         modifier = Modifier
                             .keyboardCollectionItem(keyboard, index)
@@ -179,16 +182,19 @@ fun ExclusionsScreen(
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
+
                             Text(
                                 text = labelFor(exclusion.type),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
+
                         Switch(
                             checked = exclusion.enabled,
                             onCheckedChange = null
                         )
+
                         IconTooltip(label = stringResource(Res.string.settings_remove)) {
                             IconButton(onClick = { exclusionToRemove = exclusion }, modifier = actions) {
                                 Icon(
@@ -200,7 +206,14 @@ fun ExclusionsScreen(
                     }
                 }
             }
-            VerticalScrollbar(listState, PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()))
+
+            VerticalScrollbar(
+                listState,
+                PaddingValues(
+                    top = padding.calculateTopPadding(),
+                    bottom = padding.calculateBottomPadding()
+                )
+            )
         }
     }
 

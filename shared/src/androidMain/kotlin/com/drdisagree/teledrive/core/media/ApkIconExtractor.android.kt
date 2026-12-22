@@ -14,11 +14,14 @@ internal actual fun platformApkIconBytes(file: File): ByteArray? = runCatching {
         .getMethod("currentApplication")
         .invoke(null) as? Context
         ?: return null
+
     val packageManager = context.packageManager
     val info = packageManager.getPackageArchiveInfo(file.absolutePath, 0)
     val appInfo = info?.applicationInfo ?: return null
+
     appInfo.sourceDir = file.absolutePath
     appInfo.publicSourceDir = file.absolutePath
+
     val drawable = appInfo.loadIcon(packageManager) ?: return null
 
     val bitmap = if (drawable is BitmapDrawable && drawable.bitmap != null) {
@@ -32,6 +35,7 @@ internal actual fun platformApkIconBytes(file: File): ByteArray? = runCatching {
             drawable.draw(canvas)
         }
     }
+
     ByteArrayOutputStream().use { output ->
         bitmap.compress(Bitmap.CompressFormat.PNG, 100, output)
         output.toByteArray()

@@ -85,6 +85,7 @@ fun PdfViewer(
         value = result
         awaitDispose { result.getOrNull()?.close() }
     }
+
     val current = opened
     when {
         current == null -> LoadingState(modifier)
@@ -118,12 +119,14 @@ private fun PdfDocumentView(
     val copy: (String) -> Unit = { text ->
         scope.launch { clipboard.setClipEntry(plainTextClipEntry(text)) }
     }
+
     var searching by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     var searchedQuery by remember { mutableStateOf("") }
     var hits by remember { mutableStateOf<List<KiteSearchHit>>(emptyList()) }
     var currentHit by remember { mutableIntStateOf(0) }
     val currentColor = MaterialTheme.colorScheme.primary.copy(alpha = CURRENT_HIT_ALPHA)
+
     var layoutPadding by remember { mutableStateOf(contentPadding) }
     LaunchedEffect(state, contentPadding) {
         snapshotFlow { state.isZoomed }.first { !it }
@@ -136,6 +139,7 @@ private fun PdfDocumentView(
             searchedQuery = ""
             return@LaunchedEffect
         }
+
         delay(SEARCH_DEBOUNCE_MS)
         val found = withContext(Dispatchers.Default) {
             pdf.search(query, KiteSearchOptions())
@@ -143,14 +147,17 @@ private fun PdfDocumentView(
                 .take(MAX_HITS)
                 .toList()
         }
+
         currentHit = 0
         hits = found
         searchedQuery = query
     }
+
     LaunchedEffect(hits) { state.searchHighlights = hits }
     LaunchedEffect(hits, currentHit) {
         val hit = hits.getOrNull(currentHit)
         state.highlights = hit?.let { listOf(KiteHighlight(hit = it, color = currentColor)) }.orEmpty()
+
         if (hit != null && hit.pageIndex !in state.visiblePages) {
             state.animateScrollToPage(hit.pageIndex)
         }
@@ -170,6 +177,7 @@ private fun PdfDocumentView(
             .onPreviewKeyEvent { event ->
                 val shortcut = event.type == KeyEventType.KeyDown &&
                     (event.isCtrlPressed || event.isMetaPressed)
+
                 when {
                     shortcut && event.key == Key.F && pdf != null -> {
                         searching = true
@@ -200,6 +208,7 @@ private fun PdfDocumentView(
     ) {
         val copyLabel = stringResource(Res.string.preview_pdf_copy)
         if (pdf != null) PdfPageUnderlay(state = state, document = pdf, color = PAGE_COLOR)
+
         KiteDocView(
             state = state,
             modifier = Modifier.fillMaxSize(),
@@ -215,12 +224,14 @@ private fun PdfDocumentView(
                 )
             }
         )
+
         PdfScrollIndicator(
             state = state,
             document = pdf,
             contentPadding = contentPadding,
             showPageNumber = !searching
         )
+
         if (searching) {
             PdfSearchBar(
                 query = query,
@@ -254,6 +265,7 @@ private fun PdfDocumentView(
                     val fullscreenLabel = stringResource(
                         if (active) Res.string.player_exit_full_screen else Res.string.player_full_screen
                     )
+
                     IconTooltip(label = fullscreenLabel) {
                         SmallFloatingActionButton(onClick = onToggleFullscreen) {
                             Icon(
@@ -263,6 +275,7 @@ private fun PdfDocumentView(
                         }
                     }
                 }
+
                 if (pdf != null) {
                     val searchLabel = stringResource(Res.string.preview_pdf_search)
                     IconTooltip(label = searchLabel) {

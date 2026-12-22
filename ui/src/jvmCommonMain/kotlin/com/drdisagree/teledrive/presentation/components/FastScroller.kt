@@ -95,9 +95,11 @@ private fun FastScroller(
             val columns = lines.maxOf { it.itemCount }.coerceAtLeast(1)
             val layout = currentModel ?: LineModel.uniform(target.totalItems, columns)
             heights.record(layout, lines)
+
             val content = heights.total(layout) - target.spacing + target.padding
             val maxScroll = (content - target.viewport).coerceAtLeast(1f)
             val scrolled = heights.before(layout, layout.lineOf(first.firstIndex)) - first.top
+
             ScrollGeometry(layout, scrolled, maxScroll)
         }
     }
@@ -105,6 +107,7 @@ private fun FastScroller(
     val scrollable by remember(target) {
         derivedStateOf { target.canScrollForward || target.canScrollBackward }
     }
+
     val progress by remember(target) {
         derivedStateOf {
             when {
@@ -123,6 +126,7 @@ private fun FastScroller(
             shown = false
         }
     }
+
     val alpha by animateFloatAsState(if (shown && scrollable) 1f else 0f, label = "scroller")
     val active = alpha > 0f
 
@@ -135,8 +139,10 @@ private fun FastScroller(
             val index = current.model.startOf(line)
             scope.launch { target.scrollToItem(index, offset.roundToInt()) }
         }
+
         Unit
     }
+
     val trackWidth = if (alwaysVisible) FastScrollerGutter else TOUCH_TRACK_WIDTH
     val position = if (dragging) dragFraction else progress
     val bubble = if (dragging && label != null) {
@@ -148,12 +154,15 @@ private fun FastScroller(
     } else {
         null
     }
+
     val haptics = LocalHapticFeedback.current
     var lastBubble by remember { mutableStateOf<String?>(null) }
+
     LaunchedEffect(bubble) {
         if (bubble != null && lastBubble != null && bubble != lastBubble) {
             haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
         }
+
         lastBubble = bubble
     }
 
@@ -209,6 +218,7 @@ private fun FastScroller(
                     shape = RoundedCornerShape(50)
                 )
         )
+
         if (bubble != null) {
             Surface(
                 shape = RoundedCornerShape(50),

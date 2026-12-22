@@ -32,6 +32,7 @@ import androidx.compose.material.icons.automirrored.filled.OpenInNew
 @Composable
 internal fun ApiGuideDialog(onDismiss: () -> Unit) {
     val uriHandler = LocalUriHandler.current
+
     GlassAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.onboarding_get_api_keys)) },
@@ -59,12 +60,14 @@ internal fun ApiGuideDialog(onDismiss: () -> Unit) {
                             }
                         }
                     }
+
                     InstructionCard(number = 2) {
                         Text(
                             stringResource(Res.string.onboarding_choose_api_dev_tools),
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
+
                     InstructionCard(number = 3) {
                         Text(
                             stringResource(Res.string.onboarding_copy_api_keys),

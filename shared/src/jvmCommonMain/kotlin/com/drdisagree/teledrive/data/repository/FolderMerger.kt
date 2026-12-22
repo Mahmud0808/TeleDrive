@@ -32,11 +32,13 @@ class FolderMerger(
             folderDao.reparentChildren(fromId, toId, now)
             folderDao.retargetTrashedChildren(fromId, toId, now)
         }
+
         mergedFolders.record(fromId, toId)
     }
 
     private suspend fun mergeAll(chatId: Long): Int {
         var merged = 0
+
         repeat(MAX_PASSES) {
             val groups = folderDao.allFolders(chatId)
                 .filter { it.trashedAt == null }
@@ -44,25 +46,39 @@ class FolderMerger(
                 .values
                 .filter { it.size > 1 }
             if (groups.isEmpty()) return merged
+
             val now = System.currentTimeMillis()
             for (group in groups) {
                 val ordered = group.sortedWith(compareBy<FolderEntity>({ it.createdAt }, { it.id }))
                 val survivor = ordered.first()
+
                 ordered.drop(1).forEach { loser ->
                     fileDao.moveAllBetweenFolders(loser.id, survivor.id)
                     fileDao.retargetTrashedBetweenFolders(loser.id, survivor.id)
                     folderDao.reparentChildren(loser.id, survivor.id, now)
                     folderDao.retargetTrashedChildren(loser.id, survivor.id, now)
+
                     tombstoneDao.upsert(
-                        listOf(FolderTombstoneEntity(loser.id, chatId, now, mergedInto = survivor.id, pendingPublish = true))
+                        listOf(
+                            FolderTombstoneEntity(
+                                id = loser.id,
+                                chatId = chatId,
+                                deletedAt = now,
+                                mergedInto = survivor.id,
+                                pendingPublish = true
+                            )
+                        )
                     )
+
                     folderDao.delete(loser.id)
                     mergedFolders.record(loser.id, survivor.id)
                     merged++
                 }
             }
+
             folderDao.markPendingPublish()
         }
+
         return merged
     }
 

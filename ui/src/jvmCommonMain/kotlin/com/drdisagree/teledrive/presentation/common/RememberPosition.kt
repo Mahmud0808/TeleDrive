@@ -20,11 +20,13 @@ fun LazyGridState.rememberPosition(position: ListPosition, itemCount: Int) {
 
     LaunchedEffect(this, itemCount, restored) {
         if (restored || itemCount == 0) return@LaunchedEffect
+
         val target = position.index
         if (target == 0 && position.offset == 0) {
             restored = true
             return@LaunchedEffect
         }
+
         scrollToItem(minOf(target, itemCount - 1), position.offset)
         if (itemCount > target) restored = true
     }
@@ -41,11 +43,13 @@ fun LazyListState.rememberPosition(position: ListPosition, itemCount: Int) {
 
     LaunchedEffect(this, itemCount, restored) {
         if (restored || itemCount == 0) return@LaunchedEffect
+
         val target = position.index
         if (target == 0 && position.offset == 0) {
             restored = true
             return@LaunchedEffect
         }
+
         scrollToItem(minOf(target, itemCount - 1), position.offset)
         if (itemCount > target) restored = true
     }

@@ -65,6 +65,7 @@ internal fun TransferRow(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val actions = Modifier.focusProperties { canFocus = actionsFocusable }
+
     Card(
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -78,6 +79,7 @@ internal fun TransferRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TransferThumbnail(transfer = transfer)
                 Spacer(Modifier.width(12.dp))
+
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = transfer.displayName,
@@ -85,6 +87,7 @@ internal fun TransferRow(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+
                     Text(
                         text = buildString {
                             append(
@@ -97,6 +100,7 @@ internal fun TransferRow(
                             )
                             append(" · ")
                             append(Formatters.bytes(transfer.sizeBytes))
+
                             transfer.errorMessage?.let {
                                 append(" · ")
                                 append(it)
@@ -112,6 +116,7 @@ internal fun TransferRow(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
+
                 if (primaryIcon != null && onPrimary != null) {
                     IconTooltip(label = primaryLabel.orEmpty()) {
                         IconButton(onClick = onPrimary, modifier = actions) {
@@ -119,12 +124,14 @@ internal fun TransferRow(
                         }
                     }
                 }
+
                 if (onCancel != null) {
                     val cancelLabel = if (transfer.state.isTerminal) {
                         stringResource(Res.string.common_dismiss)
                     } else {
                         stringResource(Res.string.common_cancel)
                     }
+
                     IconTooltip(label = cancelLabel) {
                         IconButton(onClick = onCancel, modifier = actions) {
                             Icon(
@@ -135,6 +142,7 @@ internal fun TransferRow(
                     }
                 }
             }
+
             if (transfer.state == TransferState.RUNNING ||
                 transfer.state == TransferState.PAUSED
             ) {
@@ -144,6 +152,7 @@ internal fun TransferRow(
                     amplitude = { if (transfer.state == TransferState.RUNNING) 1f else 0f },
                     modifier = Modifier.fillMaxWidth()
                 )
+
                 Spacer(Modifier.height(6.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -158,6 +167,7 @@ internal fun TransferRow(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
                     )
+
                     Text(
                         text = transferRate(transfer),
                         style = MaterialTheme.typography.labelSmall,
@@ -173,6 +183,7 @@ internal fun TransferRow(
 @Composable
 private fun transferRate(transfer: TransferTask): String {
     val stage = transfer.stage
+
     if (stage != null) {
         return stringResource(
             when (stage) {
@@ -182,7 +193,9 @@ private fun transferRate(transfer: TransferTask): String {
             }
         )
     }
+
     if (transfer.state != TransferState.RUNNING || transfer.speedBytesPerSecond <= 0) return ""
+
     val speed = Formatters.speed(transfer.speedBytesPerSecond)
     val seconds = transfer.etaSeconds ?: return speed
     val eta = when {
@@ -190,5 +203,6 @@ private fun transferRate(transfer: TransferTask): String {
         seconds < 3600 -> stringResource(Res.string.transfer_eta_minutes, seconds / 60, seconds % 60)
         else -> stringResource(Res.string.transfer_eta_hours, seconds / 3600, (seconds % 3600) / 60)
     }
+
     return "$speed · $eta"
 }

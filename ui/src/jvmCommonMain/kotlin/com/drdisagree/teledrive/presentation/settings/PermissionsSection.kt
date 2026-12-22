@@ -30,6 +30,7 @@ fun PermissionsSection(permissionChecker: PermissionChecker) {
                 statuses = permissionChecker.statuses()
             }
         }
+
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }

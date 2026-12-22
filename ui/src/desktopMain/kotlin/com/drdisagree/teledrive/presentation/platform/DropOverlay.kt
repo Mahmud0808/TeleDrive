@@ -34,6 +34,7 @@ internal fun DropOverlay(indication: DropIndication, modifier: Modifier = Modifi
         exit = fadeOut()
     ) {
         val rejected = indication == DropIndication.FOLDERS
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -64,6 +65,7 @@ internal fun DropOverlay(indication: DropIndication, modifier: Modifier = Modifi
                             MaterialTheme.colorScheme.primary
                         }
                     )
+
                     Text(
                         text = stringResource(
                             if (rejected) {

@@ -37,6 +37,7 @@ fun TrackPickerSheet(
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 8.dp)
             )
+
             if (offLabel != null) {
                 TrackRow(
                     label = offLabel,
@@ -45,6 +46,7 @@ fun TrackPickerSheet(
                     onClick = onSelectOff
                 )
             }
+
             tracks.forEach { track ->
                 TrackRow(
                     label = track.label,
@@ -53,6 +55,7 @@ fun TrackPickerSheet(
                     onClick = { onSelect(track) }
                 )
             }
+
             Box(
                 modifier = Modifier
                     .navigationBarsPadding()

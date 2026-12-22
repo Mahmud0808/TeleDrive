@@ -136,6 +136,7 @@ class BackupHoldDrainTest {
                     addedAt = 1
                 )
             )
+
             queue("upload", TransferType.UPLOAD, fileId = "file")
 
             drainer(UserPreferences(), charging = true).drain(isStopped = { false }, onTerminalFailure = {})
@@ -187,6 +188,7 @@ class BackupHoldDrainTest {
     ): TransferQueueDrainer {
         val settings = FakeSettings(prefs.copy(transferRetryCount = 0))
         val codec = ManifestCodec(StreamCrypto(), testDriveKeys())
+
         val partUploader = PartUploader(
             storagePaths = unused(),
             telegramClient = unused(),
@@ -199,6 +201,7 @@ class BackupHoldDrainTest {
             pendingDeleteDao = database.pendingDeleteDao(),
             publishScheduler = unused()
         )
+
         val executor = TransferExecutor(
             messages = namedErrorMessages(),
             storagePaths = unused(),
@@ -228,6 +231,7 @@ class BackupHoldDrainTest {
             uploadVerifier = UploadVerifier(unused(), StreamCrypto(), testDriveKeys()),
             publishScheduler = CountingScheduler()
         )
+
         return TransferQueueDrainer(
             transferDao = transfers,
             fileDao = database.fileDao(),

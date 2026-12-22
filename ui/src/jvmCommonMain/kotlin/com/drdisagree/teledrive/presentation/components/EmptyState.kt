@@ -43,12 +43,14 @@ fun EmptyState(
             modifier = Modifier.size(56.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
         Spacer(Modifier.height(16.dp))
         Text(
             text = title,
             style = MaterialTheme.typography.titleLarge,
             textAlign = TextAlign.Center
         )
+
         description?.let {
             Spacer(Modifier.height(8.dp))
             Text(
@@ -58,6 +60,7 @@ fun EmptyState(
                 textAlign = TextAlign.Center
             )
         }
+
         if (actionLabel != null && onAction != null) {
             Spacer(Modifier.height(20.dp))
             Button(onClick = onAction, shapes = ButtonDefaults.shapes()) {

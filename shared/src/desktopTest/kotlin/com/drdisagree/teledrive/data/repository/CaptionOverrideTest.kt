@@ -63,6 +63,7 @@ class CaptionOverrideTest {
         refuseEdits()
         rename("f1", "b.webp")
         drainer().drain(isStopped = { false })
+
         val first = overrides.byMessage(TEST_CHAT, 20)!!
         var edits = 0
         telegram.onEditCaption = { edits++ }
@@ -111,6 +112,7 @@ class CaptionOverrideTest {
             assertTrue(failure.message, result is AppResult.Failure)
             assertNull(failure.message, overrides.byMessage(TEST_CHAT, 20))
         }
+
         val rateLimited = (publisher().publish(files.byId("f1")!!) as AppResult.Failure).error
         assertEquals(AppError.RateLimited(3), rateLimited)
     }
@@ -141,6 +143,7 @@ class CaptionOverrideTest {
         val sync = harness.newSync()
         telegram.documents = listOf(document(20, harness.caption(manifest("f1", "a.webp"))))
         sync.fullResync()
+
         telegram.publishFolderState(
             RemoteFolderState(
                 captionOverrides = listOf(
@@ -216,8 +219,13 @@ class CaptionOverrideTest {
     fun `pulling applies saved changes while folder edits wait to be pushed`() = runBlocking {
         database.folderDao().upsert(
             FolderEntity(
-                id = "trips", chatId = TEST_CHAT, parentId = null, name = "Trips",
-                createdAt = 1_000, modifiedAt = 1_000, changedAt = 1_000
+                id = "trips",
+                chatId = TEST_CHAT,
+                parentId = null,
+                name = "Trips",
+                createdAt = 1_000,
+                modifiedAt = 1_000,
+                changedAt = 1_000
             )
         )
         database.folderDao().markPendingPublish()
@@ -341,23 +349,28 @@ class CaptionOverrideTest {
                 override fun wasRecreated(name: String) = false
                 override fun get(name: String) = store[name]
                 override fun exists(name: String) = name in store
+
                 override fun store(name: String, key: ByteArray) {
                     store[name] = key
                 }
             }
         )
+
         harness.use { encryptedRenameSurvives(it) }
     }
 
     private suspend fun encryptedRenameSurvives(harness: SyncHarness) {
         val files = harness.database.fileDao()
         val telegram = harness.telegram
+
         harness.driveKeys.markOwnKey(TEST_CHAT)
         harness.driveKeys.createOwnKey(TEST_CHAT)
+
         val encrypted = manifest("f1", "a.webp").copy(encrypted = true)
         telegram.documents = listOf(document(20, harness.codec.encode(encrypted, encrypt = true, chatId = TEST_CHAT)))
         harness.newSync().fullResync()
         assertTrue(files.byId("f1")!!.isEncrypted)
+
         telegram.onEditCaption = { throw TelegramException(400, "MESSAGE_ID_INVALID") }
         files.rename("f1", "b.webp", NameSortKey.of("b.webp"), System.currentTimeMillis())
         files.markPendingPublish(listOf("f1"))
@@ -367,6 +380,7 @@ class CaptionOverrideTest {
         val saved = harness.database.captionOverrideDao().byMessage(TEST_CHAT, 20)!!.caption
         assertFalse(saved.contains("b.webp"))
         assertEquals("b.webp", harness.codec.decode(saved, TEST_CHAT)!!.name)
+
         harness.newSync().fullResync()
         assertEquals("b.webp", files.byId("f1")!!.name)
     }
@@ -380,6 +394,7 @@ class CaptionOverrideTest {
             document(10, harness.caption(FileParts.asFirstPart(whole, 3)), FileParts.PART_SIZE)
         )
         harness.newSync().fullResync()
+
         refuseEdits()
         rename(SPLIT_ID, "renamed.webp")
 
@@ -388,6 +403,7 @@ class CaptionOverrideTest {
         val saved = decode(overrides.byMessage(TEST_CHAT, 10)!!.caption)
         assertEquals("renamed.webp", saved.name)
         assertEquals(3, saved.partCount)
+
         harness.newSync().fullResync()
         assertEquals("renamed.webp", files.byId(SPLIT_ID)!!.name)
         assertEquals(listOf(0, 1, 2), database.filePartDao().partsOf(SPLIT_ID).map { it.partIndex })
@@ -408,6 +424,7 @@ class CaptionOverrideTest {
         refuseEdits()
         rename("f1", "b.webp")
         drainer().drain(isStopped = { false })
+
         val far = System.currentTimeMillis() + 3_600_000
         var raced = false
         val racing = object : CaptionOverrideDao by overrides {
@@ -426,11 +443,13 @@ class CaptionOverrideTest {
                         chatId, messageId, "remote", far, false, expectedClock, expectedCaption
                     )
                 }
+
                 return overrides.replaceIfUnchanged(
                     chatId, messageId, caption, clock, pending, expectedClock, expectedCaption
                 )
             }
         }
+
         rename("f1", "c.webp")
 
         FileManifestPublisher(telegram, harness.codec, harness.folderPaths, database.filePartDao(), racing)
@@ -448,7 +467,16 @@ class CaptionOverrideTest {
         syncOne(manifest("f1", "a.webp"))
         telegram.onFetch = {
             telegram.onFetch = {}
-            put(listOf(CaptionOverrideEntity(TEST_CHAT, 20, harness.caption(manifest("f1", "b.webp", modifiedAt = 3_000)), 5_000)))
+            put(
+                listOf(
+                    CaptionOverrideEntity(
+                        chatId = TEST_CHAT,
+                        messageId = 20,
+                        caption = harness.caption(manifest("f1", "b.webp", modifiedAt = 3_000)),
+                        clock = 5_000
+                    )
+                )
+            )
         }
 
         harness.newSync().fullResync()
@@ -462,6 +490,7 @@ class CaptionOverrideTest {
         refuseEdits()
         rename("f1", "b.webp")
         drainer().drain(isStopped = { false })
+
         telegram.onUpload = {
             telegram.onUpload = {}
             rename("f1", "c.webp")
@@ -486,8 +515,13 @@ class CaptionOverrideTest {
             overrides.insertIfAbsent(row)
         } else {
             overrides.replaceIfUnchanged(
-                row.chatId, row.messageId, row.caption, row.clock, row.pendingPublish,
-                current.clock, current.caption
+                chatId = row.chatId,
+                messageId = row.messageId,
+                caption = row.caption,
+                clock = row.clock,
+                pending = row.pendingPublish,
+                expectedClock = current.clock,
+                expectedCaption = current.caption
             )
         }
     }

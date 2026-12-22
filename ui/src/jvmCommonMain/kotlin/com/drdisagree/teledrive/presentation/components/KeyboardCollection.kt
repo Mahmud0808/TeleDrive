@@ -23,6 +23,7 @@ fun Modifier.keyboardCollection(
     label: String? = null
 ): Modifier {
     state.containerTabStop = label != null && collectionContainerIsTabStop
+
     return this
         .semantics {
             collectionInfo = state.collectionInfo(itemCount)
@@ -44,6 +45,7 @@ fun Modifier.keyboardCollectionItem(
 
 private fun Modifier.containerTabStop(state: KeyboardCollectionState): Modifier = composed {
     val outline = MaterialTheme.colorScheme.primary
+
     this
         .onFocusChanged { state.onContainerFocusChanged(it.isFocused, it.hasFocus) }
         .focusable()

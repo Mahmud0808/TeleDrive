@@ -25,6 +25,7 @@ fun RefreshableContent(
 ) {
     if (LocalPlatformCapabilities.current.supportsPullToRefresh) {
         val state = rememberPullToRefreshState()
+
         PullToRefreshBox(
             isRefreshing = isRefreshing,
             onRefresh = onRefresh,

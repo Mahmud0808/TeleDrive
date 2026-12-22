@@ -22,6 +22,7 @@ class WorkBackupResumeScheduler(
                     .build()
             )
             .build()
+
         WorkManager.getInstance(context).enqueueUniqueWork(
             BackupResumeWorker.UNIQUE_NAME,
             ExistingWorkPolicy.REPLACE,

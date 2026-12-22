@@ -64,6 +64,7 @@ internal fun ThemeColorTile(
                 drawRect(scheme.secondary, topLeft = Offset(0f, half.height), size = half)
                 drawRect(scheme.tertiary, topLeft = Offset(half.width, half.height), size = half)
             }
+
             if (selected) {
                 Box(
                     modifier = Modifier
@@ -80,6 +81,7 @@ internal fun ThemeColorTile(
                 }
             }
         }
+
         Spacer(Modifier.height(6.dp))
         Text(
             text = label,

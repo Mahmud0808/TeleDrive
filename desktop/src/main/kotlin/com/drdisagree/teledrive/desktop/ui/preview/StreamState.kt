@@ -77,14 +77,17 @@ internal fun StreamState(
             modifier = Modifier.size(56.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
         Text(
             text = Formatters.bytes(file.sizeBytes),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
         Button(onClick = {
             scope.launch(Dispatchers.IO) {
                 val contentKey = if (content.encrypted) driveKeys.get(file.chatId) else null
+
                 val url = streamServer.serve(file.name, file.mimeType) {
                     if (content.parts.isEmpty()) {
                         TelegramMediaByteSource(telegramClient, content.remoteFileId)
@@ -98,11 +101,13 @@ internal fun StreamState(
                         )
                     }
                 }
+
                 if (!player.play(url)) playFailed = true
             }
         }) {
             Text(stringResource(DesktopRes.string.preview_stream))
         }
+
         OutlinedButton(onClick = onDownload) {
             Text(stringResource(Res.string.common_download))
         }

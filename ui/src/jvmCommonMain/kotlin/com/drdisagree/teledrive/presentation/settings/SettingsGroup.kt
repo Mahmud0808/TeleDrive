@@ -15,5 +15,6 @@ fun SettingsGroup(title: String, content: GroupedListScope.() -> Unit) {
     if (GroupedListScope().apply(content).items.any { it.visible }) {
         SettingsSectionTitle(title)
     }
+
     SettingsGroup(content)
 }

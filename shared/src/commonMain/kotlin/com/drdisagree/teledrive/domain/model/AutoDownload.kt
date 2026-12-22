@@ -11,6 +11,7 @@ object AutoDownload {
         val limit = prefs.autoDownloadLimitMb
         if (limit == OFF) return false
         if (limit != NO_LIMIT && sizeBytes > limit * MEGABYTE) return false
+
         return !prefs.autoDownloadWifiOnly || network == NetworkStatus.UNMETERED
     }
 

@@ -21,6 +21,7 @@ open class CountingBackupSessionTracker(
 
         val counts = countSession(transferDao.bySession(id))
         val wasRunning = session.status != BackupSessionStatus.COMPLETED
+
         backupDao.updateSession(
             session.copy(
                 totalFiles = counts.totalFiles,

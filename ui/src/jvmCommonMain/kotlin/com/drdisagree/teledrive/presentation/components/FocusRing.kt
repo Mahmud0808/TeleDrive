@@ -30,6 +30,7 @@ fun FocusRingHost(
 @Composable
 private fun Modifier.focusRing(): Modifier {
     val revision = remember { mutableIntStateOf(0) }
+
     return this
         .then(FocusRingElement(revision))
         .onFocusEvent { revision.intValue++ }
@@ -38,6 +39,7 @@ private fun Modifier.focusRing(): Modifier {
 internal fun DrawScope.drawFocusRing(bounds: Rect) {
     if (bounds.width <= 0f || bounds.height <= 0f) return
     if (bounds.width >= size.width && bounds.height >= size.height) return
+
     val ring = RING_WIDTH.toPx()
     val edge = EDGE_WIDTH.toPx()
     val half = ring / 2 + edge
@@ -48,9 +50,11 @@ internal fun DrawScope.drawFocusRing(bounds: Rect) {
         right = grown.right.coerceAtMost(size.width - half),
         bottom = grown.bottom.coerceAtMost(size.height - half)
     )
+
     val radius = CornerRadius(minOf(outer.height / 2, MAX_RADIUS.toPx()))
     val topLeft = Offset(outer.left, outer.top)
     val size = Size(outer.width, outer.height)
+
     drawRoundRect(EdgeColor, topLeft, size, radius, Stroke(width = ring + edge * 2))
     drawRoundRect(RingColor, topLeft, size, radius, Stroke(width = ring))
 }

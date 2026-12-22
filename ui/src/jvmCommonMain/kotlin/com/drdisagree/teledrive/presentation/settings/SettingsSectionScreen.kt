@@ -84,10 +84,12 @@ fun SettingsSectionScreen(
     val deleteConsentLauncher = LocalDeleteConsentLauncher.current
 
     CollectSnackbarMessages(viewModel.messages, snackbarHostState)
+
     val fileSharer = LocalFileSharer.current
     val fileRevealer = LocalFileRevealer.current
     val logChooserTitle = stringResource(Res.string.settings_share_debug_log)
     val revealFailed = stringResource(Res.string.settings_debug_log_reveal_failed)
+
     LaunchedEffect(Unit) {
         viewModel.shareRequests.collect { request ->
             if (fileRevealer == null) {
@@ -97,6 +99,7 @@ fun SettingsSectionScreen(
             }
         }
     }
+
     LaunchedEffect(Unit) {
         viewModel.deleteConsentRequests.collect { request ->
             deleteConsentLauncher.launch(request) { granted ->
@@ -135,6 +138,7 @@ fun SettingsSectionScreen(
             LoadingState(modifier = Modifier.padding(padding))
             return@GlassScaffold
         }
+
         Box {
             Column(
                 modifier = Modifier
@@ -142,6 +146,7 @@ fun SettingsSectionScreen(
                     .verticalScroll(scrollState)
             ) {
                 Spacer(Modifier.height(padding.calculateTopPadding() + 8.dp))
+
                 when (section) {
                     SettingsSectionType.ACCOUNT -> AccountSection(
                         onPickChannel = onOpenChannels,
@@ -169,21 +174,32 @@ fun SettingsSectionScreen(
                     SettingsSectionType.APPEARANCE -> AppearanceSection(state, viewModel)
                     SettingsSectionType.PLAYBACK -> PlaybackSection(state, viewModel)
                     SettingsSectionType.NOTIFICATIONS -> NotificationsSection(state, viewModel)
+
                     SettingsSectionType.ADVANCED -> AdvancedSection(
                         state = state,
                         viewModel = viewModel,
                         onOpenProxy = onOpenProxy
                     )
+
                     SettingsSectionType.ABOUT -> AboutSection(state, viewModel)
                 }
+
                 Spacer(Modifier.height(24.dp + padding.calculateBottomPadding()))
             }
-            VerticalScrollbar(scrollState, PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding()))
+
+            VerticalScrollbar(
+                scrollState,
+                PaddingValues(
+                    top = padding.calculateTopPadding(),
+                    bottom = padding.calculateBottomPadding()
+                )
+            )
         }
     }
 
     val loggingOut by viewModel.loggingOut.collectAsStateWithLifecycle()
     if (loggingOut) BlockingProgressDialog(message = stringResource(Res.string.settings_logging_out))
+
     if (confirmLogout) {
         ConfirmDialog(
             title = stringResource(Res.string.settings_log_telegram),
@@ -197,6 +213,7 @@ fun SettingsSectionScreen(
             onDismiss = { confirmLogout = false }
         )
     }
+
     if (confirmClearCache) {
         ConfirmDialog(
             title = stringResource(Res.string.settings_clear_cache_title),

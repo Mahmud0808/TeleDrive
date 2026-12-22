@@ -18,6 +18,7 @@ class TrashCleanupWorker(
     override suspend fun doWork(): Result {
         val days = settingsRepository.preferences.first().trashAutoClearDays
         if (days <= 0) return Result.success()
+
         return when (trashRepository.clearExpired(days)) {
             is AppResult.Success -> Result.success()
             is AppResult.Failure -> Result.retry()

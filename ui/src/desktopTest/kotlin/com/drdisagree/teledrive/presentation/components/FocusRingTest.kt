@@ -53,6 +53,7 @@ class FocusRingTest {
     @Test
     fun `the ring follows focus between children`() {
         setContent()
+
         rule.onNodeWithTag("first").requestFocus()
         rule.waitForIdle()
         assertEquals(Color.White, ringColorAt(16, 40))

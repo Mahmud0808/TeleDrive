@@ -75,6 +75,7 @@ internal fun FilesContent(
     val columns = if (state.viewMode == ViewMode.GRID) state.gridSize else 1
     val keyboard = rememberKeyboardCollection(gridState, columns)
     val itemCount = state.folders.size + files.itemCount
+
     val toggleAt: (Int) -> Unit = { index ->
         if (index < state.folders.size) {
             viewModel.toggleFolderSelection(state.folders[index].id)
@@ -82,8 +83,10 @@ internal fun FilesContent(
             files.peek(index - state.folders.size)?.let { viewModel.toggleSelection(it.id) }
         }
     }
+
     val selectIfNone: (Int) -> Unit = { index -> if (!state.selectionMode) toggleAt(index) }
     val pointer = LocalPlatformCapabilities.current.usesPointerSelection
+
     val openAt: (Int) -> Unit = { index ->
         if (index < state.folders.size) {
             viewModel.clearSelection()
@@ -97,6 +100,7 @@ internal fun FilesContent(
             }
         }
     }
+
     val selectedAt: (Int) -> Boolean = { index ->
         if (index < state.folders.size) {
             state.folders[index].id in state.folderSelection
@@ -104,6 +108,7 @@ internal fun FilesContent(
             files.peek(index - state.folders.size)?.id in state.selection
         }
     }
+
     val selectOnlyAt: (Int, Boolean) -> Unit = { index, byClick ->
         if (index < state.folders.size) {
             viewModel.selectOnly(null, state.folders[index].id, byClick)
@@ -117,6 +122,7 @@ internal fun FilesContent(
     fun loadedIdsIn(range: IntRange): Pair<List<String>, List<String>>? {
         val folderIds = mutableListOf<String>()
         val fileIds = mutableListOf<String>()
+
         for (position in range) {
             if (position < state.folders.size) {
                 folderIds += state.folders[position].id
@@ -126,11 +132,13 @@ internal fun FilesContent(
                 fileIds += files.peek(fileIndex)?.id ?: return null
             }
         }
+
         return fileIds to folderIds
     }
 
     val locator = remember { LazyIndexLocator() }
     val clickSelection by viewModel.clickSelection.collectAsStateWithLifecycle()
+
     val pointerItems = rememberPointerItems(
         resetKey = state.folderId,
         selectionActive = state.selectionMode,
@@ -148,8 +156,10 @@ internal fun FilesContent(
         indexAt = { locator.indexAt(gridState, it) },
         onContextMenu = onContextMenu
     )
+
     val pointerItem = pointerItems.item
     val ticks = !pointerItems.clickSelection
+
     val shortcuts = CollectionShortcuts(
         onToggleSelect = toggleAt,
         onSelectAll = viewModel::selectAll,
@@ -172,6 +182,7 @@ internal fun FilesContent(
         onBack = onBack,
         onClear = if (state.selectionMode) viewModel::clearSelection else null
     )
+
     val dragSelect = rememberDragSelect(
         gridState = gridState,
         onStart = viewModel::startRangeSelection,
@@ -181,6 +192,7 @@ internal fun FilesContent(
         },
         onEnd = viewModel::endRangeSelection
     )
+
     Box(modifier = Modifier.fillMaxSize()) {
         LazyVerticalGrid(
             state = gridState,
@@ -220,6 +232,7 @@ internal fun FilesContent(
             ) { index ->
                 val folder = state.folders[index]
                 val folderSelected = folder.id in state.folderSelection
+
                 if (state.viewMode == ViewMode.GRID) {
                     FolderGridItem(
                         folder = folder,
@@ -274,8 +287,10 @@ internal fun FilesContent(
                     }
                     return@items
                 }
+
                 val selected = file.id in state.selection
                 val highlighted = file.id == highlightedFileId
+
                 if (state.viewMode == ViewMode.GRID) {
                     FileGridItem(
                         file = file,
@@ -319,6 +334,7 @@ internal fun FilesContent(
                 }
             }
         }
+
         FastScroller(
             state = gridState,
             modifier = Modifier
@@ -339,11 +355,14 @@ private fun Modifier.focusHighlight(active: Boolean): Modifier {
         label = "focusHighlight"
     )
     val tint = MaterialTheme.colorScheme.secondary
+
     return drawWithContent {
         drawContent()
         if (alpha <= 0f) return@drawWithContent
+
         val corners = CornerRadius(FOCUS_TINT_RADIUS.toPx())
         drawRoundRect(color = tint, alpha = alpha * FOCUS_FILL_SCALE, cornerRadius = corners)
+
         // A tint alone disappears against a bright thumbnail, so the outline
         // carries the signal and the fill only softens it.
         drawRoundRect(

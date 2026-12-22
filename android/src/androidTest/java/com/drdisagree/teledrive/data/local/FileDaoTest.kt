@@ -76,6 +76,7 @@ class FileDaoTest {
     @Test
     fun renameUpdatesRow() = runBlocking {
         database.fileDao().upsert(file("a"))
+
         database.fileDao().rename("a", "new.jpg", 2)
         val updated = database.fileDao().byId("a")
         assertEquals("new.jpg", updated?.name)
@@ -119,6 +120,7 @@ class FileDaoTest {
 
         val nestedIds = database.folderDao().trashedChildrenOf(listOf("dir"), null).map { it.id }
         assertEquals(listOf("nested"), nestedIds)
+
         assertEquals(
             listOf("a", "b"),
             database.fileDao().trashedInFolders(listOf("dir", "nested"), null)
@@ -131,6 +133,7 @@ class FileDaoTest {
     fun deletingFolderKeepsFilesWithNullFolder() = runBlocking {
         database.folderDao().upsert(folder("dir"))
         database.fileDao().upsert(file("a", folderId = "dir"))
+
         database.folderDao().delete("dir")
         val orphan = database.fileDao().byId("a")
         assertNotNull(orphan)
@@ -141,6 +144,7 @@ class FileDaoTest {
     fun folderHierarchyQueries() = runBlocking {
         database.folderDao().upsert(folder("root"))
         database.folderDao().upsert(folder("child", parentId = "root"))
+
         assertEquals(1, database.folderDao().childrenOf("root", null).size)
         assertEquals(1, database.folderDao().childrenOf(null, null).size)
     }
@@ -148,6 +152,7 @@ class FileDaoTest {
     @Test
     fun remoteMappingUpdate() = runBlocking {
         database.fileDao().upsert(file("a"))
+
         database.fileDao().setRemoteMapping(
             "a", 42L, 99L, "remote", "unique", BackupState.BACKED_UP, encrypted = true
         )
@@ -164,6 +169,7 @@ class FileDaoTest {
         database.fileDao().upsert(file("new"))
         database.fileDao().moveToTrash(listOf("old"), trashedAt = 100)
         database.fileDao().moveToTrash(listOf("new"), trashedAt = 200)
+
         val expired = database.fileDao().trashOlderThan(150)
         assertEquals(listOf("old"), expired.map { it.id })
     }

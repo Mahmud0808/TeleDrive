@@ -32,6 +32,7 @@ class SplitFileSyncTest {
 
             val parts = database.filePartDao().partsOf(SPLIT_ID)
             assertEquals(listOf(0, 1, 2), parts.map { it.partIndex })
+
             val first = parts.first()
             assertEquals(10L, first.messageId)
             assertEquals(0L, first.plainOffset)
@@ -113,9 +114,13 @@ class SplitFileSyncTest {
     fun `republishing a split file keeps its part fields and icon`() = runBlocking {
         telegram.documents = splitFile(damagedFirstPart = false)
         sync.fullResync()
+
         val publisher = FileManifestPublisher(
-            telegram, harness.codec, harness.folderPaths, database.filePartDao(),
-            database.captionOverrideDao()
+            telegramClient = telegram,
+            manifestCodec = harness.codec,
+            folderPathResolver = harness.folderPaths,
+            filePartDao = database.filePartDao(),
+            captionOverrideDao = database.captionOverrideDao()
         )
         val row = database.fileDao().byId(SPLIT_ID)!!.copy(name = "renamed.mkv", iconFileId = "icon-1")
 
@@ -135,9 +140,13 @@ class SplitFileSyncTest {
     fun `republishing an ordinary file writes no part fields`() = runBlocking {
         telegram.documents = listOf(document(20, harness.caption(manifest("single", "photo.jpg"))))
         sync.fullResync()
+
         val publisher = FileManifestPublisher(
-            telegram, harness.codec, harness.folderPaths, database.filePartDao(),
-            database.captionOverrideDao()
+            telegramClient = telegram,
+            manifestCodec = harness.codec,
+            folderPathResolver = harness.folderPaths,
+            filePartDao = database.filePartDao(),
+            captionOverrideDao = database.captionOverrideDao()
         )
 
         publisher.publish(database.fileDao().byId("single")!!)

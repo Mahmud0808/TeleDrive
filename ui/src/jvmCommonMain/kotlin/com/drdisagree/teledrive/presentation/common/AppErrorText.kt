@@ -56,6 +56,7 @@ fun AppError.toUiText(): UiText = when (this) {
     is AppError.PermissionDenied -> UiText.Resource(Res.string.error_permission_denied)
     is AppError.BackupFoldersUnreadable ->
         UiText.Resource(Res.string.error_backup_folders_unreadable)
+
     is AppError.NotFound -> UiText.Resource(Res.string.error_not_found)
     is AppError.ImageUnreadable -> UiText.Resource(Res.string.error_image_unreadable)
     is AppError.FolderNameTaken -> UiText.Resource(Res.string.error_folder_exists)

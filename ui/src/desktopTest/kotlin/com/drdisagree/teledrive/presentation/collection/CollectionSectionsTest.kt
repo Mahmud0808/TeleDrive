@@ -72,13 +72,34 @@ class CollectionSectionsTest {
 
     @get:Rule
     val rule = createComposeRule()
+
     private val owner = object : ViewModelStoreOwner { override val viewModelStore = ViewModelStore() }
 
     private val photo = DriveFile(
-        "photo", "folder", "fixture.jpg", 12, "image/jpeg", FileCategory.IMAGE, null, null,
-        1, null, null, null, BackupState.NONE, isHidden = false, isArchived = false,
-        isFavorite = false, isEncrypted = false, width = null, height = null, durationMs = null,
-        trashedAt = null, createdAt = 1, modifiedAt = 1, addedAt = 1
+        id = "photo",
+        folderId = "folder",
+        name = "fixture.jpg",
+        sizeBytes = 12,
+        mimeType = "image/jpeg",
+        category = FileCategory.IMAGE,
+        localPath = null,
+        contentHash = null,
+        chatId = 1,
+        messageId = null,
+        remoteFileId = null,
+        remoteUniqueId = null,
+        backupState = BackupState.NONE,
+        isHidden = false,
+        isArchived = false,
+        isFavorite = false,
+        isEncrypted = false,
+        width = null,
+        height = null,
+        durationMs = null,
+        trashedAt = null,
+        createdAt = 1,
+        modifiedAt = 1,
+        addedAt = 1
     )
 
     private val files = object : FileRepository by unused() {
@@ -109,12 +130,19 @@ class CollectionSectionsTest {
             modules(module {
                 viewModel {
                     GalleryViewModel(
-                        get(), files, unused(), unused(), settings, unused(),
-                        MakeAvailableOfflineUseCase(files, unused()), FileClipboard()
+                        savedStateHandle = get(),
+                        fileRepository = files,
+                        trashRepository = unused(),
+                        transferRepository = unused(),
+                        settingsRepository = settings,
+                        syncRepository = unused(),
+                        makeAvailableOffline = MakeAvailableOfflineUseCase(files, unused()),
+                        clipboard = FileClipboard()
                     )
                 }
             })
         }
+
         var preview: Route.Preview? = null
         rule.setContent {
             CompositionLocalProvider(
@@ -126,11 +154,14 @@ class CollectionSectionsTest {
                 }
             }
         }
+
         fun click(text: String) {
             rule.waitUntil(5000) { rule.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty() }
             rule.onNodeWithText(text).performClick()
         }
+
         fun label(res: StringResource) = runBlocking { getString(res) }
+
         fun tap(description: String) {
             rule.waitUntil(5000) {
                 rule.onAllNodesWithContentDescription(description).fetchSemanticsNodes().isNotEmpty()
@@ -142,12 +173,14 @@ class CollectionSectionsTest {
         click(label(Res.string.gallery_tab_albums))
         click("Fixture")
         click(photo.name)
+
         rule.runOnIdle {
             val route = requireNotNull(preview)
             assertTrue(route.hiddenOnly && route.filterByFolder)
             assertEquals("folder", route.folderId)
             assertEquals(photo.id, route.fileId)
         }
+
         tap(label(Res.string.common_back))
         tap(label(Res.string.nav_files))
         rule.onNodeWithText("files fixture").assertExists()

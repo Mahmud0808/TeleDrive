@@ -27,6 +27,7 @@ class FilePartialDownload private constructor(private val file: File) : PartialD
         val name = FileNameUtils.uniqueName(file.name.removeSuffix(SUFFIX)) { candidate ->
             File(directory, candidate).exists()
         }
+
         val destination = File(directory, name)
         return if (file.renameTo(destination)) destination.absolutePath else null
     }
@@ -42,10 +43,12 @@ class FilePartialDownload private constructor(private val file: File) : PartialD
             token?.let(::File)?.takeIf { it.isFile && it.name.endsWith(SUFFIX) }?.let {
                 return FilePartialDownload(it)
             }
+
             if (!directory.exists() && !directory.mkdirs()) return null
             val name = FileNameUtils.uniqueName(FileNameUtils.sanitize(fileName)) { candidate ->
                 File(directory, candidate).exists() || File(directory, candidate + SUFFIX).exists()
             }
+
             val file = File(directory, name + SUFFIX)
             if (!file.exists() && !file.createNewFile()) return null
             return FilePartialDownload(file)

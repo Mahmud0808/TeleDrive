@@ -12,6 +12,7 @@ fun Tracks.playerTracks(type: Int, fallbackPrefix: String): List<PlayerTrack> {
         (0 until group.length).map { index ->
             val format = group.getTrackFormat(index)
             position++
+
             PlayerTrack(
                 group = group,
                 index = index,
@@ -31,11 +32,13 @@ private fun trackLabel(format: Format, fallback: String): String {
             ?.let { Locale.forLanguageTag(it).displayLanguage }
             ?.takeIf { it.isNotBlank() }
         val name = language ?: format.label
+
         add(name ?: fallback)
         if (language != null && format.label != null) add(format.label!!)
         channelLabel(format.channelCount)?.let { add(it) }
         codecLabel(format.sampleMimeType)?.let { add(it) }
     }
+
     return parts.distinct().joinToString(" · ")
 }
 

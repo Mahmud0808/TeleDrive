@@ -22,13 +22,16 @@ class FreeUpSpaceWorker(
     override suspend fun doWork(): Result {
         appNotifications.createChannels()
         runCatching { setForeground(foregroundInfo()) }
+
         while (!isStopped) {
             val result = fileRepository.freeUpSpace()
             if (result !is AppResult.Success) return Result.failure()
+
             val cleanup = result.value
             if (cleanup.consentRequest != null) break
             if (cleanup.deletedCount == 0) break
         }
+
         return Result.success()
     }
 
@@ -50,6 +53,7 @@ class FreeUpSpaceWorker(
             )
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
+
         val id = AppNotifications.NOTIFICATION_ID_FREE_UP_SPACE
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             ForegroundInfo(id, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)

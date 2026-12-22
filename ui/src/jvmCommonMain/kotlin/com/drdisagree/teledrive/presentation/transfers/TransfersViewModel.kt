@@ -36,6 +36,7 @@ class TransfersViewModel(
         completed: List<TransferTask>
     ): List<List<TransferTask>> {
         val seen = mutableSetOf<String>()
+
         return listOf(
             active.sortedWith(TRANSFER_ORDER).filterUnseen(seen),
             paused.sortedWith(TRANSFER_ORDER).filterUnseen(seen),

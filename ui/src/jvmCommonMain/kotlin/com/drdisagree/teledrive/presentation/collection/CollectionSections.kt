@@ -28,6 +28,7 @@ internal fun CollectionSections(
 ) {
     var gallery by rememberSaveable { mutableStateOf(false) }
     val sections = rememberSaveableStateHolder()
+
     sections.SaveableStateProvider(if (gallery) "gallery" else "files") {
         if (gallery) {
             CollectionGallery(archived, onBack, onOpenFile, onShowFiles = { gallery = false })
@@ -58,6 +59,7 @@ private fun CollectionGallery(
         if (archived) Res.string.collection_archived_title else Res.string.collection_hidden_title
     )
     val unfiled = stringResource(Res.string.album_not_in_folder)
+
     NavHost(albums, startDestination = CollectionGalleryRoute(archived, null, title, overview = true)) {
         composable<CollectionGalleryRoute> { entry ->
             GalleryScreen(

@@ -42,6 +42,7 @@ internal object LinuxColorScheme {
                 "--dest", PORTAL_DEST,
                 "--object-path", PORTAL_PATH
             ).redirectErrorStream(true).start()
+
             process.inputStream.bufferedReader().useLines { lines ->
                 lines.filter { "SettingChanged" in it && NAMESPACE in it && KEY in it }
                     .forEach { line -> parseColorScheme(line)?.let { dark.value = it } }
@@ -60,10 +61,12 @@ internal object LinuxColorScheme {
 
     private fun run(vararg command: String): String? = runCatching {
         val process = ProcessBuilder(*command).redirectErrorStream(true).start()
+
         if (!process.waitFor(COMMAND_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
             process.destroy()
             return null
         }
+
         if (process.exitValue() != 0) return null
         process.inputStream.bufferedReader().readText()
     }.getOrNull()

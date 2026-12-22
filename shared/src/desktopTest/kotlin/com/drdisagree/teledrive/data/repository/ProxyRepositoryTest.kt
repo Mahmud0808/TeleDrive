@@ -57,6 +57,7 @@ class ProxyRepositoryTest {
         withTimeout(5_000) {
             while (dao.rows.single().password?.startsWith("enc:v1:") != true) delay(10)
         }
+
         val stored = dao.rows.single()
         assertTrue(stored.username!!.startsWith("enc:v1:"))
         assertTrue(stored.secret!!.startsWith("enc:v1:"))

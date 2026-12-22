@@ -40,6 +40,7 @@ class KeyBackupScopeTest {
         override fun wasRecreated(name: String) = false
         override fun get(name: String) = keyStore[name]
         override fun exists(name: String) = name in keyStore
+
         override fun store(name: String, key: ByteArray) {
             keyStore[name] = key
         }
@@ -195,6 +196,7 @@ class KeyBackupScopeTest {
                 caption = caption,
                 dateSeconds = 1
             )
+
             documents += document
             files[document.remoteFileId] = file
         }

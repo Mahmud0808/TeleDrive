@@ -40,8 +40,10 @@ object IconFileEncoder {
 
     fun ico(source: BufferedImage): ByteArray {
         val images = ICO_SIZES.filter { it <= source.width }.map { it to png(scaled(source, it)) }
+
         val header = ByteBuffer.allocate(6 + 16 * images.size).order(ByteOrder.LITTLE_ENDIAN)
         header.putShort(0).putShort(1).putShort(images.size.toShort())
+
         var offset = header.capacity()
         images.forEach { (size, bytes) ->
             val side = if (size >= 256) 0 else size
@@ -50,6 +52,7 @@ object IconFileEncoder {
             header.putInt(bytes.size).putInt(offset)
             offset += bytes.size
         }
+
         return ByteArrayOutputStream().apply {
             write(header.array())
             images.forEach { write(it.second) }
@@ -59,12 +62,14 @@ object IconFileEncoder {
     fun icns(source: BufferedImage): ByteArray {
         val entries = ICNS_TYPES.filter { it.second <= source.width }.map { (type, size) ->
             val bytes = png(scaled(source, size))
+
             ByteBuffer.allocate(8 + bytes.size)
                 .put(type.toByteArray(Charsets.US_ASCII))
                 .putInt(8 + bytes.size)
                 .put(bytes)
                 .array()
         }
+
         val total = 8 + entries.sumOf { it.size }
         return ByteArrayOutputStream().apply {
             write(ByteBuffer.allocate(8).put("icns".toByteArray(Charsets.US_ASCII)).putInt(total).array())
@@ -80,17 +85,21 @@ object IconFileEncoder {
         while (current.width / 2 >= size) {
             current = resize(current, current.width / 2)
         }
+
         return if (current.width == size) current else resize(current, size)
     }
 
     private fun resize(image: BufferedImage, size: Int): BufferedImage {
         val target = BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB)
         val graphics = target.createGraphics()
+
         graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC)
         graphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY)
         graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
+
         graphics.drawImage(image, 0, 0, size, size, null)
         graphics.dispose()
+
         return target
     }
 }

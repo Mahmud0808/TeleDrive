@@ -77,6 +77,7 @@ internal fun ChannelSelectStep(
         channels.forEach { channel ->
             val selected = channel.chatId == selectedChatId
             val single = channels.size == 1
+
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -103,6 +104,7 @@ internal fun ChannelSelectStep(
                 } else {
                     RadioButton(selected = selected, onClick = null)
                 }
+
                 Column(modifier = Modifier.padding(start = 12.dp)) {
                     Text(
                         text = channel.displayName,
@@ -122,6 +124,7 @@ internal fun ChannelSelectStep(
                 }
             }
         }
+
         Spacer(Modifier.height(16.dp))
         if (channels.isEmpty()) {
             BigButton(
@@ -134,6 +137,7 @@ internal fun ChannelSelectStep(
             )
             return@OnboardingPage
         }
+
         BigButton(
             label = stringResource(
                 if (working) Res.string.onboarding_opening else Res.string.onboarding_continue

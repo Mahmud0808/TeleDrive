@@ -41,16 +41,17 @@ class MainActivity : FragmentActivity() {
     private val settingsRepository: SettingsRepository by inject()
     private val pipController: PipController by inject()
 
-
     /**
      * The launch theme can only name a static color, so the window is repainted with the theme's
      * color to hide the seam.
      */
     private fun applyWindowBackground() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+
         val nightMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         val dark = nightMode == Configuration.UI_MODE_NIGHT_YES
         val scheme = if (dark) dynamicDarkColorScheme(this) else dynamicLightColorScheme(this)
+
         window.setBackgroundDrawable(scheme.background.toArgb().toDrawable())
     }
 
@@ -69,6 +70,7 @@ class MainActivity : FragmentActivity() {
                         } else {
                             window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
                         }
+
                         pipController.setSecureWindow(locked)
                     }
             }
@@ -115,8 +117,10 @@ class MainActivity : FragmentActivity() {
         val shared = sharedUris(intent)
         val sharedText = intent?.takeIf { it.action == Intent.ACTION_SEND }
             ?.getStringExtra(Intent.EXTRA_TEXT)
+
         pendingShare.offer(shared.map { it.toString() })
         pendingShare.offerText(sharedText)
+
         destination.value = when {
             shared.isNotEmpty() -> AppNotifications.DESTINATION_FILES
             !sharedText.isNullOrBlank() -> AppNotifications.DESTINATION_NOTE
@@ -154,10 +158,12 @@ class MainActivity : FragmentActivity() {
             statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
         )
+
         applyWindowBackground()
         observeScreenshotProtection()
         observeLauncherIcon()
         handleIntent(intent)
+
         setContent {
             ProvideTvFocus {
                 ProvidePlatformActions {

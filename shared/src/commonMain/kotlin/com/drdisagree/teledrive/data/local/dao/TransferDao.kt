@@ -75,7 +75,10 @@ interface TransferDao {
     )
     fun observeCompleted(limit: Int, chatId: Long?): Flow<List<TransferEntity>>
 
-    @Query("SELECT COUNT(*) FROM transfers WHERE state = :state AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)")
+    @Query(
+        """SELECT COUNT(*) FROM transfers
+           WHERE state = :state AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)"""
+    )
     fun observeCountByState(state: TransferState, chatId: Long?): Flow<Int>
 
     @Query(
@@ -112,7 +115,10 @@ interface TransferDao {
     @Query("SELECT EXISTS(SELECT 1 FROM transfers WHERE state = 'RUNNING')")
     suspend fun hasRunning(): Boolean
 
-    @Query("SELECT COUNT(*) FROM transfers WHERE state IN ('QUEUED', 'RUNNING') AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)")
+    @Query(
+        """SELECT COUNT(*) FROM transfers
+           WHERE state IN ('QUEUED', 'RUNNING') AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)"""
+    )
     fun observeActiveCount(chatId: Long?): Flow<Int>
 
     @Query(
@@ -179,7 +185,10 @@ interface TransferDao {
     )
     suspend fun sessionsForFiles(fileIds: List<String>): List<String>
 
-    @Query("DELETE FROM transfers WHERE state IN ('COMPLETED', 'CANCELLED') AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)")
+    @Query(
+        """DELETE FROM transfers
+           WHERE state IN ('COMPLETED', 'CANCELLED') AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)"""
+    )
     suspend fun clearFinished(chatId: Long?)
 
     @Query(
@@ -196,7 +205,8 @@ interface TransferDao {
 
     @Query(
         """UPDATE transfers SET state = 'CANCELLED', updatedAt = :now
-           WHERE state IN ('QUEUED', 'RUNNING', 'PAUSED', 'FAILED') AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)"""
+           WHERE state IN ('QUEUED', 'RUNNING', 'PAUSED', 'FAILED')
+           AND (:chatId IS NULL OR chatId IS NULL OR chatId = :chatId)"""
     )
     suspend fun cancelAll(now: Long, chatId: Long?): Int
 

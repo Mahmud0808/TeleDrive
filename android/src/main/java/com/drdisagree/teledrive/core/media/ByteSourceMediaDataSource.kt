@@ -9,8 +9,10 @@ class ByteSourceMediaDataSource(
 
     override fun readAt(position: Long, buffer: ByteArray, offset: Int, size: Int): Int {
         if (size <= 0) return 0
+
         val bytes = runBlocking { source.read(position, size) }
         if (bytes.isEmpty()) return -1
+
         val count = minOf(bytes.size, size)
         bytes.copyInto(buffer, offset, 0, count)
         return count

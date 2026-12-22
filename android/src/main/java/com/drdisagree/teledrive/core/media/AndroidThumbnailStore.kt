@@ -77,6 +77,7 @@ class AndroidThumbnailStore(
             thumbnailDao.delete(fileId)
             return@withLock
         }
+
         val sealed = streamCrypto.encryptBytes(thumbnailKey(), file.readBytes())
         runCatching { file.writeBytes(sealed) }.onSuccess {
             thumbnailDao.upsert(current.copy(encrypted = true, sizeBytes = sealed.size.toLong()))
@@ -91,6 +92,7 @@ class AndroidThumbnailStore(
             thumbnailDao.delete(fileId)
             return null
         }
+
         sealLock(fileId).withLock {
             thumbnailDao.byFileId(fileId)?.let { cached ->
                 val file = File(cached.path)
@@ -103,21 +105,25 @@ class AndroidThumbnailStore(
                         }.getOrNull()
                     } else raw
                 }
+
                 thumbnailDao.delete(fileId)
             }
         }
+
         return generationSemaphore.withPermit { generate(fileId) } ?: streamedThumbnail(fileId)
     }
 
     private suspend fun streamedThumbnail(fileId: String): ByteArray? {
         val entity = fileDao.byId(fileId) ?: return null
         if (entity.localPath?.let { File(it).exists() } == true) return null
+
         val isImage = MimeTypes.isImage(entity.mimeType)
         val frame = streamedFrameSource.grab(entity) { source ->
             withContext(Dispatchers.IO) {
                 if (isImage) source.readFully()?.let(::decodeImageBytes) else streamedVideoFrame(source)
             }
         } ?: return null
+
         return save(fileId, toJpeg(frame))
     }
 
@@ -125,10 +131,12 @@ class AndroidThumbnailStore(
         val bytes = thumbnailBytes(fileId) ?: return null
         val dir = File(context.cacheDir, "upload-thumbs").apply { mkdirs() }
         val target = File(dir, "$fileId.jpg")
+
         return runCatching {
             if (!target.exists() || !target.readBytes().contentEquals(bytes)) {
                 target.writeBytes(bytes)
             }
+
             target
         }.getOrNull()
     }
@@ -138,6 +146,7 @@ class AndroidThumbnailStore(
         val jpeg = decodeBytesThumbnail(bytes, TELEGRAM_EDGE)?.let(::toJpeg)
             ?.takeIf { it.size <= TELEGRAM_MAX_BYTES }
             ?: return null
+
         val dir = File(context.cacheDir, "upload-thumbs").apply { mkdirs() }
         return runCatching { File(dir, "$fileId.tg.jpg").apply { writeBytes(jpeg) } }.getOrNull()
     }
@@ -166,12 +175,14 @@ class AndroidThumbnailStore(
                 fetchRemoteThumbnail(entity)
             }
         } ?: return null
+
         return save(fileId, jpegBytes)
     }
 
     override suspend fun storeFromDecrypted(fileId: String, plain: File) {
         if (hasThumbnail(fileId)) return
         val entity = fileDao.byId(fileId) ?: return
+
         generationSemaphore.withPermit {
             val bitmap = decodeThumbnail(plain, entity.mimeType, entity.name) ?: return@withPermit
             save(fileId, toJpeg(bitmap))
@@ -180,11 +191,13 @@ class AndroidThumbnailStore(
 
     override suspend fun storeFromStream(fileId: String, parts: List<MediaPart>, encrypted: Boolean) {
         if (hasThumbnail(fileId)) return
+
         val key = if (encrypted) {
             driveKeys.get(fileDao.byId(fileId)?.chatId) ?: return
         } else {
             null
         }
+
         generationSemaphore.withPermit {
             val frame = PartedMediaByteSource(telegramClient, streamCrypto, parts, encrypted, key)
                 .use { source -> runCatching { streamedVideoFrame(source) }.getOrNull() }
@@ -209,6 +222,7 @@ class AndroidThumbnailStore(
     private fun scaledToFit(frame: Bitmap, maxEdge: Int = MAX_DIMENSION): Bitmap {
         val longest = maxOf(frame.width, frame.height)
         if (longest <= maxEdge) return frame
+
         val scale = maxEdge.toFloat() / longest
         val scaled = Bitmap.createScaledBitmap(
             frame,
@@ -216,6 +230,7 @@ class AndroidThumbnailStore(
             (frame.height * scale).toInt().coerceAtLeast(1),
             true
         )
+
         if (scaled !== frame) frame.recycle()
         return scaled
     }
@@ -249,6 +264,7 @@ class AndroidThumbnailStore(
                 lastAccessAt = now
             )
         )
+
         return jpegBytes
     }
 
@@ -256,10 +272,12 @@ class AndroidThumbnailStore(
         if (file.length() > LINK_NOTE_LIMIT) return null
         if (!settingsRepository.preferences.first().linkPreviews) return null
         val url = Urls.sole(file.readText()) ?: return null
+
         val imagePath = telegramClient
             .linkPreview(Urls.normalize(url), withImage = true)
             ?.imagePath
             ?: return null
+
         return File(imagePath).takeIf { it.exists() }?.let(::decodeImageThumbnail)
     }
 
@@ -303,23 +321,28 @@ class AndroidThumbnailStore(
         } finally {
             retriever.release()
         }
+
         return picture?.let(::decodeBytesThumbnail)
     }
 
     private fun decodeBytesThumbnail(bytes: ByteArray, maxEdge: Int = MAX_DIMENSION): Bitmap? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+
         val sample = maxOf(1, maxOf(bounds.outWidth, bounds.outHeight) / maxEdge)
         val options = BitmapFactory.Options().apply { inSampleSize = sample }
+
         return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
             ?.let { scaledToFit(it, maxEdge) }
     }
 
     private fun decodeImageBytes(bytes: ByteArray): Bitmap? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return decodeBytesThumbnail(bytes)
+
         return runCatching {
             ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
                 decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+
                 val longest = maxOf(info.size.width, info.size.height)
                 if (longest > MAX_DIMENSION) {
                     val scale = MAX_DIMENSION.toFloat() / longest
@@ -337,14 +360,17 @@ class AndroidThumbnailStore(
             val pm = context.packageManager
             val info = pm.getPackageArchiveInfo(file.absolutePath, 0)
             val appInfo = info?.applicationInfo
+
             if (appInfo != null) {
                 appInfo.sourceDir = file.absolutePath
                 appInfo.publicSourceDir = file.absolutePath
+
                 val drawable = appInfo.loadIcon(pm)
                 if (drawable != null) {
                     return@runCatching drawableToBitmap(drawable)
                 }
             }
+
             null
         }.getOrNull()
 
@@ -358,12 +384,15 @@ class AndroidThumbnailStore(
         if (drawable is BitmapDrawable && drawable.bitmap != null) {
             return drawable.bitmap
         }
+
         val width = if (drawable.intrinsicWidth > 0) drawable.intrinsicWidth else MAX_DIMENSION
         val height = if (drawable.intrinsicHeight > 0) drawable.intrinsicHeight else MAX_DIMENSION
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
+
         drawable.setBounds(0, 0, canvas.width, canvas.height)
         drawable.draw(canvas)
+
         return bitmap
     }
 
@@ -373,10 +402,12 @@ class AndroidThumbnailStore(
         } else {
             val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             BitmapFactory.decodeFile(file.absolutePath, options)
+
             val sample = maxOf(
                 1,
                 maxOf(options.outWidth, options.outHeight) / MAX_DIMENSION
             )
+
             BitmapFactory.decodeFile(
                 file.absolutePath,
                 BitmapFactory.Options().apply { inSampleSize = sample }
@@ -399,6 +430,7 @@ class AndroidThumbnailStore(
     private suspend fun fetchIconBytes(entity: FileEntity, iconFileId: String): ByteArray? {
         val path = telegramClient.downloadIcon(entity.chatId, iconFileId) ?: return null
         val rawBytes = runCatching { File(path).readBytes() }.getOrNull() ?: return null
+
         return if (entity.isEncrypted) {
             val key = driveKeys.get(entity.chatId) ?: return null
             runCatching { streamCrypto.decryptBytes(key, rawBytes) }.getOrNull()
@@ -410,9 +442,11 @@ class AndroidThumbnailStore(
     private suspend fun fetchRemoteThumbnail(entity: FileEntity): ByteArray? {
         val chatId = entity.chatId ?: return null
         val messageId = entity.messageId ?: return null
+
         if (MimeTypes.isText(entity.mimeType) &&
             !settingsRepository.preferences.first().linkPreviews
         ) return null
+
         return runCatching { telegramClient.fetchThumbnail(chatId, messageId) }.getOrNull()
     }
 

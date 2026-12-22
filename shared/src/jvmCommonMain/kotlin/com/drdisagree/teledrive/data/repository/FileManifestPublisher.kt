@@ -53,6 +53,7 @@ class FileManifestPublisher(
             iconFileId = entity.iconFileId,
             extra = ExtraFields.fromText(entity.manifestExtra)
         )
+
         val partCount = maxOf(filePartDao.countOf(entity.id), entity.partCount)
         return if (partCount > 1) FileParts.asFirstPart(fileManifest, partCount) else fileManifest
     }
@@ -66,6 +67,7 @@ class FileManifestPublisher(
             saveOverride(chatId, messageId, caption)
             return AppResult.Success(Unit)
         }
+
         return try {
             telegramClient.editCaption(chatId, messageId, caption)
             AppResult.Success(Unit)
@@ -86,6 +88,7 @@ class FileManifestPublisher(
         while (true) {
             val existing = captionOverrideDao.byMessage(chatId, messageId)
             if (existing?.caption == caption) return
+
             val clock = maxOf(System.currentTimeMillis(), (existing?.clock ?: 0L) + 1)
             val saved = if (existing == null) {
                 captionOverrideDao.insertIfAbsent(
@@ -96,6 +99,7 @@ class FileManifestPublisher(
                     chatId, messageId, caption, clock, true, existing.clock, existing.caption
                 ) > 0
             }
+
             if (saved) return
         }
     }

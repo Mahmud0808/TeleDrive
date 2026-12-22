@@ -44,6 +44,7 @@ fun AlbumCard(
         album.favorites -> stringResource(Res.string.collection_favorites_title)
         else -> album.name ?: stringResource(Res.string.album_not_in_folder)
     }
+
     Column(
         modifier = modifier
             .clip(MaterialTheme.shapes.large)
@@ -63,6 +64,7 @@ fun AlbumCard(
             contentAlignment = Alignment.Center
         ) {
             val coverFileId = album.coverFileId
+
             if (coverFileId != null) {
                 AsyncImage(
                     model = ThumbnailModel(coverFileId),
@@ -79,6 +81,7 @@ fun AlbumCard(
                 )
             }
         }
+
         Column(modifier = Modifier.padding(horizontal = 2.dp, vertical = 6.dp)) {
             Text(
                 text = albumName,

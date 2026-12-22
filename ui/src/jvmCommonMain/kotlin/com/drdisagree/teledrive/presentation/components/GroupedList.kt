@@ -50,6 +50,7 @@ fun GroupedList(
                 isFirst = position == 0,
                 isLast = position >= 0 && position == visibleIndices.lastIndex
             )
+
             AnimatedVisibility(
                 visible = item.visible,
                 enter = expandVertically(spring(stiffness = Spring.StiffnessMediumLow)) +
@@ -84,6 +85,7 @@ private fun animateShapeCorners(isFirst: Boolean, isLast: Boolean): State<Shape>
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
         label = "bottomCorner"
     )
+
     return remember {
         derivedStateOf {
             RoundedCornerShape(

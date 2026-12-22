@@ -46,12 +46,14 @@ class BackupSessionAdoptionTest {
 
         assertEquals(SESSION, transfers.byId("earlier")!!.backupSessionId)
         assertNull(transfers.byId("held")!!.backupSessionId)
+
         val refreshed = backups.sessionById(SESSION)!!
         assertEquals(2, refreshed.totalFiles)
         assertEquals(BackupSessionStatus.RUNNING, refreshed.status)
 
         transfers.setCompleted("earlier", 5)
         tracker.refresh(SESSION)
+
         assertEquals(1, backups.sessionById(SESSION)!!.completedFiles)
     }
 

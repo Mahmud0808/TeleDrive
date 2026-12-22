@@ -32,16 +32,19 @@ android {
         abi {
             isEnable = splitAbis || targetAbi != null
             reset()
+
             if (targetAbi != null) {
                 include(targetAbi)
             } else {
                 include("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
             }
+
             isUniversalApk = splitAbis && targetAbi == null
         }
     }
 
     val ciKeystore = System.getenv("KEYSTORE_FILE")?.takeIf { it.isNotBlank() }
+
     signingConfigs {
         create("release") {
             if (ciKeystore != null) {
@@ -52,12 +55,14 @@ android {
             }
         }
     }
+
     buildTypes {
         debug {
             if (ciKeystore != null) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -65,24 +70,29 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+
             if (ciKeystore != null) {
                 signingConfig = signingConfigs.getByName("release")
             }
         }
+
         create("review") {
             initWith(getByName("release"))
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
+
     buildFeatures {
         compose = true
         buildConfig = true
     }
+
     packaging {
         jniLibs {
             useLegacyPackaging = false
@@ -99,6 +109,7 @@ androidComponents {
                 ?.identifier
                 ?: "universal"
             val extension = output.outputFileName.get().substringAfterLast('.')
+
             output.outputFileName.set(
                 output.versionName.map { version ->
                     "${rootProject.name}-$version-$abi-${variant.buildType}.$extension"

@@ -16,6 +16,7 @@ object LauncherIconSwitcher {
         val target = if (icon in supportedIcons) icon else LauncherIcon.CLASSIC
         val packageManager = context.packageManager
         val ordered = listOf(target) + LauncherIcon.entries.filter { it != target }
+
         ordered.forEach { entry ->
             val component = ComponentName(context, aliasName(entry))
             val desired = if (entry == target) {
@@ -23,14 +24,17 @@ object LauncherIconSwitcher {
             } else {
                 PackageManager.COMPONENT_ENABLED_STATE_DISABLED
             }
+
             val current = when (val state = packageManager.getComponentEnabledSetting(component)) {
                 PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> if (entry == LauncherIcon.CLASSIC) {
                     PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                 } else {
                     PackageManager.COMPONENT_ENABLED_STATE_DISABLED
                 }
+
                 else -> state
             }
+
             if (current != desired) {
                 packageManager.setComponentEnabledSetting(
                     component,

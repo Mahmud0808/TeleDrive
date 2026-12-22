@@ -61,6 +61,7 @@ import org.koin.compose.koinInject
 fun ProvideDesktopPlatformActions(content: @Composable () -> Unit) {
     val capabilities = koinInject<PlatformCapabilities>()
     val folderPaths = koinInject<DesktopStandardFolderPaths>()
+
     val standardFolders = remember(folderPaths) {
         listOfNotNull(
             folderPaths.pictures?.let { StandardFolderOption(Res.string.backup_folder_pictures, it) },
@@ -73,41 +74,49 @@ fun ProvideDesktopPlatformActions(content: @Composable () -> Unit) {
             }
         )
     }
+
     val urlOpener = remember {
         UrlOpener { url ->
             runCatching { Desktop.getDesktop().browse(URI(url)) }
         }
     }
+
     val folderPicker = remember {
         FolderPicker { onPicked ->
             thread {
                 val chooser = JFileChooser().apply {
                     fileSelectionMode = JFileChooser.DIRECTORIES_ONLY
                 }
+
                 val result = if (chooser.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) {
                     PickResult.Picked(chooser.selectedFile.absolutePath)
                 } else {
                     PickResult.Canceled
                 }
+
                 onPicked(result)
             }
         }
     }
+
     val filePicker = remember {
         FilePicker { onPicked ->
             thread {
                 val dialog = FileDialog(null as Frame?, "", FileDialog.LOAD)
                 dialog.isVisible = true
+
                 val file = dialog.file
                 val result = if (file == null) {
                     PickResult.Canceled
                 } else {
                     PickResult.Picked(File(dialog.directory, file).absolutePath)
                 }
+
                 onPicked(result)
             }
         }
     }
+
     val imagePicker = remember {
         ImagePicker { onPicked ->
             thread {
@@ -117,16 +126,19 @@ fun ProvideDesktopPlatformActions(content: @Composable () -> Unit) {
                     name.substringAfterLast('.', "").lowercase() in IMAGE_EXTENSIONS
                 }
                 dialog.isVisible = true
+
                 val file = dialog.file
                 val result = if (file == null) {
                     PickResult.Canceled
                 } else {
                     PickResult.Picked(File(dialog.directory, file).absolutePath)
                 }
+
                 onPicked(result)
             }
         }
     }
+
     val multiFilePicker = remember {
         MultiFilePicker { onPicked ->
             thread {
@@ -137,6 +149,7 @@ fun ProvideDesktopPlatformActions(content: @Composable () -> Unit) {
             }
         }
     }
+
     val fileSharer = remember {
         FileSharer { paths, _, _ ->
             paths.firstOrNull()?.let { path ->
@@ -146,22 +159,30 @@ fun ProvideDesktopPlatformActions(content: @Composable () -> Unit) {
             }
         }
     }
+
     val imageClipboard = remember { DesktopImageClipboard() }
+
     val deleteConsentLauncher = remember {
         DeleteConsentLauncher { _, onResult -> onResult(true) }
     }
+
     val fileRevealer = remember { DesktopFileRevealer() }
     val telegramLinkOpener = remember { DesktopTelegramLinkOpener() }
+
     val permissionRequester = remember {
         PermissionRequester { _, onDone -> onDone() }
     }
+
     val systemScreens = remember {
         object : SystemScreens {
             override fun openAppSettings() = Unit
+
             override fun openAllFilesAccess() = Unit
+
             override fun openBatteryOptimization() = Unit
         }
     }
+
     val deviceOwnerGate = remember {
         DeviceOwnerGate { _, _, _, onConfirmed -> onConfirmed() }
     }

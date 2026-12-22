@@ -41,6 +41,7 @@ internal fun StorageLegend(
         slices.forEach { slice ->
             val color = slice.category.chartColor()
             val count = pluralStringResource(Res.plurals.file_count, slice.fileCount, slice.fileCount)
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -62,6 +63,7 @@ internal fun StorageLegend(
                         modifier = Modifier.size(ICON_SIZE)
                     )
                 }
+
                 Spacer(Modifier.width(16.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
@@ -79,6 +81,7 @@ internal fun StorageLegend(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
+
                 Spacer(Modifier.width(12.dp))
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,

@@ -43,6 +43,7 @@ internal fun rememberConnectionStatus(
             Res.string.home_status_connecting
         )
     }
+
     var shown by remember { mutableStateOf<ConnectionStatus?>(null) }
     var showRecovered by remember { mutableStateOf(false) }
 

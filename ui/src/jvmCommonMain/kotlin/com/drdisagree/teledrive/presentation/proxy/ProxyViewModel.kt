@@ -58,6 +58,7 @@ class ProxyViewModel(
 
     fun save(proxy: ProxyServer) {
         testJobs.remove(proxy.id)?.cancel()
+
         viewModelScope.launch {
             reachability.update { it - proxy.id }
             report(proxyRepository.save(proxy))
@@ -66,6 +67,7 @@ class ProxyViewModel(
 
     fun delete(id: String) {
         testJobs.remove(id)?.cancel()
+
         viewModelScope.launch {
             reachability.update { it - id }
             report(proxyRepository.delete(id))
@@ -79,34 +81,42 @@ class ProxyViewModel(
     fun setEnabled(enabled: Boolean) {
         viewModelScope.launch {
             val result = proxyRepository.setEnabled(enabled)
+
             if (result is AppResult.Failure && result.error is AppError.NotFound) {
                 _messages.tryEmit(UiText.Resource(Res.string.proxy_add_one_first))
                 return@launch
             }
+
             report(result)
         }
     }
 
     fun test(proxy: ProxyServer) {
         testJobs[proxy.id]?.cancel()
+
         testJobs[proxy.id] = viewModelScope.launch {
             if (reachability.value.containsKey(proxy.id)) {
                 reachability.update { it - proxy.id }
                 delay(CLEAR_DELAY_MS.milliseconds)
             }
+
             reachability.update { it + (proxy.id to ProxyReachability.TESTING) }
+
             val result = proxyRepository.test(proxy)
             reachability.update { it + (proxy.id to result.toReachability()) }
+
             if (result is AppResult.Failure) report(result)
         }
     }
 
     fun importLink(link: String) {
         val parsed = ProxyLink.parse(link)
+
         if (parsed == null) {
             _messages.tryEmit(UiText.Resource(Res.string.proxy_link_not_recognised))
             return
         }
+
         save(parsed.toServer())
         _messages.tryEmit(UiText.Resource(Res.string.proxy_link_imported, parsed.host))
     }

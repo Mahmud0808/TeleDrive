@@ -59,6 +59,7 @@ fun FileThumbnail(
             )
         } else {
             val tint = file.category.chartColor()
+
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -88,6 +89,7 @@ fun FileThumbnail(
                     tint = Color.White
                 )
             }
+
             file.durationMs?.takeIf { it > 0 && showDuration }?.let { duration ->
                 Text(
                     text = Formatters.duration(duration),

@@ -36,6 +36,7 @@ internal fun TabButtonRow(
     ) {
         GalleryTab.entries.forEachIndexed { index, tab ->
             val checked = tab == selected
+
             ToggleButton(
                 checked = checked,
                 onCheckedChange = { onSelect(tab) },

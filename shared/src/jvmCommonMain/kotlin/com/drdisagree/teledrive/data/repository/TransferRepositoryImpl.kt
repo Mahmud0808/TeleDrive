@@ -95,10 +95,12 @@ class TransferRepositoryImpl(
      */
     override suspend fun enqueuePendingUploads(): AppResult<PendingUploads> {
         var removed = missingSourceCleaner.sweep()
+
         val chatId = settingsRepository.preferences.first().storageChatId
         val pending = fileDao.localOnlyFileIds(chatId)
         val orphaned = fileDao.queuedWithoutTransferFileIds(chatId)
         val requeue = mutableListOf<String>()
+
         if (orphaned.isNotEmpty()) {
             val phantoms = mutableListOf<String>()
             orphaned.chunked(SQL_BATCH).flatMap { fileDao.byIds(it) }.forEach { entity ->
@@ -109,19 +111,23 @@ class TransferRepositoryImpl(
                     else -> fileDao.setBackupState(entity.id, BackupState.NONE)
                 }
             }
+
             requeue.chunked(SQL_BATCH).forEach { fileDao.setBackupStates(it, BackupState.NONE) }
+
             if (phantoms.isNotEmpty()) {
                 SafeLog.w(TAG, "Dropping ${phantoms.size} queued records with no bytes left")
                 phantoms.chunked(SQL_BATCH).forEach { fileDao.deleteByIds(it) }
                 removed += phantoms.size
             }
         }
+
         val empty = mutableListOf<String>()
         var unavailable = 0
         val uploadable = (pending + requeue).chunked(SQL_BATCH).flatMap { chunk ->
             fileDao.byIds(chunk).mapNotNull { entity ->
                 val source = entity.localPath?.let(::File) ?: return@mapNotNull null
                 val size = source.length()
+
                 when {
                     source.isFile && size > 0 -> {
                         if (entity.sizeBytes != size) fileDao.setSize(entity.id, size)
@@ -142,15 +148,18 @@ class TransferRepositoryImpl(
                 }
             }
         }
+
         if (empty.isNotEmpty()) {
             SafeLog.w(TAG, "Removing ${empty.size} empty files that cannot be uploaded")
             missingSourceCleaner.purge(empty)
             removed += empty.size
         }
+
         var rejection: AppError? = null
         val queued = enqueueBatch(uploadable, TransferType.UPLOAD, sessionId = null) {
             if (rejection == null) rejection = it
         }
+
         return AppResult.Success(PendingUploads(queued, removed, unavailable, rejection))
     }
 
@@ -167,15 +176,18 @@ class TransferRepositoryImpl(
         if (entity.remoteFileId == null) {
             return AppResult.Failure(AppError.NoRemoteCopy)
         }
+
         val available = storageInspector.availableBytes()
         if (available < entity.sizeBytes + STORAGE_MARGIN) {
             return AppResult.Failure(
                 AppError.InsufficientStorage(entity.sizeBytes + STORAGE_MARGIN, available)
             )
         }
+
         return enqueueLock.withLock {
             transferDao.unfinishedIdsForFiles(listOf(fileId)).firstOrNull()
                 ?.let { return@withLock AppResult.Success(it) }
+
             insertTransfer(
                 entity.id,
                 entity.name,
@@ -221,12 +233,15 @@ class TransferRepositoryImpl(
             if (sessionId != null && alreadyQueued.isNotEmpty()) {
                 transferDao.adoptIntoSession(alreadyQueued.toList(), sessionId)
             }
+
             val now = System.currentTimeMillis()
             val transfers = mutableListOf<TransferEntity>()
+
             for (fileId in chunk) {
                 if (fileId in alreadyQueued) continue
                 val entity = fileDao.byId(fileId) ?: continue
                 if (entity.localPath == null) continue
+
                 val scratch = if (driveKeys.encryptsUploads(entity.chatId ?: prefs.storageChatId)) {
                     minOf(entity.sizeBytes, FileParts.PART_SIZE)
                 } else {
@@ -239,10 +254,12 @@ class TransferRepositoryImpl(
                     requiredScratchBytes = scratch,
                     splitsIfTooLarge = true
                 )
+
                 if (rejection != null) {
                     rejected(rejection)
                     continue
                 }
+
                 fileDao.setBackupStateIfLocalOnly(entity.id, BackupState.QUEUED)
                 transfers += TransferEntity(
                     id = UUID.randomUUID().toString(),
@@ -261,11 +278,13 @@ class TransferRepositoryImpl(
                     updatedAt = now
                 )
             }
+
             if (transfers.isNotEmpty()) {
                 transferDao.upsertAll(transfers)
                 queued += transfers.size
             }
         }
+
         if (queued > 0 || waiting > 0) kickWorker()
         return queued
     }
@@ -280,9 +299,9 @@ class TransferRepositoryImpl(
         if (entity.localPath == null) {
             return AppResult.Failure(AppError.NoLocalCopy)
         }
+
         transferDao.unfinishedIdsForFiles(listOf(fileId)).firstOrNull()
             ?.let { return AppResult.Success(it) }
-
 
         val limits = currentLimits()
         val prefs = settingsRepository.preferences.first()
@@ -291,6 +310,7 @@ class TransferRepositoryImpl(
         } else {
             0
         }
+
         validateUpload(
             fileSizeBytes = entity.sizeBytes,
             limits = limits,
@@ -302,6 +322,7 @@ class TransferRepositoryImpl(
         return enqueueLock.withLock {
             transferDao.unfinishedIdsForFiles(listOf(fileId)).firstOrNull()
                 ?.let { return@withLock AppResult.Success(it) }
+
             fileDao.setBackupStateIfLocalOnly(entity.id, BackupState.QUEUED)
             insertTransfer(
                 entity.id,
@@ -341,6 +362,7 @@ class TransferRepositoryImpl(
             createdAt = now,
             updatedAt = now
         )
+
         transferDao.upsert(transfer)
         kickWorker()
         return AppResult.Success(transfer.id)
@@ -371,12 +393,14 @@ class TransferRepositoryImpl(
             transferDao.setState(id, TransferState.CANCELLED, System.currentTimeMillis())
             transfer.fileId?.let { fileDao.setBackupStateIfLocalOnly(it, BackupState.NONE) }
         }
+
         syncFileStates()
         backupSessionTracker.refresh(transfer.backupSessionId)
     }
 
     override suspend fun cancelForFiles(fileIds: List<String>) {
         if (fileIds.isEmpty()) return
+
         fileIds.chunked(SQL_BATCH)
             .flatMap { transferDao.unfinishedIdsForFiles(it) }
             .forEach { cancel(it) }
@@ -410,6 +434,7 @@ class TransferRepositoryImpl(
                     updatedAt = System.currentTimeMillis()
                 )
             )
+
             kickWorker()
         }
     }

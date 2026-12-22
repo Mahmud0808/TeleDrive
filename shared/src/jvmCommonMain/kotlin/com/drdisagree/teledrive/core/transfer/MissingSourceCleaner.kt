@@ -23,6 +23,7 @@ class MissingSourceCleaner(
             .filter { isGone(File(it.localPath)) }
             .map { it.id }
         if (missing.isEmpty()) return 0
+
         SafeLog.w(TAG, "Removing ${missing.size} unsent files whose source is gone")
         purge(missing)
         return missing.size
@@ -30,19 +31,23 @@ class MissingSourceCleaner(
 
     suspend fun purge(fileIds: List<String>) {
         val sessions = mutableSetOf<String>()
+
         fileIds.chunked(SQL_BATCH).forEach { chunk ->
             sessions += transferDao.sessionsForFiles(chunk)
+
             for (id in chunk) {
                 thumbnailDao.byFileId(id)?.let { thumb ->
                     secureFileDeleter.delete(File(thumb.path))
                     thumbnailDao.delete(id)
                 }
             }
+
             chunk.forEach { partUploader.discardParts(it) }
             transferDao.deleteForFiles(chunk)
             backupDao.deleteRecordsForFiles(chunk)
             fileDao.deleteByIds(chunk)
         }
+
         sessions.forEach { backupSessionTracker.refresh(it) }
     }
 

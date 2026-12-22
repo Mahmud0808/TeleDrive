@@ -75,6 +75,7 @@ class PartedTelegramDataSource(
             runCatching { source.close() }
             transferEnded()
         }
+
         uri = null
     }
 

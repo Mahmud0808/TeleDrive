@@ -13,17 +13,21 @@ class DesktopChannelPhotoPreparer : ChannelPhotoPreparer {
 
     override fun prepare(source: File, target: File): Boolean = runCatching {
         val original = ImageIO.read(source) ?: return false
+
         val side = minOf(original.width, original.height)
         val left = (original.width - side) / 2
         val top = (original.height - side) / 2
         val size = minOf(side, ChannelPhotoPreparer.SIZE)
+
         val output = BufferedImage(size, size, BufferedImage.TYPE_INT_RGB)
         val graphics = output.createGraphics()
+
         graphics.setRenderingHint(
             RenderingHints.KEY_INTERPOLATION,
             RenderingHints.VALUE_INTERPOLATION_BICUBIC
         )
         graphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY)
+
         graphics.drawImage(
             original,
             0, 0, size, size,
@@ -32,6 +36,7 @@ class DesktopChannelPhotoPreparer : ChannelPhotoPreparer {
             null
         )
         graphics.dispose()
+
         writeJpeg(output, target)
     }.getOrDefault(false)
 
@@ -45,6 +50,7 @@ class DesktopChannelPhotoPreparer : ChannelPhotoPreparer {
     private fun writeJpeg(image: BufferedImage, target: File): Boolean {
         val writer = ImageIO.getImageWritersByFormatName("jpg").asSequence().firstOrNull()
             ?: return false
+
         target.parentFile?.mkdirs()
         ImageIO.createImageOutputStream(target).use { stream ->
             writer.output = stream
@@ -52,9 +58,11 @@ class DesktopChannelPhotoPreparer : ChannelPhotoPreparer {
                 compressionMode = ImageWriteParam.MODE_EXPLICIT
                 compressionQuality = ChannelPhotoPreparer.JPEG_QUALITY / 100f
             }
+
             writer.write(null, IIOImage(image, null, null), params)
             writer.dispose()
         }
+
         return target.length() > 0
     }
 }

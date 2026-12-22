@@ -46,6 +46,7 @@ fun FolderRow(
     checked: Boolean = selected
 ) {
     val compact = LocalCompactLayout.current
+
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -71,6 +72,7 @@ fun FolderRow(
             contentAlignment = Alignment.Center
         ) {
             FolderGlyph(icon = folder.icon)
+
             if (checked) {
                 Icon(
                     imageVector = Icons.Filled.CheckCircle,
@@ -82,6 +84,7 @@ fun FolderRow(
                 )
             }
         }
+
         Spacer(Modifier.width(if (compact) 10.dp else 14.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -98,6 +101,7 @@ fun FolderRow(
                 overflow = TextOverflow.Ellipsis
             )
         }
+
         if (folder.isFavorite && showFavorite) {
             Icon(
                 imageVector = Icons.Filled.Star,
@@ -106,6 +110,7 @@ fun FolderRow(
                 tint = MaterialTheme.colorScheme.tertiary
             )
         }
+
         if (folder.isAvailableOffline && showAvailableOffline) {
             Spacer(Modifier.width(6.dp))
             Icon(

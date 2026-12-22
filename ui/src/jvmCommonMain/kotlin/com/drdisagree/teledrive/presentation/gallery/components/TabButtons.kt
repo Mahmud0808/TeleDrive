@@ -20,6 +20,7 @@ internal fun TabButtons(
         TabButtonRow(selected, onSelect, null, compact)
         return
     }
+
     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
         TabButtonRow(selected, onSelect, backdrop, compact)
     }

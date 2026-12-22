@@ -41,6 +41,7 @@ internal fun ArchiveList(archive: PreviewContent.Archive) {
     val root = remember(archive) { buildArchiveTree(archive.entries) }
     var expanded by remember(archive) { mutableStateOf(emptySet<String>()) }
     val rows = remember(root, expanded) { flattenArchive(root, expanded) }
+
     val files = remember(archive) { archive.entries.filterNot { it.isDirectory } }
     val folderCount = remember(root) { countFolders(root) }
     val originalBytes = remember(files) { files.sumOf { it.sizeBytes } }
@@ -72,6 +73,7 @@ internal fun ArchiveList(archive: PreviewContent.Archive) {
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
+
                     Text(
                         text = buildString {
                             append(
@@ -81,6 +83,7 @@ internal fun ArchiveList(archive: PreviewContent.Archive) {
                                     files.size
                                 )
                             )
+
                             if (folderCount > 0) {
                                 append(", ")
                                 append(
@@ -96,6 +99,7 @@ internal fun ArchiveList(archive: PreviewContent.Archive) {
                         color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(top = 4.dp)
                     )
+
                     Text(
                         text = if (saved > 0) {
                             stringResource(
@@ -118,6 +122,7 @@ internal fun ArchiveList(archive: PreviewContent.Archive) {
                 }
             }
         }
+
         items(rows, key = { it.node.path }) { row ->
             ArchiveRow(
                 row = row,
@@ -138,6 +143,7 @@ internal fun ArchiveList(archive: PreviewContent.Archive) {
                 )
             )
         }
+
         item {
             Text(
                 text = stringResource(Res.string.preview_extraction_supported_yet_download),

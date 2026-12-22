@@ -151,8 +151,10 @@ class FilesViewModel(
     fun refresh() {
         if (_refreshing.value) return
         _refreshing.update { true }
+
         viewModelScope.launch {
             val startedAt = System.currentTimeMillis()
+
             when (val result = syncRepository.fullResync()) {
                 is AppResult.Success -> {
                     val stats = result.value
@@ -169,6 +171,7 @@ class FilesViewModel(
 
                 is AppResult.Failure -> _messages.tryEmit(result.error.toUiText())
             }
+
             val elapsed = System.currentTimeMillis() - startedAt
             if (elapsed < MIN_REFRESH_VISIBLE_MS) delay((MIN_REFRESH_VISIBLE_MS - elapsed).milliseconds)
             _refreshing.update { false }
@@ -241,6 +244,7 @@ class FilesViewModel(
         val (folder, path) = location
         val (selected, capabilities) = selectionState
         val (folders, hidden, archived) = listing
+
         FilesUiState(
             folderId = folderId,
             folderName = folder?.name?.let(UiText::Plain)
@@ -267,6 +271,7 @@ class FilesViewModel(
         val survivor = folderId
             ?.let(mergedFolders::survivorOf)
             ?.takeIf { id -> fileRepository.getFolder(id)?.isTrashed == false }
+
         if (!folderGoneNoticed) {
             folderGoneNoticed = true
             notices.post(
@@ -276,6 +281,7 @@ class FilesViewModel(
                 )
             )
         }
+
         return survivor
     }
 
@@ -312,6 +318,7 @@ class FilesViewModel(
     fun selectAll() {
         viewModelScope.launch {
             val ids = fileRepository.fileIds(querySpec.first())
+
             folderSelection.update { uiState.value.folders.map { folder -> folder.id }.toSet() }
             selection.update { ids.toSet() }
             _allSelected.update { true }
@@ -340,6 +347,7 @@ class FilesViewModel(
 
     fun extendRangeSelection(fileIds: List<String>, folderIds: List<String>) {
         val base = rangeBase ?: return
+
         rangeJob?.cancel()
         _allSelected.update { false }
         _clickSelection.update { false }
@@ -358,6 +366,7 @@ class FilesViewModel(
         val folderIds = positions.filter { it in folders.indices }.map { folders[it].id }
         val from = (positions.first - folders.size).coerceAtLeast(0)
         val to = positions.last - folders.size + 1
+
         rangeJob?.cancel()
         rangeJob = viewModelScope.launch {
             val all = fileRepository.fileIds(querySpec.first())
@@ -366,6 +375,7 @@ class FilesViewModel(
             } else {
                 all.subList(from.coerceAtMost(all.size), to.coerceAtMost(all.size))
             }
+
             _allSelected.update { false }
             _clickSelection.update { false }
             selection.update { base?.first.orEmpty() + fileIds }
@@ -433,6 +443,7 @@ class FilesViewModel(
 
     fun confirmRename(newName: String) {
         val target = _renameTarget.value ?: return
+
         _renameTarget.value = null
         clearSelection()
         if (target.isFolder) renameFolder(target.id, newName) else renameFile(target.id, newName)
@@ -460,11 +471,13 @@ class FilesViewModel(
         val total = ids.size + folderIds.size
         clearSelection()
         _working.value = UiText.Resource(Res.string.files_moving_to_trash, total)
+
         viewModelScope.launch {
             withContext(NonCancellable) {
                 if (ids.isNotEmpty()) trashRepository.moveFilesToTrash(ids)
                 folderIds.forEach { trashRepository.moveFolderToTrash(it) }
             }
+
             _working.value = null
             _messages.tryEmit(UiText.Resource(Res.string.message_moved_to_trash_count, total))
         }
@@ -473,11 +486,13 @@ class FilesViewModel(
     fun uploadSelected() {
         val ids = selection.value.toList()
         clearSelection()
+
         viewModelScope.launch {
             var failures = 0
             ids.forEach { id ->
                 if (transferRepository.enqueueUpload(id) is AppResult.Failure) failures++
             }
+
             _messages.tryEmit(
                 if (failures == 0) {
                     UiText.Resource(Res.string.files_queued_for_upload, ids.size)
@@ -492,6 +507,7 @@ class FilesViewModel(
         val fileIds = selection.value.toList()
         val folderIds = folderSelection.value.toList()
         clearSelection()
+
         viewModelScope.launch {
             val ids = (
                     fileIds + folderIds.flatMap { fileRepository.fileIdsInTree(it) }
@@ -500,10 +516,12 @@ class FilesViewModel(
                 _messages.tryEmit(UiText.Resource(Res.string.message_nothing_to_download))
                 return@launch
             }
+
             var failures = 0
             ids.forEach { id ->
                 if (transferRepository.enqueueDownload(id) is AppResult.Failure) failures++
             }
+
             _messages.tryEmit(
                 if (failures == 0) {
                     UiText.Resource(Res.string.files_queued_for_download, ids.size)
@@ -518,6 +536,7 @@ class FilesViewModel(
         val ids = selection.value.toList()
         val folderIds = folderSelection.value.toList()
         clearSelection()
+
         viewModelScope.launch {
             val queued = makeAvailableOffline(ids, folderIds, available)
             if (queued > 0) {
@@ -530,6 +549,7 @@ class FilesViewModel(
         val ids = selection.value.toList()
         val folderIds = folderSelection.value.toList()
         clearSelection()
+
         viewModelScope.launch {
             if (ids.isNotEmpty()) fileRepository.setFilesFavorite(ids, favorite)
             folderIds.forEach { fileRepository.setFolderFavorite(it, favorite) }
@@ -540,6 +560,7 @@ class FilesViewModel(
         val ids = selection.value.toList()
         val folderIds = folderSelection.value.toList()
         clearSelection()
+
         viewModelScope.launch {
             if (ids.isNotEmpty()) fileRepository.setFilesHidden(ids, hidden)
             folderIds.forEach { fileRepository.setFolderHidden(it, hidden) }
@@ -550,6 +571,7 @@ class FilesViewModel(
         val ids = selection.value.toList()
         val folderIds = folderSelection.value.toList()
         clearSelection()
+
         viewModelScope.launch {
             if (ids.isNotEmpty()) fileRepository.setFilesArchived(ids, archived)
             folderIds.forEach { fileRepository.setFolderArchived(it, archived) }
@@ -572,6 +594,7 @@ class FilesViewModel(
         val items = CutItems(selection.value.toList(), folderSelection.value.toList())
         val total = items.fileIds.size + items.folderIds.size
         if (total == 0) return
+
         clearSelection()
         clipboard.cut(items)
         _messages.tryEmit(UiText.Resource(Res.string.files_cut_count, total))
@@ -596,6 +619,7 @@ class FilesViewModel(
                     return@launch
                 }
             }
+
             folderIds.forEach { id ->
                 val result = fileRepository.moveFolder(id, targetFolderId)
                 if (result is AppResult.Failure) {
@@ -603,6 +627,7 @@ class FilesViewModel(
                     _messages.tryEmit(result.error.toUiText())
                 }
             }
+
             if (failures == 0) _messages.tryEmit(
                 UiText.Resource(
                     Res.string.message_moved_count,
@@ -616,6 +641,7 @@ class FilesViewModel(
         val ids = selection.value.toList()
         clearSelection()
         _copying.update { true }
+
         viewModelScope.launch {
             when (val result = fileRepository.copyFiles(ids, targetFolderId)) {
                 is AppResult.Success -> _messages.tryEmit(
@@ -628,6 +654,7 @@ class FilesViewModel(
 
                 is AppResult.Failure -> _messages.tryEmit(result.error.toUiText())
             }
+
             _copying.update { false }
         }
     }
@@ -643,6 +670,7 @@ class FilesViewModel(
     private val _deleteConsentRequests =
         MutableSharedFlow<DeleteConsentRequest>(extraBufferCapacity = 1)
     val deleteConsentRequests = _deleteConsentRequests.asSharedFlow()
+
     private var pendingLocalCopyIds: List<String> = emptyList()
 
     fun deleteLocalCopies() {
@@ -657,6 +685,7 @@ class FilesViewModel(
 
     private fun removeLocalCopies(ids: List<String>) {
         if (ids.isEmpty()) return
+
         viewModelScope.launch {
             when (val result = fileRepository.deleteLocalCopy(ids)) {
                 is AppResult.Success -> {
@@ -706,6 +735,7 @@ class FilesViewModel(
 
     fun importAndUpload(uris: List<String>, target: String? = folderId) {
         if (uris.isEmpty()) return
+
         importScope.launch {
             val sources = uris.flatMap { uri -> fileImporter.expand(uri) }
             val existing = fileRepository.folderNamesIn(target)
@@ -717,6 +747,7 @@ class FilesViewModel(
                 runImport(sources, target)
                 return@launch
             }
+
             val taken = existing.mapTo(mutableSetOf()) { it.lowercase() }
             val renamed = clashes.associateWith { name ->
                 generateSequence(2) { it + 1 }
@@ -724,6 +755,7 @@ class FilesViewModel(
                     .first { it.lowercase() !in taken }
                     .also { taken += it.lowercase() }
             }
+
             _folderConflict.value = FolderConflict(clashes, renamed, sources, target)
         }
     }
@@ -751,6 +783,7 @@ class FilesViewModel(
                 FolderConflictChoice.MERGE, null -> source
             }
         }
+
         if (sources.isEmpty()) return
         importScope.launch { runImport(sources, conflict.target) }
     }
@@ -764,12 +797,14 @@ class FilesViewModel(
 
     private suspend fun runImport(sources: List<ImportSource>, target: String?) {
         _messages.tryEmit(UiText.Resource(Res.string.files_import_preparing))
+
         var imported = 0
         var restored = 0
         var duplicates = 0
         var copied = 0
         var failed = 0
         val clashes = mutableListOf<PendingImport>()
+
         for (source in sources) {
             val destination = fileRepository.resolveImportFolder(
                 source.relativeFolder,
@@ -780,6 +815,7 @@ class FilesViewModel(
                 failed++
                 continue
             }
+
             val existing = fileRepository.findDuplicate(file.path)
             if (existing != null) {
                 if (existing.folderId == destination) {
@@ -794,20 +830,24 @@ class FilesViewModel(
                 fileImporter.discard(file)
                 continue
             }
+
             val clashing = fileRepository.fileIdsNamed(destination, file.name)
             if (clashing.isNotEmpty()) {
                 clashes += PendingImport(file, destination, clashing)
                 continue
             }
+
             when (uploadImported(file, destination)) {
                 ImportOutcome.IMPORTED -> imported++
                 ImportOutcome.RESTORED -> restored++
                 ImportOutcome.FAILED -> failed++
             }
         }
+
         if (imported + restored + duplicates + copied + failed > 0) {
             _messages.tryEmit(importSummary(imported, restored, duplicates, copied, failed))
         }
+
         if (clashes.isNotEmpty()) _fileConflict.value = FileConflict(clashes)
     }
 
@@ -838,17 +878,21 @@ class FilesViewModel(
 
     fun resolveFileConflicts(choices: List<FileConflictChoice>) {
         val conflict = _fileConflict.getAndUpdate { null } ?: return
+
         importScope.launch {
             val decided = conflict.pending.zip(choices)
             decided.filter { it.second == FileConflictChoice.SKIP }
                 .forEach { (pending, _) -> fileImporter.discard(pending.file) }
+
             val replaced = decided.filter { it.second == FileConflictChoice.REPLACE }
                 .flatMap { (pending, _) -> pending.clashingIds }
                 .distinct()
             if (replaced.isNotEmpty()) trashRepository.moveFilesToTrash(replaced)
+
             val outcomes = decided.filter { it.second != FileConflictChoice.SKIP }
                 .map { (pending, _) -> uploadImported(pending.file, pending.destination) }
             if (outcomes.isEmpty()) return@launch
+
             _messages.tryEmit(
                 importSummary(
                     imported = outcomes.count { it == ImportOutcome.IMPORTED },
@@ -901,12 +945,14 @@ class FilesViewModel(
     fun editSelectedNote() {
         val fileId = selection.value.singleOrNull() ?: return
         clearSelection()
+
         viewModelScope.launch {
             val file = fileRepository.getFiles(listOf(fileId)).firstOrNull() ?: return@launch
             if (!MimeTypes.isText(file.mimeType)) {
                 _messages.tryEmit(UiText.Resource(Res.string.note_not_editable))
                 return@launch
             }
+
             _editRequests.tryEmit(
                 EditNoteRequest(fileId = file.id, title = file.name.substringBeforeLast('.'))
             )
@@ -916,7 +962,9 @@ class FilesViewModel(
     fun shareSelected() {
         val ids = selection.value.toList()
         if (ids.isEmpty()) return
+
         clearSelection()
+
         viewModelScope.launch {
             val files = fileRepository.getFiles(ids)
             val paths = files.mapNotNull { it.localPath }
@@ -924,6 +972,7 @@ class FilesViewModel(
                 _messages.tryEmit(UiText.Resource(Res.string.files_share_needs_local))
                 return@launch
             }
+
             val mimeType = files.map { it.mimeType }.distinct().singleOrNull() ?: "*/*"
             _shareRequests.tryEmit(ShareRequest(paths, mimeType))
             if (paths.size < files.size) {
@@ -935,6 +984,7 @@ class FilesViewModel(
     fun showInfoForSelection() {
         val fileId = selection.value.singleOrNull()
         val folderId = folderSelection.value.singleOrNull()
+
         viewModelScope.launch {
             when {
                 fileId != null ->
@@ -948,6 +998,7 @@ class FilesViewModel(
                         _folderInfoTarget.update { folder }
                     }
             }
+
             clearSelection()
         }
     }

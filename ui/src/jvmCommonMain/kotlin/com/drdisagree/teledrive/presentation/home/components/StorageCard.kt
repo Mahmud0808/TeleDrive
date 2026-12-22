@@ -60,6 +60,7 @@ internal fun StorageCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+
             Spacer(Modifier.height(4.dp))
             StorageBar(
                 slices = slices,

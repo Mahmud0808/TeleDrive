@@ -30,17 +30,21 @@ fun Modifier.pointerSelection(
     val drag by rememberUpdatedState(onDrag)
     val contextMenu by rememberUpdatedState(onContextMenu)
     val coordinates = remember { arrayOfNulls<LayoutCoordinates>(1) }
+
     this
         .onGloballyPositioned { coordinates[0] = it }
         .pointerInput(Unit) {
             val doubleClickMs = viewConfiguration.doubleTapTimeoutMillis
+
             awaitPointerEventScope {
                 var lastClickAt = 0L
+
                 while (true) {
                     val event = awaitPointerEvent(PointerEventPass.Initial)
                     if (event.type != PointerEventType.Press) continue
                     val change = event.changes.firstOrNull() ?: continue
                     val modifiers = event.keyboardModifiers
+
                     when {
                         event.buttons.isSecondaryPressed -> {
                             change.consume()
@@ -67,6 +71,7 @@ fun Modifier.pointerSelection(
                             val now = change.uptimeMillis
                             val second = now - lastClickAt <= doubleClickMs
                             lastClickAt = if (second) 0L else now
+
                             if (second) {
                                 consumeUntilReleased()
                                 open()

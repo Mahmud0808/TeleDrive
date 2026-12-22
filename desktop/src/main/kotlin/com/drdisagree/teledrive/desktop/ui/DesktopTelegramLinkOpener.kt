@@ -27,6 +27,7 @@ class DesktopTelegramLinkOpener : TelegramLinkOpener {
                     .start()
                     .apply { waitFor() }
                     .inputStream.bufferedReader().use { it.readText() }.trim()
+
                 handler.isNotEmpty() && handler != "No application registered"
             }.getOrDefault(false)
         }

@@ -43,6 +43,7 @@ internal fun NavigationPillItem(
         },
         label = "navItemColor"
     )
+
     Row(
         modifier = modifier
             .clip(CircleShape)
@@ -51,12 +52,14 @@ internal fun NavigationPillItem(
         verticalAlignment = Alignment.CenterVertically
     ) {
         val label = stringResource(destination.labelRes)
+
         Icon(
             imageVector = if (selected) destination.selectedIcon else destination.icon,
             contentDescription = if (selected) null else label,
             tint = contentColor,
             modifier = Modifier.size(ICON_SIZE)
         )
+
         AnimatedVisibility(
             visible = selected,
             enter = expandHorizontally(spring(stiffness = Spring.StiffnessMediumLow)) +

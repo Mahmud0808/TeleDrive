@@ -15,9 +15,11 @@ fun DriveFolder.contentsLabel(): String {
         if (folderCount > 0) {
             add(pluralStringResource(Res.plurals.folder_count, folderCount, folderCount))
         }
+
         if (fileCount > 0) {
             add(pluralStringResource(Res.plurals.file_count, fileCount, fileCount))
         }
     }
+
     return if (parts.isEmpty()) stringResource(Res.string.common_empty) else parts.joinToString(" · ")
 }

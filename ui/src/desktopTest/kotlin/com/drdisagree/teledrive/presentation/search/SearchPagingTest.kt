@@ -74,6 +74,7 @@ class SearchPagingTest {
             MakeAvailableOfflineUseCase(files, unused()),
             UserNotices()
         )
+
         rule.setContent {
             CompositionLocalProvider(
                 LocalPlatformCapabilities provides FakeCapabilities,
@@ -82,6 +83,7 @@ class SearchPagingTest {
                 SearchScreen({}, { _, _ -> }, { _, _ -> }, model)
             }
         }
+
         model.setQuery("report")
         rule.waitUntil(5000) { rule.onAllNodes(hasText("report-1.txt")).fetchSemanticsNodes().isNotEmpty() }
         rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("report-600.txt"))
@@ -97,10 +99,30 @@ class SearchPagingTest {
     }
 
     private fun file(name: String, id: String) = DriveFile(
-        id, null, name, 12, "text/plain", FileCategory.DOCUMENT, null, null,
-        1, null, null, null, BackupState.NONE, isHidden = false, isArchived = false,
-        isFavorite = false, isEncrypted = false, width = null, height = null, durationMs = null,
-        trashedAt = null, createdAt = 1, modifiedAt = 1, addedAt = 1
+        id = id,
+        folderId = null,
+        name = name,
+        sizeBytes = 12,
+        mimeType = "text/plain",
+        category = FileCategory.DOCUMENT,
+        localPath = null,
+        contentHash = null,
+        chatId = 1,
+        messageId = null,
+        remoteFileId = null,
+        remoteUniqueId = null,
+        backupState = BackupState.NONE,
+        isHidden = false,
+        isArchived = false,
+        isFavorite = false,
+        isEncrypted = false,
+        width = null,
+        height = null,
+        durationMs = null,
+        trashedAt = null,
+        createdAt = 1,
+        modifiedAt = 1,
+        addedAt = 1
     )
 
     private object FakeCapabilities : PlatformCapabilities {

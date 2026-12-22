@@ -34,12 +34,15 @@ class MediaStreamServer(private val responseLimit: Long? = null) {
             it.start()
             server = it
         }
+
         active?.shutdown()
         val token = UUID.randomUUID().toString().replace("-", "")
         active = ActiveStream(factory(), fileMimeType.ifBlank { FALLBACK_MIME }, token)
+
         val encodedName = URLEncoder.encode(fileName, StandardCharsets.UTF_8)
             .replace("+", "%20")
         val url = "http://$LOOPBACK:${running.address.port}$CONTEXT/$token/$encodedName"
+
         SafeLog.d(TAG, "serving a stream")
         return url
     }
@@ -48,6 +51,7 @@ class MediaStreamServer(private val responseLimit: Long? = null) {
     fun release(url: String) {
         val stream = active ?: return
         if (!url.contains("$CONTEXT/${stream.token}/")) return
+
         stream.shutdown()
         active = null
     }
@@ -67,10 +71,12 @@ class MediaStreamServer(private val responseLimit: Long? = null) {
             exchange.close()
             return
         }
+
         runCatching { respond(exchange, stream) }
             .onFailure {
                 SafeLog.d(TAG, "stream connection ended: ${it::class.simpleName} ${it.message}")
             }
+
         exchange.close()
     }
 
@@ -78,6 +84,7 @@ class MediaStreamServer(private val responseLimit: Long? = null) {
         val presented = exchange.requestURI.path
             .removePrefix("$CONTEXT/")
             .substringBefore('/')
+
         return MessageDigest.isEqual(
             presented.toByteArray(StandardCharsets.UTF_8),
             token.toByteArray(StandardCharsets.UTF_8)
@@ -100,10 +107,12 @@ class MediaStreamServer(private val responseLimit: Long? = null) {
         if (range != null) {
             exchange.responseHeaders.add("Content-Range", "bytes $start-$end/$size")
         }
+
         if (exchange.requestMethod.equals("HEAD", ignoreCase = true)) {
             exchange.sendResponseHeaders(if (range != null) 206 else 200, -1)
             return
         }
+
         exchange.sendResponseHeaders(if (range != null) 206 else 200, length)
 
         exchange.responseBody.use { output ->
@@ -115,6 +124,7 @@ class MediaStreamServer(private val responseLimit: Long? = null) {
                 output.write(data)
                 position += data.size
             }
+
             output.flush()
         }
     }
@@ -131,8 +141,10 @@ class MediaStreamServer(private val responseLimit: Long? = null) {
         val spec = value.removePrefix(PREFIX).split(",").first().trim()
         val dash = spec.indexOf('-')
         if (dash < 0) return null
+
         val startText = spec.take(dash)
         val endText = spec.substring(dash + 1)
+
         return when {
             startText.isEmpty() -> {
                 val suffix = endText.toLongOrNull() ?: return null

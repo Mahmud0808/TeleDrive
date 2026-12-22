@@ -26,6 +26,7 @@ import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 fun QrCode(content: String, contentDescription: String?, modifier: Modifier = Modifier) {
     val image: ImageBitmap? = remember(content) { encodeQr(content) }
     if (image == null) return
+
     Image(
         bitmap = image,
         contentDescription = contentDescription,
@@ -41,11 +42,13 @@ private fun encodeQr(content: String): ImageBitmap? = runCatching {
         EncodeHintType.MARGIN to QR_MARGIN
     )
     val matrix = QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, QR_SIZE, QR_SIZE, hints)
+
     val image = ImageBitmap(matrix.width, matrix.height)
     val canvas = Canvas(image)
     val white = Paint().apply { color = Color.White }
     val black = Paint().apply { color = Color.Black }
     canvas.drawRect(0f, 0f, matrix.width.toFloat(), matrix.height.toFloat(), white)
+
     val module = Size(1f, 1f)
     for (y in 0 until matrix.height) {
         for (x in 0 until matrix.width) {
@@ -60,6 +63,7 @@ private fun encodeQr(content: String): ImageBitmap? = runCatching {
             }
         }
     }
+
     image
 }.getOrNull()
 

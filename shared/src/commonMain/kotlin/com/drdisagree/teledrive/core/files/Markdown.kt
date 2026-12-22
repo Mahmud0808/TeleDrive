@@ -10,14 +10,18 @@ object Markdown {
     fun plain(text: String): String {
         var result = text
         var passes = 0
+
         while (passes++ < MAX_PASSES) {
             val before = result
+
             result = BLOCK_PREFIX.replace(result, "")
             result = IMAGE.replace(result) { it.groupValues[1] }
             result = LINK.replace(result) { it.groupValues[1] }
             result = EMPHASIS.replace(result) { it.groupValues[2] }
+
             if (result == before) break
         }
+
         return result.trim()
     }
 

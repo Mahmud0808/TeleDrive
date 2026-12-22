@@ -74,6 +74,7 @@ internal fun PhoneStep(
             )
             Spacer(Modifier.height(12.dp))
         }
+
         OnboardingField(
             value = national,
             onChange = { entry ->
@@ -90,6 +91,7 @@ internal fun PhoneStep(
             enabled = !working,
             prefix = "+$callingCode"
         )
+
         ErrorAndAction(
             working = working,
             error = error,
@@ -97,6 +99,7 @@ internal fun PhoneStep(
             enabled = national.isNotBlank() && !registrationRequired,
             onAction = { onSubmit("+$callingCode$national") }
         )
+
         TextButton(
             onClick = onUseQrCode,
             enabled = !working,
@@ -110,6 +113,7 @@ internal fun PhoneStep(
             Spacer(Modifier.width(8.dp))
             Text(stringResource(Res.string.onboarding_qr_sign_in))
         }
+
         Spacer(Modifier.height(12.dp))
         BlockedNetworkCard(onOpenProxy = onOpenProxy)
     }

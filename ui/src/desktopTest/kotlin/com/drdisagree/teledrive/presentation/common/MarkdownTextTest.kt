@@ -19,15 +19,20 @@ class MarkdownTextTest {
         val opened = mutableListOf<String>()
         rule.setContent {
             MarkdownText(
-                text = "# Title\n\n- first item\n\n| Name | Size |\n|---|---|\n| a.txt | 12 KB |\n\n[Site](https://example.com)",
+                text = "# Title\n\n- first item\n\n" +
+                    "| Name | Size |\n|---|---|\n| a.txt | 12 KB |\n\n" +
+                    "[Site](https://example.com)",
                 onOpenUrl = { opened += it }
             )
         }
+
         fun exists(text: String) =
             rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty()
+
         rule.waitUntil(5_000) { exists("Title") }
         assertTrue(exists("first item"))
         assertTrue(exists("a.txt"))
+
         rule.onNodeWithText("Site", substring = true).performClick()
         rule.waitForIdle()
         assertEquals(listOf("https://example.com"), opened)

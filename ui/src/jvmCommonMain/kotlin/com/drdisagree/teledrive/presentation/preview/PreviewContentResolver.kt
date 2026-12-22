@@ -64,6 +64,7 @@ class PreviewContentResolver(
 
     fun resolve(file: DriveFile): Flow<PreviewContent> = flow {
         emit(PreviewContent.Loading)
+
         val localPath = file.localPath?.takeIf { File(it).exists() }
         if (localPath != null) {
             emit(fromLocal(file, localPath))
@@ -84,6 +85,7 @@ class PreviewContentResolver(
             val mediaParts = parts.mapNotNull { part ->
                 part.remoteFileId?.let { MediaPart(it, part.plainOffset, part.plainSize) }
             }
+
             if (mediaParts.size == parts.size &&
                 (!file.isEncrypted || driveKeys.exists(file.chatId))
             ) {
@@ -140,6 +142,7 @@ class PreviewContentResolver(
                         MimeTypes.isPdf(file.mimeType) ||
                         DocumentFormat.of(file.name) != null ||
                         MimeTypes.isApk(file.mimeType, file.name))
+
         if (!autoFetchable) {
             emit(PreviewContent.RequiresDownload(file.sizeBytes))
             return@flow
@@ -148,11 +151,13 @@ class PreviewContentResolver(
         val cached = fetchToCache(file) { transferred, total ->
             emit(PreviewContent.DownloadProgress(transferred, total))
         }
+
         if (cached == null) {
             emit(PreviewContent.Failed(Res.string.preview_fetch_failed))
         } else {
             cachedPaths[file.id] = cached.absolutePath
             emit(fromLocal(file, cached.absolutePath))
+
             if (file.isEncrypted && MimeTypes.isImage(file.mimeType)) {
                 runCatching { thumbnailStore.storeFromDecrypted(file.id, cached) }
             }
@@ -166,6 +171,7 @@ class PreviewContentResolver(
 
     private fun captureVideoFrame(file: DriveFile, parts: List<MediaPart>) {
         if (!file.isEncrypted || file.category != FileCategory.VIDEO) return
+
         scope.launch {
             runCatching { thumbnailStore.storeFromStream(file.id, parts, encrypted = true) }
         }
@@ -218,6 +224,7 @@ class PreviewContentResolver(
     private fun readApk(path: String): PreviewContent = runCatching {
         val file = File(path)
         val iconBytes = ApkIconExtractor.extractIconBytes(file)
+
         if (iconBytes != null) {
             PreviewContent.Image(iconBytes)
         } else {
@@ -236,8 +243,10 @@ class PreviewContentResolver(
                 if (count <= 0) break
                 read += count
             }
+
             buffer.copyOf(read)
         }
+
         PreviewContent.PlainText(String(bytes, Charsets.UTF_8), truncated)
     }.getOrElse { PreviewContent.Failed(Res.string.preview_read_failed) }
 
@@ -260,10 +269,12 @@ class PreviewContentResolver(
             MAX_FILE_NAME_BYTES - prefix.encodeToByteArray().size
         )
         val target = File(previewDir, prefix + name)
+
         if (target.exists() && target.length() > 0) {
             cacheDao.touch(target.absolutePath, System.currentTimeMillis())
             return target
         }
+
         dropOlderPreviews(file.id, target)
 
         val remoteFileId = file.remoteFileId
@@ -271,6 +282,7 @@ class PreviewContentResolver(
             SafeLog.w(TAG, "Preview fetch skipped for ${file.id}: no remote file")
             return null
         }
+
         var tdlibPath: String? = null
         telegramClient.downloadDocument(remoteFileId)
             .collect { event ->
@@ -281,6 +293,7 @@ class PreviewContentResolver(
                     is TelegramDownloadEvent.Completed -> tdlibPath = event.localPath
                 }
             }
+
         val source = tdlibPath?.let(::File)?.takeIf { it.exists() }
         if (source == null) {
             SafeLog.w(
@@ -294,6 +307,7 @@ class PreviewContentResolver(
             if (file.isEncrypted) {
                 val key = driveKeys.get(file.chatId)
                     ?: error("Encryption key missing")
+
                 source.inputStream().buffered().use { input ->
                     target.outputStream().buffered().use { output ->
                         streamCrypto.decryptStream(key, input, output)
@@ -310,7 +324,9 @@ class PreviewContentResolver(
             target.delete()
             return null
         }
+
         runCatching { telegramClient.deleteLocalCopy(file.remoteFileId ?: return@runCatching) }
+
         val now = System.currentTimeMillis()
         cacheDao.upsert(
             CacheEntryEntity(
@@ -323,6 +339,7 @@ class PreviewContentResolver(
                 lastAccessAt = now
             )
         )
+
         return target
     }
 

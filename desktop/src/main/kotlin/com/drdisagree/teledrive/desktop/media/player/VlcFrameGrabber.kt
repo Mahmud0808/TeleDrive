@@ -18,10 +18,12 @@ internal object VlcFrameGrabber {
 
     fun grab(file: File): BufferedImage? {
         if (!VlcPlayback.available) return null
+
         for (seconds in FRAME_SECONDS) {
             grabAt(file.absolutePath, mediaOptions(seconds), LOCAL_TIMEOUT_SECONDS)
                 ?.let { return it }
         }
+
         return null
     }
 
@@ -34,8 +36,10 @@ internal object VlcFrameGrabber {
         val factory = VlcPlayback.factory ?: return null
         val result = CompletableFuture<BufferedImage?>()
         val player = factory.mediaPlayers().newEmbeddedMediaPlayer()
+
         return try {
             player.videoSurface().set(frameSurface(player, result))
+
             player.events().addMediaPlayerEventListener(object : MediaPlayerEventAdapter() {
                 override fun finished(mediaPlayer: MediaPlayer) {
                     result.complete(null)
@@ -45,6 +49,7 @@ internal object VlcFrameGrabber {
                     result.complete(null)
                 }
             })
+
             if (!player.media().play(mrl, *options)) return null
             runCatching { result.get(timeoutSeconds, TimeUnit.SECONDS) }.getOrNull()
         } finally {
@@ -71,6 +76,7 @@ internal object VlcFrameGrabber {
                 val (frameWidth, frameHeight) = frameSize(player, sourceWidth, sourceHeight)
                 width = frameWidth
                 height = frameHeight
+
                 return RV32BufferFormat(frameWidth, frameHeight)
             }
         }
@@ -104,16 +110,20 @@ internal object VlcFrameGrabber {
         val track = runCatching { player.media().info().videoTracks().firstOrNull() }.getOrNull()
         var width = offeredWidth.toDouble()
         var height = offeredHeight.toDouble()
+
         if (track != null && track.width() > 0 && track.height() > 0) {
             val sampleAspect = if (track.sampleAspectRatio() > 0 && track.sampleAspectRatioBase() > 0) {
                 track.sampleAspectRatio().toDouble() / track.sampleAspectRatioBase()
             } else 1.0
+
             width = track.width() * sampleAspect
             height = track.height().toDouble()
+
             if ((offeredWidth < offeredHeight) != (width < height)) {
                 width = height.also { height = width }
             }
         }
+
         val scale = minOf(1.0, MAX_FRAME_EDGE / maxOf(width, height))
         return (width * scale).toInt().coerceAtLeast(1) to (height * scale).toInt().coerceAtLeast(1)
     }
@@ -123,6 +133,7 @@ internal object VlcFrameGrabber {
         buffer.rewind()
         if (buffer.remaining() < bytes.size) return null
         buffer.get(bytes)
+
         val pixels = IntArray(width * height) { index ->
             val offset = index * 4
             val blue = bytes[offset].toInt() and 0xFF
@@ -130,6 +141,7 @@ internal object VlcFrameGrabber {
             val red = bytes[offset + 2].toInt() and 0xFF
             (red shl 16) or (green shl 8) or blue
         }
+
         return BufferedImage(width, height, BufferedImage.TYPE_INT_RGB).apply {
             setRGB(0, 0, width, height, pixels, 0, width)
         }

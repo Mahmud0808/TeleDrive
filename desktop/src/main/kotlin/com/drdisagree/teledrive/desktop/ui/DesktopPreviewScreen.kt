@@ -110,29 +110,36 @@ fun DesktopPreviewScreen(
         .takeIf { it >= 0 }
         ?: lastIndex.coerceIn(0, (state.files.size - 1).coerceAtLeast(0))
     val pagedFile = state.files.getOrNull(index)
+
     SideEffect {
         lastIndex = index
         currentId = pagedFile?.id
     }
+
     LaunchedEffect(pagedFile?.id) { pagedFile?.let { viewModel.onPageShown(it.id) } }
+
     fun showPage(target: Int) {
         state.files.getOrNull(target)?.let { currentId = it.id }
     }
+
     val liveFile by remember(pagedFile?.id) {
         pagedFile?.let { viewModel.observeFile(it.id) } ?: flowOf(null)
     }.collectAsState(initial = pagedFile)
     val file = liveFile?.takeIf { it.id == pagedFile?.id } ?: pagedFile
+
     val infoTarget by viewModel.infoTarget.collectAsState()
     var showOverflow by remember { mutableStateOf(false) }
     var renameTarget by remember { mutableStateOf<DriveFile?>(null) }
     var trashTarget by remember { mutableStateOf<DriveFile?>(null) }
     var playerChromeVisible by remember { mutableStateOf(true) }
     val playerKeys = remember { PlayerKeys() }
+
     LaunchedEffect(file?.id) { playerChromeVisible = true }
 
     val snackbarHostState = remember { SnackbarHostState() }
     val playScope = rememberCoroutineScope()
     val imageClipboard = LocalImageClipboard.current
+
     val copyImage: (String, String) -> Unit = { path, mimeType ->
         playScope.launch {
             val message = if (imageClipboard.copy(path, mimeType)) {
@@ -140,12 +147,15 @@ fun DesktopPreviewScreen(
             } else {
                 Res.string.preview_copy_image_failed
             }
+
             snackbarHostState.showSnackbar(getString(message))
         }
     }
+
     val externalPlayer = koinInject<ExternalMediaPlayer>()
     val streamFailedMessage = stringResource(Res.string.preview_stream_failed)
     val noPlayerMessage = stringResource(Res.string.preview_no_player_app)
+
     val playInAnotherApp: (DriveFile) -> Unit = { target ->
         playScope.launch {
             val local = target.localPath?.takeIf { File(it).isFile }
@@ -153,6 +163,7 @@ fun DesktopPreviewScreen(
                 local != null -> noPlayerMessage.takeUnless { openExternally(local) }
                 else -> {
                     val url = viewModel.externalStreamUrl(target)
+
                     when {
                         url == null -> streamFailedMessage
                         !externalPlayer.play(url) -> noPlayerMessage
@@ -160,13 +171,16 @@ fun DesktopPreviewScreen(
                     }
                 }
             }
+
             message?.let { snackbarHostState.showSnackbar(it) }
         }
     }
+
     val openFailedMessage = stringResource(DesktopRes.string.preview_open_failed)
     val openWithSystemApp: (String) -> Unit = { path ->
         if (!openExternally(path)) playScope.launch { snackbarHostState.showSnackbar(openFailedMessage) }
     }
+
     LaunchedEffect(Unit) {
         viewModel.messages.collect { snackbarHostState.showSnackbar(it.load()) }
     }
@@ -176,7 +190,9 @@ fun DesktopPreviewScreen(
     ) { padding ->
         val focusRequester = remember { FocusRequester() }
         val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+
         LaunchedEffect(state.ready) { if (state.ready) focusRequester.requestFocus() }
+
         @Composable
         fun PreviewTopBar() {
             TopAppBar(
@@ -207,6 +223,7 @@ fun DesktopPreviewScreen(
                                 )
                             }
                         }
+
                         Box {
                             IconTooltip(label = stringResource(Res.string.common_actions)) {
                                 IconButton(onClick = { showOverflow = true }) {
@@ -216,6 +233,7 @@ fun DesktopPreviewScreen(
                                     )
                                 }
                             }
+
                             PreviewOverflowMenu(
                                 expanded = showOverflow,
                                 file = currentFile,
@@ -235,6 +253,7 @@ fun DesktopPreviewScreen(
                 )
             )
         }
+
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -244,6 +263,7 @@ fun DesktopPreviewScreen(
                 .onPreviewKeyEvent { event ->
                     if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                     if (playerKeys.handler?.invoke(event) == true) return@onPreviewKeyEvent true
+
                     when (event.key) {
                         Key.DirectionLeft, Key.DirectionRight, Key.PageUp, Key.PageDown -> {
                             val next = when (event.key) {
@@ -251,6 +271,7 @@ fun DesktopPreviewScreen(
                                 Key.PageUp -> false
                                 else -> (event.key == Key.DirectionRight) != rtl
                             }
+
                             if (next && index < state.files.lastIndex) showPage(index + 1)
                             if (!next && index > 0) showPage(index - 1)
                             true
@@ -278,6 +299,7 @@ fun DesktopPreviewScreen(
                         val exit = slideOutHorizontally { width ->
                             if (forward != rtl) -width else width
                         } + fadeOut()
+
                         enter togetherWith exit
                     },
                     contentKey = { it.second.id }
@@ -293,6 +315,7 @@ fun DesktopPreviewScreen(
                     }
                 }
             }
+
             AnimatedVisibility(
                 visible = playerChromeVisible,
                 enter = fadeIn(),
@@ -301,6 +324,7 @@ fun DesktopPreviewScreen(
             ) {
                 PreviewTopBar()
             }
+
             if (state.files.size > 1 && playerChromeVisible) {
                 PreviewPagerButton(
                     icon = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
@@ -309,6 +333,7 @@ fun DesktopPreviewScreen(
                     onClick = { showPage(index - 1) },
                     modifier = Modifier.align(Alignment.CenterStart).padding(start = 16.dp)
                 )
+
                 PreviewPagerButton(
                     icon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = stringResource(Res.string.preview_next),
@@ -332,6 +357,7 @@ fun DesktopPreviewScreen(
             onDismiss = { renameTarget = null }
         )
     }
+
     trashTarget?.let { target ->
         ConfirmDialog(
             title = stringResource(Res.string.preview_move_to_trash),
@@ -345,6 +371,7 @@ fun DesktopPreviewScreen(
             onDismiss = { trashTarget = null }
         )
     }
+
     infoTarget?.let { target ->
         FileInfoSheet(file = target, onDismiss = viewModel::dismissInfo)
     }

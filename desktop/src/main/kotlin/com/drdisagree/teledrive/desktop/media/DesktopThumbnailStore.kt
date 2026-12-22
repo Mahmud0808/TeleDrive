@@ -82,6 +82,7 @@ class DesktopThumbnailStore(
             thumbnailDao.delete(fileId)
             return@withLock
         }
+
         val sealed = streamCrypto.encryptBytes(thumbnailKey(), file.readBytes())
         runCatching { file.writeBytes(sealed) }.onSuccess {
             thumbnailDao.upsert(current.copy(encrypted = true, sizeBytes = sealed.size.toLong()))
@@ -99,7 +100,9 @@ class DesktopThumbnailStore(
             thumbnailDao.delete(fileId)
             return null
         }
+
         cachedBytes(fileId)?.let { return it }
+
         val isVideo = fileDao.byId(fileId)?.let { MimeTypes.isVideo(it.mimeType) } == true
         val semaphore = if (isVideo) videoSemaphore else generationSemaphore
         return semaphore.withPermit { generate(fileId) }
@@ -114,7 +117,9 @@ class DesktopThumbnailStore(
                 thumbnailDao.delete(fileId)
                 return null
             }
+
             thumbnailDao.touch(fileId, System.currentTimeMillis())
+
             val raw = file.readBytes()
             return if (cached.encrypted) {
                 runCatching { streamCrypto.decryptBytes(thumbnailKey(), raw) }.getOrNull()
@@ -129,6 +134,7 @@ class DesktopThumbnailStore(
             ?.let(::toJpeg)
             ?.takeIf { it.size <= TELEGRAM_MAX_BYTES }
             ?: return null
+
         val dir = File(storagePaths.cacheDir, "upload-thumbs").apply { mkdirs() }
         return runCatching { File(dir, "$fileId.tg.jpg").apply { writeBytes(jpeg) } }.getOrNull()
     }
@@ -137,10 +143,12 @@ class DesktopThumbnailStore(
         val bytes = thumbnailBytes(fileId) ?: return null
         val dir = File(storagePaths.cacheDir, "upload-thumbs").apply { mkdirs() }
         val target = File(dir, "$fileId.jpg")
+
         return runCatching {
             if (!target.exists() || !target.readBytes().contentEquals(bytes)) {
                 target.writeBytes(bytes)
             }
+
             target
         }.getOrNull()
     }
@@ -170,15 +178,18 @@ class DesktopThumbnailStore(
                 fetchRemoteThumbnail(entity)
             }
         } ?: return null
+
         return save(fileId, jpegBytes)
     }
 
     override suspend fun storeFromDecrypted(fileId: String, plain: File) {
         if (thumbnailDao.byFileId(fileId)?.let { File(it.path).exists() } == true) return
         val entity = fileDao.byId(fileId) ?: return
+
         generationSemaphore.withPermit {
             val image = decodeFileThumbnail(plain, entity.mimeType, entity.name)
                 ?: return@withPermit
+
             save(fileId, toJpeg(image))
         }
     }
@@ -218,11 +229,13 @@ class DesktopThumbnailStore(
     private suspend fun linkThumbnail(file: File): BufferedImage? {
         if (file.length() > LINK_NOTE_LIMIT) return null
         if (!settingsRepository.preferences.first().linkPreviews) return null
+
         val url = Urls.sole(file.readText()) ?: return null
         val imagePath = telegramClient
             .linkPreview(Urls.normalize(url), withImage = true)
             ?.imagePath
             ?: return null
+
         return File(imagePath).takeIf { it.exists() }?.let(::decodeImageThumbnail)
     }
 
@@ -242,8 +255,10 @@ class DesktopThumbnailStore(
     private fun decodePdfThumbnail(file: File): BufferedImage? =
         Loader.loadPDF(file).use { document ->
             if (document.numberOfPages <= 0) return null
+
             val page = document.getPage(0).cropBox
             val scale = MAX_DIMENSION / maxOf(page.width, page.height, 1f)
+
             PDFRenderer(document).renderImage(0, scale, ImageType.RGB)
         }
 
@@ -270,6 +285,7 @@ class DesktopThumbnailStore(
         if (original.width <= maxEdge && original.height <= maxEdge) {
             return@runCatching original
         }
+
         val scale = minOf(
             maxEdge.toDouble() / original.width,
             maxEdge.toDouble() / original.height
@@ -277,6 +293,7 @@ class DesktopThumbnailStore(
         val targetW = (original.width * scale).toInt().coerceAtLeast(1)
         val targetH = (original.height * scale).toInt().coerceAtLeast(1)
         val scaled = original.getScaledInstance(targetW, targetH, IMAGE_SCALE_MODE)
+
         BufferedImage(targetW, targetH, BufferedImage.TYPE_INT_RGB).also { copy ->
             val graphics = copy.createGraphics()
             graphics.drawImage(scaled, 0, 0, Color.WHITE, null)
@@ -294,6 +311,7 @@ class DesktopThumbnailStore(
                 graphics.dispose()
             }
         }
+
         return ByteArrayOutputStream().use { output ->
             ImageIO.write(rgb, "jpg", output)
             output.toByteArray()
@@ -303,6 +321,7 @@ class DesktopThumbnailStore(
     private suspend fun fetchIconBytes(entity: FileEntity, iconFileId: String): ByteArray? {
         val path = telegramClient.downloadIcon(entity.chatId, iconFileId) ?: return null
         val rawBytes = runCatching { File(path).readBytes() }.getOrNull() ?: return null
+
         return if (entity.isEncrypted) {
             val key = driveKeys.get(entity.chatId) ?: return null
             runCatching { streamCrypto.decryptBytes(key, rawBytes) }.getOrNull()
@@ -314,9 +333,11 @@ class DesktopThumbnailStore(
     private suspend fun fetchRemoteThumbnail(entity: FileEntity): ByteArray? {
         val chatId = entity.chatId ?: return null
         val messageId = entity.messageId ?: return null
+
         if (MimeTypes.isText(entity.mimeType) &&
             !settingsRepository.preferences.first().linkPreviews
         ) return null
+
         return runCatching { telegramClient.fetchThumbnail(chatId, messageId) }.getOrNull()
     }
 
@@ -324,6 +345,7 @@ class DesktopThumbnailStore(
         val entity = fileDao.byId(fileId) ?: return null
         val isImage = MimeTypes.isImage(entity.mimeType)
         if (!isImage && !VlcPlayback.available) return null
+
         val image = streamedFrameSource.grab(entity) { source ->
             withContext(Dispatchers.IO) {
                 if (isImage) {
@@ -338,6 +360,7 @@ class DesktopThumbnailStore(
                 }
             }
         } ?: return null
+
         val scaled = scaleDown(image) ?: return null
         return save(entity.id, toJpeg(scaled))
     }

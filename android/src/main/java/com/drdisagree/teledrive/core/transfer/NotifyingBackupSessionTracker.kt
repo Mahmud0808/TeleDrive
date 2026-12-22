@@ -18,6 +18,7 @@ class NotifyingBackupSessionTracker(
 
     override suspend fun onSessionSettled(counts: BackupSessionCounts) {
         if (!settingsRepository.preferences.first().backupNotifications) return
+
         appNotifications.notifyBackupResult(
             title = context.getString(R.string.notification_backup_complete),
             message = context.getString(

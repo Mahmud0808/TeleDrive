@@ -69,6 +69,7 @@ fun ActionMenu(
                 )
                 HorizontalDivider()
             }
+
             (parent?.children ?: actions).forEach { action ->
                 DropdownMenuItem(
                     text = { Text(action.label) },

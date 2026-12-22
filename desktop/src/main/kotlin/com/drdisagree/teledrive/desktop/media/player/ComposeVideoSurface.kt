@@ -28,6 +28,7 @@ internal fun composeVideoSurface(onFrame: (ImageBitmap) -> Unit): CallbackVideoS
             height = sourceHeight
             info = ImageInfo(sourceWidth, sourceHeight, ColorType.BGRA_8888, ColorAlphaType.OPAQUE)
             pixels = ByteArray(sourceWidth * sourceHeight * 4)
+
             return RV32BufferFormat(sourceWidth, sourceHeight)
         }
     }
@@ -45,14 +46,17 @@ internal fun composeVideoSurface(onFrame: (ImageBitmap) -> Unit): CallbackVideoS
             displayHeight: Int
         ) {
             if (width == 0 || height == 0) return
+
             val source = nativeBuffers[0]
             source.rewind()
             source.get(pixels, 0, minOf(pixels.size, source.remaining()))
+
             val bitmap = Bitmap()
             if (!bitmap.installPixels(info, pixels, width * 4)) {
                 bitmap.close()
                 return
             }
+
             bitmap.setImmutable()
             onFrame(bitmap.asComposeImageBitmap())
         }

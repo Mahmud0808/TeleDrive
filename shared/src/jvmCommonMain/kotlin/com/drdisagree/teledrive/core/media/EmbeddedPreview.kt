@@ -23,6 +23,7 @@ object EmbeddedPreview {
 
     fun extract(file: File, fileName: String): ByteArray? {
         if (!file.isFile || !ThumbnailSupport.hasEmbeddedPreview(fileName)) return null
+
         return runCatching {
             ZipFile(file).use { zip ->
                 if (fileName.substringAfterLast('.').equals("epub", ignoreCase = true)) {
@@ -41,6 +42,7 @@ object EmbeddedPreview {
             .firstNotNullOfOrNull { it.getAttribute("full-path").takeIf(String::isNotBlank) }
             ?: return null
         val opf = readEntry(zip, opfPath, MAX_XML_BYTES)?.let(::parse) ?: return null
+
         val items = opf.elements("item")
         val coverId = opf.elements("meta")
             .firstOrNull { it.getAttribute("name") == "cover" }
@@ -53,16 +55,19 @@ object EmbeddedPreview {
                                 it.getAttribute("href").contains("cover", ignoreCase = true))
             }
             ?: return null
+
         val href = URLDecoder.decode(cover.getAttribute("href"), "UTF-8")
         if (href.substringAfterLast('.').lowercase() !in IMAGE_EXTENSIONS &&
             !cover.getAttribute("media-type").startsWith("image/")
         ) return null
+
         return readEntry(zip, resolve(opfPath, href), MAX_IMAGE_BYTES)
     }
 
     private fun resolve(basePath: String, href: String): String {
         val parts = basePath.substringBeforeLast('/', "").split('/').filter(String::isNotEmpty)
             .toMutableList()
+
         for (segment in href.split('/')) {
             when (segment) {
                 "", "." -> Unit
@@ -70,21 +75,25 @@ object EmbeddedPreview {
                 else -> parts += segment
             }
         }
+
         return parts.joinToString("/")
     }
 
     private fun readEntry(zip: ZipFile, name: String, limit: Long): ByteArray? {
         val entry = zip.getEntry(name) ?: return null
         if (entry.isDirectory || entry.size > limit) return null
+
         return zip.getInputStream(entry).use { input ->
             val output = ByteArrayOutputStream()
             val buffer = ByteArray(64 * 1024)
+
             while (true) {
                 val read = input.read(buffer)
                 if (read < 0) break
                 output.write(buffer, 0, read)
                 if (output.size() > limit) return null
             }
+
             output.toByteArray().takeIf { it.isNotEmpty() }
         }
     }
@@ -95,6 +104,7 @@ object EmbeddedPreview {
             isExpandEntityReferences = false
             for (feature in DISABLED_FEATURES) runCatching { setFeature(feature, false) }
         }
+
         factory.newDocumentBuilder().parse(bytes.inputStream()).documentElement
     }.getOrNull()
 

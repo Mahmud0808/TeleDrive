@@ -27,11 +27,14 @@ fun rememberPointerItems(
 ): PointerItems {
     val enabled = LocalPlatformCapabilities.current.usesPointerSelection
     var anchor by rememberSaveable(resetKey) { mutableIntStateOf(-1) }
+
     LaunchedEffect(selectionActive) { if (!selectionActive) anchor = -1 }
+
     val pick: (Int) -> Unit = { index ->
         selectOnly(index, true)
         anchor = index
     }
+
     return PointerItems(clickSelection = enabled && clickSelection) { index ->
         Modifier.pointerSelection(
             enabled = enabled,
@@ -44,6 +47,7 @@ fun rememberPointerItems(
                         } else {
                             toggle(index)
                         }
+
                         anchor = index
                     }
 
@@ -59,6 +63,7 @@ fun rememberPointerItems(
                             index >= first -> first..index
                             else -> index..last
                         }
+
                         selectRange(range)
                         if (anchor < 0) anchor = index
                     }

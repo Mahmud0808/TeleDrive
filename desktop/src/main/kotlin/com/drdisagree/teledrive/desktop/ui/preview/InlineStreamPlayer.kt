@@ -39,9 +39,11 @@ internal fun InlineStreamPlayer(
     val telegramClient = koinInject<TelegramClient>()
     val streamCrypto = koinInject<StreamCrypto>()
     val driveKeys = koinInject<DriveKeys>()
+
     val url by produceState<String?>(null, file.id) {
         val served = withContext(Dispatchers.IO) {
             val contentKey = if (content.encrypted) driveKeys.get(file.chatId) else null
+
             streamServer.serve(file.name, file.mimeType) {
                 if (content.parts.isEmpty()) {
                     TelegramMediaByteSource(telegramClient, content.remoteFileId)
@@ -56,15 +58,18 @@ internal fun InlineStreamPlayer(
                 }
             }
         }
+
         value = served
         awaitDispose { streamServer.release(served) }
     }
+
     val mrl = url ?: run {
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularWavyProgressIndicator()
         }
         return
     }
+
     DesktopMediaPlayer(
         mrl = mrl,
         isAudio = content.isAudio,

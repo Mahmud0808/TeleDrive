@@ -38,6 +38,7 @@ internal class FakeTelegram : TelegramClient by unused() {
         val file = File.createTempFile("folders", ".json").also { stateFiles += it }
         file.writeText(Json.encodeToString(RemoteFolderState.serializer(), state))
         folderStateFile = file
+
         folderStateDocument = RemoteDocument(
             chatId = TEST_CHAT,
             messageId = messageId,
@@ -54,6 +55,7 @@ internal class FakeTelegram : TelegramClient by unused() {
     fun addOlderFolderState(json: String, messageId: Long, dateSeconds: Int) {
         val file = File.createTempFile("folders", ".json").also { stateFiles += it }
         file.writeText(json)
+
         storedFiles[
             RemoteDocument(
                 chatId = TEST_CHAT,
@@ -82,10 +84,12 @@ internal class FakeTelegram : TelegramClient by unused() {
         limit: Int
     ): RemoteDocumentPage {
         onFetch(fromMessageId)
+
         val newestFirst = (documents + listOfNotNull(folderStateDocument) + storedFiles.keys)
             .sortedByDescending { it.messageId }
             .filter { fromMessageId == 0L || it.messageId < fromMessageId }
             .take(limit)
+
         return RemoteDocumentPage(
             documents = newestFirst,
             nextFromMessageId = newestFirst.lastOrNull()?.messageId ?: 0L
@@ -120,14 +124,17 @@ internal class FakeTelegram : TelegramClient by unused() {
             caption = caption,
             dateSeconds = uploadDateSeconds
         )
+
         if (fileName == RemoteFolderState.FILE_NAME) {
             publishRawFolderState(content, messageId)
         }
+
         if (fileName == IndexSnapshotFile.FILE_NAME) {
             val copy = File.createTempFile("index", ".gz").also { stateFiles += it }
             File(localPath).copyTo(copy, overwrite = true)
             storedFiles[uploaded] = copy
         }
+
         return flow {
             onUpload()
             emit(TelegramUploadEvent.Completed(uploaded))
@@ -155,9 +162,11 @@ internal class FakeTelegram : TelegramClient by unused() {
 
     override fun downloadDocument(remoteFileId: String): Flow<TelegramDownloadEvent> {
         if (failDownloads) return flowOf()
+
         val file = storedFiles.entries.firstOrNull { it.key.remoteFileId == remoteFileId }?.value
             ?: folderStateFile
             ?: return flowOf()
+
         return flowOf(TelegramDownloadEvent.Completed(file.absolutePath, file.length()))
     }
 

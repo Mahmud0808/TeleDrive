@@ -12,12 +12,14 @@ class BufferedMediaByteSource(
 
     override suspend fun read(position: Long, count: Int): ByteArray {
         if (count <= 0) return ByteArray(0)
+
         if (!holds(position)) {
             val chunk = source.read(position, maxOf(count, chunkSize))
             if (chunk.isEmpty()) return chunk
             buffer = chunk
             bufferStart = position
         }
+
         val from = (position - bufferStart).toInt()
         return buffer.copyOfRange(from, minOf(from + count, buffer.size))
     }

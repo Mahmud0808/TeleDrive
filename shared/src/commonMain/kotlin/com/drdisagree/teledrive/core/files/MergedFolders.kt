@@ -14,9 +14,11 @@ class MergedFolders {
     fun survivorOf(folderId: String): String? {
         val map = survivors.value
         var current = map[folderId] ?: return null
+
         repeat(MAX_HOPS) {
             current = map[current] ?: return current
         }
+
         return current
     }
 

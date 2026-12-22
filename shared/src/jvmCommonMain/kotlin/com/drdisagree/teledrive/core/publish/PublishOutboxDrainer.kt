@@ -58,6 +58,7 @@ class PublishOutboxDrainer(
                         clearIfUnchanged(entity, manifest, accepted = true)
                         onProgress(++published, published + fileDao.pendingPublishCount())
                     }
+
                     is AppResult.Failure -> {
                         val error = result.error
                         if (error is AppError.RateLimited) {
@@ -68,6 +69,7 @@ class PublishOutboxDrainer(
                             index--
                             continue
                         }
+
                         if (!isPermanent(error)) return false
                         SafeLog.w(TAG, "Dropping unpublishable manifest: $error")
                         clearIfUnchanged(entity, manifest, accepted = false)
@@ -81,11 +83,13 @@ class PublishOutboxDrainer(
             if (folderDao.pendingPublishCount() == 0 && !folderStateSynchronizer.hasPendingOverrides()) {
                 return true
             }
+
             val before = folderSnapshot()
             val pushed = runCatching { folderStateSynchronizer.push() }
                 .onFailure { SafeLog.w(TAG, "Folder state push failed", it) }
                 .isSuccess
             if (!pushed) return false
+
             database.inImmediateTransaction {
                 if (folderSnapshot() == before) {
                     folderDao.clearPendingPublish()
@@ -93,6 +97,7 @@ class PublishOutboxDrainer(
                 }
             }
         }
+
         return folderDao.pendingPublishCount() == 0 && !folderStateSynchronizer.hasPendingOverrides()
     }
 
@@ -109,6 +114,7 @@ class PublishOutboxDrainer(
             delay((step * 1000L).milliseconds)
             left -= step
         }
+
         return true
     }
 
@@ -122,9 +128,11 @@ class PublishOutboxDrainer(
             if (accepted && published.messageId != null) {
                 fileDao.setRemoteBase(published.id, FileBase.of(published).toText())
             }
+
             val unchanged = current.chatId == published.chatId &&
                     current.messageId == published.messageId &&
                     manifestPublisher.manifestOf(current) == manifest
+
             if (unchanged) {
                 fileDao.clearPendingPublish(published.id)
             }
@@ -157,6 +165,7 @@ class PublishOutboxDrainer(
                     }
                     SafeLog.w(TAG, "Dropping unrepeatable delete: ${e.message}")
                 }
+
                 fileDao.deleteByIds(pending.map { it.fileId })
                 pendingDeleteDao.clear(chatId, messageIds)
             }

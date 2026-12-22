@@ -23,6 +23,7 @@ fun GlassToolbarItem(
         content()
         return
     }
+
     Box(
         modifier = modifier
             .padding(horizontal = PILL_GAP / 2)

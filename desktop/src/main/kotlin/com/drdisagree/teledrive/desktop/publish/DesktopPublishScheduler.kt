@@ -20,6 +20,7 @@ class DesktopPublishScheduler(
 
     override fun kick() {
         if (!draining.compareAndSet(false, true)) return
+
         scope.launch {
             try {
                 var attempts = 0

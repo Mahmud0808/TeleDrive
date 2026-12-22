@@ -30,6 +30,7 @@ val mediaModule = module {
             .crossfade(true)
             .build()
     }
+
     singleOf(::AndroidThumbnailStore) bind ThumbnailStore::class
     singleOf(::AndroidChannelPhotoPreparer) bind ChannelPhotoPreparer::class
     singleOf(::AndroidMediaMetadataExtractor) bind MediaMetadataExtractor::class
