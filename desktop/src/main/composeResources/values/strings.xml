@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">File record missing</string>
     <string name="transfer_error_no_local_copy">No local copy to upload</string>
     <string name="transfer_error_local_file_gone">Local file is gone</string>
+    <string name="transfer_error_source_online_only">This file is stored only in the cloud and couldn't be read. Download it to this device, then try again.</string>
     <string name="transfer_error_upload_ended">Upload ended unexpectedly</string>
     <string name="transfer_error_upload_stalled">Upload stopped responding</string>
     <string name="transfer_error_upload_damaged">The upload didn't match the original file. Retry to upload it again.</string>

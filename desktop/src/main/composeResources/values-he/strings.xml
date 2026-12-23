@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">רישום הקובץ חסר</string>
     <string name="transfer_error_no_local_copy">אין עותק מקומי להעלאה</string>
     <string name="transfer_error_local_file_gone">הקובץ המקומי נעלם</string>
+    <string name="transfer_error_source_online_only">הקובץ הזה שמור רק בענן ולא היה אפשר לקרוא אותו. הורידו אותו למכשיר הזה ונסו שוב.</string>
     <string name="transfer_error_upload_ended">ההעלאה הסתיימה באופן לא צפוי</string>
     <string name="transfer_error_upload_stalled">ההעלאה הפסיקה להגיב</string>
     <string name="transfer_error_upload_damaged">ההעלאה לא תאמה לקובץ המקורי. נסו להעלות אותו שוב.</string>

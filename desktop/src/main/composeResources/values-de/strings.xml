@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">Dateieintrag fehlt</string>
     <string name="transfer_error_no_local_copy">Keine lokale Kopie zum Hochladen</string>
     <string name="transfer_error_local_file_gone">Lokale Datei ist nicht mehr vorhanden</string>
+    <string name="transfer_error_source_online_only">Diese Datei liegt nur in der Cloud und konnte nicht gelesen werden. Laden Sie sie auf dieses Gerät herunter und versuchen Sie es erneut.</string>
     <string name="transfer_error_upload_ended">Upload unerwartet beendet</string>
     <string name="transfer_error_upload_stalled">Upload reagiert nicht mehr</string>
     <string name="transfer_error_upload_damaged">Der Upload stimmte nicht mit der Originaldatei überein. Wiederholen Sie ihn, um die Datei erneut hochzuladen.</string>

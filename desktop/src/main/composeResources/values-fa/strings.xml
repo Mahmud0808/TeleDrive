@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">رکورد فایل موجود نیست</string>
     <string name="transfer_error_no_local_copy">نسخه محلی برای بارگذاری نیست</string>
     <string name="transfer_error_local_file_gone">فایل محلی دیگر وجود ندارد</string>
+    <string name="transfer_error_source_online_only">این فایل فقط در فضای ابری است و خوانده نشد. آن را روی این دستگاه دانلود کنید و دوباره امتحان کنید.</string>
     <string name="transfer_error_upload_ended">بارگذاری به‌طور غیرمنتظره پایان یافت</string>
     <string name="transfer_error_upload_stalled">بارگذاری دیگر پاسخ نمی‌دهد</string>
     <string name="transfer_error_upload_damaged">فایل بارگذاری‌شده با فایل اصلی یکسان نبود. برای بارگذاری دوباره، تلاش دوباره را بزنید.</string>

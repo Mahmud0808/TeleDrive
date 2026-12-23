@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">Catatan file hilang</string>
     <string name="transfer_error_no_local_copy">Tidak ada salinan lokal untuk diunggah</string>
     <string name="transfer_error_local_file_gone">File lokal sudah tidak ada</string>
+    <string name="transfer_error_source_online_only">File ini hanya tersimpan di cloud dan tidak bisa dibaca. Unduh ke perangkat ini, lalu coba lagi.</string>
     <string name="transfer_error_upload_ended">Proses unggah berhenti secara tak terduga</string>
     <string name="transfer_error_upload_stalled">Proses unggah berhenti merespons</string>
     <string name="transfer_error_upload_damaged">Unggahan tidak cocok dengan file aslinya. Coba unggah lagi.</string>

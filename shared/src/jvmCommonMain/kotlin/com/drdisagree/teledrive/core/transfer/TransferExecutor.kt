@@ -9,6 +9,7 @@ import com.drdisagree.teledrive.core.files.DownloadWriter
 import com.drdisagree.teledrive.core.files.FileImporter
 import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.LocalCopyDeleter
+import com.drdisagree.teledrive.core.files.OnlineOnlyFile
 import com.drdisagree.teledrive.core.files.PartialDownload
 import com.drdisagree.teledrive.core.media.ThumbnailStore
 import com.drdisagree.teledrive.core.publish.PublishScheduler
@@ -120,16 +121,28 @@ class TransferExecutor(
             TransferOutcome.Failed(messages.unexpected)
         }
 
-        return if (outcome is TransferOutcome.Failed && sourceGone(transfer)) {
-            TransferOutcome.SourceGone
-        } else {
-            outcome
+        return when {
+            outcome !is TransferOutcome.Failed -> outcome
+            sourceGone(transfer) -> TransferOutcome.SourceGone
+            sourceOnlineOnly(transfer) -> outcome.copy(message = messages.sourceOnlineOnly)
+            else -> outcome
         }
     }
 
+    private suspend fun sourceOnlineOnly(transfer: TransferEntity): Boolean {
+        val localPath = uploadedFile(transfer)?.localPath ?: return false
+
+        return withContext(Dispatchers.IO) { OnlineOnlyFile.isUnreadable(File(localPath)) }
+    }
+
+    private suspend fun uploadedFile(transfer: TransferEntity): FileEntity? {
+        if (transfer.type != TransferType.UPLOAD && transfer.type != TransferType.BACKUP) return null
+
+        return transfer.fileId?.let { fileDao.byId(it) }
+    }
+
     private suspend fun sourceGone(transfer: TransferEntity): Boolean {
-        if (transfer.type != TransferType.UPLOAD && transfer.type != TransferType.BACKUP) return false
-        val entity = transfer.fileId?.let { fileDao.byId(it) } ?: return false
+        val entity = uploadedFile(transfer) ?: return false
         val localPath = entity.localPath ?: return false
         return entity.messageId == null &&
                 entity.remoteFileId == null &&

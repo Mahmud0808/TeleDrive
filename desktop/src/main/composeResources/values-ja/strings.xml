@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">ファイルの記録がありません</string>
     <string name="transfer_error_no_local_copy">アップロードするローカルコピーがありません</string>
     <string name="transfer_error_local_file_gone">ローカルファイルが見つかりません</string>
+    <string name="transfer_error_source_online_only">このファイルはクラウドにのみ保存されているため、読み取れませんでした。このデバイスにダウンロードしてから、もう一度お試しください。</string>
     <string name="transfer_error_upload_ended">アップロードが予期せず終了しました</string>
     <string name="transfer_error_upload_stalled">アップロードが応答しなくなりました</string>
     <string name="transfer_error_upload_damaged">アップロードされたファイルが元のファイルと一致しません。再試行してもう一度アップロードしてください。</string>

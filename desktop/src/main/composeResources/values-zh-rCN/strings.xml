@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">文件记录缺失</string>
     <string name="transfer_error_no_local_copy">没有可上传的本地副本</string>
     <string name="transfer_error_local_file_gone">本地文件已不存在</string>
+    <string name="transfer_error_source_online_only">此文件仅存储在云端，无法读取。请先将其下载到此设备，然后重试。</string>
     <string name="transfer_error_upload_ended">上传意外中断</string>
     <string name="transfer_error_upload_stalled">上传无响应</string>
     <string name="transfer_error_upload_damaged">上传的文件与原文件不一致，请重新上传。</string>

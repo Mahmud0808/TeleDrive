@@ -12,6 +12,8 @@ interface TransferErrorMessages {
 
     val localFileGone: String
 
+    val sourceOnlineOnly: String get() = unexpected
+
     val uploadEnded: String
 
     val uploadStalled: String

@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">Brak rekordu pliku</string>
     <string name="transfer_error_no_local_copy">Brak kopii lokalnej do przesłania</string>
     <string name="transfer_error_local_file_gone">Plik lokalny zniknął</string>
+    <string name="transfer_error_source_online_only">Ten plik jest tylko w chmurze i nie udało się go odczytać. Pobierz go na to urządzenie i spróbuj ponownie.</string>
     <string name="transfer_error_upload_ended">Przesyłanie nieoczekiwanie się zakończyło</string>
     <string name="transfer_error_upload_stalled">Przesyłanie przestało odpowiadać</string>
     <string name="transfer_error_upload_damaged">Przesłany plik nie zgadza się z oryginałem. Ponów, aby przesłać go jeszcze raz.</string>

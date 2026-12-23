@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">سجل الملف مفقود</string>
     <string name="transfer_error_no_local_copy">لا توجد نسخة محلية لرفعها</string>
     <string name="transfer_error_local_file_gone">الملف المحلي لم يعد موجودًا</string>
+    <string name="transfer_error_source_online_only">هذا الملف مخزن في السحابة فقط وتعذرت قراءته. نزّله إلى هذا الجهاز ثم حاول مجددًا.</string>
     <string name="transfer_error_upload_ended">انتهى الرفع بشكل غير متوقع</string>
     <string name="transfer_error_upload_stalled">توقف الرفع عن الاستجابة</string>
     <string name="transfer_error_upload_damaged">الملف المرفوع لا يطابق الملف الأصلي. أعد المحاولة لرفعه مجددًا.</string>

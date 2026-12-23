@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">Không tìm thấy thông tin tệp</string>
     <string name="transfer_error_no_local_copy">Không có tệp trên thiết bị để tải lên</string>
     <string name="transfer_error_local_file_gone">Tệp không còn trên thiết bị</string>
+    <string name="transfer_error_source_online_only">Tệp này chỉ có trên đám mây và không đọc được. Hãy tải tệp về thiết bị này rồi thử lại.</string>
     <string name="transfer_error_upload_ended">Tải lên kết thúc bất ngờ</string>
     <string name="transfer_error_upload_stalled">Tải lên không phản hồi</string>
     <string name="transfer_error_upload_damaged">Bản tải lên không khớp với tệp gốc. Hãy thử lại để tải lên lần nữa.</string>

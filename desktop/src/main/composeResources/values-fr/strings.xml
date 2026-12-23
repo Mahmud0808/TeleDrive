@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">Enregistrement du fichier manquant</string>
     <string name="transfer_error_no_local_copy">Aucune copie locale à importer</string>
     <string name="transfer_error_local_file_gone">Le fichier local a disparu</string>
+    <string name="transfer_error_source_online_only">Ce fichier se trouve uniquement dans le cloud et n'a pas pu être lu. Téléchargez-le sur cet appareil, puis réessayez.</string>
     <string name="transfer_error_upload_ended">L'importation s'est arrêtée de façon inattendue</string>
     <string name="transfer_error_upload_stalled">L'importation ne répond plus</string>
     <string name="transfer_error_upload_damaged">L'importation ne correspond pas au fichier d'origine. Réessayez pour l'importer à nouveau.</string>

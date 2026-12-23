@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">Falta el registro del archivo</string>
     <string name="transfer_error_no_local_copy">No hay copia local para subir</string>
     <string name="transfer_error_local_file_gone">El archivo local ya no existe</string>
+    <string name="transfer_error_source_online_only">Este archivo solo está en la nube y no se pudo leer. Descárgalo en este dispositivo e inténtalo de nuevo.</string>
     <string name="transfer_error_upload_ended">La subida terminó de forma inesperada</string>
     <string name="transfer_error_upload_stalled">La subida dejó de responder</string>
     <string name="transfer_error_upload_damaged">La subida no coincide con el archivo original. Vuelve a intentarlo para subirlo de nuevo.</string>

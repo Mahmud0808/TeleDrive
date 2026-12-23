@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">Dosya kaydı eksik</string>
     <string name="transfer_error_no_local_copy">Yüklenecek yerel kopya yok</string>
     <string name="transfer_error_local_file_gone">Yerel dosya artık yok</string>
+    <string name="transfer_error_source_online_only">Bu dosya yalnızca bulutta ve okunamadı. Dosyayı bu cihaza indirip tekrar deneyin.</string>
     <string name="transfer_error_upload_ended">Yükleme beklenmedik şekilde sona erdi</string>
     <string name="transfer_error_upload_stalled">Yükleme yanıt vermeyi durdurdu</string>
     <string name="transfer_error_upload_damaged">Yüklenen dosya orijinaliyle eşleşmedi. Yeniden yüklemek için tekrar deneyin.</string>

@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">Немає запису про файл</string>
     <string name="transfer_error_no_local_copy">Немає локальної копії для вивантаження</string>
     <string name="transfer_error_local_file_gone">Локальний файл зник</string>
+    <string name="transfer_error_source_online_only">Цей файл зберігається лише в хмарі, і його не вдалося прочитати. Завантажте його на цей пристрій і спробуйте ще раз.</string>
     <string name="transfer_error_upload_ended">Вивантаження несподівано перервалося</string>
     <string name="transfer_error_upload_stalled">Вивантаження не відповідає</string>
     <string name="transfer_error_upload_damaged">Вивантажений файл не збігається з оригіналом. Повторіть спробу, щоб вивантажити його знову.</string>

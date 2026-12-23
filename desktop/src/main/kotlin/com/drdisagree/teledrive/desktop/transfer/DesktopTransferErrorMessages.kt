@@ -16,6 +16,7 @@ import com.drdisagree.teledrive.desktop.resources.transfer_error_no_file_referen
 import com.drdisagree.teledrive.desktop.resources.transfer_error_no_local_copy
 import com.drdisagree.teledrive.desktop.resources.transfer_error_no_remote_copy
 import com.drdisagree.teledrive.desktop.resources.transfer_error_save_failed
+import com.drdisagree.teledrive.desktop.resources.transfer_error_source_online_only
 import com.drdisagree.teledrive.desktop.resources.transfer_error_unexpected
 import com.drdisagree.teledrive.desktop.resources.transfer_error_upload_damaged
 import com.drdisagree.teledrive.desktop.resources.transfer_error_upload_ended
@@ -36,6 +37,8 @@ class DesktopTransferErrorMessages : TransferErrorMessages {
     override val noLocalCopy by resource(Res.string.transfer_error_no_local_copy)
 
     override val localFileGone by resource(Res.string.transfer_error_local_file_gone)
+
+    override val sourceOnlineOnly by resource(Res.string.transfer_error_source_online_only)
 
     override val uploadEnded by resource(Res.string.transfer_error_upload_ended)
 

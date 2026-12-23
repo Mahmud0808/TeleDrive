@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">Registro do arquivo não encontrado</string>
     <string name="transfer_error_no_local_copy">Não há cópia local para enviar</string>
     <string name="transfer_error_local_file_gone">O arquivo local não existe mais</string>
+    <string name="transfer_error_source_online_only">Este arquivo está só na nuvem e não pôde ser lido. Baixe-o para este dispositivo e tente de novo.</string>
     <string name="transfer_error_upload_ended">O envio foi interrompido inesperadamente</string>
     <string name="transfer_error_upload_stalled">O envio parou de responder</string>
     <string name="transfer_error_upload_damaged">O envio não corresponde ao arquivo original. Tente enviá-lo novamente.</string>

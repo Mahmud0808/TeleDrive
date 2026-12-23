@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">फ़ाइल रिकॉर्ड नहीं मिला</string>
     <string name="transfer_error_no_local_copy">अपलोड के लिए कोई लोकल कॉपी नहीं है</string>
     <string name="transfer_error_local_file_gone">लोकल फ़ाइल मौजूद नहीं है</string>
+    <string name="transfer_error_source_online_only">यह फ़ाइल सिर्फ़ क्लाउड में है और पढ़ी नहीं जा सकी। इसे इस डिवाइस पर डाउनलोड करें, फिर कोशिश करें।</string>
     <string name="transfer_error_upload_ended">अपलोड अचानक बंद हो गया</string>
     <string name="transfer_error_upload_stalled">अपलोड ने जवाब देना बंद कर दिया</string>
     <string name="transfer_error_upload_damaged">अपलोड मूल फ़ाइल से मेल नहीं खाया। इसे फिर से अपलोड करने के लिए दोबारा कोशिश करें।</string>

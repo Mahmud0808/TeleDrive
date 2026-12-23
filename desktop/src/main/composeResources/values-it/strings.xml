@@ -63,6 +63,7 @@
     <string name="transfer_error_file_record_missing">Record del file mancante</string>
     <string name="transfer_error_no_local_copy">Nessuna copia locale da caricare</string>
     <string name="transfer_error_local_file_gone">Il file locale non è più presente</string>
+    <string name="transfer_error_source_online_only">Questo file si trova solo nel cloud e non è stato possibile leggerlo. Scaricalo su questo dispositivo e riprova.</string>
     <string name="transfer_error_upload_ended">Caricamento terminato in modo imprevisto</string>
     <string name="transfer_error_upload_stalled">Il caricamento ha smesso di rispondere</string>
     <string name="transfer_error_upload_damaged">Il caricamento non corrisponde al file originale. Riprova per caricarlo di nuovo.</string>
