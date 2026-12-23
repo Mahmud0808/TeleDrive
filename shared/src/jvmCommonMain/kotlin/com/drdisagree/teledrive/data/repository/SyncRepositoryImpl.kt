@@ -281,6 +281,11 @@ class SyncRepositoryImpl(
                 .onFailure { SafeLog.w(TAG, "Index snapshot refresh failed", it) }
         }
 
+        if (!incremental) {
+            DriveDiagnostics(fileDao, manifestCodec)
+                .log(chatId, seenMessageIds.size, channelDocuments, pendingDeletes.size)
+        }
+
         return result
     }
 

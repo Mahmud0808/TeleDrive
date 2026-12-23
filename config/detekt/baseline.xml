@@ -103,6 +103,7 @@
     <ID>LargeClass:DesktopTelegramClient.kt:DesktopTelegramClient : TelegramClient</ID>
     <ID>LargeClass:FileRepositoryImpl.kt:FileRepositoryImpl : FileRepository</ID>
     <ID>LargeClass:FilesViewModel.kt:FilesViewModel : ViewModel</ID>
+    <ID>LargeClass:SyncRepositoryImpl.kt:SyncRepositoryImpl : SyncRepository</ID>
     <ID>LargeClass:TdLibTelegramClient.kt:TdLibTelegramClient : TelegramClient</ID>
     <ID>LargeClass:TransferExecutor.kt:TransferExecutor</ID>
     <ID>LongMethod:AboutSection.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable fun AboutSection</ID>
