@@ -49,12 +49,28 @@ class CloudMediaProviderImpl : CloudMediaProvider() {
     private fun generation(list: List<DriveFile>) = list.maxOfOrNull { it.addedAt } ?: 0L
 
     override fun onGetMediaCollectionInfo(extras: Bundle): Bundle {
-        val list = cloud()
+        val list = runCatching { cloud() }.getOrDefault(emptyList())
+        val configIntent = android.content.Intent(context, MainActivity::class.java).apply {
+            addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
         return Bundle().apply {
             // A new id makes the picker re-read everything, which also covers deleted files
-            putString("media_collection_id", "gallery-${list.size}-${generation(list)}")
-            putLong("last_media_sync_generation", generation(list))
-            putString("account_name", "TeleDrive")
+            putString(
+                android.provider.CloudMediaProviderContract.MediaCollectionInfo.MEDIA_COLLECTION_ID,
+                "gallery-${list.size}-${generation(list)}"
+            )
+            putLong(
+                android.provider.CloudMediaProviderContract.MediaCollectionInfo.LAST_MEDIA_SYNC_GENERATION,
+                generation(list)
+            )
+            putString(
+                android.provider.CloudMediaProviderContract.MediaCollectionInfo.ACCOUNT_NAME,
+                "TeleDrive"
+            )
+            putParcelable(
+                android.provider.CloudMediaProviderContract.MediaCollectionInfo.ACCOUNT_CONFIGURATION_INTENT,
+                configIntent
+            )
         }
     }
 

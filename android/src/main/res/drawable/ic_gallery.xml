@@ -1,4 +1,34 @@
-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/gallery_icon_bg" />
-    <foreground android:drawable="@drawable/ic_gallery_art" />
-</adaptive-icon>
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M220,0 L804,0 Q1024,0 1024,220 L1024,804 Q1024,1024 804,1024 L220,1024 Q0,1024 0,804 L0,220 Q0,0 220,0 Z" />
+    <group
+        android:pivotX="540"
+        android:pivotY="472"
+        android:rotation="12">
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="28"
+            android:pathData="M426,262 L654,262 A96,96 0 0 1 750,358 L750,586 A96,96 0 0 1 654,682 L426,682 A96,96 0 0 1 330,586 L330,358 A96,96 0 0 1 426,262 Z" />
+    </group>
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#000000"
+        android:strokeWidth="28"
+        android:pathData="M364,330 L606,330 A104,104 0 0 1 710,434 L710,676 A104,104 0 0 1 606,780 L364,780 A104,104 0 0 1 260,676 L260,434 A104,104 0 0 1 364,330 Z" />
+    <path
+        android:fillColor="#000000"
+        android:strokeColor="#000000"
+        android:strokeWidth="24"
+        android:strokeLineJoin="round"
+        android:pathData="M330,682 L438,540 L506,624 L552,576 L640,682 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M542,456 A44,44 0 1 0 630,456 A44,44 0 1 0 542,456 Z" />
+</vector>

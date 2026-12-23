@@ -46,7 +46,8 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@drawable/ic_gallery"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="Gallery"
         android:requestLegacyExternalStorage="true"
         android:supportsRtl="true"
@@ -120,8 +121,8 @@
             android:name=".presentation.GalleryActivity"
             android:exported="true"
             android:label="Gallery"
-            android:icon="@drawable/ic_gallery"
-            android:roundIcon="@drawable/ic_gallery"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
             android:taskAffinity=".gallery"
             android:theme="@android:style/Theme.Black.NoTitleBar">
             <intent-filter>
@@ -144,6 +145,14 @@
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.PICK" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="video/*" />
+                <data android:mimeType="vnd.android.cursor.dir/image" />
+                <data android:mimeType="vnd.android.cursor.dir/video" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.provider.action.PICK_IMAGES" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="image/*" />
                 <data android:mimeType="video/*" />

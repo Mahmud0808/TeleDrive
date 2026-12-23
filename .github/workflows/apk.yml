@@ -12,6 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
       - name: Build APK (coba ulang otomatis kalau gagal)
         run: |
+          chmod +x gradlew
           for i in 1 2 3; do
             ./gradlew :android:assembleDebug -PsplitAbis=false -x lintVitalAnalyzeDebug && exit 0
             echo "Gagal, coba lagi dalam 60 detik..."
