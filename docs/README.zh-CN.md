@@ -12,7 +12,7 @@
 [![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5IDkuNzUgMi4xdjkuNDUxSDB6bTEwLjk0OS0xLjUwMUwyNCAwdjExLjRIMTAuOTQ5ek0wIDEyLjZoOS43NXY5LjQ1MUwwIDIwLjY5OXptMTAuOTQ5IDBIMjRWMjRsLTEzLjA1MS0xLjgwMXoiLz48L3N2Zz4%3D)](#系统要求)
 [![Linux](https://img.shields.io/badge/Linux-x86__64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#系统要求)
 [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#系统要求)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
 [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
@@ -207,7 +207,7 @@ desktop/              # Desktop shell: window, tray, ciphers, schedulers, packag
 | 设备上 | TDLib 数据库、Telegram 凭据和已保存的代理凭据用随机密钥封存，该密钥由平台封装（Android Keystore、Windows DPAPI，或 Linux 和 macOS 上的本地文件密钥）。缩略图默认使用 AES-GCM 加密。Room 索引（文件名、文件夹结构、本地路径和哈希）是未加密的 SQLite，由 Android 应用沙盒或桌面账户权限保护，因此复制应用数据的人可以读取这些元数据。 |
 | Telegram 中 | 开启加密后，频道里只有封存的字节、随机文件名、加密的说明文字和加密的文件夹树。 |
 | 密钥保管 | 内容密钥是随机生成的，由平台主密钥封装，不会以未封装的形式离开设备。 |
-| 恢复 | 内容密钥备份在你的频道中，用你的口令封存（PBKDF2，31 万次迭代）。在新设备上恢复它即可解锁一切。 |
+| 恢复 | 内容密钥备份在你的频道中，用你的口令封存（PBKDF2，60 万次迭代）。在新设备上恢复它即可解锁一切。 |
 
 没有你的密钥就读取频道的人，只能知道文件数量、大小和时间戳。口令无法重置，这正是设计目的，所以创建时请设置提示，并且不要把口令写进提示里。
 

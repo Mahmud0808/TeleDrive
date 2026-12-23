@@ -12,7 +12,7 @@
 [![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5IDkuNzUgMi4xdjkuNDUxSDB6bTEwLjk0OS0xLjUwMUwyNCAwdjExLjRIMTAuOTQ5ek0wIDEyLjZoOS43NXY5LjQ1MUwwIDIwLjY5OXptMTAuOTQ5IDBIMjRWMjRsLTEzLjA1MS0xLjgwMXoiLz48L3N2Zz4%3D)](#動作要件)
 [![Linux](https://img.shields.io/badge/Linux-x86__64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#動作要件)
 [![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#動作要件)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
 [![Release](https://img.shields.io/github/v/release/Mahmud0808/TeleDrive?style=for-the-badge&logo=github&logoColor=white&color=1F883D)](https://github.com/Mahmud0808/TeleDrive/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/Mahmud0808/TeleDrive/total?style=for-the-badge&logo=github&logoColor=white&color=D97706)](https://github.com/Mahmud0808/TeleDrive/releases)
@@ -275,7 +275,7 @@ TDLib、tdlight。
 | デバイス上 | TDLib データベース、Telegram の認証情報、保存したプロキシの認証情報は、プラットフォームで保護されたランダムなキー (Android Keystore、Windows DPAPI、Linux と macOS ではローカルのファイルキー) で暗号化されます。サムネイルは既定で AES-GCM で暗号化されます。Room のインデックス (ファイル名、フォルダ構成、ローカルパス、ハッシュ) は暗号化されていない SQLite で、Android のアプリサンドボックスまたはデスクトップのアカウント権限で保護されます。そのため、アプリのデータをコピーした人はこのメタデータを読み取れます。 |
 | Telegram 上 | 暗号化がオンの場合、チャンネルには暗号化されたデータ、ランダムなファイル名、暗号化されたキャプション、暗号化されたフォルダツリーのみが保存されます。 |
 | キーの管理 | コンテンツキーはランダムで、プラットフォームのマスターキーで保護され、保護されていない状態でデバイスの外に出ることはありません。 |
-| 復元 | コンテンツキーはパスフレーズで暗号化されて (PBKDF2、31 万回の反復) チャンネルにバックアップされます。新しいデバイスで復元すれば、すべてのロックが解除されます。 |
+| 復元 | コンテンツキーはパスフレーズで暗号化されて (PBKDF2、60 万回の反復) チャンネルにバックアップされます。新しいデバイスで復元すれば、すべてのロックが解除されます。 |
 
 キーを持たずにチャンネルを読んだ人にわかるのは、ファイル数、サイズ、タイムスタンプ
 だけです。パスフレーズはリセットできません。それが狙いなので、作成時にヒントを
