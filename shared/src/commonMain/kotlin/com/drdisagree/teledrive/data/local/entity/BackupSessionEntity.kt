@@ -21,5 +21,6 @@ data class BackupSessionEntity(
     val totalBytes: Long = 0,
     val transferredBytes: Long = 0,
     val startedAt: Long,
-    val completedAt: Long? = null
+    val completedAt: Long? = null,
+    val chatId: Long? = null
 )

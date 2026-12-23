@@ -2,6 +2,7 @@ package com.drdisagree.teledrive.core.transfer
 
 import com.drdisagree.teledrive.data.local.dao.BackupDao
 import com.drdisagree.teledrive.data.local.dao.TransferDao
+import com.drdisagree.teledrive.data.local.entity.BackupSessionEntity
 import com.drdisagree.teledrive.domain.model.BackupSessionStatus
 
 /** Counts live rows instead of incrementing, so canceled transfers keep the session honest. */
@@ -11,7 +12,7 @@ open class CountingBackupSessionTracker(
 ) : BackupSessionTracker {
 
     override suspend fun refreshActive() {
-        refresh(backupDao.activeSession()?.id)
+        backupDao.activeSessions().forEach { refresh(it.id) }
     }
 
     override suspend fun refresh(sessionId: String?) {
@@ -44,10 +45,10 @@ open class CountingBackupSessionTracker(
         )
 
         if (counts.settled && wasRunning && counts.totalFiles > 0) {
-            onSessionSettled(counts)
+            onSessionSettled(session, counts)
         }
     }
 
-    protected open suspend fun onSessionSettled(counts: BackupSessionCounts) {
+    protected open suspend fun onSessionSettled(session: BackupSessionEntity, counts: BackupSessionCounts) {
     }
 }

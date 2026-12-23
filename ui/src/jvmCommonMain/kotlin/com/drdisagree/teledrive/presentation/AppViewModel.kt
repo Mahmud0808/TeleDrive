@@ -102,7 +102,7 @@ class AppViewModel(
     init {
         viewModelScope.launch {
             appLockManager.onAppStarted()
-            backupRepository.refreshActiveSession()
+            backupRepository.refreshActiveSessions()
             val started = telegramAuthRepository.startFromStoredCredentials()
             if (started is AppResult.Failure) _sessionBroken.value = true
         }

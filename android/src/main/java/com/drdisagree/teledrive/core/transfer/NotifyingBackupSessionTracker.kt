@@ -5,6 +5,7 @@ import com.drdisagree.teledrive.R
 import com.drdisagree.teledrive.core.common.AppNotifications
 import com.drdisagree.teledrive.data.local.dao.BackupDao
 import com.drdisagree.teledrive.data.local.dao.TransferDao
+import com.drdisagree.teledrive.data.local.entity.BackupSessionEntity
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.first
 
@@ -16,7 +17,7 @@ class NotifyingBackupSessionTracker(
     private val context: Context
 ) : CountingBackupSessionTracker(transferDao, backupDao) {
 
-    override suspend fun onSessionSettled(counts: BackupSessionCounts) {
+    override suspend fun onSessionSettled(session: BackupSessionEntity, counts: BackupSessionCounts) {
         if (!settingsRepository.preferences.first().backupNotifications) return
 
         appNotifications.notifyBackupResult(

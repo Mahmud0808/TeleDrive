@@ -7,12 +7,12 @@ import kotlinx.coroutines.flow.Flow
 
 interface BackupRepository {
 
-    fun observeActiveSession(): Flow<BackupSession?>
+    fun observeActiveSessions(): Flow<List<BackupSession>>
 
     fun observeLastBackupAt(chatId: Long?): Flow<Long?>
 
-    /** Returns the session id, or null when there is nothing to back up. */
-    suspend fun startBackup(trigger: BackupTrigger): AppResult<String?>
+    /** Returns the session id of every drive that had something to back up. */
+    suspend fun startBackup(trigger: BackupTrigger): AppResult<List<String>>
 
     suspend fun pauseBackup(sessionId: String)
 
@@ -20,8 +20,8 @@ interface BackupRepository {
 
     suspend fun cancelBackup(sessionId: String)
 
-    suspend fun syncActiveSessionWithSelection()
+    suspend fun syncActiveSessionsWithSelection()
 
     /** Called at startup so a session whose transfers finished while the app was dead settles. */
-    suspend fun refreshActiveSession()
+    suspend fun refreshActiveSessions()
 }

@@ -7,6 +7,43 @@ import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.domain.model.FileCategory
 
+val MIGRATION_30_31 = object : Migration(30, 31) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE `backup_sessions` ADD COLUMN `chatId` INTEGER")
+
+        val unfinished = "SELECT id FROM backup_sessions WHERE chatId IS NULL AND status IN ('RUNNING', 'PAUSED')"
+
+        connection.execSQL(
+            """INSERT INTO `backup_sessions` (`id`, `trigger`, `status`, `totalFiles`, `completedFiles`,
+                   `failedFiles`, `skippedFiles`, `totalBytes`, `transferredBytes`, `startedAt`, `chatId`)
+               SELECT s.`id` || ':' || t.`chatId`, s.`trigger`, s.`status`,
+                      SUM(t.`state` != 'CANCELLED'),
+                      SUM(t.`state` = 'COMPLETED'),
+                      SUM(t.`state` = 'FAILED'),
+                      0,
+                      SUM(CASE WHEN t.`state` != 'CANCELLED' THEN t.`sizeBytes` ELSE 0 END),
+                      SUM(CASE WHEN t.`state` = 'COMPLETED' THEN t.`sizeBytes` ELSE 0 END),
+                      s.`startedAt`, t.`chatId`
+                 FROM `backup_sessions` s JOIN `transfers` t ON t.`backupSessionId` = s.`id`
+                WHERE s.`id` IN ($unfinished) AND t.`chatId` IS NOT NULL
+                GROUP BY s.`id`, t.`chatId`"""
+        )
+
+        connection.execSQL(
+            """UPDATE `transfers` SET `backupSessionId` = `backupSessionId` || ':' || `chatId`
+                WHERE `chatId` IS NOT NULL AND `backupSessionId` IN ($unfinished)"""
+        )
+
+        connection.execSQL(
+            """UPDATE `backup_sessions` SET `status` = 'CANCELLED'
+                WHERE `id` IN ($unfinished)
+                  AND `id` NOT IN (
+                      SELECT `backupSessionId` FROM `transfers` WHERE `backupSessionId` IS NOT NULL
+                  )"""
+        )
+    }
+}
+
 val MIGRATION_29_30 = object : Migration(29, 30) {
     override fun migrate(connection: SQLiteConnection) {
         connection.execSQL(

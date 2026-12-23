@@ -18,7 +18,7 @@
     <ID>CyclomaticComplexMethod:AppearanceSection.kt:@Composable internal fun AppearanceSection</ID>
     <ID>CyclomaticComplexMethod:AudioArtwork.kt:AudioArtwork$private fun id3Picture: ByteArray?</ID>
     <ID>CyclomaticComplexMethod:BackupCard.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun BackupCard</ID>
-    <ID>CyclomaticComplexMethod:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun runBackup: AppResult&lt;String?&gt;</ID>
+    <ID>CyclomaticComplexMethod:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun runBackup: AppResult&lt;List&lt;String&gt;&gt;</ID>
     <ID>CyclomaticComplexMethod:BackupSection.kt:@Composable internal fun BackupSection</ID>
     <ID>CyclomaticComplexMethod:CacheRepositoryImpl.kt:CacheRepositoryImpl$override suspend fun enforceLimit: Unit</ID>
     <ID>CyclomaticComplexMethod:ChannelSelectStep.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun ChannelSelectStep</ID>
@@ -120,7 +120,7 @@
     <ID>LongMethod:AudioStage.kt:@Composable internal fun AudioStage</ID>
     <ID>LongMethod:BackupCard.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun BackupCard</ID>
     <ID>LongMethod:BackupHoldDrainTest.kt:BackupHoldDrainTest$private fun drainer: TransferQueueDrainer</ID>
-    <ID>LongMethod:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun runBackup: AppResult&lt;String?&gt;</ID>
+    <ID>LongMethod:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun runBackup: AppResult&lt;List&lt;String&gt;&gt;</ID>
     <ID>LongMethod:BackupSection.kt:@Composable internal fun BackupSection</ID>
     <ID>LongMethod:ChannelRow.kt:@Composable internal fun ChannelRow</ID>
     <ID>LongMethod:ChannelSelectStep.kt:@OptIn(ExperimentalMaterial3ExpressiveApi::class) @Composable internal fun ChannelSelectStep</ID>
@@ -675,7 +675,7 @@
     <ID>ReturnCount:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun adoptLinkedUpload: Boolean</ID>
     <ID>ReturnCount:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun adoptUploadedCopy: Boolean</ID>
     <ID>ReturnCount:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun reviveTrashedUpload: Boolean</ID>
-    <ID>ReturnCount:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun runBackup: AppResult&lt;String?&gt;</ID>
+    <ID>ReturnCount:BackupRepositoryImpl.kt:BackupRepositoryImpl$private suspend fun runBackup: AppResult&lt;List&lt;String&gt;&gt;</ID>
     <ID>ReturnCount:BufferedMediaByteSource.kt:BufferedMediaByteSource$override suspend fun read: ByteArray</ID>
     <ID>ReturnCount:ByteSourceMediaDataSource.kt:ByteSourceMediaDataSource$override fun readAt: Int</ID>
     <ID>ReturnCount:CaptureTime.kt:CaptureTime$private fun parse: Long?</ID>

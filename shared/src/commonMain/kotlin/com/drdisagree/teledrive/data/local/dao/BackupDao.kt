@@ -25,14 +25,14 @@ interface BackupDao {
     @Query("SELECT * FROM backup_sessions ORDER BY startedAt DESC LIMIT :limit")
     fun observeRecentSessions(limit: Int): Flow<List<BackupSessionEntity>>
 
-    @Query("SELECT * FROM backup_sessions WHERE status IN ('RUNNING', 'PAUSED') ORDER BY startedAt DESC LIMIT 1")
-    fun observeActiveSession(): Flow<BackupSessionEntity?>
+    @Query("SELECT * FROM backup_sessions WHERE status IN ('RUNNING', 'PAUSED') ORDER BY startedAt DESC")
+    fun observeActiveSessions(): Flow<List<BackupSessionEntity>>
 
     @Query("SELECT MAX(backedUpAt) FROM backup_records WHERE chatId IS :chatId")
     fun observeLastBackupAt(chatId: Long?): Flow<Long?>
 
-    @Query("SELECT * FROM backup_sessions WHERE status IN ('RUNNING', 'PAUSED') ORDER BY startedAt DESC LIMIT 1")
-    suspend fun activeSession(): BackupSessionEntity?
+    @Query("SELECT * FROM backup_sessions WHERE status IN ('RUNNING', 'PAUSED') ORDER BY startedAt DESC")
+    suspend fun activeSessions(): List<BackupSessionEntity>
 
     @Query(
         """UPDATE backup_sessions SET status = :status, completedAt = :completedAt WHERE id = :id"""

@@ -167,7 +167,7 @@ class SettingsViewModel(
                 maintenanceScheduler.scheduleUpdateCheck(current.updateCheckEnabled)
             }
 
-            backupRepository.syncActiveSessionWithSelection()
+            backupRepository.syncActiveSessionsWithSelection()
             if (current.scheduleKey() != previous.scheduleKey()) rescheduleWork()
         }
     }
@@ -182,7 +182,7 @@ class SettingsViewModel(
 
     private suspend fun scanForNewBackupWork() {
         when (val result = backupRepository.startBackup(BackupTrigger.MANUAL)) {
-            is AppResult.Success -> result.value?.let {
+            is AppResult.Success -> if (result.value.isNotEmpty()) {
                 _messages.tryEmit(UiText.Resource(Res.string.message_backing_up_new_folder))
             }
 
@@ -247,7 +247,7 @@ class SettingsViewModel(
             val chatId = settingsRepository.preferences.first().storageChatId ?: return@launch
 
             channelRepository.setBackupFolderPaused(chatId, path, paused)
-            backupRepository.syncActiveSessionWithSelection()
+            backupRepository.syncActiveSessionsWithSelection()
             rescheduleWork()
             if (!paused) scanForNewBackupWork()
         }
@@ -261,7 +261,7 @@ class SettingsViewModel(
             if (after == before) return@launch
 
             channelRepository.setBackupFolders(chatId, after)
-            backupRepository.syncActiveSessionWithSelection()
+            backupRepository.syncActiveSessionsWithSelection()
             rescheduleWork()
             if ((after - before).isNotEmpty()) scanForNewBackupWork()
         }

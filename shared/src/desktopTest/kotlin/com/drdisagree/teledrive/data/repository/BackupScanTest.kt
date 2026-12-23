@@ -17,6 +17,7 @@ import com.drdisagree.teledrive.core.transfer.MissingSourceCleaner
 import com.drdisagree.teledrive.core.transfer.PartUploader
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
 import com.drdisagree.teledrive.data.local.entity.BackupRecordEntity
+import com.drdisagree.teledrive.data.local.entity.BackupSessionEntity
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.domain.model.BackupSessionStatus
@@ -96,7 +97,7 @@ class BackupScanTest {
         File(media, "Images/a.jpg").writeText("a")
 
         val repository = backups(exclude = null)
-        val sessionId = (repository.startBackup(BackupTrigger.MANUAL) as AppResult.Success).value!!
+        val sessionId = (repository.startBackup(BackupTrigger.MANUAL) as AppResult.Success).value.single()
         assertTrue(database.folderDao().allFolders(TEST_CHAT).isNotEmpty())
 
         repository.cancelBackup(sessionId)
@@ -120,6 +121,75 @@ class BackupScanTest {
     }
 
     @Test
+    fun `each drive gets its own session with its own counts`() = runBlocking {
+        val sessions = startOnBothDrives()
+
+        assertEquals(1, sessions.getValue(TEST_CHAT).totalFiles)
+        assertEquals(2, sessions.getValue(OTHER_CHAT).totalFiles)
+    }
+
+    @Test
+    fun `canceling one drive's backup leaves the other drive's queue alone`() = runBlocking {
+        val sessions = startOnBothDrives()
+
+        bothDrives().cancelBackup(sessions.getValue(OTHER_CHAT).id)
+
+        assertEquals(listOf(TEST_CHAT), database.backupDao().activeSessions().map { it.chatId })
+        assertEquals(listOf(TransferState.QUEUED), statesOf(sessions.getValue(TEST_CHAT).id))
+    }
+
+    @Test
+    fun `pausing and resuming one drive's backup leaves the other drive running`() = runBlocking {
+        val sessions = startOnBothDrives()
+        val paused = sessions.getValue(OTHER_CHAT).id
+
+        bothDrives().pauseBackup(paused)
+        bothDrives().refreshActiveSessions()
+
+        assertEquals(BackupSessionStatus.PAUSED, database.backupDao().sessionById(paused)!!.status)
+        assertEquals(
+            BackupSessionStatus.RUNNING,
+            database.backupDao().sessionById(sessions.getValue(TEST_CHAT).id)!!.status
+        )
+        assertEquals(listOf(TransferState.QUEUED), statesOf(sessions.getValue(TEST_CHAT).id))
+
+        bothDrives().resumeBackup(paused)
+
+        assertEquals(listOf(TransferState.QUEUED, TransferState.QUEUED), statesOf(paused))
+    }
+
+    @Test
+    fun `a drive still backing up does not block a scan of another drive`() = runBlocking {
+        File(media, "a.jpg").writeText("a")
+        val first = (backups(exclude = null).startBackup(BackupTrigger.MANUAL) as AppResult.Success)
+            .value.single()
+
+        File(media, "later.jpg").writeText("later")
+        val second = startOnBothDrives().getValue(OTHER_CHAT).id
+
+        assertEquals(1, statesOf(first).size)
+        assertEquals(2, statesOf(second).size)
+        assertTrue(bothDrives().startBackup(BackupTrigger.MANUAL) is AppResult.Failure)
+    }
+
+    private fun bothDrives() =
+        backups(exclude = null, otherFolders = mapOf(OTHER_CHAT to File(root, "DCIM/Camera")))
+
+    private suspend fun startOnBothDrives(): Map<Long?, BackupSessionEntity> {
+        val photos = File(root, "DCIM/Camera").apply { mkdirs() }
+        File(photos, "p.jpg").writeText("p")
+        File(photos, "q.jpg").writeText("q")
+        File(media, "a.jpg").writeText("a")
+
+        bothDrives().startBackup(BackupTrigger.MANUAL)
+
+        return database.backupDao().activeSessions().associateBy { it.chatId }
+    }
+
+    private suspend fun statesOf(sessionId: String): List<TransferState> =
+        database.transferDao().bySession(sessionId).map { it.state }
+
+    @Test
     fun `a drive's exclusions do not apply to another drive's folders`() = runBlocking {
         val photos = File(root, "DCIM/Camera").apply { mkdirs() }
         val photo = File(photos, "p.jpg").apply { writeText("p") }
@@ -135,7 +205,8 @@ class BackupScanTest {
         val private = File(media, "Private").apply { mkdirs() }
         File(private, "b.jpg").writeText("b")
         File(media, "a.jpg").writeText("a")
-        val sessionId = (backups(exclude = null).startBackup(BackupTrigger.MANUAL) as AppResult.Success).value!!
+        val sessionId = (backups(exclude = null).startBackup(BackupTrigger.MANUAL) as AppResult.Success)
+            .value.single()
 
         ExclusionRepositoryImpl(
             database.exclusionDao(),
@@ -153,7 +224,8 @@ class BackupScanTest {
     fun `a queued backup whose file was deleted is removed with its transfer`() = runBlocking {
         val gone = File(media, "gone.jpg").apply { writeText("g") }
         File(media, "kept.jpg").writeText("k")
-        val sessionId = (backups(exclude = null).startBackup(BackupTrigger.MANUAL) as AppResult.Success).value!!
+        val sessionId = (backups(exclude = null).startBackup(BackupTrigger.MANUAL) as AppResult.Success)
+            .value.single()
         val goneId = database.fileDao().byLocalPath(gone.absolutePath, TEST_CHAT)!!.id
         gone.delete()
 
@@ -314,7 +386,7 @@ class BackupScanTest {
         markBackedUp(old.id, path)
 
         assertEquals(
-            AppResult.Success(null),
+            AppResult.Success(emptyList<String>()),
             backups(exclude = null).startBackup(BackupTrigger.MANUAL)
         )
         assertEquals(old.id, database.fileDao().byLocalPath(path.absolutePath, TEST_CHAT)!!.id)
@@ -333,7 +405,7 @@ class BackupScanTest {
         path.setLastModified(path.lastModified() + 60_000)
 
         assertEquals(
-            AppResult.Success(null),
+            AppResult.Success(emptyList<String>()),
             backups(exclude = null).startBackup(BackupTrigger.MANUAL)
         )
 
@@ -441,7 +513,7 @@ class BackupScanTest {
     )
 
     private suspend fun markBackedUp(fileId: String, source: File) {
-        database.backupDao().activeSession()?.let {
+        database.backupDao().activeSessions().forEach {
             database.backupDao().setSessionStatus(it.id, BackupSessionStatus.COMPLETED, 1)
         }
 
