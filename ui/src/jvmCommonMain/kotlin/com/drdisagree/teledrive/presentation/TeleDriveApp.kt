@@ -42,12 +42,17 @@ import com.drdisagree.teledrive.presentation.theme.systemDarkTheme
 import org.koin.compose.viewmodel.koinViewModel
 import com.drdisagree.teledrive.presentation.common.platformConfiguration
 import com.drdisagree.teledrive.presentation.scaffold.MainScaffold
+import com.drdisagree.teledrive.core.common.NotificationTarget
+import com.drdisagree.teledrive.presentation.components.BlockingProgressDialog
+import com.drdisagree.teledrive.resources.Res
+import com.drdisagree.teledrive.resources.channels_opening_drive
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TeleDriveApp(
     pendingShare: PendingShare,
-    notificationDestination: String? = null,
-    onDestinationHandled: () -> Unit = {},
+    notificationTarget: NotificationTarget? = null,
+    onTargetHandled: () -> Unit = {},
     viewModel: AppViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -76,6 +81,7 @@ fun TeleDriveApp(
     val sessionBroken by viewModel.sessionBroken.collectAsStateWithLifecycle()
     val sessionRevoked by viewModel.sessionRevoked.collectAsStateWithLifecycle()
     val damagedUploadNames by viewModel.damagedUploadNames.collectAsStateWithLifecycle()
+    val switchingDrive by viewModel.switchingDrive.collectAsStateWithLifecycle()
     val urlOpener = LocalUrlOpener.current
 
     val systemLocaleList = LocalLocaleList.current
@@ -143,8 +149,9 @@ fun TeleDriveApp(
                     else -> MainScaffold(
                         pendingShare = pendingShare,
                         onboardingComplete = state.onboardingComplete,
-                        notificationDestination = notificationDestination,
-                        onDestinationHandled = onDestinationHandled,
+                        notificationTarget = notificationTarget,
+                        onTargetHandled = onTargetHandled,
+                        onOpenDrive = viewModel::openDrive,
                         onUpdateRequested = { viewModel.checkForUpdate(force = true) },
                         driveMissing = viewModel.driveMissing
                     )
@@ -156,6 +163,10 @@ fun TeleDriveApp(
                     revoked = sessionRevoked && !sessionBroken,
                     onSignInAgain = viewModel::resetSession
                 )
+            }
+
+            if (switchingDrive && !state.locked) {
+                BlockingProgressDialog(message = stringResource(Res.string.channels_opening_drive))
             }
 
             if (damagedUploadNames.isNotEmpty() && !state.loading && !state.locked) {

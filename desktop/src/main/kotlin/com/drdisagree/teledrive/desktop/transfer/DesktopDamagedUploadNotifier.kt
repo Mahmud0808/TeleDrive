@@ -7,5 +7,5 @@ class DesktopDamagedUploadNotifier(
     private val damagedUploads: DamagedUploads
 ) : DamagedUploadNotifier {
 
-    override fun report(fileName: String) = damagedUploads.add(fileName)
+    override suspend fun report(fileName: String, chatId: Long?) = damagedUploads.add(fileName)
 }

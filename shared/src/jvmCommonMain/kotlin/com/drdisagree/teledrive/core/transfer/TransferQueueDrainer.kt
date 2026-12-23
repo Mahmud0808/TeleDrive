@@ -228,7 +228,7 @@ class TransferQueueDrainer(
                             }
 
                             if (outcome.damaged) {
-                                damagedUploadNotifier.report(current.displayName)
+                                damagedUploadNotifier.report(current.displayName, current.chatId)
                             } else {
                                 onTerminalFailure(current)
                             }

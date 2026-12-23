@@ -21,6 +21,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.drdisagree.teledrive.core.common.AppNotifications
+import com.drdisagree.teledrive.core.common.NotificationTarget
 import com.drdisagree.teledrive.core.files.PendingShare
 import com.drdisagree.teledrive.core.media.PipController
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
@@ -105,7 +106,7 @@ class MainActivity : FragmentActivity() {
 
     private val pendingShare: PendingShare by inject()
 
-    private val destination = MutableStateFlow<String?>(null)
+    private val notificationTarget = MutableStateFlow<NotificationTarget?>(null)
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
@@ -121,10 +122,10 @@ class MainActivity : FragmentActivity() {
         pendingShare.offer(shared.map { it.toString() })
         pendingShare.offerText(sharedText)
 
-        destination.value = when {
-            shared.isNotEmpty() -> AppNotifications.DESTINATION_FILES
-            !sharedText.isNullOrBlank() -> AppNotifications.DESTINATION_NOTE
-            else -> destinationOf(intent)
+        notificationTarget.value = when {
+            shared.isNotEmpty() -> NotificationTarget(AppNotifications.DESTINATION_FILES)
+            !sharedText.isNullOrBlank() -> NotificationTarget(AppNotifications.DESTINATION_NOTE)
+            else -> targetOf(intent)
         }
     }
 
@@ -148,9 +149,25 @@ class MainActivity : FragmentActivity() {
         else -> emptyList()
     }
 
-    private fun destinationOf(intent: Intent?): String? = intent
-        ?.takeIf { it.action == AppNotifications.ACTION_OPEN_DESTINATION }
-        ?.getStringExtra(AppNotifications.EXTRA_DESTINATION)
+    private fun targetOf(intent: Intent?): NotificationTarget? {
+        val opened = intent?.takeIf { it.action == AppNotifications.ACTION_OPEN_DESTINATION }
+
+        val chatId = opened
+            ?.takeIf { it.hasExtra(AppNotifications.EXTRA_CHAT_ID) }
+            ?.getLongExtra(AppNotifications.EXTRA_CHAT_ID, 0)
+
+        return opened
+            ?.getStringExtra(AppNotifications.EXTRA_DESTINATION)
+            ?.let { NotificationTarget(it, chatId) }
+    }
+
+    private val Intent?.isFromHistory: Boolean
+        get() = this != null && flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+
+    private fun clearNotificationTarget() {
+        notificationTarget.value = null
+        intent?.removeExtra(AppNotifications.EXTRA_CHAT_ID)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -162,6 +179,11 @@ class MainActivity : FragmentActivity() {
         applyWindowBackground()
         observeScreenshotProtection()
         observeLauncherIcon()
+
+        if (savedInstanceState != null || intent.isFromHistory) {
+            intent?.removeExtra(AppNotifications.EXTRA_CHAT_ID)
+        }
+
         handleIntent(intent)
 
         setContent {
@@ -169,8 +191,8 @@ class MainActivity : FragmentActivity() {
                 ProvidePlatformActions {
                     TeleDriveApp(
                         pendingShare = pendingShare,
-                        notificationDestination = destination.collectAsStateWithLifecycle().value,
-                        onDestinationHandled = { destination.value = null }
+                        notificationTarget = notificationTarget.collectAsStateWithLifecycle().value,
+                        onTargetHandled = ::clearNotificationTarget
                     )
                 }
             }

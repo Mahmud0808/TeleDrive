@@ -10,8 +10,9 @@ import org.koin.dsl.module
 val transferModule = module {
     single<TransferErrorMessages> { ResourceTransferErrorMessages(androidContext()) }
     single<DamagedUploadNotifier> {
-        AndroidDamagedUploadNotifier(androidContext(), get(), get())
+        AndroidDamagedUploadNotifier(androidContext(), get(), get(), get())
     }
+    singleOf(::DriveLabels)
     singleOf(::NotifyingBackupSessionTracker) bind BackupSessionTracker::class
     singleOf(::WorkMaintenanceScheduler) bind MaintenanceScheduler::class
     singleOf(::MediaTriggerScheduler)

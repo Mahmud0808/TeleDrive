@@ -11,11 +11,7 @@ import androidx.work.WorkerParameters
 import com.drdisagree.teledrive.R
 import com.drdisagree.teledrive.core.common.AppNotifications
 import com.drdisagree.teledrive.core.telegram.TelegramSession
-import com.drdisagree.teledrive.data.local.dao.StorageChannelDao
 import com.drdisagree.teledrive.data.local.dao.TransferDao
-import com.drdisagree.teledrive.data.local.entity.TransferEntity
-import com.drdisagree.teledrive.domain.model.DriveChannel
-import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.presentation.common.Formatters
@@ -34,7 +30,7 @@ class TransferQueueWorker(
     private val settingsRepository: SettingsRepository,
     private val appNotifications: AppNotifications,
     private val transferDao: TransferDao,
-    private val channelDao: StorageChannelDao,
+    private val driveLabels: DriveLabels,
     private val telegramSession: TelegramSession
 ) : CoroutineWorker(appContext, params) {
 
@@ -53,16 +49,9 @@ class TransferQueueWorker(
                 onTerminalFailure = { transfer ->
                     if (settingsRepository.preferences.first().failureNotifications) {
                         appNotifications.notifyFailure(
-                            title = applicationContext.getString(
-                                when (transfer.type) {
-                                    TransferType.UPLOAD,
-                                    TransferType.BACKUP -> R.string.notification_upload_failed
-
-                                    TransferType.DOWNLOAD,
-                                    TransferType.RESTORE -> R.string.notification_download_failed
-                                }
-                            ),
-                            message = transfer.displayName
+                            title = driveLabels.titled(failureTitleOf(transfer.type), transfer.chatId),
+                            message = transfer.displayName,
+                            chatId = transfer.chatId
                         )
                     }
                 }
@@ -83,88 +72,94 @@ class TransferQueueWorker(
     )
 
     private suspend fun showProgress() {
-        val seen = mutableMapOf<String, TransferEntity>()
+        val tracker = DriveProgressTracker()
+        var separate = emptySet<Long?>()
 
-        transferDao.observeActive(PROGRESS_ROW_LIMIT, null).conflate().collect { active ->
-            active.forEach { seen[it.id] = it }
-            progressNotification(active, seen.values, driveNameOf(active))?.let { notification ->
-                runCatching { setForeground(foregroundInfo(notification)) }
+        try {
+            transferDao.observeActive(PROGRESS_ROW_LIMIT, null).conflate().collect { active ->
+                val drives = tracker.update(
+                    active = active,
+                    openChatId = settingsRepository.preferences.first().storageChatId
+                )
+
+                drives.firstOrNull()?.let { drive ->
+                    val notification = progressNotification(drive).build()
+                    runCatching { setForeground(foregroundInfo(notification)) }
+                }
+
+                val others = drives.drop(1)
+                others.forEach { drive ->
+                    appNotifications.notifyDriveProgress(
+                        chatId = drive.chatId,
+                        notification = progressNotification(drive)
+                            .setTimeoutAfter(STALE_PROGRESS_MS)
+                            .build()
+                    )
+                }
+
+                val current = others.mapTo(HashSet()) { it.chatId }
+                (separate - current).forEach { appNotifications.cancelDriveProgress(it) }
+                separate = current
+
+                delay(PROGRESS_INTERVAL_MS.milliseconds)
             }
-
-            delay(PROGRESS_INTERVAL_MS.milliseconds)
+        } finally {
+            separate.forEach { appNotifications.cancelDriveProgress(it) }
         }
     }
 
-    private suspend fun driveNameOf(active: List<TransferEntity>): String? {
-        val chatId = active.firstOrNull { it.state == TransferState.RUNNING }?.chatId ?: return null
-
-        val channels = channelDao.all()
-        if (channels.size < 2) return null
-
-        return channels.firstOrNull { it.chatId == chatId }
-            ?.let { DriveChannel.displayNameOf(it.title) }
-    }
-
-    private fun progressNotification(
-        active: List<TransferEntity>,
-        seen: Collection<TransferEntity>,
-        driveName: String?
-    ): Notification? {
-        val running = active.filter { it.state == TransferState.RUNNING }
-        if (running.isEmpty()) return null
-
-        val activeIds = active.mapTo(HashSet()) { it.id }
-        val finished = seen.filter { it.id !in activeIds }
-        val total = seen.size
-        val position = (finished.size + 1).coerceAtMost(total)
-        val uploading = active.any { it.type.isUpload }
-        val downloading = active.any { !it.type.isUpload }
-
-        val title = when {
-            uploading && downloading -> applicationContext.getString(
-                R.string.notification_transferring_many, position, total
-            )
-
-            total == 1 && uploading ->
-                applicationContext.getString(R.string.notification_uploading_one)
-
-            total == 1 -> applicationContext.getString(R.string.notification_downloading_one)
-
-            uploading -> applicationContext.getString(
-                R.string.notification_uploading_many, position, total
-            )
-
-            else -> applicationContext.getString(
-                R.string.notification_downloading_many, position, total
-            )
-        }
-
-        val titleWithDrive = driveName?.let { "$title · $it" } ?: title
-        val current = running.first().displayName
-        val text = if (running.size > 1) {
+    private suspend fun progressNotification(drive: DriveTransferProgress): NotificationCompat.Builder {
+        val text = if (drive.runningCount > 1) {
             applicationContext.getString(
-                R.string.notification_transfer_and_more, current, running.size - 1
+                R.string.notification_transfer_and_more, drive.currentName, drive.runningCount - 1
             )
         } else {
-            current
+            drive.currentName
         }
 
-        val totalBytes = seen.sumOf { it.sizeBytes }
-        val doneBytes = finished.sumOf { it.sizeBytes } +
-                running.sumOf { it.transferredBytes.coerceAtMost(it.sizeBytes) }
-        val percent = if (totalBytes > 0) (doneBytes * 100 / totalBytes).toInt() else 0
-        val speed = running.sumOf { it.speedBytesPerSecond }
-        val subText = if (speed > 0) "$percent% · ${Formatters.speed(speed)}" else "$percent%"
+        val subText = if (drive.speedBytesPerSecond > 0) {
+            "${drive.percent}% · ${Formatters.speed(drive.speedBytesPerSecond)}"
+        } else {
+            "${drive.percent}%"
+        }
 
-        return baseNotification()
-            .setContentTitle(titleWithDrive)
+        return baseNotification(drive.chatId)
+            .setContentTitle(driveLabels.titled(titleOf(drive), drive.chatId))
             .setContentText(text)
             .setSubText(subText)
-            .setProgress(100, percent, false)
-            .build()
+            .setProgress(100, drive.percent, false)
     }
 
-    private fun baseNotification(): NotificationCompat.Builder =
+    private fun failureTitleOf(type: TransferType): String = applicationContext.getString(
+        when (type) {
+            TransferType.UPLOAD,
+            TransferType.BACKUP -> R.string.notification_upload_failed
+
+            TransferType.DOWNLOAD,
+            TransferType.RESTORE -> R.string.notification_download_failed
+        }
+    )
+
+    private fun titleOf(drive: DriveTransferProgress): String = when {
+        drive.uploading && drive.downloading -> applicationContext.getString(
+            R.string.notification_transferring_many, drive.position, drive.total
+        )
+
+        drive.total == 1 && drive.uploading ->
+            applicationContext.getString(R.string.notification_uploading_one)
+
+        drive.total == 1 -> applicationContext.getString(R.string.notification_downloading_one)
+
+        drive.uploading -> applicationContext.getString(
+            R.string.notification_uploading_many, drive.position, drive.total
+        )
+
+        else -> applicationContext.getString(
+            R.string.notification_downloading_many, drive.position, drive.total
+        )
+    }
+
+    private fun baseNotification(chatId: Long? = null): NotificationCompat.Builder =
         NotificationCompat.Builder(applicationContext, AppNotifications.CHANNEL_TRANSFERS)
             .setSmallIcon(R.drawable.ic_notification)
             .setOngoing(true)
@@ -172,7 +167,8 @@ class TransferQueueWorker(
             .setContentIntent(
                 appNotifications.screenIntent(
                     AppNotifications.DESTINATION_TRANSFERS,
-                    QUEUE_REQUEST_CODE
+                    QUEUE_REQUEST_CODE,
+                    chatId
                 )
             )
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
@@ -186,13 +182,11 @@ class TransferQueueWorker(
         }
     }
 
-    private val TransferType.isUpload: Boolean
-        get() = this == TransferType.UPLOAD || this == TransferType.BACKUP
-
     companion object {
         const val UNIQUE_NAME = "transfer_queue"
         private const val QUEUE_REQUEST_CODE = 3
         private const val PROGRESS_ROW_LIMIT = 1000
         private const val PROGRESS_INTERVAL_MS = 1_000L
+        private const val STALE_PROGRESS_MS = 120_000L
     }
 }

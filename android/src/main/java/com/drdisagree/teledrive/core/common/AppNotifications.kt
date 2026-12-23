@@ -2,12 +2,14 @@ package com.drdisagree.teledrive.core.common
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -21,14 +23,14 @@ class AppNotifications(
 ) {
 
     @SuppressLint("MissingPermission")
-    fun notifyFailure(title: String, message: String) {
+    fun notifyFailure(title: String, message: String, chatId: Long?) {
         if (!hasPermission()) return
 
         val notification = NotificationCompat.Builder(context, CHANNEL_FAILURES)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(message)
-            .setContentIntent(screenIntent(DESTINATION_TRANSFERS, REQUEST_FAILURE))
+            .setContentIntent(screenIntent(DESTINATION_TRANSFERS, REQUEST_FAILURE, chatId))
             .setAutoCancel(true)
             .build()
 
@@ -38,21 +40,39 @@ class AppNotifications(
     }
 
     @SuppressLint("MissingPermission")
-    fun notifyBackupResult(title: String, message: String) {
+    fun notifyBackupResult(title: String, message: String, chatId: Long?) {
         if (!hasPermission()) return
 
         val notification = NotificationCompat.Builder(context, CHANNEL_BACKUP)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(message)
-            .setContentIntent(screenIntent(DESTINATION_TRANSFERS, REQUEST_BACKUP))
+            .setContentIntent(screenIntent(DESTINATION_TRANSFERS, REQUEST_BACKUP, chatId))
             .setAutoCancel(true)
             .build()
 
         runCatching {
-            NotificationManagerCompat.from(context).notify(NOTIFICATION_ID_BACKUP, notification)
+            NotificationManagerCompat.from(context)
+                .notify(driveTag(chatId), NOTIFICATION_ID_BACKUP, notification)
         }
     }
+
+    @SuppressLint("MissingPermission")
+    fun notifyDriveProgress(chatId: Long?, notification: Notification) {
+        if (!hasPermission()) return
+
+        runCatching {
+            NotificationManagerCompat.from(context)
+                .notify(driveTag(chatId), NOTIFICATION_ID_DRIVE_PROGRESS, notification)
+        }
+    }
+
+    fun cancelDriveProgress(chatId: Long?) {
+        NotificationManagerCompat.from(context)
+            .cancel(driveTag(chatId), NOTIFICATION_ID_DRIVE_PROGRESS)
+    }
+
+    private fun driveTag(chatId: Long?): String = "drive:$chatId"
 
     @SuppressLint("MissingPermission")
     fun notifyUpdate(title: String, message: String, version: String) {
@@ -88,11 +108,16 @@ class AppNotifications(
         )
     }
 
-    fun screenIntent(destination: String, requestCode: Int): PendingIntent {
+    fun screenIntent(destination: String, requestCode: Int, chatId: Long? = null): PendingIntent {
         val intent = Intent(context, MainActivity::class.java).apply {
             action = ACTION_OPEN_DESTINATION
             putExtra(EXTRA_DESTINATION, destination)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+
+            if (chatId != null) {
+                data = Uri.fromParts(DRIVE_SCHEME, chatId.toString(), null)
+                putExtra(EXTRA_CHAT_ID, chatId)
+            }
         }
 
         return PendingIntent.getActivity(
@@ -161,11 +186,13 @@ class AppNotifications(
     companion object {
         const val ACTION_OPEN_DESTINATION = "com.drdisagree.teledrive.OPEN"
         const val EXTRA_DESTINATION = "destination"
+        const val EXTRA_CHAT_ID = "chat_id"
         const val EXTRA_VERSION = "version"
         const val DESTINATION_TRANSFERS = NotificationDestinations.TRANSFERS
         const val DESTINATION_FILES = NotificationDestinations.FILES
         const val DESTINATION_NOTE = NotificationDestinations.NOTE
         const val DESTINATION_UPDATE = NotificationDestinations.UPDATE
+        private const val DRIVE_SCHEME = "drive"
         private const val REQUEST_FAILURE = 1
         private const val REQUEST_BACKUP = 2
         private const val REQUEST_QUEUE = 3
@@ -183,5 +210,6 @@ class AppNotifications(
         const val NOTIFICATION_ID_PUBLISH = 1005
         const val NOTIFICATION_ID_STREAM = 1006
         const val NOTIFICATION_ID_FREE_UP_SPACE = 1007
+        const val NOTIFICATION_ID_DRIVE_PROGRESS = 1008
     }
 }

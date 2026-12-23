@@ -296,8 +296,8 @@ fun main(args: Array<String>) {
                 ProvideDesktopPlatformActions {
                     TeleDriveApp(
                         pendingShare = getKoin().get<PendingShare>(),
-                        notificationDestination = null,
-                        onDestinationHandled = {}
+                        notificationTarget = null,
+                        onTargetHandled = {}
                     )
                 }
             }

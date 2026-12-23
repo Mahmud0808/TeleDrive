@@ -241,7 +241,7 @@ class BackupHoldDrainTest {
             networkMonitor = FakeNetworkMonitor(network),
             powerMonitor = FakePowerMonitor(charging),
             backupResumeScheduler = resume,
-            damagedUploadNotifier = {},
+            damagedUploadNotifier = { _, _ -> },
             missingSourceCleaner = MissingSourceCleaner(
                 fileDao = database.fileDao(),
                 transferDao = transfers,

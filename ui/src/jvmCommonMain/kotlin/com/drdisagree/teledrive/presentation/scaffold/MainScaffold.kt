@@ -51,6 +51,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.window.core.layout.WindowSizeClass
 import com.drdisagree.teledrive.core.common.NotificationDestinations
+import com.drdisagree.teledrive.core.common.NotificationTarget
 import com.drdisagree.teledrive.core.files.PendingShare
 import com.drdisagree.teledrive.presentation.components.glass.LocalLiquidGlass
 import com.drdisagree.teledrive.presentation.components.glass.glassSource
@@ -64,6 +65,7 @@ import com.drdisagree.teledrive.presentation.navigation.BottomBarHeight
 import com.drdisagree.teledrive.presentation.navigation.LocalBottomBarHeight
 import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.presentation.navigation.TopLevelDestination
+import com.drdisagree.teledrive.presentation.navigation.hasOpenNote
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -76,8 +78,9 @@ import com.drdisagree.teledrive.presentation.navigateTopLevel
 internal fun MainScaffold(
     pendingShare: PendingShare,
     onboardingComplete: Boolean,
-    notificationDestination: String?,
-    onDestinationHandled: () -> Unit,
+    notificationTarget: NotificationTarget?,
+    onTargetHandled: () -> Unit,
+    onOpenDrive: suspend (Long) -> Boolean,
     onUpdateRequested: () -> Unit,
     driveMissing: Flow<Unit>
 ) {
@@ -123,8 +126,8 @@ internal fun MainScaffold(
         navController.navigate(Route.Onboarding) { popUpTo(0) { inclusive = true } }
     }
 
-    LaunchedEffect(notificationDestination, onboardingComplete) {
-        val target = notificationDestination ?: return@LaunchedEffect
+    LaunchedEffect(notificationTarget, onboardingComplete) {
+        val target = notificationTarget ?: return@LaunchedEffect
         if (!onboardingComplete) return@LaunchedEffect
 
         val graphReady = withTimeoutOrNull(NAV_READY_TIMEOUT_MS.milliseconds) {
@@ -134,7 +137,13 @@ internal fun MainScaffold(
 
         if (!graphReady) return@LaunchedEffect
 
-        when (target) {
+        val chatId = target.chatId
+
+        if (chatId != null && !navController.hasOpenNote() && onOpenDrive(chatId)) {
+            navController.popBackStack(Route.Home, inclusive = false)
+        }
+
+        when (target.destination) {
             NotificationDestinations.TRANSFERS -> navController.navigate(Route.Transfers)
             NotificationDestinations.FILES -> navController.navigate(Route.Files())
             NotificationDestinations.NOTE -> navController.navigate(
@@ -146,7 +155,7 @@ internal fun MainScaffold(
             else -> Unit
         }
 
-        onDestinationHandled()
+        onTargetHandled()
     }
 
     val showRail = useRail && isTopLevel
