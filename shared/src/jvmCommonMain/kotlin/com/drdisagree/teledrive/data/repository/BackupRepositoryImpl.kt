@@ -67,6 +67,10 @@ class BackupRepositoryImpl(
 ) : BackupRepository {
 
     private val scanLock = Mutex()
+    private val queueLock = Mutex()
+
+    @Volatile
+    private var queueingSessionId: String? = null
 
     override fun observeActiveSessions(): Flow<List<BackupSession>> =
         backupDao.observeActiveSessions().map { sessions -> sessions.map { it.toDomain() } }
@@ -225,24 +229,63 @@ class BackupRepositoryImpl(
             startedAt = System.currentTimeMillis(),
             chatId = chatId
         )
+
+        queueingSessionId = session.id
         backupDao.upsertSession(session)
 
         for (batch in entries.chunked(ENQUEUE_BATCH)) {
             val fileIds = batch.mapNotNull { entry ->
                 val source = entry.first
                 if (!source.isFile || source.length() <= 0) return@mapNotNull null
-                replacedVersions[entry]?.let { trashReplacedVersion(it, source) }
-                registerFile(source, backupFolderIdFor(source, chatId), chatId)
+
+                registerUnlessCancelled(session.id, source, chatId, replacedVersions[entry])
             }
 
-            transferRepository.enqueueBackupBatch(fileIds, session.id)
+            if (!queueUnlessCancelled(session, fileIds)) return null
         }
 
+        queueingSessionId = null
         backupSessionTracker.refresh(session.id)
 
         return session.id.takeIf {
             backupDao.sessionById(it)?.status != BackupSessionStatus.CANCELLED
         }
+    }
+
+    private suspend fun registerUnlessCancelled(
+        sessionId: String,
+        source: File,
+        chatId: Long,
+        replacedVersion: String?
+    ): String? = queueLock.withLock {
+        if (queueingSessionId != sessionId) return@withLock null
+
+        replacedVersion?.let { trashReplacedVersion(it, source) }
+        registerFile(source, backupFolderIdFor(source, chatId), chatId)
+    }
+
+    private suspend fun queueUnlessCancelled(
+        session: BackupSessionEntity,
+        fileIds: List<String>
+    ): Boolean = queueLock.withLock {
+        if (queueingSessionId != session.id) {
+            discardUnqueued(fileIds, session.startedAt)
+            return@withLock false
+        }
+
+        transferRepository.enqueueBackupBatch(fileIds, session.id)
+
+        if (backupDao.sessionById(session.id)?.status == BackupSessionStatus.PAUSED) {
+            pauseTransfers(session.id)
+        }
+
+        true
+    }
+
+    private suspend fun discardUnqueued(fileIds: List<String>, addedSince: Long) {
+        val folderIds = fileDao.byIds(fileIds).mapNotNullTo(HashSet()) { it.folderId }
+        fileDao.deleteUnqueued(fileIds, addedSince)
+        emptyBackupFolders.remove(folderIds, createdSince = addedSince)
     }
 
     private suspend fun trashReplacedVersion(fileId: String, source: File) {
@@ -410,19 +453,28 @@ class BackupRepositoryImpl(
         return entity.id
     }
 
-    override suspend fun pauseBackup(sessionId: String) {
-        setTransfers(sessionId, from = TransferState.QUEUED, to = TransferState.PAUSED)
-        setTransfers(sessionId, from = TransferState.RUNNING, to = TransferState.PAUSED)
+    override suspend fun pauseBackup(sessionId: String) = queueLock.withLock {
+        pauseTransfers(sessionId)
         backupDao.setSessionStatus(sessionId, BackupSessionStatus.PAUSED, null)
     }
 
+    private suspend fun pauseTransfers(sessionId: String) {
+        setTransfers(sessionId, from = TransferState.QUEUED, to = TransferState.PAUSED)
+        setTransfers(sessionId, from = TransferState.RUNNING, to = TransferState.PAUSED)
+    }
+
     override suspend fun resumeBackup(sessionId: String) {
-        setTransfers(sessionId, from = TransferState.PAUSED, to = TransferState.QUEUED)
-        backupDao.setSessionStatus(sessionId, BackupSessionStatus.RUNNING, null)
+        queueLock.withLock {
+            setTransfers(sessionId, from = TransferState.PAUSED, to = TransferState.QUEUED)
+            backupDao.setSessionStatus(sessionId, BackupSessionStatus.RUNNING, null)
+        }
+
         transferRepository.recoverOrphanedTransfers()
     }
 
-    override suspend fun cancelBackup(sessionId: String) {
+    override suspend fun cancelBackup(sessionId: String) = queueLock.withLock {
+        if (queueingSessionId == sessionId) queueingSessionId = null
+
         for (transfer in transferDao.bySession(sessionId)) {
             if (!transfer.state.isTerminal) {
                 cancelTransfer(transfer)
@@ -445,7 +497,9 @@ class BackupRepositoryImpl(
         val foldersByChat = channelRepository.observeChannels().first()
             .associate { it.chatId to it.backingUpFolders }
 
-        sessions.forEach { dropUnselected(it, foldersByChat, activeChatId) }
+        for (session in sessions) {
+            queueLock.withLock { dropUnselected(session, foldersByChat, activeChatId) }
+        }
     }
 
     private suspend fun dropUnselected(

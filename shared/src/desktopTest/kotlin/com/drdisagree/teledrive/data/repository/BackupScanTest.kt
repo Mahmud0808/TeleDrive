@@ -40,9 +40,12 @@ import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import java.nio.file.Files
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -170,6 +173,61 @@ class BackupScanTest {
         assertEquals(1, statesOf(first).size)
         assertEquals(2, statesOf(second).size)
         assertTrue(bothDrives().startBackup(BackupTrigger.MANUAL) is AppResult.Failure)
+    }
+
+    @Test
+    fun `canceling while files are still being queued stops the rest`() = runBlocking {
+        val total = createManyFiles()
+        val repository = backupsInterruptedAt(total) { cancelBackup(it) }
+
+        val result = repository.startBackup(BackupTrigger.MANUAL)
+
+        assertEquals(AppResult.Success(emptyList<String>()), result)
+        assertTrue(database.backupDao().activeSessions().isEmpty())
+        assertTrue(database.transferDao().nextQueued(total).isEmpty())
+        assertEquals(0, database.fileDao().fileCount(TEST_CHAT))
+        assertTrue(database.folderDao().allFolders(TEST_CHAT).isEmpty())
+    }
+
+    @Test
+    fun `pausing while files are still being queued pauses the rest`() = runBlocking {
+        val total = createManyFiles()
+        val repository = backupsInterruptedAt(total) { pauseBackup(it) }
+
+        val sessionId = (repository.startBackup(BackupTrigger.MANUAL) as AppResult.Success).value.single()
+
+        assertEquals(BackupSessionStatus.PAUSED, database.backupDao().sessionById(sessionId)!!.status)
+        assertEquals(List(total) { TransferState.PAUSED }, statesOf(sessionId))
+    }
+
+    private fun createManyFiles(): Int {
+        val images = File(media, "Images").apply { mkdirs() }
+        repeat(MORE_THAN_ONE_BATCH) { File(images, "$it.jpg").writeText("$it") }
+
+        return MORE_THAN_ONE_BATCH
+    }
+
+    private fun backupsInterruptedAt(
+        fileNumber: Int,
+        action: suspend BackupRepositoryImpl.(String) -> Unit
+    ): BackupRepositoryImpl {
+        lateinit var repository: BackupRepositoryImpl
+        var registered = 0
+
+        repository = backups(
+            exclude = null,
+            onRegister = {
+                if (++registered == fileNumber) {
+                    val sessionId = runBlocking { database.backupDao().activeSessions().single().id }
+
+                    CoroutineScope(Dispatchers.IO).launch(start = CoroutineStart.UNDISPATCHED) {
+                        repository.action(sessionId)
+                    }
+                }
+            }
+        )
+
+        return repository
     }
 
     private fun bothDrives() =
@@ -606,7 +664,8 @@ class BackupScanTest {
         capturedAt: Long? = null,
         replacing: Boolean = false,
         otherFolders: Map<Long, File> = emptyMap(),
-        pausedChat: Long? = null
+        pausedChat: Long? = null,
+        onRegister: () -> Unit = {}
     ) = BackupRepositoryImpl(
         backupDao = database.backupDao(),
         fileDao = database.fileDao(),
@@ -625,8 +684,10 @@ class BackupScanTest {
         settingsRepository = harness.settings,
         decideBackupAction = DecideBackupActionUseCase(EvaluateExclusionsUseCase()),
         mediaMetadataExtractor = object : MediaMetadataExtractor {
-            override fun extract(file: File, mimeType: String) =
-                MediaInfo(null, null, null, capturedAt)
+            override fun extract(file: File, mimeType: String): MediaInfo {
+                onRegister()
+                return MediaInfo(null, null, null, capturedAt)
+            }
         },
         folderPathResolver = harness.folderPaths,
         fileRepository = object : FileRepository by unused() {
@@ -681,5 +742,6 @@ class BackupScanTest {
 
     private companion object {
         const val OTHER_CHAT = 88L
+        const val MORE_THAN_ONE_BATCH = 501
     }
 }

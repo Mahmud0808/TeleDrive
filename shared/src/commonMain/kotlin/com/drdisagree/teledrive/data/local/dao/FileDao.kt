@@ -391,6 +391,13 @@ interface FileDao {
     )
     suspend fun detachRemote(id: String)
 
+    @Query(
+        """DELETE FROM files
+           WHERE id IN (:ids) AND messageId IS NULL AND trashedAt IS NULL AND addedAt >= :addedSince
+             AND id NOT IN (SELECT fileId FROM transfers WHERE fileId IS NOT NULL)"""
+    )
+    suspend fun deleteUnqueued(ids: List<String>, addedSince: Long): Int
+
     @Query("UPDATE files SET remoteBase = :remoteBase WHERE id = :id")
     suspend fun setRemoteBase(id: String, remoteBase: String?)
 
