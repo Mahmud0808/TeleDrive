@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">Respaldo completado</string>
+    <string name="notification_backup_failed">Error en el respaldo</string>
+    <string name="notification_backup_folders_unreadable">No se pueden leer las carpetas de respaldo seleccionadas. Concede acceso a todos los archivos en Ajustes.</string>
+    <string name="notification_backup_incomplete">Respaldo completado con errores</string>
     <string name="notification_backup_summary">%1$d de %2$d archivos respaldados</string>
     <string name="notification_channel_backup">Respaldo</string>
     <string name="notification_channel_backup_desc">Progreso y resultados del respaldo</string>

@@ -144,6 +144,10 @@ internal fun MainScaffold(
         }
 
         when (target.destination) {
+            NotificationDestinations.HOME -> if (!navController.hasOpenNote()) {
+                navController.popBackStack(Route.Home, inclusive = false)
+            }
+
             NotificationDestinations.TRANSFERS -> navController.navigate(Route.Transfers)
             NotificationDestinations.FILES -> navController.navigate(Route.Files())
             NotificationDestinations.NOTE -> navController.navigate(

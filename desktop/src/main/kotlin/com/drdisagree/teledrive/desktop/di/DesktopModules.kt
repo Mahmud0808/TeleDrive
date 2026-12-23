@@ -38,6 +38,7 @@ import com.drdisagree.teledrive.core.telegram.DesktopTelegramClient
 import com.drdisagree.teledrive.core.telegram.TdlibDatabaseKeyProvider
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramPacer
+import com.drdisagree.teledrive.core.transfer.BackupIssueNotifier
 import com.drdisagree.teledrive.core.transfer.BackupResumeScheduler
 import com.drdisagree.teledrive.core.transfer.BackupSessionTracker
 import com.drdisagree.teledrive.core.transfer.CountingBackupSessionTracker
@@ -106,6 +107,7 @@ import com.drdisagree.teledrive.desktop.permissions.DesktopPermissionChecker
 import com.drdisagree.teledrive.desktop.power.DesktopPowerMonitor
 import com.drdisagree.teledrive.desktop.publish.DesktopPublishScheduler
 import com.drdisagree.teledrive.desktop.startup.DesktopAutoStart
+import com.drdisagree.teledrive.desktop.transfer.DesktopBackupIssueNotifier
 import com.drdisagree.teledrive.desktop.transfer.DesktopBackupResumeScheduler
 import com.drdisagree.teledrive.desktop.transfer.DesktopDamagedUploadNotifier
 import com.drdisagree.teledrive.desktop.transfer.DesktopFolderWatcher
@@ -163,6 +165,7 @@ val desktopModule = module {
     singleOf(::DesktopNetworkMonitor) bind NetworkMonitor::class
     singleOf(::DesktopPowerMonitor) bind PowerMonitor::class
     singleOf(::DesktopTransferErrorMessages) bind TransferErrorMessages::class
+    singleOf(::DesktopBackupIssueNotifier) bind BackupIssueNotifier::class
     singleOf(::DesktopDamagedUploadNotifier) bind DamagedUploadNotifier::class
     singleOf(::DesktopDownloadWriter) bind DownloadWriter::class
     single { MediaStreamServer() }

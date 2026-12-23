@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">백업 완료</string>
+    <string name="notification_backup_failed">백업 실패</string>
+    <string name="notification_backup_folders_unreadable">선택한 백업 폴더를 읽을 수 없습니다. 설정에서 모든 파일 접근을 허용하세요.</string>
+    <string name="notification_backup_incomplete">백업이 완료되었지만 오류가 있음</string>
     <string name="notification_backup_summary">파일 %2$d개 중 %1$d개 백업됨</string>
     <string name="notification_channel_backup">백업</string>
     <string name="notification_channel_backup_desc">백업 진행 상황 및 결과</string>

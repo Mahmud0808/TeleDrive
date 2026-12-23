@@ -19,13 +19,18 @@ class NotifyingBackupSessionTracker(
 ) : CountingBackupSessionTracker(transferDao, backupDao) {
 
     override suspend fun onSessionSettled(session: BackupSessionEntity, counts: BackupSessionCounts) {
-        if (!settingsRepository.preferences.first().backupNotifications) return
+        val prefs = settingsRepository.preferences.first()
+        val failed = counts.failedFiles > 0
+        if (!prefs.backupNotifications && !(failed && prefs.failureNotifications)) return
+
+        val title = when {
+            !failed -> R.string.notification_backup_complete
+            counts.completedFiles == 0 -> R.string.notification_backup_failed
+            else -> R.string.notification_backup_incomplete
+        }
 
         appNotifications.notifyBackupResult(
-            title = driveLabels.titled(
-                context.getString(R.string.notification_backup_complete),
-                session.chatId
-            ),
+            title = driveLabels.titled(context.getString(title), session.chatId),
             message = context.getString(
                 R.string.notification_backup_summary,
                 counts.completedFiles,

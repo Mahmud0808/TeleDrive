@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">پشتیبان‌گیری کامل شد</string>
+    <string name="notification_backup_failed">پشتیبان‌گیری ناموفق بود</string>
+    <string name="notification_backup_folders_unreadable">خواندن پوشه‌های پشتیبان‌گیری انتخاب‌شده ممکن نیست. در تنظیمات دسترسی به همه فایل‌ها را بدهید.</string>
+    <string name="notification_backup_incomplete">پشتیبان‌گیری با خطا پایان یافت</string>
     <string name="notification_backup_summary">از %1$d فایل از %2$d فایل پشتیبان گرفته شد</string>
     <string name="notification_channel_backup">پشتیبان‌گیری</string>
     <string name="notification_channel_backup_desc">پیشرفت و نتایج پشتیبان‌گیری</string>

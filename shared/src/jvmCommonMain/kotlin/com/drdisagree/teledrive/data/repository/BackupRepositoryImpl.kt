@@ -11,6 +11,7 @@ import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.media.CaptureTime
 import com.drdisagree.teledrive.core.media.MediaMetadataExtractor
+import com.drdisagree.teledrive.core.transfer.BackupIssueNotifier
 import com.drdisagree.teledrive.core.transfer.BackupSessionTracker
 import com.drdisagree.teledrive.data.local.dao.BackupDao
 import com.drdisagree.teledrive.data.local.dao.FileDao
@@ -25,6 +26,7 @@ import com.drdisagree.teledrive.domain.model.BackupSession
 import com.drdisagree.teledrive.domain.model.BackupSessionStatus
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.BackupTrigger
+import com.drdisagree.teledrive.domain.model.DriveChannel
 import com.drdisagree.teledrive.domain.model.ExclusionType
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.TransferState
@@ -63,7 +65,8 @@ class BackupRepositoryImpl(
     private val storagePaths: AppStoragePaths,
     private val dispatchers: DispatcherProvider,
     private val emptyBackupFolders: EmptyBackupFolders,
-    private val downloadWriter: DownloadWriter
+    private val downloadWriter: DownloadWriter,
+    private val issueNotifier: BackupIssueNotifier
 ) : BackupRepository {
 
     private val scanLock = Mutex()
@@ -104,7 +107,7 @@ class BackupRepositoryImpl(
 
         val candidates = mutableListOf<Pair<File, Long>>()
         val replacingCandidates = mutableSetOf<Pair<File, Long>>()
-        var unreadable = 0
+        val unreadable = mutableSetOf<Long>()
         val downloads = downloadWriter.downloadRoot()?.let(::pathOf)
 
         for (channel in channels) {
@@ -115,7 +118,7 @@ class BackupRepositoryImpl(
                 val root = File(folderPath)
                 if (!root.exists() || root.isWithin(downloads)) continue
                 if (root.listFiles() == null) {
-                    unreadable++
+                    unreadable.add(channel.chatId)
                     SafeLog.w(TAG, "Backup folder cannot be read: $folderPath")
                     continue
                 }
@@ -135,7 +138,10 @@ class BackupRepositoryImpl(
             }
         }
 
-        if (candidates.isEmpty() && (unreadable > 0 || storageUnreadable())) {
+        if (candidates.isEmpty() && storageUnreadable()) channels.mapTo(unreadable) { it.chatId }
+        reportReadability(trigger, channels, unreadable)
+
+        if (candidates.isEmpty() && unreadable.isNotEmpty()) {
             return AppResult.Failure(AppError.BackupFoldersUnreadable)
         }
 
@@ -210,6 +216,20 @@ class BackupRepositoryImpl(
             }
 
         return AppResult.Success(sessionIds)
+    }
+
+    private suspend fun reportReadability(
+        trigger: BackupTrigger,
+        channels: List<DriveChannel>,
+        unreadable: Set<Long>
+    ) {
+        for (channel in channels) {
+            if (channel.chatId !in unreadable) {
+                issueNotifier.foldersReadable(channel.chatId)
+            } else if (trigger == BackupTrigger.SCHEDULED) {
+                issueNotifier.foldersUnreadable(channel.chatId)
+            }
+        }
     }
 
     private suspend fun startSession(

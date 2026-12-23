@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">اكتمل النسخ الاحتياطي</string>
+    <string name="notification_backup_failed">فشل النسخ الاحتياطي</string>
+    <string name="notification_backup_folders_unreadable">تعذرت قراءة مجلدات النسخ الاحتياطي المحددة. امنح الوصول إلى كل الملفات من الإعدادات.</string>
+    <string name="notification_backup_incomplete">اكتمل النسخ الاحتياطي مع وجود أخطاء</string>
     <string name="notification_backup_summary">تم نسخ %1$d من %2$d ملف احتياطيًا</string>
     <string name="notification_channel_backup">النسخ الاحتياطي</string>
     <string name="notification_channel_backup_desc">تقدم النسخ الاحتياطي ونتائجه</string>

@@ -186,7 +186,9 @@ class SettingsViewModel(
                 _messages.tryEmit(UiText.Resource(Res.string.message_backing_up_new_folder))
             }
 
-            is AppResult.Failure -> Unit
+            is AppResult.Failure -> if (result.error == AppError.BackupFoldersUnreadable) {
+                _messages.tryEmit(result.error.toUiText())
+            }
         }
     }
 

@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">Sauvegarde terminée</string>
+    <string name="notification_backup_failed">Échec de la sauvegarde</string>
+    <string name="notification_backup_folders_unreadable">Impossible de lire les dossiers de sauvegarde sélectionnés. Accordez l\'accès à tous les fichiers dans les Paramètres.</string>
+    <string name="notification_backup_incomplete">Sauvegarde terminée avec des erreurs</string>
     <string name="notification_backup_summary">%1$d fichiers sur %2$d sauvegardés</string>
     <string name="notification_channel_backup">Sauvegarde</string>
     <string name="notification_channel_backup_desc">Progression et résultats des sauvegardes</string>

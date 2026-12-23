@@ -58,6 +58,26 @@ class AppNotifications(
     }
 
     @SuppressLint("MissingPermission")
+    fun notifyBackupIssue(title: String, message: String, chatId: Long) {
+        if (!hasPermission()) return
+
+        val notification = NotificationCompat.Builder(context, CHANNEL_FAILURES)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(title)
+            .setContentText(message)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(message))
+            .setContentIntent(screenIntent(DESTINATION_HOME, REQUEST_BACKUP_ISSUE, chatId))
+            .setOnlyAlertOnce(true)
+            .setAutoCancel(true)
+            .build()
+
+        runCatching {
+            NotificationManagerCompat.from(context)
+                .notify(driveTag(chatId), NOTIFICATION_ID_BACKUP_ISSUE, notification)
+        }
+    }
+
+    @SuppressLint("MissingPermission")
     fun notifyDriveProgress(chatId: Long?, notification: Notification) {
         if (!hasPermission()) return
 
@@ -67,9 +87,8 @@ class AppNotifications(
         }
     }
 
-    fun cancelDriveProgress(chatId: Long?) {
-        NotificationManagerCompat.from(context)
-            .cancel(driveTag(chatId), NOTIFICATION_ID_DRIVE_PROGRESS)
+    fun cancelForDrive(notificationId: Int, chatId: Long?) {
+        NotificationManagerCompat.from(context).cancel(driveTag(chatId), notificationId)
     }
 
     private fun driveTag(chatId: Long?): String = "drive:$chatId"
@@ -188,6 +207,7 @@ class AppNotifications(
         const val EXTRA_DESTINATION = "destination"
         const val EXTRA_CHAT_ID = "chat_id"
         const val EXTRA_VERSION = "version"
+        const val DESTINATION_HOME = NotificationDestinations.HOME
         const val DESTINATION_TRANSFERS = NotificationDestinations.TRANSFERS
         const val DESTINATION_FILES = NotificationDestinations.FILES
         const val DESTINATION_NOTE = NotificationDestinations.NOTE
@@ -198,6 +218,7 @@ class AppNotifications(
         private const val REQUEST_QUEUE = 3
         private const val REQUEST_UPDATE = 4
         private const val REQUEST_SKIP = 5
+        private const val REQUEST_BACKUP_ISSUE = 6
         const val CHANNEL_TRANSFERS = "transfers"
         const val CHANNEL_BACKUP = "backup"
         const val CHANNEL_FAILURES = "failures"
@@ -211,5 +232,6 @@ class AppNotifications(
         const val NOTIFICATION_ID_STREAM = 1006
         const val NOTIFICATION_ID_FREE_UP_SPACE = 1007
         const val NOTIFICATION_ID_DRIVE_PROGRESS = 1008
+        const val NOTIFICATION_ID_BACKUP_ISSUE = 1009
     }
 }

@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">बैकअप पूरा हुआ</string>
+    <string name="notification_backup_failed">बैकअप विफल रहा</string>
+    <string name="notification_backup_folders_unreadable">चुने गए बैकअप फ़ोल्डर पढ़े नहीं जा सकते। सेटिंग्स में सभी फ़ाइलों का एक्सेस दें।</string>
+    <string name="notification_backup_incomplete">बैकअप त्रुटियों के साथ पूरा हुआ</string>
     <string name="notification_backup_summary">%2$d में से %1$d फ़ाइलों का बैकअप हुआ</string>
     <string name="notification_channel_backup">बैकअप</string>
     <string name="notification_channel_backup_desc">बैकअप की प्रगति और नतीजे</string>

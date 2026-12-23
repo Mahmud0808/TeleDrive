@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">バックアップ完了</string>
+    <string name="notification_backup_failed">バックアップに失敗しました</string>
+    <string name="notification_backup_folders_unreadable">選択したバックアップフォルダを読み取れません。設定で「すべてのファイルへのアクセス」を許可してください。</string>
+    <string name="notification_backup_incomplete">バックアップは完了しましたがエラーがあります</string>
     <string name="notification_backup_summary">%2$d 個中 %1$d 個のファイルをバックアップしました</string>
     <string name="notification_channel_backup">バックアップ</string>
     <string name="notification_channel_backup_desc">バックアップの進行状況と結果</string>

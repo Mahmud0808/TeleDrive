@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">Backup concluído</string>
+    <string name="notification_backup_failed">Falha no backup</string>
+    <string name="notification_backup_folders_unreadable">Não foi possível ler as pastas de backup selecionadas. Conceda acesso a todos os arquivos nas configurações.</string>
+    <string name="notification_backup_incomplete">Backup concluído com erros</string>
     <string name="notification_backup_summary">%1$d de %2$d arquivos salvos em backup</string>
     <string name="notification_channel_backup">Backup</string>
     <string name="notification_channel_backup_desc">Progresso e resultados do backup</string>

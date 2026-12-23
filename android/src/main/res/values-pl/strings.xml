@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">Kopia zapasowa gotowa</string>
+    <string name="notification_backup_failed">Tworzenie kopii zapasowej nie powiodło się</string>
+    <string name="notification_backup_folders_unreadable">Nie można odczytać wybranych folderów kopii zapasowej. Przyznaj dostęp do wszystkich plików w Ustawieniach.</string>
+    <string name="notification_backup_incomplete">Kopia zapasowa zakończona z błędami</string>
     <string name="notification_backup_summary">Utworzono kopię zapasową %1$d z %2$d plików</string>
     <string name="notification_channel_backup">Kopia zapasowa</string>
     <string name="notification_channel_backup_desc">Postęp i wyniki kopii zapasowej</string>

@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.data.repository
 
+import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.AppStoragePaths
@@ -12,6 +13,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramLimits
 import com.drdisagree.teledrive.core.crypto.SecureFileDeleter
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
+import com.drdisagree.teledrive.core.transfer.BackupIssueNotifier
 import com.drdisagree.teledrive.core.transfer.CountingBackupSessionTracker
 import com.drdisagree.teledrive.core.transfer.MissingSourceCleaner
 import com.drdisagree.teledrive.core.transfer.PartUploader
@@ -63,6 +65,7 @@ class BackupScanTest {
     private val media = File(root, "WhatsApp/Media").apply { mkdirs() }
     private val downloads = File(media, "TeleDrive")
     private var kicks = 0
+    private val reported = mutableSetOf<Long>()
 
     @After
     fun tearDown() {
@@ -173,6 +176,34 @@ class BackupScanTest {
         assertEquals(1, statesOf(first).size)
         assertEquals(2, statesOf(second).size)
         assertTrue(bothDrives().startBackup(BackupTrigger.MANUAL) is AppResult.Failure)
+    }
+
+    @Test
+    fun `an automatic backup reports only the drive whose folder cannot be read`() = runBlocking {
+        File(media, "a.jpg").writeText("a")
+        val unreadable = File(root, "not-a-folder").apply { writeText("x") }
+        val repository = backups(exclude = null, otherFolders = mapOf(OTHER_CHAT to unreadable))
+
+        repository.startBackup(BackupTrigger.SCHEDULED)
+
+        assertEquals(setOf(OTHER_CHAT), reported)
+
+        unreadable.delete()
+        unreadable.mkdirs()
+        repository.startBackup(BackupTrigger.SCHEDULED)
+
+        assertTrue(reported.isEmpty())
+    }
+
+    @Test
+    fun `a manual backup leaves an unreadable folder to the in-app message`() = runBlocking {
+        val unreadable = File(root, "not-a-folder").apply { writeText("x") }
+
+        val result = backups(exclude = null, otherFolders = mapOf(OTHER_CHAT to unreadable))
+            .startBackup(BackupTrigger.MANUAL)
+
+        assertEquals(AppResult.Failure(AppError.BackupFoldersUnreadable), result)
+        assertTrue(reported.isEmpty())
     }
 
     @Test
@@ -723,6 +754,15 @@ class BackupScanTest {
         ),
         downloadWriter = object : DownloadWriter by unused() {
             override fun downloadRoot() = downloads
+        },
+        issueNotifier = object : BackupIssueNotifier {
+            override suspend fun foldersUnreadable(chatId: Long) {
+                reported += chatId
+            }
+
+            override fun foldersReadable(chatId: Long) {
+                reported -= chatId
+            }
         }
     )
 

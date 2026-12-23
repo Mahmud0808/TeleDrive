@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">Sicherung abgeschlossen</string>
+    <string name="notification_backup_failed">Sicherung fehlgeschlagen</string>
+    <string name="notification_backup_folders_unreadable">Die ausgewählten Sicherungsordner können nicht gelesen werden. Erteilen Sie in den Einstellungen Zugriff auf alle Dateien.</string>
+    <string name="notification_backup_incomplete">Sicherung mit Fehlern abgeschlossen</string>
     <string name="notification_backup_summary">%1$d von %2$d Dateien gesichert</string>
     <string name="notification_channel_backup">Sicherung</string>
     <string name="notification_channel_backup_desc">Fortschritt und Ergebnisse der Sicherung</string>

@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">Yedekleme tamamlandı</string>
+    <string name="notification_backup_failed">Yedekleme başarısız oldu</string>
+    <string name="notification_backup_folders_unreadable">Seçilen yedekleme klasörleri okunamıyor. Ayarlar\'dan Tüm dosyalara erişim izni verin.</string>
+    <string name="notification_backup_incomplete">Yedekleme hatalarla tamamlandı</string>
     <string name="notification_backup_summary">%1$d / %2$d dosya yedeklendi</string>
     <string name="notification_channel_backup">Yedekleme</string>
     <string name="notification_channel_backup_desc">Yedekleme ilerlemesi ve sonuçları</string>

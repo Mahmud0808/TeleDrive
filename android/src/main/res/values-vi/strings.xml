@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">Đã sao lưu xong</string>
+    <string name="notification_backup_failed">Sao lưu thất bại</string>
+    <string name="notification_backup_folders_unreadable">Không thể đọc các thư mục sao lưu đã chọn. Hãy cấp quyền Truy cập mọi tệp trong Cài đặt.</string>
+    <string name="notification_backup_incomplete">Đã sao lưu xong nhưng có lỗi</string>
     <string name="notification_backup_summary">Đã sao lưu %1$d/%2$d tệp</string>
     <string name="notification_channel_backup">Sao lưu</string>
     <string name="notification_channel_backup_desc">Tiến trình và kết quả sao lưu</string>

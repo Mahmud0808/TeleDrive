@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">Резервне копіювання завершено</string>
+    <string name="notification_backup_failed">Помилка резервного копіювання</string>
+    <string name="notification_backup_folders_unreadable">Не вдається прочитати вибрані папки для копіювання. Надайте доступ до всіх файлів у Налаштуваннях.</string>
+    <string name="notification_backup_incomplete">Резервне копіювання завершено з помилками</string>
     <string name="notification_backup_summary">Скопійовано %1$d з %2$d файлів</string>
     <string name="notification_channel_backup">Резервне копіювання</string>
     <string name="notification_channel_backup_desc">Хід і результати резервного копіювання</string>

@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">הגיבוי הושלם</string>
+    <string name="notification_backup_failed">הגיבוי נכשל</string>
+    <string name="notification_backup_folders_unreadable">לא ניתן לקרוא את תיקיות הגיבוי שנבחרו. תן גישה לכל הקבצים בהגדרות.</string>
+    <string name="notification_backup_incomplete">הגיבוי הסתיים עם שגיאות</string>
     <string name="notification_backup_summary">גובו %1$d מתוך %2$d קבצים</string>
     <string name="notification_channel_backup">גיבוי</string>
     <string name="notification_channel_backup_desc">התקדמות ותוצאות גיבוי</string>

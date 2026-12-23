@@ -37,6 +37,9 @@
 
     <!-- Notifications -->
     <string name="notification_backup_complete">Pencadangan selesai</string>
+    <string name="notification_backup_failed">Pencadangan gagal</string>
+    <string name="notification_backup_folders_unreadable">Folder cadangan ini tidak dapat dibaca. Berikan izin Akses Semua File di Pengaturan.</string>
+    <string name="notification_backup_incomplete">Pencadangan selesai dengan kesalahan</string>
     <string name="notification_backup_summary">%1$d dari %2$d file dicadangkan</string>
     <string name="notification_channel_backup">Cadangan</string>
     <string name="notification_channel_backup_desc">Kemajuan dan hasil pencadangan</string>

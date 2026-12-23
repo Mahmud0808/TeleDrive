@@ -98,14 +98,18 @@ class TransferQueueWorker(
                 }
 
                 val current = others.mapTo(HashSet()) { it.chatId }
-                (separate - current).forEach { appNotifications.cancelDriveProgress(it) }
+                (separate - current).forEach(::cancelDriveProgress)
                 separate = current
 
                 delay(PROGRESS_INTERVAL_MS.milliseconds)
             }
         } finally {
-            separate.forEach { appNotifications.cancelDriveProgress(it) }
+            separate.forEach(::cancelDriveProgress)
         }
+    }
+
+    private fun cancelDriveProgress(chatId: Long?) {
+        appNotifications.cancelForDrive(AppNotifications.NOTIFICATION_ID_DRIVE_PROGRESS, chatId)
     }
 
     private suspend fun progressNotification(drive: DriveTransferProgress): NotificationCompat.Builder {
