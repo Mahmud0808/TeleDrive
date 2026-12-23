@@ -1,5 +1,8 @@
 package com.drdisagree.teledrive.presentation.collection
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,6 +21,8 @@ import com.drdisagree.teledrive.resources.collection_archived_title
 import com.drdisagree.teledrive.resources.collection_hidden_title
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.stringResource
+
+private const val ALBUM_FADE_MS = 700
 
 @Composable
 internal fun CollectionSections(
@@ -60,7 +65,12 @@ private fun CollectionGallery(
     )
     val unfiled = stringResource(Res.string.album_not_in_folder)
 
-    NavHost(albums, startDestination = CollectionGalleryRoute(archived, null, title, overview = true)) {
+    NavHost(
+        navController = albums,
+        startDestination = CollectionGalleryRoute(archived, null, title, overview = true),
+        predictivePopEnterTransition = { fadeIn(tween(ALBUM_FADE_MS)) },
+        predictivePopExitTransition = { fadeOut(tween(ALBUM_FADE_MS)) }
+    ) {
         composable<CollectionGalleryRoute> { entry ->
             GalleryScreen(
                 onOpenFile = onOpenFile,

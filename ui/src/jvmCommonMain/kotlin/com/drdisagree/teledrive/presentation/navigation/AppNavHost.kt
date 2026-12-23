@@ -1,5 +1,8 @@
 package com.drdisagree.teledrive.presentation.navigation
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
@@ -8,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import org.jetbrains.compose.resources.stringResource
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -23,6 +27,7 @@ import com.drdisagree.teledrive.presentation.home.HomeScreen
 import com.drdisagree.teledrive.presentation.navigateTopLevel
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformScreens
 import com.drdisagree.teledrive.presentation.navigation.NavigationTransitions.isPeerSwitch
+import com.drdisagree.teledrive.presentation.navigation.NavigationTransitions.isPreview
 import com.drdisagree.teledrive.presentation.navigation.NavigationTransitions.movesForward
 import com.drdisagree.teledrive.presentation.note.NoteEditorScreen
 import com.drdisagree.teledrive.presentation.onboarding.OnboardingScreen
@@ -45,8 +50,29 @@ fun AppNavHost(
     verticalTabMotion: Boolean = false
 ) {
     val currentEntry by navController.currentBackStackEntryAsState()
-    LaunchedEffect(currentEntry) { tabSwitch.end() }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+
+    LaunchedEffect(currentEntry) { tabSwitch.end() }
+
+    val popEnter: AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition = {
+        val tab = tabSwitch.forward
+
+        when {
+            tab != null -> tabEnterFor(verticalTabMotion, tab, rtl)
+            isPeerSwitch() -> tabEnterFor(verticalTabMotion, movesForward(), rtl)
+            else -> NavigationTransitions.sharedAxisEnter(forward = false, rtl = rtl)
+        }
+    }
+
+    val popExit: AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition = {
+        val tab = tabSwitch.forward
+
+        when {
+            tab != null -> tabExitFor(verticalTabMotion, tab, rtl)
+            isPeerSwitch() -> tabExitFor(verticalTabMotion, movesForward(), rtl)
+            else -> NavigationTransitions.sharedAxisExit(forward = false, rtl = rtl)
+        }
+    }
 
     NavHost(
         navController = navController,
@@ -54,6 +80,7 @@ fun AppNavHost(
         modifier = modifier,
         enterTransition = {
             val tab = tabSwitch.forward
+
             when {
                 tab != null -> tabEnterFor(verticalTabMotion, tab, rtl)
                 isPeerSwitch() -> tabEnterFor(verticalTabMotion, movesForward(), rtl)
@@ -62,27 +89,20 @@ fun AppNavHost(
         },
         exitTransition = {
             val tab = tabSwitch.forward
+
             when {
                 tab != null -> tabExitFor(verticalTabMotion, tab, rtl)
                 isPeerSwitch() -> tabExitFor(verticalTabMotion, movesForward(), rtl)
                 else -> NavigationTransitions.sharedAxisExit(forward = true, rtl = rtl)
             }
         },
-        popEnterTransition = {
-            val tab = tabSwitch.forward
-            when {
-                tab != null -> tabEnterFor(verticalTabMotion, tab, rtl)
-                isPeerSwitch() -> tabEnterFor(verticalTabMotion, movesForward(), rtl)
-                else -> NavigationTransitions.sharedAxisEnter(forward = false, rtl = rtl)
-            }
+        popEnterTransition = popEnter,
+        popExitTransition = popExit,
+        predictivePopEnterTransition = {
+            if (targetState.isPreview()) NavigationTransitions.fadeThroughEnter() else popEnter()
         },
-        popExitTransition = {
-            val tab = tabSwitch.forward
-            when {
-                tab != null -> tabExitFor(verticalTabMotion, tab, rtl)
-                isPeerSwitch() -> tabExitFor(verticalTabMotion, movesForward(), rtl)
-                else -> NavigationTransitions.sharedAxisExit(forward = false, rtl = rtl)
-            }
+        predictivePopExitTransition = {
+            if (initialState.isPreview()) NavigationTransitions.previewExit() else popExit()
         }
     ) {
         composable<Route.Onboarding> {
