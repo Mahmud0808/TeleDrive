@@ -51,7 +51,7 @@ import com.drdisagree.teledrive.data.local.entity.TransferEntity
         PlaybackPositionEntity::class,
         CaptionOverrideEntity::class
     ],
-    version = 31,
+    version = 32,
     exportSchema = true
 )
 @ConstructedBy(TeleDriveDatabaseConstructor::class)

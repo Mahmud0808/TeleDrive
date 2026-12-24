@@ -143,7 +143,7 @@ class AndroidThumbnailStore(
 
     override suspend fun telegramThumbnailFile(fileId: String): File? {
         val bytes = thumbnailBytes(fileId) ?: return null
-        val jpeg = decodeBytesThumbnail(bytes, TELEGRAM_EDGE)?.let(::toJpeg)
+        val jpeg = decodeBytesThumbnail(bytes, TELEGRAM_EDGE)?.let(::onWhite)?.let(::toJpeg)
             ?.takeIf { it.size <= TELEGRAM_MAX_BYTES }
             ?: return null
 
@@ -165,8 +165,8 @@ class AndroidThumbnailStore(
             }
         }
 
-        val jpegBytes = if (bitmap != null) {
-            toJpeg(bitmap)
+        val thumbnail = if (bitmap != null) {
+            encode(bitmap, entity)
         } else {
             val iconFileId = entity.iconFileId
             if (iconFileId != null) {
@@ -176,7 +176,7 @@ class AndroidThumbnailStore(
             }
         } ?: return null
 
-        return save(fileId, jpegBytes)
+        return save(fileId, thumbnail)
     }
 
     override suspend fun storeFromDecrypted(fileId: String, plain: File) {
@@ -185,7 +185,7 @@ class AndroidThumbnailStore(
 
         generationSemaphore.withPermit {
             val bitmap = decodeThumbnail(plain, entity.mimeType, entity.name) ?: return@withPermit
-            save(fileId, toJpeg(bitmap))
+            save(fileId, encode(bitmap, entity))
         }
     }
 
@@ -235,21 +235,42 @@ class AndroidThumbnailStore(
         return scaled
     }
 
-    private fun toJpeg(bitmap: Bitmap): ByteArray = ByteArrayOutputStream().use { output ->
-        bitmap.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, output)
+    private fun encode(bitmap: Bitmap, entity: FileEntity): ByteArray =
+        if (MimeTypes.isApk(entity.mimeType, entity.name)) {
+            compress(scaledToFit(bitmap), Bitmap.CompressFormat.PNG)
+        } else {
+            toJpeg(bitmap)
+        }
+
+    private fun toJpeg(bitmap: Bitmap): ByteArray = compress(bitmap, Bitmap.CompressFormat.JPEG)
+
+    private fun compress(bitmap: Bitmap, format: Bitmap.CompressFormat): ByteArray =
+        ByteArrayOutputStream().use { output ->
+            bitmap.compress(format, JPEG_QUALITY, output)
+            bitmap.recycle()
+            output.toByteArray()
+        }
+
+    private fun onWhite(bitmap: Bitmap): Bitmap {
+        if (!bitmap.hasAlpha()) return bitmap
+
+        val flat = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
+        flat.eraseColor(Color.WHITE)
+        Canvas(flat).drawBitmap(bitmap, 0f, 0f, null)
         bitmap.recycle()
-        output.toByteArray()
+
+        return flat
     }
 
-    private suspend fun save(fileId: String, jpegBytes: ByteArray): ByteArray {
+    private suspend fun save(fileId: String, thumbnail: ByteArray): ByteArray {
         val encrypt = settingsRepository.preferences.first().encryptThumbnails
         val stored = if (encrypt) {
-            streamCrypto.encryptBytes(thumbnailKey(), jpegBytes)
-        } else jpegBytes
+            streamCrypto.encryptBytes(thumbnailKey(), thumbnail)
+        } else thumbnail
 
         val dir = File(context.cacheDir, "thumbnails").apply { mkdirs() }
         val target = File(dir, "$fileId.thumb")
-        runCatching { target.writeBytes(stored) }.onFailure { return jpegBytes }
+        runCatching { target.writeBytes(stored) }.onFailure { return thumbnail }
 
         val now = System.currentTimeMillis()
         thumbnailDao.upsert(
@@ -265,7 +286,7 @@ class AndroidThumbnailStore(
             )
         )
 
-        return jpegBytes
+        return thumbnail
     }
 
     private suspend fun linkThumbnail(file: File): Bitmap? {

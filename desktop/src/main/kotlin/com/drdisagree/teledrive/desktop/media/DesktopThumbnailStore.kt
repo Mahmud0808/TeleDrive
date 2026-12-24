@@ -168,8 +168,8 @@ class DesktopThumbnailStore(
             }
         }
 
-        val jpegBytes = if (local != null) {
-            toJpeg(local)
+        val thumbnail = if (local != null) {
+            encode(local, entity)
         } else {
             val iconFileId = entity.iconFileId
             if (iconFileId != null) {
@@ -179,7 +179,7 @@ class DesktopThumbnailStore(
             }
         } ?: return null
 
-        return save(fileId, jpegBytes)
+        return save(fileId, thumbnail)
     }
 
     override suspend fun storeFromDecrypted(fileId: String, plain: File) {
@@ -190,7 +190,7 @@ class DesktopThumbnailStore(
             val image = decodeFileThumbnail(plain, entity.mimeType, entity.name)
                 ?: return@withPermit
 
-            save(fileId, toJpeg(image))
+            save(fileId, encode(image, entity))
         }
     }
 
@@ -200,15 +200,15 @@ class DesktopThumbnailStore(
         encrypted: Boolean
     ) = Unit
 
-    private suspend fun save(fileId: String, jpegBytes: ByteArray): ByteArray {
+    private suspend fun save(fileId: String, thumbnail: ByteArray): ByteArray {
         val encrypt = settingsRepository.preferences.first().encryptThumbnails
         val stored = if (encrypt) {
-            streamCrypto.encryptBytes(thumbnailKey(), jpegBytes)
-        } else jpegBytes
+            streamCrypto.encryptBytes(thumbnailKey(), thumbnail)
+        } else thumbnail
 
         val dir = File(storagePaths.cacheDir, "thumbnails").apply { mkdirs() }
         val target = File(dir, "$fileId.thumb")
-        runCatching { target.writeBytes(stored) }.onFailure { return jpegBytes }
+        runCatching { target.writeBytes(stored) }.onFailure { return thumbnail }
 
         val now = System.currentTimeMillis()
         thumbnailDao.upsert(
@@ -223,7 +223,7 @@ class DesktopThumbnailStore(
                 lastAccessAt = now
             )
         )
-        return jpegBytes
+        return thumbnail
     }
 
     private suspend fun linkThumbnail(file: File): BufferedImage? {
@@ -267,7 +267,7 @@ class DesktopThumbnailStore(
 
     private fun decodeApkIcon(file: File): BufferedImage? {
         val bytes = ApkIconExtractor.extractIconBytes(file) ?: return null
-        return runCatching { ImageIO.read(ByteArrayInputStream(bytes)) }.getOrNull()
+        return runCatching { decodeBytesThumbnail(bytes) }.getOrNull()
     }
 
     private suspend fun decodeVideoThumbnail(file: File): BufferedImage? =
@@ -294,12 +294,21 @@ class DesktopThumbnailStore(
         val targetH = (original.height * scale).toInt().coerceAtLeast(1)
         val scaled = original.getScaledInstance(targetW, targetH, IMAGE_SCALE_MODE)
 
-        BufferedImage(targetW, targetH, BufferedImage.TYPE_INT_RGB).also { copy ->
+        val type = if (original.colorModel.hasAlpha()) {
+            BufferedImage.TYPE_INT_ARGB
+        } else {
+            BufferedImage.TYPE_INT_RGB
+        }
+
+        BufferedImage(targetW, targetH, type).also { copy ->
             val graphics = copy.createGraphics()
-            graphics.drawImage(scaled, 0, 0, Color.WHITE, null)
+            graphics.drawImage(scaled, 0, 0, null)
             graphics.dispose()
         }
     }.getOrNull()
+
+    private fun encode(image: BufferedImage, entity: FileEntity): ByteArray =
+        if (MimeTypes.isApk(entity.mimeType, entity.name)) write(image, "png") else toJpeg(image)
 
     private fun toJpeg(image: BufferedImage): ByteArray {
         val rgb = if (image.type == BufferedImage.TYPE_INT_RGB) {
@@ -312,11 +321,14 @@ class DesktopThumbnailStore(
             }
         }
 
-        return ByteArrayOutputStream().use { output ->
-            ImageIO.write(rgb, "jpg", output)
+        return write(rgb, "jpg")
+    }
+
+    private fun write(image: BufferedImage, format: String): ByteArray =
+        ByteArrayOutputStream().use { output ->
+            ImageIO.write(image, format, output)
             output.toByteArray()
         }
-    }
 
     private suspend fun fetchIconBytes(entity: FileEntity, iconFileId: String): ByteArray? {
         val path = telegramClient.downloadIcon(entity.chatId, iconFileId) ?: return null

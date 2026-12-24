@@ -22,7 +22,7 @@ class ThumbnailFetcher(
                 source = Buffer().write(bytes),
                 fileSystem = FileSystem.SYSTEM
             ),
-            mimeType = "image/jpeg",
+            mimeType = null,
             dataSource = DataSource.DISK
         )
     }

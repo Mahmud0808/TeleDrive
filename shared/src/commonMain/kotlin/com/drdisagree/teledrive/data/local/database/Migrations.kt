@@ -7,6 +7,18 @@ import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.domain.model.FileCategory
 
+val MIGRATION_31_32 = object : Migration(31, 32) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL(
+            """DELETE FROM `thumbnails` WHERE `fileId` IN (
+                   SELECT `id` FROM `files`
+                    WHERE `localPath` IS NOT NULL
+                      AND (`mimeType` = 'application/vnd.android.package-archive' OR `name` LIKE '%.apk')
+               )"""
+        )
+    }
+}
+
 val MIGRATION_30_31 = object : Migration(30, 31) {
     override fun migrate(connection: SQLiteConnection) {
         connection.execSQL("ALTER TABLE `backup_sessions` ADD COLUMN `chatId` INTEGER")
