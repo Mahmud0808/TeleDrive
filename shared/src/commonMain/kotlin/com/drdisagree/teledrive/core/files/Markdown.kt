@@ -5,7 +5,13 @@ object Markdown {
     private val BLOCK_PREFIX = Regex("""^\s*(#{1,6}\s+|>\s+|[-*+]\s+\[[ xX]]\s+|[-*+]\s+|\d+[.)]\s+)""")
     private val IMAGE = Regex("""!\[([^\]]*)]\([^)]*\)""")
     private val LINK = Regex("""\[([^\]]+)]\([^)]*\)""")
-    private val EMPHASIS = Regex("""(\*\*|__|~~|\*|_|`)(.+?)\1""", RegexOption.DOT_MATCHES_ALL)
+
+    // An underscore with a letter or digit on its outer side is part of a name, not a marker.
+    private const val WORD = """[\p{L}\p{M}\p{N}_]"""
+    private val EMPHASIS = Regex(
+        """(\*\*|~~|\*|`)(.+?)\1|(?<!$WORD)(__?)(.+?)\3(?!$WORD)""",
+        RegexOption.DOT_MATCHES_ALL
+    )
 
     fun plain(text: String): String {
         var result = text
@@ -17,7 +23,7 @@ object Markdown {
             result = BLOCK_PREFIX.replace(result, "")
             result = IMAGE.replace(result) { it.groupValues[1] }
             result = LINK.replace(result) { it.groupValues[1] }
-            result = EMPHASIS.replace(result) { it.groupValues[2] }
+            result = EMPHASIS.replace(result) { it.groupValues[2] + it.groupValues[4] }
 
             if (result == before) break
         }
