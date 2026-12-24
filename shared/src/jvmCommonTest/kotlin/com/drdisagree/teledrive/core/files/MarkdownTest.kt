@@ -22,7 +22,7 @@ class MarkdownTest {
         val cases = mapOf(
             "**bold** and _it_ and *it*" to "bold and it and it",
             "__strong__, _soft_." to "strong, soft.",
-            "(_aside_) \"_quoted_\"" to "(aside) \"quoted\"",
+            """(_aside_) "_quoted_"""" to """(aside) "quoted"""",
             "_বাংলা_। **আমার** *বই*" to "বাংলা। আমার বই",
             "_read MAX_SIZE first_" to "read MAX_SIZE first",
             "**_both_** ~~gone~~ `code`" to "both gone code"

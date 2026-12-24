@@ -23,7 +23,7 @@ object Markdown {
             result = BLOCK_PREFIX.replace(result, "")
             result = IMAGE.replace(result) { it.groupValues[1] }
             result = LINK.replace(result) { it.groupValues[1] }
-            result = EMPHASIS.replace(result) { it.groupValues[2] + it.groupValues[4] }
+            result = EMPHASIS.replace(result) { it.groupValues[MARKED_TEXT] + it.groupValues[UNDERSCORED_TEXT] }
 
             if (result == before) break
         }
@@ -31,5 +31,7 @@ object Markdown {
         return result.trim()
     }
 
+    private const val MARKED_TEXT = 2
+    private const val UNDERSCORED_TEXT = 4
     private const val MAX_PASSES = 12
 }
