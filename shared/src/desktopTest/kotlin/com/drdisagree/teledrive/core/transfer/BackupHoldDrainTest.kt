@@ -249,7 +249,8 @@ class BackupHoldDrainTest {
                 partUploader = partUploader,
                 thumbnailDao = database.thumbnailDao(),
                 secureFileDeleter = SecureFileDeleter(),
-                backupSessionTracker = NoOpBackupSessionTracker()
+                backupSessionTracker = NoOpBackupSessionTracker(),
+                storagePaths = unused()
             )
         )
     }

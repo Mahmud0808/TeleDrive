@@ -94,9 +94,9 @@ class TransferRepositoryImpl(
      * dropped.
      */
     override suspend fun enqueuePendingUploads(): AppResult<PendingUploads> {
-        var removed = missingSourceCleaner.sweep()
-
         val chatId = settingsRepository.preferences.first().storageChatId
+        var removed = missingSourceCleaner.sweepDrive(chatId)
+
         val pending = fileDao.localOnlyFileIds(chatId)
         val orphaned = fileDao.queuedWithoutTransferFileIds(chatId)
         val requeue = mutableListOf<String>()
@@ -169,6 +169,10 @@ class TransferRepositoryImpl(
                 entity.remoteFileId == null && entity.localPath?.let { File(it).isFile } == false
             }
         }
+    }
+
+    override suspend fun removeMissingFiles(chatId: Long?): Int = withContext(Dispatchers.IO) {
+        missingSourceCleaner.sweepDrive(chatId)
     }
 
     override suspend fun enqueueDownload(fileId: String, priority: Int): AppResult<String> {

@@ -680,6 +680,7 @@ class FileRepositoryImpl(
 
     override suspend fun reconcileLocalCopies(ids: List<String>) {
         rowsByIds(ids)
+            .filter { entity -> entity.messageId != null || entity.remoteFileId != null }
             .filter { entity -> entity.localPath?.let { !File(it).exists() } == true }
             .forEach { entity -> fileDao.setLocalPath(entity.id, null) }
     }

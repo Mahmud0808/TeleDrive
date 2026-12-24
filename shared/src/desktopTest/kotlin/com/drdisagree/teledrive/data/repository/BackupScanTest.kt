@@ -328,25 +328,11 @@ class BackupScanTest {
     }
 
     @Test
-    fun `a file on a folder that is no longer there is kept`() = runBlocking {
-        val drive = File(media, "USB").apply { mkdirs() }
-        val photo = File(drive, "p.jpg").apply { writeText("p") }
-        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
-        val fileId = database.fileDao().byLocalPath(photo.absolutePath, TEST_CHAT)!!.id
-        drive.deleteRecursively()
-
-        transfers().enqueuePendingUploads()
-
-        assertNotNull(database.fileDao().byId(fileId))
-    }
-
-    @Test
-    fun `a pending file in a folder that is gone is reported and kept`() = runBlocking {
-        val drive = File(media, "USB").apply { mkdirs() }
-        val photo = File(drive, "p.jpg").apply { writeText("p") }
+    fun `a pending file on a disconnected drive is reported and kept`() = runBlocking {
+        val photo = File(media, "p.jpg").apply { writeText("p") }
         backups(exclude = null).startBackup(BackupTrigger.MANUAL)
         val fileId = localOnly(photo)
-        drive.deleteRecursively()
+        database.fileDao().setLocalPath(fileId, DISCONNECTED)
 
         val result = (transfers().enqueuePendingUploads() as AppResult.Success).value
 
@@ -354,9 +340,62 @@ class BackupScanTest {
         assertNotNull(database.fileDao().byId(fileId))
         assertEquals(1, transfers().unavailablePendingCount(TEST_CHAT))
 
-        drive.mkdirs()
-        photo.writeText("p")
+        database.fileDao().setLocalPath(fileId, photo.absolutePath)
         assertEquals(0, transfers().unavailablePendingCount(TEST_CHAT))
+    }
+
+    @Test
+    fun `an unsent file whose folder was deleted is removed`() = runBlocking {
+        val folder = File(media, "Trip").apply { mkdirs() }
+        val photo = File(folder, "p.jpg").apply { writeText("p") }
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+        val fileId = localOnly(photo)
+        folder.deleteRecursively()
+
+        assertEquals(1, transfers().removeMissingFiles(TEST_CHAT))
+        assertNull(database.fileDao().byId(fileId))
+    }
+
+    @Test
+    fun `only unsent files with no copy left are removed`() = runBlocking {
+        val lost = File(media, "lost.jpg").apply { writeText("lost") }
+        val kept = File(media, "kept.jpg").apply { writeText("kept") }
+        val offline = File(media, "o.jpg").apply { writeText("offline") }
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+
+        val files = database.fileDao()
+        val lostId = localOnly(lost)
+        val keptId = localOnly(kept)
+        val offlineId = localOnly(offline)
+        files.setLocalPath(lostId, null)
+        files.setLocalPath(offlineId, DISCONNECTED)
+
+        val lostRow = files.byId(lostId)!!
+        files.upsert(lostRow.copy(id = "sent", messageId = 40, remoteFileId = "remote"))
+        files.upsert(lostRow.copy(id = "part", chatId = null, backupState = BackupState.BACKED_UP))
+        files.upsert(lostRow.copy(id = "other", chatId = TEST_CHAT + 1))
+        files.upsert(lostRow.copy(id = "trashed", trashedAt = 1))
+
+        assertEquals(1, transfers().removeMissingFiles(TEST_CHAT))
+        assertNull(files.byId(lostId))
+
+        listOf(keptId, offlineId, "sent", "part", "other", "trashed").forEach { id ->
+            assertNotNull(id, files.byId(id))
+        }
+
+        assertEquals(0, transfers().removeMissingFiles(TEST_CHAT))
+        assertEquals(0, transfers().removeMissingFiles(null))
+    }
+
+    @Test
+    fun `backing up pending files also drops the ones with no copy left`() = runBlocking {
+        val lost = File(media, "lost.jpg").apply { writeText("lost") }
+        backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+        database.fileDao().setLocalPath(localOnly(lost), null)
+
+        val result = (transfers().enqueuePendingUploads() as AppResult.Success).value
+
+        assertEquals(PendingUploads(queued = 0, removed = 1), result)
     }
 
     @Test
@@ -681,7 +720,8 @@ class BackupScanTest {
             backupSessionTracker = CountingBackupSessionTracker(
                 database.transferDao(),
                 database.backupDao()
-            )
+            ),
+            storagePaths = paths
         )
     )
 
@@ -783,5 +823,6 @@ class BackupScanTest {
     private companion object {
         const val OTHER_CHAT = 88L
         const val MORE_THAN_ONE_BATCH = 501
+        const val DISCONNECTED = "/no-such-mount/USB/p.jpg"
     }
 }

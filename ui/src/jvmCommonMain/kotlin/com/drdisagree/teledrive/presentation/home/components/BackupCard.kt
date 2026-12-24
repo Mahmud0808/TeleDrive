@@ -199,9 +199,9 @@ internal fun BackupCard(
                             state.pendingCount > 0 ->
                                 stringResource(Res.string.home_waiting_count, state.pendingCount)
 
-                            state.backedUpCount < state.totalFiles -> stringResource(
+                            state.notBackedUpCount > 0 -> stringResource(
                                 Res.string.home_not_backed_up_count,
-                                state.totalFiles - state.backedUpCount
+                                state.notBackedUpCount
                             )
 
                             else -> stringResource(Res.string.app_backed_up)

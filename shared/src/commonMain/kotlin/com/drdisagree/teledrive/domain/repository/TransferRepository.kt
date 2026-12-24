@@ -32,6 +32,8 @@ interface TransferRepository {
 
     suspend fun unavailablePendingCount(chatId: Long?): Int
 
+    suspend fun removeMissingFiles(chatId: Long?): Int
+
     /**
      * Checks are answered once per run and rows written in batches, so a large scan avoids a round
      * trip per file.

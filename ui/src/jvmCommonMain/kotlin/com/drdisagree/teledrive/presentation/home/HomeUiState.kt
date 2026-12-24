@@ -19,6 +19,7 @@ data class HomeUiState(
     val backedUpCount: Int = 0,
     val pendingCount: Int = 0,
     val localOnlyCount: Int = 0,
+    val notBackedUpCount: Int = 0,
     val failedCount: Int = 0,
     val recentFiles: List<DriveFile> = emptyList(),
     val favoriteFolders: List<DriveFolder> = emptyList(),

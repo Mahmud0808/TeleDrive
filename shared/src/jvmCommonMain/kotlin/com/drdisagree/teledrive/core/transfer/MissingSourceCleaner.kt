@@ -2,6 +2,7 @@ package com.drdisagree.teledrive.core.transfer
 
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.crypto.SecureFileDeleter
+import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.data.local.dao.BackupDao
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.ThumbnailDao
@@ -15,7 +16,8 @@ class MissingSourceCleaner(
     private val partUploader: PartUploader,
     private val thumbnailDao: ThumbnailDao,
     private val secureFileDeleter: SecureFileDeleter,
-    private val backupSessionTracker: BackupSessionTracker
+    private val backupSessionTracker: BackupSessionTracker,
+    private val storagePaths: AppStoragePaths
 ) {
 
     suspend fun sweep(): Int {
@@ -27,6 +29,25 @@ class MissingSourceCleaner(
         SafeLog.w(TAG, "Removing ${missing.size} unsent files whose source is gone")
         purge(missing)
         return missing.size
+    }
+
+    suspend fun sweepDrive(chatId: Long?): Int {
+        val lost = chatId?.let { fileDao.fileIdsWithoutCopy(it) }.orEmpty() + inDeletedFolders()
+
+        if (lost.isNotEmpty()) {
+            SafeLog.w(TAG, "Removing ${lost.size} unsent files with no copy left")
+            purge(lost)
+        }
+
+        return lost.size + sweep()
+    }
+
+    private suspend fun inDeletedFolders(): List<String> {
+        val mainStorage = storagePaths.externalStorageRoot?.takeIf { it.listFiles() != null }
+
+        return fileDao.unsentLocalCopies()
+            .filter { isInDeletedFolder(File(it.localPath), mainStorage) }
+            .map { it.id }
     }
 
     suspend fun purge(fileIds: List<String>) {
