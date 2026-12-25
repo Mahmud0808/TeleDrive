@@ -13,12 +13,9 @@ import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Notification
-import androidx.compose.ui.window.Tray
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.WindowPlacement
 import androidx.compose.ui.window.application
-import androidx.compose.ui.window.rememberTrayState
 import androidx.compose.ui.window.rememberWindowState
 import coil3.ImageLoader
 import coil3.compose.setSingletonImageLoaderFactory
@@ -39,16 +36,15 @@ import com.drdisagree.teledrive.data.repository.FolderOwnershipRepair
 import com.drdisagree.teledrive.desktop.di.desktopModule
 import com.drdisagree.teledrive.desktop.resources.Res as DesktopRes
 import com.drdisagree.teledrive.desktop.resources.app_already_running
-import com.drdisagree.teledrive.desktop.resources.tray_back_up_now
-import com.drdisagree.teledrive.desktop.resources.tray_open
-import com.drdisagree.teledrive.desktop.resources.tray_quit
 import com.drdisagree.teledrive.desktop.resources.tray_running_message
 import com.drdisagree.teledrive.desktop.resources.tray_running_title
 import com.drdisagree.teledrive.desktop.resources.tray_update_message
 import com.drdisagree.teledrive.desktop.resources.tray_update_title
 import com.drdisagree.teledrive.desktop.startup.DesktopAutoStart
+import com.drdisagree.teledrive.desktop.tray.AppTray
 import com.drdisagree.teledrive.desktop.tray.DesktopBackgroundPolicy
 import com.drdisagree.teledrive.desktop.tray.TrayHint
+import com.drdisagree.teledrive.desktop.tray.TrayPresenter
 import com.drdisagree.teledrive.desktop.ui.FullscreenController
 import com.drdisagree.teledrive.desktop.ui.LocalFullscreenController
 import com.drdisagree.teledrive.desktop.ui.ProvideDesktopPlatformActions
@@ -153,7 +149,7 @@ fun main(args: Array<String>) {
         var focusRequests by remember { mutableIntStateOf(0) }
         val keepRunning by remember { backgroundPolicy.keepRunning }
             .collectAsState(initial = null)
-        val trayState = rememberTrayState()
+        val tray = remember { TrayPresenter() }
 
         val showWindow: () -> Unit = {
             windowVisible = true
@@ -168,14 +164,12 @@ fun main(args: Array<String>) {
         LaunchedEffect(Unit) {
             getKoin().get<UpdateNotices>().found.collect { release ->
                 if (!windowVisible) {
-                    trayState.sendNotification(
-                        Notification(
-                            getString(DesktopRes.string.tray_update_title),
-                            getString(
-                                DesktopRes.string.tray_update_message,
-                                getString(SharedRes.string.app_name),
-                                release.version
-                            )
+                    tray.notify(
+                        title = getString(DesktopRes.string.tray_update_title),
+                        message = getString(
+                            DesktopRes.string.tray_update_message,
+                            getString(SharedRes.string.app_name),
+                            release.version
                         )
                     )
                 }
@@ -206,31 +200,25 @@ fun main(args: Array<String>) {
         val hintMessage = stringResource(DesktopRes.string.tray_running_message)
 
         if (keepRunning == true || !windowVisible) {
-            Tray(
+            AppTray(
+                presenter = tray,
                 icon = appIcon,
-                state = trayState,
                 tooltip = stringResource(SharedRes.string.app_name),
-                onAction = showWindow,
-                menu = {
-                    Item(stringResource(DesktopRes.string.tray_open), onClick = showWindow)
-                    Item(stringResource(DesktopRes.string.tray_back_up_now), onClick = {
-                        backgroundScope.launch {
-                            getKoin().get<BackupRepository>().startBackup(BackupTrigger.MANUAL)
-                        }
-                    })
-                    Separator()
-                    Item(stringResource(DesktopRes.string.tray_quit), onClick = ::exitApplication)
-                }
+                onOpen = showWindow,
+                onBackUp = {
+                    backgroundScope.launch {
+                        getKoin().get<BackupRepository>().startBackup(BackupTrigger.MANUAL)
+                    }
+                },
+                onQuit = ::exitApplication
             )
         }
 
         Window(
             onCloseRequest = {
-                if (keepRunning == true) {
+                if (keepRunning == true && tray.canReopenWindow) {
                     windowVisible = false
-                    if (trayHint.claimFirstTime()) {
-                        trayState.sendNotification(Notification(hintTitle, hintMessage))
-                    }
+                    if (trayHint.claimFirstTime()) tray.notify(hintTitle, hintMessage)
                 } else {
                     exitApplication()
                 }
