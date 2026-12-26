@@ -25,7 +25,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 
 /** Switching only points the app at another chat id; nothing is deleted or downloaded again. */
 class ChannelRepositoryImpl(
@@ -52,7 +51,7 @@ class ChannelRepositoryImpl(
     override suspend fun refresh(): AppResult<List<DriveChannel>> = runTelegram {
         val remote = discoverChannels()
             ?: return@runTelegram AppResult.Failure(
-                AppError.TelegramError(DISCOVERY_TIMEOUT_CODE, "Telegram did not respond")
+                AppError.TelegramError(TelegramException.TIMEOUT_CODE, "Telegram did not respond")
             )
 
         val now = System.currentTimeMillis()
@@ -106,27 +105,29 @@ class ChannelRepositoryImpl(
      */
     private suspend fun discoverChannels(): List<StorageChannel>? {
         val knownIds = channelDao.all().map { it.chatId }
-        val found = withTimeoutOrNull(DISCOVERY_BUDGET_MS.milliseconds) {
-            var pass: List<StorageChannel> = emptyList()
-            repeat(DISCOVERY_ATTEMPTS) { attempt ->
-                pass = telegramClient.listStorageChannels(knownIds)
-                if (pass.isNotEmpty() && pass.map { it.chatId }.containsAll(knownIds)) {
-                    return@withTimeoutOrNull pass
-                }
-
-                if (attempt < DISCOVERY_ATTEMPTS - 1) delay(DISCOVERY_RETRY_MS.milliseconds)
-            }
-
-            pass
-        }
-
-        if (found == null) {
-            SafeLog.w(TAG, "Drive discovery ran out of time")
+        val found = try {
+            scanForChannels(knownIds)
+        } catch (e: TelegramException) {
+            if (!e.isTimeout) throw e
+            SafeLog.w(TAG, "Telegram stopped answering during drive discovery")
             return null
         }
 
         if (found.isEmpty()) SafeLog.d(TAG, "No drive channels found on this account")
         return found
+    }
+
+    private suspend fun scanForChannels(knownIds: List<Long>): List<StorageChannel> {
+        var pass = telegramClient.listStorageChannels(knownIds)
+
+        repeat(DISCOVERY_RETRIES) {
+            if (pass.isEmpty() || pass.map { it.chatId }.containsAll(knownIds)) return pass
+
+            delay(DISCOVERY_RETRY_MS.milliseconds)
+            pass = telegramClient.listStorageChannels(knownIds)
+        }
+
+        return pass
     }
 
     override suspend fun refreshKnown(): AppResult<Unit> = runTelegram {
@@ -408,9 +409,7 @@ class ChannelRepositoryImpl(
     private companion object {
         const val TAG = "ChannelRepository"
         const val PHOTO_DIR = "drive-photos"
-        const val DISCOVERY_BUDGET_MS = 60_000L
-        const val DISCOVERY_TIMEOUT_CODE = 408
-        const val DISCOVERY_ATTEMPTS = 4
+        const val DISCOVERY_RETRIES = 3
         const val DISCOVERY_RETRY_MS = 1_500L
         const val FOLDER_SEPARATOR = "\n"
     }
