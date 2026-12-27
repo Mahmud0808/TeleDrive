@@ -1,8 +1,8 @@
 package com.drdisagree.teledrive.core.media
 
+import com.drdisagree.teledrive.core.common.runCatchingCancellable
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.telegram.TelegramClient
-import com.drdisagree.teledrive.core.telegram.TelegramFileInfo
 import java.io.IOException
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.TimeoutCancellationException
@@ -21,11 +21,14 @@ class PartedMediaByteSource(
     private val parts: List<MediaPart>,
     private val encrypted: Boolean,
     private val contentKey: ByteArray?,
+    streamedFiles: StreamedFiles? = null,
+    session: StreamSession? = null,
     private val byteBudget: Long = Long.MAX_VALUE,
     private val interfered: () -> Boolean = { false }
 ) : MediaByteSource {
 
-    private val bounded = byteBudget != Long.MAX_VALUE
+    private val bounded = streamedFiles == null
+    private val lease = streamedFiles?.let { StreamLease(it, session) }
     private val fresh = mutableSetOf<String>()
 
     @Volatile
@@ -36,6 +39,7 @@ class PartedMediaByteSource(
 
     private var open: OpenPart? = null
     private var preloaded: Int = -1
+    private var preloadedFile: StreamedFile? = null
     private var frameIndex: Int = -1
     private var frame: ByteArray? = null
 
@@ -74,10 +78,21 @@ class PartedMediaByteSource(
         }
     }
 
-    private suspend fun readPlain(active: OpenPart, within: Long, count: Int): ByteArray {
-        readDownloaded(active.fileId, within, count.toLong())?.let { return it }
-        awaitAvailable(active.fileId, within, count.toLong())
-        return telegramClient.readFilePart(active.fileId, within, count.toLong())
+    private suspend fun readPlain(active: OpenPart, within: Long, count: Int): ByteArray =
+        fetch(active.file, active.fileId, within, count.toLong())
+
+    private suspend fun fetch(
+        file: StreamedFile?,
+        fileId: Int,
+        position: Long,
+        count: Long
+    ): ByteArray {
+        if (file != null) return file.read(position, count)
+
+        return readDownloaded(fileId, position, count) ?: run {
+            awaitAvailable(fileId, position, count)
+            telegramClient.readFilePart(fileId, position, count)
+        }
     }
 
     private suspend fun readDownloaded(
@@ -101,11 +116,7 @@ class PartedMediaByteSource(
                 streamCrypto.frameStoredSize(StreamCrypto.CHUNK_SIZE).toLong(),
                 active.storedSize - start
             )
-            val sealed = readDownloaded(active.fileId, start, span) ?: run {
-                awaitAvailable(active.fileId, start, span)
-                telegramClient.readFilePart(active.fileId, start, span)
-            }
-
+            val sealed = fetch(active.file, active.fileId, start, span)
             frame = streamCrypto.decryptFrame(key, salt, wanted, sealed)
             frameIndex = wanted
         }
@@ -121,88 +132,97 @@ class PartedMediaByteSource(
         val index = parts.indexOf(part)
         open?.takeIf { it.index == index }?.let { return it }
 
-        val remoteFileId = part.remoteFileId
-        val info = telegramClient.resolveFile(remoteFileId)
-        if (!info.isDownloadingCompleted && info.downloadedPrefixSize == 0L) fresh += remoteFileId
-        if (!info.hasLocalCopy && !bounded) {
-            telegramClient.requestFileRange(info.fileId, 0, 0)
-        }
+        val file = lease?.let { takePreloaded(index) ?: it.open(part.remoteFileId) }
+        val next = runCatchingCancellable {
+            if (file != null) openStreamed(part, index, file) else openBounded(part, index)
+        }.onFailure {
+            file?.let { failed -> lease?.close(failed) }
+        }.getOrThrow()
 
-        val salt = if (encrypted) {
-            val headerSize = streamCrypto.headerSize().toLong()
-            awaitAvailable(info.fileId, 0, headerSize)
-            streamCrypto.saltOf(telegramClient.readFilePart(info.fileId, 0, headerSize))
-        } else {
-            null
-        }
-
-        open?.let { previous -> cancel(previous.fileId) }
+        open?.let { previous -> release(previous) }
         frameIndex = -1
         frame = null
-        return OpenPart(part, index, info.fileId, info.sizeBytes, salt).also { open = it }
+        return next.also { open = it }
+    }
+
+    private suspend fun openStreamed(part: MediaPart, index: Int, file: StreamedFile): OpenPart =
+        OpenPart(part, index, file.fileId, file.sizeBytes, saltOf(file, file.fileId), file)
+
+    private suspend fun openBounded(part: MediaPart, index: Int): OpenPart {
+        val info = telegramClient.resolveFile(part.remoteFileId)
+        if (!info.isDownloadingCompleted && info.downloadedPrefixSize == 0L) fresh += part.remoteFileId
+
+        return OpenPart(part, index, info.fileId, info.sizeBytes, saltOf(null, info.fileId), null)
+    }
+
+    private suspend fun saltOf(file: StreamedFile?, fileId: Int): ByteArray? {
+        if (!encrypted) return null
+        return streamCrypto.saltOf(fetch(file, fileId, 0, streamCrypto.headerSize().toLong()))
     }
 
     private suspend fun preloadNext(part: MediaPart, within: Long) {
+        val streams = lease ?: return
         val nextIndex = parts.indexOf(part) + 1
         val next = parts.getOrNull(nextIndex) ?: return
-        if (bounded || preloaded == nextIndex) return
-        if (part.plainSize - within > PRELOAD_MARGIN) return
+        if (preloaded == nextIndex || part.plainSize - within > PRELOAD_MARGIN) return
 
-        val remoteFileId = next.remoteFileId
-        runCatching {
-            val info = telegramClient.resolveFile(remoteFileId)
-            telegramClient.requestFileRange(info.fileId, 0, 0)
+        runCatchingCancellable {
+            takePreloaded(nextIndex)
+            preloadedFile = streams.open(next.remoteFileId)
             preloaded = nextIndex
+            preloadedFile?.prefetch()
         }
+    }
+
+    private fun takePreloaded(index: Int): StreamedFile? {
+        val file = preloadedFile ?: return null
+        val wanted = preloaded == index
+        preloadedFile = null
+        preloaded = -1
+
+        if (!wanted) lease?.close(file)
+        return file.takeIf { wanted }
     }
 
     private suspend fun awaitAvailable(fileId: Int, readPosition: Long, count: Long) {
         val info = telegramClient.getFileInfo(fileId)
-        if (covers(info, readPosition, count)) return
+        if (info.holds(readPosition, count)) return
 
-        if (bounded) {
-            if (interfered() || requestedBytes + count > byteBudget) {
-                throw IOException("Stream budget used up")
-            }
-
-            val limit = minOf(maxOf(count, BOUNDED_CHUNK_BYTES), byteBudget - requestedBytes)
-            telegramClient.requestFileRange(fileId, readPosition, limit)
-            requestedBytes += limit
-        } else if (!(info.hasLocalCopy || info.isDownloadingActive) ||
-            readPosition < info.downloadOffset ||
-            readPosition > info.downloadOffset + info.downloadedPrefixSize
-        ) {
-            telegramClient.requestFileRange(fileId, readPosition, 0)
+        if (interfered() || requestedBytes + count > byteBudget) {
+            throw IOException("Stream budget used up")
         }
 
+        val limit = minOf(maxOf(count, BOUNDED_CHUNK_BYTES), byteBudget - requestedBytes)
+        telegramClient.requestFileRange(fileId, readPosition, limit)
+        requestedBytes += limit
+
         withTimeout(BUFFER_TIMEOUT_MS.milliseconds) {
-            while (!covers(telegramClient.getFileInfo(fileId), readPosition, count)) {
+            while (!telegramClient.getFileInfo(fileId).holds(readPosition, count)) {
                 withTimeoutOrNull(RECHECK_INTERVAL_MS.milliseconds) {
-                    telegramClient.fileUpdates(fileId).first { covers(it, readPosition, count) }
+                    telegramClient.fileUpdates(fileId).first { it.holds(readPosition, count) }
                 }
             }
         }
     }
 
-    private fun covers(info: TelegramFileInfo, readPosition: Long, count: Long): Boolean {
-        if (info.isDownloadingCompleted) return info.hasLocalCopy
+    private suspend fun release(part: OpenPart) {
+        if (part.file != null) {
+            lease?.close(part.file)
+            return
+        }
 
-        val start = info.downloadOffset
-        val end = start + info.downloadedPrefixSize
-        return readPosition >= start && readPosition + count <= end
-    }
-
-    private suspend fun cancel(fileId: Int) {
-        if (bounded && (interfered() || telegramClient.isFileClaimed(fileId))) return
-        runCatching { telegramClient.cancelFileDownload(fileId) }
+        if (interfered() || telegramClient.isFileClaimed(part.fileId)) return
+        runCatching { telegramClient.cancelFileDownload(part.fileId) }
     }
 
     override fun close() {
-        open?.let { active -> runBlocking { cancel(active.fileId) } }
+        if (bounded) open?.let { active -> runBlocking { release(active) } }
+        lease?.closeAll()
         open = null
         frame = null
         frameIndex = -1
         preloaded = -1
+        preloadedFile = null
     }
 
     private companion object {

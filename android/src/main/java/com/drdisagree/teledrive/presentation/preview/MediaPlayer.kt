@@ -136,6 +136,7 @@ fun MediaPlayer(
     }
 
     val holder = remember(content) { mutableStateOf<ExoPlayer?>(null) }
+    val streamSession = remember(content) { dataSourceFactory.newSession() }
     val player = holder.value
     val failedDecoders = remember(content) { mutableSetOf<String>() }
 
@@ -173,10 +174,11 @@ fun MediaPlayer(
                         dataSourceFactory.createParted(
                             parts = content.parts,
                             encrypted = content.encrypted,
-                            chatId = content.chatId
+                            chatId = content.chatId,
+                            session = streamSession
                         )
                     } else {
-                        dataSourceFactory.create(content.remoteFileId)
+                        dataSourceFactory.create(content.remoteFileId, streamSession)
                     }
 
                     val source = ProgressiveMediaSource.Factory(factory)
@@ -199,6 +201,7 @@ fun MediaPlayer(
                 rememberPosition(current)
                 current.release()
             }
+            streamSession.close()
         }
     }
 

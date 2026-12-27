@@ -18,6 +18,7 @@ import com.drdisagree.teledrive.resources.preview_no_preview_for_type
 import com.drdisagree.teledrive.resources.preview_read_failed
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.files.AppStoragePaths
+import com.drdisagree.teledrive.core.files.CacheTrimmer
 import com.drdisagree.teledrive.core.files.FileNameUtils
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
@@ -54,6 +55,7 @@ class PreviewContentResolver(
     private val settingsRepository: SettingsRepository,
     private val thumbnailStore: ThumbnailStore,
     private val networkMonitor: NetworkMonitor,
+    private val cacheTrimmer: CacheTrimmer,
     private val dispatchers: DispatcherProvider
 ) {
 
@@ -80,6 +82,10 @@ class PreviewContentResolver(
         val prefs = settingsRepository.preferences.first()
         val isMedia = file.category == FileCategory.VIDEO || file.category == FileCategory.AUDIO
         val parts = if (isMedia) filePartDao.partsOf(file.id) else emptyList()
+
+        if (prefs.streamBeforeDownload && isMedia) {
+            cacheTrimmer.makeRoomFor(parts.mapNotNull { it.remoteFileId }.ifEmpty { listOf(remoteFileId) })
+        }
 
         if (prefs.streamBeforeDownload && isMedia && parts.isNotEmpty()) {
             val mediaParts = parts.mapNotNull { part ->
@@ -282,6 +288,8 @@ class PreviewContentResolver(
             SafeLog.w(TAG, "Preview fetch skipped for ${file.id}: no remote file")
             return null
         }
+
+        cacheTrimmer.makeRoom()
 
         var tdlibPath: String? = null
         telegramClient.downloadDocument(remoteFileId)

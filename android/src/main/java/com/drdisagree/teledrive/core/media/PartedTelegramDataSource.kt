@@ -12,23 +12,16 @@ import kotlinx.coroutines.runBlocking
 
 @UnstableApi
 class PartedTelegramDataSource(
-    telegramClient: TelegramClient,
-    streamCrypto: StreamCrypto,
-    parts: List<MediaPart>,
-    encrypted: Boolean,
-    contentKey: ByteArray?
+    private val telegramClient: TelegramClient,
+    private val streamCrypto: StreamCrypto,
+    private val parts: List<MediaPart>,
+    private val encrypted: Boolean,
+    private val contentKey: ByteArray?,
+    private val streamedFiles: StreamedFiles,
+    private val session: StreamSession
 ) : BaseDataSource(true) {
 
-    private val source = BufferedMediaByteSource(
-        PartedMediaByteSource(
-            telegramClient = telegramClient,
-            streamCrypto = streamCrypto,
-            parts = parts,
-            encrypted = encrypted,
-            contentKey = contentKey
-        )
-    )
-
+    private var source: MediaByteSource? = null
     private var uri: Uri? = null
     private var position: Long = 0
     private var bytesRemaining: Long = C.LENGTH_UNSET.toLong()
@@ -39,7 +32,21 @@ class PartedTelegramDataSource(
         uri = dataSpec.uri
         position = dataSpec.position
 
-        val totalSize = runTelegram("resolve") { source.size() }
+        val opening = BufferedMediaByteSource(
+            PartedMediaByteSource(
+                telegramClient = telegramClient,
+                streamCrypto = streamCrypto,
+                parts = parts,
+                encrypted = encrypted,
+                contentKey = contentKey,
+                streamedFiles = streamedFiles,
+                session = session
+            )
+        )
+        source?.close()
+        source = opening
+
+        val totalSize = runTelegram("resolve") { opening.size() }
         bytesRemaining = if (dataSpec.length != C.LENGTH_UNSET.toLong()) {
             dataSpec.length
         } else {
@@ -57,7 +64,8 @@ class PartedTelegramDataSource(
         if (bytesRemaining == 0L) return C.RESULT_END_OF_INPUT
 
         val toRead = minOf(length.toLong(), bytesRemaining).toInt()
-        val data = runTelegram("read") { source.read(position, toRead) }
+        val active = source ?: throw IOException("Telegram stream is closed")
+        val data = runTelegram("read") { active.read(position, toRead) }
         if (data.isEmpty()) return C.RESULT_END_OF_INPUT
 
         System.arraycopy(data, 0, buffer, offset, data.size)
@@ -70,9 +78,11 @@ class PartedTelegramDataSource(
     override fun getUri(): Uri? = uri
 
     override fun close() {
+        source?.let { active -> runCatching { active.close() } }
+        source = null
+
         if (opened) {
             opened = false
-            runCatching { source.close() }
             transferEnded()
         }
 

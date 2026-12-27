@@ -81,7 +81,8 @@ object VlcPlayback {
             .onFailure { SafeLog.w(TAG, "Could not point libVLC at the bundled plugins") }
     }
 
-    private val LIBVLC_ARGS = listOf("--no-video-title-show", "--quiet")
+    private const val STREAM_BUFFER_MS = 3_000
+    private val LIBVLC_ARGS = listOf("--no-video-title-show", "--quiet", "--network-caching=$STREAM_BUFFER_MS")
     private const val PLUGIN_ENV_NAME = "VLC_PLUGIN_PATH"
     private const val TAG = "VlcPlayback"
 }

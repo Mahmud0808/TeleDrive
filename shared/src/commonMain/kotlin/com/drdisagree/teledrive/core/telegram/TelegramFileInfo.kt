@@ -8,5 +8,6 @@ data class TelegramFileInfo(
     val isDownloadingCompleted: Boolean,
     val isDownloadingActive: Boolean,
     val downloadOffset: Long,
-    val downloadedPrefixSize: Long
+    val downloadedPrefixSize: Long,
+    val downloadedSize: Long = downloadedPrefixSize
 )

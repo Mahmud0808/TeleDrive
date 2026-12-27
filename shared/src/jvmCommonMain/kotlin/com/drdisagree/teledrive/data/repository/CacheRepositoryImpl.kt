@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.data.repository
 
 import com.drdisagree.teledrive.core.common.SafeLog
+import com.drdisagree.teledrive.core.common.runCatchingCancellable
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.StorageInspector
 import com.drdisagree.teledrive.core.media.ThumbnailMemoryCache
@@ -83,7 +84,9 @@ class CacheRepositoryImpl(
 
     override suspend fun enforceLimit(maxBytes: Long): Unit = withContext(Dispatchers.IO) {
         refreshStats()
-        var total = stats.value.totalBytes
+        trimTelegramFiles(maxBytes)
+
+        var total = stats.value.totalBytes - stats.value.tdlibBytes
         if (total <= maxBytes) return@withContext
 
         var batch = 32
@@ -125,6 +128,22 @@ class CacheRepositoryImpl(
                 batch *= 2
             }
         }
+
+        refreshStats()
+    }
+
+    private suspend fun trimTelegramFiles(maxBytes: Long) {
+        val current = stats.value
+        val otherBytes = current.totalBytes - current.tdlibBytes
+        val target = when {
+            storageInspector.isLow() -> 0
+            current.totalBytes > maxBytes -> (maxBytes - otherBytes).coerceAtLeast(0)
+            else -> return
+        }
+        if (current.tdlibBytes <= 0 || transferDao.hasStartedDownload()) return
+
+        runCatchingCancellable { telegramClient.trimDownloadedFiles(target) }
+            .onFailure { SafeLog.w(TAG, "Trimming Telegram's downloads failed", it) }
 
         refreshStats()
     }

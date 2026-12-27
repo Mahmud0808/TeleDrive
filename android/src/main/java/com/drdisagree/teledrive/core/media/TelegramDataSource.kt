@@ -5,18 +5,18 @@ import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.BaseDataSource
 import androidx.media3.datasource.DataSpec
-import com.drdisagree.teledrive.core.telegram.TelegramClient
 import java.io.IOException
 import kotlinx.coroutines.runBlocking
 
 /** Media3 calls these on its own IO thread, so blocking on TDLib is safe. */
 @UnstableApi
 class TelegramDataSource(
-    telegramClient: TelegramClient,
-    remoteFileId: String
+    private val streamedFiles: StreamedFiles,
+    private val remoteFileId: String,
+    private val session: StreamSession
 ) : BaseDataSource(true) {
 
-    private val source = BufferedMediaByteSource(TelegramMediaByteSource(telegramClient, remoteFileId))
+    private var source: MediaByteSource? = null
 
     private var uri: Uri? = null
     private var position: Long = 0
@@ -28,7 +28,11 @@ class TelegramDataSource(
         uri = dataSpec.uri
         position = dataSpec.position
 
-        val totalSize = runTelegram("resolve") { source.size() }
+        val opening = BufferedMediaByteSource(TelegramMediaByteSource(streamedFiles, remoteFileId, session))
+        source?.close()
+        source = opening
+
+        val totalSize = runTelegram("resolve") { opening.size() }
         bytesRemaining = if (dataSpec.length != C.LENGTH_UNSET.toLong()) {
             dataSpec.length
         } else {
@@ -46,7 +50,8 @@ class TelegramDataSource(
         if (bytesRemaining == 0L) return C.RESULT_END_OF_INPUT
 
         val toRead = minOf(length.toLong(), bytesRemaining).toInt()
-        val data = runTelegram("read") { source.read(position, toRead) }
+        val active = source ?: throw IOException("Telegram stream is closed")
+        val data = runTelegram("read") { active.read(position, toRead) }
         if (data.isEmpty()) return C.RESULT_END_OF_INPUT
 
         System.arraycopy(data, 0, buffer, offset, data.size)
@@ -59,9 +64,11 @@ class TelegramDataSource(
     override fun getUri(): Uri? = uri
 
     override fun close() {
+        source?.let { active -> runCatching { active.close() } }
+        source = null
+
         if (opened) {
             opened = false
-            runCatching { source.close() }
             transferEnded()
         }
 

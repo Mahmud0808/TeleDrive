@@ -1212,6 +1212,9 @@ class TdLibTelegramClient(
         send(TdApi.DownloadFile(fileId, STREAM_PRIORITY, offset, limit, false))
     }
 
+    override suspend fun downloadedAhead(fileId: Int, offset: Long): Long =
+        send(TdApi.GetFileDownloadedPrefixSize(fileId, offset)).size
+
     override suspend fun readFilePart(fileId: Int, offset: Long, count: Long): ByteArray =
         send(TdApi.ReadFilePart(fileId, offset, count)).data
 
@@ -1232,6 +1235,8 @@ class TdLibTelegramClient(
 
     override fun fileClaimCount(fileId: Int): Long = claimCounts[fileId] ?: 0
 
+    override fun activeFileClaims(fileId: Int): Int = activeClaims[fileId] ?: 0
+
     override suspend fun clearDownloadedFiles() {
         if (client == null) {
             File(File(context.filesDir, "tdlib"), "files").deleteRecursively()
@@ -1239,6 +1244,22 @@ class TdLibTelegramClient(
         }
 
         send(TdApi.OptimizeStorage(0, 0, 0, 0, null, null, null, false, 0))
+    }
+
+    override suspend fun trimDownloadedFiles(maxBytes: Long) {
+        send(
+            TdApi.OptimizeStorage(
+                maxBytes,
+                Int.MAX_VALUE,
+                Int.MAX_VALUE,
+                TRIM_IMMUNITY_SECONDS,
+                null,
+                null,
+                null,
+                false,
+                0
+            )
+        )
     }
 
     override suspend fun deleteLocalCopy(remoteFileId: String) {
@@ -1406,7 +1427,8 @@ class TdLibTelegramClient(
         isDownloadingCompleted = local?.isDownloadingCompleted == true,
         isDownloadingActive = local?.isDownloadingActive == true,
         downloadOffset = local?.downloadOffset ?: 0,
-        downloadedPrefixSize = local?.downloadedPrefixSize ?: 0
+        downloadedPrefixSize = local?.downloadedPrefixSize ?: 0,
+        downloadedSize = local?.downloadedSize ?: 0
     )
 
     private fun TdApi.Message.toRemoteDocument(): RemoteDocument? = when (val body = content) {
@@ -1513,6 +1535,7 @@ class TdLibTelegramClient(
         private const val RATE_LIMIT_RETRIES = 5
         private const val RATE_LIMIT_FALLBACK_SECONDS = 5
         private const val STREAM_PRIORITY = 32
+        private const val TRIM_IMMUNITY_SECONDS = 600
         private val MARKER_SEPARATOR = System.lineSeparator()
         private const val DISCOVERY_ATTEMPTS = 8
         private const val DISCOVERY_RETRY_MS = 1_500L

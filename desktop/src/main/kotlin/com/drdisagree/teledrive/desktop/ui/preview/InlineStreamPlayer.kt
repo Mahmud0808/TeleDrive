@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.media.PartedMediaByteSource
+import com.drdisagree.teledrive.core.media.StreamedFiles
 import com.drdisagree.teledrive.core.media.TelegramMediaByteSource
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.desktop.media.MediaStreamServer
@@ -37,6 +38,7 @@ internal fun InlineStreamPlayer(
 ) {
     val streamServer = koinInject<MediaStreamServer>()
     val telegramClient = koinInject<TelegramClient>()
+    val streamedFiles = koinInject<StreamedFiles>()
     val streamCrypto = koinInject<StreamCrypto>()
     val driveKeys = koinInject<DriveKeys>()
 
@@ -46,14 +48,15 @@ internal fun InlineStreamPlayer(
 
             streamServer.serve(file.name, file.mimeType) {
                 if (content.parts.isEmpty()) {
-                    TelegramMediaByteSource(telegramClient, content.remoteFileId)
+                    TelegramMediaByteSource(streamedFiles, content.remoteFileId)
                 } else {
                     PartedMediaByteSource(
                         telegramClient = telegramClient,
                         streamCrypto = streamCrypto,
                         parts = content.parts,
                         encrypted = content.encrypted,
-                        contentKey = contentKey
+                        contentKey = contentKey,
+                        streamedFiles = streamedFiles
                     )
                 }
             }

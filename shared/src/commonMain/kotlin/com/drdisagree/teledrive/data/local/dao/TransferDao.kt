@@ -127,6 +127,21 @@ interface TransferDao {
     )
     fun observeActiveDownloads(): Flow<List<TransferEntity>>
 
+    @Query(
+        """SELECT EXISTS(SELECT 1 FROM transfers
+           WHERE type IN ('DOWNLOAD', 'RESTORE') AND state IN ('QUEUED', 'RUNNING', 'PAUSED')
+           AND (fileId IN (SELECT id FROM files WHERE remoteFileId = :remoteFileId)
+           OR fileId IN (SELECT fileId FROM file_parts WHERE remoteFileId = :remoteFileId)))"""
+    )
+    suspend fun hasUnfinishedDownload(remoteFileId: String): Boolean
+
+    @Query(
+        """SELECT EXISTS(SELECT 1 FROM transfers
+           WHERE type IN ('DOWNLOAD', 'RESTORE')
+           AND (state = 'RUNNING' OR (state IN ('QUEUED', 'PAUSED') AND transferredBytes > 0)))"""
+    )
+    suspend fun hasStartedDownload(): Boolean
+
     @Query("UPDATE transfers SET localPath = :localPath WHERE id = :id")
     suspend fun setLocalPath(id: String, localPath: String?)
 

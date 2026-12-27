@@ -10,7 +10,8 @@ class MediaSourceFactory(
     private val telegramClient: TelegramClient,
     private val streamCrypto: StreamCrypto,
     private val driveKeys: DriveKeys,
-    private val filePartDao: FilePartDao
+    private val filePartDao: FilePartDao,
+    private val streamedFiles: StreamedFiles
 ) {
 
     suspend fun sourceFor(file: DriveFile): MediaByteSource? {
@@ -40,7 +41,7 @@ class MediaSourceFactory(
         encrypted: Boolean,
         chatId: Long?
     ): MediaByteSource? {
-        if (parts.isEmpty()) return TelegramMediaByteSource(telegramClient, remoteFileId)
+        if (parts.isEmpty()) return TelegramMediaByteSource(streamedFiles, remoteFileId)
 
         val key = if (encrypted) driveKeys.get(chatId) ?: return null else null
         return PartedMediaByteSource(
@@ -48,7 +49,8 @@ class MediaSourceFactory(
             streamCrypto = streamCrypto,
             parts = parts,
             encrypted = encrypted,
-            contentKey = key
+            contentKey = key,
+            streamedFiles = streamedFiles
         )
     }
 }

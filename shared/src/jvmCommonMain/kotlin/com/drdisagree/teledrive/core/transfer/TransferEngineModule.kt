@@ -1,7 +1,9 @@
 package com.drdisagree.teledrive.core.transfer
 
+import com.drdisagree.teledrive.core.files.CacheTrimmer
 import com.drdisagree.teledrive.core.media.LocalStreamServer
 import com.drdisagree.teledrive.core.media.MediaSourceFactory
+import com.drdisagree.teledrive.core.media.StreamedFiles
 import com.drdisagree.teledrive.core.media.StreamedFrameSource
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
@@ -13,6 +15,8 @@ val transferEngineModule = module {
     single { UploadVerifier(get(), get(), get()) }
     singleOf(::DamagedUploads)
     singleOf(::LocalStreamServer)
+    single { StreamedFiles(get(), get(), get(), get()) }
+    singleOf(::CacheTrimmer)
     singleOf(::MediaSourceFactory)
     singleOf(::StreamedFrameSource)
     singleOf(::MissingSourceCleaner)

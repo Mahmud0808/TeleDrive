@@ -53,7 +53,8 @@ class AndroidThumbnailStore(
     private val wrappedKeyRepository: WrappedKeyRepository,
     private val driveKeys: DriveKeys,
     private val settingsRepository: SettingsRepository,
-    private val streamedFrameSource: StreamedFrameSource
+    private val streamedFrameSource: StreamedFrameSource,
+    private val streamedFiles: StreamedFiles
 ) : ThumbnailStore {
 
     private val generationSemaphore = Semaphore(3)
@@ -199,7 +200,7 @@ class AndroidThumbnailStore(
         }
 
         generationSemaphore.withPermit {
-            val frame = PartedMediaByteSource(telegramClient, streamCrypto, parts, encrypted, key)
+            val frame = PartedMediaByteSource(telegramClient, streamCrypto, parts, encrypted, key, streamedFiles)
                 .use { source -> runCatching { streamedVideoFrame(source) }.getOrNull() }
                 ?: return@withPermit
             save(fileId, toJpeg(frame))

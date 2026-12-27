@@ -1,8 +1,12 @@
 package com.drdisagree.teledrive.core.media
 
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
+import com.drdisagree.teledrive.core.files.StorageInspector
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramFileInfo
+import com.drdisagree.teledrive.data.local.dao.TransferDao
+import com.drdisagree.teledrive.data.repository.FakeSettings
+import com.drdisagree.teledrive.domain.model.UserPreferences
 import com.drdisagree.teledrive.testing.unused
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
@@ -47,12 +51,23 @@ class StaleLocalCopyTest {
         override fun claimFile(fileId: Int) = Unit
 
         override fun releaseFile(fileId: Int) = Unit
+
+        override fun activeFileClaims(fileId: Int): Int = 1
     }
+
+    private val streamedFiles = StreamedFiles(
+        telegramClient = telegram,
+        transferDao = object : TransferDao by unused() {
+            override suspend fun hasUnfinishedDownload(remoteFileId: String) = false
+        },
+        settingsRepository = FakeSettings(UserPreferences()),
+        storageInspector = StorageInspector(FakeDisk(Long.MAX_VALUE) { 0 })
+    )
 
     @Test
     fun `a file uploaded from this device whose local copy is gone is downloaded again`() =
         runBlocking {
-            val source = TelegramMediaByteSource(telegram, "remote")
+            val source = TelegramMediaByteSource(streamedFiles, "remote")
 
             val read = source.read(0, 1024)
 
@@ -64,7 +79,7 @@ class StaleLocalCopyTest {
     fun `a split part uploaded from this device whose local copy is gone is downloaded again`() =
         runBlocking {
             val parts = listOf(MediaPart("remote", 0, bytes.size.toLong()))
-            val source = PartedMediaByteSource(telegram, StreamCrypto(), parts, false, null)
+            val source = PartedMediaByteSource(telegram, StreamCrypto(), parts, false, null, streamedFiles)
 
             val read = source.read(512, 1024)
 

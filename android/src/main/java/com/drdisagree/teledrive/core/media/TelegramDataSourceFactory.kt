@@ -10,11 +10,14 @@ import com.drdisagree.teledrive.core.telegram.TelegramClient
 class TelegramDataSourceFactory(
     private val telegramClient: TelegramClient,
     private val streamCrypto: StreamCrypto,
-    private val driveKeys: DriveKeys
+    private val driveKeys: DriveKeys,
+    private val streamedFiles: StreamedFiles
 ) {
 
-    fun create(remoteFileId: String): DataSource.Factory =
-        DataSource.Factory { TelegramDataSource(telegramClient, remoteFileId) }
+    fun newSession(): StreamSession = StreamSession(streamedFiles)
+
+    fun create(remoteFileId: String, session: StreamSession): DataSource.Factory =
+        DataSource.Factory { TelegramDataSource(streamedFiles, remoteFileId, session) }
 
     /**
      * The content key is read here rather than carried through the UI, keeping key material out of
@@ -23,9 +26,18 @@ class TelegramDataSourceFactory(
     fun createParted(
         parts: List<MediaPart>,
         encrypted: Boolean,
-        chatId: Long?
+        chatId: Long?,
+        session: StreamSession
     ): DataSource.Factory = DataSource.Factory {
         val key = if (encrypted) driveKeys.get(chatId) else null
-        PartedTelegramDataSource(telegramClient, streamCrypto, parts, encrypted, key)
+        PartedTelegramDataSource(
+            telegramClient = telegramClient,
+            streamCrypto = streamCrypto,
+            parts = parts,
+            encrypted = encrypted,
+            contentKey = key,
+            streamedFiles = streamedFiles,
+            session = session
+        )
     }
 }

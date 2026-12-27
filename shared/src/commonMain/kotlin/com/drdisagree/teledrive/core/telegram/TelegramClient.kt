@@ -119,6 +119,8 @@ interface TelegramClient {
     /** Non-blocking; re-targets a download already in progress. */
     suspend fun requestFileRange(fileId: Int, offset: Long, limit: Long)
 
+    suspend fun downloadedAhead(fileId: Int, offset: Long): Long
+
     suspend fun readFilePart(fileId: Int, offset: Long, count: Long): ByteArray
 
     suspend fun cancelFileDownload(fileId: Int)
@@ -131,7 +133,11 @@ interface TelegramClient {
 
     fun fileClaimCount(fileId: Int): Long = 0
 
+    fun activeFileClaims(fileId: Int): Int = 0
+
     suspend fun clearDownloadedFiles()
+
+    suspend fun trimDownloadedFiles(maxBytes: Long)
 
     suspend fun deleteLocalCopy(remoteFileId: String)
 
