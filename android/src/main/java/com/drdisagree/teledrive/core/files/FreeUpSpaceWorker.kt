@@ -21,7 +21,7 @@ class FreeUpSpaceWorker(
 
     override suspend fun doWork(): Result {
         appNotifications.createChannels()
-        runCatching { setForeground(foregroundInfo()) }
+        runCatching { setForeground(getForegroundInfo()) }
 
         while (!isStopped) {
             val result = fileRepository.freeUpSpace()
@@ -35,7 +35,7 @@ class FreeUpSpaceWorker(
         return Result.success()
     }
 
-    private fun foregroundInfo(): ForegroundInfo {
+    override suspend fun getForegroundInfo(): ForegroundInfo {
         val notification = NotificationCompat.Builder(
             applicationContext,
             AppNotifications.CHANNEL_TRANSFERS
