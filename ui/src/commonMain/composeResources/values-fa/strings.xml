@@ -595,11 +595,11 @@
     <string name="trash">سطل زباله</string>
     <string name="trash_auto_clear_after_days">موارد پس از %1$d روز برای همیشه حذف می‌شوند.</string>
     <string name="trash_delete_permanently">برای همیشه حذف شود؟</string>
-    <string name="trash_delete_selected_message">%1$d مورد، همراه با همه محتویات پوشه‌های انتخاب‌شده، برای همیشه از این دستگاه و از Telegram حذف می‌شوند.</string>
+    <string name="trash_delete_selected_message">%1$d مورد، همراه با همه محتویات پوشه‌های انتخاب‌شده، برای همیشه از Telegram حذف می‌شوند.</string>
     <string name="trash_empty">سطل زباله خالی است</string>
     <string name="trash_empty_trash_action">خالی کردن سطل زباله</string>
     <string name="trash_empty_trash_title">سطل زباله خالی شود؟</string>
-    <string name="trash_items_permanently_deleted_device">همه موارد برای همیشه از این دستگاه و Telegram حذف می‌شوند. این کار برگشت‌پذیر نیست.</string>
+    <string name="trash_items_permanently_deleted_device">همه موارد برای همیشه از Telegram حذف می‌شوند. این کار برگشت‌پذیر نیست.</string>
     <string name="trash_kept_until_removed">موارد حذف‌شده تا وقتی آن‌ها را پاک نکنید اینجا می‌مانند.</string>
     <string name="trash_restores_with_folder">همراه با پوشه بازیابی می‌شود</string>
     <string name="trash_trashed_at">%1$s به سطل زباله رفت</string>

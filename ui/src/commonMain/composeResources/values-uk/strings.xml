@@ -639,11 +639,11 @@
     <string name="trash">Кошик</string>
     <string name="trash_auto_clear_after_days">Елементи остаточно видаляються через %1$d дн.</string>
     <string name="trash_delete_permanently">Видалити остаточно?</string>
-    <string name="trash_delete_selected_message">Вибрані елементи (%1$d), разом з усім вмістом вибраних папок, буде остаточно видалено з цього пристрою та з Telegram.</string>
+    <string name="trash_delete_selected_message">Вибрані елементи (%1$d), разом з усім вмістом вибраних папок, буде остаточно видалено з Telegram.</string>
     <string name="trash_empty">Кошик порожній</string>
     <string name="trash_empty_trash_action">Очистити кошик</string>
     <string name="trash_empty_trash_title">Очистити кошик?</string>
-    <string name="trash_items_permanently_deleted_device">Усі елементи буде остаточно видалено з цього пристрою та з Telegram. Цю дію не можна скасувати.</string>
+    <string name="trash_items_permanently_deleted_device">Усі елементи буде остаточно видалено з Telegram. Цю дію не можна скасувати.</string>
     <string name="trash_kept_until_removed">Видалені елементи зберігаються тут, доки ви їх не приберете.</string>
     <string name="trash_restores_with_folder">Відновлюється разом із папкою</string>
     <string name="trash_trashed_at">Переміщено в кошик %1$s</string>

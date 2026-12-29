@@ -595,11 +595,11 @@
     <string name="trash">Çöp kutusu</string>
     <string name="trash_auto_clear_after_days">Öğeler %1$d gün sonra kalıcı olarak silinir.</string>
     <string name="trash_delete_permanently">Kalıcı olarak silinsin mi?</string>
-    <string name="trash_delete_selected_message">Seçilen klasörlerin içindeki her şey dahil %1$d öğe bu cihazdan ve Telegram'dan kalıcı olarak silinecek.</string>
+    <string name="trash_delete_selected_message">Seçilen klasörlerin içindeki her şey dahil %1$d öğe Telegram'dan kalıcı olarak silinecek.</string>
     <string name="trash_empty">Çöp kutusu boş</string>
     <string name="trash_empty_trash_action">Çöp kutusunu boşalt</string>
     <string name="trash_empty_trash_title">Çöp kutusu boşaltılsın mı?</string>
-    <string name="trash_items_permanently_deleted_device">Tüm öğeler bu cihazdan ve Telegram'dan kalıcı olarak silinecek. Bu işlem geri alınamaz.</string>
+    <string name="trash_items_permanently_deleted_device">Tüm öğeler Telegram'dan kalıcı olarak silinecek. Bu işlem geri alınamaz.</string>
     <string name="trash_kept_until_removed">Silinen öğeler siz kaldırana kadar burada kalır.</string>
     <string name="trash_restores_with_folder">Klasörle birlikte geri yüklenir</string>
     <string name="trash_trashed_at">Silinme: %1$s</string>

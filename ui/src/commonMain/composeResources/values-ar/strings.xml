@@ -683,11 +683,11 @@
     <string name="trash">سلة المهملات</string>
     <string name="trash_auto_clear_after_days">تُحذف العناصر نهائيًا بعد %1$d يوم.</string>
     <string name="trash_delete_permanently">حذف نهائيًا؟</string>
-    <string name="trash_delete_selected_message">سيُحذف %1$d عنصر، بما في ذلك كل ما في أي مجلد محدد، نهائيًا من هذا الجهاز ومن Telegram.</string>
+    <string name="trash_delete_selected_message">سيُحذف %1$d عنصر، بما في ذلك كل ما في أي مجلد محدد، نهائيًا من Telegram.</string>
     <string name="trash_empty">سلة المهملات فارغة</string>
     <string name="trash_empty_trash_action">إفراغ سلة المهملات</string>
     <string name="trash_empty_trash_title">إفراغ سلة المهملات؟</string>
-    <string name="trash_items_permanently_deleted_device">ستُحذف كل العناصر نهائيًا من هذا الجهاز ومن Telegram. لا يمكن التراجع عن ذلك.</string>
+    <string name="trash_items_permanently_deleted_device">ستُحذف كل العناصر نهائيًا من Telegram. لا يمكن التراجع عن ذلك.</string>
     <string name="trash_kept_until_removed">تبقى العناصر المحذوفة هنا حتى تزيلها.</string>
     <string name="trash_restores_with_folder">تُستعاد مع المجلد</string>
     <string name="trash_trashed_at">نُقل إلى سلة المهملات %1$s</string>

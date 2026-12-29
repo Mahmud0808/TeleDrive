@@ -591,11 +591,11 @@
     <string name="trash">Tempat sampah</string>
     <string name="trash_auto_clear_after_days">Item dihapus secara permanen setelah %1$d hari.</string>
     <string name="trash_delete_permanently">Hapus secara permanen?</string>
-    <string name="trash_delete_selected_message">%1$d item, termasuk semua isi dalam folder yang dipilih, akan dihapus permanen dari perangkat ini dan dari Telegram.</string>
+    <string name="trash_delete_selected_message">%1$d item, termasuk semua isi dalam folder yang dipilih, akan dihapus permanen dari Telegram.</string>
     <string name="trash_empty">Tempat sampah kosong</string>
     <string name="trash_empty_trash_action">Kosongkan tempat sampah</string>
     <string name="trash_empty_trash_title">Kosongkan tempat sampah?</string>
-    <string name="trash_items_permanently_deleted_device">Semua item akan dihapus secara permanen dari perangkat ini dan dari Telegram. Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="trash_items_permanently_deleted_device">Semua item akan dihapus secara permanen dari Telegram. Tindakan ini tidak dapat dibatalkan.</string>
     <string name="trash_kept_until_removed">Item yang dihapus akan tetap di sini sampai Anda menghapusnya permanen.</string>
     <string name="trash_restores_with_folder">Dipulihkan bersama folder</string>
     <string name="trash_trashed_at">Dibuang pada %1$s</string>

@@ -595,11 +595,11 @@
     <string name="trash">Lixeira</string>
     <string name="trash_auto_clear_after_days">Os itens são excluídos permanentemente após %1$d dias.</string>
     <string name="trash_delete_permanently">Excluir permanentemente?</string>
-    <string name="trash_delete_selected_message">%1$d itens, incluindo tudo dentro de qualquer pasta selecionada, serão excluídos permanentemente deste dispositivo e do Telegram.</string>
+    <string name="trash_delete_selected_message">%1$d itens, incluindo tudo dentro de qualquer pasta selecionada, serão excluídos permanentemente do Telegram.</string>
     <string name="trash_empty">A lixeira está vazia</string>
     <string name="trash_empty_trash_action">Esvaziar lixeira</string>
     <string name="trash_empty_trash_title">Esvaziar lixeira?</string>
-    <string name="trash_items_permanently_deleted_device">Todos os itens serão excluídos permanentemente deste dispositivo e do Telegram. Esta ação não pode ser desfeita.</string>
+    <string name="trash_items_permanently_deleted_device">Todos os itens serão excluídos permanentemente do Telegram. Esta ação não pode ser desfeita.</string>
     <string name="trash_kept_until_removed">Os itens excluídos ficam aqui até você removê-los.</string>
     <string name="trash_restores_with_folder">Restaura junto com a pasta</string>
     <string name="trash_trashed_at">Movido para a lixeira em %1$s</string>

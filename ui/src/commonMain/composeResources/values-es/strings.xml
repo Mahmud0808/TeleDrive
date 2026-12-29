@@ -595,11 +595,11 @@
     <string name="trash">Papelera</string>
     <string name="trash_auto_clear_after_days">Los elementos se eliminan definitivamente después de %1$d días.</string>
     <string name="trash_delete_permanently">¿Eliminar definitivamente?</string>
-    <string name="trash_delete_selected_message">%1$d elementos, incluido todo el contenido de las carpetas seleccionadas, se eliminarán definitivamente de este dispositivo y de Telegram.</string>
+    <string name="trash_delete_selected_message">%1$d elementos, incluido todo el contenido de las carpetas seleccionadas, se eliminarán definitivamente de Telegram.</string>
     <string name="trash_empty">La papelera está vacía</string>
     <string name="trash_empty_trash_action">Vaciar la papelera</string>
     <string name="trash_empty_trash_title">¿Vaciar la papelera?</string>
-    <string name="trash_items_permanently_deleted_device">Todos los elementos se eliminarán definitivamente de este dispositivo y de Telegram. Esta acción no se puede deshacer.</string>
+    <string name="trash_items_permanently_deleted_device">Todos los elementos se eliminarán definitivamente de Telegram. Esta acción no se puede deshacer.</string>
     <string name="trash_kept_until_removed">Los elementos eliminados permanecen aquí hasta que los quites.</string>
     <string name="trash_restores_with_folder">Se restaura con la carpeta</string>
     <string name="trash_trashed_at">En la papelera %1$s</string>

@@ -595,11 +595,11 @@
     <string name="trash">Cestino</string>
     <string name="trash_auto_clear_after_days">Gli elementi vengono eliminati definitivamente dopo %1$d giorni.</string>
     <string name="trash_delete_permanently">Eliminare definitivamente?</string>
-    <string name="trash_delete_selected_message">%1$d elementi, inclusi tutti i contenuti delle eventuali cartelle selezionate, verranno eliminati definitivamente da questo dispositivo e da Telegram.</string>
+    <string name="trash_delete_selected_message">%1$d elementi, inclusi tutti i contenuti delle eventuali cartelle selezionate, verranno eliminati definitivamente da Telegram.</string>
     <string name="trash_empty">Il cestino è vuoto</string>
     <string name="trash_empty_trash_action">Svuota cestino</string>
     <string name="trash_empty_trash_title">Svuotare il cestino?</string>
-    <string name="trash_items_permanently_deleted_device">Tutti gli elementi verranno eliminati definitivamente da questo dispositivo e da Telegram. L'operazione è irreversibile.</string>
+    <string name="trash_items_permanently_deleted_device">Tutti gli elementi verranno eliminati definitivamente da Telegram. L'operazione è irreversibile.</string>
     <string name="trash_kept_until_removed">Gli elementi eliminati rimangono qui finché non li rimuovi.</string>
     <string name="trash_restores_with_folder">Ripristinato insieme alla cartella</string>
     <string name="trash_trashed_at">Spostato nel cestino: %1$s</string>

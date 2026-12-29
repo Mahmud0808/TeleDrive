@@ -639,11 +639,11 @@
     <string name="trash">Корзина</string>
     <string name="trash_auto_clear_after_days">Объекты удаляются навсегда через %1$d дн.</string>
     <string name="trash_delete_permanently">Удалить навсегда?</string>
-    <string name="trash_delete_selected_message">%1$d элементов, включая содержимое выбранных папок, будут безвозвратно удалены из устройства и из Telegram.</string>
+    <string name="trash_delete_selected_message">%1$d элементов, включая содержимое выбранных папок, будут безвозвратно удалены из Telegram.</string>
     <string name="trash_empty">Корзина пуста</string>
     <string name="trash_empty_trash_action">Очистить корзину</string>
     <string name="trash_empty_trash_title">Очистить корзину?</string>
-    <string name="trash_items_permanently_deleted_device">Все элементы будут навсегда удалены с устройства и из Telegram. Это действие нельзя отменить.</string>
+    <string name="trash_items_permanently_deleted_device">Все элементы будут навсегда удалены из Telegram. Это действие нельзя отменить.</string>
     <string name="trash_kept_until_removed">Удалённые объекты хранятся здесь, пока вы их не удалите.</string>
     <string name="trash_restores_with_folder">Восстанавливается вместе с папкой</string>
     <string name="trash_trashed_at">Удалено %1$s</string>

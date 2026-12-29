@@ -573,11 +573,11 @@
     <string name="trash">휴지통</string>
     <string name="trash_auto_clear_after_days">항목은 %1$d일 후 영구 삭제됩니다.</string>
     <string name="trash_delete_permanently">영구 삭제할까요?</string>
-    <string name="trash_delete_selected_message">선택한 폴더 안의 모든 항목을 포함한 %1$d개 항목이 이 기기와 Telegram에서 영구 삭제됩니다.</string>
+    <string name="trash_delete_selected_message">선택한 폴더 안의 모든 항목을 포함한 %1$d개 항목이 Telegram에서 영구 삭제됩니다.</string>
     <string name="trash_empty">휴지통이 비어 있습니다</string>
     <string name="trash_empty_trash_action">휴지통 비우기</string>
     <string name="trash_empty_trash_title">휴지통을 비울까요?</string>
-    <string name="trash_items_permanently_deleted_device">모든 항목이 이 기기와 Telegram에서 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</string>
+    <string name="trash_items_permanently_deleted_device">모든 항목이 Telegram에서 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</string>
     <string name="trash_kept_until_removed">삭제한 항목은 직접 삭제할 때까지 여기에 남아 있습니다.</string>
     <string name="trash_restores_with_folder">폴더와 함께 복원됨</string>
     <string name="trash_trashed_at">%1$s에 삭제됨</string>

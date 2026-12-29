@@ -639,11 +639,11 @@
     <string name="trash">Kosz</string>
     <string name="trash_auto_clear_after_days">Elementy są trwale usuwane po %1$d dniach.</string>
     <string name="trash_delete_permanently">Usunąć trwale?</string>
-    <string name="trash_delete_selected_message">Elementy (%1$d), w tym cała zawartość wybranych folderów, zostaną trwale usunięte z tego urządzenia i z Telegrama.</string>
+    <string name="trash_delete_selected_message">Elementy (%1$d), w tym cała zawartość wybranych folderów, zostaną trwale usunięte z Telegrama.</string>
     <string name="trash_empty">Kosz jest pusty</string>
     <string name="trash_empty_trash_action">Opróżnij kosz</string>
     <string name="trash_empty_trash_title">Opróżnić kosz?</string>
-    <string name="trash_items_permanently_deleted_device">Wszystkie elementy zostaną trwale usunięte z tego urządzenia i z Telegrama. Tego nie można cofnąć.</string>
+    <string name="trash_items_permanently_deleted_device">Wszystkie elementy zostaną trwale usunięte z Telegrama. Tego nie można cofnąć.</string>
     <string name="trash_kept_until_removed">Usunięte elementy zostają tutaj, dopóki ich nie usuniesz.</string>
     <string name="trash_restores_with_folder">Przywracany razem z folderem</string>
     <string name="trash_trashed_at">Usunięto %1$s</string>

@@ -617,11 +617,11 @@
     <string name="trash">Corbeille</string>
     <string name="trash_auto_clear_after_days">Les éléments sont supprimés définitivement après %1$d jours.</string>
     <string name="trash_delete_permanently">Supprimer définitivement ?</string>
-    <string name="trash_delete_selected_message">%1$d éléments, y compris tout le contenu des dossiers sélectionnés, seront définitivement supprimés de cet appareil et de Telegram.</string>
+    <string name="trash_delete_selected_message">%1$d éléments, y compris tout le contenu des dossiers sélectionnés, seront définitivement supprimés de Telegram.</string>
     <string name="trash_empty">La corbeille est vide</string>
     <string name="trash_empty_trash_action">Vider la corbeille</string>
     <string name="trash_empty_trash_title">Vider la corbeille ?</string>
-    <string name="trash_items_permanently_deleted_device">Tous les éléments seront définitivement supprimés de cet appareil et de Telegram. Cette action est irréversible.</string>
+    <string name="trash_items_permanently_deleted_device">Tous les éléments seront définitivement supprimés de Telegram. Cette action est irréversible.</string>
     <string name="trash_kept_until_removed">Les éléments supprimés restent ici jusqu'à ce que vous les retiriez.</string>
     <string name="trash_restores_with_folder">Restauré avec le dossier</string>
     <string name="trash_trashed_at">Placé dans la corbeille %1$s</string>

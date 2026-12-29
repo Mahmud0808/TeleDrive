@@ -573,11 +573,11 @@
     <string name="trash">Thùng rác</string>
     <string name="trash_auto_clear_after_days">Các mục sẽ bị xóa vĩnh viễn sau %1$d ngày.</string>
     <string name="trash_delete_permanently">Xóa vĩnh viễn?</string>
-    <string name="trash_delete_selected_message">%1$d mục, bao gồm mọi thứ bên trong các thư mục đã chọn, sẽ bị xóa vĩnh viễn khỏi thiết bị này và khỏi Telegram.</string>
+    <string name="trash_delete_selected_message">%1$d mục, bao gồm mọi thứ bên trong các thư mục đã chọn, sẽ bị xóa vĩnh viễn khỏi Telegram.</string>
     <string name="trash_empty">Thùng rác trống</string>
     <string name="trash_empty_trash_action">Dọn sạch thùng rác</string>
     <string name="trash_empty_trash_title">Dọn sạch thùng rác?</string>
-    <string name="trash_items_permanently_deleted_device">Tất cả các mục sẽ bị xóa vĩnh viễn khỏi thiết bị này và Telegram. Không thể hoàn tác.</string>
+    <string name="trash_items_permanently_deleted_device">Tất cả các mục sẽ bị xóa vĩnh viễn khỏi Telegram. Không thể hoàn tác.</string>
     <string name="trash_kept_until_removed">Các mục đã xóa nằm ở đây cho đến khi bạn xóa chúng.</string>
     <string name="trash_restores_with_folder">Khôi phục cùng thư mục</string>
     <string name="trash_trashed_at">Đã xóa %1$s</string>

@@ -595,11 +595,11 @@
     <string name="trash">Papierkorb</string>
     <string name="trash_auto_clear_after_days">Elemente werden nach %1$d Tagen endgültig gelöscht.</string>
     <string name="trash_delete_permanently">Endgültig löschen?</string>
-    <string name="trash_delete_selected_message">%1$d Elemente, einschließlich des gesamten Inhalts ausgewählter Ordner, werden endgültig von diesem Gerät und aus Telegram gelöscht.</string>
+    <string name="trash_delete_selected_message">%1$d Elemente, einschließlich des gesamten Inhalts ausgewählter Ordner, werden endgültig aus Telegram gelöscht.</string>
     <string name="trash_empty">Papierkorb ist leer</string>
     <string name="trash_empty_trash_action">Papierkorb leeren</string>
     <string name="trash_empty_trash_title">Papierkorb leeren?</string>
-    <string name="trash_items_permanently_deleted_device">Alle Elemente werden endgültig von diesem Gerät und aus Telegram gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
+    <string name="trash_items_permanently_deleted_device">Alle Elemente werden endgültig aus Telegram gelöscht. Dies kann nicht rückgängig gemacht werden.</string>
     <string name="trash_kept_until_removed">Gelöschte Elemente bleiben hier, bis Sie sie entfernen.</string>
     <string name="trash_restores_with_folder">Wird mit dem Ordner wiederhergestellt</string>
     <string name="trash_trashed_at">Gelöscht: %1$s</string>

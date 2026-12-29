@@ -595,11 +595,11 @@
     <string name="trash">ट्रैश</string>
     <string name="trash_auto_clear_after_days">आइटम %1$d दिन बाद हमेशा के लिए डिलीट हो जाते हैं।</string>
     <string name="trash_delete_permanently">हमेशा के लिए डिलीट करें?</string>
-    <string name="trash_delete_selected_message">%1$d आइटम, चुने गए किसी भी फ़ोल्डर के अंदर की हर चीज़ के साथ, इस डिवाइस और Telegram से हमेशा के लिए डिलीट हो जाएंगे।</string>
+    <string name="trash_delete_selected_message">%1$d आइटम, चुने गए किसी भी फ़ोल्डर के अंदर की हर चीज़ के साथ, Telegram से हमेशा के लिए डिलीट हो जाएंगे।</string>
     <string name="trash_empty">ट्रैश खाली है</string>
     <string name="trash_empty_trash_action">ट्रैश खाली करें</string>
     <string name="trash_empty_trash_title">ट्रैश खाली करें?</string>
-    <string name="trash_items_permanently_deleted_device">सभी आइटम इस डिवाइस और Telegram से हमेशा के लिए डिलीट हो जाएंगे। इसे वापस नहीं किया जा सकता।</string>
+    <string name="trash_items_permanently_deleted_device">सभी आइटम Telegram से हमेशा के लिए डिलीट हो जाएंगे। इसे वापस नहीं किया जा सकता।</string>
     <string name="trash_kept_until_removed">डिलीट किए गए आइटम तब तक यहां रहते हैं जब तक आप उन्हें हटा नहीं देते।</string>
     <string name="trash_restores_with_folder">फ़ोल्डर के साथ वापस आएगा</string>
     <string name="trash_trashed_at">%1$s को ट्रैश में ले जाया गया</string>

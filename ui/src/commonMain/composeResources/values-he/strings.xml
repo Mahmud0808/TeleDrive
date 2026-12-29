@@ -595,11 +595,11 @@
     <string name="trash">אשפה</string>
     <string name="trash_auto_clear_after_days">פריטים נמחקים לצמיתות אחרי %1$d ימים.</string>
     <string name="trash_delete_permanently">למחוק לצמיתות?</string>
-    <string name="trash_delete_selected_message">%1$d פריטים, כולל כל מה שבתוך כל תיקייה שנבחרה, יימחקו לצמיתות מהמכשיר הזה ומ-Telegram.</string>
+    <string name="trash_delete_selected_message">%1$d פריטים, כולל כל מה שבתוך כל תיקייה שנבחרה, יימחקו לצמיתות מ-Telegram.</string>
     <string name="trash_empty">האשפה ריקה</string>
     <string name="trash_empty_trash_action">ריקון האשפה</string>
     <string name="trash_empty_trash_title">לרוקן את האשפה?</string>
-    <string name="trash_items_permanently_deleted_device">כל הפריטים יימחקו לצמיתות מהמכשיר הזה ומ-Telegram. אי אפשר לבטל את זה.</string>
+    <string name="trash_items_permanently_deleted_device">כל הפריטים יימחקו לצמיתות מ-Telegram. אי אפשר לבטל את זה.</string>
     <string name="trash_kept_until_removed">פריטים מחוקים נשארים כאן עד שתסיר אותם.</string>
     <string name="trash_restores_with_folder">משוחזר עם התיקייה</string>
     <string name="trash_trashed_at">נזרק לאשפה %1$s</string>
