@@ -181,6 +181,12 @@ interface TransferDao {
 
     @Query(
         """UPDATE transfers SET state = 'QUEUED', telegramFileId = NULL
+           WHERE id = :id AND state = 'RUNNING'"""
+    )
+    suspend fun requeueIfRunning(id: String)
+
+    @Query(
+        """UPDATE transfers SET state = 'QUEUED', telegramFileId = NULL
            WHERE state = 'RUNNING' AND type = 'BACKUP'"""
     )
     suspend fun requeueRunningBackups(): Int

@@ -132,6 +132,8 @@ class TdLibTelegramClient(
             is TdApi.UpdateAuthorizationState ->
                 handleAuthorizationState(generation, update.authorizationState)
 
+            is TdApi.UpdateNewMessage -> dropLeftoverSend(update.message)
+
             is TdApi.UpdateConnectionState -> if (generation == clientGeneration) {
                 _connectionState.value = when (update.state) {
                     is TdApi.ConnectionStateWaitingForNetwork ->
@@ -145,6 +147,17 @@ class TdLibTelegramClient(
                 }
             }
         }
+    }
+
+    private fun ownSend(): TdApi.MessageSendOptions =
+        TdApi.MessageSendOptions().apply { sendingId = PendingSends.SENDING_ID }
+
+    private fun dropLeftoverSend(message: TdApi.Message) {
+        val pending = message.sendingState as? TdApi.MessageSendingStatePending ?: return
+        if (pending.sendingId == PendingSends.SENDING_ID) return
+
+        SafeLog.d(TAG, "Dropping an unfinished send from the last run")
+        client?.send(TdApi.DeleteMessages(message.chatId, longArrayOf(message.id), true)) { }
     }
 
     private fun handleAuthorizationState(generation: Int, state: TdApi.AuthorizationState) {
@@ -1017,7 +1030,7 @@ class TdLibTelegramClient(
         subscribed.await()
 
         val pending: TdApi.Message =
-            paced { send(TdApi.SendMessage(chatId, null, null, null, null, content)) }
+            paced { send(TdApi.SendMessage(chatId, null, null, ownSend(), null, content)) }
         sentMessageId = pending.id
         pendingFile.complete((pending.content as? TdApi.MessageDocument)?.document?.document?.id)
         pendingMessageId.complete(pending.id)
@@ -1065,7 +1078,7 @@ class TdLibTelegramClient(
 
             subscribed.await()
             val pending: TdApi.Message =
-                paced { send(TdApi.SendMessage(chatId, null, null, null, null, content)) }
+                paced { send(TdApi.SendMessage(chatId, null, null, ownSend(), null, content)) }
             pendingMessageId.complete(pending.id)
             outcome.await() ?: pending
         }

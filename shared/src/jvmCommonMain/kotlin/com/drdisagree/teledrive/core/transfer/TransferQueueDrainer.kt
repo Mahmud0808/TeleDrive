@@ -89,6 +89,9 @@ class TransferQueueDrainer(
 
                             try {
                                 runTransfer(next, prefs.transferRetryCount, onTerminalFailure)
+                            } catch (e: CancellationException) {
+                                withContext(NonCancellable) { transferDao.requeueIfRunning(next) }
+                                throw e
                             } finally {
                                 withContext(NonCancellable) {
                                     claimLock.withLock { executing.remove(next) }
@@ -214,6 +217,11 @@ class TransferQueueDrainer(
 
                 is TransferOutcome.Failed -> {
                     attempt++
+                    SafeLog.w(
+                        TAG,
+                        "${current.type} attempt $attempt failed: ${loggableReason(outcome.message)}"
+                    )
+
                     if (attempt > maxRetries) {
                         withContext(NonCancellable) {
                             transferDao.setFailed(

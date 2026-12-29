@@ -10,12 +10,15 @@ import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
 import com.drdisagree.teledrive.R
 import com.drdisagree.teledrive.core.common.AppNotifications
+import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.telegram.TelegramSession
 import com.drdisagree.teledrive.data.local.dao.TransferDao
 import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.presentation.common.Formatters
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.conflate
@@ -41,7 +44,7 @@ class TransferQueueWorker(
         appNotifications.createChannels()
         runCatching { setForeground(getForegroundInfo()) }
 
-        val result = coroutineScope {
+        val result = stoppableScope {
             val progress = launch { showProgress() }
 
             drainer.drain(
@@ -62,6 +65,14 @@ class TransferQueueWorker(
             TransferDrainResult.COMPLETED -> Result.success()
             TransferDrainResult.INTERRUPTED -> Result.retry()
         }
+    }
+
+    private suspend fun <T> stoppableScope(block: suspend CoroutineScope.() -> T): T = try {
+        coroutineScope(block)
+    } catch (e: CancellationException) {
+        val reason = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) stopReason else null
+        SafeLog.w(TAG, "Android stopped the transfers, reason=$reason")
+        throw e
     }
 
     override suspend fun getForegroundInfo(): ForegroundInfo = foregroundInfo(
@@ -188,6 +199,7 @@ class TransferQueueWorker(
 
     companion object {
         const val UNIQUE_NAME = "transfer_queue"
+        private const val TAG = "TransferQueueWorker"
         private const val QUEUE_REQUEST_CODE = 3
         private const val PROGRESS_ROW_LIMIT = 1000
         private const val PROGRESS_INTERVAL_MS = 1_000L

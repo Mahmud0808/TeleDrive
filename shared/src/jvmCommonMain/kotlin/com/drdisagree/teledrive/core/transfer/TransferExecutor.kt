@@ -255,6 +255,7 @@ class TransferExecutor(
 
         val startedAt = System.currentTimeMillis()
         val ticker = ProgressTicker().apply { start(0, startedAt) }
+        val progressLog = UploadProgressLog(transfer.transferredBytes, uploadSize)
 
         return try {
             var outcome: TransferOutcome =
@@ -271,6 +272,8 @@ class TransferExecutor(
                 when (event) {
                     is TelegramUploadEvent.Started -> Unit
                     is TelegramUploadEvent.Progress -> {
+                        progressLog.report(event.transferredBytes)
+
                         val now = System.currentTimeMillis()
                         ticker.tick(event.transferredBytes, now)?.let { speed ->
                             transferDao.updateProgress(
