@@ -6,6 +6,7 @@ import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.HashAccumulator
+import com.drdisagree.teledrive.core.files.SafePaths
 import com.drdisagree.teledrive.core.media.ThumbnailStore
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.TelegramClient
@@ -72,7 +73,7 @@ class PartUploader(
 
             val plainOffset = FileParts.offsetOf(index)
             val plainSize = FileParts.sizeOf(index, totalSize)
-            val scratch = File(scratchDir(), "${entity.id}.${index}.part")
+            val scratch = SafePaths.child(scratchDir(), "${entity.id}.${index}.part")
 
             try {
                 if (encrypt) emit(PartUploadEvent.Sealing(index))

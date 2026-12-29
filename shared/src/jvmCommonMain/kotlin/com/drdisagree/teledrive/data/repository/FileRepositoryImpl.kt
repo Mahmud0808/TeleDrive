@@ -17,6 +17,7 @@ import com.drdisagree.teledrive.core.files.LocalCopyDeleter
 import com.drdisagree.teledrive.core.files.Markdown
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.files.NoteStore
+import com.drdisagree.teledrive.core.files.SafePaths
 import com.drdisagree.teledrive.core.media.CaptureTime
 import com.drdisagree.teledrive.core.media.MediaMetadataExtractor
 import com.drdisagree.teledrive.core.publish.PublishScheduler
@@ -504,7 +505,7 @@ class FileRepositoryImpl(
 
     private fun duplicateLocalCopy(sourcePath: String?, name: String): String? {
         val source = sourcePath?.let(::File)?.takeIf { it.exists() } ?: return null
-        val target = File(source.parentFile, name)
+        val target = SafePaths.child(source.parentFile, name)
         return runCatching { source.copyTo(target, overwrite = false).absolutePath }
             .getOrNull()
     }
@@ -755,7 +756,7 @@ class FileRepositoryImpl(
 
         val source = downloaded?.let(::File)?.takeIf { it.exists() } ?: return null
 
-        val target = File(source.parentFile, "note-${entity.id}.tmp")
+        val target = SafePaths.child(source.parentFile, "note-${entity.id}.tmp")
         val body = runCatching {
             if (entity.isEncrypted) {
                 val key = driveKeys.get(entity.chatId) ?: return null

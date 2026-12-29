@@ -78,6 +78,21 @@ class DesktopThumbnailStoreTest {
         assertTrue(Color(image.getRGB(0, 0)).let { minOf(it.red, it.green, it.blue) } > 240)
     }
 
+    @Test
+    fun thumbnailsStayInTheCacheWhateverTheIdSays() = runBlocking {
+        val outside = dir.resolve("outside").apply { mkdirs() }
+        val id = "../outside/evil"
+        val store = store(apk(iconSize = 192).copy(id = id))
+
+        store.thumbnailBytes(id)
+        store.uploadThumbnailFile(id)
+        store.telegramThumbnailFile(id)
+
+        assertEquals(emptyList<String>(), outside.list()!!.toList())
+        assertEquals(1, dir.resolve("thumbnails").list()!!.size)
+        assertEquals(2, dir.resolve("upload-thumbs").list()!!.size)
+    }
+
     private fun read(bytes: ByteArray): BufferedImage = ImageIO.read(ByteArrayInputStream(bytes))
 
     private fun apk(iconSize: Int): FileEntity {
@@ -138,6 +153,8 @@ class DesktopThumbnailStoreTest {
             override suspend fun upsert(thumbnail: ThumbnailEntity) {
                 saved = thumbnail
             }
+
+            override suspend fun touch(fileId: String, accessedAt: Long) = Unit
         }
 
         val settings = object : SettingsRepository by unused() {

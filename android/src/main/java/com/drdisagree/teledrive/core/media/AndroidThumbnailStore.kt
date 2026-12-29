@@ -19,6 +19,7 @@ import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
 import com.drdisagree.teledrive.core.files.MimeTypes
+import com.drdisagree.teledrive.core.files.SafePaths
 import com.drdisagree.teledrive.core.files.Urls
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.data.local.dao.FileDao
@@ -131,7 +132,7 @@ class AndroidThumbnailStore(
     override suspend fun uploadThumbnailFile(fileId: String): File? {
         val bytes = thumbnailBytes(fileId) ?: return null
         val dir = File(context.cacheDir, "upload-thumbs").apply { mkdirs() }
-        val target = File(dir, "$fileId.jpg")
+        val target = SafePaths.child(dir, "$fileId.jpg")
 
         return runCatching {
             if (!target.exists() || !target.readBytes().contentEquals(bytes)) {
@@ -149,7 +150,7 @@ class AndroidThumbnailStore(
             ?: return null
 
         val dir = File(context.cacheDir, "upload-thumbs").apply { mkdirs() }
-        return runCatching { File(dir, "$fileId.tg.jpg").apply { writeBytes(jpeg) } }.getOrNull()
+        return runCatching { SafePaths.child(dir, "$fileId.tg.jpg").apply { writeBytes(jpeg) } }.getOrNull()
     }
 
     private suspend fun isNote(fileId: String): Boolean =
@@ -270,7 +271,7 @@ class AndroidThumbnailStore(
         } else thumbnail
 
         val dir = File(context.cacheDir, "thumbnails").apply { mkdirs() }
-        val target = File(dir, "$fileId.thumb")
+        val target = SafePaths.child(dir, "$fileId.thumb")
         runCatching { target.writeBytes(stored) }.onFailure { return thumbnail }
 
         val now = System.currentTimeMillis()

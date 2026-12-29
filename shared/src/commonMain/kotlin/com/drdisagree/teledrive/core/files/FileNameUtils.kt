@@ -4,8 +4,15 @@ object FileNameUtils {
 
     private val invalidChars = Regex("[\\\\/:*?\"<>|\\x00-\\x1F]")
 
-    fun sanitize(name: String): String =
-        invalidChars.replace(name.trim(), "_").take(255).ifEmpty { "unnamed" }
+    private val onlyDots = Regex("[. ]+")
+
+    fun sanitize(name: String): String {
+        val cleaned = invalidChars.replace(name.trim(), "_").take(255).ifEmpty { "unnamed" }
+        return if (onlyDots.matches(cleaned)) "_".repeat(cleaned.length) else cleaned
+    }
+
+    fun sanitizePath(path: String): String =
+        path.split('/').filter { it.isNotBlank() }.joinToString("/", transform = ::sanitize)
 
     fun fitBytes(name: String, maxBytes: Int): String {
         if (name.encodeToByteArray().size <= maxBytes) return name

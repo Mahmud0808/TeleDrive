@@ -5,6 +5,7 @@ import com.drdisagree.teledrive.core.files.FileCopyFinder
 import com.drdisagree.teledrive.core.files.FileNameUtils
 import com.drdisagree.teledrive.core.files.FilePartialDownload
 import com.drdisagree.teledrive.core.files.PartialDownload
+import com.drdisagree.teledrive.core.files.SafePaths
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import java.io.File
 import java.io.OutputStream
@@ -77,11 +78,7 @@ class DesktopDownloadWriter(
             ?: File(System.getProperty("user.home"), "Downloads")
         val root = File(base, ROOT_DIR)
 
-        return folderPath
-            ?.split('/')
-            ?.filter { it.isNotBlank() }
-            ?.fold(root) { parent, segment -> File(parent, FileNameUtils.sanitize(segment)) }
-            ?: root
+        return SafePaths.folder(root, folderPath)
     }
 
     private companion object {

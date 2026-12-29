@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.presentation.preview
 
 import com.drdisagree.teledrive.core.crypto.DriveKeys
+import com.drdisagree.teledrive.core.files.SafePaths
 import com.drdisagree.teledrive.core.media.ThumbnailStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -274,7 +275,7 @@ class PreviewContentResolver(
             FileNameUtils.sanitize(file.name),
             MAX_FILE_NAME_BYTES - prefix.encodeToByteArray().size
         )
-        val target = File(previewDir, prefix + name)
+        val target = SafePaths.child(previewDir, prefix + name)
 
         if (target.exists() && target.length() > 0) {
             cacheDao.touch(target.absolutePath, System.currentTimeMillis())

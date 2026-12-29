@@ -47,7 +47,7 @@ class MediaStoreDownloadWriter(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             MediaStorePartialDownload.open(
                 context.contentResolver,
-                fileName,
+                FileNameUtils.sanitize(fileName),
                 mimeType,
                 relativePath(folderPath),
                 token
@@ -70,7 +70,12 @@ class MediaStoreDownloadWriter(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             findThroughMediaStore(fileName, folderPath, sizeBytes, contentHash)
         } else {
-            FileCopyFinder.find(directoryFor(folderPath), fileName, sizeBytes, contentHash)
+            FileCopyFinder.find(
+                directoryFor(folderPath),
+                FileNameUtils.sanitize(fileName),
+                sizeBytes,
+                contentHash
+            )
         }
     }.onFailure { SafeLog.w(TAG, "Could not look for an existing copy", it) }.getOrNull()
 
@@ -125,7 +130,7 @@ class MediaStoreDownloadWriter(
     ): String? {
         val collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
         val values = ContentValues().apply {
-            put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
+            put(MediaStore.MediaColumns.DISPLAY_NAME, FileNameUtils.sanitize(fileName))
             put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
             put(MediaStore.MediaColumns.RELATIVE_PATH, relativePath(folderPath))
             put(MediaStore.MediaColumns.IS_PENDING, 1)
@@ -172,7 +177,8 @@ class MediaStoreDownloadWriter(
         if (!directory.exists() && !directory.mkdirs()) return null
 
         val existingNames = directory.list()?.toSet().orEmpty()
-        val target = File(directory, FileNameUtils.uniqueName(fileName) { it in existingNames })
+        val safeName = FileNameUtils.sanitize(fileName)
+        val target = File(directory, FileNameUtils.uniqueName(safeName) { it in existingNames })
 
         return runCatching {
             target.outputStream().buffered().use(body)
@@ -190,12 +196,12 @@ class MediaStoreDownloadWriter(
             FOLDER_NAME
         )
 
-        return folderPath?.takeIf { it.isNotBlank() }?.let { File(root, it) } ?: root
+        return SafePaths.folder(root, folderPath)
     }
 
     private fun relativePath(folderPath: String?): String {
-        val suffix = folderPath?.trim('/')?.takeIf { it.isNotBlank() } ?: return RELATIVE_PATH
-        return "$RELATIVE_PATH/$suffix"
+        val suffix = FileNameUtils.sanitizePath(folderPath.orEmpty())
+        return if (suffix.isEmpty()) RELATIVE_PATH else "$RELATIVE_PATH/$suffix"
     }
 
     private companion object {

@@ -11,6 +11,7 @@ import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.LocalCopyDeleter
 import com.drdisagree.teledrive.core.files.OnlineOnlyFile
 import com.drdisagree.teledrive.core.files.PartialDownload
+import com.drdisagree.teledrive.core.files.SafePaths
 import com.drdisagree.teledrive.core.media.ThumbnailStore
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.TelegramClient
@@ -240,7 +241,7 @@ class TransferExecutor(
 
         var stagingFile: File? = null
         val (uploadPath, uploadName) = if (encrypt) {
-            val staging = File(stagingDir(), "${entity.id}.tde")
+            val staging = SafePaths.child(stagingDir(), "${entity.id}.tde")
             val key = driveKeys.forEncryption(chatId)
             sourceFile.inputStream().use { input ->
                 staging.outputStream().buffered().use { output ->
