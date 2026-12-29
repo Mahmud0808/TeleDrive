@@ -356,7 +356,7 @@ fun FilesScreen(
                 )
             }
 
-            if (filesOnly && state.capabilities.canFreeUpSpace) {
+            if (state.capabilities.canFreeUpSpace) {
                 add(
                     MenuAction(
                         label = stringResource(Res.string.common_free_space),
