@@ -16,10 +16,12 @@ import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.files.PendingShare
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.domain.model.DriveSort
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.model.UserPreferences
+import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.SyncRepository
@@ -103,6 +105,7 @@ class FilesViewModel(
     private val trashRepository: TrashRepository,
     private val transferRepository: TransferRepository,
     private val settingsRepository: SettingsRepository,
+    private val channelRepository: ChannelRepository,
     private val syncRepository: SyncRepository,
     private val fileImporter: FileImporter,
     private val pendingShare: PendingShare,
@@ -190,15 +193,17 @@ class FilesViewModel(
     private val insideArchived: Flow<Boolean> = folderPath.map { path -> path.any { it.isArchived } }
         .distinctUntilChanged()
 
+    private val sort: Flow<DriveSort> = channelRepository.observeActiveSort()
+
     private val querySpec: Flow<FileQuerySpec> =
-        combine(settingsRepository.preferences, insideHidden, insideArchived) { prefs, hidden, archived ->
+        combine(sort, insideHidden, insideArchived) { sort, hidden, archived ->
             FileQuerySpec(
                 folderId = folderId,
                 filterByFolder = true,
                 showHidden = hidden,
                 showArchived = archived,
-                sortField = prefs.sortField,
-                sortDirection = prefs.sortDirection
+                sortField = sort.fileField,
+                sortDirection = sort.fileDirection
             )
         }.distinctUntilChanged()
 
@@ -226,22 +231,22 @@ class FilesViewModel(
         }
 
     val uiState: StateFlow<FilesUiState> = combine(
-        settingsRepository.preferences,
+        combine(settingsRepository.preferences, sort) { prefs, sort -> prefs to sort },
         selectionCapabilities,
         folderSelection,
         combine(currentFolder, folderPath) { folder, path -> folder to path },
-        combine(settingsRepository.preferences, insideHidden, insideArchived) { prefs, hidden, archived ->
-            Triple(prefs, hidden, archived)
-        }.flatMapLatest { (prefs, hidden, archived) ->
+        combine(sort, insideHidden, insideArchived) { sort, hidden, archived ->
+            Triple(sort, hidden, archived)
+        }.flatMapLatest { (sort, hidden, archived) ->
             fileRepository.observeFolders(
                 parentId = folderId,
                 showHidden = hidden,
                 showArchived = archived,
-                sortField = prefs.sortField,
-                sortDirection = prefs.sortDirection
+                sortField = sort.folderField,
+                sortDirection = sort.folderDirection
             ).map { folders -> Triple(folders, hidden, archived) }
         }
-    ) { prefs: UserPreferences, selectionState, selectedFolders, location, listing ->
+    ) { (prefs, sort), selectionState, selectedFolders, location, listing ->
         val (folder, path) = location
         val (selected, capabilities) = selectionState
         val (folders, hidden, archived) = listing
@@ -256,8 +261,7 @@ class FilesViewModel(
             folderSelection = selectedFolders,
             viewMode = prefs.viewMode,
             gridSize = prefs.gridSize,
-            sortField = prefs.sortField,
-            sortDirection = prefs.sortDirection,
+            sort = sort,
             showHidden = hidden,
             showArchived = archived,
             loaded = true,
@@ -393,8 +397,13 @@ class FilesViewModel(
         prefs.copy(viewMode = next.viewMode, gridSize = next.gridSize)
     }
 
-    fun setSort(field: FileSortField, direction: SortDirection) =
-        updatePrefs { it.copy(sortField = field, sortDirection = direction) }
+    fun setFileSort(field: FileSortField, direction: SortDirection) {
+        viewModelScope.launch { channelRepository.setActiveFileSort(field, direction) }
+    }
+
+    fun setFolderSort(field: FileSortField, direction: SortDirection) {
+        viewModelScope.launch { channelRepository.setActiveFolderSort(field, direction) }
+    }
 
     suspend fun createFolderIn(parentId: String?, name: String): Boolean =
         when (val result = fileRepository.createFolder(parentId, name)) {

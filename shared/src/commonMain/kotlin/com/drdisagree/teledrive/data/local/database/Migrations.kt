@@ -7,6 +7,15 @@ import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.data.local.NameSortKey
 import com.drdisagree.teledrive.domain.model.FileCategory
 
+val MIGRATION_32_33 = object : Migration(32, 33) {
+    override fun migrate(connection: SQLiteConnection) {
+        connection.execSQL("ALTER TABLE `storage_channels` ADD COLUMN `fileSortField` TEXT")
+        connection.execSQL("ALTER TABLE `storage_channels` ADD COLUMN `fileSortDirection` TEXT")
+        connection.execSQL("ALTER TABLE `storage_channels` ADD COLUMN `folderSortField` TEXT")
+        connection.execSQL("ALTER TABLE `storage_channels` ADD COLUMN `folderSortDirection` TEXT")
+    }
+}
+
 val MIGRATION_31_32 = object : Migration(31, 32) {
     override fun migrate(connection: SQLiteConnection) {
         connection.execSQL(

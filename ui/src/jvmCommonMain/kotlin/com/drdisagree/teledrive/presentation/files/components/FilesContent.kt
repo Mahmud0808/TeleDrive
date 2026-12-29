@@ -313,7 +313,7 @@ internal fun FilesContent(
                 } else {
                     FileListItem(
                         file = file,
-                        date = file.dateFor(state.sortField),
+                        date = file.dateFor(state.sort.fileField),
                         selected = selected,
                         checked = selected && ticks,
                         selectionMode = state.selectionMode,
