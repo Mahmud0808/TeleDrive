@@ -89,7 +89,7 @@ class RateLimitedDrainTest {
     }
 
     private fun rateLimit(seconds: Int) =
-        TelegramException.from(RATE_LIMIT, "Too Many Requests: retry after $seconds")
+        TelegramException.from(FILE_ERROR, "Too Many Requests: retry after $seconds")
 
     private fun telegram(onUpload: (Int) -> Unit): TelegramClient =
         object : TelegramClient by unused() {
@@ -166,7 +166,7 @@ class RateLimitedDrainTest {
     private companion object {
         const val ID = "first"
         const val SENT_ON = 3
-        const val RATE_LIMIT = 429
+        const val FILE_ERROR = 400
         const val SERVER_ERROR = 500
         const val LONG_WAIT = 600
     }

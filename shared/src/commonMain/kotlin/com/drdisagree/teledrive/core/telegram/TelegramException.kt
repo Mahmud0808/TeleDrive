@@ -7,7 +7,7 @@ class TelegramException(
     val retryAfterSeconds: Int? = null
 ) : Exception(message) {
 
-    val isRateLimit: Boolean get() = code == 429
+    val isRateLimit: Boolean get() = code == RATE_LIMIT_CODE
 
     val isTimeout: Boolean get() = code == TIMEOUT_CODE
 
@@ -29,15 +29,19 @@ class TelegramException(
     companion object {
         const val TIMEOUT_CODE = 408
         private const val NOT_FOUND_CODE = 404
+        private const val RATE_LIMIT_CODE = 429
+        private const val RATE_LIMIT_MESSAGE = "Too Many Requests"
         private val inaccessibleCodes = setOf(400, 403, NOT_FOUND_CODE, 406)
         private val floodWaitRegex = Regex("retry after (\\d+)", RegexOption.IGNORE_CASE)
 
         fun from(code: Int, message: String): TelegramException {
-            val retryAfter = if (code == 429) {
-                floodWaitRegex.find(message)?.groupValues?.get(1)?.toIntOrNull()
-            } else null
+            val rateLimited = code == RATE_LIMIT_CODE ||
+                    message.startsWith(RATE_LIMIT_MESSAGE, ignoreCase = true)
+            if (!rateLimited) return TelegramException(code, message)
 
-            return TelegramException(code, message, retryAfter)
+            val retryAfter = floodWaitRegex.find(message)?.groupValues?.get(1)?.toIntOrNull()
+
+            return TelegramException(RATE_LIMIT_CODE, message, retryAfter)
         }
     }
 }
