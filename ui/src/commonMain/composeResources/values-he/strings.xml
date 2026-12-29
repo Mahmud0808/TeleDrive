@@ -45,6 +45,22 @@
         <item quantity="one">הוסר עותק מקומי %1$d</item>
         <item quantity="other">הוסרו %1$d עותקים מקומיים</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="one">הועתק קובץ אחד</item>
+        <item quantity="other">הועתקו %1$d קבצים</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="one">הועתקו %1$d מתוך קובץ אחד</item>
+        <item quantity="other">הועתקו %1$d מתוך %2$d קבצים</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="one">הועבר קובץ אחד</item>
+        <item quantity="other">הועברו %1$d קבצים</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="one">הועבר פריט אחד</item>
+        <item quantity="other">הועברו %1$d פריטים</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="one">נשמר קובץ %1$d שזמין במצב לא מקוון</item>
         <item quantity="other">נשמרו %1$d קבצים שזמינים במצב לא מקוון</item>
@@ -405,8 +421,6 @@
     <string name="files_sort_size">גודל</string>
     <string name="files_sort_type">סוג</string>
     <string name="files_unhide">בטל הסתרה</string>
-    <string name="files_copied_all">הועתקו %1$d</string>
-    <string name="files_copied_partial">הועתקו %1$d מתוך %2$d</string>
     <string name="files_cut_count">נגזרו %1$d. פתח תיקייה ולחץ Ctrl+V כדי להעביר אותם לשם</string>
     <string name="files_cut">גזור</string>
     <string name="files_paste">הדבקה</string>
@@ -527,7 +541,6 @@
     <string name="preview_removed_favorites">הוסר מהמועדפים</string>
     <string name="preview_requires_download">הקובץ הזה בגודל %1$s ואינו מורד במכשיר הזה.</string>
     <string name="preview_share_chooser_title">שיתוף</string>
-    <string name="preview_share_copy">שיתוף עותק</string>
     <string name="preview_open_with">פתח באמצעות</string>
     <string name="preview_copy_image">העתקת תמונה</string>
     <string name="preview_image_copied">התמונה הועתקה</string>
@@ -1013,7 +1026,6 @@
     <string name="message_download_queued">ההורדה נכנסה לתור</string>
     <string name="message_key_backup_saved">גיבוי המפתח נשמר ב־Telegram</string>
     <string name="message_key_restored">מפתח ההצפנה שוחזר, מאנדקס מחדש</string>
-    <string name="message_moved_count">הועברו %1$d</string>
     <string name="message_moved_to_trash">הועבר לאשפה</string>
     <string name="message_folder_deleted">התיקייה הזו נמחקה</string>
     <string name="message_folder_merged">התיקייה הזאת מוזגה עם תיקייה אחרת בעלת אותו שם</string>

@@ -63,6 +63,30 @@
         <item quantity="many">Usunięto kopie lokalne: %1$d</item>
         <item quantity="other">Usunięto kopie lokalne: %1$d</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="one">Skopiowano %1$d plik</item>
+        <item quantity="few">Skopiowano %1$d pliki</item>
+        <item quantity="many">Skopiowano %1$d plików</item>
+        <item quantity="other">Skopiowano %1$d pliku</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="one">Skopiowano %1$d z %2$d pliku</item>
+        <item quantity="few">Skopiowano %1$d z %2$d plików</item>
+        <item quantity="many">Skopiowano %1$d z %2$d plików</item>
+        <item quantity="other">Skopiowano %1$d z %2$d pliku</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="one">Przeniesiono %1$d plik</item>
+        <item quantity="few">Przeniesiono %1$d pliki</item>
+        <item quantity="many">Przeniesiono %1$d plików</item>
+        <item quantity="other">Przeniesiono %1$d pliku</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="one">Przeniesiono %1$d element</item>
+        <item quantity="few">Przeniesiono %1$d elementy</item>
+        <item quantity="many">Przeniesiono %1$d elementów</item>
+        <item quantity="other">Przeniesiono %1$d elementu</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="one">Zachowano pliki dostępne offline: %1$d</item>
         <item quantity="few">Zachowano pliki dostępne offline: %1$d</item>
@@ -449,8 +473,6 @@
     <string name="files_sort_size">Rozmiar</string>
     <string name="files_sort_type">Typ</string>
     <string name="files_unhide">Pokaż</string>
-    <string name="files_copied_all">Skopiowano: %1$d</string>
-    <string name="files_copied_partial">Skopiowano %1$d z %2$d</string>
     <string name="files_cut_count">Wycięto: %1$d. Otwórz folder i naciśnij Ctrl+V, aby je tam przenieść</string>
     <string name="files_cut">Wytnij</string>
     <string name="files_paste">Wklej</string>
@@ -571,7 +593,6 @@
     <string name="preview_removed_favorites">Usunięto z ulubionych</string>
     <string name="preview_requires_download">Ten plik ma %1$s i nie jest pobrany na to urządzenie.</string>
     <string name="preview_share_chooser_title">Udostępnij</string>
-    <string name="preview_share_copy">Udostępnij kopię</string>
     <string name="preview_open_with">Otwórz za pomocą</string>
     <string name="preview_copy_image">Kopiuj obraz</string>
     <string name="preview_image_copied">Skopiowano obraz</string>
@@ -1057,7 +1078,6 @@
     <string name="message_download_queued">Dodano do kolejki pobierania</string>
     <string name="message_key_backup_saved">Kopia zapasowa klucza zapisana w Telegramie</string>
     <string name="message_key_restored">Przywrócono klucz szyfrowania, ponowne indeksowanie</string>
-    <string name="message_moved_count">Przeniesiono: %1$d</string>
     <string name="message_moved_to_trash">Przeniesiono do kosza</string>
     <string name="message_folder_deleted">Ten folder został usunięty</string>
     <string name="message_folder_merged">Ten folder został scalony z innym folderem o tej samej nazwie</string>

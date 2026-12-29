@@ -81,6 +81,38 @@
         <item quantity="many">تمت إزالة %1$d من النسخ المحلية</item>
         <item quantity="other">تمت إزالة %1$d من النسخ المحلية</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="zero">تم نسخ %1$d ملف</item>
+        <item quantity="one">تم نسخ ملف واحد</item>
+        <item quantity="two">تم نسخ ملفين</item>
+        <item quantity="few">تم نسخ %1$d ملفات</item>
+        <item quantity="many">تم نسخ %1$d ملفًا</item>
+        <item quantity="other">تم نسخ %1$d ملف</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="zero">تم نسخ %1$d من %2$d ملف</item>
+        <item quantity="one">تم نسخ %1$d من ملف واحد</item>
+        <item quantity="two">تم نسخ %1$d من ملفين</item>
+        <item quantity="few">تم نسخ %1$d من %2$d ملفات</item>
+        <item quantity="many">تم نسخ %1$d من %2$d ملفًا</item>
+        <item quantity="other">تم نسخ %1$d من %2$d ملف</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="zero">تم نقل %1$d ملف</item>
+        <item quantity="one">تم نقل ملف واحد</item>
+        <item quantity="two">تم نقل ملفين</item>
+        <item quantity="few">تم نقل %1$d ملفات</item>
+        <item quantity="many">تم نقل %1$d ملفًا</item>
+        <item quantity="other">تم نقل %1$d ملف</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="zero">تم نقل %1$d عنصر</item>
+        <item quantity="one">تم نقل عنصر واحد</item>
+        <item quantity="two">تم نقل عنصرين</item>
+        <item quantity="few">تم نقل %1$d عناصر</item>
+        <item quantity="many">تم نقل %1$d عنصرًا</item>
+        <item quantity="other">تم نقل %1$d عنصر</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="zero">تم الإبقاء على %1$d ملف متاح بلا إنترنت</item>
         <item quantity="one">تم الإبقاء على %1$d ملف متاح بلا إنترنت</item>
@@ -493,8 +525,6 @@
     <string name="files_sort_size">الحجم</string>
     <string name="files_sort_type">النوع</string>
     <string name="files_unhide">إلغاء الإخفاء</string>
-    <string name="files_copied_all">تم نسخ %1$d</string>
-    <string name="files_copied_partial">تم نسخ %1$d من %2$d</string>
     <string name="files_cut_count">تم قص %1$d. افتح مجلدًا واضغط Ctrl+V لنقلها إليه</string>
     <string name="files_cut">قص</string>
     <string name="files_paste">لصق</string>
@@ -615,7 +645,6 @@
     <string name="preview_removed_favorites">تمت الإزالة من المفضلة</string>
     <string name="preview_requires_download">حجم هذا الملف %1$s وهو غير منزّل على هذا الجهاز.</string>
     <string name="preview_share_chooser_title">مشاركة</string>
-    <string name="preview_share_copy">مشاركة نسخة</string>
     <string name="preview_open_with">فتح باستخدام</string>
     <string name="preview_copy_image">نسخ الصورة</string>
     <string name="preview_image_copied">تم نسخ الصورة</string>
@@ -1101,7 +1130,6 @@
     <string name="message_download_queued">التنزيل في قائمة الانتظار</string>
     <string name="message_key_backup_saved">تم حفظ النسخة الاحتياطية للمفتاح في Telegram</string>
     <string name="message_key_restored">تمت استعادة مفتاح التشفير، جارٍ إعادة الفهرسة</string>
-    <string name="message_moved_count">تم نقل %1$d</string>
     <string name="message_moved_to_trash">تم النقل إلى سلة المهملات</string>
     <string name="message_folder_deleted">تم حذف هذا المجلد</string>
     <string name="message_folder_merged">تم دمج هذا المجلد مع مجلد آخر بالاسم نفسه</string>

@@ -45,6 +45,22 @@
         <item quantity="one">%1$d yerel kopya kaldırıldı</item>
         <item quantity="other">%1$d yerel kopya kaldırıldı</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="one">%1$d dosya kopyalandı</item>
+        <item quantity="other">%1$d dosya kopyalandı</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="one">%1$d / %2$d dosya kopyalandı</item>
+        <item quantity="other">%1$d / %2$d dosya kopyalandı</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="one">%1$d dosya taşındı</item>
+        <item quantity="other">%1$d dosya taşındı</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="one">%1$d öğe taşındı</item>
+        <item quantity="other">%1$d öğe taşındı</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="one">Çevrimdışı kullanılabilir %1$d dosya tutuldu</item>
         <item quantity="other">Çevrimdışı kullanılabilir %1$d dosya tutuldu</item>
@@ -405,8 +421,6 @@
     <string name="files_sort_size">Boyut</string>
     <string name="files_sort_type">Tür</string>
     <string name="files_unhide">Göster</string>
-    <string name="files_copied_all">%1$d öğe kopyalandı</string>
-    <string name="files_copied_partial">%1$d / %2$d öğe kopyalandı</string>
     <string name="files_cut_count">%1$d öğe kesildi. Oraya taşımak için bir klasör açıp Ctrl+V'ye basın</string>
     <string name="files_cut">Kes</string>
     <string name="files_paste">Yapıştır</string>
@@ -527,7 +541,6 @@
     <string name="preview_removed_favorites">Favorilerden kaldırıldı</string>
     <string name="preview_requires_download">Bu dosya %1$s boyutunda ve bu cihaza indirilmedi.</string>
     <string name="preview_share_chooser_title">Paylaş</string>
-    <string name="preview_share_copy">Kopyasını paylaş</string>
     <string name="preview_open_with">Birlikte aç</string>
     <string name="preview_copy_image">Görseli kopyala</string>
     <string name="preview_image_copied">Görsel kopyalandı</string>
@@ -1013,7 +1026,6 @@
     <string name="message_download_queued">İndirme sıraya alındı</string>
     <string name="message_key_backup_saved">Anahtar yedeği Telegram'a kaydedildi</string>
     <string name="message_key_restored">Şifreleme anahtarı geri yüklendi, yeniden dizine ekleniyor</string>
-    <string name="message_moved_count">%1$d öğe taşındı</string>
     <string name="message_moved_to_trash">Çöp kutusuna taşındı</string>
     <string name="message_folder_deleted">Bu klasör silindi</string>
     <string name="message_folder_merged">Bu klasör aynı adlı başka bir klasörle birleştirildi</string>

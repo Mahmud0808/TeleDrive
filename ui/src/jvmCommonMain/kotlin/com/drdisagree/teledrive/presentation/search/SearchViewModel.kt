@@ -235,7 +235,7 @@ class SearchViewModel(
         viewModelScope.launch {
             when (val result = fileRepository.moveFiles(ids, targetFolderId)) {
                 is AppResult.Success ->
-                    notices.post(UiText.Resource(Res.string.message_moved_count, ids.size))
+                    notices.post(UiText.PluralResource(Res.plurals.message_moved_count, ids.size, ids.size))
 
                 is AppResult.Failure -> notices.post(result.error.toUiText())
             }
@@ -250,9 +250,9 @@ class SearchViewModel(
             when (val result = fileRepository.copyFiles(ids, targetFolderId)) {
                 is AppResult.Success -> notices.post(
                     if (result.value == ids.size) {
-                        UiText.Resource(Res.string.files_copied_all, result.value)
+                        UiText.PluralResource(Res.plurals.files_copied_all, result.value, result.value)
                     } else {
-                        UiText.Resource(Res.string.files_copied_partial, result.value, ids.size)
+                        UiText.PluralResource(Res.plurals.files_copied_partial, ids.size, result.value, ids.size)
                     }
                 )
 

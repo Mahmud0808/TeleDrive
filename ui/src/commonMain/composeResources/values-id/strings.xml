@@ -44,6 +44,18 @@
     <plurals name="files_removed_local_copies">
         <item quantity="other">%1$d salinan lokal dihapus</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="other">%1$d file disalin</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="other">%1$d dari %2$d file disalin</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="other">%1$d file dipindahkan</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="other">%1$d item dipindahkan</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="other">%1$d file tetap dipertahankan tersedia offline</item>
     </plurals>
@@ -401,8 +413,6 @@
     <string name="files_sort_size">Ukuran</string>
     <string name="files_sort_type">Tipe</string>
     <string name="files_unhide">Tampilkan</string>
-    <string name="files_copied_all">%1$d disalin</string>
-    <string name="files_copied_partial">%1$d dari %2$d disalin</string>
     <string name="files_cut_count">%1$d dipotong. Buka folder dan tekan Ctrl+V untuk menempelkannya.</string>
     <string name="files_cut">Potong</string>
     <string name="files_paste">Tempel</string>
@@ -523,7 +533,6 @@
     <string name="preview_removed_favorites">Dihapus dari favorit</string>
     <string name="preview_requires_download">File ini berukuran %1$s dan belum diunduh di perangkat ini.</string>
     <string name="preview_share_chooser_title">Bagikan</string>
-    <string name="preview_share_copy">Bagikan salinan</string>
     <string name="preview_open_with">Buka dengan</string>
     <string name="preview_copy_image">Salin gambar</string>
     <string name="preview_image_copied">Gambar disalin</string>
@@ -1015,7 +1024,6 @@
     <string name="message_download_queued">Dimasukkan ke antrean unduhan</string>
     <string name="message_key_backup_saved">Cadangan kunci berhasil disimpan di Telegram</string>
     <string name="message_key_restored">Kunci enkripsi berhasil dipulihkan, sedang mengindeks ulang...</string>
-    <string name="message_moved_count">%1$d dipindahkan</string>
     <string name="message_moved_to_trash">Dipindahkan ke tempat sampah</string>
     <string name="message_folder_deleted">Folder ini telah dihapus</string>
     <string name="message_folder_merged">Folder ini digabungkan dengan folder lain yang bernama sama</string>

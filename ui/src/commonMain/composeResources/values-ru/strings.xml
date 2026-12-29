@@ -63,6 +63,30 @@
         <item quantity="many">Удалено локальных копий: %1$d</item>
         <item quantity="other">Удалено локальных копий: %1$d</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="one">Скопирован %1$d файл</item>
+        <item quantity="few">Скопировано %1$d файла</item>
+        <item quantity="many">Скопировано %1$d файлов</item>
+        <item quantity="other">Скопировано %1$d файла</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="one">Скопировано %1$d из %2$d файла</item>
+        <item quantity="few">Скопировано %1$d из %2$d файлов</item>
+        <item quantity="many">Скопировано %1$d из %2$d файлов</item>
+        <item quantity="other">Скопировано %1$d из %2$d файла</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="one">Перемещён %1$d файл</item>
+        <item quantity="few">Перемещено %1$d файла</item>
+        <item quantity="many">Перемещено %1$d файлов</item>
+        <item quantity="other">Перемещено %1$d файла</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="one">Перемещён %1$d элемент</item>
+        <item quantity="few">Перемещено %1$d элемента</item>
+        <item quantity="many">Перемещено %1$d элементов</item>
+        <item quantity="other">Перемещено %1$d элемента</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="one">Сохранено файлов, доступных офлайн: %1$d</item>
         <item quantity="few">Сохранено файлов, доступных офлайн: %1$d</item>
@@ -449,8 +473,6 @@
     <string name="files_sort_size">Размер</string>
     <string name="files_sort_type">Тип</string>
     <string name="files_unhide">Показать</string>
-    <string name="files_copied_all">Скопировано %1$d</string>
-    <string name="files_copied_partial">Скопировано %1$d из %2$d</string>
     <string name="files_cut_count">Вырезано: %1$d. Откройте папку и нажмите Ctrl+V, чтобы переместить их туда</string>
     <string name="files_cut">Вырезать</string>
     <string name="files_paste">Вставить</string>
@@ -571,7 +593,6 @@
     <string name="preview_removed_favorites">Убрано из избранного</string>
     <string name="preview_requires_download">Этот файл весит %1$s и еще не скачан на устройство.</string>
     <string name="preview_share_chooser_title">Поделиться</string>
-    <string name="preview_share_copy">Поделиться копией</string>
     <string name="preview_open_with">Открыть с помощью</string>
     <string name="preview_copy_image">Копировать изображение</string>
     <string name="preview_image_copied">Изображение скопировано</string>
@@ -1057,7 +1078,6 @@
     <string name="message_download_queued">Скачивание добавлено в очередь</string>
     <string name="message_key_backup_saved">Копия ключа сохранена в Telegram</string>
     <string name="message_key_restored">Ключ шифрования восстановлен, переиндексация</string>
-    <string name="message_moved_count">Перемещено %1$d</string>
     <string name="message_moved_to_trash">Перемещено в корзину</string>
     <string name="message_folder_deleted">Эта папка удалена</string>
     <string name="message_folder_merged">Эта папка объединена с другой папкой с таким же именем</string>

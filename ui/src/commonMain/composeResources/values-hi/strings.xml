@@ -45,6 +45,22 @@
         <item quantity="one">%1$d लोकल कॉपी हटाई गई</item>
         <item quantity="other">%1$d लोकल कॉपी हटाई गईं</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="one">%1$d फ़ाइल कॉपी की गई</item>
+        <item quantity="other">%1$d फ़ाइलें कॉपी की गईं</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="one">%2$d में से %1$d फ़ाइल कॉपी की गई</item>
+        <item quantity="other">%2$d में से %1$d फ़ाइलें कॉपी की गईं</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="one">%1$d फ़ाइल मूव की गई</item>
+        <item quantity="other">%1$d फ़ाइलें मूव की गईं</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="one">%1$d आइटम मूव किया गया</item>
+        <item quantity="other">%1$d आइटम मूव किए गए</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="one">ऑफ़लाइन उपलब्ध %1$d फ़ाइल रखी गई</item>
         <item quantity="other">ऑफ़लाइन उपलब्ध %1$d फ़ाइलें रखी गईं</item>
@@ -405,8 +421,6 @@
     <string name="files_sort_size">साइज़</string>
     <string name="files_sort_type">टाइप</string>
     <string name="files_unhide">दिखाएं</string>
-    <string name="files_copied_all">%1$d कॉपी की गईं</string>
-    <string name="files_copied_partial">%2$d में से %1$d कॉपी की गईं</string>
     <string name="files_cut_count">%1$d कट की गईं। किसी फ़ोल्डर को खोलें और उन्हें वहां मूव करने के लिए Ctrl+V दबाएं</string>
     <string name="files_cut">कट करें</string>
     <string name="files_paste">पेस्ट करें</string>
@@ -527,7 +541,6 @@
     <string name="preview_removed_favorites">पसंदीदा से हटाया गया</string>
     <string name="preview_requires_download">यह फ़ाइल %1$s की है और इस डिवाइस पर डाउनलोड नहीं है।</string>
     <string name="preview_share_chooser_title">शेयर करें</string>
-    <string name="preview_share_copy">कॉपी शेयर करें</string>
     <string name="preview_open_with">इसके साथ खोलें</string>
     <string name="preview_copy_image">इमेज कॉपी करें</string>
     <string name="preview_image_copied">इमेज कॉपी हो गई</string>
@@ -1013,7 +1026,6 @@
     <string name="message_download_queued">डाउनलोड कतार में</string>
     <string name="message_key_backup_saved">की का बैकअप Telegram में सेव हो गया</string>
     <string name="message_key_restored">एन्क्रिप्शन की रीस्टोर हो गई, फिर से इंडेक्स हो रहा है</string>
-    <string name="message_moved_count">%1$d मूव किए गए</string>
     <string name="message_moved_to_trash">ट्रैश में ले जाया गया</string>
     <string name="message_folder_deleted">यह फ़ोल्डर डिलीट कर दिया गया</string>
     <string name="message_folder_merged">यह फ़ोल्डर उसी नाम के दूसरे फ़ोल्डर के साथ मर्ज कर दिया गया</string>

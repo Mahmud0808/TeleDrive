@@ -54,6 +54,26 @@
         <item quantity="many">%1$d copies locales supprimées</item>
         <item quantity="other">%1$d copies locales supprimées</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="one">%1$d fichier copié</item>
+        <item quantity="many">%1$d fichiers copiés</item>
+        <item quantity="other">%1$d fichiers copiés</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="one">%1$d sur %2$d fichier copié</item>
+        <item quantity="many">%1$d sur %2$d fichiers copiés</item>
+        <item quantity="other">%1$d sur %2$d fichiers copiés</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="one">%1$d fichier déplacé</item>
+        <item quantity="many">%1$d fichiers déplacés</item>
+        <item quantity="other">%1$d fichiers déplacés</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="one">%1$d élément déplacé</item>
+        <item quantity="many">%1$d éléments déplacés</item>
+        <item quantity="other">%1$d éléments déplacés</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="one">%1$d fichier disponible hors connexion conservé</item>
         <item quantity="many">%1$d fichiers disponibles hors connexion conservés</item>
@@ -427,8 +447,6 @@
     <string name="files_sort_size">Taille</string>
     <string name="files_sort_type">Type</string>
     <string name="files_unhide">Afficher</string>
-    <string name="files_copied_all">%1$d copié(s)</string>
-    <string name="files_copied_partial">%1$d copié(s) sur %2$d</string>
     <string name="files_cut_count">%1$d coupé(s). Ouvrez un dossier et appuyez sur Ctrl+V pour les y déplacer</string>
     <string name="files_cut">Couper</string>
     <string name="files_paste">Coller</string>
@@ -549,7 +567,6 @@
     <string name="preview_removed_favorites">Retiré des favoris</string>
     <string name="preview_requires_download">Ce fichier fait %1$s et n'est pas téléchargé sur cet appareil.</string>
     <string name="preview_share_chooser_title">Partager</string>
-    <string name="preview_share_copy">Partager une copie</string>
     <string name="preview_open_with">Ouvrir avec</string>
     <string name="preview_copy_image">Copier l'image</string>
     <string name="preview_image_copied">Image copiée</string>
@@ -1035,7 +1052,6 @@
     <string name="message_download_queued">Téléchargement en attente</string>
     <string name="message_key_backup_saved">Sauvegarde de la clé enregistrée dans Telegram</string>
     <string name="message_key_restored">Clé de chiffrement restaurée, réindexation</string>
-    <string name="message_moved_count">%1$d déplacé(s)</string>
     <string name="message_moved_to_trash">Placé dans la corbeille</string>
     <string name="message_folder_deleted">Ce dossier a été supprimé</string>
     <string name="message_folder_merged">Ce dossier a été fusionné avec un autre dossier du même nom</string>

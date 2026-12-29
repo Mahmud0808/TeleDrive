@@ -63,6 +63,7 @@ import com.drdisagree.teledrive.resources.files_sync_result
 import com.drdisagree.teledrive.resources.message_folder_deleted
 import com.drdisagree.teledrive.resources.message_folder_merged
 import com.drdisagree.teledrive.resources.message_moved_count
+import com.drdisagree.teledrive.resources.message_moved_items_count
 import com.drdisagree.teledrive.resources.message_moved_to_trash_count
 import com.drdisagree.teledrive.resources.message_nothing_to_download
 import com.drdisagree.teledrive.resources.note_not_editable
@@ -629,10 +630,12 @@ class FilesViewModel(
             }
 
             if (failures == 0) _messages.tryEmit(
-                UiText.Resource(
-                    Res.string.message_moved_count,
-                    ids.size + folderIds.size
-                )
+                if (folderIds.isEmpty()) {
+                    UiText.PluralResource(Res.plurals.message_moved_count, ids.size, ids.size)
+                } else {
+                    val total = ids.size + folderIds.size
+                    UiText.PluralResource(Res.plurals.message_moved_items_count, total, total)
+                }
             )
         }
     }
@@ -646,9 +649,9 @@ class FilesViewModel(
             when (val result = fileRepository.copyFiles(ids, targetFolderId)) {
                 is AppResult.Success -> _messages.tryEmit(
                     if (result.value == ids.size) {
-                        UiText.Resource(Res.string.files_copied_all, result.value)
+                        UiText.PluralResource(Res.plurals.files_copied_all, result.value, result.value)
                     } else {
-                        UiText.Resource(Res.string.files_copied_partial, result.value, ids.size)
+                        UiText.PluralResource(Res.plurals.files_copied_partial, ids.size, result.value, ids.size)
                     }
                 )
 

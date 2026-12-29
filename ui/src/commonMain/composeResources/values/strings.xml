@@ -45,6 +45,22 @@
         <item quantity="one">Removed %1$d local copy</item>
         <item quantity="other">Removed %1$d local copies</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="one">Copied %1$d file</item>
+        <item quantity="other">Copied %1$d files</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="one">Copied %1$d of %2$d file</item>
+        <item quantity="other">Copied %1$d of %2$d files</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="one">Moved %1$d file</item>
+        <item quantity="other">Moved %1$d files</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="one">Moved %1$d item</item>
+        <item quantity="other">Moved %1$d items</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="one">Kept %1$d file that is available offline</item>
         <item quantity="other">Kept %1$d files that are available offline</item>
@@ -405,8 +421,6 @@
     <string name="files_sort_size">Size</string>
     <string name="files_sort_type">Type</string>
     <string name="files_unhide">Unhide</string>
-    <string name="files_copied_all">Copied %1$d</string>
-    <string name="files_copied_partial">Copied %1$d of %2$d</string>
     <string name="files_cut_count">Cut %1$d. Open a folder and press Ctrl+V to move them there</string>
     <string name="files_cut">Cut</string>
     <string name="files_paste">Paste</string>
@@ -527,7 +541,6 @@
     <string name="preview_removed_favorites">Removed from favorites</string>
     <string name="preview_requires_download">This file is %1$s and is not downloaded on this device.</string>
     <string name="preview_share_chooser_title">Share</string>
-    <string name="preview_share_copy">Share a copy</string>
     <string name="preview_open_with">Open with</string>
     <string name="preview_copy_image">Copy image</string>
     <string name="preview_image_copied">Image copied</string>
@@ -1013,7 +1026,6 @@
     <string name="message_download_queued">Download queued</string>
     <string name="message_key_backup_saved">Key backup saved to Telegram</string>
     <string name="message_key_restored">Encryption key restored, reindexing</string>
-    <string name="message_moved_count">Moved %1$d</string>
     <string name="message_moved_to_trash">Moved to trash</string>
     <string name="message_folder_deleted">This folder was deleted</string>
     <string name="message_folder_merged">This folder was merged with another folder of the same name</string>

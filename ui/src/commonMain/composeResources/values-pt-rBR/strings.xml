@@ -45,6 +45,22 @@
         <item quantity="one">%1$d cópia local removida</item>
         <item quantity="other">%1$d cópias locais removidas</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="one">%1$d arquivo copiado</item>
+        <item quantity="other">%1$d arquivos copiados</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="one">%1$d de %2$d arquivo copiado</item>
+        <item quantity="other">%1$d de %2$d arquivos copiados</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="one">%1$d arquivo movido</item>
+        <item quantity="other">%1$d arquivos movidos</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="one">%1$d item movido</item>
+        <item quantity="other">%1$d itens movidos</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="one">Mantido %1$d arquivo disponível off-line</item>
         <item quantity="other">Mantidos %1$d arquivos disponíveis off-line</item>
@@ -405,8 +421,6 @@
     <string name="files_sort_size">Tamanho</string>
     <string name="files_sort_type">Tipo</string>
     <string name="files_unhide">Reexibir</string>
-    <string name="files_copied_all">%1$d copiados</string>
-    <string name="files_copied_partial">%1$d de %2$d copiados</string>
     <string name="files_cut_count">%1$d recortados. Abra uma pasta e pressione Ctrl+V para movê-los para lá</string>
     <string name="files_cut">Recortar</string>
     <string name="files_paste">Colar</string>
@@ -527,7 +541,6 @@
     <string name="preview_removed_favorites">Removido dos favoritos</string>
     <string name="preview_requires_download">Este arquivo tem %1$s e não foi baixado neste dispositivo.</string>
     <string name="preview_share_chooser_title">Compartilhar</string>
-    <string name="preview_share_copy">Compartilhar uma cópia</string>
     <string name="preview_open_with">Abrir com</string>
     <string name="preview_copy_image">Copiar imagem</string>
     <string name="preview_image_copied">Imagem copiada</string>
@@ -1013,7 +1026,6 @@
     <string name="message_download_queued">Download adicionado à fila</string>
     <string name="message_key_backup_saved">Backup da chave salvo no Telegram</string>
     <string name="message_key_restored">Chave de criptografia restaurada; reindexando</string>
-    <string name="message_moved_count">%1$d movidos</string>
     <string name="message_moved_to_trash">Movido para a lixeira</string>
     <string name="message_folder_deleted">Esta pasta foi excluída</string>
     <string name="message_folder_merged">Esta pasta foi mesclada com outra pasta de mesmo nome</string>

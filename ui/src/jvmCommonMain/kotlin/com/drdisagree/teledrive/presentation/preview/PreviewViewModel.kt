@@ -10,6 +10,7 @@ import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.media.LocalStreamServer
 import com.drdisagree.teledrive.core.media.MediaSourceFactory
 import com.drdisagree.teledrive.domain.model.DriveFile
+import com.drdisagree.teledrive.domain.model.DriveFolder
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
@@ -22,9 +23,13 @@ import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.UserNotices
+import com.drdisagree.teledrive.presentation.common.folderPathOf
 import com.drdisagree.teledrive.presentation.common.toUiText
+import com.drdisagree.teledrive.presentation.components.FileInfoTarget
 import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.resources.Res
+import com.drdisagree.teledrive.resources.files_kept_offline_copies
+import com.drdisagree.teledrive.resources.files_share_needs_local
 import com.drdisagree.teledrive.resources.message_download_queued
 import com.drdisagree.teledrive.resources.message_file_deleted
 import com.drdisagree.teledrive.resources.message_moved_to_trash
@@ -40,6 +45,7 @@ import com.drdisagree.teledrive.resources.preview_unarchived
 import com.drdisagree.teledrive.resources.preview_unhidden
 import java.io.File
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -58,7 +64,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PreviewViewModel(
@@ -71,7 +79,8 @@ class PreviewViewModel(
     private val mediaSourceFactory: MediaSourceFactory,
     private val localStreamServer: LocalStreamServer,
     private val notices: UserNotices,
-    private val playbackPositions: PlaybackPositionRepository
+    private val playbackPositions: PlaybackPositionRepository,
+    private val fileActions: PreviewFileActions
 ) : ViewModel() {
 
     private val route: Route.Preview = savedStateHandle.toRoute()
@@ -82,8 +91,8 @@ class PreviewViewModel(
     private val _messages = MutableSharedFlow<UiText>(extraBufferCapacity = 8)
     val messages = _messages.asSharedFlow()
 
-    private val _infoTarget = MutableStateFlow<DriveFile?>(null)
-    val infoTarget: StateFlow<DriveFile?> = _infoTarget.asStateFlow()
+    private val _infoTarget = MutableStateFlow<FileInfoTarget?>(null)
+    val infoTarget: StateFlow<FileInfoTarget?> = _infoTarget.asStateFlow()
 
     private val contentCache = mutableMapOf<String, StateFlow<PreviewContent>>()
 
@@ -340,11 +349,16 @@ class PreviewViewModel(
                         _deleteConsentRequests.tryEmit(consent)
                     } else {
                         pendingLocalCopyId = null
+                        val kept = result.value.keptOffline
                         _messages.tryEmit(
-                            if (result.value.deletedCount > 0) {
-                                UiText.Resource(Res.string.preview_local_copy_removed)
-                            } else {
-                                UiText.Resource(Res.string.preview_nothing_to_remove)
+                            when {
+                                result.value.deletedCount > 0 ->
+                                    UiText.Resource(Res.string.preview_local_copy_removed)
+
+                                kept > 0 ->
+                                    UiText.PluralResource(Res.plurals.files_kept_offline_copies, kept, kept)
+
+                                else -> UiText.Resource(Res.string.preview_nothing_to_remove)
                             }
                         )
                     }
@@ -406,6 +420,45 @@ class PreviewViewModel(
         }
     }
 
+    fun move(file: DriveFile, targetFolderId: String?) =
+        finishAfterClose(file.id) { fileActions.move(file.id, targetFolderId) }
+
+    fun copy(file: DriveFile, targetFolderId: String?) =
+        finishAfterClose(file.id) { fileActions.copy(file.id, targetFolderId) }
+
+    fun setAvailableOffline(file: DriveFile, available: Boolean) =
+        finishAfterClose(file.id) { fileActions.setAvailableOffline(file.id, available) }
+
+    private fun finishAfterClose(fileId: String, action: suspend () -> UiText?) {
+        viewModelScope.launch {
+            val preview = this
+
+            withContext(NonCancellable) {
+                val message = action()
+                refreshFile(fileId)
+
+                when {
+                    message == null -> Unit
+                    preview.isActive -> _messages.tryEmit(message)
+                    else -> notices.post(message)
+                }
+            }
+        }
+    }
+
+    suspend fun childFolders(parentId: String?): List<DriveFolder> = fileActions.childFolders(parentId)
+
+    suspend fun createFolderIn(parentId: String?, name: String): Boolean {
+        val failure = fileActions.createFolder(parentId, name)
+        failure?.let { _messages.tryEmit(it) }
+
+        return failure == null
+    }
+
+    fun explainShareNeedsLocalCopy() {
+        _messages.tryEmit(UiText.Resource(Res.string.files_share_needs_local))
+    }
+
     fun moveToTrash(file: DriveFile) {
         removedHere += file.id
 
@@ -441,7 +494,8 @@ class PreviewViewModel(
 
     fun showInfo(file: DriveFile) {
         viewModelScope.launch {
-            _infoTarget.update { fileRepository.getFile(file.id) ?: file }
+            val latest = fileRepository.getFile(file.id) ?: file
+            _infoTarget.value = FileInfoTarget(latest, fileRepository.folderPathOf(latest.folderId))
         }
     }
 

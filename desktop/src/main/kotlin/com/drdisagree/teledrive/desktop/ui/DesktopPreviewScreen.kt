@@ -67,6 +67,7 @@ import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.components.RenameDialog
 import com.drdisagree.teledrive.presentation.platform.LocalImageClipboard
+import com.drdisagree.teledrive.presentation.preview.PreviewFolderPicker
 import com.drdisagree.teledrive.presentation.preview.PreviewViewModel
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_actions
@@ -130,6 +131,8 @@ fun DesktopPreviewScreen(
     val infoTarget by viewModel.infoTarget.collectAsState()
     var showOverflow by remember { mutableStateOf(false) }
     var renameTarget by remember { mutableStateOf<DriveFile?>(null) }
+    var moveTarget by remember { mutableStateOf<DriveFile?>(null) }
+    var copyTarget by remember { mutableStateOf<DriveFile?>(null) }
     var trashTarget by remember { mutableStateOf<DriveFile?>(null) }
     var playerChromeVisible by remember { mutableStateOf(true) }
     val playerKeys = remember { PlayerKeys() }
@@ -240,6 +243,8 @@ fun DesktopPreviewScreen(
                                 viewModel = viewModel,
                                 onDismiss = { showOverflow = false },
                                 onRename = { renameTarget = it },
+                                onMove = { moveTarget = it },
+                                onCopy = { copyTarget = it },
                                 onTrash = { trashTarget = it },
                                 onPlayInAnotherApp = playInAnotherApp,
                                 onOpenExternally = openWithSystemApp,
@@ -317,7 +322,7 @@ fun DesktopPreviewScreen(
             }
 
             AnimatedVisibility(
-                visible = playerChromeVisible,
+                visible = playerChromeVisible || showOverflow,
                 enter = fadeIn(),
                 exit = fadeOut(),
                 modifier = Modifier.align(Alignment.TopCenter)
@@ -358,6 +363,24 @@ fun DesktopPreviewScreen(
         )
     }
 
+    moveTarget?.let { target ->
+        PreviewFolderPicker(
+            file = target,
+            moving = true,
+            viewModel = viewModel,
+            onDismiss = { moveTarget = null }
+        )
+    }
+
+    copyTarget?.let { target ->
+        PreviewFolderPicker(
+            file = target,
+            moving = false,
+            viewModel = viewModel,
+            onDismiss = { copyTarget = null }
+        )
+    }
+
     trashTarget?.let { target ->
         ConfirmDialog(
             title = stringResource(Res.string.preview_move_to_trash),
@@ -372,7 +395,11 @@ fun DesktopPreviewScreen(
         )
     }
 
-    infoTarget?.let { target ->
-        FileInfoSheet(file = target, onDismiss = viewModel::dismissInfo)
+    infoTarget?.let { info ->
+        FileInfoSheet(
+            file = info.file,
+            onDismiss = viewModel::dismissInfo,
+            folderPath = info.folderPath
+        )
     }
 }

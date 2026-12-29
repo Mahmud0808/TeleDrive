@@ -45,6 +45,22 @@
         <item quantity="one">Se quitó %1$d copia local</item>
         <item quantity="other">Se quitaron %1$d copias locales</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="one">Se copió %1$d archivo</item>
+        <item quantity="other">Se copiaron %1$d archivos</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="one">Se copiaron %1$d de %2$d archivo</item>
+        <item quantity="other">Se copiaron %1$d de %2$d archivos</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="one">Se movió %1$d archivo</item>
+        <item quantity="other">Se movieron %1$d archivos</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="one">Se movió %1$d elemento</item>
+        <item quantity="other">Se movieron %1$d elementos</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="one">Se conservó %1$d archivo disponible sin conexión</item>
         <item quantity="other">Se conservaron %1$d archivos disponibles sin conexión</item>
@@ -405,8 +421,6 @@
     <string name="files_sort_size">Tamaño</string>
     <string name="files_sort_type">Tipo</string>
     <string name="files_unhide">Mostrar</string>
-    <string name="files_copied_all">Se copiaron %1$d</string>
-    <string name="files_copied_partial">Se copiaron %1$d de %2$d</string>
     <string name="files_cut_count">Se cortaron %1$d. Abre una carpeta y pulsa Ctrl+V para moverlos allí</string>
     <string name="files_cut">Cortar</string>
     <string name="files_paste">Pegar</string>
@@ -527,7 +541,6 @@
     <string name="preview_removed_favorites">Quitado de favoritos</string>
     <string name="preview_requires_download">Este archivo ocupa %1$s y no está descargado en este dispositivo.</string>
     <string name="preview_share_chooser_title">Compartir</string>
-    <string name="preview_share_copy">Compartir una copia</string>
     <string name="preview_open_with">Abrir con</string>
     <string name="preview_copy_image">Copiar imagen</string>
     <string name="preview_image_copied">Imagen copiada</string>
@@ -1013,7 +1026,6 @@
     <string name="message_download_queued">Descarga en cola</string>
     <string name="message_key_backup_saved">Respaldo de la clave guardado en Telegram</string>
     <string name="message_key_restored">Clave de cifrado restaurada, reindexando</string>
-    <string name="message_moved_count">Se movieron %1$d</string>
     <string name="message_moved_to_trash">Movido a la papelera</string>
     <string name="message_folder_deleted">Esta carpeta se eliminó</string>
     <string name="message_folder_merged">Esta carpeta se combinó con otra carpeta del mismo nombre</string>

@@ -36,6 +36,18 @@
     <plurals name="files_removed_local_copies">
         <item quantity="other">已移除 %1$d 个本地副本</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="other">已复制 %1$d 个文件</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="other">已复制 %1$d 个文件，共 %2$d 个</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="other">已移动 %1$d 个文件</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="other">已移动 %1$d 项</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="other">已保留 %1$d 个离线可用的文件</item>
     </plurals>
@@ -383,8 +395,6 @@
     <string name="files_sort_size">大小</string>
     <string name="files_sort_type">类型</string>
     <string name="files_unhide">取消隐藏</string>
-    <string name="files_copied_all">已复制 %1$d 个</string>
-    <string name="files_copied_partial">已复制 %1$d 个，共 %2$d 个</string>
     <string name="files_cut_count">已剪切 %1$d 项，打开文件夹后按 Ctrl+V 即可移动到该处</string>
     <string name="files_cut">剪切</string>
     <string name="files_paste">粘贴</string>
@@ -505,7 +515,6 @@
     <string name="preview_removed_favorites">已从收藏中移除</string>
     <string name="preview_requires_download">此文件大小为 %1$s，且尚未下载到本设备。</string>
     <string name="preview_share_chooser_title">分享</string>
-    <string name="preview_share_copy">分享副本</string>
     <string name="preview_open_with">打开方式</string>
     <string name="preview_copy_image">复制图片</string>
     <string name="preview_image_copied">已复制图片</string>
@@ -991,7 +1000,6 @@
     <string name="message_download_queued">下载已排队</string>
     <string name="message_key_backup_saved">密钥备份已保存到 Telegram</string>
     <string name="message_key_restored">加密密钥已恢复，正在重建索引</string>
-    <string name="message_moved_count">已移动 %1$d 项</string>
     <string name="message_moved_to_trash">已移入回收站</string>
     <string name="message_folder_deleted">此文件夹已被删除</string>
     <string name="message_folder_merged">此文件夹已与另一个同名文件夹合并</string>

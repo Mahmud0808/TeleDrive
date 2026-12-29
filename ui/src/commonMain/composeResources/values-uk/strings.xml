@@ -63,6 +63,30 @@
         <item quantity="many">Видалено локальних копій: %1$d</item>
         <item quantity="other">Видалено локальних копій: %1$d</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="one">Скопійовано %1$d файл</item>
+        <item quantity="few">Скопійовано %1$d файли</item>
+        <item quantity="many">Скопійовано %1$d файлів</item>
+        <item quantity="other">Скопійовано %1$d файлу</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="one">Скопійовано %1$d з %2$d файлу</item>
+        <item quantity="few">Скопійовано %1$d з %2$d файлів</item>
+        <item quantity="many">Скопійовано %1$d з %2$d файлів</item>
+        <item quantity="other">Скопійовано %1$d з %2$d файлу</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="one">Переміщено %1$d файл</item>
+        <item quantity="few">Переміщено %1$d файли</item>
+        <item quantity="many">Переміщено %1$d файлів</item>
+        <item quantity="other">Переміщено %1$d файлу</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="one">Переміщено %1$d елемент</item>
+        <item quantity="few">Переміщено %1$d елементи</item>
+        <item quantity="many">Переміщено %1$d елементів</item>
+        <item quantity="other">Переміщено %1$d елемента</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="one">Залишено файлів, доступних офлайн: %1$d</item>
         <item quantity="few">Залишено файлів, доступних офлайн: %1$d</item>
@@ -449,8 +473,6 @@
     <string name="files_sort_size">Розмір</string>
     <string name="files_sort_type">Тип</string>
     <string name="files_unhide">Показати</string>
-    <string name="files_copied_all">Скопійовано: %1$d</string>
-    <string name="files_copied_partial">Скопійовано %1$d з %2$d</string>
     <string name="files_cut_count">Вирізано: %1$d. Відкрийте папку й натисніть Ctrl+V, щоб перемістити їх туди</string>
     <string name="files_cut">Вирізати</string>
     <string name="files_paste">Вставити</string>
@@ -571,7 +593,6 @@
     <string name="preview_removed_favorites">Прибрано з обраного</string>
     <string name="preview_requires_download">Розмір файлу %1$s, і його не завантажено на цей пристрій.</string>
     <string name="preview_share_chooser_title">Поділитися</string>
-    <string name="preview_share_copy">Поділитися копією</string>
     <string name="preview_open_with">Відкрити за допомогою</string>
     <string name="preview_copy_image">Копіювати зображення</string>
     <string name="preview_image_copied">Зображення скопійовано</string>
@@ -1057,7 +1078,6 @@
     <string name="message_download_queued">Завантаження в черзі</string>
     <string name="message_key_backup_saved">Резервну копію ключа збережено в Telegram</string>
     <string name="message_key_restored">Ключ шифрування відновлено, переіндексація</string>
-    <string name="message_moved_count">Переміщено: %1$d</string>
     <string name="message_moved_to_trash">Переміщено в кошик</string>
     <string name="message_folder_deleted">Цю папку видалено</string>
     <string name="message_folder_merged">Цю папку об'єднано з іншою папкою з такою самою назвою</string>

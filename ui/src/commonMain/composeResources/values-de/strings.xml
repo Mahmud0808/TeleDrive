@@ -45,6 +45,22 @@
         <item quantity="one">%1$d lokale Kopie entfernt</item>
         <item quantity="other">%1$d lokale Kopien entfernt</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="one">%1$d Datei kopiert</item>
+        <item quantity="other">%1$d Dateien kopiert</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="one">%1$d von %2$d Datei kopiert</item>
+        <item quantity="other">%1$d von %2$d Dateien kopiert</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="one">%1$d Datei verschoben</item>
+        <item quantity="other">%1$d Dateien verschoben</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="one">%1$d Element verschoben</item>
+        <item quantity="other">%1$d Elemente verschoben</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="one">%1$d offline verfügbare Datei behalten</item>
         <item quantity="other">%1$d offline verfügbare Dateien behalten</item>
@@ -405,8 +421,6 @@
     <string name="files_sort_size">Größe</string>
     <string name="files_sort_type">Typ</string>
     <string name="files_unhide">Einblenden</string>
-    <string name="files_copied_all">%1$d kopiert</string>
-    <string name="files_copied_partial">%1$d von %2$d kopiert</string>
     <string name="files_cut_count">%1$d ausgeschnitten. Öffnen Sie einen Ordner und drücken Sie Strg+V, um sie dorthin zu verschieben</string>
     <string name="files_cut">Ausschneiden</string>
     <string name="files_paste">Einfügen</string>
@@ -527,7 +541,6 @@
     <string name="preview_removed_favorites">Aus Favoriten entfernt</string>
     <string name="preview_requires_download">Diese Datei ist %1$s groß und nicht auf dieses Gerät heruntergeladen.</string>
     <string name="preview_share_chooser_title">Teilen</string>
-    <string name="preview_share_copy">Kopie teilen</string>
     <string name="preview_open_with">Öffnen mit</string>
     <string name="preview_copy_image">Bild kopieren</string>
     <string name="preview_image_copied">Bild kopiert</string>
@@ -1013,7 +1026,6 @@
     <string name="message_download_queued">Download in der Warteschlange</string>
     <string name="message_key_backup_saved">Schlüsselsicherung in Telegram gespeichert</string>
     <string name="message_key_restored">Verschlüsselungsschlüssel wiederhergestellt, wird neu indexiert</string>
-    <string name="message_moved_count">%1$d verschoben</string>
     <string name="message_moved_to_trash">In den Papierkorb verschoben</string>
     <string name="message_folder_deleted">Dieser Ordner wurde gelöscht</string>
     <string name="message_folder_merged">Dieser Ordner wurde mit einem anderen Ordner gleichen Namens zusammengeführt</string>

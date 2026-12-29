@@ -45,6 +45,22 @@
         <item quantity="one">%1$d نسخه محلی حذف شد</item>
         <item quantity="other">%1$d نسخه محلی حذف شد</item>
     </plurals>
+    <plurals name="files_copied_all">
+        <item quantity="one">%1$d فایل کپی شد</item>
+        <item quantity="other">%1$d فایل کپی شد</item>
+    </plurals>
+    <plurals name="files_copied_partial">
+        <item quantity="one">%1$d از %2$d فایل کپی شد</item>
+        <item quantity="other">%1$d از %2$d فایل کپی شد</item>
+    </plurals>
+    <plurals name="message_moved_count">
+        <item quantity="one">%1$d فایل منتقل شد</item>
+        <item quantity="other">%1$d فایل منتقل شد</item>
+    </plurals>
+    <plurals name="message_moved_items_count">
+        <item quantity="one">%1$d مورد منتقل شد</item>
+        <item quantity="other">%1$d مورد منتقل شد</item>
+    </plurals>
     <plurals name="files_kept_offline_copies">
         <item quantity="one">%1$d فایل که به‌صورت آفلاین در دسترس است نگه داشته شد</item>
         <item quantity="other">%1$d فایل که به‌صورت آفلاین در دسترس است نگه داشته شد</item>
@@ -405,8 +421,6 @@
     <string name="files_sort_size">اندازه</string>
     <string name="files_sort_type">نوع</string>
     <string name="files_unhide">نمایش دوباره</string>
-    <string name="files_copied_all">%1$d مورد کپی شد</string>
-    <string name="files_copied_partial">%1$d از %2$d مورد کپی شد</string>
     <string name="files_cut_count">%1$d مورد بریده شد. یک پوشه را باز کنید و Ctrl+V را بزنید تا به آنجا منتقل شوند</string>
     <string name="files_cut">برش</string>
     <string name="files_paste">چسباندن</string>
@@ -527,7 +541,6 @@
     <string name="preview_removed_favorites">از علاقه‌مندی‌ها حذف شد</string>
     <string name="preview_requires_download">حجم این فایل %1$s است و روی این دستگاه بارگیری نشده.</string>
     <string name="preview_share_chooser_title">اشتراک‌گذاری</string>
-    <string name="preview_share_copy">اشتراک‌گذاری یک نسخه</string>
     <string name="preview_open_with">باز کردن با</string>
     <string name="preview_copy_image">کپی تصویر</string>
     <string name="preview_image_copied">تصویر کپی شد</string>
@@ -1013,7 +1026,6 @@
     <string name="message_download_queued">بارگیری در صف قرار گرفت</string>
     <string name="message_key_backup_saved">پشتیبان کلید در Telegram ذخیره شد</string>
     <string name="message_key_restored">کلید رمزگذاری بازیابی شد، در حال فهرست‌سازی دوباره</string>
-    <string name="message_moved_count">%1$d مورد منتقل شد</string>
     <string name="message_moved_to_trash">به سطل زباله منتقل شد</string>
     <string name="message_folder_deleted">این پوشه حذف شد</string>
     <string name="message_folder_merged">این پوشه با پوشه دیگری هم‌نام ادغام شد</string>
