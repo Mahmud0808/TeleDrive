@@ -6,6 +6,7 @@ import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.media.MediaPart
 import com.drdisagree.teledrive.core.media.ThumbnailStore
 import com.drdisagree.teledrive.core.telegram.TelegramClient
+import com.drdisagree.teledrive.core.telegram.TelegramPacer
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.FilePartEntity
 import com.drdisagree.teledrive.data.local.entity.TransferEntity
@@ -202,7 +203,8 @@ class SplitReuploadCancelTest {
             previewUploader = testPreviewUploader(database, telegram, thumbnails),
             localCopyDeleter = unused(),
             uploadVerifier = UploadVerifier(telegram, StreamCrypto(), testDriveKeys()),
-            publishScheduler = CountingScheduler()
+            publishScheduler = CountingScheduler(),
+            pacer = TelegramPacer()
         )
     }
 }

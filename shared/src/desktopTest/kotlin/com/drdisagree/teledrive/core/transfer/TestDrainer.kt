@@ -2,8 +2,10 @@ package com.drdisagree.teledrive.core.transfer
 
 import com.drdisagree.teledrive.core.crypto.SecureFileDeleter
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
+import com.drdisagree.teledrive.core.files.FileImporter
 import com.drdisagree.teledrive.core.network.NetworkStatus
 import com.drdisagree.teledrive.core.telegram.TelegramClient
+import com.drdisagree.teledrive.core.telegram.TelegramPacer
 import com.drdisagree.teledrive.data.local.database.TeleDriveDatabase
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.repository.ActiveChannel
@@ -45,7 +47,7 @@ internal fun testDrainer(
         streamCrypto = StreamCrypto(),
         driveKeys = testDriveKeys(settings = settings),
         downloadWriter = unused(),
-        fileImporter = unused(),
+        fileImporter = unstagedImporter(),
         settingsRepository = settings,
         filePartDao = database.filePartDao(),
         partUploader = partUploader,
@@ -55,7 +57,8 @@ internal fun testDrainer(
         previewUploader = testPreviewUploader(database),
         localCopyDeleter = unused(),
         uploadVerifier = UploadVerifier(unused(), StreamCrypto(), testDriveKeys()),
-        publishScheduler = CountingScheduler()
+        publishScheduler = CountingScheduler(),
+        pacer = TelegramPacer()
     )
 
     return TransferQueueDrainer(
@@ -81,7 +84,11 @@ internal fun testDrainer(
     )
 }
 
-private fun testPartUploader(database: TeleDriveDatabase, codec: ManifestCodec): PartUploader =
+private fun unstagedImporter(): FileImporter = object : FileImporter by unused() {
+    override fun isStaged(path: String) = false
+}
+
+internal fun testPartUploader(database: TeleDriveDatabase, codec: ManifestCodec): PartUploader =
     PartUploader(
         storagePaths = unused(),
         telegramClient = unused(),

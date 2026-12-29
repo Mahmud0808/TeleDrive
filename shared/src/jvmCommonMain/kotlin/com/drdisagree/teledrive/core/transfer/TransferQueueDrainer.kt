@@ -13,6 +13,7 @@ import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.model.UserPreferences
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.coroutineScope
@@ -215,6 +216,15 @@ class TransferQueueDrainer(
                     return
                 }
 
+                is TransferOutcome.RateLimited -> {
+                    SafeLog.w(
+                        TAG,
+                        "${current.type} rate limited, waiting ${outcome.retryAfterSeconds}s"
+                    )
+
+                    awaitRetry(transferId, outcome.retryAfterSeconds + 1)
+                }
+
                 is TransferOutcome.Failed -> {
                     attempt++
                     SafeLog.w(
@@ -223,34 +233,48 @@ class TransferQueueDrainer(
                     )
 
                     if (attempt > maxRetries) {
-                        withContext(NonCancellable) {
-                            transferDao.setFailed(
-                                transferId,
-                                TransferState.FAILED,
-                                outcome.message,
-                                System.currentTimeMillis()
-                            )
-
-                            current.fileId?.let { fileId ->
-                                fileDao.setBackupStateIfLocalOnly(fileId, BackupState.FAILED)
-                            }
-
-                            if (outcome.damaged) {
-                                damagedUploadNotifier.report(current.displayName, current.chatId)
-                            } else {
-                                onTerminalFailure(current)
-                            }
-                        }
-
-                        refreshSession(current.backupSessionId)
+                        failTransfer(current, outcome, onTerminalFailure)
                         return
                     }
 
-                    val backoffSeconds = outcome.retryAfterSeconds
-                        ?: (BASE_BACKOFF_SECONDS shl (attempt - 1)).coerceAtMost(MAX_BACKOFF_SECONDS)
-                    delay((backoffSeconds * 1000L).milliseconds)
+                    val backoffSeconds =
+                        (BASE_BACKOFF_SECONDS shl (attempt - 1)).coerceAtMost(MAX_BACKOFF_SECONDS)
+                    awaitRetry(transferId, backoffSeconds)
                 }
             }
+        }
+    }
+
+    private suspend fun failTransfer(
+        transfer: TransferEntity,
+        outcome: TransferOutcome.Failed,
+        onTerminalFailure: suspend (TransferEntity) -> Unit
+    ) {
+        withContext(NonCancellable) {
+            transferDao.setFailed(
+                transfer.id,
+                TransferState.FAILED,
+                outcome.message,
+                System.currentTimeMillis()
+            )
+
+            transfer.fileId?.let { fileId ->
+                fileDao.setBackupStateIfLocalOnly(fileId, BackupState.FAILED)
+            }
+
+            if (outcome.damaged) {
+                damagedUploadNotifier.report(transfer.displayName, transfer.chatId)
+            } else {
+                onTerminalFailure(transfer)
+            }
+        }
+
+        refreshSession(transfer.backupSessionId)
+    }
+
+    private suspend fun awaitRetry(transferId: String, seconds: Int) {
+        withTimeoutOrNull(seconds.seconds) {
+            transferDao.observeById(transferId).first { it?.state != TransferState.RUNNING }
         }
     }
 

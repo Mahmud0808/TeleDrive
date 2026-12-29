@@ -5,9 +5,9 @@ sealed interface TransferOutcome {
     data object Paused : TransferOutcome
     data object Canceled : TransferOutcome
     data object SourceGone : TransferOutcome
+    data class RateLimited(val retryAfterSeconds: Int) : TransferOutcome
     data class Failed(
         val message: String,
-        val retryAfterSeconds: Int? = null,
         val damaged: Boolean = false
     ) : TransferOutcome
 }

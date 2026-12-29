@@ -9,6 +9,7 @@ import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.PartialDownload
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
+import com.drdisagree.teledrive.core.telegram.TelegramPacer
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.FilePartEntity
 import com.drdisagree.teledrive.data.local.entity.TransferEntity
@@ -235,18 +236,7 @@ class LargeDownloadTest {
             fileImporter = unused(),
             settingsRepository = settings,
             filePartDao = database.filePartDao(),
-            partUploader = PartUploader(
-                storagePaths = unused(),
-                telegramClient = unused(),
-                filePartDao = database.filePartDao(),
-                manifestCodec = codec,
-                streamCrypto = StreamCrypto(),
-                driveKeys = testDriveKeys(),
-                thumbnailStore = unused(),
-                dispatchers = unused<DispatcherProvider>(),
-                pendingDeleteDao = database.pendingDeleteDao(),
-                publishScheduler = unused()
-            ),
+            partUploader = testPartUploader(database, codec),
             partDownloader = PartDownloader(
                 telegramClient = telegram,
                 filePartDao = database.filePartDao(),
@@ -257,7 +247,8 @@ class LargeDownloadTest {
             previewUploader = testPreviewUploader(database),
             localCopyDeleter = unused(),
             uploadVerifier = UploadVerifier(telegram, StreamCrypto(), testDriveKeys()),
-            publishScheduler = CountingScheduler()
+            publishScheduler = CountingScheduler(),
+            pacer = TelegramPacer()
         )
     }
 }

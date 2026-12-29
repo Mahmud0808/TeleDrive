@@ -19,6 +19,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.telegram.TelegramLimits
+import com.drdisagree.teledrive.core.telegram.TelegramPacer
 import com.drdisagree.teledrive.core.telegram.TelegramUploadEvent
 import com.drdisagree.teledrive.data.local.dao.BackupDao
 import com.drdisagree.teledrive.data.local.dao.FileDao
@@ -40,15 +41,11 @@ import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import java.io.FilterOutputStream
 import java.security.MessageDigest
@@ -80,31 +77,15 @@ class TransferExecutor(
     private val previewUploader: PreviewUploader,
     private val localCopyDeleter: LocalCopyDeleter,
     private val uploadVerifier: UploadVerifier,
-    private val publishScheduler: PublishScheduler
+    private val publishScheduler: PublishScheduler,
+    private val pacer: TelegramPacer
 ) {
 
-    /**
-     * A dead connection stops emitting without an error, which would leave the row RUNNING forever.
-     */
-    private fun <T> Flow<T>.failWhenIdle(message: String): Flow<T> = channelFlow {
-        val relay = Channel<T>(Channel.BUFFERED)
-        launch {
-            try {
-                collect { relay.send(it) }
-                relay.close()
-            } catch (e: Throwable) {
-                relay.close(e)
-            }
-        }
-
-        while (true) {
-            val received =
-                withTimeoutOrNull(STALL_TIMEOUT_MS.milliseconds) { relay.receiveCatching() }
-                    ?: throw TelegramException(STALL_CODE, message)
-            received.exceptionOrNull()?.let { throw it }
-            if (received.isClosed) break
-            send(received.getOrThrow())
-        }
+    private fun <T> Flow<T>.failWhenIdle(
+        message: String,
+        isHeld: () -> Boolean = { false }
+    ): Flow<T> = failWhenIdle(STALL_TIMEOUT_MS.milliseconds, isHeld) {
+        TelegramException(STALL_CODE, message)
     }
 
     suspend fun execute(transfer: TransferEntity): TransferOutcome {
@@ -119,7 +100,7 @@ class TransferExecutor(
             throw e
         } catch (e: Throwable) {
             SafeLog.w(TAG, "Transfer ${transfer.id} failed unexpectedly", e)
-            TransferOutcome.Failed(messages.unexpected)
+            rateLimitOf(e) ?: TransferOutcome.Failed(messages.unexpected)
         }
 
         return when {
@@ -128,6 +109,22 @@ class TransferExecutor(
             sourceOnlineOnly(transfer) -> outcome.copy(message = messages.sourceOnlineOnly)
             else -> outcome
         }
+    }
+
+    private fun rateLimitOf(e: Throwable): TransferOutcome? =
+        (e as? TelegramException)?.retryAfterSeconds?.let(TransferOutcome::RateLimited)
+
+    private fun failureOf(e: TelegramException): TransferOutcome =
+        rateLimitOf(e) ?: TransferOutcome.Failed(e.message)
+
+    private suspend fun uploadFailure(fileId: String, e: TelegramException): TransferOutcome {
+        val outcome = failureOf(e)
+        fileDao.setBackupStateIfLocalOnly(
+            fileId,
+            if (outcome is TransferOutcome.RateLimited) BackupState.QUEUED else BackupState.FAILED
+        )
+
+        return outcome
     }
 
     private suspend fun sourceOnlineOnly(transfer: TransferEntity): Boolean {
@@ -268,7 +265,7 @@ class TransferExecutor(
                 mimeType = if (encrypt) "application/octet-stream" else entity.mimeType,
                 caption = caption,
                 thumbnailPath = previewPath
-            ).failWhenIdle(messages.uploadStalled).collect { event ->
+            ).failWhenIdle(messages.uploadStalled) { pacer.floodWaitSeconds > 0 }.collect { event ->
                 currentCoroutineContext().ensureActive()
                 when (event) {
                     is TelegramUploadEvent.Started -> Unit
@@ -357,8 +354,7 @@ class TransferExecutor(
             )
             if (e.paused) TransferOutcome.Paused else TransferOutcome.Canceled
         } catch (e: TelegramException) {
-            fileDao.setBackupStateIfLocalOnly(entity.id, BackupState.FAILED)
-            TransferOutcome.Failed(e.message, e.retryAfterSeconds)
+            uploadFailure(entity.id, e)
         } finally {
             stagingFile?.delete()
         }
@@ -530,8 +526,7 @@ class TransferExecutor(
             }
             if (e.paused) TransferOutcome.Paused else TransferOutcome.Canceled
         } catch (e: TelegramException) {
-            fileDao.setBackupStateIfLocalOnly(entity.id, BackupState.FAILED)
-            TransferOutcome.Failed(e.message, e.retryAfterSeconds)
+            uploadFailure(entity.id, e)
         }
     }
 
@@ -584,7 +579,7 @@ class TransferExecutor(
         } catch (e: TransferControlException) {
             if (e.paused) TransferOutcome.Paused else TransferOutcome.Canceled
         } catch (e: TelegramException) {
-            TransferOutcome.Failed(e.message, e.retryAfterSeconds)
+            failureOf(e)
         }
     }
 
@@ -655,7 +650,7 @@ class TransferExecutor(
             }
             if (e.paused) TransferOutcome.Paused else TransferOutcome.Canceled
         } catch (e: TelegramException) {
-            TransferOutcome.Failed(e.message, e.retryAfterSeconds)
+            failureOf(e)
         }
     }
 
