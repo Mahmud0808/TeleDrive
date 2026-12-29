@@ -25,6 +25,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RateLimitedDrainTest {
@@ -33,6 +34,7 @@ class RateLimitedDrainTest {
     private val transfers = harness.database.transferDao()
     private val files = harness.database.fileDao()
     private val workDir: File = Files.createTempDirectory("rate-limited-drain").toFile()
+    private val waits = RateLimitWaits()
     private var attempts = 0
 
     @After
@@ -48,6 +50,7 @@ class RateLimitedDrainTest {
         drain { attempt -> if (attempt < SENT_ON) throw rateLimit(seconds = 0) }
 
         assertEquals(SENT_ON, attempts)
+        assertTrue(waits.resumeTimes.value.isEmpty())
         assertEquals(TransferState.COMPLETED, transfers.byId(ID)!!.state)
         assertEquals(BackupState.BACKED_UP, files.byId(ID)!!.backupState)
     }
@@ -72,6 +75,9 @@ class RateLimitedDrainTest {
         }
 
         withTimeout(20.seconds) {
+            val resumesAt = waits.resumeTimes.first { ID in it }.getValue(ID)
+            assertTrue(-resumesAt.elapsedNow() in (LONG_WAIT / 2).seconds..(LONG_WAIT + 1).seconds)
+
             files.observeById(ID).first { attempts == 1 && it?.backupState == BackupState.QUEUED }
             assertEquals(TransferState.RUNNING, transfers.byId(ID)!!.state)
 
@@ -80,11 +86,12 @@ class RateLimitedDrainTest {
         }
 
         assertEquals(1, attempts)
+        assertTrue(waits.resumeTimes.value.isEmpty())
         assertEquals(TransferState.CANCELLED, transfers.byId(ID)!!.state)
     }
 
     private suspend fun drain(onUpload: (attempt: Int) -> Unit) {
-        testDrainer(harness.database, telegram = telegram(onUpload))
+        testDrainer(harness.database, telegram = telegram(onUpload), waits = waits)
             .drain(isStopped = { false }, onTerminalFailure = {})
     }
 

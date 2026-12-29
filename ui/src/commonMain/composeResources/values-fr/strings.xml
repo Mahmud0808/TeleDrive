@@ -654,6 +654,7 @@
     <string name="transfer_stage_joining">Fusion des parties</string>
     <string name="transfer_stage_sealing">Chiffrement d'une partie</string>
     <string name="transfer_stage_verifying">Vérification du fichier</string>
+    <string name="transfer_rate_limited">En pause à cause de la limite de Telegram · reprise dans %1$s</string>
     <string name="transfer_eta_seconds">%1$d s</string>
     <string name="transfer_eta_minutes">%1$d min %2$d s</string>
     <string name="transfer_eta_hours">%1$d h %2$d min</string>

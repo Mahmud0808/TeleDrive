@@ -628,6 +628,7 @@
     <string name="transfer_stage_joining">ממזג חלקים</string>
     <string name="transfer_stage_sealing">מצפין חלק</string>
     <string name="transfer_stage_verifying">בודק קובץ</string>
+    <string name="transfer_rate_limited">מושהה בגלל מגבלת Telegram · ממשיך בעוד %1$s</string>
     <string name="transfer_eta_seconds">%1$ds</string>
     <string name="transfer_eta_minutes">%1$d דק׳ %2$d שנ׳</string>
     <string name="transfer_eta_hours">%1$dש׳ %2$dד׳</string>

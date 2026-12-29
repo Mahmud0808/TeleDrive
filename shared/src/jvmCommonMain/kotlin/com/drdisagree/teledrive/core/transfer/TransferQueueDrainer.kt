@@ -37,7 +37,8 @@ class TransferQueueDrainer(
     private val powerMonitor: PowerMonitor,
     private val backupResumeScheduler: BackupResumeScheduler,
     private val damagedUploadNotifier: DamagedUploadNotifier,
-    private val missingSourceCleaner: MissingSourceCleaner
+    private val missingSourceCleaner: MissingSourceCleaner,
+    private val rateLimitWaits: RateLimitWaits
 ) {
 
     private val claimLock = Mutex()
@@ -222,7 +223,10 @@ class TransferQueueDrainer(
                         "${current.type} rate limited, waiting ${outcome.retryAfterSeconds}s"
                     )
 
-                    awaitRetry(transferId, outcome.retryAfterSeconds + 1)
+                    val waitSeconds = outcome.retryAfterSeconds + 1
+                    rateLimitWaits.during(transferId, waitSeconds) {
+                        awaitRetry(transferId, waitSeconds)
+                    }
                 }
 
                 is TransferOutcome.Failed -> {

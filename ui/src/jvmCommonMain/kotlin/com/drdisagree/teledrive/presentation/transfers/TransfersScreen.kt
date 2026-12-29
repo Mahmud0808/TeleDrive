@@ -267,6 +267,7 @@ fun TransfersScreen(
                         primaryIcon = Icons.Filled.Pause,
                         primaryLabel = stringResource(Res.string.common_pause),
                         onPrimary = { viewModel.pause(transfer.id) },
+                        resumesAt = state.resumeTimes[transfer.id],
                         onCancel = { viewModel.cancel(transfer.id) },
                         actionsFocusable = actionsFocusable(transfer),
                         modifier = itemModifier(transfer)

@@ -628,6 +628,7 @@
     <string name="transfer_stage_joining">हिस्से जोड़े जा रहे हैं</string>
     <string name="transfer_stage_sealing">हिस्सा एन्क्रिप्ट हो रहा है</string>
     <string name="transfer_stage_verifying">फ़ाइल जांची जा रही है</string>
+    <string name="transfer_rate_limited">Telegram की सीमा की वजह से रुका · %1$s में जारी रहेगा</string>
     <string name="transfer_eta_seconds">%1$d से॰</string>
     <string name="transfer_eta_minutes">%1$d मि॰ %2$d से॰</string>
     <string name="transfer_eta_hours">%1$d घं॰ %2$d मि॰</string>

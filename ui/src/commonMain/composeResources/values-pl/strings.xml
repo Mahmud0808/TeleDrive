@@ -680,6 +680,7 @@
     <string name="transfer_stage_joining">Łączenie części</string>
     <string name="transfer_stage_sealing">Szyfrowanie części</string>
     <string name="transfer_stage_verifying">Sprawdzanie pliku</string>
+    <string name="transfer_rate_limited">Wstrzymano przez limit Telegrama · wznowienie za %1$s</string>
     <string name="transfer_eta_seconds">%1$d s</string>
     <string name="transfer_eta_minutes">%1$d min %2$d s</string>
     <string name="transfer_eta_hours">%1$d godz. %2$d min</string>

@@ -602,6 +602,7 @@
     <string name="transfer_stage_joining">파일 조각 합치는 중</string>
     <string name="transfer_stage_sealing">파일 조각 암호화 중</string>
     <string name="transfer_stage_verifying">파일 확인 중</string>
+    <string name="transfer_rate_limited">Telegram 한도로 일시정지됨 · %1$s 후 계속</string>
     <string name="transfer_eta_seconds">%1$d초</string>
     <string name="transfer_eta_minutes">%1$d분 %2$d초</string>
     <string name="transfer_eta_hours">%1$d시간 %2$d분</string>

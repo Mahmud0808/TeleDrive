@@ -628,6 +628,7 @@
     <string name="transfer_stage_joining">Merging parts</string>
     <string name="transfer_stage_sealing">Encrypting part</string>
     <string name="transfer_stage_verifying">Checking file</string>
+    <string name="transfer_rate_limited">Paused by Telegram's limit · continuing in %1$s</string>
     <string name="transfer_eta_seconds">%1$ds</string>
     <string name="transfer_eta_minutes">%1$dm %2$ds</string>
     <string name="transfer_eta_hours">%1$dh %2$dm</string>

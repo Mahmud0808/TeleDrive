@@ -3,11 +3,9 @@ package com.drdisagree.teledrive.presentation.transfers.components
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -17,7 +15,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
@@ -31,7 +28,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.drdisagree.teledrive.domain.model.TransferStage
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferTask
 import com.drdisagree.teledrive.domain.model.TransferType
@@ -41,16 +37,11 @@ import com.drdisagree.teledrive.presentation.transfers.TransferThumbnail
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_cancel
 import com.drdisagree.teledrive.resources.common_dismiss
-import com.drdisagree.teledrive.resources.transfer_eta_hours
-import com.drdisagree.teledrive.resources.transfer_eta_minutes
-import com.drdisagree.teledrive.resources.transfer_eta_seconds
-import com.drdisagree.teledrive.resources.transfer_stage_joining
-import com.drdisagree.teledrive.resources.transfer_stage_sealing
-import com.drdisagree.teledrive.resources.transfer_stage_verifying
 import com.drdisagree.teledrive.resources.transfer_type_backup
 import com.drdisagree.teledrive.resources.transfer_type_download
 import com.drdisagree.teledrive.resources.transfer_type_restore
 import com.drdisagree.teledrive.resources.transfer_type_upload
+import kotlin.time.ComparableTimeMark
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -60,6 +51,7 @@ internal fun TransferRow(
     primaryLabel: String? = null,
     onPrimary: (() -> Unit)? = null,
     onCancel: (() -> Unit)? = null,
+    resumesAt: ComparableTimeMark? = null,
     actionsFocusable: Boolean = true,
     modifier: Modifier = Modifier
 ) {
@@ -147,62 +139,8 @@ internal fun TransferRow(
                 transfer.state == TransferState.PAUSED
             ) {
                 Spacer(Modifier.height(10.dp))
-                LinearWavyProgressIndicator(
-                    progress = { transfer.progress },
-                    amplitude = { if (transfer.state == TransferState.RUNNING) 1f else 0f },
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Spacer(Modifier.height(6.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = Formatters.percent(transfer.progress),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
-
-                    Text(
-                        text = transferRate(transfer),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1
-                    )
-                }
+                TransferProgressDetails(transfer = transfer, resumesAt = resumesAt)
             }
         }
     }
-}
-
-@Composable
-private fun transferRate(transfer: TransferTask): String {
-    val stage = transfer.stage
-
-    if (stage != null) {
-        return stringResource(
-            when (stage) {
-                TransferStage.SEALING -> Res.string.transfer_stage_sealing
-                TransferStage.JOINING -> Res.string.transfer_stage_joining
-                TransferStage.VERIFYING -> Res.string.transfer_stage_verifying
-            }
-        )
-    }
-
-    if (transfer.state != TransferState.RUNNING || transfer.speedBytesPerSecond <= 0) return ""
-
-    val speed = Formatters.speed(transfer.speedBytesPerSecond)
-    val seconds = transfer.etaSeconds ?: return speed
-    val eta = when {
-        seconds < 60 -> stringResource(Res.string.transfer_eta_seconds, seconds)
-        seconds < 3600 -> stringResource(Res.string.transfer_eta_minutes, seconds / 60, seconds % 60)
-        else -> stringResource(Res.string.transfer_eta_hours, seconds / 3600, (seconds % 3600) / 60)
-    }
-
-    return "$speed · $eta"
 }

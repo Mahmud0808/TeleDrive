@@ -628,6 +628,7 @@
     <string name="transfer_stage_joining">Unione delle parti</string>
     <string name="transfer_stage_sealing">Crittografia della parte in corso</string>
     <string name="transfer_stage_verifying">Controllo file</string>
+    <string name="transfer_rate_limited">Messo in pausa a causa del limite di Telegram · riprenderà tra %1$s</string>
     <string name="transfer_eta_seconds">%1$d s</string>
     <string name="transfer_eta_minutes">%1$d min %2$d s</string>
     <string name="transfer_eta_hours">%1$d h %2$d min</string>

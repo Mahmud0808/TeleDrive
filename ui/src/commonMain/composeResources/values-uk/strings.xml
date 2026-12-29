@@ -680,6 +680,7 @@
     <string name="transfer_stage_joining">Об'єднання частин</string>
     <string name="transfer_stage_sealing">Шифрування частини</string>
     <string name="transfer_stage_verifying">Перевірка файлу</string>
+    <string name="transfer_rate_limited">Призупинено через ліміт Telegram · продовження через %1$s</string>
     <string name="transfer_eta_seconds">%1$d с</string>
     <string name="transfer_eta_minutes">%1$d хв %2$d с</string>
     <string name="transfer_eta_hours">%1$d год %2$d хв</string>

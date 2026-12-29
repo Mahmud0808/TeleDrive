@@ -21,5 +21,6 @@ val transferEngineModule = module {
     singleOf(::StreamedFrameSource)
     singleOf(::MissingSourceCleaner)
     singleOf(::TransferExecutor)
+    singleOf(::RateLimitWaits)
     singleOf(::TransferQueueDrainer)
 }

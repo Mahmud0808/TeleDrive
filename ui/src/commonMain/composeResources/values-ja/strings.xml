@@ -602,6 +602,7 @@
     <string name="transfer_stage_joining">パーツを結合中</string>
     <string name="transfer_stage_sealing">パーツを暗号化中</string>
     <string name="transfer_stage_verifying">ファイルを確認中</string>
+    <string name="transfer_rate_limited">Telegram の制限により一時停止中 · %1$s 後に再開</string>
     <string name="transfer_eta_seconds">%1$d秒</string>
     <string name="transfer_eta_minutes">%1$d分%2$d秒</string>
     <string name="transfer_eta_hours">%1$d時間%2$d分</string>

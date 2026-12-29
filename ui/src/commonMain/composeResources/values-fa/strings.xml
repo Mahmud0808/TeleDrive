@@ -628,6 +628,7 @@
     <string name="transfer_stage_joining">در حال ادغام بخش‌ها</string>
     <string name="transfer_stage_sealing">در حال رمزگذاری بخش</string>
     <string name="transfer_stage_verifying">در حال بررسی فایل</string>
+    <string name="transfer_rate_limited">متوقف به دلیل محدودیت Telegram · ادامه در %1$s</string>
     <string name="transfer_eta_seconds">%1$d ثانیه</string>
     <string name="transfer_eta_minutes">%1$d دقیقه %2$d ثانیه</string>
     <string name="transfer_eta_hours">%1$d ساعت %2$d دقیقه</string>

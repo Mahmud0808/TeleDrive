@@ -628,6 +628,7 @@
     <string name="transfer_stage_joining">Teile werden zusammengefügt</string>
     <string name="transfer_stage_sealing">Teil wird verschlüsselt</string>
     <string name="transfer_stage_verifying">Datei wird geprüft</string>
+    <string name="transfer_rate_limited">Durch das Limit von Telegram pausiert · geht in %1$s weiter</string>
     <string name="transfer_eta_seconds">%1$d Sek.</string>
     <string name="transfer_eta_minutes">%1$d Min. %2$d Sek.</string>
     <string name="transfer_eta_hours">%1$d Std. %2$d Min.</string>

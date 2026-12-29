@@ -806,7 +806,6 @@
     <ID>ReturnCount:TransferQueueWorker.kt:TransferQueueWorker$private suspend fun driveNameOf: String?</ID>
     <ID>ReturnCount:TransferRepositoryImpl.kt:TransferRepositoryImpl$override suspend fun enqueueDownload: AppResult&lt;String&gt;</ID>
     <ID>ReturnCount:TransferRepositoryImpl.kt:TransferRepositoryImpl$private suspend fun enqueue: AppResult&lt;String&gt;</ID>
-    <ID>ReturnCount:TransferRow.kt:@Composable private fun transferRate: String</ID>
     <ID>ReturnCount:TrashRepositoryImpl.kt:TrashRepositoryImpl$override suspend fun clearExpired: AppResult&lt;Int&gt;</ID>
     <ID>ReturnCount:TrashRepositoryImpl.kt:TrashRepositoryImpl$override suspend fun deleteFilesPermanently: AppResult&lt;Unit&gt;</ID>
     <ID>ReturnCount:TrashRepositoryImpl.kt:TrashRepositoryImpl$private suspend fun restoreAncestors</ID>

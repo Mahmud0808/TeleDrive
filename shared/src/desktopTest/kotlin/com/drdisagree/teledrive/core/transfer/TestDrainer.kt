@@ -22,7 +22,8 @@ internal fun testDrainer(
     charging: Boolean = true,
     network: NetworkStatus = NetworkStatus.UNMETERED,
     resume: BackupResumeScheduler = RecordingBackupResumeScheduler(),
-    telegram: TelegramClient = unused()
+    telegram: TelegramClient = unused(),
+    waits: RateLimitWaits = RateLimitWaits()
 ): TransferQueueDrainer {
     val transfers = database.transferDao()
     val settings = FakeSettings(prefs.copy(transferRetryCount = 0))
@@ -80,7 +81,8 @@ internal fun testDrainer(
             secureFileDeleter = SecureFileDeleter(),
             backupSessionTracker = NoOpBackupSessionTracker(),
             storagePaths = unused()
-        )
+        ),
+        rateLimitWaits = waits
     )
 }
 

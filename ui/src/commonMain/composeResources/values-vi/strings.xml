@@ -602,6 +602,7 @@
     <string name="transfer_stage_joining">Đang ghép các phần</string>
     <string name="transfer_stage_sealing">Đang mã hóa phần</string>
     <string name="transfer_stage_verifying">Đang kiểm tra tệp</string>
+    <string name="transfer_rate_limited">Tạm dừng do giới hạn của Telegram · tiếp tục sau %1$s</string>
     <string name="transfer_eta_seconds">%1$d giây</string>
     <string name="transfer_eta_minutes">%1$d phút %2$d giây</string>
     <string name="transfer_eta_hours">%1$d giờ %2$d phút</string>
