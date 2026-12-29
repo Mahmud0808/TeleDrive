@@ -82,6 +82,10 @@
     <string name="tray_quit">Выйти</string>
     <string name="tray_running_title">TeleDrive продолжает работать</string>
     <string name="tray_running_message">Резервное копирование и передачи продолжаются в фоне. Откройте или закройте приложение через значок в трее.</string>
+    <string name="tray_reason_transfers">Завершение загрузок и скачиваний</string>
+    <string name="tray_reason_updates">Обновление файлов в Telegram</string>
+    <string name="tray_reason_streaming">Воспроизведение ещё идёт</string>
+    <string name="tray_quits_when_done">TeleDrive закроется, когда всё будет готово.</string>
     <string name="tray_update_message">%1$s %2$s готова к скачиванию</string>
     <string name="tray_update_title">Доступно обновление</string>
 </resources>

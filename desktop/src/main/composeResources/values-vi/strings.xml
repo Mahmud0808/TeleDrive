@@ -82,6 +82,10 @@
     <string name="tray_quit">Thoát</string>
     <string name="tray_running_title">TeleDrive vẫn đang chạy</string>
     <string name="tray_running_message">Sao lưu và truyền tải vẫn tiếp tục trong nền. Dùng biểu tượng ở khay hệ thống để mở hoặc thoát.</string>
+    <string name="tray_reason_transfers">Đang hoàn tất tải lên và tải xuống</string>
+    <string name="tray_reason_updates">Đang cập nhật tệp trên Telegram</string>
+    <string name="tray_reason_streaming">Nội dung vẫn đang được phát</string>
+    <string name="tray_quits_when_done">TeleDrive sẽ thoát khi hoàn tất.</string>
     <string name="tray_update_message">%1$s %2$s đã sẵn sàng để tải xuống</string>
     <string name="tray_update_title">Có bản cập nhật</string>
 </resources>

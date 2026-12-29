@@ -82,6 +82,10 @@
     <string name="tray_quit">終了</string>
     <string name="tray_running_title">TeleDrive は実行中です</string>
     <string name="tray_running_message">バックアップと転送はバックグラウンドで続行されます。トレイアイコンから開くか終了できます。</string>
+    <string name="tray_reason_transfers">アップロードとダウンロードを完了しています</string>
+    <string name="tray_reason_updates">Telegram 上のファイルを更新しています</string>
+    <string name="tray_reason_streaming">メディアを再生中です</string>
+    <string name="tray_quits_when_done">完了すると TeleDrive は終了します。</string>
     <string name="tray_update_message">%1$s %2$s をダウンロードできます</string>
     <string name="tray_update_title">アップデートのお知らせ</string>
 </resources>

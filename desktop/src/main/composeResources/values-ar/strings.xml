@@ -82,6 +82,10 @@
     <string name="tray_quit">خروج</string>
     <string name="tray_running_title">TeleDrive لا يزال قيد التشغيل</string>
     <string name="tray_running_message">يستمر النسخ الاحتياطي والنقل في الخلفية. استخدم أيقونة شريط النظام للفتح أو الخروج.</string>
+    <string name="tray_reason_transfers">جارٍ إكمال عمليات الرفع والتنزيل</string>
+    <string name="tray_reason_updates">جارٍ تحديث الملفات على Telegram</string>
+    <string name="tray_reason_streaming">لا تزال الوسائط قيد التشغيل</string>
+    <string name="tray_quits_when_done">سيُغلق TeleDrive عند الانتهاء.</string>
     <string name="tray_update_message">%1$s %2$s جاهز للتنزيل</string>
     <string name="tray_update_title">يتوفر تحديث</string>
 </resources>

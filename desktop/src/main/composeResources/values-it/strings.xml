@@ -82,6 +82,10 @@
     <string name="tray_quit">Esci</string>
     <string name="tray_running_title">TeleDrive è ancora in esecuzione</string>
     <string name="tray_running_message">Backup e trasferimenti continuano in background. Usa l'icona nell'area di notifica per aprire o uscire.</string>
+    <string name="tray_reason_transfers">Completamento di caricamenti e download</string>
+    <string name="tray_reason_updates">Aggiornamento dei file su Telegram</string>
+    <string name="tray_reason_streaming">Lo streaming è ancora in corso</string>
+    <string name="tray_quits_when_done">TeleDrive si chiuderà al termine.</string>
     <string name="tray_update_message">%1$s %2$s è pronto per il download</string>
     <string name="tray_update_title">Aggiornamento disponibile</string>
 </resources>

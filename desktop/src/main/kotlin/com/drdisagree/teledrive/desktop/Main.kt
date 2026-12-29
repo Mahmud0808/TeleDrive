@@ -36,12 +36,14 @@ import com.drdisagree.teledrive.data.repository.FolderOwnershipRepair
 import com.drdisagree.teledrive.desktop.di.desktopModule
 import com.drdisagree.teledrive.desktop.resources.Res as DesktopRes
 import com.drdisagree.teledrive.desktop.resources.app_already_running
+import com.drdisagree.teledrive.desktop.resources.tray_quits_when_done
 import com.drdisagree.teledrive.desktop.resources.tray_running_message
 import com.drdisagree.teledrive.desktop.resources.tray_running_title
 import com.drdisagree.teledrive.desktop.resources.tray_update_message
 import com.drdisagree.teledrive.desktop.resources.tray_update_title
 import com.drdisagree.teledrive.desktop.startup.DesktopAutoStart
 import com.drdisagree.teledrive.desktop.tray.AppTray
+import com.drdisagree.teledrive.desktop.tray.BackgroundReason
 import com.drdisagree.teledrive.desktop.tray.DesktopBackgroundPolicy
 import com.drdisagree.teledrive.desktop.tray.TrayHint
 import com.drdisagree.teledrive.desktop.tray.TrayPresenter
@@ -147,8 +149,9 @@ fun main(args: Array<String>) {
         val windowState = rememberWindowState(width = 1200.dp, height = 800.dp)
         var windowVisible by remember { mutableStateOf(!startHidden) }
         var focusRequests by remember { mutableIntStateOf(0) }
-        val keepRunning by remember { backgroundPolicy.keepRunning }
+        val backgroundReason by remember { backgroundPolicy.reason }
             .collectAsState(initial = null)
+        val keepRunning = backgroundReason?.let { it != BackgroundReason.NONE }
         val tray = remember { TrayPresenter() }
 
         val showWindow: () -> Unit = {
@@ -198,12 +201,15 @@ fun main(args: Array<String>) {
 
         val hintTitle = stringResource(DesktopRes.string.tray_running_title)
         val hintMessage = stringResource(DesktopRes.string.tray_running_message)
+        val reasonLabel = backgroundReason?.label?.let { stringResource(it) }
+        val quitWhenDone = stringResource(DesktopRes.string.tray_quits_when_done)
+        val appName = stringResource(SharedRes.string.app_name)
 
         if (keepRunning == true || !windowVisible) {
             AppTray(
                 presenter = tray,
                 icon = appIcon,
-                tooltip = stringResource(SharedRes.string.app_name),
+                tooltip = listOfNotNull(appName, reasonLabel).joinToString(" · "),
                 onOpen = showWindow,
                 onBackUp = {
                     backgroundScope.launch {
@@ -218,13 +224,18 @@ fun main(args: Array<String>) {
             onCloseRequest = {
                 if (keepRunning == true && tray.canReopenWindow) {
                     windowVisible = false
-                    if (trayHint.claimFirstTime()) tray.notify(hintTitle, hintMessage)
+
+                    if (reasonLabel != null) {
+                        tray.notify(reasonLabel, quitWhenDone)
+                    } else if (trayHint.claimFirstTime()) {
+                        tray.notify(hintTitle, hintMessage)
+                    }
                 } else {
                     exitApplication()
                 }
             },
             visible = windowVisible,
-            title = stringResource(SharedRes.string.app_name),
+            title = appName,
             icon = appIcon,
             state = windowState
         ) {

@@ -82,6 +82,10 @@
     <string name="tray_quit">Zakończ</string>
     <string name="tray_running_title">TeleDrive nadal działa</string>
     <string name="tray_running_message">Kopia zapasowa i transfery działają w tle. Użyj ikony w zasobniku, aby otworzyć lub zamknąć aplikację.</string>
+    <string name="tray_reason_transfers">Kończenie wysyłania i pobierania</string>
+    <string name="tray_reason_updates">Aktualizowanie plików w Telegramie</string>
+    <string name="tray_reason_streaming">Multimedia są nadal odtwarzane</string>
+    <string name="tray_quits_when_done">TeleDrive zamknie się po zakończeniu.</string>
     <string name="tray_update_message">%1$s %2$s jest gotowy do pobrania</string>
     <string name="tray_update_title">Dostępna aktualizacja</string>
 </resources>

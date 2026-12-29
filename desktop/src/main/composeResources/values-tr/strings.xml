@@ -82,6 +82,10 @@
     <string name="tray_quit">Çık</string>
     <string name="tray_running_title">TeleDrive hâlâ çalışıyor</string>
     <string name="tray_running_message">Yedeklemeler ve aktarımlar arka planda sürer. Açmak veya çıkmak için tepsi simgesini kullanın.</string>
+    <string name="tray_reason_transfers">Yüklemeler ve indirmeler tamamlanıyor</string>
+    <string name="tray_reason_updates">Telegram'daki dosyalar güncelleniyor</string>
+    <string name="tray_reason_streaming">Medya hâlâ oynatılıyor</string>
+    <string name="tray_quits_when_done">Bu iş bitince TeleDrive kapanacak.</string>
     <string name="tray_update_message">%1$s %2$s indirilmeye hazır</string>
     <string name="tray_update_title">Güncelleme var</string>
 </resources>

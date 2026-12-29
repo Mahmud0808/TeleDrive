@@ -82,6 +82,10 @@
     <string name="tray_quit">יציאה</string>
     <string name="tray_running_title">TeleDrive עדיין פועל</string>
     <string name="tray_running_message">גיבויים והעברות ממשיכים ברקע. השתמשו בסמל מגש המערכת כדי לפתוח או לצאת.</string>
+    <string name="tray_reason_transfers">מסיים העלאות והורדות</string>
+    <string name="tray_reason_updates">מעדכן קבצים ב-Telegram</string>
+    <string name="tray_reason_streaming">המדיה עדיין מתנגנת</string>
+    <string name="tray_quits_when_done">TeleDrive ייסגר בסיום.</string>
     <string name="tray_update_message">%1$s %2$s מוכן להורדה</string>
     <string name="tray_update_title">עדכון זמין</string>
 </resources>

@@ -82,6 +82,10 @@
     <string name="tray_quit">बंद करें</string>
     <string name="tray_running_title">TeleDrive अभी भी चल रहा है</string>
     <string name="tray_running_message">बैकअप और ट्रांसफ़र बैकग्राउंड में चलते रहते हैं। खोलने या बंद करने के लिए ट्रे आइकन इस्तेमाल करें।</string>
+    <string name="tray_reason_transfers">अपलोड और डाउनलोड पूरे हो रहे हैं</string>
+    <string name="tray_reason_updates">Telegram पर फ़ाइलें अपडेट हो रही हैं</string>
+    <string name="tray_reason_streaming">मीडिया अभी भी चल रहा है</string>
+    <string name="tray_quits_when_done">यह पूरा होने पर TeleDrive बंद हो जाएगा।</string>
     <string name="tray_update_message">%1$s %2$s डाउनलोड के लिए तैयार है</string>
     <string name="tray_update_title">अपडेट उपलब्ध है</string>
 </resources>

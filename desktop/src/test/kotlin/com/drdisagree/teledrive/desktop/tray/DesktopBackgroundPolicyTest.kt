@@ -3,6 +3,8 @@ package com.drdisagree.teledrive.desktop.tray
 import com.drdisagree.teledrive.core.media.LocalStreamServer
 import com.drdisagree.teledrive.desktop.publish.GatedPublishing
 import com.drdisagree.teledrive.desktop.publish.unused
+import com.drdisagree.teledrive.domain.model.UserPreferences
+import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -10,6 +12,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.runBlocking
@@ -22,14 +25,7 @@ class DesktopBackgroundPolicyTest {
 
     private val publishing = GatedPublishing()
     private val transfers = MutableStateFlow(0)
-    private val policy = DesktopBackgroundPolicy(
-        settingsRepository = publishing.settings,
-        transferRepository = object : TransferRepository by unused() {
-            override fun observeActiveCount(chatId: Long?): Flow<Int> = transfers
-        },
-        publishScheduler = publishing.scheduler,
-        streamServer = LocalStreamServer()
-    )
+    private val policy = policy(UserPreferences())
 
     @After
     fun tearDown() = publishing.close()
@@ -38,18 +34,18 @@ class DesktopBackgroundPolicyTest {
     fun staysRunningUntilCaptionUpdatesFinish() = runBlocking {
         withTimeout(TIMEOUT) {
             publishing.scheduler.kick()
-            policy.keepRunning.first { it }
+            policy.reason.first { it == BackgroundReason.CAPTION_UPDATES }
 
             publishing.release.send(Unit)
-            policy.keepRunning.first { !it }
+            policy.reason.first { it == BackgroundReason.NONE }
         }
         Unit
     }
 
     @Test
     fun aQuickUpdateDoesNotShowTheTray() = runBlocking {
-        val seen = mutableListOf<Boolean>()
-        val watching = policy.keepRunning.onEach(seen::add).launchIn(this)
+        val seen = mutableListOf<BackgroundReason>()
+        val watching = policy.reason.onEach(seen::add).launchIn(this)
         delay(SETTLED)
 
         publishing.scheduler.kick()
@@ -57,14 +53,14 @@ class DesktopBackgroundPolicyTest {
         delay(SETTLED)
         watching.cancel()
 
-        assertEquals(listOf(false), seen)
+        assertEquals(listOf(BackgroundReason.NONE), seen)
     }
 
     @Test
     fun updatesThatFollowATransferKeepItRunning() = runBlocking {
-        val seen = mutableListOf<Boolean>()
+        val seen = mutableListOf<BackgroundReason>()
         transfers.value = 1
-        val watching = policy.keepRunning.onEach(seen::add).launchIn(this)
+        val watching = policy.reason.onEach(seen::add).launchIn(this)
         delay(QUICK)
 
         publishing.scheduler.kick()
@@ -73,8 +69,27 @@ class DesktopBackgroundPolicyTest {
         watching.cancel()
         publishing.release.send(Unit)
 
-        assertEquals(listOf(true), seen)
+        assertEquals(listOf(BackgroundReason.TRANSFERS, BackgroundReason.CAPTION_UPDATES), seen)
     }
+
+    @Test
+    fun autoBackupIsTheReasonEvenDuringATransfer() = runBlocking {
+        transfers.value = 1
+        val backingUp = policy(UserPreferences(onboardingComplete = true, autoBackupEnabled = true))
+
+        assertEquals(BackgroundReason.BACKUP, withTimeout(TIMEOUT) { backingUp.reason.first() })
+    }
+
+    private fun policy(preferences: UserPreferences) = DesktopBackgroundPolicy(
+        settingsRepository = object : SettingsRepository by unused() {
+            override val preferences: Flow<UserPreferences> = flowOf(preferences)
+        },
+        transferRepository = object : TransferRepository by unused() {
+            override fun observeActiveCount(chatId: Long?): Flow<Int> = transfers
+        },
+        publishScheduler = publishing.scheduler,
+        streamServer = LocalStreamServer()
+    )
 
     private companion object {
         val TIMEOUT = 15.seconds

@@ -82,6 +82,10 @@
     <string name="tray_quit">خروج</string>
     <string name="tray_running_title">TeleDrive هنوز در حال اجراست</string>
     <string name="tray_running_message">پشتیبان‌گیری‌ها و انتقال‌ها در پس‌زمینه ادامه دارند. برای باز کردن یا خروج از نماد سینی سیستم استفاده کنید.</string>
+    <string name="tray_reason_transfers">در حال تکمیل بارگذاری‌ها و بارگیری‌ها</string>
+    <string name="tray_reason_updates">در حال به‌روزرسانی فایل‌ها در Telegram</string>
+    <string name="tray_reason_streaming">رسانه هنوز در حال پخش است</string>
+    <string name="tray_quits_when_done">TeleDrive پس از پایان کار بسته می‌شود.</string>
     <string name="tray_update_message">%1$s %2$s آماده بارگیری است</string>
     <string name="tray_update_title">به‌روزرسانی موجود است</string>
 </resources>

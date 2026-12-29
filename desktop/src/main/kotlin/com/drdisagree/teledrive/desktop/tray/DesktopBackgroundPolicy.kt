@@ -22,7 +22,7 @@ class DesktopBackgroundPolicy(
     private val streamServer: LocalStreamServer
 ) {
 
-    val keepRunning: Flow<Boolean> = combine(
+    val reason: Flow<BackgroundReason> = combine(
         settingsRepository.preferences.map { it.onboardingComplete && it.autoBackupEnabled },
         transferRepository.observeActiveCount().map { it > 0 },
         publishScheduler.publishing.transformLatest { active ->
@@ -30,11 +30,19 @@ class DesktopBackgroundPolicy(
             emit(active)
         },
         streaming()
-    ) { backup, transfers, publishing, streams -> backup || transfers || publishing || streams }
+    ) { backup, transfers, publishing, streams ->
+        when {
+            backup -> BackgroundReason.BACKUP
+            transfers -> BackgroundReason.TRANSFERS
+            publishing -> BackgroundReason.CAPTION_UPDATES
+            streams -> BackgroundReason.STREAMING
+            else -> BackgroundReason.NONE
+        }
+    }
         .distinctUntilChanged()
-        .transformLatest { needed ->
-            if (!needed) delay(STOP_DELAY_SECONDS.seconds)
-            emit(needed)
+        .transformLatest { reason ->
+            if (reason == BackgroundReason.NONE) delay(STOP_DELAY_SECONDS.seconds)
+            emit(reason)
         }
         .distinctUntilChanged()
 
