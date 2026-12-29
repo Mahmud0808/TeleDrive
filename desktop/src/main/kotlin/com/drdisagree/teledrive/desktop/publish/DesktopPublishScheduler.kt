@@ -8,6 +8,9 @@ import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 class DesktopPublishScheduler(
@@ -16,20 +19,30 @@ class DesktopPublishScheduler(
 ) : PublishScheduler {
 
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.io)
-    private val draining = AtomicBoolean(false)
+    private val requested = AtomicBoolean(false)
+    private val draining = MutableStateFlow(false)
+
+    val publishing: StateFlow<Boolean> = draining.asStateFlow()
 
     override fun kick() {
-        if (!draining.compareAndSet(false, true)) return
+        requested.set(true)
+        if (!draining.compareAndSet(expect = false, update = true)) return
 
         scope.launch {
             try {
-                var attempts = 0
-                while (!drainer.drain(isStopped = { false }) && attempts++ < MAX_ATTEMPTS) {
-                    delay(RETRY_DELAY_SECONDS.seconds)
-                }
+                while (requested.getAndSet(false)) drainWithRetries()
             } finally {
-                draining.set(false)
+                draining.value = false
             }
+
+            if (requested.get()) kick()
+        }
+    }
+
+    private suspend fun drainWithRetries() {
+        var attempts = 0
+        while (!drainer.drain(isStopped = { false }) && attempts++ < MAX_ATTEMPTS) {
+            delay(RETRY_DELAY_SECONDS.seconds)
         }
     }
 
