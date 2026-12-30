@@ -116,6 +116,7 @@ import com.drdisagree.teledrive.presentation.components.skeleton.CollectionSkele
 import com.drdisagree.teledrive.presentation.components.skeleton.GridItemSkeleton
 import com.drdisagree.teledrive.presentation.components.skeleton.ListItemSkeleton
 import com.drdisagree.teledrive.presentation.components.skeleton.rememberShimmerBrush
+import com.drdisagree.teledrive.presentation.downloads.DownloadConflictDialog
 import com.drdisagree.teledrive.presentation.files.FolderPickerHost
 import com.drdisagree.teledrive.presentation.gallery.components.AlbumGrid
 import com.drdisagree.teledrive.presentation.gallery.components.DayHeaderRow
@@ -483,6 +484,8 @@ fun GalleryScreen(
             ) { albumTrashId = folder.id }
         )
     }.orEmpty()
+
+    DownloadConflictDialog(viewModel.downloadPrompt)
 
     albumRename?.let { folder ->
         RenameDialog(

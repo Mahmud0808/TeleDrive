@@ -42,6 +42,9 @@ interface TransferRepository {
 
     suspend fun enqueueDownload(fileId: String, priority: Int = 0): AppResult<String>
 
+    /** Downloads again; the copy an earlier download saved only goes once the new one is verified. */
+    suspend fun enqueueReplacement(fileId: String): AppResult<String>
+
     suspend fun pause(id: String)
 
     suspend fun resume(id: String)

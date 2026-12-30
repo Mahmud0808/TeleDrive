@@ -34,7 +34,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import org.junit.After
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -45,6 +47,7 @@ class DownloadDestinationTest {
     private val workDir: File = Files.createTempDirectory("dest").toFile()
     private val saved = File(workDir, "saved.jpg")
     private val content = byteArrayOf(1, 2, 3)
+    private val hash = Hashing.sha256(content.inputStream())
     private val fetched = mutableListOf<String>()
     private val writtenTo = mutableListOf<String?>()
 
@@ -56,7 +59,7 @@ class DownloadDestinationTest {
 
     @Test
     fun `an identical copy already on disk completes without downloading`() = runBlocking {
-        prepare(contentHash = Hashing.sha256(content.inputStream()))
+        prepare(contentHash = hash, localPath = File(workDir, "gone.jpg").path)
 
         val outcome = executor(copy = "/downloads/a (1).jpg").execute(transfer())
 
@@ -74,6 +77,45 @@ class DownloadDestinationTest {
 
         assertEquals(listOf("r1"), fetched)
         assertEquals(saved.absolutePath, database.fileDao().byId("f1")!!.localPath)
+    }
+
+    @Test
+    fun `keeping both downloads next to the copy already on the device`() = runBlocking {
+        val previous = File(workDir, "a.jpg").apply { writeBytes(content) }
+        prepare(contentHash = hash, localPath = previous.path)
+
+        val outcome = executor(copy = previous.path).execute(transfer())
+
+        assertEquals(TransferOutcome.Completed, outcome)
+        assertEquals(listOf("r1"), fetched)
+        assertTrue(previous.exists())
+        assertEquals(saved.path, database.fileDao().byId("f1")!!.localPath)
+    }
+
+    @Test
+    fun `replacing leaves one fresh copy under the old name`() = runBlocking {
+        val previous = File(workDir, "a.jpg").apply { writeBytes(byteArrayOf(9, 9, 9)) }
+        prepare(contentHash = hash, localPath = previous.path, type = TransferType.REPLACE)
+
+        val outcome = executor().execute(transfer())
+
+        assertEquals(TransferOutcome.Completed, outcome)
+        assertArrayEquals(content, previous.readBytes())
+        assertFalse(saved.exists())
+        assertEquals(previous.path, database.fileDao().byId("f1")!!.localPath)
+        assertEquals(TransferState.COMPLETED, transfer().state)
+    }
+
+    @Test
+    fun `a replacement that fails its check keeps the old copy`() = runBlocking {
+        val previous = File(workDir, "a.jpg").apply { writeBytes(content) }
+        prepare(contentHash = "other", localPath = previous.path, type = TransferType.REPLACE)
+
+        val outcome = executor().execute(transfer())
+
+        assertTrue(outcome is TransferOutcome.Failed)
+        assertArrayEquals(content, previous.readBytes())
+        assertEquals(previous.path, database.fileDao().byId("f1")!!.localPath)
     }
 
     @Test
@@ -96,7 +138,11 @@ class DownloadDestinationTest {
 
     private suspend fun transfer() = database.transferDao().byId("t1")!!
 
-    private suspend fun prepare(contentHash: String?) {
+    private suspend fun prepare(
+        contentHash: String?,
+        localPath: String? = null,
+        type: TransferType = TransferType.DOWNLOAD
+    ) {
         database.folderDao().upsert(
             FolderEntity(
                 id = "w",
@@ -116,7 +162,7 @@ class DownloadDestinationTest {
                 sizeBytes = content.size.toLong(),
                 mimeType = "image/jpeg",
                 category = FileCategory.IMAGE,
-                localPath = null,
+                localPath = localPath,
                 contentHash = contentHash,
                 chatId = TEST_CHAT,
                 messageId = 10,
@@ -132,7 +178,7 @@ class DownloadDestinationTest {
         database.transferDao().upsert(
             TransferEntity(
                 id = "t1",
-                type = TransferType.DOWNLOAD,
+                type = type,
                 fileId = "f1",
                 displayName = "a.jpg",
                 localPath = null,
@@ -175,6 +221,8 @@ class DownloadDestinationTest {
                 saved.outputStream().use(body)
                 return saved.absolutePath
             }
+
+            override fun downloadRoot(): File = workDir
 
             override fun openPartial(
                 fileName: String,

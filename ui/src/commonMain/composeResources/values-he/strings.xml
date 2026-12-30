@@ -389,6 +389,7 @@
     <string name="files_file_replace">החלפה</string>
     <string name="files_file_keep_both">שמירת שניהם</string>
     <string name="files_file_skip">דלג</string>
+    <string name="files_download_exists_message">החלפה שמה את ההורדה החדשה במקום העותק ש-TeleDrive שמר קודם. שמירת שניהם שומרת עותק נוסף. קבצים מקוריים מחוץ לתיקיית ההורדות של TeleDrive תמיד נשארים.</string>
     <string name="files_import_preparing">מכין קבצים להעלאה…</string>
     <string name="files_import_restored">שוחזרו %1$d מהאשפה</string>
     <string name="files_import_uploading">מעלה %1$d</string>

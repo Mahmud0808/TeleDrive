@@ -85,7 +85,8 @@ internal fun TransferRow(
                             append(
                                 when (transfer.type) {
                                     TransferType.UPLOAD -> stringResource(Res.string.transfer_type_upload)
-                                    TransferType.DOWNLOAD -> stringResource(Res.string.transfer_type_download)
+                                    TransferType.DOWNLOAD,
+                                    TransferType.REPLACE -> stringResource(Res.string.transfer_type_download)
                                     TransferType.BACKUP -> stringResource(Res.string.transfer_type_backup)
                                     TransferType.RESTORE -> stringResource(Res.string.transfer_type_restore)
                                 }

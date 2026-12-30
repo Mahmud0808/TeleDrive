@@ -123,13 +123,13 @@ interface TransferDao {
 
     @Query(
         """SELECT * FROM transfers
-           WHERE type = 'DOWNLOAD' AND fileId IS NOT NULL AND state IN ('QUEUED', 'RUNNING')"""
+           WHERE type IN ('DOWNLOAD', 'REPLACE') AND fileId IS NOT NULL AND state IN ('QUEUED', 'RUNNING')"""
     )
     fun observeActiveDownloads(): Flow<List<TransferEntity>>
 
     @Query(
         """SELECT EXISTS(SELECT 1 FROM transfers
-           WHERE type IN ('DOWNLOAD', 'RESTORE') AND state IN ('QUEUED', 'RUNNING', 'PAUSED')
+           WHERE type IN ('DOWNLOAD', 'RESTORE', 'REPLACE') AND state IN ('QUEUED', 'RUNNING', 'PAUSED')
            AND (fileId IN (SELECT id FROM files WHERE remoteFileId = :remoteFileId)
            OR fileId IN (SELECT fileId FROM file_parts WHERE remoteFileId = :remoteFileId)))"""
     )
@@ -137,7 +137,7 @@ interface TransferDao {
 
     @Query(
         """SELECT EXISTS(SELECT 1 FROM transfers
-           WHERE type IN ('DOWNLOAD', 'RESTORE')
+           WHERE type IN ('DOWNLOAD', 'RESTORE', 'REPLACE')
            AND (state = 'RUNNING' OR (state IN ('QUEUED', 'PAUSED') AND transferredBytes > 0)))"""
     )
     suspend fun hasStartedDownload(): Boolean

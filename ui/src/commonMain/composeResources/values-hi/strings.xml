@@ -389,6 +389,7 @@
     <string name="files_file_replace">बदलें</string>
     <string name="files_file_keep_both">दोनों रखें</string>
     <string name="files_file_skip">छोड़ें</string>
+    <string name="files_download_exists_message">बदलें चुनने पर नया डाउनलोड TeleDrive की पहले सहेजी गई कॉपी की जगह ले लेगा। दोनों रखें चुनने पर एक और कॉपी सहेजी जाएगी। TeleDrive के डाउनलोड फ़ोल्डर के बाहर की मूल फ़ाइलें हमेशा बनी रहती हैं।</string>
     <string name="files_import_preparing">फ़ाइलें अपलोड के लिए तैयार हो रही हैं…</string>
     <string name="files_import_restored">ट्रैश से %1$d वापस लाई गईं</string>
     <string name="files_import_uploading">%1$d अपलोड हो रही हैं</string>

@@ -6,6 +6,7 @@ import com.drdisagree.teledrive.core.crypto.KeyUnavailableException
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.DownloadWriter
+import com.drdisagree.teledrive.core.files.FileCopyReplacer
 import com.drdisagree.teledrive.core.files.FileImporter
 import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.LocalCopyDeleter
@@ -92,7 +93,9 @@ class TransferExecutor(
         val outcome = try {
             when (transfer.type) {
                 TransferType.UPLOAD, TransferType.BACKUP -> executeUpload(transfer)
-                TransferType.DOWNLOAD, TransferType.RESTORE -> executeDownload(transfer)
+                TransferType.DOWNLOAD,
+                TransferType.RESTORE,
+                TransferType.REPLACE -> executeDownload(transfer)
             }
         } catch (_: KeyUnavailableException) {
             TransferOutcome.Failed(messages.keyMissing)
@@ -536,7 +539,8 @@ class TransferExecutor(
         val entity = fileDao.byId(fileId)
             ?: return TransferOutcome.Failed(messages.fileRecordMissing)
 
-        if (transfer.localPath == null) {
+        val onDevice = entity.localPath?.let { File(it).isFile } == true
+        if (transfer.localPath == null && !onDevice) {
             reuseExistingCopy(transfer, entity)?.let { return it }
         }
 
@@ -676,6 +680,20 @@ class TransferExecutor(
         return TransferOutcome.Completed
     }
 
+    private suspend fun replacePreviousCopy(
+        transfer: TransferEntity,
+        entity: FileEntity,
+        savedPath: String
+    ): String {
+        val previousPath = entity.localPath.takeIf { transfer.type == TransferType.REPLACE }
+        val root = downloadWriter.downloadRoot()
+        if (previousPath == null || root == null) return savedPath
+
+        return withContext(Dispatchers.IO) {
+            FileCopyReplacer.replace(root, previousPath, savedPath, entity.name)
+        }
+    }
+
     private suspend fun finishParts(
         transfer: TransferEntity,
         entity: FileEntity,
@@ -698,7 +716,7 @@ class TransferExecutor(
 
         val savedPath = target.finish() ?: return TransferOutcome.Failed(messages.saveFailed)
         transferDao.setLocalPath(transfer.id, null)
-        fileDao.setLocalPath(entity.id, savedPath)
+        fileDao.setLocalPath(entity.id, replacePreviousCopy(transfer, entity, savedPath))
         transferDao.setCompleted(transfer.id, System.currentTimeMillis())
         return TransferOutcome.Completed
     }
@@ -773,7 +791,7 @@ class TransferExecutor(
             }
         )
 
-        fileDao.setLocalPath(fileId, savedPath)
+        fileDao.setLocalPath(fileId, replacePreviousCopy(transfer, entity, savedPath))
         transferDao.setCompleted(transfer.id, System.currentTimeMillis())
         return TransferOutcome.Completed
     }

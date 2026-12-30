@@ -12,6 +12,7 @@ import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import java.nio.file.Files
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -90,6 +91,17 @@ class CacheLimitTest {
         assertFalse(transfers.hasStartedDownload())
     }
 
+    @Test
+    fun `a replacement needs the remote file like any download`() = runBlocking {
+        val transfers = database.transferDao()
+        database.filePartDao().upsert(part())
+        transfer(TransferState.QUEUED, transferredBytes = 1, type = TransferType.REPLACE)
+
+        assertTrue(transfers.hasUnfinishedDownload("part"))
+        assertTrue(transfers.hasStartedDownload())
+        assertEquals(listOf(TransferType.REPLACE), transfers.observeActiveDownloads().first().map { it.type })
+    }
+
     private suspend fun preview(): File {
         val file = File(workDir, "preview.bin").apply { writeBytes(ByteArray(1)) }
         database.cacheDao().upsert(
@@ -120,11 +132,15 @@ class CacheLimitTest {
         uploadedAt = 1
     )
 
-    private suspend fun transfer(state: TransferState, transferredBytes: Long = 0) {
+    private suspend fun transfer(
+        state: TransferState,
+        transferredBytes: Long = 0,
+        type: TransferType = TransferType.DOWNLOAD
+    ) {
         database.transferDao().upsert(
             TransferEntity(
                 id = "t1",
-                type = TransferType.DOWNLOAD,
+                type = type,
                 fileId = "f1",
                 displayName = "f1",
                 localPath = null,

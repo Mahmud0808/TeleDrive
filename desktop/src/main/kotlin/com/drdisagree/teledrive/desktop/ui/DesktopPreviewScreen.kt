@@ -66,6 +66,7 @@ import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.LoadingState
 import com.drdisagree.teledrive.presentation.components.RenameDialog
+import com.drdisagree.teledrive.presentation.downloads.DownloadConflictDialog
 import com.drdisagree.teledrive.presentation.platform.LocalImageClipboard
 import com.drdisagree.teledrive.presentation.preview.PreviewFolderPicker
 import com.drdisagree.teledrive.presentation.preview.PreviewViewModel
@@ -349,6 +350,8 @@ fun DesktopPreviewScreen(
             }
         }
     }
+
+    DownloadConflictDialog(viewModel.downloadPrompt)
 
     renameTarget?.let { target ->
         RenameDialog(

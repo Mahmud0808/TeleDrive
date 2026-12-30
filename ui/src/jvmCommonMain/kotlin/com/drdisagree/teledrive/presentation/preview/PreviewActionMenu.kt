@@ -116,7 +116,7 @@ private fun storageActions(file: DriveFile, viewModel: PreviewViewModel): List<M
     val revealPath = file.localPath?.takeIf { path -> remember(path) { File(path).exists() } }
 
     return buildList {
-        if (file.hasRemoteCopy && !file.hasLocalCopy) {
+        if (file.hasRemoteCopy) {
             add(
                 MenuAction(
                     label = stringResource(Res.string.common_download),

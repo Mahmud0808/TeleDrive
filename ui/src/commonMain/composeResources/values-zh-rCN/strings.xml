@@ -363,6 +363,7 @@
     <string name="files_file_replace">替换</string>
     <string name="files_file_keep_both">保留两者</string>
     <string name="files_file_skip">跳过</string>
+    <string name="files_download_exists_message">替换会用新下载的文件取代 TeleDrive 之前保存的副本。保留两者会另存一份副本。TeleDrive 下载文件夹之外的原始文件始终保留。</string>
     <string name="files_import_preparing">正在准备上传文件…</string>
     <string name="files_import_restored">已从回收站恢复 %1$d 个</string>
     <string name="files_import_uploading">正在上传 %1$d 个</string>

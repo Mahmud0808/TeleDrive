@@ -60,6 +60,7 @@ import com.drdisagree.teledrive.presentation.components.rememberKeyboardCollecti
 import com.drdisagree.teledrive.presentation.components.rememberPointerItems
 import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.components.skeleton.CollectionSkeleton
+import com.drdisagree.teledrive.presentation.downloads.DownloadConflictDialog
 import com.drdisagree.teledrive.presentation.files.FolderPickerHost
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
@@ -448,6 +449,8 @@ fun SearchScreen(
             }
         )
     }
+
+    DownloadConflictDialog(viewModel.downloadPrompt)
 
     val renameTarget by viewModel.renameTarget.collectAsStateWithLifecycle()
     renameTarget?.let { target ->

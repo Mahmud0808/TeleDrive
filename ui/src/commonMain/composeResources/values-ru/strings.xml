@@ -441,6 +441,7 @@
     <string name="files_file_replace">Заменить</string>
     <string name="files_file_keep_both">Оставить оба</string>
     <string name="files_file_skip">Пропустить</string>
+    <string name="files_download_exists_message">При замене новая загрузка займёт место копии, которую TeleDrive сохранил раньше. Если оставить оба, сохранится ещё одна копия. Оригиналы вне папки загрузок TeleDrive всегда остаются.</string>
     <string name="files_import_preparing">Подготовка файлов к загрузке…</string>
     <string name="files_import_restored">Восстановлено %1$d из корзины</string>
     <string name="files_import_uploading">Загрузка %1$d</string>

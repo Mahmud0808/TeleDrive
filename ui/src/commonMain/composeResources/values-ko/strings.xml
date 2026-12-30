@@ -363,6 +363,7 @@
     <string name="files_file_replace">바꾸기</string>
     <string name="files_file_keep_both">모두 유지</string>
     <string name="files_file_skip">건너뛰기</string>
+    <string name="files_download_exists_message">바꾸기를 선택하면 TeleDrive가 이전에 저장한 사본을 새로 다운로드한 파일로 바꿉니다. 모두 유지하면 사본을 하나 더 저장합니다. TeleDrive 다운로드 폴더 밖에 있는 원본은 항상 그대로 유지됩니다.</string>
     <string name="files_import_preparing">업로드할 파일 준비 중…</string>
     <string name="files_import_restored">휴지통에서 %1$d개 복원됨</string>
     <string name="files_import_uploading">%1$d개 업로드 중</string>

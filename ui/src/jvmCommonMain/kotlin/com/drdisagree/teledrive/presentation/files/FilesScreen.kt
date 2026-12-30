@@ -114,6 +114,7 @@ import com.drdisagree.teledrive.presentation.components.glass.rememberScaffoldBa
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
 import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.components.skeleton.CollectionSkeleton
+import com.drdisagree.teledrive.presentation.downloads.DownloadConflictDialog
 import com.drdisagree.teledrive.presentation.files.components.Breadcrumbs
 import com.drdisagree.teledrive.presentation.files.components.FilesContent
 import com.drdisagree.teledrive.presentation.files.fab.FilesFabBinding
@@ -1021,6 +1022,8 @@ fun FilesScreen(
             }
         )
     }
+
+    DownloadConflictDialog(viewModel.downloadPrompt)
 
     if (showMovePicker || showCopyPicker) {
         val moving = showMovePicker

@@ -389,6 +389,7 @@
     <string name="files_file_replace">Ersetzen</string>
     <string name="files_file_keep_both">Beide behalten</string>
     <string name="files_file_skip">Überspringen</string>
+    <string name="files_download_exists_message">Ersetzen speichert den neuen Download anstelle der Kopie, die TeleDrive zuvor gespeichert hat. Beide behalten speichert eine weitere Kopie. Originale außerhalb des Download-Ordners von TeleDrive bleiben immer erhalten.</string>
     <string name="files_import_preparing">Dateien werden zum Hochladen vorbereitet…</string>
     <string name="files_import_restored">%1$d aus dem Papierkorb wiederhergestellt</string>
     <string name="files_import_uploading">%1$d werden hochgeladen</string>
