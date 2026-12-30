@@ -842,9 +842,9 @@ class FileRepositoryImpl(
 
     override suspend fun deleteLocalCopy(ids: List<String>): AppResult<LocalCleanup> {
         val kept = ids.chunked(SQL_BATCH).flatMapTo(mutableSetOf()) { fileDao.keptOfflineIds(it) }
-        val candidates = rowsByIds(ids - kept).filter { entity ->
+        val removable = (ids - kept).chunked(SQL_BATCH).flatMap { fileDao.fullySentIds(it) }
+        val candidates = rowsByIds(removable).filter { entity ->
             entity.localPath != null &&
-                    entity.messageId != null &&
                     entity.backupState == BackupState.BACKED_UP
         }
 
