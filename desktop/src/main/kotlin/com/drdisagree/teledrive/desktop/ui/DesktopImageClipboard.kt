@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.desktop.ui
 
+import com.drdisagree.teledrive.desktop.media.ExifOrientation
 import com.drdisagree.teledrive.presentation.platform.ImageClipboard
 import java.awt.Toolkit
 import java.io.File
@@ -13,7 +14,9 @@ class DesktopImageClipboard : ImageClipboard {
 
     override suspend fun copy(path: String, mimeType: String): Boolean = withContext(Dispatchers.IO) {
         runCatching {
-            val image = ImageIO.read(File(path)) ?: return@runCatching false
+            val file = File(path)
+            val stored = ImageIO.read(file) ?: return@runCatching false
+            val image = ExifOrientation.apply(stored, ExifOrientation.of(file))
             Toolkit.getDefaultToolkit().systemClipboard.setContents(ImageSelection(image), null)
             true
         }.getOrDefault(false)
