@@ -855,7 +855,7 @@
     <ID>TooManyFunctions:AndroidThumbnailStore.kt:AndroidThumbnailStore : ThumbnailStore</ID>
     <ID>TooManyFunctions:BackupDao.kt:BackupDao</ID>
     <ID>TooManyFunctions:BackupRepositoryImpl.kt:BackupRepositoryImpl : BackupRepository</ID>
-    <ID>TooManyFunctions:BackupScanTest.kt:BackupScanTest</ID>
+    <ID>TooManyFunctions:BackupScanTest.kt:BackupScanTest : BackupScanFixture</ID>
     <ID>TooManyFunctions:CacheRepositoryImpl.kt:CacheRepositoryImpl : CacheRepository</ID>
     <ID>TooManyFunctions:CaptionOverrideTest.kt:CaptionOverrideTest</ID>
     <ID>TooManyFunctions:ChannelRepository.kt:ChannelRepository</ID>
