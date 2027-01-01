@@ -188,6 +188,7 @@ class TransferQueueDrainer(
     ) {
         var attempt = 0
         var rateLimitAttempt = 0
+        var lastProgressBeforeRateLimit = -1L
         while (true) {
             val current = transferDao.byId(transferId) ?: return
             if (current.state != TransferState.RUNNING) return
@@ -219,7 +220,14 @@ class TransferQueueDrainer(
                 }
 
                 is TransferOutcome.RateLimited -> {
+                    val currentProgress = transferDao.byId(transferId)?.transferredBytes
+                        ?: current.transferredBytes
+                    if (currentProgress > lastProgressBeforeRateLimit) {
+                        rateLimitAttempt = 0
+                    }
+                    lastProgressBeforeRateLimit = currentProgress
                     rateLimitAttempt++
+
                     val serverWait = outcome.retryAfterSeconds + 1
                     val waitSeconds = if (outcome.retryAfterSeconds <= 0 || rateLimitAttempt <= 1) {
                         serverWait
