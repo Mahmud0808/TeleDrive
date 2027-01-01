@@ -10,6 +10,7 @@ import com.drdisagree.teledrive.core.files.SafePaths
 import com.drdisagree.teledrive.core.media.ThumbnailStore
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.TelegramClient
+import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.telegram.TelegramUploadEvent
 import com.drdisagree.teledrive.data.local.dao.FilePartDao
 import com.drdisagree.teledrive.data.local.dao.PendingDeleteDao
@@ -66,7 +67,7 @@ class PartUploader(
         var uploadedBefore = done.values.sumOf { it.plainSize }
         emit(PartUploadEvent.Progress(uploadedBefore))
 
-        val hasher = if (done.isEmpty()) HashAccumulator() else null
+        var hasher = if (done.isEmpty()) HashAccumulator() else null
 
         for (index in 0 until partCount) {
             if (done.containsKey(index)) continue
@@ -74,13 +75,24 @@ class PartUploader(
             val plainOffset = FileParts.offsetOf(index)
             val plainSize = FileParts.sizeOf(index, totalSize)
             val scratch = SafePaths.child(scratchDir(), "${entity.id}.${index}.part")
+            var keepScratchForRetry = false
 
             try {
-                if (encrypt) emit(PartUploadEvent.Sealing(index))
-                withContext(dispatchers.io) {
-                    writePart(source, plainOffset, plainSize, scratch, encrypt, chatId, hasher)
+                val canReuseScratch = !encrypt &&
+                        scratch.isFile &&
+                        scratch.length() == plainSize &&
+                        scratch.lastModified() >= source.lastModified()
+
+                if (canReuseScratch) {
+                    // Skipping writePart skips hashing this part; avoid emitting a partial hash.
+                    hasher = null
+                } else {
+                    if (encrypt) emit(PartUploadEvent.Sealing(index))
+                    withContext(dispatchers.io) {
+                        writePart(source, plainOffset, plainSize, scratch, encrypt, chatId, hasher)
+                    }
+                    if (encrypt) emit(PartUploadEvent.PartDone(index, partCount))
                 }
-                if (encrypt) emit(PartUploadEvent.PartDone(index, partCount))
 
                 val partManifest = manifest.copy(
                     version = RemoteFileManifest.PART_VERSION,
@@ -137,8 +149,15 @@ class PartUploader(
                 uploadedBefore += plainSize
                 emit(PartUploadEvent.Progress(uploadedBefore))
                 emit(PartUploadEvent.PartDone(index, partCount))
+            } catch (e: TelegramException) {
+                if (e.isRateLimit && !encrypt) {
+                    keepScratchForRetry = true
+                }
+                throw e
             } finally {
-                withContext(NonCancellable + dispatchers.io) { scratch.delete() }
+                if (!keepScratchForRetry) {
+                    withContext(NonCancellable + dispatchers.io) { scratch.delete() }
+                }
             }
         }
 

@@ -103,6 +103,7 @@ class SyncRepositoryImpl(
 
     override suspend fun catchUpWithRemote(): AppResult<SyncStats>? {
         if (syncMutex.isLocked) return null
+        if (transferDao.hasRunning()) return null
 
         val since = System.currentTimeMillis() - lastFullSyncAt
         if (since in 0 until CATCH_UP_INTERVAL_MS) return null

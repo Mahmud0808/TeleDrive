@@ -187,6 +187,7 @@ class TransferQueueDrainer(
         onTerminalFailure: suspend (TransferEntity) -> Unit
     ) {
         var attempt = 0
+        var rateLimitAttempt = 0
         while (true) {
             val current = transferDao.byId(transferId) ?: return
             if (current.state != TransferState.RUNNING) return
@@ -218,12 +219,21 @@ class TransferQueueDrainer(
                 }
 
                 is TransferOutcome.RateLimited -> {
+                    rateLimitAttempt++
+                    val serverWait = outcome.retryAfterSeconds + 1
+                    val waitSeconds = if (outcome.retryAfterSeconds <= 0 || rateLimitAttempt <= 1) {
+                        serverWait
+                    } else {
+                        val escalated = (BASE_BACKOFF_SECONDS shl (rateLimitAttempt - 1).coerceAtMost(8))
+                            .coerceAtMost(MAX_BACKOFF_SECONDS)
+                        maxOf(serverWait, escalated)
+                    }
+
                     SafeLog.w(
                         TAG,
-                        "${current.type} rate limited, waiting ${outcome.retryAfterSeconds}s"
+                        "${current.type} rate limited (#$rateLimitAttempt), waiting ${waitSeconds}s"
                     )
 
-                    val waitSeconds = outcome.retryAfterSeconds + 1
                     rateLimitWaits.during(transferId, waitSeconds) {
                         awaitRetry(transferId, waitSeconds)
                     }
