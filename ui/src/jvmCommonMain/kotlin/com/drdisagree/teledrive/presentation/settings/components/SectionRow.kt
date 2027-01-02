@@ -22,10 +22,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.presentation.settings.SettingsSectionType
+import com.drdisagree.teledrive.presentation.settings.highlightMatch
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun SectionRow(section: SettingsSectionType, onClick: () -> Unit) {
+internal fun SectionRow(section: SettingsSectionType, onClick: () -> Unit, match: String = "") {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -52,7 +53,14 @@ internal fun SectionRow(section: SettingsSectionType, onClick: () -> Unit) {
 
         Spacer(Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(section.titleRes), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = highlightMatch(
+                    stringResource(section.titleRes),
+                    match,
+                    MaterialTheme.colorScheme.primary
+                ),
+                style = MaterialTheme.typography.bodyLarge
+            )
             Text(
                 text = stringResource(section.subtitleRes),
                 style = MaterialTheme.typography.bodySmall,

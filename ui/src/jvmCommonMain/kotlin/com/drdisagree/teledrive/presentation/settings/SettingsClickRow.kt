@@ -27,7 +27,8 @@ fun SettingsClickRow(
     titleColor: Color? = null,
     trailing: (@Composable () -> Unit)? = null,
     icon: ImageVector? = null,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    match: String = ""
 ) {
     Row(
         modifier = Modifier
@@ -43,7 +44,7 @@ fun SettingsClickRow(
         RowIcon(icon, titleColor)
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                title,
+                highlightMatch(title, match, MaterialTheme.colorScheme.primary),
                 style = MaterialTheme.typography.bodyLarge,
                 color = titleColor ?: MaterialTheme.colorScheme.onSurface
             )

@@ -127,6 +127,7 @@ internal fun SettingsSearchResultsContent(
     }
 
     SettingsSearchResultsList(
+        query = query,
         results = results,
         resolved = resolved,
         scrollState = scrollState,
@@ -139,6 +140,7 @@ internal fun SettingsSearchResultsContent(
 
 @Composable
 private fun SettingsSearchResultsList(
+    query: String,
     results: SettingsSearchMatches,
     resolved: Map<StringResource, String>,
     scrollState: ScrollState,
@@ -158,7 +160,13 @@ private fun SettingsSearchResultsList(
             if (results.sections.isNotEmpty()) {
                 SettingsGroup {
                     results.sections.forEach { section ->
-                        add { SectionRow(section = section, onClick = { onSelectSection(section) }) }
+                        add {
+                            SectionRow(
+                                section = section,
+                                onClick = { onSelectSection(section) },
+                                match = query
+                            )
+                        }
                     }
                 }
             }
@@ -180,7 +188,8 @@ private fun SettingsSearchResultsList(
                                     )
                                 },
                                 icon = entry.section.icon,
-                                onClick = { onSelectEntry(entry) }
+                                onClick = { onSelectEntry(entry) },
+                                match = query
                             )
                         }
                     }
