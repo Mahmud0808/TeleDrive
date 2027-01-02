@@ -187,7 +187,7 @@ private fun SettingsSearchResultsList(
                                         groupName = entry.groupRes?.let { resolved[it] }
                                     )
                                 },
-                                icon = entry.section.icon,
+                                icon = entry.icon,
                                 onClick = { onSelectEntry(entry) },
                                 match = query
                             )

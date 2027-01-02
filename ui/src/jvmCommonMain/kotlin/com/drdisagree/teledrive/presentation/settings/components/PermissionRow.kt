@@ -90,7 +90,7 @@ internal fun PermissionRow(
     }
 }
 
-private fun AppPermission.icon(): ImageVector = when (this) {
+internal fun AppPermission.icon(): ImageVector = when (this) {
     AppPermission.MEDIA_IMAGES -> Icons.Filled.Photo
     AppPermission.MEDIA_VIDEO -> Icons.Filled.VideoLibrary
     AppPermission.NOTIFICATIONS -> Icons.Filled.Notifications
