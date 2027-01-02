@@ -566,7 +566,7 @@ class TdLibTelegramClient(
 
     override suspend fun createStorageChannel(label: String): StorageChannel {
         awaitAuthorized()
-        val title = driveTitle(label)
+        val title = DriveTitle.of(label)
         val chat = send(
             TdApi.CreateNewSupergroupChat(
                 title,
@@ -644,7 +644,7 @@ class TdLibTelegramClient(
 
     override suspend fun renameStorageChannel(chatId: Long, label: String): String {
         awaitAuthorized()
-        val title = driveTitle(label)
+        val title = DriveTitle.of(label)
         send<TdApi.Ok>(TdApi.SetChatTitle(chatId, title))
         return title
     }
@@ -727,18 +727,6 @@ class TdLibTelegramClient(
         }
     }
 
-    private fun driveTitle(label: String): String {
-        val trimmed = label.trim()
-            .removePrefix(STORAGE_CHAT_TITLE)
-            .trim()
-            .take(MAX_LABEL_LENGTH)
-
-        return if (trimmed.isEmpty()) STORAGE_CHAT_TITLE else "$STORAGE_CHAT_TITLE $trimmed"
-    }
-
-    private fun isDriveTitle(title: String): Boolean =
-        title == STORAGE_CHAT_TITLE || title.startsWith("$STORAGE_CHAT_TITLE ")
-
     internal suspend fun awaitAuthorized() {
         if (_authState.value == TelegramAuthState.Ready) return
 
@@ -763,7 +751,7 @@ class TdLibTelegramClient(
         val candidates = everyChatId() - knownIds
         val discovered = discoverDrives(
             namedFirst = namedFirst,
-            hasNamedDrive = known.any { isDriveTitle(it.title) }
+            hasNamedDrive = known.any { DriveTitle.matches(it.title) }
         ) { namedOnly -> validateCandidates(candidates, namedOnly) }
 
         return (known + discovered)
@@ -801,14 +789,14 @@ class TdLibTelegramClient(
                     ?: return@nullIfInaccessible null
 
                 if (!type.isChannel) return@nullIfInaccessible null
-                if (namedOnly && !isDriveTitle(chat.title)) return@nullIfInaccessible null
+                if (namedOnly && !DriveTitle.matches(chat.title)) return@nullIfInaccessible null
 
                 val supergroup = send(TdApi.GetSupergroup(type.supergroupId))
                 val access = supergroup.status.toDriveAccess() ?: return@nullIfInaccessible null
                 if (!supergroup.isPrivate()) return@nullIfInaccessible null
 
                 val owned = access == DriveAccess.OWNER
-                val named = isDriveTitle(chat.title)
+                val named = DriveTitle.matches(chat.title)
                 if (!owned && !named && !registered) return@nullIfInaccessible null
 
                 if (!owned || !named) {
@@ -856,7 +844,7 @@ class TdLibTelegramClient(
 
         val fullInfo = send(TdApi.GetSupergroupFullInfo(type.supergroupId))
         if (fullInfo.description.contains(STORAGE_CHAT_MARKER)) return@runCatching true
-        if (!isDriveTitle(chat.title)) return@runCatching false
+        if (!DriveTitle.matches(chat.title)) return@runCatching false
         if (!isOwnPrivateChannel(type.supergroupId)) return@runCatching false
 
         writeMarker(chatId, fullInfo.description)
@@ -1633,8 +1621,7 @@ class TdLibTelegramClient(
         private const val PHOTO_PRIORITY = 16
         private const val PHOTO_UPDATE_WAIT_MS = 15_000L
         private const val PHOTO_UPDATE_POLL_MS = 500L
-        private const val MAX_LABEL_LENGTH = 48
-        private const val STORAGE_CHAT_TITLE = "TeleDrive"
+        private const val STORAGE_CHAT_TITLE = DriveTitle.PREFIX
         private const val CLOSE_WAIT_LIMIT_MS = 5_000L
         private const val PREVIEW_PRIORITY = 1
         const val STORAGE_CHAT_MARKER = "#teledrive-storage"

@@ -82,6 +82,10 @@ class DesktopDriveMembersClient(private val client: DesktopTelegramClient) : Dri
 
     override suspend fun ensureDiscoverable(chatId: Long) {
         client.awaitAuthorized()
+
+        val title = client.send(TdApi.GetChat(chatId)).title
+        if (!DriveTitle.matches(title)) client.send(TdApi.SetChatTitle(chatId, DriveTitle.of(title)))
+
         val description = client.send(TdApi.GetSupergroupFullInfo(supergroupId(chatId))).description
         val marker = DesktopTelegramClient.STORAGE_CHAT_MARKER
         if (marker in description) return
