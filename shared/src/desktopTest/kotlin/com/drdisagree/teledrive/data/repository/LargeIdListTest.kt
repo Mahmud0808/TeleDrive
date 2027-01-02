@@ -85,7 +85,8 @@ class LargeIdListTest {
         driveKeys = testDriveKeys(),
         settingsRepository = harness.settings,
         fileImporter = unused(),
-        mediaMetadataExtractor = unused()
+        mediaMetadataExtractor = unused(),
+        downloadWriter = unused()
     )
 
     private companion object {

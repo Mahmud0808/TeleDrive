@@ -33,7 +33,8 @@ class NoteSameTitleTest {
         fileImporter = unused(),
         mediaMetadataExtractor = object : MediaMetadataExtractor {
             override fun extract(file: File, mimeType: String) = MediaInfo(null, null, null, null)
-        }
+        },
+        downloadWriter = unused()
     )
 
     @After

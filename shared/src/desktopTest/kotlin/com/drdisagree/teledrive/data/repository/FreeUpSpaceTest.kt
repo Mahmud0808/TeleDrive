@@ -170,7 +170,8 @@ class FreeUpSpaceTest {
 
             override fun sweepOrphans(referencedPaths: Set<String>) = Unit
         },
-        mediaMetadataExtractor = unused()
+        mediaMetadataExtractor = unused(),
+        downloadWriter = unused()
     )
 
     private companion object {
