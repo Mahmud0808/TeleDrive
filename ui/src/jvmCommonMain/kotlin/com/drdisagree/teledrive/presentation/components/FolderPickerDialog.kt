@@ -240,7 +240,7 @@ private fun TitleAction(icon: ImageVector, label: String, onClick: () -> Unit) {
 @Composable
 private fun CurrentFolderRow(name: String) {
     Row(
-        modifier = Modifier.padding(bottom = 8.dp),
+        modifier = Modifier.padding(start = PICKER_ROW_INSET, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -309,7 +309,8 @@ private fun PickerMessage(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = PICKER_ROW_INSET)
     )
 }
 
