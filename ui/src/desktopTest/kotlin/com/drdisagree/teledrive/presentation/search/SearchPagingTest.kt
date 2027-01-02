@@ -16,7 +16,9 @@ import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
 import com.drdisagree.teledrive.presentation.common.UserNotices
+import com.drdisagree.teledrive.presentation.platform.DeleteConsentLauncher
 import com.drdisagree.teledrive.presentation.platform.FileSharer
+import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.PlatformCapabilities
@@ -78,7 +80,8 @@ class SearchPagingTest {
         rule.setContent {
             CompositionLocalProvider(
                 LocalPlatformCapabilities provides FakeCapabilities,
-                LocalFileSharer provides FileSharer { _, _, _ -> }
+                LocalFileSharer provides FileSharer { _, _, _ -> },
+                LocalDeleteConsentLauncher provides DeleteConsentLauncher { _, _ -> }
             ) {
                 SearchScreen({}, { _, _ -> }, { _, _ -> }, model)
             }

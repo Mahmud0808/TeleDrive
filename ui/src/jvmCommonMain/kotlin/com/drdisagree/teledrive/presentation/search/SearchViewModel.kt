@@ -7,6 +7,7 @@ import androidx.navigation.toRoute
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import com.drdisagree.teledrive.core.common.AppResult
+import com.drdisagree.teledrive.core.files.DeleteConsentRequest
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
 import com.drdisagree.teledrive.domain.model.FileCategory
@@ -28,8 +29,11 @@ import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.files_copied_all
 import com.drdisagree.teledrive.resources.files_copied_partial
+import com.drdisagree.teledrive.resources.files_kept_offline_copies
+import com.drdisagree.teledrive.resources.files_removed_local_copies
 import com.drdisagree.teledrive.resources.files_share_needs_local
 import com.drdisagree.teledrive.resources.message_moved_count
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.NonCancellable
@@ -199,6 +203,53 @@ class SearchViewModel(
         val ids = selection.value.toList()
         clearSelection()
         viewModelScope.launch { ids.forEach { transferRepository.enqueueDownload(it) } }
+    }
+
+    private val _deleteConsentRequests =
+        MutableSharedFlow<DeleteConsentRequest>(extraBufferCapacity = 1)
+    val deleteConsentRequests = _deleteConsentRequests.asSharedFlow()
+
+    private var pendingLocalCopyIds: List<String> = emptyList()
+
+    fun deleteLocalCopies() {
+        val ids = selection.value.toList()
+        clearSelection()
+        removeLocalCopies(ids)
+    }
+
+    fun retryLocalCopyRemoval() {
+        removeLocalCopies(pendingLocalCopyIds)
+    }
+
+    private fun removeLocalCopies(ids: List<String>) {
+        if (ids.isEmpty()) return
+
+        viewModelScope.launch {
+            when (val result = withContext(Dispatchers.IO) { fileRepository.deleteLocalCopy(ids) }) {
+                is AppResult.Success -> {
+                    val consent = result.value.consentRequest
+
+                    if (consent != null) {
+                        pendingLocalCopyIds = ids
+                        _deleteConsentRequests.tryEmit(consent)
+                    } else {
+                        pendingLocalCopyIds = emptyList()
+                        val removed = result.value.deletedCount
+                        val kept = result.value.keptOffline
+
+                        notices.post(
+                            if (kept > 0 && removed == 0) {
+                                UiText.PluralResource(Res.plurals.files_kept_offline_copies, kept, kept)
+                            } else {
+                                UiText.PluralResource(Res.plurals.files_removed_local_copies, removed, removed)
+                            }
+                        )
+                    }
+                }
+
+                is AppResult.Failure -> notices.post(result.error.toUiText())
+            }
+        }
     }
 
     private val _shareRequests = MutableSharedFlow<ShareRequest>(extraBufferCapacity = 2)
