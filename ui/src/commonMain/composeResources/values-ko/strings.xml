@@ -164,6 +164,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">이 기기에서는 화면 잠금을 사용할 수 없습니다. 잠금을 해제합니다.</string>
+    <string name="lock_hidden_prompt_title">숨김 잠금 해제</string>
+    <string name="lock_hidden_screen_title">숨김이 잠겨 있습니다</string>
     <string name="lock_prompt_title">TeleDrive 잠금 해제</string>
     <string name="lock_screen_title">TeleDrive가 잠겨 있습니다</string>
     <string name="lock_too_many_attempts">시도 횟수가 너무 많습니다. 나중에 다시 시도하세요.</string>
@@ -820,6 +822,8 @@
     <string name="settings_gallery_grid_view">갤러리 그리드 보기</string>
     <string name="settings_grid_columns">파일 그리드 열 수</string>
     <string name="settings_grid_view">파일 그리드 보기</string>
+    <string name="settings_hidden_lock">숨김 잠그기</string>
+    <string name="settings_hidden_lock_subtitle">숨긴 파일을 열 때 지문 또는 화면 잠금을 요청합니다</string>
     <string name="settings_hidden_shortcut">숨김 바로가기</string>
     <string name="settings_recent_files">최근 파일</string>
     <string name="settings_recent_files_subtitle">최근에 추가한 파일을 홈 화면에 표시합니다</string>

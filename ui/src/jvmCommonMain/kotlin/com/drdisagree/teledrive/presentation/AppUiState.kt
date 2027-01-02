@@ -17,5 +17,6 @@ data class AppUiState(
     val compactLayout: Boolean = false,
     val showFullNames: Boolean = false,
     val folderSizeBelowCount: Boolean = false,
-    val locked: Boolean = false
+    val locked: Boolean = false,
+    val hiddenLocked: Boolean = false
 )

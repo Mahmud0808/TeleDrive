@@ -3,6 +3,7 @@ package com.drdisagree.teledrive.presentation.files
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -10,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.presentation.applock.LocalHiddenLock
 import com.drdisagree.teledrive.presentation.components.FolderMatch
 import com.drdisagree.teledrive.presentation.components.FolderPickerDialog
 import kotlinx.coroutines.launch
@@ -24,6 +26,35 @@ internal fun FolderPickerHost(
     onConfirm: (String?) -> Unit,
     onDismiss: () -> Unit,
     excludedFolderIds: Set<String> = emptySet()
+) {
+    val hiddenLocked = LocalHiddenLock.current.locked
+
+    key(hiddenLocked) {
+        FolderPickerContent(
+            title = title,
+            confirmLabel = confirmLabel,
+            loadChildren = { parentId ->
+                loadChildren(parentId).filterNot { hiddenLocked && it.isHidden }
+            },
+            searchFolders = searchFolders,
+            createFolder = createFolder,
+            onConfirm = onConfirm,
+            onDismiss = onDismiss,
+            excludedFolderIds = excludedFolderIds
+        )
+    }
+}
+
+@Composable
+private fun FolderPickerContent(
+    title: String,
+    confirmLabel: String,
+    loadChildren: suspend (String?) -> List<DriveFolder>,
+    searchFolders: suspend (String) -> List<List<DriveFolder>>,
+    createFolder: suspend (String?, String) -> Boolean,
+    onConfirm: (String?) -> Unit,
+    onDismiss: () -> Unit,
+    excludedFolderIds: Set<String>
 ) {
     val childrenCache = remember { mutableStateMapOf<String, List<DriveFolder>>() }
     val namesCache = remember { mutableStateMapOf<String, String>() }

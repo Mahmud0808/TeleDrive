@@ -89,8 +89,9 @@ class AppViewModel(
     val uiState: StateFlow<AppUiState> = combine(
         settingsRepository.preferences,
         appLockManager.locked,
+        appLockManager.hiddenLocked,
         glassPaused
-    ) { prefs, locked, paused ->
+    ) { prefs, locked, hiddenLocked, paused ->
         AppUiState(
             loading = false,
             onboardingComplete = prefs.onboardingComplete,
@@ -103,7 +104,8 @@ class AppViewModel(
             compactLayout = prefs.layoutDensity == LayoutDensity.COMPACT,
             showFullNames = prefs.showFullNames,
             folderSizeBelowCount = prefs.folderSizeBelowCount,
-            locked = locked
+            locked = locked,
+            hiddenLocked = hiddenLocked
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, AppUiState())
 

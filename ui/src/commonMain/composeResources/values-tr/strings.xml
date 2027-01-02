@@ -188,6 +188,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Bu cihazda ekran kilidi yok. Kilit açılıyor.</string>
+    <string name="lock_hidden_prompt_title">Gizli kilidini aç</string>
+    <string name="lock_hidden_screen_title">Gizli kilitli</string>
     <string name="lock_prompt_title">TeleDrive kilidini aç</string>
     <string name="lock_screen_title">TeleDrive kilitli</string>
     <string name="lock_too_many_attempts">Çok fazla deneme. Daha sonra tekrar deneyin.</string>
@@ -846,6 +848,8 @@
     <string name="settings_gallery_grid_view">Galeride ızgara görünümü</string>
     <string name="settings_grid_columns">Dosya ızgara sütunları</string>
     <string name="settings_grid_view">Dosyalarda ızgara görünümü</string>
+    <string name="settings_hidden_lock">Gizli bölümünü kilitle</string>
+    <string name="settings_hidden_lock_subtitle">Gizli dosyaları açmak için parmak izi veya ekran kilidi iste</string>
     <string name="settings_hidden_shortcut">Gizli kısayolu</string>
     <string name="settings_recent_files">Son eklenen dosyalar</string>
     <string name="settings_recent_files_subtitle">Son eklenen dosyaları ana ekranda gösterir</string>

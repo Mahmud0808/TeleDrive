@@ -188,6 +188,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">O bloqueio de tela não está disponível neste dispositivo. Desbloqueando.</string>
+    <string name="lock_hidden_prompt_title">Desbloquear Ocultos</string>
+    <string name="lock_hidden_screen_title">Ocultos está bloqueado</string>
     <string name="lock_prompt_title">Desbloquear o TeleDrive</string>
     <string name="lock_screen_title">O TeleDrive está bloqueado</string>
     <string name="lock_too_many_attempts">Muitas tentativas. Tente novamente mais tarde.</string>
@@ -846,6 +848,8 @@
     <string name="settings_gallery_grid_view">Visualização em grade na galeria</string>
     <string name="settings_grid_columns">Colunas da grade nos arquivos</string>
     <string name="settings_grid_view">Visualização em grade nos arquivos</string>
+    <string name="settings_hidden_lock">Bloquear Ocultos</string>
+    <string name="settings_hidden_lock_subtitle">Pedir impressão digital ou bloqueio de tela para abrir arquivos ocultos</string>
     <string name="settings_hidden_shortcut">Atalho para Ocultos</string>
     <string name="settings_recent_files">Arquivos recentes</string>
     <string name="settings_recent_files_subtitle">Exibe os arquivos adicionados recentemente na tela inicial</string>

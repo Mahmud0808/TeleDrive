@@ -236,6 +236,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Blokada ekranu jest niedostępna na tym urządzeniu. Odblokowywanie.</string>
+    <string name="lock_hidden_prompt_title">Odblokuj ukryte</string>
+    <string name="lock_hidden_screen_title">Ukryte są zablokowane</string>
     <string name="lock_prompt_title">Odblokuj TeleDrive</string>
     <string name="lock_screen_title">TeleDrive jest zablokowany</string>
     <string name="lock_too_many_attempts">Zbyt wiele prób. Spróbuj później.</string>
@@ -898,6 +900,8 @@
     <string name="settings_gallery_grid_view">Widok siatki w galerii</string>
     <string name="settings_grid_columns">Kolumny siatki w plikach</string>
     <string name="settings_grid_view">Widok siatki w plikach</string>
+    <string name="settings_hidden_lock">Zablokuj ukryte</string>
+    <string name="settings_hidden_lock_subtitle">Wymagaj odcisku palca lub blokady ekranu, aby otworzyć ukryte pliki</string>
     <string name="settings_hidden_shortcut">Skrót do ukrytych</string>
     <string name="settings_recent_files">Ostatnie pliki</string>
     <string name="settings_recent_files_subtitle">Pokazuje ostatnio dodane pliki na ekranie głównym</string>

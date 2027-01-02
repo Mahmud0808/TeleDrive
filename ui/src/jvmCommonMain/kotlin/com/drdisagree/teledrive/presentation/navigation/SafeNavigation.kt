@@ -3,6 +3,7 @@ package com.drdisagree.teledrive.presentation.navigation
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.NavOptionsBuilder
+import com.drdisagree.teledrive.presentation.collection.CollectionType
 
 /**
  * Compose keeps delivering taps during exit transitions, so a double tap would stack the
@@ -30,3 +31,6 @@ fun NavHostController.popBackStackOnce() {
 
 internal fun NavHostController.hasOpenNote(): Boolean =
     runCatching { getBackStackEntry<Route.NoteEditor>() }.isSuccess
+
+internal fun NavHostController.isInsideHidden(): Boolean =
+    runCatching { getBackStackEntry(Route.Collection(CollectionType.HIDDEN.name)) }.isSuccess

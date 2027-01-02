@@ -40,6 +40,7 @@ import com.drdisagree.teledrive.presentation.settings.SettingsSectionType
 import com.drdisagree.teledrive.presentation.transfers.TransfersScreen
 import com.drdisagree.teledrive.presentation.trash.TrashScreen
 import com.drdisagree.teledrive.presentation.navigation.components.UnderBottomBar
+import com.drdisagree.teledrive.presentation.applock.HiddenGate
 
 @Composable
 fun AppNavHost(
@@ -151,38 +152,40 @@ fun AppNavHost(
         }
 
         composable<Route.Files> { entry ->
-            UnderBottomBar {
-                val filesRoute = entry.toRoute<Route.Files>()
-                val isRoot = filesRoute.folderId == null
+            HiddenGate(isHidden = { entry.toRoute<Route.Files>().folderId != null && navController.isInsideHidden() }) {
+                UnderBottomBar {
+                    val filesRoute = entry.toRoute<Route.Files>()
+                    val isRoot = filesRoute.folderId == null
 
-                FilesScreen(
-                    focusFileId = filesRoute.focusFileId,
-                    onOpenFolder = { navController.navigateOnce(Route.Files(it)) },
-                    onOpenCrumb = { folderId ->
-                        val route = Route.Files(folderId)
-                        if (!navController.popBackStack(route, inclusive = false)) {
-                            navController.navigateOnce(route)
+                    FilesScreen(
+                        focusFileId = filesRoute.focusFileId,
+                        onOpenFolder = { navController.navigateOnce(Route.Files(it)) },
+                        onOpenCrumb = { folderId ->
+                            val route = Route.Files(folderId)
+                            if (!navController.popBackStack(route, inclusive = false)) {
+                                navController.navigateOnce(route)
+                            }
+                        },
+                        onOpenFile = { id, sequence ->
+                            navController.navigateOnce(sequence.routeFor(id))
+                        },
+                        onOpenSearch = { folderId -> navController.navigateOnce(Route.Search(folderId = folderId)) },
+                        onNewNote = { folderId ->
+                            navController.navigateOnce(Route.NoteEditor(folderId = folderId))
+                        },
+                        onEditNote = { fileId, title ->
+                            navController.navigateOnce(
+                                Route.NoteEditor(fileId = fileId, title = title)
+                            )
+                        },
+                        onBack = if (isRoot) null else ({ navController.popBackStackOnce() }),
+                        onReplaceFolder = { survivorId ->
+                            navController.navigate(Route.Files(survivorId)) {
+                                popUpTo(filesRoute) { inclusive = true }
+                            }
                         }
-                    },
-                    onOpenFile = { id, sequence ->
-                        navController.navigateOnce(sequence.routeFor(id))
-                    },
-                    onOpenSearch = { folderId -> navController.navigateOnce(Route.Search(folderId = folderId)) },
-                    onNewNote = { folderId ->
-                        navController.navigateOnce(Route.NoteEditor(folderId = folderId))
-                    },
-                    onEditNote = { fileId, title ->
-                        navController.navigateOnce(
-                            Route.NoteEditor(fileId = fileId, title = title)
-                        )
-                    },
-                    onBack = if (isRoot) null else ({ navController.popBackStackOnce() }),
-                    onReplaceFolder = { survivorId ->
-                        navController.navigate(Route.Files(survivorId)) {
-                            popUpTo(filesRoute) { inclusive = true }
-                        }
-                    }
-                )
+                    )
+                }
             }
         }
 
@@ -231,14 +234,16 @@ fun AppNavHost(
             popEnterTransition = { NavigationTransitions.fadeThroughEnter() },
             popExitTransition = { NavigationTransitions.previewExit() }
         ) {
-            LocalPlatformScreens.current.Preview(
-                onBack = { navController.popBackStackOnce() },
-                onEditNote = { fileId, title ->
-                    navController.navigateOnce(
-                        Route.NoteEditor(fileId = fileId, title = title)
-                    )
-                }
-            )
+            HiddenGate(isHidden = navController::isInsideHidden) {
+                LocalPlatformScreens.current.Preview(
+                    onBack = { navController.popBackStackOnce() },
+                    onEditNote = { fileId, title ->
+                        navController.navigateOnce(
+                            Route.NoteEditor(fileId = fileId, title = title)
+                        )
+                    }
+                )
+            }
         }
 
         composable<Route.Transfers> {
@@ -246,29 +251,35 @@ fun AppNavHost(
         }
 
         composable<Route.Search> {
-            SearchScreen(
-                onBack = { navController.popBackStackOnce() },
-                onOpenFile = { id, sequence ->
-                    navController.navigateOnce(sequence.routeFor(id))
-                },
-                onOpenFolder = { folderId, fileId ->
-                    navController.navigateOnce(Route.Files(folderId, fileId))
-                }
-            )
+            HiddenGate(isHidden = navController::isInsideHidden) {
+                SearchScreen(
+                    onBack = { navController.popBackStackOnce() },
+                    onOpenFile = { id, sequence ->
+                        navController.navigateOnce(sequence.routeFor(id))
+                    },
+                    onOpenFolder = { folderId, fileId ->
+                        navController.navigateOnce(Route.Files(folderId, fileId))
+                    }
+                )
+            }
         }
 
         composable<Route.Collection> {
-            CollectionScreen(
-                onBack = { navController.popBackStackOnce() },
-                onOpenFile = { id, sequence ->
-                    navController.navigateOnce(sequence.routeFor(id))
-                },
-                onOpenFolder = { navController.navigateOnce(Route.Files(it)) }
-            )
+            HiddenGate(isHidden = navController::isInsideHidden) {
+                CollectionScreen(
+                    onBack = { navController.popBackStackOnce() },
+                    onOpenFile = { id, sequence ->
+                        navController.navigateOnce(sequence.routeFor(id))
+                    },
+                    onOpenFolder = { navController.navigateOnce(Route.Files(it)) }
+                )
+            }
         }
 
-        composable<Route.NoteEditor> {
-            NoteEditorScreen(onBack = { navController.popBackStackOnce() })
+        composable<Route.NoteEditor> { entry ->
+            HiddenGate(isHidden = { entry.toRoute<Route.NoteEditor>().isStored && navController.isInsideHidden() }) {
+                NoteEditorScreen(onBack = { navController.popBackStackOnce() })
+            }
         }
 
         composable<Route.Channels> {

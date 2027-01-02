@@ -188,6 +188,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Auf diesem Gerät ist keine Displaysperre verfügbar. Wird entsperrt.</string>
+    <string name="lock_hidden_prompt_title">„Ausgeblendet“ entsperren</string>
+    <string name="lock_hidden_screen_title">„Ausgeblendet“ ist gesperrt</string>
     <string name="lock_prompt_title">TeleDrive entsperren</string>
     <string name="lock_screen_title">TeleDrive ist gesperrt</string>
     <string name="lock_too_many_attempts">Zu viele Versuche. Versuchen Sie es später erneut.</string>
@@ -846,6 +848,8 @@
     <string name="settings_gallery_grid_view">Rasteransicht in der Galerie</string>
     <string name="settings_grid_columns">Rasterspalten in Dateien</string>
     <string name="settings_grid_view">Rasteransicht in Dateien</string>
+    <string name="settings_hidden_lock">„Ausgeblendet“ sperren</string>
+    <string name="settings_hidden_lock_subtitle">Ausgeblendete Dateien nur mit Fingerabdruck oder Displaysperre öffnen</string>
     <string name="settings_hidden_shortcut">Verknüpfung „Ausgeblendet“</string>
     <string name="settings_recent_files">Neueste Dateien</string>
     <string name="settings_recent_files_subtitle">Zeigt zuletzt hinzugefügte Dateien auf dem Startbildschirm</string>

@@ -236,6 +236,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">На цьому пристрої немає блокування екрана. Розблоковуємо.</string>
+    <string name="lock_hidden_prompt_title">Розблокувати «Приховані»</string>
+    <string name="lock_hidden_screen_title">Розділ «Приховані» заблоковано</string>
     <string name="lock_prompt_title">Розблокувати TeleDrive</string>
     <string name="lock_screen_title">TeleDrive заблоковано</string>
     <string name="lock_too_many_attempts">Забагато спроб. Спробуйте пізніше.</string>
@@ -898,6 +900,8 @@
     <string name="settings_gallery_grid_view">Сітка в галереї</string>
     <string name="settings_grid_columns">Стовпці сітки файлів</string>
     <string name="settings_grid_view">Сітка у файлах</string>
+    <string name="settings_hidden_lock">Блокувати «Приховані»</string>
+    <string name="settings_hidden_lock_subtitle">Запитувати відбиток пальця або блокування екрана, щоб відкрити приховані файли</string>
     <string name="settings_hidden_shortcut">Ярлик «Приховані»</string>
     <string name="settings_recent_files">Нещодавні файли</string>
     <string name="settings_recent_files_subtitle">Показує нещодавно додані файли на головному екрані</string>

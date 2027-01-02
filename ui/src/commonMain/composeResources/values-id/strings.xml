@@ -180,6 +180,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Kunci layar tidak tersedia di perangkat ini. Aplikasi akan terbuka.</string>
+    <string name="lock_hidden_prompt_title">Buka kunci Tersembunyi</string>
+    <string name="lock_hidden_screen_title">Tersembunyi terkunci</string>
     <string name="lock_prompt_title">Buka kunci TeleDrive</string>
     <string name="lock_screen_title">TeleDrive terkunci</string>
     <string name="lock_too_many_attempts">Terlalu banyak percobaan. Coba lagi nanti.</string>
@@ -844,6 +846,8 @@
     <string name="settings_gallery_grid_view">Tampilan grid Galeri</string>
     <string name="settings_grid_columns">Kolom grid file</string>
     <string name="settings_grid_view">Tampilan grid File</string>
+    <string name="settings_hidden_lock">Kunci Tersembunyi</string>
+    <string name="settings_hidden_lock_subtitle">Minta sidik jari atau kunci layar untuk membuka file tersembunyi</string>
     <string name="settings_hidden_shortcut">Pintasan ke Tersembunyi</string>
     <string name="settings_recent_files">File terbaru</string>
     <string name="settings_recent_files_subtitle">Tampilkan file yang baru saja ditambahkan di layar beranda</string>

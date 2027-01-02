@@ -188,6 +188,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">נעילת המסך אינה זמינה במכשיר הזה. פותח נעילה.</string>
+    <string name="lock_hidden_prompt_title">פתיחת המוסתרים</string>
+    <string name="lock_hidden_screen_title">המוסתרים נעולים</string>
     <string name="lock_prompt_title">פתיחת TeleDrive</string>
     <string name="lock_screen_title">TeleDrive נעולה</string>
     <string name="lock_too_many_attempts">יותר מדי ניסיונות. נסה שוב מאוחר יותר.</string>
@@ -846,6 +848,8 @@
     <string name="settings_gallery_grid_view">תצוגת רשת בגלריה</string>
     <string name="settings_grid_columns">עמודות ברשת קבצים</string>
     <string name="settings_grid_view">תצוגת רשת בקבצים</string>
+    <string name="settings_hidden_lock">נעילת המוסתרים</string>
+    <string name="settings_hidden_lock_subtitle">בקשת טביעת אצבע או נעילת מסך לפתיחת קבצים מוסתרים</string>
     <string name="settings_hidden_shortcut">קיצור דרך למוסתרים</string>
     <string name="settings_recent_files">קבצים אחרונים</string>
     <string name="settings_recent_files_subtitle">מציג קבצים שנוספו לאחרונה במסך הבית</string>

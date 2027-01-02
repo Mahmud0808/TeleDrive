@@ -164,6 +164,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Thiết bị này không có khóa màn hình. Đang mở khóa.</string>
+    <string name="lock_hidden_prompt_title">Mở khóa mục Đã ẩn</string>
+    <string name="lock_hidden_screen_title">Mục Đã ẩn đang bị khóa</string>
     <string name="lock_prompt_title">Mở khóa TeleDrive</string>
     <string name="lock_screen_title">TeleDrive đang bị khóa</string>
     <string name="lock_too_many_attempts">Quá nhiều lần thử. Hãy thử lại sau.</string>
@@ -820,6 +822,8 @@
     <string name="settings_gallery_grid_view">Dạng lưới trong thư viện</string>
     <string name="settings_grid_columns">Số cột lưới tệp</string>
     <string name="settings_grid_view">Dạng lưới trong tệp</string>
+    <string name="settings_hidden_lock">Khóa mục Đã ẩn</string>
+    <string name="settings_hidden_lock_subtitle">Yêu cầu vân tay hoặc khóa màn hình để mở tệp đã ẩn</string>
     <string name="settings_hidden_shortcut">Lối tắt Đã ẩn</string>
     <string name="settings_recent_files">Tệp gần đây</string>
     <string name="settings_recent_files_subtitle">Hiển thị tệp mới thêm trên màn hình chính</string>

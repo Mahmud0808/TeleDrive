@@ -188,6 +188,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Il blocco schermo non è disponibile su questo dispositivo. Sblocco in corso.</string>
+    <string name="lock_hidden_prompt_title">Sblocca "Nascosti"</string>
+    <string name="lock_hidden_screen_title">"Nascosti" è bloccato</string>
     <string name="lock_prompt_title">Sblocca TeleDrive</string>
     <string name="lock_screen_title">TeleDrive è bloccato</string>
     <string name="lock_too_many_attempts">Troppi tentativi. Riprova più tardi.</string>
@@ -846,6 +848,8 @@
     <string name="settings_gallery_grid_view">Visualizzazione a griglia nella galleria</string>
     <string name="settings_grid_columns">Colonne nella griglia dei file</string>
     <string name="settings_grid_view">Visualizzazione a griglia nei file</string>
+    <string name="settings_hidden_lock">Blocca "Nascosti"</string>
+    <string name="settings_hidden_lock_subtitle">Chiedi l'impronta o il blocco schermo per aprire i file nascosti</string>
     <string name="settings_hidden_shortcut">Collegamento a "Nascosti"</string>
     <string name="settings_recent_files">File recenti</string>
     <string name="settings_recent_files_subtitle">Mostra i file aggiunti di recente nella schermata iniziale</string>

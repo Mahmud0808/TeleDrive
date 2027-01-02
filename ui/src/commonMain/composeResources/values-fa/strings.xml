@@ -188,6 +188,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">قفل صفحه در این دستگاه در دسترس نیست. در حال باز کردن قفل.</string>
+    <string name="lock_hidden_prompt_title">باز کردن قفل بخش پنهان</string>
+    <string name="lock_hidden_screen_title">بخش پنهان قفل است</string>
     <string name="lock_prompt_title">باز کردن قفل TeleDrive</string>
     <string name="lock_screen_title">TeleDrive قفل است</string>
     <string name="lock_too_many_attempts">تلاش‌های زیاد. بعداً دوباره امتحان کنید.</string>
@@ -846,6 +848,8 @@
     <string name="settings_gallery_grid_view">نمای شبکه‌ای در گالری</string>
     <string name="settings_grid_columns">ستون‌های شبکه فایل‌ها</string>
     <string name="settings_grid_view">نمای شبکه‌ای در فایل‌ها</string>
+    <string name="settings_hidden_lock">قفل کردن بخش پنهان</string>
+    <string name="settings_hidden_lock_subtitle">درخواست اثر انگشت یا قفل صفحه برای باز کردن فایل‌های پنهان</string>
     <string name="settings_hidden_shortcut">میانبر پنهان</string>
     <string name="settings_recent_files">فایل‌های اخیر</string>
     <string name="settings_recent_files_subtitle">فایل‌هایی را که اخیراً اضافه شده‌اند در صفحه خانه نشان می‌دهد</string>

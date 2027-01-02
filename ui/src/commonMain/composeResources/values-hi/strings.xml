@@ -188,6 +188,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">इस डिवाइस पर स्क्रीन लॉक उपलब्ध नहीं है। अनलॉक किया जा रहा है।</string>
+    <string name="lock_hidden_prompt_title">छिपी हुई फ़ाइलें अनलॉक करें</string>
+    <string name="lock_hidden_screen_title">छिपी हुई फ़ाइलें लॉक हैं</string>
     <string name="lock_prompt_title">TeleDrive अनलॉक करें</string>
     <string name="lock_screen_title">TeleDrive लॉक है</string>
     <string name="lock_too_many_attempts">बहुत ज़्यादा कोशिशें। बाद में फिर कोशिश करें।</string>
@@ -846,6 +848,8 @@
     <string name="settings_gallery_grid_view">गैलरी में ग्रिड व्यू</string>
     <string name="settings_grid_columns">फ़ाइल ग्रिड कॉलम</string>
     <string name="settings_grid_view">फ़ाइलों में ग्रिड व्यू</string>
+    <string name="settings_hidden_lock">छिपी हुई फ़ाइलें लॉक करें</string>
+    <string name="settings_hidden_lock_subtitle">छिपी हुई फ़ाइलें खोलने के लिए फ़िंगरप्रिंट या स्क्रीन लॉक मांगें</string>
     <string name="settings_hidden_shortcut">छिपी हुई फ़ाइलों का शॉर्टकट</string>
     <string name="settings_recent_files">हाल की फ़ाइलें</string>
     <string name="settings_recent_files_subtitle">होम स्क्रीन पर हाल में जोड़ी गई फ़ाइलें दिखाता है</string>

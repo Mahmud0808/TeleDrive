@@ -164,6 +164,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">このデバイスでは画面ロックを使用できません。ロックを解除します。</string>
+    <string name="lock_hidden_prompt_title">非表示のロックを解除</string>
+    <string name="lock_hidden_screen_title">非表示はロックされています</string>
     <string name="lock_prompt_title">TeleDrive のロックを解除</string>
     <string name="lock_screen_title">TeleDrive はロックされています</string>
     <string name="lock_too_many_attempts">試行回数が多すぎます。しばらくしてからもう一度お試しください。</string>
@@ -820,6 +822,8 @@
     <string name="settings_gallery_grid_view">ギャラリーをグリッド表示</string>
     <string name="settings_grid_columns">ファイルのグリッド列数</string>
     <string name="settings_grid_view">ファイルをグリッド表示</string>
+    <string name="settings_hidden_lock">非表示をロック</string>
+    <string name="settings_hidden_lock_subtitle">非表示のファイルを開くときに指紋または画面ロックを求めます</string>
     <string name="settings_hidden_shortcut">非表示のショートカット</string>
     <string name="settings_recent_files">最近のファイル</string>
     <string name="settings_recent_files_subtitle">最近追加したファイルをホーム画面に表示します</string>

@@ -65,7 +65,9 @@ sealed interface Route {
         val folderId: String? = null,
         val title: String? = null,
         val sharedText: String? = null
-    ) : Route
+    ) : Route {
+        val isStored: Boolean get() = fileId != null || folderId != null
+    }
 
     @Serializable
     data class Collection(val type: String) : Route

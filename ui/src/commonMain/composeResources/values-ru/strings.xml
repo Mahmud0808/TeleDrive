@@ -236,6 +236,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Блокировка экрана недоступна на этом устройстве. Разблокировка.</string>
+    <string name="lock_hidden_prompt_title">Разблокировать «Скрытые»</string>
+    <string name="lock_hidden_screen_title">Раздел «Скрытые» заблокирован</string>
     <string name="lock_prompt_title">Разблокировать TeleDrive</string>
     <string name="lock_screen_title">TeleDrive заблокирован</string>
     <string name="lock_too_many_attempts">Слишком много попыток. Попробуйте позже.</string>
@@ -898,6 +900,8 @@
     <string name="settings_gallery_grid_view">Вид сеткой в галерее</string>
     <string name="settings_grid_columns">Колонок в сетке файлов</string>
     <string name="settings_grid_view">Вид сеткой в файлах</string>
+    <string name="settings_hidden_lock">Блокировать «Скрытые»</string>
+    <string name="settings_hidden_lock_subtitle">Запрашивать отпечаток пальца или блокировку экрана для открытия скрытых файлов</string>
     <string name="settings_hidden_shortcut">Ярлык скрытого</string>
     <string name="settings_recent_files">Недавние файлы</string>
     <string name="settings_recent_files_subtitle">Отображать недавние файлы на главном экране</string>

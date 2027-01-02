@@ -284,6 +284,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">قفل الشاشة غير متاح على هذا الجهاز. جارٍ فتح القفل.</string>
+    <string name="lock_hidden_prompt_title">فتح قفل المخفية</string>
+    <string name="lock_hidden_screen_title">المخفية مقفلة</string>
     <string name="lock_prompt_title">فتح قفل TeleDrive</string>
     <string name="lock_screen_title">TeleDrive مقفل</string>
     <string name="lock_too_many_attempts">محاولات كثيرة جدًا. حاول لاحقًا.</string>
@@ -950,6 +952,8 @@
     <string name="settings_gallery_grid_view">عرض شبكي في المعرض</string>
     <string name="settings_grid_columns">أعمدة شبكة الملفات</string>
     <string name="settings_grid_view">عرض شبكي في الملفات</string>
+    <string name="settings_hidden_lock">قفل المخفية</string>
+    <string name="settings_hidden_lock_subtitle">طلب بصمة الإصبع أو قفل الشاشة لفتح الملفات المخفية</string>
     <string name="settings_hidden_shortcut">اختصار المخفية</string>
     <string name="settings_recent_files">الملفات الأخيرة</string>
     <string name="settings_recent_files_subtitle">يعرض الملفات المضافة مؤخرًا على الشاشة الرئيسية</string>

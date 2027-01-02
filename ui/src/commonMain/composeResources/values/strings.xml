@@ -188,6 +188,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Screen lock is not available on this device. Unlocking.</string>
+    <string name="lock_hidden_prompt_title">Unlock Hidden</string>
+    <string name="lock_hidden_screen_title">Hidden is locked</string>
     <string name="lock_prompt_title">Unlock TeleDrive</string>
     <string name="lock_screen_title">TeleDrive is locked</string>
     <string name="lock_too_many_attempts">Too many attempts. Try again later.</string>
@@ -846,6 +848,8 @@
     <string name="settings_gallery_grid_view">Grid view in gallery</string>
     <string name="settings_grid_columns">Files grid columns</string>
     <string name="settings_grid_view">Grid view in files</string>
+    <string name="settings_hidden_lock">Lock Hidden</string>
+    <string name="settings_hidden_lock_subtitle">Ask for fingerprint or screen lock to open hidden files</string>
     <string name="settings_hidden_shortcut">Hidden shortcut</string>
     <string name="settings_recent_files">Recent files</string>
     <string name="settings_recent_files_subtitle">Shows recently added files on the home screen</string>

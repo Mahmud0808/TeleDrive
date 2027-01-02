@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.LockClock
 import androidx.compose.material.icons.filled.NoPhotography
 import androidx.compose.material.icons.filled.Password
 import androidx.compose.material.icons.filled.SettingsBackupRestore
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,6 +61,8 @@ import com.drdisagree.teledrive.resources.settings_restore_encryption_key
 import com.drdisagree.teledrive.resources.settings_set_passphrase
 import com.drdisagree.teledrive.resources.settings_turn_off_app_lock
 import com.drdisagree.teledrive.resources.settings_unlock_files_encrypted_earlier
+import com.drdisagree.teledrive.resources.settings_hidden_lock
+import com.drdisagree.teledrive.resources.settings_hidden_lock_subtitle
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -69,6 +72,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
     val deviceOwnerGate = LocalDeviceOwnerGate.current
     val keyBackupWorking by viewModel.keyBackupWorking.collectAsStateWithLifecycle()
     val lockPromptTitle = stringResource(Res.string.settings_turn_off_app_lock)
+    val hiddenLockTitle = stringResource(Res.string.settings_hidden_lock)
     val lockPromptSubtitle = stringResource(Res.string.settings_confirm_removing_lock)
 
     var showLockTimeoutDialog by remember { mutableStateOf(false) }
@@ -201,6 +205,30 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
                 title = stringResource(Res.string.settings_auto_lock),
                 subtitle = lockTimeoutLabel(prefs.autoLockTimeoutMinutes),
                 onClick = { showLockTimeoutDialog = true }
+            )
+        }
+
+        add(visible = capabilities.supportsAppLock) {
+            SettingsSwitchRow(
+                icon = Icons.Filled.VisibilityOff,
+                title = hiddenLockTitle,
+                subtitle = stringResource(Res.string.settings_hidden_lock_subtitle),
+                checked = prefs.hiddenLockEnabled,
+                onChange = { value ->
+                    if (value) {
+                        viewModel.update { it.copy(hiddenLockEnabled = true) }
+                    } else {
+                        deviceOwnerGate.require(
+                            title = hiddenLockTitle,
+                            subtitle = lockPromptSubtitle,
+                            onDenied = { error ->
+                                error?.let { viewModel.notify(UiText.Plain(it)) }
+                            }
+                        ) {
+                            viewModel.update { it.copy(hiddenLockEnabled = false) }
+                        }
+                    }
+                }
             )
         }
 

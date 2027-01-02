@@ -164,6 +164,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">此设备不支持屏幕锁定，正在解锁。</string>
+    <string name="lock_hidden_prompt_title">解锁“已隐藏”</string>
+    <string name="lock_hidden_screen_title">“已隐藏”已锁定</string>
     <string name="lock_prompt_title">解锁 TeleDrive</string>
     <string name="lock_screen_title">TeleDrive 已锁定</string>
     <string name="lock_too_many_attempts">尝试次数过多，请稍后再试。</string>
@@ -820,6 +822,8 @@
     <string name="settings_gallery_grid_view">图库使用网格视图</string>
     <string name="settings_grid_columns">文件网格列数</string>
     <string name="settings_grid_view">文件使用网格视图</string>
+    <string name="settings_hidden_lock">锁定“已隐藏”</string>
+    <string name="settings_hidden_lock_subtitle">打开隐藏文件时需要指纹或屏幕锁</string>
     <string name="settings_hidden_shortcut">已隐藏快捷入口</string>
     <string name="settings_recent_files">最近文件</string>
     <string name="settings_recent_files_subtitle">在首页显示最近添加的文件</string>

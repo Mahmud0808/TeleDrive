@@ -212,6 +212,8 @@
 
     <!-- App lock -->
     <string name="lock_no_screen_lock">Aucun verrouillage d'écran n'est disponible sur cet appareil. Déverrouillage.</string>
+    <string name="lock_hidden_prompt_title">Déverrouiller Masqués</string>
+    <string name="lock_hidden_screen_title">Masqués est verrouillé</string>
     <string name="lock_prompt_title">Déverrouiller TeleDrive</string>
     <string name="lock_screen_title">TeleDrive est verrouillé</string>
     <string name="lock_too_many_attempts">Trop de tentatives. Réessayez plus tard.</string>
@@ -872,6 +874,8 @@
     <string name="settings_gallery_grid_view">Vue en grille dans la galerie</string>
     <string name="settings_grid_columns">Colonnes de la grille des fichiers</string>
     <string name="settings_grid_view">Vue en grille dans les fichiers</string>
+    <string name="settings_hidden_lock">Verrouiller Masqués</string>
+    <string name="settings_hidden_lock_subtitle">Demander l'empreinte ou le verrouillage de l'écran pour ouvrir les fichiers masqués</string>
     <string name="settings_hidden_shortcut">Raccourci Masqués</string>
     <string name="settings_recent_files">Fichiers récents</string>
     <string name="settings_recent_files_subtitle">Affiche les fichiers ajoutés récemment sur l'écran d'accueil</string>

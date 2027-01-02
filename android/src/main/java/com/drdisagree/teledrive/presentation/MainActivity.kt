@@ -24,12 +24,14 @@ import com.drdisagree.teledrive.core.common.AppNotifications
 import com.drdisagree.teledrive.core.common.NotificationTarget
 import com.drdisagree.teledrive.core.files.PendingShare
 import com.drdisagree.teledrive.core.media.PipController
+import com.drdisagree.teledrive.core.security.AppLockManager
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.presentation.platform.LauncherIconSwitcher
 import com.drdisagree.teledrive.presentation.platform.ProvidePlatformActions
 import com.drdisagree.teledrive.presentation.platform.ProvideTvFocus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -41,6 +43,7 @@ class MainActivity : FragmentActivity() {
 
     private val settingsRepository: SettingsRepository by inject()
     private val pipController: PipController by inject()
+    private val appLockManager: AppLockManager by inject()
 
     /**
      * The launch theme can only name a static color, so the window is repainted with the theme's
@@ -59,8 +62,12 @@ class MainActivity : FragmentActivity() {
     private fun observeScreenshotProtection() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                settingsRepository.preferences
-                    .map { it.appLockEnabled || it.blockScreenCapture }
+                combine(
+                    settingsRepository.preferences,
+                    appLockManager.protectedHiddenVisible
+                ) { prefs, hiddenVisible ->
+                    prefs.appLockEnabled || prefs.blockScreenCapture || hiddenVisible
+                }
                     .distinctUntilChanged()
                     .collect { locked ->
                         if (locked) {

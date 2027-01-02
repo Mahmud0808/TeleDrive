@@ -38,11 +38,14 @@ import com.drdisagree.teledrive.resources.lock_unlock
 /** Falls back to the device credential when biometrics are unavailable or locked out. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun LockScreen(onUnlocked: () -> Unit) {
+fun LockScreen(
+    onUnlocked: () -> Unit,
+    title: String = stringResource(Res.string.lock_screen_title),
+    promptTitle: String = stringResource(Res.string.lock_prompt_title)
+) {
     val deviceOwnerGate = LocalDeviceOwnerGate.current
     var statusText by remember { mutableStateOf<String?>(null) }
     var promptTrigger by remember { mutableIntStateOf(0) }
-    val promptTitle = stringResource(Res.string.lock_prompt_title)
 
     LaunchedEffect(promptTrigger) {
         deviceOwnerGate.require(
@@ -71,7 +74,7 @@ fun LockScreen(onUnlocked: () -> Unit) {
             )
             Spacer(Modifier.height(20.dp))
             Text(
-                text = stringResource(Res.string.lock_screen_title),
+                text = title,
                 style = MaterialTheme.typography.titleLarge
             )
             statusText?.let { message ->

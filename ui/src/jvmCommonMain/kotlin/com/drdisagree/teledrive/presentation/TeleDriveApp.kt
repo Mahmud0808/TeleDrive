@@ -11,6 +11,7 @@ import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalLocaleList
@@ -22,8 +23,11 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drdisagree.teledrive.core.files.PendingShare
+import com.drdisagree.teledrive.core.security.AppLockManager
 import com.drdisagree.teledrive.domain.model.AppLanguage
 import com.drdisagree.teledrive.domain.model.AppTheme
+import com.drdisagree.teledrive.presentation.applock.HiddenLock
+import com.drdisagree.teledrive.presentation.applock.LocalHiddenLock
 import com.drdisagree.teledrive.presentation.applock.LockScreen
 import com.drdisagree.teledrive.presentation.components.LocalCompactLayout
 import com.drdisagree.teledrive.presentation.components.LocalFolderSizeBelowCount
@@ -41,6 +45,7 @@ import com.drdisagree.teledrive.presentation.platform.LocalAppVersion
 import com.drdisagree.teledrive.presentation.platform.LocalUrlOpener
 import com.drdisagree.teledrive.presentation.theme.TeleDriveTheme
 import com.drdisagree.teledrive.presentation.theme.systemDarkTheme
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import com.drdisagree.teledrive.presentation.common.platformConfiguration
 import com.drdisagree.teledrive.presentation.scaffold.MainScaffold
@@ -58,6 +63,17 @@ fun TeleDriveApp(
     viewModel: AppViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val latestState by viewModel.uiState.collectAsState()
+    val hiddenLocked = state.hiddenLocked || latestState.hiddenLocked
+    val appLockManager = koinInject<AppLockManager>()
+    val hiddenLock = remember(hiddenLocked, appLockManager) {
+        HiddenLock(
+            locked = hiddenLocked,
+            onUnlock = appLockManager::unlockHidden,
+            onScreenChanged = appLockManager::onHiddenScreenChanged
+        )
+    }
+
     val lifecycleOwner = LocalLifecycleOwner.current
 
     DisposableEffect(lifecycleOwner) {
@@ -134,6 +150,7 @@ fun TeleDriveApp(
             LocalFullNames provides state.showFullNames,
             LocalFolderSizeBelowCount provides state.folderSizeBelowCount,
             LocalLiquidGlass provides liquidGlass,
+            LocalHiddenLock provides hiddenLock,
             LocalGlassDialogBackdrop provides dialogBackdrop
         ) {
             Box(
