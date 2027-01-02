@@ -20,6 +20,8 @@ interface ChannelRepository {
 
     fun lostDrives(): Flow<Long>
 
+    fun newSharedDrives(): Flow<DriveChannel>
+
     suspend fun pruneDeleted(): AppResult<Int>
 
     suspend fun create(label: String): AppResult<DriveChannel>

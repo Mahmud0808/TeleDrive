@@ -565,7 +565,7 @@ class DesktopTelegramClient(
 
     override suspend fun createStorageChannel(label: String): StorageChannel {
         awaitAuthorized()
-        val title = driveTitle(label)
+        val title = DriveTitle.of(label)
         val chat = send(
             TdApi.CreateNewSupergroupChat(
                 title,
@@ -641,7 +641,7 @@ class DesktopTelegramClient(
 
     override suspend fun renameStorageChannel(chatId: Long, label: String): String {
         awaitAuthorized()
-        val title = driveTitle(label)
+        val title = DriveTitle.of(label)
         send<TdApi.Ok>(TdApi.SetChatTitle(chatId, title))
         return title
     }
@@ -725,18 +725,6 @@ class DesktopTelegramClient(
         }
     }
 
-    private fun driveTitle(label: String): String {
-        val trimmed = label.trim()
-            .removePrefix(STORAGE_CHAT_TITLE)
-            .trim()
-            .take(MAX_LABEL_LENGTH)
-
-        return if (trimmed.isEmpty()) STORAGE_CHAT_TITLE else "$STORAGE_CHAT_TITLE $trimmed"
-    }
-
-    private fun isDriveTitle(title: String): Boolean =
-        title == STORAGE_CHAT_TITLE || title.startsWith("$STORAGE_CHAT_TITLE ")
-
     internal suspend fun awaitAuthorized() {
         if (_authState.value == TelegramAuthState.Ready) return
         withTimeoutOrNull(AUTH_WAIT_MS.milliseconds) {
@@ -760,7 +748,7 @@ class DesktopTelegramClient(
         val candidates = everyChatId() - knownIds
         val discovered = discoverDrives(
             namedFirst = namedFirst,
-            hasNamedDrive = known.any { isDriveTitle(it.title) }
+            hasNamedDrive = known.any { DriveTitle.matches(it.title) }
         ) { namedOnly -> validateCandidates(candidates, namedOnly) }
 
         return (known + discovered)
@@ -769,6 +757,15 @@ class DesktopTelegramClient(
                 SafeLog.d(TAG, "Discovered ${found.size} drives, ${known.size} already known")
             }
     }
+
+    override suspend fun sharedDrives(knownChatIds: Set<Long>): List<StorageChannel> {
+        awaitAuthorized()
+        val named = send(TdApi.SearchChatsOnServer(STORAGE_CHAT_TITLE, null, CHAT_SEARCH_LIMIT)).chatIds.toSet()
+        return validateCandidates(named - knownChatIds, namedOnly = true).filter { it.access != DriveAccess.OWNER }
+    }
+
+    override suspend fun sharedDrive(chatId: Long): StorageChannel? =
+        validateCandidates(setOf(chatId), namedOnly = true).firstOrNull { it.access != DriveAccess.OWNER }
 
     private suspend fun everyChatId(): Set<Long> = coroutineScope {
         val searched = async {
@@ -798,14 +795,14 @@ class DesktopTelegramClient(
                     ?: return@nullIfInaccessible null
 
                 if (!type.isChannel) return@nullIfInaccessible null
-                if (namedOnly && !isDriveTitle(chat.title)) return@nullIfInaccessible null
+                if (namedOnly && !DriveTitle.matches(chat.title)) return@nullIfInaccessible null
 
                 val supergroup = send(TdApi.GetSupergroup(type.supergroupId))
                 val access = supergroup.status.toDriveAccess() ?: return@nullIfInaccessible null
                 if (!supergroup.isPrivate()) return@nullIfInaccessible null
 
                 val owned = access == DriveAccess.OWNER
-                val named = isDriveTitle(chat.title)
+                val named = DriveTitle.matches(chat.title)
                 if (!owned && !named && !registered) return@nullIfInaccessible null
 
                 if (!owned || !named) {
@@ -853,7 +850,7 @@ class DesktopTelegramClient(
 
         val fullInfo = send(TdApi.GetSupergroupFullInfo(type.supergroupId))
         if (fullInfo.description.contains(STORAGE_CHAT_MARKER)) return@runCatchingCancellable true
-        if (!isDriveTitle(chat.title)) return@runCatchingCancellable false
+        if (!DriveTitle.matches(chat.title)) return@runCatchingCancellable false
         if (!isOwnPrivateChannel(type.supergroupId)) return@runCatchingCancellable false
 
         writeMarker(chatId, fullInfo.description)
@@ -1627,8 +1624,7 @@ class DesktopTelegramClient(
         private const val PHOTO_PRIORITY = 16
         private const val PHOTO_UPDATE_WAIT_MS = 15_000L
         private const val PHOTO_UPDATE_POLL_MS = 500L
-        private const val MAX_LABEL_LENGTH = 48
-        private const val STORAGE_CHAT_TITLE = "TeleDrive"
+        private const val STORAGE_CHAT_TITLE = DriveTitle.PREFIX
         private const val WRONG_DATABASE_KEY_CODE = 401
         private const val SESSION_IN_USE = "already in use"
         private const val CLOSE_WAIT_LIMIT_MS = 5_000L

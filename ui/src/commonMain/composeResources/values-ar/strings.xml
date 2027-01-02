@@ -1172,6 +1172,7 @@
     <string name="message_backing_up_new_folder">جارٍ نسخ المجلد الجديد احتياطيًا</string>
     <string name="message_cache_cleared">تم مسح ذاكرة التخزين المؤقت</string>
     <string name="message_created_drive">تم إنشاء %1$s</string>
+    <string name="message_drive_shared">تمت مشاركة %1$s معك</string>
     <string name="message_download_queued">التنزيل في قائمة الانتظار</string>
     <string name="message_key_backup_saved">تم حفظ النسخة الاحتياطية للمفتاح في Telegram</string>
     <string name="message_key_restored">تمت استعادة مفتاح التشفير، جارٍ إعادة الفهرسة</string>

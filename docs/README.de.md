@@ -55,6 +55,7 @@ Laufwerk.
 - **Streaming**: Video und Audio laufen direkt aus Telegram, mit Spulen, auch verschlüsselte Dateien
 - **Vorschauen**: Bilder, Texte und ZIP-Inhalte öffnen sich direkt in der App, auf Android auch PDFs
 - **Mehrere Laufwerke**: getrennte Kanäle für Privates, Arbeit oder Fotos in einem Konto, jeder sichert seine eigenen Ordner
+- **Geteilte Laufwerke**: anderen per Benutzername, Nutzer-ID oder Einladungslink Zugriff auf ein Laufwerk geben, nur zum Ansehen oder auch zum Bearbeiten
 - **Teilen**: Dateien kommen über das Android-Teilen-Menü, und identische Inhalte werden nie zweimal hochgeladen
 - **Übertragungen**: parallele Warteschlange mit Pausieren und Fortsetzen, die Neustarts übersteht
 - **Wiederherstellung**: neu installieren, anmelden, Passphrase eingeben, und das ganze Laufwerk ist wieder da
@@ -299,6 +300,12 @@ Sie die Passphrase nicht in den Hinweis.
 
 ## Gut zu wissen
 
+- Benennen Sie ein Laufwerk in TeleDrive um, nicht in Telegram. Die App findet
+  Ihre Laufwerke über einen Kanalnamen, der mit `TeleDrive` beginnt, und das Tag
+  `#teledrive-storage` in der Beschreibung. Behalten Sie beides bei.
+- Personen, mit denen Sie ein Laufwerk teilen, sehen alles darin, auch
+  ausgeblendete und archivierte Dateien und den Papierkorb. Für verschlüsselte
+  Dateien brauchen sie Ihre Passphrase.
 - Eine Datei über Telegrams Größenlimit pro Datei wird als mehrere Nachrichten
   gespeichert. In der Telegram-App sehen Sie daher die Teile statt der ganzen
   Datei. Nur TeleDrive setzt sie wieder zusammen.

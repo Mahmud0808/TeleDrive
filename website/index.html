@@ -61,7 +61,8 @@
     "Optional AES-256-GCM encryption",
     "Video and audio streaming",
     "Inline previews for images, PDFs, text and ZIP files",
-    "Multiple drives on one Telegram account"
+    "Multiple drives on one Telegram account",
+    "Shared drives with view only or edit access"
   ],
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "isAccessibleForFree": true,
@@ -236,6 +237,10 @@
           <dd>Separate channels for personal, work or photos, all on one account, each backing up its own folders.</dd>
         </div>
         <div class="feature">
+          <dt>Shared drives</dt>
+          <dd>Give other people access by username, user ID or invite link. You choose who can only view and who can edit.</dd>
+        </div>
+        <div class="feature">
           <dt>Share sheet</dt>
           <dd>Send files in from any Android app. Identical bytes are never uploaded twice.</dd>
         </div>
@@ -273,7 +278,7 @@
         </div>
         <div class="layer">
           <dt>Recovery</dt>
-          <dd>The content key is backed up to your channel, sealed with your passphrase (PBKDF2, 310k iterations). Restore it on a new device and everything unlocks.</dd>
+          <dd>The content key is backed up to your channel, sealed with your passphrase (PBKDF2, 600k iterations). Restore it on a new device and everything unlocks.</dd>
         </div>
       </dl>
     </div>
@@ -472,6 +477,14 @@
         <details class="qa">
           <summary>What happens if I lose my phone?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
           <div class="qa__body"><p>Install TeleDrive on another device, sign in, enter your recovery passphrase and the whole drive is back, folders and all.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Can I share a drive with someone?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="qa__body"><p>Yes. Add them by Telegram username or user ID, or send an invite link, and let them view only or edit too. They need TeleDrive on their own account and see everything in the drive, including hidden, archived and trashed files. Encrypted files also need your passphrase.</p></div>
+        </details>
+        <details class="qa">
+          <summary>Can I rename the channel in Telegram?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="qa__body"><p>Rename the drive in TeleDrive instead. The app finds your drives by a channel name that starts with TeleDrive and the #teledrive-storage tag in the description, so keep both.</p></div>
         </details>
         <details class="qa">
           <summary>Why do I need my own API ID?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>

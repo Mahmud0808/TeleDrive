@@ -55,6 +55,7 @@ stesso drive.
 - **Streaming**: video e audio si riproducono direttamente da Telegram con ricerca nel brano, inclusi i file crittografati
 - **Anteprime**: immagini, testo e contenuto degli ZIP si aprono direttamente nell'app, e su Android anche i PDF
 - **Più drive**: canali separati per personale, lavoro o foto su un solo account
+- **Drive condivisi**: dai ad altre persone l'accesso a un drive con nome utente, ID o link di invito, in sola visualizzazione o anche in modifica
 - **Condivisione**: i file arrivano dal menu di condivisione di Android, e byte identici non vengono mai caricati due volte
 - **Trasferimenti**: coda parallela con pausa e ripresa che sopravvive ai riavvii
 - **Ripristino**: reinstalli, accedi, inserisci la tua passphrase e l'intero drive è di nuovo lì
@@ -299,6 +300,12 @@ non scrivere la passphrase nel suggerimento.
 
 ## Da sapere
 
+- Rinomina un drive in TeleDrive, non in Telegram. L'app trova i tuoi drive
+  grazie a un nome del canale che inizia con `TeleDrive` e al tag
+  `#teledrive-storage` nella descrizione, quindi mantieni entrambi.
+- Le persone con cui condividi un drive vedono tutto il contenuto, compresi i
+  file nascosti, archiviati e nel cestino. Per aprire quelli crittografati serve
+  la tua passphrase.
 - Un file che supera il limite di Telegram per singolo file viene archiviato come
   più messaggi, quindi aprirlo nell'app Telegram mostra le parti anziché il file
   intero. Solo TeleDrive lo ricompone.

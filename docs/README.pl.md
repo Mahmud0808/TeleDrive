@@ -55,6 +55,7 @@ szyfrowanie, transfery i całą warstwę UI, a wszystkie przeglądają ten sam d
 - **Strumieniowanie**: wideo i audio odtwarzają się prosto z Telegrama z przewijaniem, także zaszyfrowane pliki
 - **Podglądy**: obrazy, tekst i zawartość ZIP otwierają się w aplikacji, a na Androidzie także PDF
 - **Wiele dysków**: osobne kanały na sprawy prywatne, pracę czy zdjęcia na jednym koncie, każdy z kopią własnych folderów
+- **Udostępnione dyski**: daj innym dostęp do dysku przez nazwę użytkownika, ID lub link z zaproszeniem, tylko do podglądu albo z możliwością edycji
 - **Udostępnianie**: pliki trafiają z menu udostępniania Androida, a identyczne dane nigdy nie są przesyłane dwa razy
 - **Transfery**: równoległa kolejka z wstrzymywaniem i wznawianiem, która przetrwa ponowne uruchomienie
 - **Odzyskiwanie**: zainstaluj ponownie, zaloguj się, wpisz hasło i cały dysk wraca
@@ -290,6 +291,12 @@ tworzeniu ustaw podpowiedź i nie umieszczaj w niej hasła.
 
 ## Warto wiedzieć
 
+- Zmieniaj nazwę dysku w TeleDrive, a nie w Telegramie. Aplikacja znajduje dyski
+  po nazwie kanału zaczynającej się od `TeleDrive` i tagu `#teledrive-storage` w
+  opisie, więc zachowaj jedno i drugie.
+- Osoby, którym udostępnisz dysk, widzą wszystko, co na nim jest, także pliki
+  ukryte, zarchiwizowane i w koszu. Do otwarcia zaszyfrowanych plików potrzebują
+  Twojego hasła.
 - Plik większy niż limit Telegrama na plik jest przechowywany jako kilka wiadomości,
   więc w aplikacji Telegram widać części, a nie cały plik. Tylko TeleDrive składa
   go z powrotem.

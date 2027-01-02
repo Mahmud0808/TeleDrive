@@ -1118,6 +1118,7 @@
     <string name="message_backing_up_new_folder">Tworzenie kopii zapasowej nowego folderu</string>
     <string name="message_cache_cleared">Wyczyszczono pamięć podręczną</string>
     <string name="message_created_drive">Utworzono %1$s</string>
+    <string name="message_drive_shared">Udostępniono Ci dysk %1$s</string>
     <string name="message_download_queued">Dodano do kolejki pobierania</string>
     <string name="message_key_backup_saved">Kopia zapasowa klucza zapisana w Telegramie</string>
     <string name="message_key_restored">Przywrócono klucz szyfrowania, ponowne indeksowanie</string>

@@ -17,10 +17,14 @@ import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.SyncRepository
 import com.drdisagree.teledrive.domain.repository.TelegramAuthRepository
+import com.drdisagree.teledrive.presentation.common.UiText
+import com.drdisagree.teledrive.presentation.common.UserNotices
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import com.drdisagree.teledrive.presentation.platform.PowerSaveMonitor
+import com.drdisagree.teledrive.resources.Res
+import com.drdisagree.teledrive.resources.message_drive_shared
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -55,7 +59,8 @@ class AppViewModel(
     private val updateChecker: UpdateChecker,
     private val damagedUploads: DamagedUploads,
     private val powerSaveMonitor: PowerSaveMonitor,
-    private val updateNotices: UpdateNotices
+    private val updateNotices: UpdateNotices,
+    private val notices: UserNotices
 ) : ViewModel() {
 
     val damagedUploadNames: StateFlow<List<String>> = damagedUploads.pending
@@ -79,6 +84,7 @@ class AppViewModel(
     private var driveReady = false
 
     private var following: Job? = null
+    private var watchingShares: Job? = null
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private val glassPaused: Flow<Boolean> = settingsRepository.preferences
@@ -158,6 +164,7 @@ class AppViewModel(
             .onEach { ready ->
                 if (!ready) {
                     driveReady = false
+                    watchingShares?.cancel()
                     stopFollowing()
                 }
             }
@@ -171,6 +178,11 @@ class AppViewModel(
                 }
 
                 driveReady = true
+                watchingShares?.cancel()
+                watchingShares = channelRepository.newSharedDrives()
+                    .onEach { notices.post(UiText.Resource(Res.string.message_drive_shared, it.displayName)) }
+                    .launchIn(viewModelScope)
+
                 syncRepository.syncOnStart()
                 catchUpBackup()
                 viewModelScope.launch { syncRepository.catchUpWithRemote() }

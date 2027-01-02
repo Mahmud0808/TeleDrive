@@ -54,6 +54,7 @@ exploran la misma unidad.
 - **Streaming**: el video y el audio se reproducen directo desde Telegram, con búsqueda por posición, incluidos los archivos cifrados
 - **Vistas previas**: imágenes, texto y contenido de ZIP se abren integrados, y los PDFs también en Android
 - **Múltiples unidades**: canales separados para lo personal, el trabajo o las fotos en una misma cuenta
+- **Unidades compartidas**: da acceso a una unidad a otras personas por nombre de usuario, ID o enlace de invitación, solo para ver o también para editar
 - **Compartir**: los archivos llegan desde la hoja de compartir de Android, y los bytes idénticos nunca se suben dos veces
 - **Transferencias**: cola en paralelo con pausa y reanudación que sobrevive a reinicios
 - **Recuperación**: reinstalas, inicias sesión, escribes tu frase de contraseña y la unidad entera vuelve
@@ -296,6 +297,12 @@ incluyas la frase dentro de la pista.
 
 ## Conviene saber
 
+- Cambia el nombre de una unidad en TeleDrive, no en Telegram. La app encuentra
+  tus unidades por un nombre de canal que empieza por `TeleDrive` y la etiqueta
+  `#teledrive-storage` de la descripción, así que conserva ambos.
+- Las personas con las que compartes una unidad ven todo lo que hay en ella,
+  incluidos los archivos ocultos, archivados y de la papelera. Necesitan tu
+  frase de contraseña para abrir los cifrados.
 - Un archivo que pasa el límite por archivo de Telegram se guarda como varios
   mensajes, así que abrirlo en la app de Telegram muestra las partes en vez del
   archivo completo. Solo TeleDrive lo vuelve a unir.

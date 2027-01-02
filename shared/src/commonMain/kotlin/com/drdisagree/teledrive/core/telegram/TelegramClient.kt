@@ -24,6 +24,10 @@ interface TelegramClient {
         namedFirst: Boolean = false
     ): List<StorageChannel>
 
+    suspend fun sharedDrives(knownChatIds: Set<Long>): List<StorageChannel>
+
+    suspend fun sharedDrive(chatId: Long): StorageChannel?
+
     suspend fun createStorageChannel(label: String): StorageChannel
 
     /** Replaces a message's document in place, keeping its id and manifest. */
