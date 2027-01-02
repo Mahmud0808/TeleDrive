@@ -500,6 +500,20 @@ internal class BackupScanTest : BackupScanFixture() {
     }
 
     @Test
+    fun `a manual upload still linked to its original is not uploaded again`() = runBlocking {
+        val path = File(media, "photo.jpg").apply { writeText("pixels") }
+        database.fileDao().upsert(
+            remoteCopy(path, name = "photo.jpg", folderId = null).copy(localPath = path.absolutePath)
+        )
+
+        val result = backups(exclude = null).startBackup(BackupTrigger.MANUAL)
+
+        assertEquals(AppResult.Success(emptyList<String>()), result)
+        assertEquals("remote", database.fileDao().byLocalPath(path.absolutePath, TEST_CHAT)!!.id)
+        assertEquals(1, database.fileDao().fileCount(TEST_CHAT))
+    }
+
+    @Test
     fun `an upload with the same name and content in the matching folder is linked`() = runBlocking {
         val first = File(media, "first.jpg").apply { writeText("first") }
         backups(exclude = null).startBackup(BackupTrigger.MANUAL)

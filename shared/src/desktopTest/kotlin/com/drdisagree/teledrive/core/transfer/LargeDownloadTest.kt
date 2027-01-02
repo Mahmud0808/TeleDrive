@@ -123,6 +123,43 @@ class LargeDownloadTest {
         assertEquals(previous.path, database.fileDao().byId("f1")!!.localPath)
     }
 
+    @Test
+    fun `keeping both keeps the link on an original outside the download folder`() = runBlocking {
+        val original = File(File(workDir, "DCIM").apply { mkdirs() }, "big.vhdx")
+            .apply { writeText("original") }
+        prepare(
+            hash = Hashing.sha256(ByteArrayInputStream(whole)),
+            localPath = original.path
+        )
+
+        val outcome = executor().execute(transfer())
+
+        assertEquals(TransferOutcome.Completed, outcome)
+        assertEquals("original", original.readText())
+        assertEquals(whole.toList(), File(destination, "big.vhdx").readBytes().toList())
+        assertEquals(original.path, database.fileDao().byId("f1")!!.localPath)
+    }
+
+    @Test
+    fun `replacing with an outside original replaces the earlier download copy`() = runBlocking {
+        val original = File(File(workDir, "DCIM").apply { mkdirs() }, "big.vhdx")
+            .apply { writeText("original") }
+        val earlier = File(destination, "big.vhdx").apply { writeText("earlier") }
+        prepare(
+            hash = Hashing.sha256(ByteArrayInputStream(whole)),
+            localPath = original.path,
+            type = TransferType.REPLACE
+        )
+
+        val outcome = executor(copy = earlier.path).execute(transfer())
+
+        assertEquals(TransferOutcome.Completed, outcome)
+        assertEquals("original", original.readText())
+        assertEquals(listOf(earlier), destination.listFiles().orEmpty().toList())
+        assertEquals(whole.toList(), earlier.readBytes().toList())
+        assertEquals(original.path, database.fileDao().byId("f1")!!.localPath)
+    }
+
     private val downloaded = mutableListOf<String>()
 
     private suspend fun prepare(
@@ -192,7 +229,7 @@ class LargeDownloadTest {
 
     private suspend fun transfer() = database.transferDao().byId("t1")!!
 
-    private fun executor(): TransferExecutor {
+    private fun executor(copy: String? = null): TransferExecutor {
         val settings = FakeSettings(UserPreferences())
         val codec = ManifestCodec(StreamCrypto(), testDriveKeys())
 
@@ -227,6 +264,13 @@ class LargeDownloadTest {
             override fun freeBytes(folderPath: String?): Long? = free
 
             override fun downloadRoot(): File = destination
+
+            override fun findCopy(
+                fileName: String,
+                folderPath: String?,
+                sizeBytes: Long,
+                contentHash: String
+            ): String? = copy
         }
 
         val paths = object : AppStoragePaths by unused() {

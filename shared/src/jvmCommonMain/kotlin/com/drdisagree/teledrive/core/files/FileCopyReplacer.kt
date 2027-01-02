@@ -4,6 +4,9 @@ import java.io.File
 
 object FileCopyReplacer {
 
+    fun isInside(root: File, path: String): Boolean =
+        File(path).normalize().startsWith(root.normalize())
+
     /**
      * Gives [savedPath] the name [previousPath] was holding. Only a copy inside [root] is deleted, so
      * originals kept elsewhere on the device stay.
@@ -12,7 +15,7 @@ object FileCopyReplacer {
         val previous = File(previousPath).normalize()
         val saved = File(savedPath)
         val replaceable = saved.isFile && previous != saved.normalize() &&
-                previous.startsWith(root.normalize())
+                isInside(root, previousPath)
         if (!replaceable || !previous.delete()) return savedPath
 
         val name = FileNameUtils.uniqueName(FileNameUtils.sanitize(fileName)) { candidate ->
