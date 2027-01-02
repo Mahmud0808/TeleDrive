@@ -81,6 +81,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
     val drive by viewModel.currentDrive.collectAsStateWithLifecycle()
     val encrypting = drive?.encryptUploads == true
     val keyReady = drive?.keyReady == true
+    val hasLockedFiles = (drive?.lockedFiles ?: 0) > 0
     var checkingBackup by remember { mutableStateOf(false) }
 
     val needKey: (Boolean) -> Unit = { enable ->
@@ -89,7 +90,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
         if (keyHint == KeyHint.Failed || keyHint == KeyHint.Unknown) viewModel.loadKeyHint()
     }
 
-    LaunchedEffect(drive?.chatId, keyReady) {
+    LaunchedEffect(drive?.chatId, keyReady, hasLockedFiles) {
         if (drive != null && !keyReady) viewModel.loadKeyHint()
     }
 

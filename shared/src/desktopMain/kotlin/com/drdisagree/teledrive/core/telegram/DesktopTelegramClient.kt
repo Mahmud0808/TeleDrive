@@ -1328,20 +1328,39 @@ class DesktopTelegramClient(
         )
     }
 
+    override suspend fun searchDocuments(
+        chatId: Long,
+        query: String,
+        limit: Int
+    ): List<RemoteDocument> {
+        val found = searchMessages(
+            chatId = chatId,
+            fromMessageId = 0L,
+            limit = limit,
+            query = query,
+            filter = TdApi.SearchMessagesFilterDocument()
+        )
+        SafeLog.d(TAG, "Document search found ${found.messages.size}")
+
+        return found.messages.mapNotNull { it.toRemoteDocument() }
+    }
+
     private suspend fun searchMessages(
         chatId: Long,
         fromMessageId: Long,
-        limit: Int
+        limit: Int,
+        query: String = "",
+        filter: TdApi.SearchMessagesFilter? = null
     ): TdApi.FoundChatMessages = send(
         TdApi.SearchChatMessages(
             chatId,
             null,
-            "",
+            query,
             null,
             fromMessageId,
             0,
             limit,
-            null
+            filter
         )
     )
 

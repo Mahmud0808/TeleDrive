@@ -736,8 +736,6 @@
     <ID>ReturnCount:IndexSnapshot.kt:IndexSnapshot$suspend fun load: List&lt;RemoteDocument&gt;</ID>
     <ID>ReturnCount:IndexSnapshot.kt:IndexSnapshot$suspend fun refresh</ID>
     <ID>ReturnCount:InstanceSignal.kt:InstanceSignal$fun requestShow: Boolean</ID>
-    <ID>ReturnCount:KeyBackupRepositoryImpl.kt:KeyBackupRepositoryImpl$private suspend fun backupForUnmarkedDrive: RemoteDocument?</ID>
-    <ID>ReturnCount:KeyBackupRepositoryImpl.kt:KeyBackupRepositoryImpl$private suspend fun existingBackup: RemoteDocument?</ID>
     <ID>ReturnCount:KeyboardCollectionState.kt:KeyboardCollectionState$internal fun handle: Boolean</ID>
     <ID>ReturnCount:KeyboardCollectionState.kt:KeyboardCollectionState$private fun acrossMove: Boolean</ID>
     <ID>ReturnCount:KeyboardCollectionState.kt:KeyboardCollectionState$private fun atVerticalEdge: Boolean</ID>
@@ -876,7 +874,6 @@
     <ID>TooManyFunctions:GalleryQueryTest.kt:GalleryQueryTest</ID>
     <ID>TooManyFunctions:GalleryViewModel.kt:GalleryViewModel : ViewModel</ID>
     <ID>TooManyFunctions:HomeViewModel.kt:HomeViewModel : ViewModel</ID>
-    <ID>TooManyFunctions:KeyBackupRepositoryImpl.kt:KeyBackupRepositoryImpl : KeyBackupRepository</ID>
     <ID>TooManyFunctions:KeyboardCollectionState.kt:KeyboardCollectionState</ID>
     <ID>TooManyFunctions:NavigationTransitions.kt:NavigationTransitions</ID>
     <ID>TooManyFunctions:OnboardingViewModel.kt:OnboardingViewModel : ViewModel</ID>

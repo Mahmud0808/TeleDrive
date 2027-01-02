@@ -5,6 +5,7 @@ import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.telegram.RemoteDocument
+import com.drdisagree.teledrive.core.telegram.RemoteDocumentPage
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.core.telegram.TelegramException
@@ -411,9 +412,11 @@ class FolderStateSynchronizer(
                 break
             }
 
-            found += page.documents.filter {
-                it.fileName == RemoteFolderState.FILE_NAME ||
-                        it.caption.startsWith(RemoteFolderState.MARKER)
+            found += page.documents.filter(::isFolderState)
+
+            if (found.isEmpty() && fromMessageId == 0L) {
+                found += taggedStates(chatId, page)
+                if (found.isNotEmpty()) break
             }
 
             if (found.isNotEmpty() && pagesAfterFirst++ >= EXTRA_PAGES) break
@@ -426,6 +429,24 @@ class FolderStateSynchronizer(
             .filter { newest.dateSeconds - it.dateSeconds <= SAME_BURST_SECONDS }
             .sortedByDescending { it.messageId }
     }
+
+    private suspend fun taggedStates(
+        chatId: Long,
+        firstPage: RemoteDocumentPage
+    ): List<RemoteDocument> {
+        if (firstPage.nextFromMessageId == 0L) return emptyList()
+
+        return telegramClient.findTagged(
+            chatId,
+            RemoteFolderState.MARKER,
+            RemoteFolderState.FILE_NAME,
+            ::isFolderState
+        ).orEmpty()
+    }
+
+    private fun isFolderState(document: RemoteDocument): Boolean =
+        document.fileName == RemoteFolderState.FILE_NAME ||
+                document.caption.startsWith(RemoteFolderState.MARKER)
 
     private suspend fun storageChatId(): Long {
         val prefs = settingsRepository.preferences.first()
