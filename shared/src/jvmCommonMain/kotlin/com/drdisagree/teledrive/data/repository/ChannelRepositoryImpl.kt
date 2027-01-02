@@ -26,12 +26,16 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 /** Switching only points the app at another chat id; nothing is deleted or downloaded again. */
@@ -49,6 +53,7 @@ class ChannelRepositoryImpl(
 ) : ChannelRepository {
 
     private val leaving = ConcurrentHashMap.newKeySet<Long>()
+    private val registering = Mutex()
 
     override fun observeChannels(): Flow<List<DriveChannel>> = combine(
         channelDao.observeAll(),
@@ -69,17 +74,7 @@ class ChannelRepositoryImpl(
         for (channel in remote) {
             val known = channelDao.byId(channel.chatId)
             if (known == null) {
-                channelDao.upsert(
-                    StorageChannelEntity(
-                        chatId = channel.chatId,
-                        title = channel.title,
-                        remoteFileCount = channel.documentCount,
-                        encryptUploads = false,
-                        access = channel.access,
-                        addedAt = now,
-                        lastOpenedAt = 0
-                    )
-                )
+                addIfNew(channel)
             } else {
                 if (known.title != channel.title) {
                     channelDao.setTitle(channel.chatId, channel.title)
@@ -167,6 +162,58 @@ class ChannelRepositoryImpl(
             change.access?.let { applyAccess(change.chatId, it) }
             change.chatId.takeIf { change.access == null && isLost(it) }
         }
+
+    override fun newSharedDrives(): Flow<DriveChannel> = channelFlow {
+        launch {
+            val known = channelDao.all().map { it.chatId }.toSet()
+            skipFailures { telegramClient.sharedDrives(known) }.orEmpty().forEach { send(it) }
+        }
+
+        telegramClient.driveAccessChanges()
+            .filter { it.access != null && it.access != DriveAccess.OWNER && channelDao.byId(it.chatId) == null }
+            .collect { change ->
+                launch {
+                    delay(SHARE_SETTLE_MS.milliseconds)
+                    skipFailures { telegramClient.sharedDrive(change.chatId) }?.let { send(it) }
+                }
+            }
+    }.mapNotNull { channel -> addShared(channel) }
+
+    private suspend fun addShared(channel: StorageChannel): DriveChannel? {
+        if (!addIfNew(channel)) return null
+
+        driveKeys.access.set(channel.chatId, channel.access)
+        seedDefaultsOnce(channel.chatId)
+        refreshPhoto(channel.chatId)
+        SafeLog.d(TAG, "Added a drive shared with this account")
+        return channelDao.byId(channel.chatId)?.toDomain(activeId = null)
+    }
+
+    private suspend fun addIfNew(channel: StorageChannel): Boolean = registering.withLock {
+        val isNew = channelDao.byId(channel.chatId) == null
+        if (isNew) {
+            channelDao.upsert(
+                StorageChannelEntity(
+                    chatId = channel.chatId,
+                    title = channel.title,
+                    remoteFileCount = channel.documentCount,
+                    encryptUploads = false,
+                    access = channel.access,
+                    addedAt = System.currentTimeMillis(),
+                    lastOpenedAt = 0
+                )
+            )
+        }
+
+        isNew
+    }
+
+    private suspend fun <T> skipFailures(block: suspend () -> T): T? = try {
+        block()
+    } catch (e: TelegramException) {
+        SafeLog.w(TAG, "Looking for shared drives failed with ${e.code}")
+        null
+    }
 
     private suspend fun applyAccess(chatId: Long, access: DriveAccess) {
         if (driveKeys.access.of(chatId) != access) driveKeys.access.set(chatId, access)
@@ -496,6 +543,7 @@ class ChannelRepositoryImpl(
         const val PHOTO_DIR = "drive-photos"
         const val DISCOVERY_RETRIES = 3
         const val DISCOVERY_RETRY_MS = 1_500L
+        const val SHARE_SETTLE_MS = 1_500L
         const val FOLDER_SEPARATOR = "\n"
     }
 }

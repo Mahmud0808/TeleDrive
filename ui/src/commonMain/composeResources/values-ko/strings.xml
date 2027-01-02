@@ -1037,6 +1037,7 @@
     <string name="message_backing_up_new_folder">새 폴더 백업 중</string>
     <string name="message_cache_cleared">캐시를 지웠습니다</string>
     <string name="message_created_drive">%1$s 생성됨</string>
+    <string name="message_drive_shared">%1$s 드라이브가 공유되었습니다</string>
     <string name="message_download_queued">다운로드 대기 중</string>
     <string name="message_key_backup_saved">키 백업을 Telegram에 저장했습니다</string>
     <string name="message_key_restored">암호화 키 복원됨, 다시 색인하는 중</string>

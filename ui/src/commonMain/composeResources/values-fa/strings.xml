@@ -1064,6 +1064,7 @@
     <string name="message_backing_up_new_folder">در حال پشتیبان‌گیری از پوشه جدید</string>
     <string name="message_cache_cleared">حافظه پنهان پاک شد</string>
     <string name="message_created_drive">%1$s ساخته شد</string>
+    <string name="message_drive_shared">%1$s با شما به اشتراک گذاشته شد</string>
     <string name="message_download_queued">بارگیری در صف قرار گرفت</string>
     <string name="message_key_backup_saved">پشتیبان کلید در Telegram ذخیره شد</string>
     <string name="message_key_restored">کلید رمزگذاری بازیابی شد، در حال فهرست‌سازی دوباره</string>

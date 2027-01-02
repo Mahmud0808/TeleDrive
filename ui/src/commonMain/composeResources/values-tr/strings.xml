@@ -1064,6 +1064,7 @@
     <string name="message_backing_up_new_folder">Yeni klasör yedekleniyor</string>
     <string name="message_cache_cleared">Önbellek temizlendi</string>
     <string name="message_created_drive">%1$s oluşturuldu</string>
+    <string name="message_drive_shared">%1$s sizinle paylaşıldı</string>
     <string name="message_download_queued">İndirme sıraya alındı</string>
     <string name="message_key_backup_saved">Anahtar yedeği Telegram'a kaydedildi</string>
     <string name="message_key_restored">Şifreleme anahtarı geri yüklendi, yeniden dizine ekleniyor</string>

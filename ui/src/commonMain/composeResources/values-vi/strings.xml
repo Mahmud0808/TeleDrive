@@ -1037,6 +1037,7 @@
     <string name="message_backing_up_new_folder">Đang sao lưu thư mục mới</string>
     <string name="message_cache_cleared">Đã xóa bộ nhớ đệm</string>
     <string name="message_created_drive">Đã tạo %1$s</string>
+    <string name="message_drive_shared">%1$s đã được chia sẻ với bạn</string>
     <string name="message_download_queued">Đã thêm vào hàng chờ tải xuống</string>
     <string name="message_key_backup_saved">Đã lưu bản sao lưu khóa vào Telegram</string>
     <string name="message_key_restored">Đã khôi phục khóa mã hóa, đang lập lại chỉ mục</string>

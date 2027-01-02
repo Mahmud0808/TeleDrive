@@ -1118,6 +1118,7 @@
     <string name="message_backing_up_new_folder">Копіювання нової папки</string>
     <string name="message_cache_cleared">Кеш очищено</string>
     <string name="message_created_drive">Створено %1$s</string>
+    <string name="message_drive_shared">Вам надали доступ до диска %1$s</string>
     <string name="message_download_queued">Завантаження в черзі</string>
     <string name="message_key_backup_saved">Резервну копію ключа збережено в Telegram</string>
     <string name="message_key_restored">Ключ шифрування відновлено, переіндексація</string>

@@ -758,6 +758,15 @@ class DesktopTelegramClient(
             }
     }
 
+    override suspend fun sharedDrives(knownChatIds: Set<Long>): List<StorageChannel> {
+        awaitAuthorized()
+        val named = send(TdApi.SearchChatsOnServer(STORAGE_CHAT_TITLE, null, CHAT_SEARCH_LIMIT)).chatIds.toSet()
+        return validateCandidates(named - knownChatIds, namedOnly = true).filter { it.access != DriveAccess.OWNER }
+    }
+
+    override suspend fun sharedDrive(chatId: Long): StorageChannel? =
+        validateCandidates(setOf(chatId), namedOnly = true).firstOrNull { it.access != DriveAccess.OWNER }
+
     private suspend fun everyChatId(): Set<Long> = coroutineScope {
         val searched = async {
             runCatchingCancellable {

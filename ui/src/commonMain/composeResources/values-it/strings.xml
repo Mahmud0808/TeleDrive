@@ -1064,6 +1064,7 @@
     <string name="message_backing_up_new_folder">Backup di una nuova cartella in corso</string>
     <string name="message_cache_cleared">Cache svuotata</string>
     <string name="message_created_drive">Creato: %1$s</string>
+    <string name="message_drive_shared">%1$s è stato condiviso con te</string>
     <string name="message_download_queued">Download in coda</string>
     <string name="message_key_backup_saved">Backup della chiave salvato su Telegram</string>
     <string name="message_key_restored">Chiave di crittografia ripristinata, reindicizzazione in corso</string>

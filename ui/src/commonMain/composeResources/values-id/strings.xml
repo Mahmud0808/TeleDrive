@@ -1062,6 +1062,7 @@
     <string name="message_backing_up_new_folder">Mencadangkan folder baru</string>
     <string name="message_cache_cleared">Cache berhasil dihapus</string>
     <string name="message_created_drive">Drive %1$s berhasil dibuat</string>
+    <string name="message_drive_shared">%1$s dibagikan kepada Anda</string>
     <string name="message_download_queued">Dimasukkan ke antrean unduhan</string>
     <string name="message_key_backup_saved">Cadangan kunci berhasil disimpan di Telegram</string>
     <string name="message_key_restored">Kunci enkripsi berhasil dipulihkan, sedang mengindeks ulang...</string>

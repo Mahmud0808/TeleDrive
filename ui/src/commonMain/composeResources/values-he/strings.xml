@@ -1064,6 +1064,7 @@
     <string name="message_backing_up_new_folder">מגבה תיקייה חדשה</string>
     <string name="message_cache_cleared">המטמון נוקה</string>
     <string name="message_created_drive">נוצר %1$s</string>
+    <string name="message_drive_shared">%1$s שותף איתך</string>
     <string name="message_download_queued">ההורדה נכנסה לתור</string>
     <string name="message_key_backup_saved">גיבוי המפתח נשמר ב־Telegram</string>
     <string name="message_key_restored">מפתח ההצפנה שוחזר, מאנדקס מחדש</string>

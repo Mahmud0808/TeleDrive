@@ -1064,6 +1064,7 @@
     <string name="message_backing_up_new_folder">नए फ़ोल्डर का बैकअप हो रहा है</string>
     <string name="message_cache_cleared">कैश साफ़ हो गया</string>
     <string name="message_created_drive">%1$s बनाई गई</string>
+    <string name="message_drive_shared">%1$s आपके साथ साझा किया गया</string>
     <string name="message_download_queued">डाउनलोड कतार में</string>
     <string name="message_key_backup_saved">की का बैकअप Telegram में सेव हो गया</string>
     <string name="message_key_restored">एन्क्रिप्शन की रीस्टोर हो गई, फिर से इंडेक्स हो रहा है</string>

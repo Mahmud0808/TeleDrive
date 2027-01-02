@@ -1037,6 +1037,7 @@
     <string name="message_backing_up_new_folder">正在备份新文件夹</string>
     <string name="message_cache_cleared">缓存已清除</string>
     <string name="message_created_drive">已创建 %1$s</string>
+    <string name="message_drive_shared">%1$s 已与你共享</string>
     <string name="message_download_queued">下载已排队</string>
     <string name="message_key_backup_saved">密钥备份已保存到 Telegram</string>
     <string name="message_key_restored">加密密钥已恢复，正在重建索引</string>

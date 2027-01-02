@@ -1037,6 +1037,7 @@
     <string name="message_backing_up_new_folder">新しいフォルダをバックアップ中</string>
     <string name="message_cache_cleared">キャッシュを消去しました</string>
     <string name="message_created_drive">%1$s を作成しました</string>
+    <string name="message_drive_shared">%1$s が共有されました</string>
     <string name="message_download_queued">ダウンロード待ちに追加しました</string>
     <string name="message_key_backup_saved">キーのバックアップを Telegram に保存しました</string>
     <string name="message_key_restored">暗号化キーを復元しました。再インデックス中です</string>
