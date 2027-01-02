@@ -105,7 +105,6 @@ import com.drdisagree.teledrive.presentation.components.PointerMenu
 import com.drdisagree.teledrive.presentation.components.RefreshAction
 import com.drdisagree.teledrive.presentation.components.RefreshableContent
 import com.drdisagree.teledrive.presentation.components.RenameDialog
-import com.drdisagree.teledrive.presentation.components.SortMenu
 import com.drdisagree.teledrive.presentation.components.glass.GlassAlertDialog
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -116,6 +115,7 @@ import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.components.skeleton.CollectionSkeleton
 import com.drdisagree.teledrive.presentation.files.components.Breadcrumbs
 import com.drdisagree.teledrive.presentation.files.components.FilesContent
+import com.drdisagree.teledrive.presentation.files.components.FilesSortMenu
 import com.drdisagree.teledrive.presentation.files.fab.FilesFabBinding
 import com.drdisagree.teledrive.presentation.files.fab.LocalFilesFab
 import com.drdisagree.teledrive.presentation.navigation.FabBottomBarInset
@@ -356,7 +356,7 @@ fun FilesScreen(
                 )
             }
 
-            if (filesOnly && state.capabilities.canFreeUpSpace) {
+            if (state.capabilities.canFreeUpSpace) {
                 add(
                     MenuAction(
                         label = stringResource(Res.string.common_free_space),
@@ -763,14 +763,17 @@ fun FilesScreen(
                                                     }
                                                 }
 
-                                                SortMenu(
+                                                FilesSortMenu(
                                                     expanded = showSortMenu,
-                                                    current = state.sortField,
-                                                    direction = state.sortDirection,
+                                                    sort = state.sort,
                                                     onDismiss = { showSortMenu = false },
-                                                    onSelect = { field, direction ->
+                                                    onSortFiles = { field, direction ->
                                                         showSortMenu = false
-                                                        viewModel.setSort(field, direction)
+                                                        viewModel.setFileSort(field, direction)
+                                                    },
+                                                    onSortFolders = { field, direction ->
+                                                        showSortMenu = false
+                                                        viewModel.setFolderSort(field, direction)
                                                     }
                                                 )
                                             }

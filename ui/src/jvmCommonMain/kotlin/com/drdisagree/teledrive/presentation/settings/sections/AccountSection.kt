@@ -21,6 +21,7 @@ import com.drdisagree.teledrive.presentation.settings.SettingsViewModel
 import com.drdisagree.teledrive.presentation.settings.components.AccountHeader
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_storage_channels
+import com.drdisagree.teledrive.resources.home_status_failed
 import com.drdisagree.teledrive.resources.rebuild_indexed_files
 import com.drdisagree.teledrive.resources.settings_account_premium
 import com.drdisagree.teledrive.resources.settings_log
@@ -61,6 +62,7 @@ internal fun AccountSection(
                     TelegramConnectionState.CONNECTING -> stringResource(Res.string.settings_state_connecting)
                     TelegramConnectionState.WAITING_FOR_NETWORK ->
                         stringResource(Res.string.settings_state_waiting_network)
+                    TelegramConnectionState.FAILED -> stringResource(Res.string.home_status_failed)
                 }
             )
 

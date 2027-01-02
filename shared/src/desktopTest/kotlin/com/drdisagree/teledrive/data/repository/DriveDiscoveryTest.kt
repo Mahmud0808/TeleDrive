@@ -90,8 +90,10 @@ class DriveDiscoveryTest {
     private fun repository() = ChannelRepositoryImpl(
         channelDao = channels,
         telegramClient = object : TelegramClient by unused() {
-            override suspend fun listStorageChannels(knownChatIds: List<Long>): List<StorageChannel> =
-                onScan(++scans)
+            override suspend fun listStorageChannels(
+                knownChatIds: List<Long>,
+                namedFirst: Boolean
+            ): List<StorageChannel> = onScan(++scans)
 
             override suspend fun fetchChannelPhoto(chatId: Long): String? = null
         },

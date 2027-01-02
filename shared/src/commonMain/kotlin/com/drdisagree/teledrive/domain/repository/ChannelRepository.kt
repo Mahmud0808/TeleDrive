@@ -2,13 +2,16 @@ package com.drdisagree.teledrive.domain.repository
 
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.domain.model.DriveChannel
+import com.drdisagree.teledrive.domain.model.DriveSort
+import com.drdisagree.teledrive.domain.model.FileSortField
+import com.drdisagree.teledrive.domain.model.SortDirection
 import kotlinx.coroutines.flow.Flow
 
 interface ChannelRepository {
 
     fun observeChannels(): Flow<List<DriveChannel>>
 
-    suspend fun refresh(): AppResult<List<DriveChannel>>
+    suspend fun refresh(namedFirst: Boolean = false): AppResult<List<DriveChannel>>
 
     suspend fun refreshKnown(): AppResult<Unit>
 
@@ -45,4 +48,14 @@ interface ChannelRepository {
     suspend fun setBackupPaused(chatId: Long, paused: Boolean)
 
     suspend fun setEncryptUploads(chatId: Long, encrypt: Boolean)
+
+    /**
+     * A drive that was never sorted on its own follows the sort shared by every drive. Sorting a
+     * drive that is not registered yet changes the shared one.
+     */
+    fun observeActiveSort(): Flow<DriveSort>
+
+    suspend fun setActiveFileSort(field: FileSortField, direction: SortDirection)
+
+    suspend fun setActiveFolderSort(field: FileSortField, direction: SortDirection)
 }

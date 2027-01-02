@@ -8,6 +8,7 @@ import androidx.room.Query
 import androidx.room.RawQuery
 import androidx.room.RoomRawQuery
 import androidx.room.Update
+import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.data.local.entity.AlbumSummary
 import com.drdisagree.teledrive.data.local.entity.DriveFileStates
 import com.drdisagree.teledrive.data.local.entity.FileEntity
@@ -16,9 +17,16 @@ import com.drdisagree.teledrive.data.local.entity.GalleryDayRow
 import com.drdisagree.teledrive.data.local.entity.GalleryRowEntity
 import com.drdisagree.teledrive.data.local.entity.HomeAggregates
 import com.drdisagree.teledrive.data.local.entity.LocalCopyRef
+import com.drdisagree.teledrive.data.local.entity.NamedLocalCopy
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.FileCategory
 import kotlinx.coroutines.flow.Flow
+
+private const val SENT_PARTS =
+    "(SELECT COUNT(*) FROM file_parts WHERE fileId = files.id AND file_parts.messageId IS NOT NULL)"
+
+private const val EVERY_PART_SENT =
+    "CASE partCount WHEN 0 THEN $SENT_PARTS = 0 WHEN 1 THEN 1 ELSE $SENT_PARTS >= partCount END"
 
 @Dao
 interface FileDao {
@@ -434,6 +442,18 @@ interface FileDao {
     @Query("UPDATE files SET localPath = :localPath WHERE id = :id")
     suspend fun setLocalPath(id: String, localPath: String?)
 
+    @Query(
+        """SELECT id, name, localPath FROM files
+           WHERE mimeType = '${MimeTypes.TRANSPORT_STREAM}' AND localPath IS NOT NULL"""
+    )
+    suspend fun localTransportStreams(): List<NamedLocalCopy>
+
+    @Query("UPDATE files SET mimeType = :mimeType, category = :category WHERE id IN (:ids)")
+    suspend fun setType(ids: List<String>, mimeType: String, category: FileCategory)
+
+    @Query("UPDATE files SET mimeType = :mimeType, category = :category WHERE mimeType IN (:from)")
+    suspend fun replaceType(from: List<String>, mimeType: String, category: FileCategory): Int
+
     @Query("UPDATE files SET localPath = NULL WHERE id IN (:ids)")
     suspend fun clearLocalPaths(ids: List<String>)
 
@@ -521,6 +541,7 @@ interface FileDao {
            WHERE localPath IS NOT NULL
              AND messageId IS NOT NULL
              AND backupState = 'BACKED_UP'
+             AND $EVERY_PART_SENT
              AND chatId IS :chatId
              AND isAvailableOffline = 0
              AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM offline_folders))"""
@@ -538,6 +559,7 @@ interface FileDao {
            WHERE localPath IS NOT NULL
              AND messageId IS NOT NULL
              AND backupState = 'BACKED_UP'
+             AND $EVERY_PART_SENT
              AND chatId IS :chatId
              AND isAvailableOffline = 0
              AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM offline_folders))"""
@@ -555,10 +577,14 @@ interface FileDao {
            WHERE localPath IS NOT NULL
              AND messageId IS NOT NULL
              AND backupState = 'BACKED_UP'
+             AND $EVERY_PART_SENT
              AND isAvailableOffline = 0
              AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM offline_folders))"""
     )
     suspend fun reclaimableLocalCopies(): List<LocalCopyRef>
+
+    @Query("SELECT id FROM files WHERE id IN (:ids) AND messageId IS NOT NULL AND $EVERY_PART_SENT")
+    suspend fun fullySentIds(ids: List<String>): List<String>
 
     /** A backup scan only walks device folders, so these need queueing by id. */
     @Query(

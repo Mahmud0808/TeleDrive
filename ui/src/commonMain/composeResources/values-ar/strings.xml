@@ -449,6 +449,7 @@
     </plurals>
     <string name="home_status_connected">متصل</string>
     <string name="home_status_connecting">جارٍ الاتصال…</string>
+    <string name="home_status_failed">تعذّر بدء Telegram. أعد تشغيل TeleDrive.</string>
     <string name="home_status_offline">غير متصل</string>
     <string name="home_status_rebuilding">جارٍ إعادة بناء الفهرس…</string>
     <string name="home_status_syncing">جارٍ المزامنة…</string>

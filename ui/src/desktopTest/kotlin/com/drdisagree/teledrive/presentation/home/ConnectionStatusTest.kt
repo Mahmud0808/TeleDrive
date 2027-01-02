@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import com.drdisagree.teledrive.core.telegram.TelegramConnectionState
 import com.drdisagree.teledrive.presentation.components.ConnectionIndicator
 import com.drdisagree.teledrive.resources.Res
+import com.drdisagree.teledrive.resources.home_status_failed
 import com.drdisagree.teledrive.resources.home_status_syncing
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -75,6 +76,19 @@ class ConnectionStatusTest {
         assertEquals(ConnectionIndicator.CONNECTED, status?.indicator)
         advance(2_500)
         assertNull(status)
+    }
+
+    @Test
+    fun `a failed start says so instead of connecting`() {
+        start()
+        connection = TelegramConnectionState.FAILED
+        advance(5_000)
+        assertEquals(ConnectionIndicator.OFFLINE, status?.indicator)
+        assertEquals(Res.string.home_status_failed, status?.labelRes)
+
+        offline = true
+        advance(100)
+        assertEquals(Res.string.home_status_failed, status?.labelRes)
     }
 
     @Test

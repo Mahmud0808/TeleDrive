@@ -812,8 +812,6 @@
     <ID>ReturnCount:UpdateCheckWorker.kt:UpdateCheckWorker$override suspend fun doWork: Result</ID>
     <ID>ReturnCount:UpdateChecker.kt:UpdateChecker$private fun isNewer: Boolean</ID>
     <ID>ReturnCount:UploadVerifier.kt:UploadVerifier$private suspend fun checkPiece: UploadCheck</ID>
-    <ID>ReturnCount:VlcFrameGrabber.kt:VlcFrameGrabber$fun grab: BufferedImage?</ID>
-    <ID>ReturnCount:VlcFrameGrabber.kt:VlcFrameGrabber$private fun grabAt: BufferedImage?</ID>
     <ID>ReturnCount:VlcPlayback.kt:VlcPlayback$private fun appImageBundle: VlcBundle?</ID>
     <ID>ReturnCount:VlcPlayback.kt:VlcPlayback$private fun bundled: VlcBundle?</ID>
     <ID>ReturnCount:WindowsFullscreen.kt:WindowsFullscreen$private fun enter</ID>
@@ -855,7 +853,7 @@
     <ID>TooManyFunctions:AndroidThumbnailStore.kt:AndroidThumbnailStore : ThumbnailStore</ID>
     <ID>TooManyFunctions:BackupDao.kt:BackupDao</ID>
     <ID>TooManyFunctions:BackupRepositoryImpl.kt:BackupRepositoryImpl : BackupRepository</ID>
-    <ID>TooManyFunctions:BackupScanTest.kt:BackupScanTest</ID>
+    <ID>TooManyFunctions:BackupScanTest.kt:BackupScanTest : BackupScanFixture</ID>
     <ID>TooManyFunctions:CacheRepositoryImpl.kt:CacheRepositoryImpl : CacheRepository</ID>
     <ID>TooManyFunctions:CaptionOverrideTest.kt:CaptionOverrideTest</ID>
     <ID>TooManyFunctions:ChannelRepository.kt:ChannelRepository</ID>

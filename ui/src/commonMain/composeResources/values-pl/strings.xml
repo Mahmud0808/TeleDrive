@@ -397,6 +397,7 @@
     </plurals>
     <string name="home_status_connected">Połączono</string>
     <string name="home_status_connecting">Łączenie…</string>
+    <string name="home_status_failed">Nie udało się uruchomić Telegrama. Uruchom TeleDrive ponownie.</string>
     <string name="home_status_offline">Offline</string>
     <string name="home_status_rebuilding">Odbudowywanie indeksu…</string>
     <string name="home_status_syncing">Synchronizacja…</string>

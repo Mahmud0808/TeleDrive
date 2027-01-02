@@ -63,7 +63,8 @@ internal fun testDrainer(
         localCopyDeleter = unused(),
         uploadVerifier = UploadVerifier(unused(), StreamCrypto(), testDriveKeys()),
         publishScheduler = CountingScheduler(),
-        pacer = TelegramPacer()
+        pacer = TelegramPacer(),
+        uploadedCopy = UploadedCopy(telegram, codec, database.filePartDao())
     )
 
     return TransferQueueDrainer(

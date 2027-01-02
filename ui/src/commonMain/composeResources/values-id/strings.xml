@@ -337,6 +337,7 @@
     </plurals>
     <string name="home_status_connected">Terhubung</string>
     <string name="home_status_connecting">Menghubungkan…</string>
+    <string name="home_status_failed">Telegram gagal dimulai. Mulai ulang TeleDrive.</string>
     <string name="home_status_offline">Offline</string>
     <string name="home_status_rebuilding">Membangun ulang indeks…</string>
     <string name="home_status_syncing">Menyinkronkan…</string>

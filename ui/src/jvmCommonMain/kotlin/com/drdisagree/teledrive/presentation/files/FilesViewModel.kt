@@ -16,10 +16,12 @@ import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.files.PendingShare
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.domain.model.DriveSort
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.model.UserPreferences
+import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.SyncRepository
@@ -67,6 +69,7 @@ import com.drdisagree.teledrive.resources.message_moved_items_count
 import com.drdisagree.teledrive.resources.message_moved_to_trash_count
 import com.drdisagree.teledrive.resources.message_nothing_to_download
 import com.drdisagree.teledrive.resources.note_not_editable
+import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -89,6 +92,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -103,6 +107,7 @@ class FilesViewModel(
     private val trashRepository: TrashRepository,
     private val transferRepository: TransferRepository,
     private val settingsRepository: SettingsRepository,
+    private val channelRepository: ChannelRepository,
     private val syncRepository: SyncRepository,
     private val fileImporter: FileImporter,
     private val pendingShare: PendingShare,
@@ -190,21 +195,38 @@ class FilesViewModel(
     private val insideArchived: Flow<Boolean> = folderPath.map { path -> path.any { it.isArchived } }
         .distinctUntilChanged()
 
+    private val sort: Flow<DriveSort> = channelRepository.observeActiveSort()
+
     private val querySpec: Flow<FileQuerySpec> =
-        combine(settingsRepository.preferences, insideHidden, insideArchived) { prefs, hidden, archived ->
+        combine(sort, insideHidden, insideArchived) { sort, hidden, archived ->
             FileQuerySpec(
                 folderId = folderId,
                 filterByFolder = true,
                 showHidden = hidden,
                 showArchived = archived,
-                sortField = prefs.sortField,
-                sortDirection = prefs.sortDirection
+                sortField = sort.fileField,
+                sortDirection = sort.fileDirection
             )
         }.distinctUntilChanged()
 
     val pagedFiles: Flow<PagingData<DriveFile>> = querySpec
         .flatMapLatest { fileRepository.pagedFiles(it) }
         .cachedIn(viewModelScope)
+
+    private val foldersCanFreeUpSpace: Flow<Boolean> = folderSelection
+        .flatMapLatest { folderIds ->
+            flow {
+                emit(false)
+
+                val ids = folderIds.flatMap { fileRepository.fileIdsInTree(it) }
+                emit(
+                    fileRepository.getFiles(ids).any { file ->
+                        file.hasRemoteCopy && file.localPath?.let { File(it).exists() } == true
+                    }
+                )
+            }
+        }
+        .flowOn(Dispatchers.IO)
 
     /**
      * Follows the selected rows, so an action taken from the menu updates the menu that is still
@@ -224,24 +246,29 @@ class FilesViewModel(
                 }
             }
         }
+        .combine(foldersCanFreeUpSpace) { (ids, capabilities), canFreeFolders ->
+            ids to capabilities.copy(
+                canFreeUpSpace = capabilities.canFreeUpSpace || canFreeFolders
+            )
+        }
 
     val uiState: StateFlow<FilesUiState> = combine(
-        settingsRepository.preferences,
+        combine(settingsRepository.preferences, sort) { prefs, sort -> prefs to sort },
         selectionCapabilities,
         folderSelection,
         combine(currentFolder, folderPath) { folder, path -> folder to path },
-        combine(settingsRepository.preferences, insideHidden, insideArchived) { prefs, hidden, archived ->
-            Triple(prefs, hidden, archived)
-        }.flatMapLatest { (prefs, hidden, archived) ->
+        combine(sort, insideHidden, insideArchived) { sort, hidden, archived ->
+            Triple(sort, hidden, archived)
+        }.flatMapLatest { (sort, hidden, archived) ->
             fileRepository.observeFolders(
                 parentId = folderId,
                 showHidden = hidden,
                 showArchived = archived,
-                sortField = prefs.sortField,
-                sortDirection = prefs.sortDirection
+                sortField = sort.folderField,
+                sortDirection = sort.folderDirection
             ).map { folders -> Triple(folders, hidden, archived) }
         }
-    ) { prefs: UserPreferences, selectionState, selectedFolders, location, listing ->
+    ) { (prefs, sort), selectionState, selectedFolders, location, listing ->
         val (folder, path) = location
         val (selected, capabilities) = selectionState
         val (folders, hidden, archived) = listing
@@ -256,8 +283,7 @@ class FilesViewModel(
             folderSelection = selectedFolders,
             viewMode = prefs.viewMode,
             gridSize = prefs.gridSize,
-            sortField = prefs.sortField,
-            sortDirection = prefs.sortDirection,
+            sort = sort,
             showHidden = hidden,
             showArchived = archived,
             loaded = true,
@@ -393,8 +419,13 @@ class FilesViewModel(
         prefs.copy(viewMode = next.viewMode, gridSize = next.gridSize)
     }
 
-    fun setSort(field: FileSortField, direction: SortDirection) =
-        updatePrefs { it.copy(sortField = field, sortDirection = direction) }
+    fun setFileSort(field: FileSortField, direction: SortDirection) {
+        viewModelScope.launch { channelRepository.setActiveFileSort(field, direction) }
+    }
+
+    fun setFolderSort(field: FileSortField, direction: SortDirection) {
+        viewModelScope.launch { channelRepository.setActiveFolderSort(field, direction) }
+    }
 
     suspend fun createFolderIn(parentId: String?, name: String): Boolean =
         when (val result = fileRepository.createFolder(parentId, name)) {
@@ -677,9 +708,15 @@ class FilesViewModel(
     private var pendingLocalCopyIds: List<String> = emptyList()
 
     fun deleteLocalCopies() {
-        val ids = selection.value.toList()
+        val fileIds = selection.value.toList()
+        val folderIds = folderSelection.value.toList()
         clearSelection()
-        removeLocalCopies(ids)
+
+        viewModelScope.launch {
+            removeLocalCopies(
+                (fileIds + folderIds.flatMap { fileRepository.fileIdsInTree(it) }).distinct()
+            )
+        }
     }
 
     fun retryLocalCopyRemoval() {
@@ -690,7 +727,7 @@ class FilesViewModel(
         if (ids.isEmpty()) return
 
         viewModelScope.launch {
-            when (val result = fileRepository.deleteLocalCopy(ids)) {
+            when (val result = withContext(Dispatchers.IO) { fileRepository.deleteLocalCopy(ids) }) {
                 is AppResult.Success -> {
                     val consent = result.value.consentRequest
                     if (consent != null) {

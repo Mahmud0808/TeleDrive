@@ -78,7 +78,8 @@ class TransferExecutor(
     private val localCopyDeleter: LocalCopyDeleter,
     private val uploadVerifier: UploadVerifier,
     private val publishScheduler: PublishScheduler,
-    private val pacer: TelegramPacer
+    private val pacer: TelegramPacer,
+    private val uploadedCopy: UploadedCopy
 ) {
 
     private fun <T> Flow<T>.failWhenIdle(
@@ -151,15 +152,39 @@ class TransferExecutor(
                 MissingSourceCleaner.isGone(File(localPath))
     }
 
+    private suspend fun finishWithoutSource(
+        transfer: TransferEntity,
+        entity: FileEntity
+    ): TransferOutcome = if (uploadedCopy.isWhole(entity)) {
+        finishUploaded(transfer, entity)
+    } else {
+        TransferOutcome.Failed(messages.noLocalCopy)
+    }
+
+    private suspend fun finishUploaded(
+        transfer: TransferEntity,
+        entity: FileEntity
+    ): TransferOutcome {
+        SafeLog.d(TAG, "${transfer.type} finished, the file is already in the drive")
+        fileDao.setBackupState(entity.id, BackupState.BACKED_UP)
+        transferDao.setCompleted(transfer.id, System.currentTimeMillis())
+
+        return TransferOutcome.Completed
+    }
+
     private suspend fun executeUpload(transfer: TransferEntity): TransferOutcome {
         val fileId = transfer.fileId
             ?: return TransferOutcome.Failed(messages.noFileReference)
         val entity = fileDao.byId(fileId)
             ?: return TransferOutcome.Failed(messages.fileRecordMissing)
         val localPath = entity.localPath
-            ?: return TransferOutcome.Failed(messages.noLocalCopy)
+            ?: return finishWithoutSource(transfer, entity)
         val sourceFile = File(localPath)
         if (!sourceFile.exists()) return TransferOutcome.Failed(messages.localFileGone)
+
+        if (transfer.type == TransferType.BACKUP && uploadedCopy.matches(entity, sourceFile)) {
+            return finishUploaded(transfer, entity)
+        }
 
         val prefs = settingsRepository.preferences.first()
         val chatId = transfer.chatId

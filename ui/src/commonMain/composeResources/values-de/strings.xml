@@ -345,6 +345,7 @@
     </plurals>
     <string name="home_status_connected">Verbunden</string>
     <string name="home_status_connecting">Verbindung wird hergestellt…</string>
+    <string name="home_status_failed">Telegram konnte nicht gestartet werden. Starte TeleDrive neu.</string>
     <string name="home_status_offline">Offline</string>
     <string name="home_status_rebuilding">Index wird neu erstellt…</string>
     <string name="home_status_syncing">Wird synchronisiert…</string>

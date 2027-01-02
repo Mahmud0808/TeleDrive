@@ -20,7 +20,34 @@ val transferEngineModule = module {
     singleOf(::MediaSourceFactory)
     singleOf(::StreamedFrameSource)
     singleOf(::MissingSourceCleaner)
-    singleOf(::TransferExecutor)
+    singleOf(::UploadedCopy)
+    single {
+        TransferExecutor(
+            messages = get(),
+            storagePaths = get(),
+            telegramClient = get(),
+            transferDao = get(),
+            fileDao = get(),
+            backupDao = get(),
+            manifestCodec = get(),
+            folderPathResolver = get(),
+            thumbnailStore = get(),
+            streamCrypto = get(),
+            driveKeys = get(),
+            downloadWriter = get(),
+            fileImporter = get(),
+            settingsRepository = get(),
+            filePartDao = get(),
+            partUploader = get(),
+            partDownloader = get(),
+            previewUploader = get(),
+            localCopyDeleter = get(),
+            uploadVerifier = get(),
+            publishScheduler = get(),
+            pacer = get(),
+            uploadedCopy = get()
+        )
+    }
     singleOf(::RateLimitWaits)
     singleOf(::TransferQueueDrainer)
 }

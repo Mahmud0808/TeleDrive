@@ -20,7 +20,7 @@ class MediaStoreLocalCopyDeleter(
     override fun delete(paths: List<String>): LocalCleanup {
         if (paths.isEmpty()) return LocalCleanup(0)
 
-        val mediaUris = paths.mapNotNull { mediaUriFor(it) }
+        val mediaUris = paths.mapNotNull { mediaUriFor(it, ::consentCollection) }
         if (needsUserConsent() && mediaUris.isNotEmpty()) {
             val request = runCatching {
                 MediaStore.createDeleteRequest(
@@ -58,23 +58,41 @@ class MediaStoreLocalCopyDeleter(
         }
     }
 
-    private fun mediaUriFor(path: String): Uri? = runCatching {
-        val collection = MediaStore.Files.getContentUri(externalVolume())
-
+    private fun mediaUriFor(
+        path: String,
+        collectionFor: (mediaType: Int) -> Uri? = { filesCollection() }
+    ): Uri? = runCatching {
         context.contentResolver.query(
-            collection,
-            arrayOf(MediaStore.MediaColumns._ID),
+            filesCollection(),
+            arrayOf(MediaStore.MediaColumns._ID, MediaStore.Files.FileColumns.MEDIA_TYPE),
             "${MediaStore.MediaColumns.DATA} = ?",
             arrayOf(path),
             null
         )?.use { cursor ->
             if (cursor.moveToFirst()) {
-                ContentUris.withAppendedId(collection, cursor.getLong(0))
+                collectionFor(cursor.getInt(1))
+                    ?.let { ContentUris.withAppendedId(it, cursor.getLong(0)) }
             } else {
                 null
             }
         }
     }.getOrNull()
+
+    /** A delete request is rejected as a whole if any of its URIs is not in a media collection. */
+    private fun consentCollection(mediaType: Int): Uri? = when (mediaType) {
+        MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE ->
+            MediaStore.Images.Media.getContentUri(externalVolume())
+
+        MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO ->
+            MediaStore.Video.Media.getContentUri(externalVolume())
+
+        MediaStore.Files.FileColumns.MEDIA_TYPE_AUDIO ->
+            MediaStore.Audio.Media.getContentUri(externalVolume())
+
+        else -> null
+    }
+
+    private fun filesCollection(): Uri = MediaStore.Files.getContentUri(externalVolume())
 
     private fun externalVolume(): String =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {

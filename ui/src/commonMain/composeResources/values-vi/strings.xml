@@ -319,6 +319,7 @@
     </plurals>
     <string name="home_status_connected">Đã kết nối</string>
     <string name="home_status_connecting">Đang kết nối…</string>
+    <string name="home_status_failed">Không thể khởi động Telegram. Hãy khởi động lại TeleDrive.</string>
     <string name="home_status_offline">Ngoại tuyến</string>
     <string name="home_status_rebuilding">Đang tạo lại chỉ mục…</string>
     <string name="home_status_syncing">Đang đồng bộ…</string>

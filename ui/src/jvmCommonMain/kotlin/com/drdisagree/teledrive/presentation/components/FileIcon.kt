@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.TableChart
 import androidx.compose.material.icons.outlined.VideoFile
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.drdisagree.teledrive.core.files.MimeTypes
+import com.drdisagree.teledrive.core.files.TypeScriptNames
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.presentation.preview.document.DocumentFormat
 
@@ -51,7 +52,10 @@ fun iconFor(
             DocumentFormat.EPUB -> Icons.AutoMirrored.Outlined.MenuBook
             DocumentFormat.DOCX, DocumentFormat.ODT, DocumentFormat.RTF -> Icons.Outlined.Description
             null -> when {
-                extension in codeExtensions -> Icons.Outlined.Code
+                extension in codeExtensions ||
+                        (TypeScriptNames.matches(fileName) && MimeTypes.isText(mimeType)) ->
+                    Icons.Outlined.Code
+
                 MimeTypes.isText(mimeType) || MimeTypes.isTextName(fileName) ->
                     Icons.AutoMirrored.Outlined.Article
 
@@ -67,5 +71,6 @@ private val codeExtensions = setOf(
     "json", "jsonc", "xml", "yaml", "yml", "toml", "ini", "html", "htm", "css", "scss", "less",
     "js", "mjs", "cjs", "jsx", "tsx", "dart", "py", "java", "kt", "kts", "swift", "c", "h", "cpp",
     "hpp", "cc", "cs", "go", "rs", "rb", "php", "sh", "bash", "zsh", "fish", "bat", "cmd", "ps1",
-    "sql", "gradle", "lua", "r", "pl", "scala", "groovy", "vue", "svelte", "proto", "graphql", "gql"
+    "sql", "gradle", "lua", "r", "pl", "scala", "groovy", "vue", "svelte", "proto", "graphql", "gql",
+    "gl"
 )

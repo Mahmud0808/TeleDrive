@@ -5,6 +5,8 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.drdisagree.teledrive.data.local.entity.StorageChannelEntity
+import com.drdisagree.teledrive.domain.model.FileSortField
+import com.drdisagree.teledrive.domain.model.SortDirection
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -57,6 +59,18 @@ interface StorageChannelDao {
 
     @Query("UPDATE storage_channels SET remoteFileCount = :count WHERE chatId = :chatId")
     suspend fun setRemoteFileCount(chatId: Long, count: Int)
+
+    @Query(
+        """UPDATE storage_channels SET fileSortField = :field, fileSortDirection = :direction
+           WHERE chatId = :chatId"""
+    )
+    suspend fun setFileSort(chatId: Long, field: FileSortField, direction: SortDirection): Int
+
+    @Query(
+        """UPDATE storage_channels SET folderSortField = :field, folderSortDirection = :direction
+           WHERE chatId = :chatId"""
+    )
+    suspend fun setFolderSort(chatId: Long, field: FileSortField, direction: SortDirection): Int
 
     @Query("UPDATE storage_channels SET defaultsSeeded = 1 WHERE chatId = :chatId")
     suspend fun markDefaultsSeeded(chatId: Long)

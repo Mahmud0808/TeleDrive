@@ -319,6 +319,7 @@
     </plurals>
     <string name="home_status_connected">接続済み</string>
     <string name="home_status_connecting">接続中…</string>
+    <string name="home_status_failed">Telegram を起動できませんでした。TeleDrive を再起動してください。</string>
     <string name="home_status_offline">オフライン</string>
     <string name="home_status_rebuilding">インデックスを再構築中…</string>
     <string name="home_status_syncing">同期中…</string>
