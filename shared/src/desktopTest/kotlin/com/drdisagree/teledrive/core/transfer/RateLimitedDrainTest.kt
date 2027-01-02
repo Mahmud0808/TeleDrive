@@ -1,5 +1,7 @@
 package com.drdisagree.teledrive.core.transfer
 
+import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
+import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramException
@@ -25,6 +27,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -69,6 +72,9 @@ class RateLimitedDrainTest {
     @Test
     fun `cancelling ends a long rate limit wait at once`() = runBlocking {
         queue()
+        val partsDir = File(workDir, "parts").apply { mkdirs() }
+        val scratch = File(partsDir, "$ID.0.part").apply { writeText("cached part") }
+        val sidecar = File(partsDir, "$ID.0.part.sha256").apply { writeText("0:11:abc") }
 
         val draining = launch(Dispatchers.Default) {
             drain { throw rateLimit(seconds = LONG_WAIT) }
@@ -88,11 +94,46 @@ class RateLimitedDrainTest {
         assertEquals(1, attempts)
         assertTrue(waits.resumeTimes.value.isEmpty())
         assertEquals(TransferState.CANCELLED, transfers.byId(ID)!!.state)
+        assertFalse("scratch part should be deleted when cancelled during wait", scratch.exists())
+        assertFalse("scratch sidecar should be deleted when cancelled during wait", sidecar.exists())
+    }
+
+    @Test
+    fun `repeated rate limits use the delay Telegram gives`() = runBlocking {
+        queue()
+        val observedWaits = mutableListOf<Boolean>()
+        val collector = launch(Dispatchers.Default) {
+            waits.resumeTimes.collect { map ->
+                val mark = map[ID] ?: return@collect
+                observedWaits += (-mark.elapsedNow() <= 2.seconds)
+            }
+        }
+
+        drain { attempt -> if (attempt < SENT_ON) throw rateLimit(seconds = 1) }
+        collector.cancel()
+
+        assertEquals(SENT_ON, attempts)
+        assertTrue("expected all repeated waits to stay within retryAfter + 1s", observedWaits.isNotEmpty())
+        assertTrue("expected no backoff escalation beyond retryAfter + 1s", observedWaits.all { it })
+        assertEquals(TransferState.COMPLETED, transfers.byId(ID)!!.state)
     }
 
     private suspend fun drain(onUpload: (attempt: Int) -> Unit) {
-        testDrainer(harness.database, telegram = telegram(onUpload), waits = waits)
-            .drain(isStopped = { false }, onTerminalFailure = {})
+        val paths = object : AppStoragePaths by unused() {
+            override val cacheDir: File = workDir
+        }
+        val dispatchers = object : DispatcherProvider {
+            override val main = Dispatchers.Unconfined
+            override val io = Dispatchers.IO
+            override val default = Dispatchers.Default
+        }
+        testDrainer(
+            harness.database,
+            telegram = telegram(onUpload),
+            waits = waits,
+            storagePaths = paths,
+            dispatchers = dispatchers
+        ).drain(isStopped = { false }, onTerminalFailure = {})
     }
 
     private fun rateLimit(seconds: Int) =

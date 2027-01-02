@@ -187,8 +187,6 @@ class TransferQueueDrainer(
         onTerminalFailure: suspend (TransferEntity) -> Unit
     ) {
         var attempt = 0
-        var rateLimitAttempt = 0
-        var lastProgressBeforeRateLimit = -1L
         while (true) {
             val current = transferDao.byId(transferId) ?: return
             if (current.state != TransferState.RUNNING) return
@@ -220,31 +218,16 @@ class TransferQueueDrainer(
                 }
 
                 is TransferOutcome.RateLimited -> {
-                    val currentProgress = transferDao.byId(transferId)?.transferredBytes
-                        ?: current.transferredBytes
-                    if (currentProgress > lastProgressBeforeRateLimit) {
-                        rateLimitAttempt = 0
-                    }
-                    lastProgressBeforeRateLimit = currentProgress
-                    rateLimitAttempt++
-
-                    val serverWait = outcome.retryAfterSeconds + 1
-                    val waitSeconds = if (outcome.retryAfterSeconds <= 0 || rateLimitAttempt <= 1) {
-                        serverWait
-                    } else {
-                        val escalated = (BASE_BACKOFF_SECONDS shl (rateLimitAttempt - 1).coerceAtMost(8))
-                            .coerceAtMost(MAX_BACKOFF_SECONDS)
-                        maxOf(serverWait, escalated)
-                    }
-
                     SafeLog.w(
                         TAG,
-                        "${current.type} rate limited (#$rateLimitAttempt), waiting ${waitSeconds}s"
+                        "${current.type} rate limited, waiting ${outcome.retryAfterSeconds}s"
                     )
 
+                    val waitSeconds = outcome.retryAfterSeconds + 1
                     rateLimitWaits.during(transferId, waitSeconds) {
                         awaitRetry(transferId, waitSeconds)
                     }
+                    cleanIfCanceled(current)
                 }
 
                 is TransferOutcome.Failed -> {
@@ -292,6 +275,16 @@ class TransferQueueDrainer(
         }
 
         refreshSession(transfer.backupSessionId)
+    }
+
+    private suspend fun cleanIfCanceled(transfer: TransferEntity) {
+        if (transfer.type.isIncoming) return
+        val afterWait = transferDao.byId(transfer.id)
+        if (afterWait == null || afterWait.state == TransferState.CANCELLED) {
+            transfer.fileId?.let { fileId ->
+                withContext(NonCancellable) { transferExecutor.discardScratch(fileId) }
+            }
+        }
     }
 
     private suspend fun awaitRetry(transferId: String, seconds: Int) {

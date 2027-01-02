@@ -111,6 +111,10 @@ class TransferExecutor(
         }
     }
 
+    suspend fun discardScratch(fileId: String) {
+        partUploader.deleteScratchParts(fileId)
+    }
+
     private fun rateLimitOf(e: Throwable): TransferOutcome? =
         (e as? TelegramException)?.retryAfterSeconds?.let(TransferOutcome::RateLimited)
 

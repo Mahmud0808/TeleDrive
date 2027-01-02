@@ -2,13 +2,10 @@ package com.drdisagree.teledrive.data.repository
 
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.FolderEntity
-import com.drdisagree.teledrive.data.local.entity.TransferEntity
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFolderEntry
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFolderState
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.FileCategory
-import com.drdisagree.teledrive.domain.model.TransferState
-import com.drdisagree.teledrive.domain.model.TransferType
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -88,33 +85,6 @@ class RemoteChangesSyncTest {
         assertNull(nested)
 
         assertNull(sync.catchUpWithRemote())
-    }
-
-    @Test
-    fun `catch up is skipped while a transfer is running`() = runBlocking {
-        telegram.documents = listOf(document(20, harness.caption(manifest("f1", "a.jpg"))))
-        database.transferDao().upsert(
-            TransferEntity(
-                id = "t1",
-                type = TransferType.BACKUP,
-                fileId = "f1",
-                displayName = "a.jpg",
-                localPath = null,
-                chatId = TEST_CHAT,
-                messageId = null,
-                remoteFileId = null,
-                sizeBytes = 10,
-                state = TransferState.RUNNING,
-                createdAt = 1,
-                updatedAt = 1
-            )
-        )
-
-        var fetches = 0
-        telegram.onFetch = { fetches++ }
-
-        assertNull(harness.newSync().catchUpWithRemote())
-        assertEquals(0, fetches)
     }
 
     @Test

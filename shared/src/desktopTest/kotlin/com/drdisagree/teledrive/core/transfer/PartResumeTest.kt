@@ -97,6 +97,7 @@ class PartResumeTest {
     @Test
     fun `a rate limited part keeps its scratch file and reuses it on retry`() = runBlocking {
         val scratch = File(workDir, "parts/$FILE.0.part")
+        val sidecar = File(workDir, "parts/$FILE.0.part.sha256")
         var attempt = 0
         var firstScratchModified = 0L
 
@@ -163,6 +164,7 @@ class PartResumeTest {
 
         assertTrue(failed is TelegramException && failed.isRateLimit)
         assertTrue("scratch part should be kept on 429 rate limit", scratch.isFile)
+        assertTrue("scratch sidecar should be kept on 429 rate limit", sidecar.isFile)
         assertEquals(source.length(), scratch.length())
 
         val parts = uploader.upload(entity(messageId = null), source, CHAT, manifest(), encrypt = false)
@@ -174,6 +176,7 @@ class PartResumeTest {
         assertEquals(2, attempt)
         assertEquals(NEW_MESSAGE, parts.single().messageId)
         assertFalse("scratch part should be deleted after successful upload", scratch.exists())
+        assertFalse("scratch sidecar should be deleted after successful upload", sidecar.exists())
     }
 
     private suspend fun completedParts(entity: FileEntity): List<FilePartEntity> =

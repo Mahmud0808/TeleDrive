@@ -20,6 +20,8 @@ import com.drdisagree.teledrive.data.local.entity.PendingDeleteEntity
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
 import java.io.File
+import java.security.DigestInputStream
+import java.security.MessageDigest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
@@ -74,22 +76,22 @@ class PartUploader(
 
             val plainOffset = FileParts.offsetOf(index)
             val plainSize = FileParts.sizeOf(index, totalSize)
-            val scratch = SafePaths.child(scratchDir(), "${entity.id}.${index}.part")
+            val scratch = SafePaths.child(scratchDir(), "${entity.id}.${index}$PART_EXT")
+            val sidecar = SafePaths.child(scratchDir(), "${entity.id}.${index}$SIDECAR_EXT")
             var keepScratchForRetry = false
 
             try {
-                val canReuseScratch = !encrypt &&
-                        scratch.isFile &&
-                        scratch.length() == plainSize &&
-                        scratch.lastModified() >= source.lastModified()
+                val reuse = !encrypt && withContext(dispatchers.io) {
+                    canReuseScratch(source, plainOffset, plainSize, scratch, sidecar)
+                }
 
-                if (canReuseScratch) {
+                if (reuse) {
                     // Skipping writePart skips hashing this part; avoid emitting a partial hash.
                     hasher = null
                 } else {
                     if (encrypt) emit(PartUploadEvent.Sealing(index))
                     withContext(dispatchers.io) {
-                        writePart(source, plainOffset, plainSize, scratch, encrypt, chatId, hasher)
+                        writePart(source, plainOffset, plainSize, scratch, sidecar, encrypt, chatId, hasher)
                     }
                     if (encrypt) emit(PartUploadEvent.PartDone(index, partCount))
                 }
@@ -156,7 +158,10 @@ class PartUploader(
                 throw e
             } finally {
                 if (!keepScratchForRetry) {
-                    withContext(NonCancellable + dispatchers.io) { scratch.delete() }
+                    withContext(NonCancellable + dispatchers.io) {
+                        scratch.delete()
+                        sidecar.delete()
+                    }
                 }
             }
         }
@@ -165,6 +170,7 @@ class PartUploader(
     }
 
     suspend fun discardParts(fileId: String) {
+        deleteScratchParts(fileId)
         val sent = filePartDao.partsOf(fileId).mapNotNull { part ->
             val chatId = part.chatId ?: return@mapNotNull null
             val messageId = part.messageId ?: return@mapNotNull null
@@ -188,18 +194,59 @@ class PartUploader(
         }
     }
 
+    suspend fun deleteScratchParts(fileId: String) = withContext(NonCancellable + dispatchers.io) {
+        val prefix = "$fileId."
+        scratchDir().listFiles()
+            ?.filter { file ->
+                file.name.startsWith(prefix) &&
+                    (file.name.endsWith(PART_EXT) || file.name.endsWith(SIDECAR_EXT))
+            }
+            ?.forEach { it.delete() }
+    }
+
+    private fun canReuseScratch(
+        source: File,
+        plainOffset: Long,
+        plainSize: Long,
+        scratch: File,
+        sidecar: File
+    ): Boolean {
+        if (!scratch.isFile || scratch.length() != plainSize || !sidecar.isFile) return false
+        val expectedPrefix = "$plainOffset:$plainSize:"
+        val text = sidecar.readText().trim()
+        return text.startsWith(expectedPrefix) &&
+            digestRange(source, plainOffset, plainSize) == text.removePrefix(expectedPrefix)
+    }
+
+    private fun digestRange(source: File, plainOffset: Long, plainSize: Long): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        source.readRange(plainOffset, plainSize) { ranged ->
+            val buffer = ByteArray(DIGEST_BUFFER_BYTES)
+            while (true) {
+                val read = ranged.read(buffer)
+                if (read <= 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
+    }
+
     private fun writePart(
         source: File,
         plainOffset: Long,
         plainSize: Long,
         target: File,
+        sidecar: File,
         encrypt: Boolean,
         chatId: Long,
         hasher: HashAccumulator?
     ) {
         target.parentFile?.mkdirs()
+        sidecar.delete()
+        val partDigest = if (encrypt) null else MessageDigest.getInstance("SHA-256")
         source.readRange(plainOffset, plainSize) { ranged ->
-            val hashed = hasher?.wrap(ranged) ?: ranged
+            val digested = partDigest?.let { DigestInputStream(ranged, it) } ?: ranged
+            val hashed = hasher?.wrap(digested) ?: digested
             target.outputStream().buffered().use { output ->
                 if (encrypt) {
                     val key = driveKeys.forEncryption(chatId)
@@ -209,6 +256,10 @@ class PartUploader(
                 }
             }
         }
+        partDigest?.let { digest ->
+            val hex = digest.digest().joinToString("") { "%02x".format(it) }
+            sidecar.writeText("$plainOffset:$plainSize:$hex")
+        }
     }
 
     private fun scratchDir(): File = File(storagePaths.cacheDir, SCRATCH_DIR).apply { mkdirs() }
@@ -216,6 +267,9 @@ class PartUploader(
     private companion object {
         const val TAG = "PartUploader"
         const val SCRATCH_DIR = "parts"
+        const val PART_EXT = ".part"
+        const val SIDECAR_EXT = ".part.sha256"
+        const val DIGEST_BUFFER_BYTES = 64 * 1024
         const val OCTET_STREAM = "application/octet-stream"
     }
 }
