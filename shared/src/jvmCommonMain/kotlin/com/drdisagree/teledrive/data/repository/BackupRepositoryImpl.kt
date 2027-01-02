@@ -7,8 +7,8 @@ import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.DownloadWriter
 import com.drdisagree.teledrive.core.files.DriveFolderMapper
+import com.drdisagree.teledrive.core.files.FileMimeTypes
 import com.drdisagree.teledrive.core.files.Hashing
-import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.media.CaptureTime
 import com.drdisagree.teledrive.core.media.MediaMetadataExtractor
 import com.drdisagree.teledrive.core.transfer.BackupIssueNotifier
@@ -165,7 +165,7 @@ class BackupRepositoryImpl(
             val record = backupDao.recordByPath(candidate.absolutePath, chatId)
             val knownHash = record?.contentHash ?: record?.fileId?.let { fileDao.byId(it)?.contentHash }
             var currentHash: String? = null
-            val mime = MimeTypes.fromFileName(candidate.name)
+            val mime = FileMimeTypes.of(candidate)
 
             val decision = decideBackupAction(
                 candidate = ExclusionCandidate(
@@ -438,7 +438,7 @@ class BackupRepositoryImpl(
 
             if (changed) {
                 val media = mediaMetadataExtractor.extract(
-                    source, MimeTypes.fromFileName(source.name)
+                    source, FileMimeTypes.of(source)
                 )
                 fileDao.upsert(
                     existing.copy(
@@ -456,7 +456,7 @@ class BackupRepositoryImpl(
             return existing.id
         }
 
-        val mime = MimeTypes.fromFileName(source.name)
+        val mime = FileMimeTypes.of(source)
         val media = mediaMetadataExtractor.extract(source, mime)
         val now = System.currentTimeMillis()
         val entity = FileEntity(

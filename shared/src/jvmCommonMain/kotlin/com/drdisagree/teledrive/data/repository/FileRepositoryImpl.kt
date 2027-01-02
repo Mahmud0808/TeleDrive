@@ -11,11 +11,11 @@ import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.files.FileImporter
 import com.drdisagree.teledrive.core.files.FileNameUtils
+import com.drdisagree.teledrive.core.files.FileMimeTypes
 import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.LocalCleanup
 import com.drdisagree.teledrive.core.files.LocalCopyDeleter
 import com.drdisagree.teledrive.core.files.Markdown
-import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.files.NoteStore
 import com.drdisagree.teledrive.core.files.SafePaths
 import com.drdisagree.teledrive.core.media.CaptureTime
@@ -638,7 +638,7 @@ class FileRepositoryImpl(
         reviveTrashedCopy(localPath) { folderId }?.let { return AppResult.Success(it) }
 
         val name = fileDao.freeNameIn(folderId, displayName ?: source.name)
-        val mime = MimeTypes.fromFileName(name)
+        val mime = FileMimeTypes.of(source, name)
         val now = System.currentTimeMillis()
         val capturedAt = mediaMetadataExtractor.extract(source, mime).capturedAt
         val entity = FileEntity(

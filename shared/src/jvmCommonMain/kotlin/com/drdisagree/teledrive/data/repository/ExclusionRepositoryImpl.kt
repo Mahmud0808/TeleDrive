@@ -1,7 +1,7 @@
 package com.drdisagree.teledrive.data.repository
 
 import com.drdisagree.teledrive.core.common.SafeLog
-import com.drdisagree.teledrive.core.files.MimeTypes
+import com.drdisagree.teledrive.core.files.FileMimeTypes
 import com.drdisagree.teledrive.data.local.dao.ExclusionDao
 import com.drdisagree.teledrive.data.local.entity.ExclusionEntity
 import com.drdisagree.teledrive.data.mapper.toDomain
@@ -15,6 +15,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
+import java.io.File
 import java.util.UUID
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -80,7 +81,7 @@ class ExclusionRepositoryImpl(
                 ExclusionCandidate(
                     absolutePath = path,
                     sizeBytes = sizeBytes,
-                    mimeType = MimeTypes.fromFileName(name),
+                    mimeType = FileMimeTypes.of(File(path), name),
                     isHidden = name.startsWith('.')
                 ),
                 exclusions

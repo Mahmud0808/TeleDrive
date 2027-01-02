@@ -19,6 +19,8 @@ object OnlineOnlyFile {
         return isOnlineOnly(attributes) && !canReadContent(file)
     }
 
+    fun isOnlineOnly(file: File): Boolean = windowsAttributes(file)?.let(::isOnlineOnly) == true
+
     fun isOnlineOnly(attributes: Int): Boolean = attributes and ONLINE_ONLY != 0
 
     private fun windowsAttributes(file: File): Int? = runCatching {
