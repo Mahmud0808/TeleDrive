@@ -43,7 +43,7 @@ private fun annotateLinks(text: String, linkColor: Color): AnnotatedString = bui
 
     URL_PATTERN.findAll(text).forEach { match ->
         append(text.substring(cursor, match.range.first))
-        val url = match.value.trimEnd('.', ',', ';', ':')
+        val url = Urls.trimTrailingMarks(match.value)
         pushStringAnnotation(URL_TAG, normalizeUrl(url))
         withStyle(SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline)) {
             append(url)
