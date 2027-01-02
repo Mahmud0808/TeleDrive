@@ -63,10 +63,8 @@ import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.components.skeleton.CollectionSkeleton
 import com.drdisagree.teledrive.presentation.downloads.DownloadConflictDialog
 import com.drdisagree.teledrive.presentation.files.FolderDialogTarget
-import com.drdisagree.teledrive.presentation.files.FolderMenuBar
 import com.drdisagree.teledrive.presentation.files.FolderMenuDialogs
 import com.drdisagree.teledrive.presentation.files.FolderPickerHost
-import com.drdisagree.teledrive.presentation.files.folderMenuActions
 import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
@@ -83,7 +81,10 @@ import com.drdisagree.teledrive.resources.app_search_files
 import com.drdisagree.teledrive.resources.app_search_name_filter_type
 import com.drdisagree.teledrive.resources.common_back
 import com.drdisagree.teledrive.resources.common_clear
+import com.drdisagree.teledrive.resources.common_confirm_trash_count_title
+import com.drdisagree.teledrive.resources.common_move_trash
 import com.drdisagree.teledrive.resources.common_rename
+import com.drdisagree.teledrive.resources.common_restore_trash_emptied
 import com.drdisagree.teledrive.resources.files_copy_here
 import com.drdisagree.teledrive.resources.files_copy_to
 import com.drdisagree.teledrive.resources.files_delete_local
@@ -116,26 +117,15 @@ fun SearchScreen(
     var showCopyPicker by remember { mutableStateOf(false) }
     var confirmDeleteLocal by remember { mutableStateOf(false) }
 
-    var folderMenuAt by remember { mutableStateOf<Offset?>(null) }
+    var confirmTrash by remember { mutableStateOf(false) }
     var folderDialog by remember { mutableStateOf<FolderDialogTarget?>(null) }
 
-    val menuFolder by viewModel.folderMenu.folder.collectAsStateWithLifecycle()
-    val selectedFolder = menuFolder?.takeIf { folderMenuAt == null }
+    val loadedFolder by viewModel.soleFolder.collectAsStateWithLifecycle()
+    val soleFolder = state.selectedFolders.singleOrNull()
+        ?.takeIf { state.selectionCount == 1 }
+        ?.let { folder -> loadedFolder?.takeIf { it.id == folder.id } ?: folder }
 
-    AppBackHandler(enabled = state.selectionMode || selectedFolder != null) { viewModel.clearSelection() }
-
-    LaunchedEffect(state.selectionMode) {
-        if (state.selectionMode) viewModel.folderMenu.dismiss()
-    }
-
-    val folderActions = menuFolder?.let { folder ->
-        folderMenuActions(
-            folder = folder,
-            menu = viewModel.folderMenu,
-            onDialog = { kind -> folderDialog = FolderDialogTarget(kind, folder) },
-            onOpenParent = { parentId -> onOpenFolder(parentId, null) }
-        )
-    }.orEmpty()
+    AppBackHandler(enabled = state.selectionMode) { viewModel.clearSelection() }
 
     FolderMenuDialogs(
         target = folderDialog,
@@ -156,7 +146,26 @@ fun SearchScreen(
     val resultIdAt: (Int) -> String? = { index ->
         if (index in 0 until results.itemCount) results.peek(index)?.id else null
     }
-    val fileIdAt: (Int) -> String? = { index -> resultIdAt(index - fileStart) }
+    val folderIdAt: (Int) -> String? = { index -> state.folders.getOrNull(index)?.id }
+    val fileIdAt: (Int) -> String? = { index -> resultIdAt(index - state.folders.size) }
+    val itemAtRow: (Int) -> Int? = { row ->
+        when {
+            row >= fileStart -> row - fileStart + state.folders.size
+            row - folderStart in state.folders.indices -> row - folderStart
+            else -> null
+        }
+    }
+    val toggleAt: (Int) -> Unit = { index ->
+        val folderId = folderIdAt(index)
+        if (folderId != null) {
+            viewModel.toggleFolderSelection(folderId)
+        } else {
+            fileIdAt(index)?.let(viewModel::toggleSelection)
+        }
+    }
+    val requestTrash = {
+        if (state.folderInSelection) confirmTrash = true else viewModel.trashSelected()
+    }
 
     val keyboard = rememberKeyboardCollection(listState) { index ->
         index >= fileStart || index in folderStart until folderStart + state.folders.size
@@ -165,11 +174,14 @@ fun SearchScreen(
     val pointerActions = if (state.selectionMode) {
         searchSelectionActions(
             state = state,
+            soleFolder = soleFolder,
             viewModel = viewModel,
             onOpenFolder = onOpenFolder,
+            onFolderDialog = { kind -> folderDialog = soleFolder?.let { FolderDialogTarget(kind, it) } },
             onMove = { showMovePicker = true },
             onCopy = { showCopyPicker = true },
             onFreeUpSpace = { confirmDeleteLocal = true },
+            onTrash = requestTrash,
             includeMove = true
         )
     } else {
@@ -179,11 +191,14 @@ fun SearchScreen(
     val selectionActions = if (state.selectionMode) {
         searchSelectionActions(
             state = state,
+            soleFolder = soleFolder,
             viewModel = viewModel,
             onOpenFolder = onOpenFolder,
+            onFolderDialog = { kind -> folderDialog = soleFolder?.let { FolderDialogTarget(kind, it) } },
             onMove = { showMovePicker = true },
             onCopy = { showCopyPicker = true },
             onFreeUpSpace = { confirmDeleteLocal = true },
+            onTrash = requestTrash,
             includeMove = false
         )
     } else {
@@ -213,22 +228,34 @@ fun SearchScreen(
         }
     }
 
+    val openFolder: (String) -> Unit = { folderId ->
+        viewModel.clearSelection()
+        onOpenFolder(folderId, null)
+    }
+
     val locator = remember { LazyIndexLocator() }
     val clickSelection by viewModel.clickSelection.collectAsStateWithLifecycle()
     val pointerItems = rememberPointerItems(
         resetKey = state.query,
         selectionActive = state.selectionMode,
-        itemCount = results.itemCount,
+        itemCount = state.folders.size + results.itemCount,
         clickSelection = clickSelection,
-        isSelected = { index -> resultIdAt(index) in state.selection },
-        selectOnly = { index, byClick ->
-            resultIdAt(index)?.let { viewModel.selectOnly(it, byClick) }
+        isSelected = { index ->
+            folderIdAt(index)?.let { it in state.folderSelection } ?: (fileIdAt(index) in state.selection)
         },
-        toggle = { index -> resultIdAt(index)?.let(viewModel::toggleSelection) },
-        selectRange = { range -> viewModel.selectRange(range.mapNotNull(resultIdAt)) },
-        open = openResult,
-        isSelectable = { resultIdAt(it) != null },
-        indexAt = { at -> locator.indexAt(listState, at)?.let { it - fileStart } },
+        selectOnly = { index, byClick ->
+            viewModel.selectOnly(fileIdAt(index), folderIdAt(index), byClick)
+        },
+        toggle = toggleAt,
+        selectRange = { range ->
+            viewModel.selectRange(range.mapNotNull(fileIdAt), range.mapNotNull(folderIdAt))
+        },
+        open = { index ->
+            val folderId = folderIdAt(index)
+            if (folderId != null) openFolder(folderId) else openResult(index - state.folders.size)
+        },
+        isSelectable = { folderIdAt(it) != null || fileIdAt(it) != null },
+        indexAt = { at -> locator.indexAt(listState, at)?.let(itemAtRow) },
         onContextMenu = { at, created ->
             contextMenuAt = at
             contextCreatedSelection = created
@@ -239,11 +266,16 @@ fun SearchScreen(
     val ticks = !pointerItems.clickSelection
 
     val shortcuts = CollectionShortcuts(
-        onToggleSelect = { index -> fileIdAt(index)?.let(viewModel::toggleSelection) },
+        onToggleSelect = { row -> itemAtRow(row)?.let(toggleAt) },
         onSelectAll = viewModel::selectAll,
-        onDelete = { index ->
-            if (!state.selectionMode) fileIdAt(index)?.let(viewModel::toggleSelection)
-            viewModel.trashSelected()
+        onDelete = { row ->
+            if (!state.selectionMode) itemAtRow(row)?.let(toggleAt)
+
+            if (state.folderInSelection || itemAtRow(row)?.let(folderIdAt) != null) {
+                confirmTrash = true
+            } else {
+                viewModel.trashSelected()
+            }
         },
         onBack = onBack,
         onClear = if (state.selectionMode) viewModel::clearSelection else null
@@ -263,26 +295,10 @@ fun SearchScreen(
             }
         )
 
-        PointerMenu(
-            at = folderMenuAt?.minus(screenOrigin),
-            actions = folderActions,
-            onDismiss = {
-                folderMenuAt = null
-                viewModel.folderMenu.dismiss()
-            }
-        )
-
         GlassScaffold(
             topBar = {
                 Column {
-                if (selectedFolder != null) {
-                    FolderMenuBar(
-                        name = selectedFolder.name,
-                        lifted = lifted,
-                        actions = folderActions,
-                        onDismiss = viewModel.folderMenu::dismiss
-                    )
-                } else if (state.selectionMode && !plainClick) {
+                if (state.selectionMode && !plainClick) {
                     SearchSelectionBar(
                         state = state,
                         lifted = lifted,
@@ -411,36 +427,18 @@ fun SearchScreen(
                                     FolderRow(
                                         folder = folder,
                                         archived = folder.id in state.archivedFolderIds,
-                                        selected = folder.id == menuFolder?.id,
-                                        checked = folder.id == selectedFolder?.id,
+                                        selected = folder.id in state.folderSelection,
+                                        checked = folder.id in state.folderSelection && ticks,
                                         onClick = {
-                                            when {
-                                                selectedFolder == null -> {
-                                                    viewModel.clearSelection()
-                                                    onOpenFolder(folder.id, null)
-                                                }
-
-                                                folder.id == selectedFolder.id -> viewModel.folderMenu.dismiss()
-                                                else -> viewModel.folderMenu.open(folder.id)
+                                            if (state.selectionMode && !pointer) {
+                                                viewModel.toggleFolderSelection(folder.id)
+                                            } else {
+                                                openFolder(folder.id)
                                             }
                                         },
-                                        onLongClick = {
-                                            if (!pointer) {
-                                                viewModel.clearSelection()
-                                                viewModel.folderMenu.open(folder.id)
-                                            }
-                                        },
+                                        onLongClick = { if (!pointer) viewModel.toggleFolderSelection(folder.id) },
                                         modifier = Modifier
-                                            .pointerBackground(
-                                                enabled = pointer,
-                                                onClick = {},
-                                                onContextMenu = { at ->
-                                                    viewModel.clearSelection()
-                                                    viewModel.folderMenu.open(folder.id)
-                                                    folderMenuAt = at
-                                                },
-                                                onBack = null
-                                            )
+                                            .then(pointerItem(index))
                                             .keyboardCollectionItem(keyboard, folderStart + index, index)
                                             .animateItem()
                                     )
@@ -473,7 +471,6 @@ fun SearchScreen(
                                         if (state.selectionMode && !pointer) {
                                             viewModel.toggleSelection(file.id)
                                         } else {
-                                            viewModel.folderMenu.dismiss()
                                             onOpenFile(
                                                 file.id,
                                                 PreviewSequence(
@@ -489,7 +486,7 @@ fun SearchScreen(
                                     },
                                     onLongClick = { viewModel.toggleSelection(file.id) },
                                     modifier = Modifier
-                                        .then(pointerItem(index))
+                                        .then(pointerItem(state.folders.size + index))
                                         .keyboardCollectionItem(
                                             keyboard,
                                             fileStart + index,
@@ -534,7 +531,22 @@ fun SearchScreen(
             onDismiss = {
                 showMovePicker = false
                 showCopyPicker = false
-            }
+            },
+            excludedFolderIds = state.folderSelection
+        )
+    }
+
+    if (confirmTrash) {
+        ConfirmDialog(
+            title = stringResource(Res.string.common_confirm_trash_count_title, state.selectionCount),
+            message = stringResource(Res.string.common_restore_trash_emptied),
+            confirmLabel = stringResource(Res.string.common_move_trash),
+            destructive = true,
+            onConfirm = {
+                confirmTrash = false
+                viewModel.trashSelected()
+            },
+            onDismiss = { confirmTrash = false }
         )
     }
 

@@ -18,8 +18,10 @@ import androidx.paging.LoadState
 import androidx.paging.LoadStates
 import androidx.paging.PagingData
 import com.drdisagree.teledrive.core.common.AppResult
+import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
@@ -35,6 +37,8 @@ import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_actions
 import com.drdisagree.teledrive.resources.common_move_trash
 import com.drdisagree.teledrive.resources.common_organize
+import com.drdisagree.teledrive.resources.common_share
+import com.drdisagree.teledrive.resources.files_archive
 import com.drdisagree.teledrive.resources.preview_archived
 import com.drdisagree.teledrive.resources.preview_unarchive
 import com.drdisagree.teledrive.resources.search_open_folder
@@ -84,11 +88,40 @@ class SearchFolderMenuTest {
     )
 
     private val loaded = LoadState.NotLoading(endOfPaginationReached = true)
-    private val noFiles = PagingData.empty<DriveFile>(LoadStates(loaded, loaded, loaded))
+    private val states = LoadStates(loaded, loaded, loaded)
+    private val other = folder.copy(id = "walk", name = "Trip walks", isArchived = false)
+
+    private val file = DriveFile(
+        id = "file",
+        folderId = null,
+        name = "trip.jpg",
+        sizeBytes = 12,
+        mimeType = "image/jpeg",
+        category = FileCategory.IMAGE,
+        localPath = null,
+        contentHash = null,
+        chatId = 1,
+        messageId = 1,
+        remoteFileId = "remote",
+        remoteUniqueId = null,
+        backupState = BackupState.BACKED_UP,
+        isHidden = false,
+        isArchived = false,
+        isFavorite = false,
+        isEncrypted = false,
+        width = null,
+        height = null,
+        durationMs = null,
+        trashedAt = null,
+        createdAt = 1,
+        modifiedAt = 1,
+        addedAt = 1
+    )
 
     private val opened = CopyOnWriteArrayList<String>()
     private val trashed = CopyOnWriteArrayList<String>()
     private val archived = CopyOnWriteArrayList<Pair<String, Boolean>>()
+    private val archivedFiles = CopyOnWriteArrayList<String>()
 
     @Test
     fun `holding a folder opens its menu`() {
@@ -136,6 +169,30 @@ class SearchFolderMenuTest {
         assertEquals(listOf(folder.id), opened)
     }
 
+    @Test
+    fun `folders and files can be selected together`() {
+        show(pointer = false)
+        waitFor(file.name)
+        rule.onNodeWithText(folder.name).performSemanticsAction(SemanticsActions.OnLongClick)
+        waitFor("1")
+        rule.onNodeWithText(other.name).performClick()
+        waitFor("2")
+        rule.onNodeWithText(file.name).performClick()
+        waitFor("3")
+        rule.onNodeWithContentDescription(label(Res.string.common_actions)).performClick()
+        waitFor(label(Res.string.common_organize))
+
+        rule.onNodeWithText(label(Res.string.common_share)).assertDoesNotExist()
+
+        click(Res.string.common_organize)
+        click(Res.string.files_archive)
+        rule.waitUntil(TIMEOUT_MS) { archived.size == 2 }
+
+        assertEquals(listOf(folder.id to true, other.id to true), archived)
+        assertEquals(listOf(file.id), archivedFiles)
+        assertEquals(emptyList<String>(), opened)
+    }
+
     private fun show(pointer: Boolean) {
         val files = object : FileRepository by unused() {
             override fun searchFolders(
@@ -143,14 +200,18 @@ class SearchFolderMenuTest {
                 showHidden: Boolean,
                 showArchived: Boolean,
                 underFolderId: String?
-            ) = flowOf(listOf(folder))
+            ) = flowOf(listOf(folder, other))
             override fun observeArchivedTreeIds() = flowOf(setOf(folder.id))
-            override fun pagedFiles(spec: FileQuerySpec) = flowOf(noFiles)
-            override fun observeFilesByIds(ids: List<String>) = flowOf(emptyList<DriveFile>())
+            override fun pagedFiles(spec: FileQuerySpec) = flowOf(PagingData.from(listOf(file), states))
+            override fun observeFilesByIds(ids: List<String>) = flowOf(listOf(file).filter { it.id in ids })
+            override suspend fun fileIdsInTree(folderId: String) = emptyList<String>()
             override suspend fun getFolder(id: String) = folder.takeIf { it.id == id }
             override suspend fun folderSize(id: String) = 0L
             override suspend fun setFolderArchived(id: String, archived: Boolean) {
                 this@SearchFolderMenuTest.archived += id to archived
+            }
+            override suspend fun setFilesArchived(ids: List<String>, archived: Boolean) {
+                archivedFiles += ids
             }
         }
 

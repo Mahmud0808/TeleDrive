@@ -70,7 +70,6 @@ import com.drdisagree.teledrive.resources.message_moved_items_count
 import com.drdisagree.teledrive.resources.message_moved_to_trash_count
 import com.drdisagree.teledrive.resources.message_nothing_to_download
 import com.drdisagree.teledrive.resources.note_not_editable
-import java.io.File
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -93,7 +92,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -214,20 +212,7 @@ class FilesViewModel(
         .flatMapLatest { fileRepository.pagedFiles(it) }
         .cachedIn(viewModelScope)
 
-    private val foldersCanFreeUpSpace: Flow<Boolean> = folderSelection
-        .flatMapLatest { folderIds ->
-            flow {
-                emit(false)
-
-                val ids = folderIds.flatMap { fileRepository.fileIdsInTree(it) }
-                emit(
-                    fileRepository.getFiles(ids).any { file ->
-                        file.hasRemoteCopy && file.localPath?.let { File(it).exists() } == true
-                    }
-                )
-            }
-        }
-        .flowOn(Dispatchers.IO)
+    private val foldersCanFreeUpSpace: Flow<Boolean> = fileRepository.foldersCanFreeUpSpace(folderSelection)
 
     /**
      * Follows the selected rows, so an action taken from the menu updates the menu that is still

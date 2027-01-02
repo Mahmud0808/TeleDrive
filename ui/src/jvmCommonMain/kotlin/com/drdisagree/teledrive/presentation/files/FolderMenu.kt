@@ -31,11 +31,11 @@ class FolderMenu(
     val folder: StateFlow<DriveFolder?> = _folder.asStateFlow()
 
     fun open(folderId: String) {
-        scope.launch {
-            _folder.value = fileRepository.getFolder(folderId)
-                ?.copy(sizeBytes = fileRepository.folderSize(folderId))
-        }
+        scope.launch { _folder.value = load(folderId) }
     }
+
+    suspend fun load(folderId: String): DriveFolder? =
+        fileRepository.getFolder(folderId)?.copy(sizeBytes = fileRepository.folderSize(folderId))
 
     fun dismiss() {
         _folder.value = null
