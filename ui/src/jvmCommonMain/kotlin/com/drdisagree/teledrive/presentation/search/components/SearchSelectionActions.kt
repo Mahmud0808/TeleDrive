@@ -3,6 +3,7 @@ package com.drdisagree.teledrive.presentation.search.components
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DriveFileMove
 import androidx.compose.material.icons.filled.Archive
+import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Download
@@ -24,6 +25,7 @@ import com.drdisagree.teledrive.presentation.search.SearchViewModel
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_add_favorites
 import com.drdisagree.teledrive.resources.common_download
+import com.drdisagree.teledrive.resources.common_free_space
 import com.drdisagree.teledrive.resources.common_make_available_offline
 import com.drdisagree.teledrive.resources.common_move_trash
 import com.drdisagree.teledrive.resources.common_organize
@@ -48,10 +50,32 @@ internal fun searchSelectionActions(
     onOpenFolder: (String, String?) -> Unit,
     onMove: () -> Unit,
     onCopy: () -> Unit,
+    onFreeUpSpace: () -> Unit,
     includeMove: Boolean
 ): List<MenuAction> {
     val selectedFile = state.selectedFiles.singleOrNull()
     val folderId = selectedFile?.folderId
+
+    val storage = buildList {
+        if (state.capabilities.canDownload) {
+            add(
+                MenuAction(
+                    label = stringResource(Res.string.common_download),
+                    icon = Icons.Filled.Download
+                ) { viewModel.downloadSelected() }
+            )
+        }
+
+        if (state.capabilities.canFreeUpSpace) {
+            add(
+                MenuAction(
+                    label = stringResource(Res.string.common_free_space),
+                    icon = Icons.Filled.CleaningServices,
+                    onClick = onFreeUpSpace
+                )
+            )
+        }
+    }
 
     val organize = listOf(
         MenuAction(
@@ -133,17 +157,12 @@ internal fun searchSelectionActions(
             )
         )
 
-        if (state.capabilities.canDownload) {
+        if (storage.isNotEmpty()) {
             add(
                 MenuAction(
                     label = stringResource(Res.string.common_storage_actions),
                     icon = Icons.Filled.Storage,
-                    children = listOf(
-                        MenuAction(
-                            label = stringResource(Res.string.common_download),
-                            icon = Icons.Filled.Download
-                        ) { viewModel.downloadSelected() }
-                    )
+                    children = storage
                 )
             )
         }

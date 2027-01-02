@@ -95,7 +95,7 @@ internal fun TransferRow(
 
                             transfer.errorMessage?.let {
                                 append(" · ")
-                                append(it)
+                                append(transferErrorText(it))
                             }
                         },
                         style = MaterialTheme.typography.bodySmall,

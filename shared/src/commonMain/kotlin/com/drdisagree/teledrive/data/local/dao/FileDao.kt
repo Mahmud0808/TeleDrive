@@ -20,6 +20,12 @@ import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.FileCategory
 import kotlinx.coroutines.flow.Flow
 
+private const val SENT_PARTS =
+    "(SELECT COUNT(*) FROM file_parts WHERE fileId = files.id AND file_parts.messageId IS NOT NULL)"
+
+private const val EVERY_PART_SENT =
+    "CASE partCount WHEN 0 THEN $SENT_PARTS = 0 WHEN 1 THEN 1 ELSE $SENT_PARTS >= partCount END"
+
 @Dao
 interface FileDao {
 
@@ -521,6 +527,7 @@ interface FileDao {
            WHERE localPath IS NOT NULL
              AND messageId IS NOT NULL
              AND backupState = 'BACKED_UP'
+             AND $EVERY_PART_SENT
              AND chatId IS :chatId
              AND isAvailableOffline = 0
              AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM offline_folders))"""
@@ -538,6 +545,7 @@ interface FileDao {
            WHERE localPath IS NOT NULL
              AND messageId IS NOT NULL
              AND backupState = 'BACKED_UP'
+             AND $EVERY_PART_SENT
              AND chatId IS :chatId
              AND isAvailableOffline = 0
              AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM offline_folders))"""
@@ -555,10 +563,14 @@ interface FileDao {
            WHERE localPath IS NOT NULL
              AND messageId IS NOT NULL
              AND backupState = 'BACKED_UP'
+             AND $EVERY_PART_SENT
              AND isAvailableOffline = 0
              AND (folderId IS NULL OR folderId NOT IN (SELECT id FROM offline_folders))"""
     )
     suspend fun reclaimableLocalCopies(): List<LocalCopyRef>
+
+    @Query("SELECT id FROM files WHERE id IN (:ids) AND messageId IS NOT NULL AND $EVERY_PART_SENT")
+    suspend fun fullySentIds(ids: List<String>): List<String>
 
     /** A backup scan only walks device folders, so these need queueing by id. */
     @Query(
