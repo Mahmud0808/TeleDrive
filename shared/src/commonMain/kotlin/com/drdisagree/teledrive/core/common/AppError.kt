@@ -41,6 +41,10 @@ sealed interface AppError {
 
     data object LastDriveRemaining : AppError
 
+    data object DriveNotEditable : AppError
+
+    data object DriveNotOwned : AppError
+
     data object ImageUnreadable : AppError
 
     data object ChannelLimitReached : AppError

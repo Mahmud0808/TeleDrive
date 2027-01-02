@@ -16,6 +16,9 @@ interface CacheDao {
     @Query("SELECT * FROM cache_entries WHERE fileId = :fileId")
     suspend fun byFileId(fileId: String): List<CacheEntryEntity>
 
+    @Query("SELECT * FROM cache_entries WHERE fileId IN (:fileIds)")
+    suspend fun byFileIds(fileIds: List<String>): List<CacheEntryEntity>
+
     @Query("UPDATE cache_entries SET lastAccessAt = :accessedAt WHERE path = :path")
     suspend fun touch(path: String, accessedAt: Long)
 

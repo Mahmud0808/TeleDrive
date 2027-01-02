@@ -23,6 +23,7 @@ import org.jetbrains.compose.resources.stringResource
 internal fun CollectionLinks(
     showArchived: Boolean,
     showHidden: Boolean,
+    showTrash: Boolean,
     activeTransferCount: Int,
     offlineBytes: Long,
     onOpenCollection: (CollectionType) -> Unit,
@@ -73,7 +74,7 @@ internal fun CollectionLinks(
             )
         }
 
-        add {
+        add(visible = showTrash) {
             CollectionRow(
                 icon = Icons.Filled.Delete,
                 title = stringResource(Res.string.trash),

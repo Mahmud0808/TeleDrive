@@ -10,7 +10,7 @@ internal fun filterSettings(
     val needle = query.trim()
     if (needle.isEmpty()) return SettingsSearchMatches(emptyList(), emptyList())
 
-    val hidden = hiddenSettingsSections(context.capabilities)
+    val hidden = hiddenSettingsSections(context.capabilities, context.canEdit)
     val sections = SettingsSectionType.entries.filter { section ->
         section !in hidden && resolveString(section.titleRes).contains(needle, ignoreCase = true)
     }

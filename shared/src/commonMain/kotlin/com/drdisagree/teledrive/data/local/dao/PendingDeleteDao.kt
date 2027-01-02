@@ -20,4 +20,7 @@ interface PendingDeleteDao {
 
     @Query("DELETE FROM pending_deletes WHERE chatId = :chatId AND messageId IN (:messageIds)")
     suspend fun clear(chatId: Long, messageIds: List<Long>)
+
+    @Query("DELETE FROM pending_deletes WHERE chatId = :chatId")
+    suspend fun clearDrive(chatId: Long)
 }

@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">Backed up</string>
-    <string name="app_drive_recreated">Your drive was deleted in Telegram, so a new empty one was created</string>
+    <string name="app_drive_recreated">You had no drives left, so TeleDrive created a new empty one</string>
     <string name="app_no_results">No results</string>
     <string name="app_not_backed_up">Not backed up</string>
     <string name="app_nothing_matches_search">Nothing matches your search.</string>
@@ -415,6 +415,7 @@
     <string name="files_share_destination_title">Save shared files to</string>
     <string name="files_share_needs_local">Download these files before sharing them</string>
     <string name="files_show_in_file_manager">Show in file manager</string>
+    <string name="files_open_in_telegram">Open in Telegram</string>
     <string name="files_sort">Sort</string>
     <string name="files_sort_ascending">Ascending</string>
     <string name="files_sort_backup_status">Backup status</string>
@@ -678,7 +679,10 @@
     <string name="channels_no_drives_yet">No drives yet</string>
     <string name="channels_open_drive">Open drive</string>
     <string name="channels_opening_drive">Opening drive</string>
-    <string name="channels_removed_missing">Removed %1$d drive whose channel no longer exists</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="one">Removed %1$d drive you no longer have access to</item>
+        <item quantity="other">Removed %1$d drives you no longer have access to</item>
+    </plurals>
     <string name="channels_rename_drive">Rename drive</string>
     <string name="channels_renames_channel_telegram_well">Renames the channel in Telegram as well.</string>
     <string name="channels_renaming">Renaming</string>
@@ -689,6 +693,31 @@
     <string name="channels_choose_from_device">Choose from device</string>
     <string name="channels_remove_picture">Remove picture</string>
     <string name="channels_updating_picture">Updating picture…</string>
+    <string name="channels_share_drive">Share drive</string>
+    <string name="channels_leave_drive">Leave drive</string>
+    <string name="channels_leave_title">Leave %1$s?</string>
+    <string name="channels_leave_message">You won't be able to open its files anymore. The owner keeps the drive.</string>
+    <string name="channels_leaving">Leaving drive</string>
+    <string name="channels_view_only">View only</string>
+    <string name="channels_can_edit">Can edit</string>
+    <string name="sharing_add_hint">Username or user ID</string>
+    <string name="sharing_added">Added to the drive</string>
+    <string name="sharing_not_found">No Telegram user found with that username or ID</string>
+    <string name="sharing_not_allowed">Telegram won't let you add this person. Send them an invite link instead.</string>
+    <string name="sharing_already_added">This person already has access</string>
+    <string name="sharing_invite_link">Create invite link</string>
+    <string name="sharing_invite_link_note">Works for one person and expires after 7 days</string>
+    <string name="sharing_copy_link">Copy invite link</string>
+    <string name="sharing_link_copied">Invite link copied</string>
+    <string name="sharing_people">People with access</string>
+    <string name="sharing_nobody">Only you have access to this drive</string>
+    <string name="sharing_remove_access">Remove access</string>
+    <string name="sharing_remove_title">Remove %1$s?</string>
+    <string name="sharing_remove_message">They won't be able to open this drive anymore.</string>
+    <string name="sharing_edit_title">Let %1$s edit?</string>
+    <string name="sharing_edit_message">They can add, change and permanently delete files in this drive.</string>
+    <string name="sharing_allow_editing">Allow editing</string>
+    <string name="sharing_note">People you add can see everything in this drive, including hidden, archived and trashed files. They need your passphrase to open encrypted files.</string>
 
     <!-- Settings home -->
     <string name="settings">Settings</string>
@@ -722,7 +751,7 @@
     <string name="settings_rebuild_index_telegram">Rebuild index from Telegram</string>
     <string name="settings_removes_session_stored_api">Removes the session and stored API credentials</string>
     <string name="settings_restores_file_list">Restores the file list from your storage channel</string>
-    <string name="settings_shown_channels_private_owned">Shown channels are private, owned by you, and named TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">These are private channels named TeleDrive that you own or that were shared with you.</string>
     <string name="settings_state_connected">Connected</string>
     <string name="settings_state_connecting">Connecting</string>
     <string name="settings_state_syncing">Syncing</string>
@@ -1066,6 +1095,8 @@
     <string name="error_invalid_phone">Invalid phone number</string>
     <string name="error_key_unreadable">This device cannot read its encryption key. Restore your key backup with its passphrase first.</string>
     <string name="error_last_drive">This is your only drive. Create another one before deleting it.</string>
+    <string name="error_drive_not_owned">Only the drive's owner can do this</string>
+    <string name="error_drive_not_editable">You can only view this drive</string>
     <string name="error_no_internet">No internet connection</string>
     <string name="error_no_local_copy">File has no local copy</string>
     <string name="error_no_remote_copy">File has no remote copy</string>

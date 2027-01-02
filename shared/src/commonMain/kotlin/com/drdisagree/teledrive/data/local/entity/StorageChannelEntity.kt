@@ -2,6 +2,7 @@ package com.drdisagree.teledrive.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.drdisagree.teledrive.domain.model.DriveAccess
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.SortDirection
 
@@ -25,6 +26,7 @@ data class StorageChannelEntity(
     val fileSortDirection: SortDirection? = null,
     val folderSortField: FileSortField? = null,
     val folderSortDirection: SortDirection? = null,
+    val access: DriveAccess = DriveAccess.OWNER,
     val addedAt: Long,
     val lastOpenedAt: Long
 )

@@ -7,5 +7,6 @@ import androidx.compose.ui.Modifier
 expect fun FileDropArea(
     onDropped: (List<String>) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     content: @Composable () -> Unit
 )

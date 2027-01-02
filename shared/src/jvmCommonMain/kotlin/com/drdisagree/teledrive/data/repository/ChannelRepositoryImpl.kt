@@ -11,6 +11,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.data.local.dao.StorageChannelDao
 import com.drdisagree.teledrive.data.local.entity.StorageChannelEntity
+import com.drdisagree.teledrive.domain.model.DriveAccess
 import com.drdisagree.teledrive.domain.model.DriveChannel
 import com.drdisagree.teledrive.domain.model.DriveSort
 import com.drdisagree.teledrive.domain.model.FileSortField
@@ -20,14 +21,17 @@ import com.drdisagree.teledrive.domain.repository.ExclusionRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.SyncRepository
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.withContext
 
 /** Switching only points the app at another chat id; nothing is deleted or downloaded again. */
@@ -40,8 +44,11 @@ class ChannelRepositoryImpl(
     private val exclusionRepository: ExclusionRepository,
     private val photoPreparer: ChannelPhotoPreparer,
     private val storagePaths: AppStoragePaths,
-    private val driveKeys: DriveKeys
+    private val driveKeys: DriveKeys,
+    private val driveDataCleaner: DriveDataCleaner
 ) : ChannelRepository {
+
+    private val leaving = ConcurrentHashMap.newKeySet<Long>()
 
     override fun observeChannels(): Flow<List<DriveChannel>> = combine(
         channelDao.observeAll(),
@@ -68,6 +75,7 @@ class ChannelRepositoryImpl(
                         title = channel.title,
                         remoteFileCount = channel.documentCount,
                         encryptUploads = false,
+                        access = channel.access,
                         addedAt = now,
                         lastOpenedAt = 0
                     )
@@ -81,6 +89,7 @@ class ChannelRepositoryImpl(
                 }
             }
 
+            driveKeys.access.set(channel.chatId, channel.access)
             seedDefaultsOnce(channel.chatId)
             refreshPhoto(channel.chatId)
         }
@@ -139,6 +148,7 @@ class ChannelRepositoryImpl(
 
     override suspend fun refreshKnown(): AppResult<Unit> = runTelegram {
         for (channel in channelDao.all()) {
+            telegramClient.driveAccess(channel.chatId)?.let { driveKeys.access.set(channel.chatId, it) }
             seedDefaultsOnce(channel.chatId)
             refreshPhoto(channel.chatId)
         }
@@ -150,6 +160,22 @@ class ChannelRepositoryImpl(
         val activeId = settingsRepository.preferences.first().storageChatId ?: return false
         return runCatching { telegramClient.chatExists(activeId) }.getOrNull() == false
     }
+
+    override fun lostDrives(): Flow<Long> = telegramClient.driveAccessChanges()
+        .filter { channelDao.byId(it.chatId) != null }
+        .mapNotNull { change ->
+            change.access?.let { applyAccess(change.chatId, it) }
+            change.chatId.takeIf { change.access == null && isLost(it) }
+        }
+
+    private suspend fun applyAccess(chatId: Long, access: DriveAccess) {
+        if (driveKeys.access.of(chatId) != access) driveKeys.access.set(chatId, access)
+    }
+
+    private suspend fun isLost(chatId: Long): Boolean =
+        telegramClient.chatExists(chatId) == false &&
+                chatId !in leaving &&
+                channelDao.byId(chatId) != null
 
     override suspend fun pruneDeleted(): AppResult<Int> = runTelegram {
         var removed = 0
@@ -196,7 +222,7 @@ class ChannelRepositoryImpl(
         val known = channelDao.byId(chatId) ?: return AppResult.Failure(AppError.NotFound)
         settingsRepository.update { it.copy(storageChatId = chatId) }
         channelDao.touch(chatId, System.currentTimeMillis())
-        channelOwnership.claimUnowned(chatId)
+        if (!driveKeys.access.isGuest(chatId)) channelOwnership.claimUnowned(chatId)
         seedDefaultsOnce(chatId)
 
         if (!index) return AppResult.Success(Unit)
@@ -212,7 +238,7 @@ class ChannelRepositoryImpl(
         }.also { if (known.lastOpenedAt == 0L) syncRepository.incrementalSync() }
     }
 
-    override suspend fun rename(chatId: Long, label: String): AppResult<Unit> = runTelegram {
+    override suspend fun rename(chatId: Long, label: String): AppResult<Unit> = runOwned(chatId) {
         val title = telegramClient.renameStorageChannel(chatId, label)
         channelDao.setTitle(chatId, title)
         AppResult.Success(Unit)
@@ -243,7 +269,7 @@ class ChannelRepositoryImpl(
     private fun photoFile(chatId: Long): File =
         File(storagePaths.cacheDir, "$PHOTO_DIR/$chatId-${System.currentTimeMillis()}.jpg")
 
-    private suspend fun uploadPhoto(chatId: Long, prepared: File?): AppResult<Unit> = runTelegram {
+    private suspend fun uploadPhoto(chatId: Long, prepared: File?): AppResult<Unit> = runOwned(chatId) {
         val path = telegramClient.setChannelPhoto(chatId, prepared?.absolutePath)
         if (prepared == null || path != null) {
             channelDao.setPhotoPath(chatId, path)
@@ -261,16 +287,27 @@ class ChannelRepositoryImpl(
         return deleteConfirmed(chatId)
     }
 
-    private suspend fun deleteConfirmed(chatId: Long): AppResult<Unit> = runTelegram {
+    private suspend fun deleteConfirmed(chatId: Long): AppResult<Unit> = try {
+        leaving += chatId
+        runTelegram { leaveAndForget(chatId) }
+    } finally {
+        leaving -= chatId
+    }
+
+    private suspend fun leaveAndForget(chatId: Long): AppResult<Unit> {
         try {
-            telegramClient.deleteStorageChannel(chatId)
+            if (driveKeys.access.isGuest(chatId)) {
+                telegramClient.leaveStorageChannel(chatId)
+            } else {
+                telegramClient.deleteStorageChannel(chatId)
+            }
         } catch (e: TelegramException) {
             if (telegramClient.chatExists(chatId) != false) throw e
             SafeLog.w(TAG, "Drive channel was already gone, removing it here")
         }
 
         forget(chatId)
-        AppResult.Success(Unit)
+        return AppResult.Success(Unit)
     }
 
     /**
@@ -278,9 +315,11 @@ class ChannelRepositoryImpl(
      * keeps them.
      */
     override suspend fun backupFolders(chatId: Long): Set<String> {
-        val row = channelDao.byId(chatId) ?: return emptySet()
+        val row = channelDao.byId(chatId)?.takeIf { driveKeys.canEdit(chatId) } ?: return emptySet()
         val stored = row.backupFolders.toFolderSet()
         if (stored.isNotEmpty()) return stored
+
+        if (driveKeys.access.isGuest(chatId)) return emptySet()
 
         val legacy = settingsRepository.preferences.first().backupFolders
         if (legacy.isEmpty()) return emptySet()
@@ -388,16 +427,18 @@ class ChannelRepositoryImpl(
     }
 
     private suspend fun forget(chatId: Long) {
-        channelDao.deleteFiles(chatId)
-        channelDao.deleteFolders(chatId)
+        driveDataCleaner.clear(chatId)
         channelDao.delete(chatId)
+        driveKeys.access.forget(chatId)
 
         if (settingsRepository.preferences.first().storageChatId == chatId) {
-            val fallback = channelDao.all().firstOrNull()
+            val fallback = channelDao.all().minByOrNull { driveKeys.access.of(it.chatId) }
             settingsRepository.update { it.copy(storageChatId = fallback?.chatId) }
-            fallback?.let { channelOwnership.claimUnowned(it.chatId) }
+            fallback?.takeUnless { driveKeys.access.isGuest(it.chatId) }
+                ?.let { channelOwnership.claimUnowned(it.chatId) }
         }
 
+        driveDataCleaner.clearDownloads(chatId)
         SafeLog.d(TAG, "Removed a drive from this device")
     }
 
@@ -421,11 +462,20 @@ class ChannelRepositoryImpl(
         isActive = chatId == activeId,
         isIndexed = lastOpenedAt > 0 || channelDao.fileCount(chatId) > 0,
         lastOpenedAt = lastOpenedAt,
-        lockedFiles = lockedFiles
+        lockedFiles = lockedFiles,
+        access = access,
+        canEdit = driveKeys.canEdit(chatId)
     )
 
     private fun String.toFolderSet(): Set<String> =
         split(FOLDER_SEPARATOR).filter { it.isNotBlank() }.toSet()
+
+    private inline fun runOwned(chatId: Long, block: () -> AppResult<Unit>): AppResult<Unit> =
+        if (driveKeys.access.isGuest(chatId)) {
+            AppResult.Failure(AppError.DriveNotOwned)
+        } else {
+            runTelegram(block)
+        }
 
     private inline fun <T> runTelegram(block: () -> AppResult<T>): AppResult<T> = try {
         block()

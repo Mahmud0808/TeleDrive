@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.core.crypto
 
 import com.drdisagree.teledrive.data.local.dao.StorageChannelDao
+import com.drdisagree.teledrive.domain.model.DriveAccess
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,6 +16,8 @@ class DriveKeys(
     private val channelDao: StorageChannelDao,
     private val settingsRepository: SettingsRepository
 ) {
+
+    val access = DriveAccessRegistry(channelDao)
 
     private val _changes = MutableStateFlow(0)
     val changes: StateFlow<Int> = _changes.asStateFlow()
@@ -42,17 +45,21 @@ class DriveKeys(
         chatId != null && chatId in sharedDrives && chatId !in ownDrives
 
     fun aliasFor(chatId: Long?): String =
-        if (usesOwnKey(chatId)) ownAlias(chatId!!) else CryptoKeys.CONTENT
+        if (chatId != null && (usesOwnKey(chatId) || access.isGuest(chatId))) {
+            ownAlias(chatId)
+        } else {
+            CryptoKeys.CONTENT
+        }
 
     fun ownAlias(chatId: Long): String = "${CryptoKeys.CONTENT}-$chatId"
 
     fun get(chatId: Long?): ByteArray? = wrappedKeyRepository.get(aliasFor(chatId))
 
-    fun sharedKey(): ByteArray? = wrappedKeyRepository.get(CryptoKeys.CONTENT)
+    fun sharedKey(chatId: Long? = null): ByteArray? = wrappedKeyRepository.get(sharedAlias(chatId))
 
     fun ownKey(chatId: Long): ByteArray? = wrappedKeyRepository.get(ownAlias(chatId))
 
-    fun hasSharedKey(): Boolean = wrappedKeyRepository.exists(CryptoKeys.CONTENT)
+    fun hasSharedKey(chatId: Long? = null): Boolean = wrappedKeyRepository.exists(sharedAlias(chatId))
 
     fun hasOwnKey(chatId: Long): Boolean = wrappedKeyRepository.exists(ownAlias(chatId))
 
@@ -63,8 +70,21 @@ class DriveKeys(
 
     fun forEncryption(chatId: Long?): ByteArray = when {
         usesOwnKey(chatId) -> require(chatId)
+        access.isGuest(chatId) -> require(chatId)
         usesSharedKey(chatId) -> wrappedKeyRepository.getOrCreate(CryptoKeys.CONTENT)
         else -> throw KeyUnavailableException(chatId?.let(::ownAlias) ?: CryptoKeys.CONTENT)
+    }
+
+    private fun sharedAlias(chatId: Long?): String =
+        if (chatId != null && access.isGuest(chatId)) ownAlias(chatId) else CryptoKeys.CONTENT
+
+    fun isLocked(chatId: Long?): Boolean =
+        (usesOwnKey(chatId) || usesSharedKey(chatId)) && !exists(chatId)
+
+    fun canEdit(chatId: Long?): Boolean = when (access.of(chatId)) {
+        DriveAccess.OWNER -> true
+        DriveAccess.EDIT -> !isLocked(chatId)
+        DriveAccess.VIEW -> false
     }
 
     fun store(alias: String, key: ByteArray) {
@@ -93,11 +113,13 @@ class DriveKeys(
     suspend fun encryptsUploads(chatId: Long?): Boolean {
         val prefs = settingsRepository.preferences.first()
         val channel = chatId?.let { channelDao.byId(it) }
+        if (access.isGuest(chatId)) return usesOwnKey(chatId) || usesSharedKey(chatId)
+
         return channel?.encryptUploads ?: (usesOwnKey(chatId) || prefs.encryptFiles)
     }
 
     suspend fun keyReady(chatId: Long?): Boolean = when {
-        usesOwnKey(chatId) -> exists(chatId)
+        usesOwnKey(chatId) || (access.isGuest(chatId) && usesSharedKey(chatId)) -> exists(chatId)
         usesSharedKey(chatId) -> settingsRepository.preferences.first().keyBackupCreated
         else -> false
     }

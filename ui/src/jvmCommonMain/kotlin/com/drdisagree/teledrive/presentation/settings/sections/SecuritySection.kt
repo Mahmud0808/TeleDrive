@@ -109,7 +109,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
 
             KeyHint.Missing, KeyHint.Failed -> {
                 checkingBackup = false
-                showKeyBackupDialog = true
+                showKeyBackupDialog = drive?.owned == true
             }
 
             KeyHint.Unknown, KeyHint.Loading -> Unit
@@ -154,7 +154,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
         )
     }
 
-    if (encrypting && !keyReady) {
+    if (encrypting && !keyReady && drive?.owned == true) {
         KeyBackupWarning(onSetPassphrase = { if (!checkingBackup) needKey(false) })
         Spacer(Modifier.height(12.dp))
     }
@@ -265,7 +265,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
     val current = drive ?: return
 
     SettingsGroup(stringResource(Res.string.settings_group_encryption)) {
-        add {
+        add(visible = current.owned) {
             SettingsSwitchRow(
                 icon = Icons.Filled.EnhancedEncryption,
                 title = stringResource(Res.string.settings_encrypt_uploads),
@@ -282,7 +282,7 @@ internal fun SecuritySection(state: SettingsUiState, viewModel: SettingsViewMode
             )
         }
 
-        add(visible = encrypting || current.ownKey) {
+        add(visible = current.owned && (encrypting || current.ownKey)) {
             SettingsClickRow(
                 icon = Icons.Filled.Password,
                 title = if (keyReady) {

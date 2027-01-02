@@ -75,11 +75,16 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CloudQueue
 import androidx.compose.material.icons.filled.Refresh
+import com.drdisagree.teledrive.presentation.components.ConfirmDialog
+import com.drdisagree.teledrive.resources.channels_leave_drive
+import com.drdisagree.teledrive.resources.channels_leave_message
+import com.drdisagree.teledrive.resources.channels_leave_title
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ChannelsScreen(
     onBack: () -> Unit,
+    onShareDrive: (Long) -> Unit,
     viewModel: ChannelsViewModel = koinViewModel()
 ) {
     val channels by viewModel.channels.collectAsStateWithLifecycle()
@@ -150,12 +155,26 @@ fun ChannelsScreen(
         )
     }
 
-    deleteTarget?.let { channel ->
+    deleteTarget?.takeUnless { it.owned }?.let { channel ->
+        ConfirmDialog(
+            title = stringResource(Res.string.channels_leave_title, channel.displayName),
+            message = stringResource(Res.string.channels_leave_message),
+            confirmLabel = stringResource(Res.string.channels_leave_drive),
+            destructive = true,
+            onConfirm = {
+                deleteTarget = null
+                viewModel.remove(channel)
+            },
+            onDismiss = { deleteTarget = null }
+        )
+    }
+
+    deleteTarget?.takeIf { it.owned }?.let { channel ->
         DeleteChannelDialog(
             channel = channel,
             onConfirm = {
                 deleteTarget = null
-                viewModel.deleteRemotely(channel.chatId)
+                viewModel.remove(channel)
             },
             onDismiss = { deleteTarget = null }
         )
@@ -228,7 +247,9 @@ fun ChannelsScreen(
             onDelete = { index ->
                 if (channels.size > 1) channels.getOrNull(index)?.let { deleteTarget = it }
             },
-            onRename = { index -> channels.getOrNull(index)?.let { renameTarget = it } },
+            onRename = { index ->
+                channels.getOrNull(index)?.takeIf { it.owned }?.let { renameTarget = it }
+            },
             onBack = onBack
         )
 
@@ -245,6 +266,7 @@ fun ChannelsScreen(
                     ChannelRow(
                         channel = channel,
                         onOpen = { viewModel.switchTo(channel.chatId) },
+                        onShare = { onShareDrive(channel.chatId) },
                         onRename = { renameTarget = channel },
                         onChangePicture = { pictureTarget = channel },
                         onDelete = { deleteTarget = channel },

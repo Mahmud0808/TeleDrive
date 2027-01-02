@@ -60,6 +60,7 @@ class SearchPagingTest {
             showArchived: Boolean,
             underFolderId: String?
         ) = flowOf(emptyList<DriveFolder>())
+        override fun observeArchivedTreeIds() = flowOf(emptySet<String>())
         override fun pagedFiles(spec: FileQuerySpec) = flowOf(PagingData.from(matches))
         override suspend fun fileIds(spec: FileQuerySpec) = matches.map { it.id }
         override fun observeFilesByIds(ids: List<String>) =

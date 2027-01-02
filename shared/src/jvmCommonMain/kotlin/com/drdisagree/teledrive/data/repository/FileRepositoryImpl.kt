@@ -284,6 +284,11 @@ class FileRepositoryImpl(
             ).withSizes(FolderSizeScope(chatId, showHidden, showArchived))
         }
 
+    override fun observeArchivedTreeIds(): Flow<Set<String>> =
+        activeChannel.observe().flatMapLatest { chatId ->
+            folderDao.observeArchivedTreeIds(chatId).map { it.toSet() }
+        }
+
     override fun observeStorageByCategory(): Flow<List<StorageSlice>> =
         activeChannel.observe().flatMapLatest { chatId ->
             fileDao.observeUsageByCategory(chatId).map { rows ->

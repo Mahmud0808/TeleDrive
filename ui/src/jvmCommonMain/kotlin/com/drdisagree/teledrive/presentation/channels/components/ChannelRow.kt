@@ -1,6 +1,5 @@
 package com.drdisagree.teledrive.presentation.channels.components
 
-import com.drdisagree.teledrive.presentation.components.glass.GlassDropdownMenu
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -20,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,34 +40,25 @@ import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.domain.model.DriveChannel
 import com.drdisagree.teledrive.presentation.common.Formatters
 import com.drdisagree.teledrive.presentation.components.ChannelAvatar
-import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.channels_backup_paused
-import com.drdisagree.teledrive.resources.channels_change_picture
 import com.drdisagree.teledrive.resources.channels_channel_container
-import com.drdisagree.teledrive.resources.channels_delete_telegram
 import com.drdisagree.teledrive.resources.channels_drive_actions
 import com.drdisagree.teledrive.resources.channels_encrypted_files
 import com.drdisagree.teledrive.resources.channels_open_drive
-import com.drdisagree.teledrive.resources.channels_pause_backup
-import com.drdisagree.teledrive.resources.channels_resume_backup
-import com.drdisagree.teledrive.resources.common_rename
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
-import androidx.compose.material.icons.filled.AddAPhoto
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.DriveFileRenameOutline
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PauseCircle
-import androidx.compose.material.icons.filled.PlayArrow
+import com.drdisagree.teledrive.presentation.channels.driveAccessLabel
 
 @Composable
 internal fun ChannelRow(
     channel: DriveChannel,
     onOpen: () -> Unit,
+    onShare: () -> Unit,
     onRename: () -> Unit,
     onChangePicture: () -> Unit,
     onDelete: () -> Unit,
@@ -119,6 +108,7 @@ internal fun ChannelRow(
             Text(
                 text = channelSubtitle(
                     channel,
+                    access = driveAccessLabel(channel.access),
                     encrypted = channel.lockedFiles.takeIf { it > 0 && channel.fileCount == 0 }
                         ?.let { pluralStringResource(Res.plurals.channels_encrypted_files, it, it) }
                 ),
@@ -175,70 +165,28 @@ internal fun ChannelRow(
                 }
             }
 
-            GlassDropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                FocusRingHost {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.common_rename)) },
-                        leadingIcon = {
-                            Icon(Icons.Filled.DriveFileRenameOutline, contentDescription = null)
-                        },
-                        onClick = {
-                            showMenu = false
-                            onRename()
-                        }
-                    )
-
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.channels_change_picture)) },
-                        leadingIcon = { Icon(Icons.Filled.AddAPhoto, contentDescription = null) },
-                        onClick = {
-                            showMenu = false
-                            onChangePicture()
-                        }
-                    )
-
-                    if (channel.backupPaused || channel.activeBackupFolders.isNotEmpty()) {
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    stringResource(
-                                        if (channel.backupPaused) {
-                                            Res.string.channels_resume_backup
-                                        } else {
-                                            Res.string.channels_pause_backup
-                                        }
-                                    )
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    if (channel.backupPaused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
-                                    contentDescription = null
-                                )
-                            },
-                            onClick = {
-                                showMenu = false
-                                onBackupPaused(!channel.backupPaused)
-                            }
-                        )
-                    }
-
-                    DropdownMenuItem(
-                        text = { Text(stringResource(Res.string.channels_delete_telegram)) },
-                        leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },
-                        enabled = canDelete,
-                        onClick = {
-                            showMenu = false
-                            onDelete()
-                        }
-                    )
-                }
-            }
+            ChannelMenu(
+                expanded = showMenu,
+                channel = channel,
+                canDelete = canDelete,
+                onDismiss = { showMenu = false },
+                onShare = onShare,
+                onRename = onRename,
+                onChangePicture = onChangePicture,
+                onBackupPaused = onBackupPaused,
+                onDelete = onDelete
+            )
         }
     }
 }
 
-private fun channelSubtitle(channel: DriveChannel, encrypted: String?): String = buildString {
+private fun channelSubtitle(
+    channel: DriveChannel,
+    access: String?,
+    encrypted: String?
+): String = buildString {
+    access?.let { append(it).append(" · ") }
+
     val count = if (channel.isIndexed) channel.fileCount else channel.remoteFileCount
 
     if (encrypted != null) {

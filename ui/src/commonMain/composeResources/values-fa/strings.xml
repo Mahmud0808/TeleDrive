@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">پشتیبان‌گیری شده</string>
-    <string name="app_drive_recreated">درایو شما در Telegram حذف شده بود، برای همین یک درایو خالی جدید ساخته شد</string>
+    <string name="app_drive_recreated">هیچ درایوی برایتان باقی نمانده بود، برای همین یک درایو خالی جدید ساخته شد</string>
     <string name="app_no_results">نتیجه‌ای نیست</string>
     <string name="app_not_backed_up">پشتیبان‌گیری نشده</string>
     <string name="app_nothing_matches_search">چیزی با جستجوی شما مطابقت ندارد.</string>
@@ -415,6 +415,7 @@
     <string name="files_share_destination_title">ذخیره فایل‌های اشتراکی در</string>
     <string name="files_share_needs_local">پیش از اشتراک‌گذاری، این فایل‌ها را بارگیری کنید</string>
     <string name="files_show_in_file_manager">نمایش در مدیر فایل</string>
+    <string name="files_open_in_telegram">باز کردن در Telegram</string>
     <string name="files_sort">مرتب‌سازی</string>
     <string name="files_sort_ascending">صعودی</string>
     <string name="files_sort_backup_status">وضعیت پشتیبان</string>
@@ -678,7 +679,10 @@
     <string name="channels_no_drives_yet">هنوز درایوی نیست</string>
     <string name="channels_open_drive">باز کردن درایو</string>
     <string name="channels_opening_drive">در حال باز کردن درایو</string>
-    <string name="channels_removed_missing">%1$d درایو که کانالش دیگر وجود ندارد حذف شد</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="one">%1$d درایو که دیگر به آن دسترسی ندارید حذف شد</item>
+        <item quantity="other">%1$d درایو که دیگر به آن‌ها دسترسی ندارید حذف شد</item>
+    </plurals>
     <string name="channels_rename_drive">تغییر نام درایو</string>
     <string name="channels_renames_channel_telegram_well">نام کانال در Telegram هم تغییر می‌کند.</string>
     <string name="channels_renaming">در حال تغییر نام</string>
@@ -689,6 +693,31 @@
     <string name="channels_choose_from_device">انتخاب از دستگاه</string>
     <string name="channels_remove_picture">حذف تصویر</string>
     <string name="channels_updating_picture">در حال به‌روزرسانی تصویر…</string>
+    <string name="channels_share_drive">اشتراک‌گذاری درایو</string>
+    <string name="channels_leave_drive">ترک درایو</string>
+    <string name="channels_leave_title">%1$s را ترک می‌کنید؟</string>
+    <string name="channels_leave_message">دسترسی به فایل‌های آن را از دست می‌دهید. درایو نزد مالکش می‌ماند.</string>
+    <string name="channels_leaving">در حال ترک درایو</string>
+    <string name="channels_view_only">فقط مشاهده</string>
+    <string name="channels_can_edit">امکان ویرایش</string>
+    <string name="sharing_add_hint">نام کاربری یا شناسه</string>
+    <string name="sharing_added">به درایو اضافه شد</string>
+    <string name="sharing_not_found">کاربری در تلگرام با این نام کاربری یا شناسه پیدا نشد</string>
+    <string name="sharing_not_allowed">این شخص را نمی‌توان مستقیم اضافه کرد. به‌جای آن پیوند دعوت بفرستید.</string>
+    <string name="sharing_already_added">این شخص از قبل دسترسی دارد</string>
+    <string name="sharing_invite_link">ساخت پیوند دعوت</string>
+    <string name="sharing_invite_link_note">برای یک نفر است و پس از ۷ روز منقضی می‌شود</string>
+    <string name="sharing_copy_link">کپی پیوند دعوت</string>
+    <string name="sharing_link_copied">پیوند دعوت کپی شد</string>
+    <string name="sharing_people">افراد دارای دسترسی</string>
+    <string name="sharing_nobody">فقط شما به این درایو دسترسی دارید</string>
+    <string name="sharing_remove_access">حذف دسترسی</string>
+    <string name="sharing_remove_title">%1$s حذف شود؟</string>
+    <string name="sharing_remove_message">این شخص دسترسی به این درایو را از دست می‌دهد.</string>
+    <string name="sharing_edit_title">به %1$s اجازه ویرایش می‌دهید؟</string>
+    <string name="sharing_edit_message">این شخص می‌تواند فایل‌های این درایو را اضافه کند، تغییر دهد و برای همیشه حذف کند.</string>
+    <string name="sharing_allow_editing">اجازه ویرایش</string>
+    <string name="sharing_note">افرادی که اضافه می‌کنید همه چیز این درایو را می‌بینند، از جمله فایل‌های پنهان، بایگانی‌شده و سطل زباله. برای باز کردن فایل‌های رمزگذاری‌شده به عبارت عبور شما نیاز دارند.</string>
 
     <!-- Settings home -->
     <string name="settings">تنظیمات</string>
@@ -722,7 +751,7 @@
     <string name="settings_rebuild_index_telegram">بازسازی فهرست از Telegram</string>
     <string name="settings_removes_session_stored_api">نشست و اطلاعات API ذخیره‌شده را حذف می‌کند</string>
     <string name="settings_restores_file_list">فهرست فایل‌ها را از کانال ذخیره‌سازی بازیابی می‌کند</string>
-    <string name="settings_shown_channels_private_owned">کانال‌های نمایش داده‌شده خصوصی، متعلق به شما و با نام TeleDrive هستند.</string>
+    <string name="settings_shown_channels_private_owned">کانال‌های نمایش‌داده‌شده خصوصی هستند، نامشان TeleDrive است و متعلق به شما هستند یا با شما به اشتراک گذاشته شده‌اند.</string>
     <string name="settings_state_connected">متصل</string>
     <string name="settings_state_connecting">در حال اتصال</string>
     <string name="settings_state_syncing">در حال همگام‌سازی</string>
@@ -1066,6 +1095,8 @@
     <string name="error_invalid_phone">شماره تلفن نامعتبر است</string>
     <string name="error_key_unreadable">این دستگاه نمی‌تواند کلید رمزگذاری خود را بخواند. ابتدا پشتیبان کلید را با عبارت عبور آن بازیابی کنید.</string>
     <string name="error_last_drive">این تنها درایو شماست. پیش از حذف آن، درایو دیگری بسازید.</string>
+    <string name="error_drive_not_owned">فقط مالک این درایو می‌تواند این کار را انجام دهد</string>
+    <string name="error_drive_not_editable">شما فقط می‌توانید این درایو را مشاهده کنید</string>
     <string name="error_no_internet">اتصال اینترنت برقرار نیست</string>
     <string name="error_no_local_copy">فایل نسخه محلی ندارد</string>
     <string name="error_no_remote_copy">فایل نسخه راه دور ندارد</string>

@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.core.crypto
 
+import com.drdisagree.teledrive.data.local.dao.DriveAccessRow
 import com.drdisagree.teledrive.data.local.dao.StorageChannelDao
 import com.drdisagree.teledrive.data.local.entity.StorageChannelEntity
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
@@ -36,6 +37,7 @@ class DriveKeysTest {
         val own = mutableSetOf<Long>()
         val shared = mutableSetOf(SHARED)
 
+        override suspend fun guestDrives(): List<DriveAccessRow> = emptyList()
         override suspend fun ownKeyChatIds(): List<Long> = own.toList()
         override suspend fun setOwnKey(chatId: Long, ownKey: Boolean) {
             if (ownKey) own += chatId else own -= chatId

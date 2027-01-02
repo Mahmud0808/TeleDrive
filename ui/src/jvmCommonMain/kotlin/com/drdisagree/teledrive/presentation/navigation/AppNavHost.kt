@@ -41,6 +41,7 @@ import com.drdisagree.teledrive.presentation.transfers.TransfersScreen
 import com.drdisagree.teledrive.presentation.trash.TrashScreen
 import com.drdisagree.teledrive.presentation.navigation.components.UnderBottomBar
 import com.drdisagree.teledrive.presentation.applock.HiddenGate
+import com.drdisagree.teledrive.presentation.sharing.DriveSharingScreen
 
 @Composable
 fun AppNavHost(
@@ -283,7 +284,14 @@ fun AppNavHost(
         }
 
         composable<Route.Channels> {
-            ChannelsScreen(onBack = { navController.popBackStackOnce() })
+            ChannelsScreen(
+                onBack = { navController.popBackStackOnce() },
+                onShareDrive = { navController.navigateOnce(Route.DriveSharing(it)) }
+            )
+        }
+
+        composable<Route.DriveSharing> {
+            DriveSharingScreen(onBack = { navController.popBackStackOnce() })
         }
 
         composable<Route.Trash> {

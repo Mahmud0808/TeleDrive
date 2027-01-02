@@ -24,17 +24,22 @@ import com.drdisagree.teledrive.presentation.common.folderPathOf
 import com.drdisagree.teledrive.presentation.common.toUiText
 import com.drdisagree.teledrive.presentation.components.FileInfoTarget
 import com.drdisagree.teledrive.presentation.downloads.DownloadPrompt
+import com.drdisagree.teledrive.presentation.files.FolderMenu
 import com.drdisagree.teledrive.presentation.files.RenameTarget
 import com.drdisagree.teledrive.presentation.files.ShareRequest
 import com.drdisagree.teledrive.presentation.files.findFolders
+import com.drdisagree.teledrive.presentation.files.foldersCanFreeUpSpace
 import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.files_copied_all
 import com.drdisagree.teledrive.resources.files_copied_partial
 import com.drdisagree.teledrive.resources.files_kept_offline_copies
+import com.drdisagree.teledrive.resources.files_queued_for_download
 import com.drdisagree.teledrive.resources.files_removed_local_copies
 import com.drdisagree.teledrive.resources.files_share_needs_local
 import com.drdisagree.teledrive.resources.message_moved_count
+import com.drdisagree.teledrive.resources.message_moved_items_count
+import com.drdisagree.teledrive.resources.message_nothing_to_download
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -52,6 +57,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -70,6 +76,7 @@ class SearchViewModel(
 ) : ViewModel() {
 
     private val selection = MutableStateFlow<Set<String>>(emptySet())
+    private val folderSelection = MutableStateFlow<Set<String>>(emptySet())
     private val _clickSelection = MutableStateFlow(false)
     val clickSelection: StateFlow<Boolean> = _clickSelection.asStateFlow()
 
@@ -126,6 +133,15 @@ class SearchViewModel(
         fileRepository.observeFilesByIds(ids.toList())
     }
 
+    private val selected: Flow<SearchSelection> = combine(
+        selection,
+        selectedFiles,
+        folderSelection,
+        fileRepository.foldersCanFreeUpSpace(folderSelection)
+    ) { ids, files, folderIds, canFreeUpSpace ->
+        SearchSelection(ids, files.filter { it.id in ids }, folderIds, canFreeUpSpace)
+    }
+
     private val folderResults = combine(
         query.debounce(250.milliseconds).distinctUntilChanged(),
         filters,
@@ -152,25 +168,29 @@ class SearchViewModel(
     private val base: Flow<SearchUiState> = combine(
         query,
         filters,
-        folderResults
-    ) { text, filterValues, folderList ->
+        folderResults,
+        fileRepository.observeArchivedTreeIds()
+    ) { text, filterValues, folderList, archivedFolderIds ->
         SearchUiState(
             query = text,
             filters = filterValues,
             folders = folderList,
+            archivedFolderIds = archivedFolderIds,
             searched = text.isNotBlank() || filterValues != SearchFilters()
         )
     }
 
     val uiState: StateFlow<SearchUiState> = combine(
         base,
-        combine(selection, selectedFiles) { selected, files -> selected to files },
+        selected,
         scoped,
         scopePath
-    ) { state, (selected, files), isScoped, path ->
+    ) { state, selected, isScoped, path ->
         state.copy(
-            selection = selected,
-            selectedFiles = files.filter { it.id in selected },
+            selection = selected.fileIds,
+            selectedFiles = selected.files,
+            folderSelection = selected.folderIds,
+            foldersCanFreeUpSpace = selected.foldersCanFreeUpSpace,
             scopeName = path.lastOrNull()?.name,
             scoped = isScoped
         )
@@ -181,33 +201,86 @@ class SearchViewModel(
         selection.update { current -> if (id in current) current - id else current + id }
     }
 
-    fun clearSelection() = selection.update { emptySet() }
-
-    fun selectOnly(id: String, byClick: Boolean) {
-        _clickSelection.update { byClick }
-        selection.update { setOf(id) }
+    fun toggleFolderSelection(id: String) {
+        _clickSelection.update { false }
+        folderSelection.update { current -> if (id in current) current - id else current + id }
     }
 
-    fun selectRange(ids: List<String>) {
+    fun clearSelection() {
+        selection.update { emptySet() }
+        folderSelection.update { emptySet() }
+    }
+
+    fun selectOnly(fileId: String?, folderId: String?, byClick: Boolean) {
+        _clickSelection.update { byClick }
+        selection.update { setOfNotNull(fileId) }
+        folderSelection.update { setOfNotNull(folderId) }
+    }
+
+    fun selectRange(fileIds: List<String>, folderIds: List<String>) {
         _clickSelection.update { false }
-        selection.update { ids.toSet() }
+        selection.update { fileIds.toSet() }
+        folderSelection.update { folderIds.toSet() }
     }
 
     fun selectAll() {
         _clickSelection.update { false }
         viewModelScope.launch {
             val spec = searchSpec.first() ?: return@launch
-            selection.value = fileRepository.fileIds(spec).toSet()
+            val fileIds = fileRepository.fileIds(spec).toSet()
+
+            folderSelection.value = uiState.value.folders.map { it.id }.toSet()
+            selection.value = fileIds
         }
     }
 
     val downloadPrompt = DownloadPrompt(viewModelScope, fileRepository, transferRepository)
 
+    val folderMenu = FolderMenu(
+        scope = viewModelScope,
+        fileRepository = fileRepository,
+        trashRepository = trashRepository,
+        makeAvailableOffline = makeAvailableOffline,
+        downloadPrompt = downloadPrompt,
+        notify = notices::post
+    )
+
+    val soleFolder: StateFlow<DriveFolder?> = combine(selection, folderSelection) { files, folders ->
+        folders.singleOrNull()?.takeIf { files.isEmpty() }
+    }
+        .distinctUntilChanged()
+        .mapLatest { id -> id?.let { folderMenu.load(it) } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
     fun downloadSelected() {
         val ids = selection.value.toList()
+        val folderIds = folderSelection.value.toList()
         clearSelection()
-        viewModelScope.launch { downloadPrompt.request(ids) }
+
+        viewModelScope.launch {
+            if (folderIds.isEmpty()) {
+                downloadPrompt.request(ids)
+            } else {
+                downloadWithFolders(ids, folderIds)
+            }
+        }
     }
+
+    private suspend fun downloadWithFolders(ids: List<String>, folderIds: List<String>) {
+        val all = withFolderContents(ids, folderIds)
+        if (all.isEmpty()) {
+            notices.post(UiText.Resource(Res.string.message_nothing_to_download))
+            return
+        }
+
+        downloadPrompt.request(all) { results ->
+            val queued = results.count { it is AppResult.Success }
+            if (queued > 0) notices.post(UiText.Resource(Res.string.files_queued_for_download, queued))
+        }
+    }
+
+    private suspend fun withFolderContents(ids: List<String>, folderIds: List<String>): List<String> =
+        (ids + folderIds.flatMap { fileRepository.fileIdsInTree(it) }).distinct()
 
     private val _deleteConsentRequests =
         MutableSharedFlow<DeleteConsentRequest>(extraBufferCapacity = 1)
@@ -217,8 +290,9 @@ class SearchViewModel(
 
     fun deleteLocalCopies() {
         val ids = selection.value.toList()
+        val folderIds = folderSelection.value.toList()
         clearSelection()
-        removeLocalCopies(ids)
+        viewModelScope.launch { removeLocalCopies(withFolderContents(ids, folderIds)) }
     }
 
     fun retryLocalCopyRemoval() {
@@ -267,33 +341,57 @@ class SearchViewModel(
 
     fun favoriteSelected(favorite: Boolean) {
         val ids = selection.value.toList()
+        val folderIds = folderSelection.value.toList()
         clearSelection()
-        viewModelScope.launch { fileRepository.setFilesFavorite(ids, favorite) }
+
+        viewModelScope.launch {
+            if (ids.isNotEmpty()) fileRepository.setFilesFavorite(ids, favorite)
+            folderIds.forEach { fileRepository.setFolderFavorite(it, favorite) }
+        }
     }
 
-    fun hideSelected() {
+    fun hideSelected(hidden: Boolean) {
         val ids = selection.value.toList()
+        val folderIds = folderSelection.value.toList()
         clearSelection()
-        viewModelScope.launch { fileRepository.setFilesHidden(ids, true) }
+
+        viewModelScope.launch {
+            if (ids.isNotEmpty()) fileRepository.setFilesHidden(ids, hidden)
+            folderIds.forEach { fileRepository.setFolderHidden(it, hidden) }
+        }
     }
 
     fun archiveSelected(archived: Boolean) {
         val ids = selection.value.toList()
+        val folderIds = folderSelection.value.toList()
         clearSelection()
-        viewModelScope.launch { fileRepository.setFilesArchived(ids, archived) }
+
+        viewModelScope.launch {
+            if (ids.isNotEmpty()) fileRepository.setFilesArchived(ids, archived)
+            folderIds.forEach { fileRepository.setFolderArchived(it, archived) }
+        }
     }
 
     fun moveSelected(targetFolderId: String?) {
         val ids = selection.value.toList()
+        val folderIds = folderSelection.value.toList()
+        val total = ids.size + folderIds.size
         clearSelection()
 
         viewModelScope.launch {
-            when (val result = fileRepository.moveFiles(ids, targetFolderId)) {
-                is AppResult.Success ->
-                    notices.post(UiText.PluralResource(Res.plurals.message_moved_count, ids.size, ids.size))
-
-                is AppResult.Failure -> notices.post(result.error.toUiText())
+            val results = buildList {
+                if (ids.isNotEmpty()) add(fileRepository.moveFiles(ids, targetFolderId))
+                folderIds.forEach { add(fileRepository.moveFolder(it, targetFolderId)) }
             }
+            val failure = results.firstNotNullOfOrNull { it.errorOrNull() }
+
+            notices.post(
+                failure?.toUiText() ?: UiText.PluralResource(
+                    if (folderIds.isEmpty()) Res.plurals.message_moved_count else Res.plurals.message_moved_items_count,
+                    total,
+                    total
+                )
+            )
         }
     }
 
@@ -381,15 +479,29 @@ class SearchViewModel(
 
     fun setSelectedAvailableOffline(available: Boolean) {
         val ids = selection.value.toList()
+        val folderIds = folderSelection.value.toList()
         clearSelection()
-        viewModelScope.launch { makeAvailableOffline(ids, available = available) }
+
+        viewModelScope.launch {
+            val queued = makeAvailableOffline(ids, folderIds, available)
+            if (queued > 0) notices.post(UiText.Resource(Res.string.files_queued_for_download, queued))
+        }
     }
 
     fun trashSelected() {
         val ids = selection.value.toList()
+        val folderIds = folderSelection.value.toList()
         clearSelection()
+
         viewModelScope.launch {
-            withContext(NonCancellable) { trashRepository.moveFilesToTrash(ids) }
+            val failure = withContext(NonCancellable) {
+                buildList {
+                    if (ids.isNotEmpty()) add(trashRepository.moveFilesToTrash(ids))
+                    folderIds.forEach { add(trashRepository.moveFolderToTrash(it)) }
+                }.firstNotNullOfOrNull { it.errorOrNull() }
+            }
+
+            failure?.let { notices.post(it.toUiText()) }
         }
     }
 

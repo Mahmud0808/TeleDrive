@@ -112,6 +112,9 @@ interface FileDao {
     @Query("UPDATE files SET pendingPublish = 0 WHERE id = :id")
     suspend fun clearPendingPublish(id: String)
 
+    @Query("UPDATE files SET pendingPublish = 0 WHERE pendingPublish = 1 AND chatId = :chatId")
+    suspend fun clearPendingPublishIn(chatId: Long)
+
     @Query("SELECT COUNT(*) FROM files WHERE pendingPublish = 1")
     suspend fun pendingPublishCount(): Int
 
@@ -507,7 +510,11 @@ interface FileDao {
     )
     suspend fun trashedFileCounts(folderIds: List<String>, chatId: Long?): List<TrashChildCount>
 
-    @Query("SELECT * FROM files WHERE trashedAt IS NOT NULL AND trashedAt < :threshold")
+    @Query(
+        """SELECT * FROM files WHERE trashedAt IS NOT NULL AND trashedAt < :threshold
+             AND (chatId IS NULL OR chatId NOT IN
+                 (SELECT chatId FROM storage_channels WHERE access != 'OWNER'))"""
+    )
     suspend fun trashOlderThan(threshold: Long): List<FileEntity>
 
     @Query("SELECT * FROM files WHERE trashedAt IS NOT NULL AND chatId IS :chatId")

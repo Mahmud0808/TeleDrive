@@ -61,6 +61,8 @@ interface FileRepository {
         underFolderId: String? = null
     ): Flow<List<DriveFolder>>
 
+    fun observeArchivedTreeIds(): Flow<Set<String>>
+
     fun observeStorageByCategory(): Flow<List<StorageSlice>>
 
     fun observeFolder(id: String): Flow<DriveFolder?>

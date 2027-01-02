@@ -22,6 +22,7 @@ import org.koin.core.module.dsl.singleOf
 import org.koin.core.module.dsl.viewModelOf
 import org.koin.dsl.module
 import com.drdisagree.teledrive.presentation.common.UserNotices
+import com.drdisagree.teledrive.presentation.sharing.DriveSharingViewModel
 
 val sharedUiModule = module {
     singleOf(::PreviewContentResolver)
@@ -33,6 +34,7 @@ val sharedUiModule = module {
     viewModelOf(::PreviewViewModel)
     viewModelOf(::ChannelsViewModel)
     viewModelOf(::CollectionViewModel)
+    viewModelOf(::DriveSharingViewModel)
     viewModelOf(::FilesViewModel)
     viewModelOf(::GalleryViewModel)
     viewModelOf(::HomeViewModel)

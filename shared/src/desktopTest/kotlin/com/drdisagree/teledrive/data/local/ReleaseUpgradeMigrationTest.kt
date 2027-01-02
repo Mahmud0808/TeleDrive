@@ -25,6 +25,7 @@ import com.drdisagree.teledrive.data.local.database.MIGRATION_29_30
 import com.drdisagree.teledrive.data.local.database.MIGRATION_30_31
 import com.drdisagree.teledrive.data.local.database.MIGRATION_31_32
 import com.drdisagree.teledrive.data.local.database.MIGRATION_32_33
+import com.drdisagree.teledrive.data.local.database.MIGRATION_33_34
 import com.drdisagree.teledrive.data.local.database.TeleDriveDatabase
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -92,7 +93,8 @@ class ReleaseUpgradeMigrationTest {
                 MIGRATION_29_30,
                 MIGRATION_30_31,
                 MIGRATION_31_32,
-                MIGRATION_32_33
+                MIGRATION_32_33,
+                MIGRATION_33_34
             )
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)

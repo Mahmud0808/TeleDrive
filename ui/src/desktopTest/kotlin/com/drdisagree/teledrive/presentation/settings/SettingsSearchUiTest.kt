@@ -46,7 +46,6 @@ import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.app_no_results
 import com.drdisagree.teledrive.resources.common_back
 import com.drdisagree.teledrive.resources.files_search
-import com.drdisagree.teledrive.resources.preview_pdf_close_search
 import com.drdisagree.teledrive.resources.settings_backup_folders_title
 import com.drdisagree.teledrive.resources.settings_group_display
 import com.drdisagree.teledrive.resources.settings_language
@@ -86,6 +85,7 @@ class SettingsSearchUiTest {
         val context = SettingsSearchContext(
             preferences = UserPreferences(),
             capabilities = desktopCapabilities,
+            canEdit = true,
             currentDrive = null,
             downloadLocationConfigurable = true,
             revealsDebugLog = true,
@@ -107,9 +107,10 @@ class SettingsSearchUiTest {
                 SettingsScreen(
                     onBack = onBack,
                     onOpenSection = onOpenSection,
-                    searchContent = { query, padding, onSelectSection, onSelectEntry ->
+                    searchContent = { query, scrollState, padding, onSelectSection, onSelectEntry ->
                         SettingsSearchResultsContent(
                             query = query,
+                            scrollState = scrollState,
                             context = context,
                             loading = loading,
                             padding = padding,
@@ -123,11 +124,10 @@ class SettingsSearchUiTest {
     }
 
     @Test
-    fun `search filters, passes targets, hides absent sections, and closes with X`() =
+    fun `search filters, passes targets, hides absent sections, and closes with back`() =
         runDesktopComposeUiTest(width = 480, height = 840) {
             var opened: Pair<SettingsSectionType, String?>? = null
             val searchLabel = runBlocking { getString(Res.string.files_search) }
-            val closeLabel = runBlocking { getString(Res.string.preview_pdf_close_search) }
             val backLabel = runBlocking { getString(Res.string.common_back) }
             val noResultsLabel = runBlocking { getString(Res.string.app_no_results) }
             val pureBlackLabel = runBlocking { getString(Res.string.settings_pure_black) }
@@ -136,18 +136,18 @@ class SettingsSearchUiTest {
 
             setContent { Host(onOpenSection = { section, target -> opened = section to target }) }
             waitForIdle()
+            onNodeWithContentDescription(backLabel).assertDoesNotExist()
             onNodeWithText(appearanceLabel).assertIsDisplayed()
             onNodeWithText(notificationsLabel).assertDoesNotExist()
 
             onNodeWithContentDescription(searchLabel).performClick()
             waitForIdle()
-            onNodeWithContentDescription(backLabel).assertDoesNotExist()
             onNode(hasSetTextAction()).performTextInput("pure black")
             waitForIdle()
             onNodeWithText(pureBlackLabel).performClick()
             assertEquals(SettingsSectionType.APPEARANCE to SettingsSearchEntry.PURE_BLACK.name, opened)
 
-            onNodeWithContentDescription(closeLabel).performClick()
+            onNodeWithContentDescription(backLabel).performClick()
             waitForIdle()
             onNode(hasSetTextAction()).assertDoesNotExist()
             onNodeWithText(appearanceLabel).assertIsDisplayed()
@@ -163,7 +163,7 @@ class SettingsSearchUiTest {
     fun `grouped results show section and group while ungrouped and heading show only section`() =
         runDesktopComposeUiTest(width = 280, height = 840) {
             val searchLabel = runBlocking { getString(Res.string.files_search) }
-            val closeLabel = runBlocking { getString(Res.string.preview_pdf_close_search) }
+            val backLabel = runBlocking { getString(Res.string.common_back) }
             val appearanceLabel = runBlocking { getString(Res.string.settings_section_appearance_title) }
             val displayLabel = runBlocking { getString(Res.string.settings_group_display) }
             val languageLabel = runBlocking { getString(Res.string.settings_language) }
@@ -177,7 +177,7 @@ class SettingsSearchUiTest {
             onNodeWithText(appearanceLabel).assertIsDisplayed()
             onNodeWithText(displayLabel).assertIsDisplayed()
 
-            onNodeWithContentDescription(closeLabel).performClick()
+            onNodeWithContentDescription(backLabel).performClick()
             onNodeWithContentDescription(searchLabel).performClick()
             onNode(hasSetTextAction()).performTextInput("language")
             waitForIdle()
@@ -185,7 +185,7 @@ class SettingsSearchUiTest {
             onNodeWithText(appearanceLabel).assertIsDisplayed()
             onNodeWithText(displayLabel).assertDoesNotExist()
 
-            onNodeWithContentDescription(closeLabel).performClick()
+            onNodeWithContentDescription(backLabel).performClick()
             onNodeWithContentDescription(searchLabel).performClick()
             onNode(hasSetTextAction()).performTextInput("backup folders")
             waitForIdle()

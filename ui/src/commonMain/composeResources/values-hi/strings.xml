@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">बैकअप हो गया</string>
-    <string name="app_drive_recreated">आपकी ड्राइव Telegram में डिलीट कर दी गई थी, इसलिए एक नई खाली ड्राइव बनाई गई</string>
+    <string name="app_drive_recreated">आपके पास कोई ड्राइव नहीं बची थी, इसलिए एक नई खाली ड्राइव बनाई गई</string>
     <string name="app_no_results">कोई नतीजा नहीं</string>
     <string name="app_not_backed_up">बैकअप नहीं हुआ</string>
     <string name="app_nothing_matches_search">आपकी खोज से कुछ नहीं मिला।</string>
@@ -415,6 +415,7 @@
     <string name="files_share_destination_title">शेयर की गई फ़ाइलें यहां सेव करें</string>
     <string name="files_share_needs_local">शेयर करने से पहले ये फ़ाइलें डाउनलोड करें</string>
     <string name="files_show_in_file_manager">फ़ाइल मैनेजर में दिखाएं</string>
+    <string name="files_open_in_telegram">Telegram में खोलें</string>
     <string name="files_sort">क्रम से लगाएं</string>
     <string name="files_sort_ascending">बढ़ते क्रम में</string>
     <string name="files_sort_backup_status">बैकअप स्थिति</string>
@@ -678,7 +679,10 @@
     <string name="channels_no_drives_yet">अभी कोई ड्राइव नहीं</string>
     <string name="channels_open_drive">ड्राइव खोलें</string>
     <string name="channels_opening_drive">ड्राइव खुल रही है</string>
-    <string name="channels_removed_missing">%1$d ड्राइव हटाई गई जिसका चैनल अब मौजूद नहीं है</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="one">%1$d ड्राइव हटाई गई जिसका एक्सेस अब आपके पास नहीं है</item>
+        <item quantity="other">%1$d ड्राइव हटाई गईं जिनका एक्सेस अब आपके पास नहीं है</item>
+    </plurals>
     <string name="channels_rename_drive">ड्राइव का नाम बदलें</string>
     <string name="channels_renames_channel_telegram_well">Telegram में चैनल का नाम भी बदल जाएगा।</string>
     <string name="channels_renaming">नाम बदला जा रहा है</string>
@@ -689,6 +693,31 @@
     <string name="channels_choose_from_device">डिवाइस से चुनें</string>
     <string name="channels_remove_picture">तस्वीर हटाएं</string>
     <string name="channels_updating_picture">तस्वीर अपडेट हो रही है…</string>
+    <string name="channels_share_drive">ड्राइव शेयर करें</string>
+    <string name="channels_leave_drive">ड्राइव छोड़ें</string>
+    <string name="channels_leave_title">%1$s छोड़ें?</string>
+    <string name="channels_leave_message">आप इसकी फ़ाइलें नहीं देख पाएँगे। ड्राइव उसके मालिक के पास रहेगी।</string>
+    <string name="channels_leaving">ड्राइव छोड़ी जा रही है</string>
+    <string name="channels_view_only">केवल देखें</string>
+    <string name="channels_can_edit">संपादन कर सकते हैं</string>
+    <string name="sharing_add_hint">यूज़रनेम या यूज़र ID</string>
+    <string name="sharing_added">ड्राइव में जोड़ा गया</string>
+    <string name="sharing_not_found">इस यूज़रनेम या ID वाला कोई Telegram यूज़र नहीं मिला</string>
+    <string name="sharing_not_allowed">इस व्यक्ति को सीधे नहीं जोड़ा जा सकता। इसके बजाय आमंत्रण लिंक भेजें।</string>
+    <string name="sharing_already_added">इस व्यक्ति के पास पहले से एक्सेस है</string>
+    <string name="sharing_invite_link">आमंत्रण लिंक बनाएँ</string>
+    <string name="sharing_invite_link_note">एक व्यक्ति के लिए, 7 दिन बाद समाप्त</string>
+    <string name="sharing_copy_link">आमंत्रण लिंक कॉपी करें</string>
+    <string name="sharing_link_copied">आमंत्रण लिंक कॉपी हुआ</string>
+    <string name="sharing_people">एक्सेस वाले लोग</string>
+    <string name="sharing_nobody">इस ड्राइव का एक्सेस सिर्फ़ आपके पास है</string>
+    <string name="sharing_remove_access">एक्सेस हटाएँ</string>
+    <string name="sharing_remove_title">%1$s को हटाएँ?</string>
+    <string name="sharing_remove_message">यह व्यक्ति इस ड्राइव का एक्सेस खो देगा।</string>
+    <string name="sharing_edit_title">%1$s को संपादन करने दें?</string>
+    <string name="sharing_edit_message">यह व्यक्ति इस ड्राइव में फ़ाइलें जोड़, बदल और हमेशा के लिए हटा सकेगा।</string>
+    <string name="sharing_allow_editing">संपादन की अनुमति दें</string>
+    <string name="sharing_note">आपके जोड़े गए लोग इस ड्राइव में सब कुछ देख सकते हैं, छिपी, संग्रहीत और ट्रैश की फ़ाइलें भी। एन्क्रिप्ट की गई फ़ाइलें खोलने के लिए उन्हें आपका पासफ़्रेज़ चाहिए।</string>
 
     <!-- Settings home -->
     <string name="settings">सेटिंग्स</string>
@@ -722,7 +751,7 @@
     <string name="settings_rebuild_index_telegram">Telegram से इंडेक्स फिर से बनाएं</string>
     <string name="settings_removes_session_stored_api">सेशन और सेव किए गए API क्रेडेंशियल हटाता है</string>
     <string name="settings_restores_file_list">आपके स्टोरेज चैनल से फ़ाइल लिस्ट रीस्टोर करता है</string>
-    <string name="settings_shown_channels_private_owned">दिखाए गए चैनल प्राइवेट हैं, आपके हैं, और उनका नाम TeleDrive है।</string>
+    <string name="settings_shown_channels_private_owned">दिखाए गए चैनल निजी हैं, TeleDrive नाम के हैं, और आपके हैं या आपके साथ शेयर किए गए हैं।</string>
     <string name="settings_state_connected">कनेक्ट है</string>
     <string name="settings_state_connecting">कनेक्ट हो रहा है</string>
     <string name="settings_state_syncing">सिंक हो रहा है</string>
@@ -1066,6 +1095,8 @@
     <string name="error_invalid_phone">अमान्य फ़ोन नंबर</string>
     <string name="error_key_unreadable">यह डिवाइस अपनी एन्क्रिप्शन की नहीं पढ़ सकता। पहले पासफ़्रेज़ के साथ अपनी की का बैकअप रीस्टोर करें।</string>
     <string name="error_last_drive">यह आपकी अकेली ड्राइव है। इसे डिलीट करने से पहले एक और ड्राइव बनाएं।</string>
+    <string name="error_drive_not_owned">यह केवल इस ड्राइव का मालिक कर सकता है</string>
+    <string name="error_drive_not_editable">आप इस ड्राइव को केवल देख सकते हैं</string>
     <string name="error_no_internet">इंटरनेट कनेक्शन नहीं है</string>
     <string name="error_no_local_copy">फ़ाइल की कोई लोकल कॉपी नहीं है</string>
     <string name="error_no_remote_copy">फ़ाइल की कोई रिमोट कॉपी नहीं है</string>

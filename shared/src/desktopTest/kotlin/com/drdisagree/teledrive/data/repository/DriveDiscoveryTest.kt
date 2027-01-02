@@ -107,7 +107,8 @@ class DriveDiscoveryTest {
         exclusionRepository = unused<ExclusionRepository>(),
         photoPreparer = unused<ChannelPhotoPreparer>(),
         storagePaths = unused<AppStoragePaths>(),
-        driveKeys = harness.driveKeys
+        driveKeys = harness.driveKeys,
+        driveDataCleaner = harness.driveDataCleaner()
     )
 
     private companion object {

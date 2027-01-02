@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">Sauvegardé</string>
-    <string name="app_drive_recreated">Votre Drive a été supprimé dans Telegram, un nouveau Drive vide a donc été créé</string>
+    <string name="app_drive_recreated">Vous n'aviez plus aucun Drive, un nouveau Drive vide a donc été créé</string>
     <string name="app_no_results">Aucun résultat</string>
     <string name="app_not_backed_up">Non sauvegardé</string>
     <string name="app_nothing_matches_search">Aucun élément ne correspond à votre recherche.</string>
@@ -441,6 +441,7 @@
     <string name="files_share_destination_title">Enregistrer les fichiers partagés dans</string>
     <string name="files_share_needs_local">Téléchargez ces fichiers avant de les partager</string>
     <string name="files_show_in_file_manager">Afficher dans le gestionnaire de fichiers</string>
+    <string name="files_open_in_telegram">Ouvrir dans Telegram</string>
     <string name="files_sort">Trier</string>
     <string name="files_sort_ascending">Croissant</string>
     <string name="files_sort_backup_status">État de sauvegarde</string>
@@ -704,7 +705,11 @@
     <string name="channels_no_drives_yet">Aucun Drive pour l'instant</string>
     <string name="channels_open_drive">Ouvrir le Drive</string>
     <string name="channels_opening_drive">Ouverture du Drive</string>
-    <string name="channels_removed_missing">%1$d Drive retiré car son canal n'existe plus</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="one">%1$d Drive retiré, car vous n'y avez plus accès</item>
+        <item quantity="many">%1$d Drives retirés, car vous n'y avez plus accès</item>
+        <item quantity="other">%1$d Drives retirés, car vous n'y avez plus accès</item>
+    </plurals>
     <string name="channels_rename_drive">Renommer le Drive</string>
     <string name="channels_renames_channel_telegram_well">Renomme aussi le canal dans Telegram.</string>
     <string name="channels_renaming">Renommage</string>
@@ -715,6 +720,31 @@
     <string name="channels_choose_from_device">Choisir sur l'appareil</string>
     <string name="channels_remove_picture">Supprimer la photo</string>
     <string name="channels_updating_picture">Mise à jour de la photo…</string>
+    <string name="channels_share_drive">Partager le drive</string>
+    <string name="channels_leave_drive">Quitter le drive</string>
+    <string name="channels_leave_title">Quitter %1$s ?</string>
+    <string name="channels_leave_message">Vous perdez l'accès à ses fichiers. Le drive reste à son propriétaire.</string>
+    <string name="channels_leaving">Départ du drive</string>
+    <string name="channels_view_only">Lecture seule</string>
+    <string name="channels_can_edit">Peut modifier</string>
+    <string name="sharing_add_hint">Nom d'utilisateur ou ID</string>
+    <string name="sharing_added">Ajouté au drive</string>
+    <string name="sharing_not_found">Aucun utilisateur Telegram trouvé avec ce nom ou cet ID</string>
+    <string name="sharing_not_allowed">Cette personne ne peut pas être ajoutée directement. Envoyez-lui un lien d'invitation.</string>
+    <string name="sharing_already_added">Cette personne a déjà accès</string>
+    <string name="sharing_invite_link">Créer un lien d'invitation</string>
+    <string name="sharing_invite_link_note">Valable pour une personne, expire après 7 jours</string>
+    <string name="sharing_copy_link">Copier le lien d'invitation</string>
+    <string name="sharing_link_copied">Lien d'invitation copié</string>
+    <string name="sharing_people">Personnes ayant accès</string>
+    <string name="sharing_nobody">Vous seul avez accès à ce drive</string>
+    <string name="sharing_remove_access">Retirer l'accès</string>
+    <string name="sharing_remove_title">Retirer %1$s ?</string>
+    <string name="sharing_remove_message">Cette personne perd l'accès à ce drive.</string>
+    <string name="sharing_edit_title">Autoriser %1$s à modifier ?</string>
+    <string name="sharing_edit_message">Cette personne pourra ajouter, modifier et supprimer définitivement des fichiers de ce drive.</string>
+    <string name="sharing_allow_editing">Autoriser la modification</string>
+    <string name="sharing_note">Les personnes ajoutées voient tout dans ce drive, y compris les fichiers masqués, archivés et dans la corbeille. Elles ont besoin de votre phrase secrète pour ouvrir les fichiers chiffrés.</string>
 
     <!-- Settings home -->
     <string name="settings">Paramètres</string>
@@ -748,7 +778,7 @@
     <string name="settings_rebuild_index_telegram">Reconstruire l'index depuis Telegram</string>
     <string name="settings_removes_session_stored_api">Supprime la session et les identifiants API enregistrés</string>
     <string name="settings_restores_file_list">Restaure la liste des fichiers depuis votre canal de stockage</string>
-    <string name="settings_shown_channels_private_owned">Les canaux affichés sont privés, vous appartiennent et sont nommés TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Les canaux affichés sont privés, nommés TeleDrive, et vous appartiennent ou sont partagés avec vous.</string>
     <string name="settings_state_connected">Connecté</string>
     <string name="settings_state_connecting">Connexion</string>
     <string name="settings_state_syncing">Synchronisation</string>
@@ -1092,6 +1122,8 @@
     <string name="error_invalid_phone">Numéro de téléphone invalide</string>
     <string name="error_key_unreadable">Cet appareil ne peut pas lire sa clé de chiffrement. Restaurez d'abord la sauvegarde de votre clé avec sa phrase secrète.</string>
     <string name="error_last_drive">C'est votre seul Drive. Créez-en un autre avant de le supprimer.</string>
+    <string name="error_drive_not_owned">Seul le propriétaire de ce drive peut faire cela</string>
+    <string name="error_drive_not_editable">Vous pouvez seulement consulter ce drive</string>
     <string name="error_no_internet">Aucune connexion internet</string>
     <string name="error_no_local_copy">Le fichier n'a pas de copie locale</string>
     <string name="error_no_remote_copy">Le fichier n'a pas de copie distante</string>

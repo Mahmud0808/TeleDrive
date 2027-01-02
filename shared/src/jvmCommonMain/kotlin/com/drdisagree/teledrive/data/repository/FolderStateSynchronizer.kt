@@ -10,6 +10,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.telegram.TelegramUploadEvent
+import com.drdisagree.teledrive.core.telegram.resolveStorageChat
 import com.drdisagree.teledrive.data.local.dao.CaptionOverrideDao
 import com.drdisagree.teledrive.data.local.dao.FolderDao
 import com.drdisagree.teledrive.data.local.dao.FolderTombstoneDao
@@ -58,15 +59,25 @@ class FolderStateSynchronizer(
 
     suspend fun pointIndexAt(messageId: Long) = mutex.withLock { publish(pointIndexAt = messageId) }
 
+    suspend fun canPublish(): Boolean =
+        canPublish(settingsRepository.preferences.first().storageChatId)
+
+    fun canPublish(chatId: Long?): Boolean = driveKeys.canEdit(chatId)
+
     private suspend fun publish(pointIndexAt: Long?) {
         val chatId = storageChatId()
+        if (!driveKeys.canEdit(chatId)) return
+
         val existing = findStateDocuments(chatId)
         var remote: RemoteFolderState? = null
 
         for (document in existing) {
             when (val read = read(document, chatId)) {
                 is RemoteFolderRead.Ok -> remote = combined(remote, read.state)
-                RemoteFolderRead.Unreadable -> SafeLog.w(TAG, "Folder state unreadable, replacing it")
+                RemoteFolderRead.Unreadable -> {
+                    check(!driveKeys.access.isGuest(chatId)) { "Folder state of a shared drive is unreadable" }
+                    SafeLog.w(TAG, "Folder state unreadable, replacing it")
+                }
                 RemoteFolderRead.Unavailable -> error("Folder state download failed")
             }
         }
@@ -136,7 +147,7 @@ class FolderStateSynchronizer(
         }
 
         val sealed = blob.copyOfRange(MAGIC.size, blob.size)
-        return listOfNotNull(driveKeys.ownKey(chatId), driveKeys.sharedKey())
+        return listOfNotNull(driveKeys.ownKey(chatId), driveKeys.sharedKey(chatId))
             .firstNotNullOfOrNull { key ->
                 runCatching { String(streamCrypto.decryptBytes(key, sealed), Charsets.UTF_8) }
                     .getOrNull()
@@ -162,7 +173,7 @@ class FolderStateSynchronizer(
             localOverrides
         )
 
-        if (folderDao.pendingPublishCount() > 0) {
+        if (driveKeys.canEdit(chatId) && folderDao.pendingPublishCount(chatId) > 0) {
             return@withLock FolderStatePull(changedOverrides = changedOverrides)
         }
 
@@ -172,7 +183,7 @@ class FolderStateSynchronizer(
 
     suspend fun hasPendingOverrides(): Boolean {
         val chatId = settingsRepository.preferences.first().storageChatId ?: return false
-        return captionOverrideDao.pendingCount(chatId) > 0
+        return driveKeys.canEdit(chatId) && captionOverrideDao.pendingCount(chatId) > 0
     }
 
     private suspend fun applyOverrides(
@@ -450,7 +461,7 @@ class FolderStateSynchronizer(
 
     private suspend fun storageChatId(): Long {
         val prefs = settingsRepository.preferences.first()
-        val chatId = telegramClient.ensureStorageChat(prefs.storageChatId)
+        val chatId = telegramClient.resolveStorageChat(prefs.storageChatId, driveKeys.access)
         if (chatId != prefs.storageChatId) {
             settingsRepository.update { it.copy(storageChatId = chatId) }
         }

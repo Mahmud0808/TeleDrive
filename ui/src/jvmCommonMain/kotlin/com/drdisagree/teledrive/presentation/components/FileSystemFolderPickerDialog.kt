@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,7 +49,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.presentation.components.glass.GlassAlertDialog
@@ -216,7 +214,7 @@ fun FileSystemFolderPickerDialog(
                         color = MaterialTheme.colorScheme.primary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(bottom = 8.dp)
+                        modifier = Modifier.padding(start = PICKER_ROW_INSET, bottom = 8.dp)
                     )
 
                     Box(
@@ -227,7 +225,7 @@ fun FileSystemFolderPickerDialog(
                     ) {
                         when (val res = resultState) {
                             is FolderListResult.Unreadable -> {
-                                Column(modifier = Modifier.padding(vertical = 12.dp)) {
+                                Column(modifier = Modifier.padding(horizontal = PICKER_ROW_INSET, vertical = 12.dp)) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Icon(
                                             Icons.Filled.Lock,
@@ -260,7 +258,7 @@ fun FileSystemFolderPickerDialog(
                                         text = stringResource(Res.string.common_no_subfolders),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.padding(vertical = 16.dp)
+                                        modifier = Modifier.padding(horizontal = PICKER_ROW_INSET, vertical = 16.dp)
                                     )
                                 } else {
                                     val listState = remember(currentPath) { LazyListState() }
@@ -277,11 +275,7 @@ fun FileSystemFolderPickerDialog(
                                                 Row(
                                                     modifier = Modifier
                                                         .keyboardCollectionItem(keyboard, index)
-                                                        .fillMaxWidth()
-                                                        .clickable(role = Role.Button) {
-                                                            currentPath = item.path
-                                                        }
-                                                        .padding(vertical = 10.dp),
+                                                        .pickerRow { currentPath = item.path },
                                                     verticalAlignment = Alignment.CenterVertically
                                                 ) {
                                                     Icon(

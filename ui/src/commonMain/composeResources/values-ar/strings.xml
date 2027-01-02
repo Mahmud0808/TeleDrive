@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">تم النسخ الاحتياطي</string>
-    <string name="app_drive_recreated">حُذف محرك الأقراص في Telegram، لذا أُنشئ محرك جديد فارغ</string>
+    <string name="app_drive_recreated">لم يتبقَّ لديك أي محرك أقراص، لذا أُنشئ محرك جديد فارغ</string>
     <string name="app_no_results">لا توجد نتائج</string>
     <string name="app_not_backed_up">بلا نسخة احتياطية</string>
     <string name="app_nothing_matches_search">لا شيء يطابق بحثك.</string>
@@ -519,6 +519,7 @@
     <string name="files_share_destination_title">حفظ الملفات المشتركة في</string>
     <string name="files_share_needs_local">نزّل هذه الملفات قبل مشاركتها</string>
     <string name="files_show_in_file_manager">إظهار في مدير الملفات</string>
+    <string name="files_open_in_telegram">فتح في Telegram</string>
     <string name="files_sort">ترتيب</string>
     <string name="files_sort_ascending">تصاعدي</string>
     <string name="files_sort_backup_status">حالة النسخ الاحتياطي</string>
@@ -782,7 +783,14 @@
     <string name="channels_no_drives_yet">لا توجد محركات أقراص بعد</string>
     <string name="channels_open_drive">فتح محرك الأقراص</string>
     <string name="channels_opening_drive">جارٍ فتح محرك الأقراص</string>
-    <string name="channels_removed_missing">تمت إزالة %1$d من محركات الأقراص التي لم تعد قناتها موجودة</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="zero">لم تتم إزالة أي محرك أقراص</item>
+        <item quantity="one">تمت إزالة محرك أقراص واحد لم تعد تملك صلاحية الوصول إليه</item>
+        <item quantity="two">تمت إزالة محركي أقراص لم تعد تملك صلاحية الوصول إليهما</item>
+        <item quantity="few">تمت إزالة %1$d محركات أقراص لم تعد تملك صلاحية الوصول إليها</item>
+        <item quantity="many">تمت إزالة %1$d محرك أقراص لم تعد تملك صلاحية الوصول إليها</item>
+        <item quantity="other">تمت إزالة %1$d محرك أقراص لم تعد تملك صلاحية الوصول إليها</item>
+    </plurals>
     <string name="channels_rename_drive">إعادة تسمية محرك الأقراص</string>
     <string name="channels_renames_channel_telegram_well">يعيد تسمية القناة في Telegram أيضًا.</string>
     <string name="channels_renaming">جارٍ إعادة التسمية</string>
@@ -793,6 +801,31 @@
     <string name="channels_choose_from_device">اختيار من الجهاز</string>
     <string name="channels_remove_picture">إزالة الصورة</string>
     <string name="channels_updating_picture">جارٍ تحديث الصورة…</string>
+    <string name="channels_share_drive">مشاركة القرص</string>
+    <string name="channels_leave_drive">مغادرة القرص</string>
+    <string name="channels_leave_title">مغادرة %1$s؟</string>
+    <string name="channels_leave_message">ستفقد الوصول إلى ملفاته. يبقى القرص لدى مالكه.</string>
+    <string name="channels_leaving">جارٍ مغادرة القرص</string>
+    <string name="channels_view_only">عرض فقط</string>
+    <string name="channels_can_edit">يمكنه التعديل</string>
+    <string name="sharing_add_hint">اسم المستخدم أو المعرّف</string>
+    <string name="sharing_added">تمت الإضافة إلى القرص</string>
+    <string name="sharing_not_found">لم يُعثر على مستخدم Telegram بهذا الاسم أو المعرّف</string>
+    <string name="sharing_not_allowed">لا يمكن إضافة هذا الشخص مباشرة. أرسل إليه رابط دعوة بدلاً من ذلك.</string>
+    <string name="sharing_already_added">لدى هذا الشخص حق الوصول بالفعل</string>
+    <string name="sharing_invite_link">إنشاء رابط دعوة</string>
+    <string name="sharing_invite_link_note">لشخص واحد وتنتهي صلاحيته بعد 7 أيام</string>
+    <string name="sharing_copy_link">نسخ رابط الدعوة</string>
+    <string name="sharing_link_copied">تم نسخ رابط الدعوة</string>
+    <string name="sharing_people">الأشخاص الذين لديهم حق الوصول</string>
+    <string name="sharing_nobody">أنت وحدك من يمكنه الوصول إلى هذا القرص</string>
+    <string name="sharing_remove_access">إزالة حق الوصول</string>
+    <string name="sharing_remove_title">إزالة %1$s؟</string>
+    <string name="sharing_remove_message">سيفقد هذا الشخص الوصول إلى هذا القرص.</string>
+    <string name="sharing_edit_title">السماح لـ %1$s بالتعديل؟</string>
+    <string name="sharing_edit_message">سيتمكن هذا الشخص من إضافة ملفات هذا القرص وتغييرها وحذفها نهائيًا.</string>
+    <string name="sharing_allow_editing">السماح بالتعديل</string>
+    <string name="sharing_note">يمكن لمن تضيفهم رؤية كل ما في هذا القرص، بما في ذلك الملفات المخفية والمؤرشفة والموجودة في المهملات. ويحتاجون إلى عبارة المرور لفتح الملفات المشفّرة.</string>
 
     <!-- Settings home -->
     <string name="settings">الإعدادات</string>
@@ -826,7 +859,7 @@
     <string name="settings_rebuild_index_telegram">إعادة بناء الفهرس من Telegram</string>
     <string name="settings_removes_session_stored_api">يزيل الجلسة وبيانات اعتماد API المحفوظة</string>
     <string name="settings_restores_file_list">يستعيد قائمة الملفات من قناة التخزين</string>
-    <string name="settings_shown_channels_private_owned">القنوات المعروضة خاصة ومملوكة لك وتحمل اسم TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">القنوات المعروضة خاصة واسمها TeleDrive، وهي ملك لك أو تمت مشاركتها معك.</string>
     <string name="settings_state_connected">متصل</string>
     <string name="settings_state_connecting">جارٍ الاتصال</string>
     <string name="settings_state_syncing">جارٍ المزامنة</string>
@@ -1170,6 +1203,8 @@
     <string name="error_invalid_phone">رقم هاتف غير صالح</string>
     <string name="error_key_unreadable">لا يستطيع هذا الجهاز قراءة مفتاح التشفير. استعد النسخة الاحتياطية للمفتاح بعبارة المرور الخاصة بها أولًا.</string>
     <string name="error_last_drive">هذا هو محرك الأقراص الوحيد لديك. أنشئ محركًا آخر قبل حذفه.</string>
+    <string name="error_drive_not_owned">لا يمكن إلا لمالك هذا القرص القيام بذلك</string>
+    <string name="error_drive_not_editable">يمكنك عرض هذا القرص فقط</string>
     <string name="error_no_internet">لا يوجد اتصال بالإنترنت</string>
     <string name="error_no_local_copy">لا توجد نسخة محلية من الملف</string>
     <string name="error_no_remote_copy">لا توجد نسخة بعيدة من الملف</string>

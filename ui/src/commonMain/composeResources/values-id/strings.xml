@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">Dicadangkan</string>
-    <string name="app_drive_recreated">Drive Anda telah dihapus di Telegram, sehingga drive kosong baru telah dibuat</string>
+    <string name="app_drive_recreated">Anda tidak memiliki drive lagi, sehingga drive kosong baru telah dibuat</string>
     <string name="app_no_results">Tidak ada hasil</string>
     <string name="app_not_backed_up">Belum dicadangkan</string>
     <string name="app_nothing_matches_search">Tidak ada yang cocok dengan pencarian Anda.</string>
@@ -407,6 +407,7 @@
     <string name="files_share_destination_title">Simpan file yang dibagikan ke</string>
     <string name="files_share_needs_local">Unduh file ini sebelum membagikannya</string>
     <string name="files_show_in_file_manager">Tampilkan di pengelola file</string>
+    <string name="files_open_in_telegram">Buka di Telegram</string>
     <string name="files_sort">Urutkan</string>
     <string name="files_sort_ascending">Menaik</string>
     <string name="files_sort_backup_status">Status cadangan</string>
@@ -676,7 +677,10 @@
     <string name="channels_no_drives_yet">Belum ada drive</string>
     <string name="channels_open_drive">Buka drive</string>
     <string name="channels_opening_drive">Membuka drive</string>
-    <string name="channels_removed_missing">%1$d drive dihapus karena channelnya sudah tidak ada</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="one">%1$d drive dihapus karena Anda tidak lagi memiliki akses</item>
+        <item quantity="other">%1$d drive dihapus karena Anda tidak lagi memiliki akses</item>
+    </plurals>
     <string name="channels_rename_drive">Ganti nama drive</string>
     <string name="channels_renames_channel_telegram_well">Ini juga akan mengganti nama channelnya langsung di Telegram.</string>
     <string name="channels_renaming">Mengganti nama</string>
@@ -687,6 +691,31 @@
     <string name="channels_choose_from_device">Pilih dari perangkat</string>
     <string name="channels_remove_picture">Hapus gambar</string>
     <string name="channels_updating_picture">Memperbarui gambar…</string>
+    <string name="channels_share_drive">Bagikan drive</string>
+    <string name="channels_leave_drive">Keluar dari drive</string>
+    <string name="channels_leave_title">Keluar dari %1$s?</string>
+    <string name="channels_leave_message">Anda kehilangan akses ke filenya. Drive tetap milik pemiliknya.</string>
+    <string name="channels_leaving">Keluar dari drive</string>
+    <string name="channels_view_only">Hanya lihat</string>
+    <string name="channels_can_edit">Dapat mengedit</string>
+    <string name="sharing_add_hint">Nama pengguna atau ID</string>
+    <string name="sharing_added">Ditambahkan ke drive</string>
+    <string name="sharing_not_found">Tidak ada pengguna Telegram dengan nama pengguna atau ID itu</string>
+    <string name="sharing_not_allowed">Orang ini tidak bisa ditambahkan langsung. Kirim tautan undangan saja.</string>
+    <string name="sharing_already_added">Orang ini sudah memiliki akses</string>
+    <string name="sharing_invite_link">Buat tautan undangan</string>
+    <string name="sharing_invite_link_note">Berlaku untuk satu orang dan kedaluwarsa setelah 7 hari</string>
+    <string name="sharing_copy_link">Salin tautan undangan</string>
+    <string name="sharing_link_copied">Tautan undangan disalin</string>
+    <string name="sharing_people">Orang yang memiliki akses</string>
+    <string name="sharing_nobody">Hanya Anda yang memiliki akses ke drive ini</string>
+    <string name="sharing_remove_access">Hapus akses</string>
+    <string name="sharing_remove_title">Hapus %1$s?</string>
+    <string name="sharing_remove_message">Orang ini kehilangan akses ke drive ini.</string>
+    <string name="sharing_edit_title">Izinkan %1$s mengedit?</string>
+    <string name="sharing_edit_message">Orang ini dapat menambah, mengubah, dan menghapus permanen file di drive ini.</string>
+    <string name="sharing_allow_editing">Izinkan mengedit</string>
+    <string name="sharing_note">Orang yang Anda tambahkan dapat melihat semua isi drive ini, termasuk file tersembunyi, diarsipkan, dan di sampah. Mereka memerlukan frasa sandi Anda untuk membuka file terenkripsi.</string>
 
     <!-- Settings home -->
     <string name="settings">Pengaturan</string>
@@ -720,7 +749,7 @@
     <string name="settings_rebuild_index_telegram">Bangun ulang indeks dari Telegram</string>
     <string name="settings_removes_session_stored_api">Hapus sesi dan kredensial API yang tersimpan</string>
     <string name="settings_restores_file_list">Pulihkan daftar file dari channel penyimpanan Anda</string>
-    <string name="settings_shown_channels_private_owned">Channel yang ditampilkan adalah channel pribadi milik Anda sendiri dan bernama TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Saluran yang ditampilkan bersifat pribadi, bernama TeleDrive, dan milik Anda atau dibagikan kepada Anda.</string>
     <string name="settings_state_connected">Terhubung</string>
     <string name="settings_state_connecting">Menghubungkan</string>
     <string name="settings_state_syncing">Menyinkronkan</string>
@@ -1064,6 +1093,8 @@
     <string name="error_invalid_phone">Nomor telepon tidak valid</string>
     <string name="error_key_unreadable">Perangkat ini tidak dapat membaca kunci enkripsi Anda. Pulihkan terlebih dahulu cadangan kunci menggunakan frasa sandi Anda.</string>
     <string name="error_last_drive">Ini adalah satu-satunya drive yang Anda miliki. Buat drive lain terlebih dahulu sebelum menghapus ini.</string>
+    <string name="error_drive_not_owned">Hanya pemilik drive ini yang dapat melakukannya</string>
+    <string name="error_drive_not_editable">Anda hanya dapat melihat drive ini</string>
     <string name="error_no_internet">Tidak ada koneksi internet</string>
     <string name="error_no_local_copy">File ini tidak memiliki salinan lokal</string>
     <string name="error_no_remote_copy">File ini tidak memiliki salinan remote (cloud)</string>

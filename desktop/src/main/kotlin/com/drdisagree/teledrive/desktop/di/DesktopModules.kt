@@ -34,7 +34,9 @@ import com.drdisagree.teledrive.core.proxy.ProxyProbe
 import com.drdisagree.teledrive.core.publish.PublishOutboxDrainer
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.security.AppLockManager
+import com.drdisagree.teledrive.core.telegram.DesktopDriveMembersClient
 import com.drdisagree.teledrive.core.telegram.DesktopTelegramClient
+import com.drdisagree.teledrive.core.telegram.DriveMembersClient
 import com.drdisagree.teledrive.core.telegram.TdlibDatabaseKeyProvider
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramPacer
@@ -73,6 +75,7 @@ import com.drdisagree.teledrive.data.local.database.MIGRATION_29_30
 import com.drdisagree.teledrive.data.local.database.MIGRATION_30_31
 import com.drdisagree.teledrive.data.local.database.MIGRATION_31_32
 import com.drdisagree.teledrive.data.local.database.MIGRATION_32_33
+import com.drdisagree.teledrive.data.local.database.MIGRATION_33_34
 import com.drdisagree.teledrive.data.local.database.MIGRATION_2_3
 import com.drdisagree.teledrive.data.local.database.MIGRATION_3_4
 import com.drdisagree.teledrive.data.local.database.MIGRATION_4_5
@@ -190,9 +193,10 @@ val desktopModule = module {
     singleOf(::DesktopLocalDataWiper) bind LocalDataWiper::class
     singleOf(::DesktopPublishScheduler) bind PublishScheduler::class
 
-    single<TelegramClient> {
+    single {
         DesktopTelegramClient(get(), get(), get(), BuildInfo.VERSION)
-    }
+    } bind TelegramClient::class
+    singleOf(::DesktopDriveMembersClient) bind DriveMembersClient::class
 
     single<DataStore<Preferences>> {
         val storagePaths = get<AppStoragePaths>()
@@ -240,7 +244,8 @@ val desktopModule = module {
                 MIGRATION_29_30,
                 MIGRATION_30_31,
                 MIGRATION_31_32,
-                MIGRATION_32_33
+                MIGRATION_32_33,
+                MIGRATION_33_34
             )
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)

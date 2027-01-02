@@ -57,6 +57,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.SortDirection
+import com.drdisagree.teledrive.presentation.channels.driveAccessLabel
 import com.drdisagree.teledrive.presentation.collection.CollectionType
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.common.add
@@ -69,6 +70,7 @@ import com.drdisagree.teledrive.presentation.components.FileThumbnail
 import com.drdisagree.teledrive.presentation.components.FolderGlyph
 import com.drdisagree.teledrive.presentation.components.HorizontalScrollbar
 import com.drdisagree.teledrive.presentation.components.IconTooltip
+import com.drdisagree.teledrive.presentation.components.LocalCanEdit
 import com.drdisagree.teledrive.presentation.components.PermissionWarningCard
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
@@ -133,6 +135,7 @@ fun HomeScreen(
     val lifecycleOwner = LocalLifecycleOwner.current
     val permissionRequester = LocalPermissionRequester.current
     val capabilities = LocalPlatformCapabilities.current
+    val canEdit = LocalCanEdit.current
 
     val lockedFiles by viewModel.lockedFilesPrompt.collectAsStateWithLifecycle()
     if (lockedFiles > 0) {
@@ -187,6 +190,16 @@ fun HomeScreen(
             LargeFlexibleTopAppBar(
                 title = { Text(stringResource(Res.string.app_name)) },
                 subtitle = {
+                    val access = state.activeChannel?.access?.let { driveAccessLabel(it) }
+
+                    AnimatedVisibility(
+                        visible = status == null && access != null,
+                        enter = fadeIn() + expandVertically(),
+                        exit = fadeOut() + shrinkVertically()
+                    ) {
+                        Text(access.orEmpty())
+                    }
+
                     AnimatedVisibility(
                         visible = status != null,
                         enter = fadeIn() + expandVertically(),
@@ -248,7 +261,7 @@ fun HomeScreen(
         if (state.loading) {
             HomeSkeleton(
                 sections = sections,
-                showBackupCard = capabilities.supportsAutoBackup,
+                showBackupCard = capabilities.supportsAutoBackup && canEdit,
                 contentPadding = padding.add(
                     horizontal = 16.dp,
                     top = 8.dp,
@@ -286,7 +299,7 @@ fun HomeScreen(
                     }
                 }
 
-                if (capabilities.supportsAutoBackup) {
+                if (capabilities.supportsAutoBackup && canEdit) {
                     item(key = "backup") {
                         Column(Modifier.animateItem()) {
                             BackupCard(
@@ -438,8 +451,8 @@ fun HomeScreen(
                             EmptyState(
                                 icon = Icons.Outlined.FolderOff,
                                 title = stringResource(Res.string.files_nothing_here_yet),
-                                description = stringResource(Res.string.files_back_import_appear),
-                                actionLabel = stringResource(Res.string.files_add_files),
+                                description = stringResource(Res.string.files_back_import_appear).takeIf { canEdit },
+                                actionLabel = stringResource(Res.string.files_add_files).takeIf { canEdit },
                                 onAction = onOpenAllFiles
                             )
                         }
@@ -449,8 +462,9 @@ fun HomeScreen(
                 item(key = "collections") {
                     Column(Modifier.animateItem()) {
                         CollectionLinks(
-                            showArchived = state.showArchivedSection,
-                            showHidden = state.showHiddenSection,
+                            showArchived = state.showArchivedSection && canEdit,
+                            showHidden = state.showHiddenSection && canEdit,
+                            showTrash = canEdit,
                             activeTransferCount = state.activeTransferCount,
                             offlineBytes = state.offlineBytes,
                             onOpenCollection = onOpenCollection,

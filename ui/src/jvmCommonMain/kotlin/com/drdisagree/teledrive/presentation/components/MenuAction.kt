@@ -11,3 +11,11 @@ data class MenuAction(
     val children: List<MenuAction> = emptyList(),
     val onClick: () -> Unit = {}
 )
+
+internal fun MenuAction.thenRun(after: () -> Unit): MenuAction = copy(
+    children = children.map { it.thenRun(after) },
+    onClick = {
+        onClick()
+        after()
+    }
+)

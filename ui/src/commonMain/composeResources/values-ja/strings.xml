@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">バックアップ済み</string>
-    <string name="app_drive_recreated">ドライブが Telegram で削除されたため、新しい空のドライブを作成しました</string>
+    <string name="app_drive_recreated">ドライブがなくなったため、新しい空のドライブを作成しました</string>
     <string name="app_no_results">結果なし</string>
     <string name="app_not_backed_up">バックアップされていません</string>
     <string name="app_nothing_matches_search">検索に一致する項目はありません。</string>
@@ -389,6 +389,7 @@
     <string name="files_share_destination_title">共有ファイルの保存先</string>
     <string name="files_share_needs_local">共有する前にこれらのファイルをダウンロードしてください</string>
     <string name="files_show_in_file_manager">ファイルマネージャーで表示</string>
+    <string name="files_open_in_telegram">Telegram で開く</string>
     <string name="files_sort">並べ替え</string>
     <string name="files_sort_ascending">昇順</string>
     <string name="files_sort_backup_status">バックアップ状態</string>
@@ -652,7 +653,9 @@
     <string name="channels_no_drives_yet">ドライブはまだありません</string>
     <string name="channels_open_drive">ドライブを開く</string>
     <string name="channels_opening_drive">ドライブを開いています</string>
-    <string name="channels_removed_missing">チャンネルが存在しないドライブを %1$d 件削除しました</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="other">アクセスできなくなったドライブを %1$d 件削除しました</item>
+    </plurals>
     <string name="channels_rename_drive">ドライブ名を変更</string>
     <string name="channels_renames_channel_telegram_well">Telegram のチャンネル名も変更されます。</string>
     <string name="channels_renaming">名前を変更中</string>
@@ -663,6 +666,31 @@
     <string name="channels_choose_from_device">デバイスから選択</string>
     <string name="channels_remove_picture">画像を削除</string>
     <string name="channels_updating_picture">画像を更新中…</string>
+    <string name="channels_share_drive">ドライブを共有</string>
+    <string name="channels_leave_drive">ドライブから退出</string>
+    <string name="channels_leave_title">%1$s から退出しますか？</string>
+    <string name="channels_leave_message">ファイルにアクセスできなくなります。ドライブは所有者のもとに残ります。</string>
+    <string name="channels_leaving">ドライブから退出しています</string>
+    <string name="channels_view_only">閲覧のみ</string>
+    <string name="channels_can_edit">編集可</string>
+    <string name="sharing_add_hint">ユーザー名またはユーザー ID</string>
+    <string name="sharing_added">ドライブに追加しました</string>
+    <string name="sharing_not_found">そのユーザー名または ID の Telegram ユーザーは見つかりませんでした</string>
+    <string name="sharing_not_allowed">この人は直接追加できません。代わりに招待リンクを送ってください。</string>
+    <string name="sharing_already_added">この人はすでにアクセスできます</string>
+    <string name="sharing_invite_link">招待リンクを作成</string>
+    <string name="sharing_invite_link_note">1 人用で、7 日後に期限切れになります</string>
+    <string name="sharing_copy_link">招待リンクをコピー</string>
+    <string name="sharing_link_copied">招待リンクをコピーしました</string>
+    <string name="sharing_people">アクセスできる人</string>
+    <string name="sharing_nobody">このドライブにアクセスできるのはあなただけです</string>
+    <string name="sharing_remove_access">アクセス権を削除</string>
+    <string name="sharing_remove_title">%1$s を削除しますか？</string>
+    <string name="sharing_remove_message">この人はドライブにアクセスできなくなります。</string>
+    <string name="sharing_edit_title">%1$s に編集を許可しますか？</string>
+    <string name="sharing_edit_message">このドライブのファイルを追加、変更、完全に削除できるようになります。</string>
+    <string name="sharing_allow_editing">編集を許可</string>
+    <string name="sharing_note">追加した人は、非表示、アーカイブ済み、ゴミ箱のファイルを含め、このドライブのすべてを見られます。暗号化されたファイルを開くにはあなたのパスフレーズが必要です。</string>
 
     <!-- Settings home -->
     <string name="settings">設定</string>
@@ -696,7 +724,7 @@
     <string name="settings_rebuild_index_telegram">Telegram からインデックスを再構築</string>
     <string name="settings_removes_session_stored_api">セッションと保存された API 認証情報を削除します</string>
     <string name="settings_restores_file_list">保存用チャンネルからファイル一覧を復元します</string>
-    <string name="settings_shown_channels_private_owned">表示されるのは、あなたが所有する TeleDrive という名前の非公開チャンネルです。</string>
+    <string name="settings_shown_channels_private_owned">表示されるのは TeleDrive という名前の非公開チャンネルで、あなたが所有しているか、あなたと共有されているものです。</string>
     <string name="settings_state_connected">接続済み</string>
     <string name="settings_state_connecting">接続中</string>
     <string name="settings_state_syncing">同期中</string>
@@ -1040,6 +1068,8 @@
     <string name="error_invalid_phone">電話番号が無効です</string>
     <string name="error_key_unreadable">このデバイスは暗号化キーを読み取れません。先にパスフレーズを使ってキーのバックアップを復元してください。</string>
     <string name="error_last_drive">これは唯一のドライブです。削除する前に別のドライブを作成してください。</string>
+    <string name="error_drive_not_owned">この操作はドライブの所有者だけが行えます</string>
+    <string name="error_drive_not_editable">このドライブは閲覧のみ可能です</string>
     <string name="error_no_internet">インターネットに接続されていません</string>
     <string name="error_no_local_copy">ファイルのローカルコピーがありません</string>
     <string name="error_no_remote_copy">ファイルのリモートコピーがありません</string>

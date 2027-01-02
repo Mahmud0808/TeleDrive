@@ -6,6 +6,8 @@ import com.drdisagree.teledrive.resources.error_authentication_failed
 import com.drdisagree.teledrive.resources.error_backup_folders_unreadable
 import com.drdisagree.teledrive.resources.error_backup_running
 import com.drdisagree.teledrive.resources.error_channel_limit
+import com.drdisagree.teledrive.resources.error_drive_not_editable
+import com.drdisagree.teledrive.resources.error_drive_not_owned
 import com.drdisagree.teledrive.resources.error_encryption_failed
 import com.drdisagree.teledrive.resources.error_file_too_large
 import com.drdisagree.teledrive.resources.error_folder_exists
@@ -64,6 +66,8 @@ fun AppError.toUiText(): UiText = when (this) {
     is AppError.BackupAlreadyRunning -> UiText.Resource(Res.string.error_backup_running)
     is AppError.NoRemoteCopy -> UiText.Resource(Res.string.error_no_remote_copy)
     is AppError.NoLocalCopy -> UiText.Resource(Res.string.error_no_local_copy)
+    is AppError.DriveNotEditable -> UiText.Resource(Res.string.error_drive_not_editable)
+    is AppError.DriveNotOwned -> UiText.Resource(Res.string.error_drive_not_owned)
     is AppError.LastDriveRemaining -> UiText.Resource(Res.string.error_last_drive)
     is AppError.ChannelLimitReached -> UiText.Resource(Res.string.error_channel_limit)
     is AppError.InvalidApiCredentials -> UiText.Resource(Res.string.error_invalid_api)

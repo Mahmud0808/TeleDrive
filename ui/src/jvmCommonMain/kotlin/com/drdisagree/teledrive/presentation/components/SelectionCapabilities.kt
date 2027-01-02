@@ -2,6 +2,7 @@ package com.drdisagree.teledrive.presentation.components
 
 import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.domain.model.DriveFile
+import com.drdisagree.teledrive.presentation.common.TelegramMessageLink
 
 data class SelectionCapabilities(
     val canUpload: Boolean = false,
@@ -11,7 +12,8 @@ data class SelectionCapabilities(
     val anyUnfavorited: Boolean = false,
     val canEditNote: Boolean = false,
     val soleLocalPath: String? = null,
-    val soleFolderId: String? = null
+    val soleFolderId: String? = null,
+    val soleTelegramLink: TelegramMessageLink? = null
 ) {
     companion object {
         fun of(files: List<DriveFile>): SelectionCapabilities = SelectionCapabilities(
@@ -22,7 +24,8 @@ data class SelectionCapabilities(
             anyUnfavorited = files.any { !it.isFavorite },
             canEditNote = files.singleOrNull()?.let { MimeTypes.isText(it.mimeType) } == true,
             soleLocalPath = files.singleOrNull()?.localPath,
-            soleFolderId = files.singleOrNull()?.takeUnless { it.isArchived }?.folderId
+            soleFolderId = files.singleOrNull()?.takeUnless { it.isArchived }?.folderId,
+            soleTelegramLink = files.singleOrNull()?.let(TelegramMessageLink::of)
         )
     }
 }

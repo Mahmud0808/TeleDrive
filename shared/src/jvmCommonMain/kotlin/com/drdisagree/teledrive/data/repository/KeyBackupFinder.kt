@@ -56,11 +56,14 @@ class KeyBackupFinder(
 
     private fun mustExist(chatId: Long, ownKey: Boolean): Boolean =
         if (ownKey) driveKeys.usesOwnKey(chatId) && !driveKeys.hasOwnKey(chatId)
-        else driveKeys.usesSharedKey(chatId) && !driveKeys.hasSharedKey()
+        else driveKeys.usesSharedKey(chatId) && !driveKeys.hasSharedKey(chatId)
 
-    private suspend fun otherDrives(chatId: Long): List<Long> =
-        channelDao.all().map { it.chatId }
-            .filter { it != chatId && !driveKeys.usesOwnKey(it) }
+    private suspend fun otherDrives(chatId: Long): List<Long> {
+        if (driveKeys.access.isGuest(chatId)) return emptyList()
+
+        return channelDao.all().map { it.chatId }
+            .filter { it != chatId && !driveKeys.usesOwnKey(it) && !driveKeys.access.isGuest(it) }
+    }
 
     private suspend fun sharedIn(drives: List<Long>): RemoteDocument? =
         drives.firstNotNullOfOrNull { backupIn(it, ownKey = false, readAll = false) }

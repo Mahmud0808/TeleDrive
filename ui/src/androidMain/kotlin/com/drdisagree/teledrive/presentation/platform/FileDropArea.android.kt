@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 actual fun FileDropArea(
     onDropped: (List<String>) -> Unit,
     modifier: Modifier,
+    enabled: Boolean,
     content: @Composable () -> Unit
 ) {
     Box(modifier = modifier) {

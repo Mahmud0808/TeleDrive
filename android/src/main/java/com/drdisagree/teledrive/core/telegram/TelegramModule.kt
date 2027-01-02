@@ -6,5 +6,6 @@ import org.koin.dsl.module
 
 val telegramModule = module {
     singleOf(::TdLibTelegramClient) bind TelegramClient::class
+    singleOf(::TdLibDriveMembersClient) bind DriveMembersClient::class
     singleOf(::TelegramPacer)
 }

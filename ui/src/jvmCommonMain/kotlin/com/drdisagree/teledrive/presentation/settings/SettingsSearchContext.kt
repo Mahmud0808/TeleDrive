@@ -8,6 +8,7 @@ import com.drdisagree.teledrive.presentation.platform.PlatformCapabilities
 data class SettingsSearchContext(
     val preferences: UserPreferences,
     val capabilities: PlatformCapabilities,
+    val canEdit: Boolean,
     val currentDrive: DriveChannel?,
     val downloadLocationConfigurable: Boolean,
     val revealsDebugLog: Boolean,

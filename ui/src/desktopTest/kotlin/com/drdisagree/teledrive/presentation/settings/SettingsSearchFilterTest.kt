@@ -117,6 +117,7 @@ class SettingsSearchFilterTest {
     ) = SettingsSearchContext(
         preferences = preferences,
         capabilities = capabilities,
+        canEdit = true,
         currentDrive = currentDrive,
         downloadLocationConfigurable = downloadLocationConfigurable,
         revealsDebugLog = revealsDebugLog,

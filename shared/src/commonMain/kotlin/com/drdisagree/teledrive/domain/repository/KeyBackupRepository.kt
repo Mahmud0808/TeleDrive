@@ -10,4 +10,6 @@ interface KeyBackupRepository {
 
     /** Stored in plaintext, so it can be read without the passphrase. */
     suspend fun backupHint(chatId: Long): AppResult<String?>
+
+    suspend fun copyIntoDrive(chatId: Long): AppResult<Unit>
 }

@@ -12,18 +12,19 @@ import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.app_drive_recreated
 import com.drdisagree.teledrive.resources.channels_creating_drive
 import com.drdisagree.teledrive.resources.channels_deleting
+import com.drdisagree.teledrive.resources.channels_leaving
 import com.drdisagree.teledrive.resources.channels_looking_for_drives
 import com.drdisagree.teledrive.resources.channels_opening_drive
 import com.drdisagree.teledrive.resources.channels_removed_missing
 import com.drdisagree.teledrive.resources.channels_renaming
 import com.drdisagree.teledrive.resources.channels_updating_picture
 import com.drdisagree.teledrive.resources.message_created_drive
-import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -38,8 +39,8 @@ class ChannelsViewModel(
     private val _working = MutableStateFlow<UiText?>(null)
     val working: StateFlow<UiText?> = _working.asStateFlow()
 
-    private val _messages = MutableSharedFlow<UiText>(extraBufferCapacity = 4)
-    val messages = _messages.asSharedFlow()
+    private val _messages = Channel<UiText>(Channel.BUFFERED)
+    val messages = _messages.receiveAsFlow()
 
     init {
         refresh()
@@ -48,8 +49,8 @@ class ChannelsViewModel(
     fun refresh() = run(UiText.Resource(Res.string.channels_looking_for_drives)) {
         val pruned = channelRepository.pruneDeleted()
         if (pruned is AppResult.Success && pruned.value > 0) {
-            _messages.tryEmit(
-                UiText.Resource(Res.string.channels_removed_missing, pruned.value)
+            _messages.trySend(
+                UiText.PluralResource(Res.plurals.channels_removed_missing, pruned.value, pruned.value)
             )
         }
 
@@ -58,7 +59,7 @@ class ChannelsViewModel(
             channelRepository.create(DEFAULT_DRIVE_LABEL).let { created ->
                 if (created is AppResult.Success) {
                     channelRepository.switchTo(created.value.chatId)
-                    _messages.tryEmit(UiText.Resource(Res.string.app_drive_recreated))
+                    _messages.trySend(UiText.Resource(Res.string.app_drive_recreated))
                 }
             }
         }
@@ -69,7 +70,7 @@ class ChannelsViewModel(
     fun create(label: String) = run(UiText.Resource(Res.string.channels_creating_drive)) {
         when (val result = channelRepository.create(label)) {
             is AppResult.Success -> {
-                _messages.tryEmit(
+                _messages.trySend(
                     UiText.Resource(Res.string.message_created_drive,
                         result.value.displayName
                     )
@@ -104,7 +105,7 @@ class ChannelsViewModel(
     }
 
     fun notify(message: UiText) {
-        _messages.tryEmit(message)
+        _messages.trySend(message)
     }
 
     fun setBackupPaused(chatId: Long, paused: Boolean) {
@@ -114,8 +115,9 @@ class ChannelsViewModel(
         }
     }
 
-    fun deleteRemotely(chatId: Long) = run(UiText.Resource(Res.string.channels_deleting)) {
-        channelRepository.deleteRemotely(chatId)
+    fun remove(channel: DriveChannel) {
+        val label = if (channel.owned) Res.string.channels_deleting else Res.string.channels_leaving
+        run(UiText.Resource(label)) { channelRepository.deleteRemotely(channel.chatId) }
     }
 
     private fun run(label: UiText, block: suspend () -> AppResult<*>) {
@@ -125,7 +127,7 @@ class ChannelsViewModel(
         viewModelScope.launch {
             val result = block()
             _working.value = null
-            if (result is AppResult.Failure) _messages.tryEmit(result.error.toUiText())
+            if (result is AppResult.Failure) _messages.trySend(result.error.toUiText())
         }
     }
 

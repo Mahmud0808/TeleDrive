@@ -51,6 +51,11 @@ object VlcPlayback {
                 bundle.libraries.absolutePath
             )
 
+            // libvlc links to @rpath/libvlccore.dylib but has no rpath, so core must already be loaded
+            if (RuntimeUtil.isMac()) {
+                NativeLibrary.getInstance(RuntimeUtil.getLibVlcCoreLibraryName())
+            }
+
             MediaPlayerFactory(null as NativeDiscovery?, LIBVLC_ARGS)
         } else {
             MediaPlayerFactory(NativeDiscovery(), LIBVLC_ARGS)

@@ -171,6 +171,7 @@ class SearchFreeUpSpaceTest {
                 showArchived: Boolean,
                 underFolderId: String?
             ) = flowOf(emptyList<DriveFolder>())
+            override fun observeArchivedTreeIds() = flowOf(emptySet<String>())
             override fun pagedFiles(spec: FileQuerySpec) = flowOf(PagingData.from(listOf(file)))
             override fun observeFilesByIds(ids: List<String>) = flowOf(listOf(file).filter { it.id in ids })
             override suspend fun deleteLocalCopy(ids: List<String>): AppResult<LocalCleanup> {

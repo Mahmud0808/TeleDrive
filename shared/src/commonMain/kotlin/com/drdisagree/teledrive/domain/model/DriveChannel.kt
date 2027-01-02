@@ -17,18 +17,23 @@ data class DriveChannel(
     val isActive: Boolean,
     val isIndexed: Boolean,
     val lastOpenedAt: Long,
-    val lockedFiles: Int = 0
+    val lockedFiles: Int = 0,
+    val access: DriveAccess = DriveAccess.OWNER,
+    val canEdit: Boolean = true
 ) {
 
     /** The part the user chose, empty for a drive that was never named. */
     val label: String
         get() = title.removePrefix(DRIVE_PREFIX).trim()
 
+    val owned: Boolean
+        get() = access == DriveAccess.OWNER
+
     val activeBackupFolders: Set<String>
         get() = backupFolders - pausedBackupFolders
 
     val backingUpFolders: Set<String>
-        get() = if (backupPaused) emptySet() else activeBackupFolders
+        get() = if (backupPaused || !canEdit) emptySet() else activeBackupFolders
 
     val displayName: String
         get() = displayNameOf(title)

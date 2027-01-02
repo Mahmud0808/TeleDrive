@@ -86,6 +86,11 @@ class AppViewModel(
         .distinctUntilChanged()
         .flatMapLatest { watch -> if (watch) powerSaveMonitor.powerSaving else flowOf(false) }
 
+    val canEdit: StateFlow<Boolean> = channelRepository.observeChannels()
+        .map { channels -> channels.firstOrNull { it.isActive }?.canEdit ?: true }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
     val uiState: StateFlow<AppUiState> = combine(
         settingsRepository.preferences,
         appLockManager.locked,
@@ -116,6 +121,17 @@ class AppViewModel(
             val started = telegramAuthRepository.startFromStoredCredentials()
             if (started is AppResult.Failure) _sessionBroken.value = true
         }
+
+        channelRepository.lostDrives()
+            .filter { driveReady }
+            .onEach {
+                if (channelRepository.activeDriveMissing()) {
+                    _driveMissing.tryEmit(Unit)
+                } else {
+                    channelRepository.pruneDeleted()
+                }
+            }
+            .launchIn(viewModelScope)
 
         checkForUpdate()
 

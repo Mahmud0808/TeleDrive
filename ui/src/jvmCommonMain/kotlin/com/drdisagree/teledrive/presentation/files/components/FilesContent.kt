@@ -38,6 +38,7 @@ import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderGridItem
 import com.drdisagree.teledrive.presentation.components.FolderRow
 import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
+import com.drdisagree.teledrive.presentation.components.LocalCanEdit
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.pinchZoom
@@ -181,7 +182,7 @@ internal fun FilesContent(
         onPaste = viewModel::paste,
         onBack = onBack,
         onClear = if (state.selectionMode) viewModel::clearSelection else null
-    )
+    ).editableIf(LocalCanEdit.current)
 
     val dragSelect = rememberDragSelect(
         gridState = gridState,

@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">מגובה</string>
-    <string name="app_drive_recreated">הכונן שלך נמחק ב־Telegram, אז נוצר כונן ריק חדש</string>
+    <string name="app_drive_recreated">לא נשאר לך אף כונן, אז נוצר כונן ריק חדש</string>
     <string name="app_no_results">אין תוצאות</string>
     <string name="app_not_backed_up">לא מגובה</string>
     <string name="app_nothing_matches_search">אין תוצאות לחיפוש שלך.</string>
@@ -415,6 +415,7 @@
     <string name="files_share_destination_title">שמירת קבצים משותפים ב</string>
     <string name="files_share_needs_local">הורד את הקבצים האלה לפני השיתוף</string>
     <string name="files_show_in_file_manager">הצגה במנהל הקבצים</string>
+    <string name="files_open_in_telegram">פתיחה ב־Telegram</string>
     <string name="files_sort">מיון</string>
     <string name="files_sort_ascending">עולה</string>
     <string name="files_sort_backup_status">מצב גיבוי</string>
@@ -678,7 +679,10 @@
     <string name="channels_no_drives_yet">אין עדיין כוננים</string>
     <string name="channels_open_drive">פתיחת כונן</string>
     <string name="channels_opening_drive">פותח כונן</string>
-    <string name="channels_removed_missing">הוסר כונן %1$d שהערוץ שלו כבר לא קיים</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="one">הוסר כונן %1$d שכבר אין לך גישה אליו</item>
+        <item quantity="other">הוסרו %1$d כוננים שכבר אין לך גישה אליהם</item>
+    </plurals>
     <string name="channels_rename_drive">שינוי שם כונן</string>
     <string name="channels_renames_channel_telegram_well">משנה גם את שם הערוץ ב־Telegram.</string>
     <string name="channels_renaming">משנה שם</string>
@@ -689,6 +693,31 @@
     <string name="channels_choose_from_device">בחירה מהמכשיר</string>
     <string name="channels_remove_picture">הסרת תמונה</string>
     <string name="channels_updating_picture">מעדכן תמונה…</string>
+    <string name="channels_share_drive">שיתוף הכונן</string>
+    <string name="channels_leave_drive">יציאה מהכונן</string>
+    <string name="channels_leave_title">לצאת מ־%1$s?</string>
+    <string name="channels_leave_message">תאבד את הגישה לקבצים. הכונן נשאר אצל הבעלים שלו.</string>
+    <string name="channels_leaving">יוצא מהכונן</string>
+    <string name="channels_view_only">צפייה בלבד</string>
+    <string name="channels_can_edit">יכולת עריכה</string>
+    <string name="sharing_add_hint">שם משתמש או מזהה</string>
+    <string name="sharing_added">נוסף לכונן</string>
+    <string name="sharing_not_found">לא נמצא משתמש טלגרם עם שם המשתמש או המזהה הזה</string>
+    <string name="sharing_not_allowed">אי אפשר להוסיף את האדם הזה ישירות. שלח לו קישור הזמנה במקום.</string>
+    <string name="sharing_already_added">לאדם הזה כבר יש גישה</string>
+    <string name="sharing_invite_link">יצירת קישור הזמנה</string>
+    <string name="sharing_invite_link_note">לאדם אחד, פג תוקף אחרי 7 ימים</string>
+    <string name="sharing_copy_link">העתקת קישור ההזמנה</string>
+    <string name="sharing_link_copied">קישור ההזמנה הועתק</string>
+    <string name="sharing_people">אנשים עם גישה</string>
+    <string name="sharing_nobody">רק לך יש גישה לכונן הזה</string>
+    <string name="sharing_remove_access">הסרת גישה</string>
+    <string name="sharing_remove_title">להסיר את %1$s?</string>
+    <string name="sharing_remove_message">האדם הזה יאבד את הגישה לכונן.</string>
+    <string name="sharing_edit_title">לאפשר ל־%1$s לערוך?</string>
+    <string name="sharing_edit_message">האדם הזה יוכל להוסיף, לשנות ולמחוק לצמיתות קבצים בכונן הזה.</string>
+    <string name="sharing_allow_editing">אישור עריכה</string>
+    <string name="sharing_note">אנשים שתוסיף יכולים לראות הכול בכונן הזה, כולל קבצים מוסתרים, קבצים בארכיון וקבצים באשפה. כדי לפתוח קבצים מוצפנים הם צריכים את ביטוי הסיסמה שלך.</string>
 
     <!-- Settings home -->
     <string name="settings">הגדרות</string>
@@ -722,7 +751,7 @@
     <string name="settings_rebuild_index_telegram">בניית אינדקס מחדש מ־Telegram</string>
     <string name="settings_removes_session_stored_api">מסיר את ההפעלה ואת פרטי ה־API השמורים</string>
     <string name="settings_restores_file_list">משחזר את רשימת הקבצים מערוץ האחסון שלך</string>
-    <string name="settings_shown_channels_private_owned">הערוצים המוצגים פרטיים, בבעלותך, ונקראים TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">הערוצים המוצגים הם פרטיים, נקראים TeleDrive, ושייכים לך או משותפים איתך.</string>
     <string name="settings_state_connected">מחובר</string>
     <string name="settings_state_connecting">מתחבר</string>
     <string name="settings_state_syncing">מסנכרן</string>
@@ -1066,6 +1095,8 @@
     <string name="error_invalid_phone">מספר טלפון לא תקין</string>
     <string name="error_key_unreadable">המכשיר הזה לא יכול לקרוא את מפתח ההצפנה שלו. שחזר קודם את גיבוי המפתח עם סיסמת השחזור שלו.</string>
     <string name="error_last_drive">זה הכונן היחיד שלך. צור כונן נוסף לפני המחיקה שלו.</string>
+    <string name="error_drive_not_owned">רק הבעלים של הכונן הזה יכול לעשות את זה</string>
+    <string name="error_drive_not_editable">אפשר רק לצפות בכונן הזה</string>
     <string name="error_no_internet">אין חיבור לאינטרנט</string>
     <string name="error_no_local_copy">לקובץ אין עותק מקומי</string>
     <string name="error_no_remote_copy">לקובץ אין עותק מרוחק</string>

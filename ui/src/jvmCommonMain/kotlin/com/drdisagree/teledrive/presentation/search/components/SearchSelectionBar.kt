@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import com.drdisagree.teledrive.presentation.components.ActionMenu
 import com.drdisagree.teledrive.presentation.components.IconTooltip
+import com.drdisagree.teledrive.presentation.components.LocalCanEdit
 import com.drdisagree.teledrive.presentation.components.MenuAction
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
@@ -43,7 +44,7 @@ internal fun SearchSelectionBar(
     TopAppBar(
         colors = liftedTopAppBarColors(lifted),
         title = {
-            GlassToolbarTitle { Text(state.selection.size.toString()) }
+            GlassToolbarTitle { Text(state.selectionCount.toString()) }
         },
         navigationIcon = {
             GlassToolbarItem {
@@ -69,12 +70,14 @@ internal fun SearchSelectionBar(
                         }
                     }
 
-                    IconTooltip(label = stringResource(Res.string.files_move)) {
-                        IconButton(onClick = onMove) {
-                            Icon(
-                                Icons.AutoMirrored.Filled.DriveFileMove,
-                                contentDescription = stringResource(Res.string.files_move)
-                            )
+                    if (LocalCanEdit.current) {
+                        IconTooltip(label = stringResource(Res.string.files_move)) {
+                            IconButton(onClick = onMove) {
+                                Icon(
+                                    Icons.AutoMirrored.Filled.DriveFileMove,
+                                    contentDescription = stringResource(Res.string.files_move)
+                                )
+                            }
                         }
                     }
 

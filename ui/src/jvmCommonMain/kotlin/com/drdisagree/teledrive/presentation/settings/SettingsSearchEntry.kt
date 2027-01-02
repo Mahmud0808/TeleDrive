@@ -448,7 +448,7 @@ enum class SettingsSearchEntry(
         Res.string.settings_encrypt_uploads,
         Res.string.settings_files_sealed_leaving_device,
         Res.string.settings_group_encryption,
-        { it.currentDrive != null }
+        { it.currentDrive?.owned == true }
     ),
     CHANGE_PASSPHRASE(
         SettingsSectionType.SECURITY,
@@ -456,7 +456,7 @@ enum class SettingsSearchEntry(
         groupRes = Res.string.settings_group_encryption,
         visible = {
             val drive = it.currentDrive
-            drive != null && (drive.encryptUploads || drive.ownKey) && drive.keyReady
+            drive != null && drive.owned && (drive.encryptUploads || drive.ownKey) && drive.keyReady
         }
     ),
     SET_PASSPHRASE(
@@ -465,7 +465,7 @@ enum class SettingsSearchEntry(
         groupRes = Res.string.settings_group_encryption,
         visible = {
             val drive = it.currentDrive
-            drive != null && (drive.encryptUploads || drive.ownKey) && !drive.keyReady
+            drive != null && drive.owned && (drive.encryptUploads || drive.ownKey) && !drive.keyReady
         }
     ),
     RESTORE_ENCRYPTION_KEY(
@@ -576,8 +576,11 @@ enum class SettingsSearchEntry(
     )
 }
 
-internal fun hiddenSettingsSections(capabilities: PlatformCapabilities): Set<SettingsSectionType> = buildSet {
-    if (!capabilities.supportsAutoBackup) add(SettingsSectionType.BACKUP)
+internal fun hiddenSettingsSections(
+    capabilities: PlatformCapabilities,
+    canEdit: Boolean
+): Set<SettingsSectionType> = buildSet {
+    if (!capabilities.supportsAutoBackup || !canEdit) add(SettingsSectionType.BACKUP)
     if (!capabilities.requiresPermissions) add(SettingsSectionType.PERMISSIONS)
     if (!capabilities.supportsNotificationSettings) add(SettingsSectionType.NOTIFICATIONS)
 }

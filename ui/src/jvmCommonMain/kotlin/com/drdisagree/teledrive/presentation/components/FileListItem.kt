@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.OfflinePin
 import androidx.compose.material.icons.filled.Star
@@ -34,6 +35,7 @@ import com.drdisagree.teledrive.resources.common_content_description_selected
 import com.drdisagree.teledrive.resources.common_file_size_and_date
 import com.drdisagree.teledrive.resources.common_open
 import com.drdisagree.teledrive.resources.common_select
+import com.drdisagree.teledrive.resources.preview_archived
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -49,7 +51,8 @@ fun FileListItem(
     showAvailableOffline: Boolean = true,
     status: (@Composable () -> Unit)? = null,
     checked: Boolean = selected,
-    date: Long = file.modifiedAt
+    date: Long = file.modifiedAt,
+    archived: Boolean = false
 ) {
     val compact = LocalCompactLayout.current
     val background = if (selected) {
@@ -118,6 +121,16 @@ fun FileListItem(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+        }
+
+        if (archived) {
+            Spacer(Modifier.width(6.dp))
+            Icon(
+                imageVector = Icons.Filled.Archive,
+                contentDescription = stringResource(Res.string.preview_archived),
+                modifier = Modifier.size(14.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
 
         if (file.isFavorite && showFavorite) {

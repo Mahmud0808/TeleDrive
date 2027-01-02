@@ -44,6 +44,12 @@ interface FolderDao {
     )
     fun observePendingPublishCount(chatId: Long?): Flow<Int>
 
+    @Query(
+        """SELECT (SELECT COUNT(*) FROM folders WHERE pendingPublish = 1 AND chatId IS :chatId) +
+                  (SELECT COUNT(*) FROM folder_tombstones WHERE pendingPublish = 1 AND chatId IS :chatId)"""
+    )
+    suspend fun pendingPublishCount(chatId: Long?): Int
+
     @Query("SELECT * FROM folders WHERE id = :id")
     suspend fun byId(id: String): FolderEntity?
 
@@ -151,6 +157,13 @@ interface FolderDao {
 
     @Query("UPDATE folders SET chatId = :chatId WHERE chatId IS NULL")
     suspend fun claimUnownedRows(chatId: Long)
+
+    @Query(
+        """WITH RECURSIVE $ARCHIVED_TREE
+           SELECT id FROM folders
+            WHERE chatId IS :chatId AND id IN (SELECT id FROM archived_folders)"""
+    )
+    fun observeArchivedTreeIds(chatId: Long?): Flow<List<String>>
 
     @Query(
         """SELECT * FROM folders
@@ -331,7 +344,11 @@ interface FolderDao {
     )
     suspend fun untrashedChildrenOfTrashed(chatId: Long?): List<FolderEntity>
 
-    @Query("SELECT * FROM folders WHERE trashedAt IS NOT NULL AND trashedAt < :threshold")
+    @Query(
+        """SELECT * FROM folders WHERE trashedAt IS NOT NULL AND trashedAt < :threshold
+             AND (chatId IS NULL OR chatId NOT IN
+                 (SELECT chatId FROM storage_channels WHERE access != 'OWNER'))"""
+    )
     suspend fun trashOlderThan(threshold: Long): List<FolderEntity>
 
     @Query("SELECT * FROM folders WHERE trashedAt IS NOT NULL AND chatId IS :chatId")

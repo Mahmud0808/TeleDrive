@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -21,6 +22,7 @@ import java.io.File
 actual fun FileDropArea(
     onDropped: (List<String>) -> Unit,
     modifier: Modifier,
+    enabled: Boolean,
     content: @Composable () -> Unit
 ) {
     var indication by remember { mutableStateOf(DropIndication.NONE) }
@@ -52,10 +54,12 @@ actual fun FileDropArea(
         }
     }
 
+    val accepts by rememberUpdatedState(enabled)
+
     Box(
         modifier = modifier.dragAndDropTarget(
             shouldStartDragAndDrop = { event ->
-                event.awtTransferable.isDataFlavorSupported(DataFlavor.javaFileListFlavor)
+                accepts && event.awtTransferable.isDataFlavorSupported(DataFlavor.javaFileListFlavor)
             },
             target = target
         )

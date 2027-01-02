@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.presentation.settings.components
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drdisagree.teledrive.core.permissions.AppPermission
 import com.drdisagree.teledrive.presentation.components.EmptyState
+import com.drdisagree.teledrive.presentation.components.LocalCanEdit
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.liquidGlassSupported
 import com.drdisagree.teledrive.presentation.files.components.CrumbSeparator
@@ -52,6 +53,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 internal fun SettingsSearchResults(
     query: String,
+    scrollState: ScrollState,
     padding: PaddingValues,
     onSelectSection: (SettingsSectionType) -> Unit,
     onSelectEntry: (SettingsSearchEntry) -> Unit,
@@ -66,6 +68,7 @@ internal fun SettingsSearchResults(
     val context = SettingsSearchContext(
         preferences = state.preferences,
         capabilities = capabilities,
+        canEdit = LocalCanEdit.current,
         currentDrive = currentDrive,
         downloadLocationConfigurable = LocalDownloadLocationConfigurable.current,
         revealsDebugLog = LocalFileRevealer.current != null,
@@ -77,6 +80,7 @@ internal fun SettingsSearchResults(
 
     SettingsSearchResultsContent(
         query = query,
+        scrollState = scrollState,
         context = context,
         loading = state.loading || !driveLoaded,
         padding = padding,
@@ -88,6 +92,7 @@ internal fun SettingsSearchResults(
 @Composable
 internal fun SettingsSearchResultsContent(
     query: String,
+    scrollState: ScrollState,
     context: SettingsSearchContext,
     loading: Boolean,
     padding: PaddingValues,
@@ -124,6 +129,7 @@ internal fun SettingsSearchResultsContent(
     SettingsSearchResultsList(
         results = results,
         resolved = resolved,
+        scrollState = scrollState,
         padding = padding,
         bottomInset = bottomInset,
         onSelectSection = onSelectSection,
@@ -135,13 +141,12 @@ internal fun SettingsSearchResultsContent(
 private fun SettingsSearchResultsList(
     results: SettingsSearchMatches,
     resolved: Map<StringResource, String>,
+    scrollState: ScrollState,
     padding: PaddingValues,
     bottomInset: Dp,
     onSelectSection: (SettingsSectionType) -> Unit,
     onSelectEntry: (SettingsSearchEntry) -> Unit
 ) {
-    val scrollState = rememberScrollState()
-
     Box {
         Column(
             modifier = Modifier

@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.core.telegram
 
 import com.drdisagree.teledrive.domain.model.Country
+import com.drdisagree.teledrive.domain.model.DriveAccess
 import com.drdisagree.teledrive.domain.model.LinkMetadata
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
@@ -40,6 +41,12 @@ interface TelegramClient {
 
     /** Deletes the channel and everything in it, for every member. */
     suspend fun deleteStorageChannel(chatId: Long)
+
+    suspend fun leaveStorageChannel(chatId: Long)
+
+    suspend fun driveAccess(chatId: Long): DriveAccess?
+
+    fun driveAccessChanges(): Flow<DriveAccessChange>
 
     /** True when the chat is reachable, false when gone, null when unclear. */
     suspend fun chatExists(chatId: Long): Boolean?
@@ -139,6 +146,8 @@ interface TelegramClient {
     fun activeFileClaims(fileId: Int): Int = 0
 
     suspend fun clearDownloadedFiles()
+
+    suspend fun clearDriveDownloads(chatId: Long)
 
     suspend fun trimDownloadedFiles(maxBytes: Long)
 
