@@ -20,28 +20,11 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.DriveFileMove
 import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Deselect
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.DriveFileRenameOutline
-import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.OfflinePin
 import androidx.compose.material.icons.filled.SelectAll
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarOutline
-import androidx.compose.material.icons.filled.Storage
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.Unarchive
-import androidx.compose.material.icons.filled.Upload
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Photo
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -93,9 +76,10 @@ import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.GALLERY_SORT_FIELDS
 import com.drdisagree.teledrive.presentation.components.IconTooltip
+import com.drdisagree.teledrive.presentation.components.ItemMenu
 import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
 import com.drdisagree.teledrive.presentation.components.LineModel
-import com.drdisagree.teledrive.presentation.components.MenuAction
+import com.drdisagree.teledrive.presentation.components.MenuToggle
 import com.drdisagree.teledrive.presentation.components.PointerMenu
 import com.drdisagree.teledrive.presentation.components.RefreshAction
 import com.drdisagree.teledrive.presentation.components.RefreshableContent
@@ -104,6 +88,7 @@ import com.drdisagree.teledrive.presentation.components.SortMenu
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
+import com.drdisagree.teledrive.presentation.components.itemMenuActions
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
@@ -134,44 +119,28 @@ import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_actions
-import com.drdisagree.teledrive.resources.common_add_favorites
 import com.drdisagree.teledrive.resources.common_back
 import com.drdisagree.teledrive.resources.common_clear_selection
 import com.drdisagree.teledrive.resources.common_confirm_trash_count_title
 import com.drdisagree.teledrive.resources.common_deselect_all
-import com.drdisagree.teledrive.resources.common_download
-import com.drdisagree.teledrive.resources.common_free_space
-import com.drdisagree.teledrive.resources.common_make_available_offline
 import com.drdisagree.teledrive.resources.common_move_trash
-import com.drdisagree.teledrive.resources.common_organize
-import com.drdisagree.teledrive.resources.common_remove_from_offline
 import com.drdisagree.teledrive.resources.common_rename
 import com.drdisagree.teledrive.resources.common_rename_file
 import com.drdisagree.teledrive.resources.common_restore_trash_emptied
 import com.drdisagree.teledrive.resources.common_select_all
 import com.drdisagree.teledrive.resources.common_selection_count
-import com.drdisagree.teledrive.resources.common_storage_actions
-import com.drdisagree.teledrive.resources.common_upload
-import com.drdisagree.teledrive.resources.files_archive
-import com.drdisagree.teledrive.resources.files_copy
 import com.drdisagree.teledrive.resources.files_copy_here
 import com.drdisagree.teledrive.resources.files_copy_to
 import com.drdisagree.teledrive.resources.files_delete_local
 import com.drdisagree.teledrive.resources.files_delete_local_copies
-import com.drdisagree.teledrive.resources.files_hide
 import com.drdisagree.teledrive.resources.files_move_here
-import com.drdisagree.teledrive.resources.files_move
 import com.drdisagree.teledrive.resources.files_move_to
 import com.drdisagree.teledrive.resources.files_only_files_verified_telegram
 import com.drdisagree.teledrive.resources.files_sort
 import com.drdisagree.teledrive.resources.gallery_no_media
 import com.drdisagree.teledrive.resources.gallery_photos_videos_appear_here
 import com.drdisagree.teledrive.resources.gallery_title
-import com.drdisagree.teledrive.resources.info_details
 import com.drdisagree.teledrive.resources.nav_gallery
-import com.drdisagree.teledrive.resources.preview_remove_favorites
-import com.drdisagree.teledrive.resources.preview_unarchive
-import com.drdisagree.teledrive.resources.search_open_folder
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -296,169 +265,42 @@ fun GalleryScreen(
     val lifted by rememberToolbarLift(scrolled)
 
     val selectionActions = if (state.selectionMode) {
-        val storage = buildList {
-            if (state.capabilities.canDownload) {
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.common_download),
-                        icon = Icons.Filled.Download
-                    ) { viewModel.downloadSelected() }
-                )
-            }
+        val capabilities = state.capabilities
+        val selectedId = state.selection.singleOrNull()
+        val containingFolder = capabilities.soleFolderId
+        val movable = !viewModel.inCollection
+        val organizable = !viewModel.hidden
 
-            if (state.capabilities.canUpload) {
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.common_upload),
-                        icon = Icons.Filled.Upload
-                    ) { viewModel.uploadSelected() }
-                )
-            }
-
-            if (state.capabilities.canFreeUpSpace) {
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.common_free_space),
-                        icon = Icons.Filled.CleaningServices
-                    ) { confirmDeleteLocal = true }
-                )
-            }
-        }
-
-        val organize = buildList {
-            add(
-                MenuAction(
-                    label = stringResource(
-                        if (state.allSelectedFavorite) {
-                            Res.string.preview_remove_favorites
-                        } else {
-                            Res.string.common_add_favorites
-                        }
-                    ),
-                    icon = if (state.allSelectedFavorite) {
-                        Icons.Filled.Star
-                    } else {
-                        Icons.Filled.StarOutline
-                    }
-                ) { viewModel.favoriteSelected(!state.allSelectedFavorite) }
-            )
-
-            add(
-                MenuAction(
-                    label = stringResource(
-                        if (state.allSelectedAvailableOffline) {
-                            Res.string.common_remove_from_offline
-                        } else {
-                            Res.string.common_make_available_offline
-                        }
-                    ),
-                    icon = Icons.Filled.OfflinePin
-                ) { viewModel.setSelectedAvailableOffline(!state.allSelectedAvailableOffline) }
-            )
-
-            if (viewModel.archived) {
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.preview_unarchive),
-                        icon = Icons.Filled.Unarchive
-                    ) { viewModel.archiveSelected(false) }
-                )
-            } else if (!viewModel.hidden) {
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.files_hide),
-                        icon = Icons.Filled.VisibilityOff
-                    ) { viewModel.hideSelected(true) }
-                )
-
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.files_archive),
-                        icon = Icons.Filled.Archive
-                    ) { viewModel.archiveSelected(true) }
-                )
-            }
-        }
-
-        val actions = buildList {
-            val containingFolder = state.capabilities.soleFolderId
-            val selectedId = state.selection.singleOrNull()
-
-            if (onOpenFolder != null && containingFolder != null && selectedId != null) {
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.search_open_folder),
-                        icon = Icons.Filled.FolderOpen
-                    ) {
+        itemMenuActions(
+            ItemMenu(
+                openFolder = if (onOpenFolder != null && containingFolder != null && selectedId != null) {
+                    {
                         viewModel.clearSelection()
                         onOpenFolder(containingFolder, selectedId)
                     }
-                )
-            }
-
-            openInTelegramAction(state.capabilities.soleTelegramLink, viewModel::clearSelection)?.let(::add)
-
-            if (state.selection.size == 1) {
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.common_rename),
-                        icon = Icons.Filled.DriveFileRenameOutline
-                    ) { viewModel.requestRenameSelected() }
-                )
-            }
-
-            if (!viewModel.inCollection) {
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.files_move),
-                        icon = Icons.AutoMirrored.Filled.DriveFileMove
-                    ) { showMovePicker = true }
-                )
-
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.files_copy),
-                        icon = Icons.Filled.ContentCopy
-                    ) { showCopyPicker = true }
-                )
-            }
-
-            if (storage.isNotEmpty()) {
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.common_storage_actions),
-                        icon = Icons.Filled.Storage,
-                        children = storage
-                    )
-                )
-            }
-
-            add(
-                MenuAction(
-                    label = stringResource(Res.string.common_organize),
-                    icon = Icons.Filled.Tune,
-                    children = organize
-                )
+                } else {
+                    null
+                },
+                openInTelegram = openInTelegramAction(
+                    capabilities.soleTelegramLink,
+                    viewModel::clearSelection
+                ),
+                rename = viewModel::requestRenameSelected.takeIf { selectedId != null },
+                move = if (movable) ({ showMovePicker = true }) else null,
+                copy = if (movable) ({ showCopyPicker = true }) else null,
+                download = viewModel::downloadSelected.takeIf { capabilities.canDownload },
+                upload = viewModel::uploadSelected.takeIf { capabilities.canUpload },
+                freeUpSpace = if (capabilities.canFreeUpSpace) ({ confirmDeleteLocal = true }) else null,
+                favorite = MenuToggle(state.allSelectedFavorite, viewModel::favoriteSelected),
+                offline = MenuToggle(state.allSelectedAvailableOffline, viewModel::setSelectedAvailableOffline),
+                hidden = MenuToggle(on = false, set = viewModel::hideSelected)
+                    .takeIf { organizable && !viewModel.archived },
+                archived = MenuToggle(viewModel.archived, viewModel::archiveSelected)
+                    .takeIf { organizable || viewModel.archived },
+                details = viewModel::showInfoForSelection.takeIf { selectedId != null },
+                trash = { confirmTrash = true }
             )
-
-            if (state.selection.size == 1) {
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.info_details),
-                        icon = Icons.Outlined.Info
-                    ) { viewModel.showInfoForSelection() }
-                )
-            }
-
-            add(
-                MenuAction(
-                    label = stringResource(Res.string.common_move_trash),
-                    icon = Icons.Filled.DeleteOutline
-                ) { confirmTrash = true }
-            )
-        }
-
-        actions
+        )
     } else {
         emptyList()
     }
