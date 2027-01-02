@@ -17,12 +17,14 @@ import com.drdisagree.teledrive.core.files.PendingShare
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.domain.model.DriveSort
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.model.UserPreferences
 import com.drdisagree.teledrive.domain.model.ViewMode
+import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
@@ -208,6 +210,9 @@ class FolderFreeUpSpaceTest {
             transferRepository = unused(),
             settingsRepository = object : SettingsRepository by unused() {
                 override val preferences = flowOf(UserPreferences(viewMode = ViewMode.LIST))
+            },
+            channelRepository = object : ChannelRepository by unused() {
+                override fun observeActiveSort() = flowOf(DriveSort())
             },
             syncRepository = unused(),
             fileImporter = unused(),
