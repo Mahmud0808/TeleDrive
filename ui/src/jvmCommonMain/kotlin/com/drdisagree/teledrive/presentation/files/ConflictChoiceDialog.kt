@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
@@ -25,7 +26,7 @@ import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.glass.GlassAlertDialog
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_cancel
-import com.drdisagree.teledrive.resources.common_upload
+import com.drdisagree.teledrive.resources.files_conflict_apply_all
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -36,6 +37,7 @@ fun <T> ConflictChoiceDialog(
     names: List<String>,
     options: List<Pair<T, String>>,
     initial: T,
+    confirmLabel: String,
     onConfirm: (List<T>) -> Unit,
     onDismiss: () -> Unit
 ) {
@@ -50,40 +52,29 @@ fun <T> ConflictChoiceDialog(
             FocusRingHost {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(message)
+
+                    if (names.size > 1) {
+                        ConflictChoiceRow(
+                            name = stringResource(Res.string.files_conflict_apply_all),
+                            options = options,
+                            selected = choices.distinct().singleOrNull(),
+                            onSelect = { choice -> choices.indices.forEach { choices[it] = choice } }
+                        )
+
+                        HorizontalDivider()
+                    }
+
                     LazyColumn(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                         modifier = Modifier.heightIn(max = LIST_MAX_HEIGHT.dp)
                     ) {
                         itemsIndexed(names) { index, name ->
-                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Text(
-                                    text = name,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.MiddleEllipsis
-                                )
-
-                                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                                    options.forEachIndexed { position, (choice, label) ->
-                                        SegmentedButton(
-                                            selected = choices[index] == choice,
-                                            onClick = { choices[index] = choice },
-                                            shape = SegmentedButtonDefaults.itemShape(
-                                                position,
-                                                options.size
-                                            ),
-                                            icon = {},
-                                            label = {
-                                                Text(
-                                                    label,
-                                                    maxLines = 1,
-                                                    style = MaterialTheme.typography.labelMedium
-                                                )
-                                            }
-                                        )
-                                    }
-                                }
-                            }
+                            ConflictChoiceRow(
+                                name = name,
+                                options = options,
+                                selected = choices[index],
+                                onSelect = { choices[index] = it }
+                            )
                         }
                     }
                 }
@@ -92,7 +83,7 @@ fun <T> ConflictChoiceDialog(
         confirmButton = {
             FocusRingHost {
                 Button(onClick = { onConfirm(choices.toList()) }, shapes = ButtonDefaults.shapes()) {
-                    Text(stringResource(Res.string.common_upload))
+                    Text(confirmLabel)
                 }
             }
         },
@@ -104,6 +95,41 @@ fun <T> ConflictChoiceDialog(
             }
         }
     )
+}
+
+@Composable
+private fun <T> ConflictChoiceRow(
+    name: String,
+    options: List<Pair<T, String>>,
+    selected: T?,
+    onSelect: (T) -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            text = name,
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 1,
+            overflow = TextOverflow.MiddleEllipsis
+        )
+
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            options.forEachIndexed { position, (choice, label) ->
+                SegmentedButton(
+                    selected = selected == choice,
+                    onClick = { onSelect(choice) },
+                    shape = SegmentedButtonDefaults.itemShape(position, options.size),
+                    icon = {},
+                    label = {
+                        Text(
+                            label,
+                            maxLines = 1,
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    }
+                )
+            }
+        }
+    }
 }
 
 private const val LIST_MAX_HEIGHT = 320

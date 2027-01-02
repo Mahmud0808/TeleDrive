@@ -390,6 +390,7 @@
     <string name="files_file_replace">Replace</string>
     <string name="files_file_keep_both">Keep both</string>
     <string name="files_file_skip">Skip</string>
+    <string name="files_conflict_apply_all">Apply to all</string>
     <string name="files_download_exists_message">Replace puts the new download in place of the one TeleDrive saved before. Keep both saves another copy. Originals outside TeleDrive's download folder always stay.</string>
     <string name="files_import_preparing">Preparing files for upload…</string>
     <string name="files_import_restored">Restored %1$d from trash</string>

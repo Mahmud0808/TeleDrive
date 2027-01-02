@@ -390,6 +390,7 @@
     <string name="files_file_replace">جایگزینی</string>
     <string name="files_file_keep_both">نگه داشتن هر دو</string>
     <string name="files_file_skip">رد کردن</string>
+    <string name="files_conflict_apply_all">اعمال برای همه</string>
     <string name="files_download_exists_message">جایگزینی، دانلود جدید را به‌جای نسخه‌ای می‌گذارد که TeleDrive قبلاً ذخیره کرده است. نگه داشتن هر دو، نسخهٔ دیگری ذخیره می‌کند. فایل‌های اصلی بیرون از پوشهٔ دانلود TeleDrive همیشه باقی می‌مانند.</string>
     <string name="files_import_preparing">در حال آماده‌سازی فایل‌ها برای بارگذاری…</string>
     <string name="files_import_restored">%1$d مورد از سطل زباله بازیابی شد</string>

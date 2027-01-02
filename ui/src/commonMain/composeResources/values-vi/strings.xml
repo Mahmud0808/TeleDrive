@@ -364,6 +364,7 @@
     <string name="files_file_replace">Thay thế</string>
     <string name="files_file_keep_both">Giữ cả hai</string>
     <string name="files_file_skip">Bỏ qua</string>
+    <string name="files_conflict_apply_all">Áp dụng cho tất cả</string>
     <string name="files_download_exists_message">Thay thế sẽ đặt bản tải xuống mới vào chỗ bản mà TeleDrive đã lưu trước đó. Giữ cả hai sẽ lưu thêm một bản sao. Tệp gốc nằm ngoài thư mục tải xuống của TeleDrive luôn được giữ lại.</string>
     <string name="files_import_preparing">Đang chuẩn bị tệp để tải lên…</string>
     <string name="files_import_restored">Đã khôi phục %1$d từ thùng rác</string>

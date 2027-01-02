@@ -382,6 +382,7 @@
     <string name="files_file_replace">Ganti</string>
     <string name="files_file_keep_both">Simpan keduanya</string>
     <string name="files_file_skip">Lewati</string>
+    <string name="files_conflict_apply_all">Terapkan ke semua</string>
     <string name="files_download_exists_message">Ganti akan menaruh unduhan baru di tempat salinan yang sebelumnya disimpan TeleDrive. Simpan keduanya akan menyimpan salinan lain. File asli di luar folder unduhan TeleDrive selalu tetap ada.</string>
     <string name="files_import_preparing">Menyiapkan file untuk diunggah…</string>
     <string name="files_import_restored">%1$d dipulihkan dari tempat sampah</string>

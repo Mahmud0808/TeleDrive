@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.presentation.downloads
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.drdisagree.teledrive.core.common.AppError
@@ -10,6 +11,7 @@ import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
+import com.drdisagree.teledrive.presentation.files.FileConflictChoice
 import com.drdisagree.teledrive.testing.unused
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -88,18 +90,18 @@ class DownloadPromptTest {
 
         request("a", "b")
 
-        assertEquals(listOf("a.jpg"), prompt.conflict.value?.names)
+        assertEquals(listOf("a.jpg"), prompt.conflict.value?.existing?.map { it.name })
         assertTrue(downloads.isEmpty() && replacements.isEmpty() && reported.isEmpty())
     }
 
     @Test
-    fun `one choice covers every requested file`() {
+    fun `replacing leaves files missing on the device as plain downloads`() {
         localPaths["a"] = "/downloads/a.jpg"
         request("a", "b")
         prompt.replace()
 
-        assertEquals(listOf("a", "b"), replacements)
-        assertTrue(downloads.isEmpty())
+        assertEquals(listOf("a"), replacements)
+        assertEquals(listOf("b"), downloads)
         assertNull(prompt.conflict.value)
         assertEquals(2, reported.single().size)
     }
@@ -117,11 +119,14 @@ class DownloadPromptTest {
     }
 
     @Test
-    fun `cancelling queues nothing`() {
+    fun `cancelling or skipping everything queues nothing`() {
         localPaths["a"] = "/downloads/a.jpg"
         request("a")
         prompt.cancel()
         prompt.replace()
+
+        request("a")
+        prompt.resolve(listOf(FileConflictChoice.SKIP))
 
         assertNull(prompt.conflict.value)
         assertTrue(downloads.isEmpty() && replacements.isEmpty() && reported.isEmpty())
@@ -164,15 +169,19 @@ class DownloadPromptTest {
     }
 
     @Test
-    fun `the dialog does not list several files`() {
-        localPaths += mapOf("a" to "/downloads/a.jpg", "b" to "/downloads/b.jpg")
+    fun `several files each get their own choice`() {
+        localPaths += listOf("a", "b", "c").associateWith { "/downloads/$it.jpg" }
         rule.setContent { DownloadConflictDialog(prompt) }
-        request("a", "b")
+        request("a", "b", "c", "d")
 
         rule.onNodeWithText("These files already exist").assertExists()
-        rule.onNodeWithText("Replace").performClick()
+        rule.onAllNodesWithText("Replace")[1].performClick()
+        rule.onAllNodesWithText("Skip")[2].performClick()
+        rule.onNodeWithText("Download").performClick()
 
-        assertEquals(listOf("a", "b"), replacements)
+        assertEquals(listOf("a"), replacements)
+        assertEquals(listOf("c", "d"), downloads)
+        assertEquals(listOf("a", "c", "d"), reported.single().map { (it as AppResult.Success).value })
     }
 
     private fun request(vararg ids: String) = runBlocking {

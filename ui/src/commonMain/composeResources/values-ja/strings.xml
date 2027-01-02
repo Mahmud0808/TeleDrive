@@ -364,6 +364,7 @@
     <string name="files_file_replace">置き換え</string>
     <string name="files_file_keep_both">両方を残す</string>
     <string name="files_file_skip">スキップ</string>
+    <string name="files_conflict_apply_all">すべてに適用</string>
     <string name="files_download_exists_message">「置き換え」では、TeleDrive が以前保存したコピーを新しいダウンロードに置き換えます。「両方を残す」では、別のコピーを保存します。TeleDrive のダウンロードフォルダの外にある元のファイルは常に残ります。</string>
     <string name="files_import_preparing">アップロードの準備中…</string>
     <string name="files_import_restored">ゴミ箱から %1$d 件を復元しました</string>

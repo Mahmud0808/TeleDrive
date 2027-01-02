@@ -390,6 +390,7 @@
     <string name="files_file_replace">Reemplazar</string>
     <string name="files_file_keep_both">Conservar ambos</string>
     <string name="files_file_skip">Omitir</string>
+    <string name="files_conflict_apply_all">Aplicar a todos</string>
     <string name="files_download_exists_message">Reemplazar pone la nueva descarga en lugar de la que TeleDrive guardó antes. Conservar ambos guarda otra copia. Los originales fuera de la carpeta de descargas de TeleDrive siempre se conservan.</string>
     <string name="files_import_preparing">Preparando archivos para subir…</string>
     <string name="files_import_restored">Se restauraron %1$d de la papelera</string>

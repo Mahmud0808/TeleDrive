@@ -557,9 +557,9 @@ class FilesViewModel(
 
                 _messages.tryEmit(
                     if (failures == 0) {
-                        UiText.Resource(Res.string.files_queued_for_download, ids.size)
+                        UiText.Resource(Res.string.files_queued_for_download, results.size)
                     } else {
-                        UiText.Resource(Res.string.files_queued_partial, ids.size - failures, failures)
+                        UiText.Resource(Res.string.files_queued_partial, results.size - failures, failures)
                     }
                 )
             }

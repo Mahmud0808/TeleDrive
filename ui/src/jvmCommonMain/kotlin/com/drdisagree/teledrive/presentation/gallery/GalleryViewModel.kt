@@ -546,8 +546,8 @@ class GalleryViewModel(
             downloadPrompt.request(ids) { results ->
                 results.forEach { it.reportFailure() }
 
-                if (ids.isNotEmpty()) {
-                    _messages.tryEmit(UiText.Resource(Res.string.files_queued_for_download, ids.size))
+                if (results.isNotEmpty()) {
+                    _messages.tryEmit(UiText.Resource(Res.string.files_queued_for_download, results.size))
                 }
             }
         }

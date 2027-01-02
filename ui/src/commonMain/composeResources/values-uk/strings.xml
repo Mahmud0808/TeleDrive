@@ -442,6 +442,7 @@
     <string name="files_file_replace">Замінити</string>
     <string name="files_file_keep_both">Залишити обидва</string>
     <string name="files_file_skip">Пропустити</string>
+    <string name="files_conflict_apply_all">Застосувати до всіх</string>
     <string name="files_download_exists_message">«Замінити» ставить нове завантаження на місце копії, яку TeleDrive зберіг раніше. «Залишити обидва» зберігає ще одну копію. Оригінали поза папкою завантажень TeleDrive завжди залишаються.</string>
     <string name="files_import_preparing">Підготовка файлів до вивантаження…</string>
     <string name="files_import_restored">Відновлено з кошика: %1$d</string>
