@@ -25,6 +25,7 @@ import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Deselect
 import androidx.compose.material.icons.filled.Download
@@ -148,6 +149,9 @@ import com.drdisagree.teledrive.resources.common_selection_count
 import com.drdisagree.teledrive.resources.common_storage_actions
 import com.drdisagree.teledrive.resources.common_upload
 import com.drdisagree.teledrive.resources.files_archive
+import com.drdisagree.teledrive.resources.files_copy
+import com.drdisagree.teledrive.resources.files_copy_here
+import com.drdisagree.teledrive.resources.files_copy_to
 import com.drdisagree.teledrive.resources.files_delete_local
 import com.drdisagree.teledrive.resources.files_delete_local_copies
 import com.drdisagree.teledrive.resources.files_hide
@@ -192,6 +196,7 @@ fun GalleryScreen(
     var confirmDeleteLocal by remember { mutableStateOf(false) }
     var showSelectionOverflow by remember { mutableStateOf(false) }
     var showMovePicker by remember { mutableStateOf(false) }
+    var showCopyPicker by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val renameTarget by viewModel.renameTarget.collectAsStateWithLifecycle()
 
@@ -207,18 +212,28 @@ fun GalleryScreen(
         }
     }
 
-    if (showMovePicker) {
+    if (showMovePicker || showCopyPicker) {
+        val moving = showMovePicker
+        val closePicker = {
+            showMovePicker = false
+            showCopyPicker = false
+        }
+
         FolderPickerHost(
-            title = stringResource(Res.string.files_move_to),
-            confirmLabel = stringResource(Res.string.files_move_here),
+            title = stringResource(
+                if (moving) Res.string.files_move_to else Res.string.files_copy_to
+            ),
+            confirmLabel = stringResource(
+                if (moving) Res.string.files_move_here else Res.string.files_copy_here
+            ),
             loadChildren = viewModel::childFolders,
             searchFolders = viewModel::findFolders,
             createFolder = viewModel::createFolderIn,
             onConfirm = { target ->
-                showMovePicker = false
-                viewModel.moveSelected(target)
+                closePicker()
+                if (moving) viewModel.moveSelected(target) else viewModel.copySelected(target)
             },
-            onDismiss = { showMovePicker = false }
+            onDismiss = closePicker
         )
     }
 
@@ -385,6 +400,13 @@ fun GalleryScreen(
                         label = stringResource(Res.string.files_move_to),
                         icon = Icons.AutoMirrored.Filled.DriveFileMove
                     ) { showMovePicker = true }
+                )
+
+                add(
+                    MenuAction(
+                        label = stringResource(Res.string.files_copy),
+                        icon = Icons.Filled.ContentCopy
+                    ) { showCopyPicker = true }
                 )
             }
 

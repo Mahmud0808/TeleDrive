@@ -46,6 +46,8 @@ import com.drdisagree.teledrive.presentation.files.findFolders
 import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
 import com.drdisagree.teledrive.resources.Res
+import com.drdisagree.teledrive.resources.files_copied_all
+import com.drdisagree.teledrive.resources.files_copied_partial
 import com.drdisagree.teledrive.resources.files_cut_count
 import com.drdisagree.teledrive.resources.files_kept_offline_copies
 import com.drdisagree.teledrive.resources.files_queued_for_download
@@ -415,6 +417,26 @@ class GalleryViewModel(
         clearSelection()
         if (ids.isEmpty()) return
         viewModelScope.launch { fileRepository.moveFiles(ids, targetFolderId).reportFailure() }
+    }
+
+    fun copySelected(targetFolderId: String?) {
+        val ids = selection.value.toList()
+        clearSelection()
+        if (ids.isEmpty()) return
+
+        viewModelScope.launch {
+            when (val result = fileRepository.copyFiles(ids, targetFolderId)) {
+                is AppResult.Success -> _messages.tryEmit(
+                    if (result.value == ids.size) {
+                        UiText.PluralResource(Res.plurals.files_copied_all, result.value, result.value)
+                    } else {
+                        UiText.PluralResource(Res.plurals.files_copied_partial, ids.size, result.value, ids.size)
+                    }
+                )
+
+                is AppResult.Failure -> report(result.error)
+            }
+        }
     }
 
     fun cutSelected() {
