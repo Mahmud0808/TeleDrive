@@ -22,10 +22,13 @@ import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
 import java.io.File
 import java.security.DigestInputStream
 import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
 
 /**
@@ -44,6 +47,8 @@ class PartUploader(
     private val pendingDeleteDao: PendingDeleteDao,
     private val publishScheduler: PublishScheduler
 ) {
+
+    private val uploading = ConcurrentHashMap.newKeySet<String>()
 
     fun upload(
         entity: FileEntity,
@@ -81,13 +86,13 @@ class PartUploader(
             var keepScratchForRetry = false
 
             try {
+                val rehashed = hasher?.copy()
                 val reuse = !encrypt && withContext(dispatchers.io) {
-                    canReuseScratch(source, plainOffset, plainSize, scratch, sidecar)
+                    canReuseScratch(source, plainOffset, plainSize, scratch, sidecar, rehashed)
                 }
 
                 if (reuse) {
-                    // Skipping writePart skips hashing this part; avoid emitting a partial hash.
-                    hasher = null
+                    hasher = rehashed
                 } else {
                     if (encrypt) emit(PartUploadEvent.Sealing(index))
                     withContext(dispatchers.io) {
@@ -168,6 +173,8 @@ class PartUploader(
 
         emit(PartUploadEvent.Completed(done.values.sortedBy { it.partIndex }, hasher?.result()))
     }
+        .onStart { uploading += entity.id }
+        .onCompletion { uploading -= entity.id }
 
     suspend fun discardParts(fileId: String) {
         deleteScratchParts(fileId)
@@ -204,26 +211,40 @@ class PartUploader(
             ?.forEach { it.delete() }
     }
 
+    suspend fun idleScratchFileIds(): Set<String> = withContext(dispatchers.io) {
+        scratchDir().list().orEmpty()
+            .map { name -> name.removeSuffix(SIDECAR_EXT).removeSuffix(PART_EXT).substringBeforeLast('.') }
+            .filterNot { it in uploading }
+            .toSet()
+    }
+
     private fun canReuseScratch(
         source: File,
         plainOffset: Long,
         plainSize: Long,
         scratch: File,
-        sidecar: File
+        sidecar: File,
+        hasher: HashAccumulator?
     ): Boolean {
         if (!scratch.isFile || scratch.length() != plainSize || !sidecar.isFile) return false
         val expectedPrefix = "$plainOffset:$plainSize:"
         val text = sidecar.readText().trim()
         return text.startsWith(expectedPrefix) &&
-            digestRange(source, plainOffset, plainSize) == text.removePrefix(expectedPrefix)
+            digestRange(source, plainOffset, plainSize, hasher) == text.removePrefix(expectedPrefix)
     }
 
-    private fun digestRange(source: File, plainOffset: Long, plainSize: Long): String {
+    private fun digestRange(
+        source: File,
+        plainOffset: Long,
+        plainSize: Long,
+        hasher: HashAccumulator?
+    ): String {
         val digest = MessageDigest.getInstance("SHA-256")
         source.readRange(plainOffset, plainSize) { ranged ->
+            val hashed = hasher?.wrap(ranged) ?: ranged
             val buffer = ByteArray(DIGEST_BUFFER_BYTES)
             while (true) {
-                val read = ranged.read(buffer)
+                val read = hashed.read(buffer)
                 if (read <= 0) break
                 digest.update(buffer, 0, read)
             }

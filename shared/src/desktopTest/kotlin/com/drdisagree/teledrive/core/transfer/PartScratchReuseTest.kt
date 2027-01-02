@@ -5,6 +5,7 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.AppStoragePaths
+import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramException
@@ -88,6 +89,50 @@ class PartScratchReuseTest {
         assertEquals(NEW_MESSAGE, parts.single().messageId)
         assertFalse(scratch.exists())
         assertFalse(sidecar.exists())
+    }
+
+    @Test
+    fun `a reused part still counts towards the content hash`() = runBlocking {
+        assertEquals(Hashing.sha256(source), hashAfterRateLimit { })
+    }
+
+    @Test
+    fun `a rebuilt part is hashed once`() = runBlocking {
+        val hash = hashAfterRateLimit { source.writeBytes(ByteArray(source.length().toInt()) { 9 }) }
+
+        assertEquals(Hashing.sha256(source), hash)
+    }
+
+    @Test
+    fun `a part is idle only while it is not being sent`() = runBlocking {
+        lateinit var uploader: PartUploader
+        var idleWhileSending: Set<String>? = null
+        uploader = uploader { _, _, _, _, _ ->
+            idleWhileSending = runBlocking { uploader.idleScratchFileIds() }
+            throw TelegramException.from(RATE_LIMIT, "Too Many Requests: retry after 15")
+        }
+
+        runCatching { uploader.upload(entity(), source, CHAT, manifest(), encrypt = false).toList() }
+
+        assertEquals(emptySet<String>(), idleWhileSending)
+        assertEquals(setOf(FILE), uploader.idleScratchFileIds())
+    }
+
+    private suspend fun hashAfterRateLimit(beforeRetry: () -> Unit): String? {
+        var attempt = 0
+        val uploader = uploader { chatId, localPath, fileName, mimeType, caption ->
+            if (++attempt == 1) throw TelegramException.from(RATE_LIMIT, "Too Many Requests: retry after 15")
+            remoteDoc(chatId, fileName, mimeType, File(localPath).length(), caption)
+        }
+
+        runCatching { uploader.upload(entity(), source, CHAT, manifest(), encrypt = false).toList() }
+        beforeRetry()
+
+        return uploader.upload(entity(), source, CHAT, manifest(), encrypt = false)
+            .toList()
+            .filterIsInstance<PartUploadEvent.Completed>()
+            .single()
+            .contentHash
     }
 
     private fun uploader(

@@ -6,11 +6,13 @@ import com.drdisagree.teledrive.core.network.NetworkStatus
 import com.drdisagree.teledrive.data.local.database.TeleDriveDatabase
 import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.TransferEntity
+import com.drdisagree.teledrive.data.repository.FakeStoragePaths
 import com.drdisagree.teledrive.domain.model.BackupState
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.TransferState
 import com.drdisagree.teledrive.domain.model.TransferType
 import com.drdisagree.teledrive.domain.model.UserPreferences
+import com.drdisagree.teledrive.testing.TestDispatchers
 import java.io.File
 import java.nio.file.Files
 import kotlin.time.Duration.Companion.seconds
@@ -33,11 +35,14 @@ class BackupHoldDrainTest {
         .build()
     private val transfers = database.transferDao()
     private val resume = RecordingBackupResumeScheduler()
+    private val storagePaths = FakeStoragePaths()
 
     @After
     fun tearDown() {
         database.close()
         dbFile.delete()
+        storagePaths.cacheDir.deleteRecursively()
+        storagePaths.filesDir.deleteRecursively()
     }
 
     @Test
@@ -181,6 +186,8 @@ class BackupHoldDrainTest {
         prefs = prefs,
         charging = charging,
         network = network,
-        resume = resume
+        resume = resume,
+        storagePaths = storagePaths,
+        dispatchers = TestDispatchers
     )
 }

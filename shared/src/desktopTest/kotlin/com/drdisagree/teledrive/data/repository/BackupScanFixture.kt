@@ -3,7 +3,6 @@ package com.drdisagree.teledrive.data.repository
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.crypto.SecureFileDeleter
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
-import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.DownloadWriter
 import com.drdisagree.teledrive.core.files.StorageInspector
@@ -29,11 +28,11 @@ import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.DecideBackupActionUseCase
 import com.drdisagree.teledrive.domain.usecase.EvaluateExclusionsUseCase
 import com.drdisagree.teledrive.domain.usecase.ValidateUploadUseCase
+import com.drdisagree.teledrive.testing.TestDispatchers
 import com.drdisagree.teledrive.testing.testDriveKeys
 import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import java.nio.file.Files
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOf
 import org.junit.After
 
@@ -44,6 +43,7 @@ internal abstract class BackupScanFixture {
     protected val root: File = Files.createTempDirectory("storage").toFile()
     protected val media = File(root, "WhatsApp/Media").apply { mkdirs() }
     protected val downloads = File(media, "TeleDrive")
+    protected val partsDir = File(root, "cache/parts")
     protected var kicks = 0
         private set
     protected val reported = mutableSetOf<Long>()
@@ -88,14 +88,14 @@ internal abstract class BackupScanFixture {
             transferDao = database.transferDao(),
             backupDao = database.backupDao(),
             partUploader = PartUploader(
-                storagePaths = unused(),
+                storagePaths = paths,
                 telegramClient = unused(),
                 filePartDao = database.filePartDao(),
                 manifestCodec = ManifestCodec(StreamCrypto(), testDriveKeys()),
                 streamCrypto = StreamCrypto(),
                 driveKeys = testDriveKeys(),
                 thumbnailStore = unused(),
-                dispatchers = unused(),
+                dispatchers = TestDispatchers,
                 pendingDeleteDao = database.pendingDeleteDao(),
                 publishScheduler = unused()
             ),
@@ -111,6 +111,7 @@ internal abstract class BackupScanFixture {
 
     private val paths = object : AppStoragePaths by unused() {
         override val filesDir: File = root
+        override val cacheDir: File = partsDir.parentFile
         override val externalStorageRoot: File = root
     }
 
@@ -165,11 +166,7 @@ internal abstract class BackupScanFixture {
             )
         },
         storagePaths = paths,
-        dispatchers = object : DispatcherProvider {
-            override val main = Dispatchers.Unconfined
-            override val io = Dispatchers.IO
-            override val default = Dispatchers.Default
-        },
+        dispatchers = TestDispatchers,
         emptyBackupFolders = EmptyBackupFolders(
             database.folderDao(),
             database.fileDao(),

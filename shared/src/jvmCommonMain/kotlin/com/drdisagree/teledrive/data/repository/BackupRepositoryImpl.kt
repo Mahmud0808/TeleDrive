@@ -566,6 +566,7 @@ class BackupRepositoryImpl(
     private suspend fun dropCancelledEntries(sessionStartedAt: Long?) {
         val folderIds = fileDao.cancelledBackupFolderIds()
         fileDao.deleteCancelledBackupEntries()
+        transferRepository.discardLeftoverParts()
         if (sessionStartedAt != null) emptyBackupFolders.remove(folderIds, createdSince = sessionStartedAt)
     }
 
