@@ -1238,4 +1238,17 @@
         <item>Радужный</item>
         <item>Фруктовый</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">Переслать в Избранное</string>
+    <string name="forward_action">Переслать</string>
+    <string name="forward_in_progress">Пересылка в Избранное…</string>
+    <string name="forward_nothing_eligible">Нечего пересылать</string>
+    <string name="forward_confirm_title">Переслать в Избранное?</string>
+    <string name="forward_confirm_files">Файлов для пересылки: %1$d</string>
+    <string name="forward_confirm_message">Подписи сохраняются. Разделённые файлы отправляются отдельными частями.</string>
+    <string name="forward_count_forwarded">Переслано: %1$d</string>
+    <string name="forward_count_unconfirmed">Статус неизвестен (может ещё прийти): %1$d</string>
+    <string name="forward_count_failed">Не переслано: %1$d</string>
+    <string name="forward_count_skipped_encrypted">Зашифрованные, пропущено: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">Не загруженные, пропущено: %1$d</string>
 </resources>

@@ -1186,4 +1186,17 @@
         <item>रेनबो</item>
         <item>फ़्रूट सलाद</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">सेव किए गए संदेश में फ़ॉरवर्ड करें</string>
+    <string name="forward_action">फ़ॉरवर्ड करें</string>
+    <string name="forward_in_progress">सेव किए गए संदेश में फ़ॉरवर्ड हो रहा है…</string>
+    <string name="forward_nothing_eligible">फ़ॉरवर्ड करने के लिए कुछ नहीं</string>
+    <string name="forward_confirm_title">सेव किए गए संदेश में फ़ॉरवर्ड करें?</string>
+    <string name="forward_confirm_files">फ़ॉरवर्ड करने के लिए फ़ाइलें: %1$d</string>
+    <string name="forward_confirm_message">कैप्शन सुरक्षित रहते हैं। विभाजित फ़ाइलें अलग-अलग हिस्सों के रूप में भेजी जाती हैं।</string>
+    <string name="forward_count_forwarded">फ़ॉरवर्ड की गईं: %1$d</string>
+    <string name="forward_count_unconfirmed">स्थिति अज्ञात (अभी भी आ सकती है): %1$d</string>
+    <string name="forward_count_failed">फ़ॉरवर्ड नहीं हुए: %1$d</string>
+    <string name="forward_count_skipped_encrypted">एन्क्रिप्टेड, छोड़ी गईं: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">अपलोड नहीं, छोड़ी गईं: %1$d</string>
 </resources>

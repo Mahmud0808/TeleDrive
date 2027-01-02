@@ -28,6 +28,7 @@ import com.drdisagree.teledrive.domain.model.ViewMode
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
+import com.drdisagree.teledrive.presentation.common.UserNotices
 import com.drdisagree.teledrive.presentation.files.FileClipboard
 import com.drdisagree.teledrive.presentation.gallery.GalleryViewModel
 import com.drdisagree.teledrive.presentation.navigation.Route
@@ -139,7 +140,8 @@ class CollectionSectionsTest {
                         settingsRepository = settings,
                         syncRepository = unused(),
                         makeAvailableOffline = MakeAvailableOfflineUseCase(files, unused()),
-                        clipboard = FileClipboard()
+                        clipboard = FileClipboard(),
+                        notices = UserNotices()
                     )
                 }
             })

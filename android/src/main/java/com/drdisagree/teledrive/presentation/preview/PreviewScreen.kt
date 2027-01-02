@@ -82,6 +82,7 @@ import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
 import com.drdisagree.teledrive.presentation.downloads.DownloadConflictDialog
 import com.drdisagree.teledrive.presentation.preview.document.DocumentFormat
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
+import com.drdisagree.teledrive.presentation.components.ForwardConfirmDialog
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.LoadingState
@@ -136,6 +137,8 @@ fun PreviewScreen(
     }
 
     CollectSnackbarMessages(viewModel.messages, snackbarHostState)
+
+    ForwardConfirmDialog(viewModel.forwarder)
 
     LaunchedEffect(Unit) {
         viewModel.deleteConsentRequests.collect { request ->

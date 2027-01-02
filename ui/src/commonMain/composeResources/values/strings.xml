@@ -1186,4 +1186,17 @@
         <item>Rainbow</item>
         <item>Fruit salad</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">Forward to Saved Messages</string>
+    <string name="forward_action">Forward</string>
+    <string name="forward_in_progress">Forwarding to Saved Messages…</string>
+    <string name="forward_nothing_eligible">Nothing to forward</string>
+    <string name="forward_confirm_title">Forward to Saved Messages?</string>
+    <string name="forward_confirm_files">Files to forward: %1$d</string>
+    <string name="forward_confirm_message">Captions are preserved. Split files are sent as separate parts.</string>
+    <string name="forward_count_forwarded">Forwarded: %1$d</string>
+    <string name="forward_count_unconfirmed">Status unknown (may still arrive): %1$d</string>
+    <string name="forward_count_failed">Not forwarded: %1$d</string>
+    <string name="forward_count_skipped_encrypted">Encrypted, skipped: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">Not uploaded, skipped: %1$d</string>
 </resources>

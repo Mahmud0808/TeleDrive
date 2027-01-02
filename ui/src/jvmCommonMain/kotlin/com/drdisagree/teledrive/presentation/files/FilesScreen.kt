@@ -99,12 +99,14 @@ import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FocusRingHost
 import com.drdisagree.teledrive.presentation.components.FolderIconDialog
 import com.drdisagree.teledrive.presentation.components.FolderInfoSheet
+import com.drdisagree.teledrive.presentation.components.ForwardConfirmDialog
 import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.MenuAction
 import com.drdisagree.teledrive.presentation.components.PointerMenu
 import com.drdisagree.teledrive.presentation.components.RefreshAction
 import com.drdisagree.teledrive.presentation.components.RefreshableContent
 import com.drdisagree.teledrive.presentation.components.RenameDialog
+import com.drdisagree.teledrive.presentation.components.forwardSavedMenuAction
 import com.drdisagree.teledrive.presentation.components.glass.GlassAlertDialog
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -384,6 +386,10 @@ fun FilesScreen(
                         icon = Icons.Filled.Share
                     ) { viewModel.shareSelected() }
                 )
+            }
+
+            if (state.folderInSelection || state.capabilities.canForwardToSaved) {
+                add(forwardSavedMenuAction(viewModel::requestForwardSelected))
             }
 
             if (state.selectionCount == 1) {
@@ -1121,6 +1127,8 @@ fun FilesScreen(
             onDismiss = { confirmDeleteLocal = false }
         )
     }
+
+    ForwardConfirmDialog(viewModel.forwarder)
 
     LaunchedEffect(Unit) {
         viewModel.editRequests.collect { request ->

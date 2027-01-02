@@ -1186,4 +1186,17 @@
         <item>Arco-íris</item>
         <item>Salada de frutas</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">Encaminhar para Mensagens salvas</string>
+    <string name="forward_action">Encaminhar</string>
+    <string name="forward_in_progress">Encaminhando para Mensagens salvas…</string>
+    <string name="forward_nothing_eligible">Nada para encaminhar</string>
+    <string name="forward_confirm_title">Encaminhar para Mensagens salvas?</string>
+    <string name="forward_confirm_files">Arquivos para encaminhar: %1$d</string>
+    <string name="forward_confirm_message">As legendas são preservadas. Arquivos divididos são enviados como partes separadas.</string>
+    <string name="forward_count_forwarded">Encaminhados: %1$d</string>
+    <string name="forward_count_unconfirmed">Status desconhecido (pode chegar): %1$d</string>
+    <string name="forward_count_failed">Não encaminhados: %1$d</string>
+    <string name="forward_count_skipped_encrypted">Criptografados, ignorados: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">Não enviados, ignorados: %1$d</string>
 </resources>

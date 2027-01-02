@@ -1160,4 +1160,17 @@
         <item>レインボー</item>
         <item>フルーツサラダ</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">保存済みメッセージに転送</string>
+    <string name="forward_action">転送</string>
+    <string name="forward_in_progress">保存済みメッセージに転送中…</string>
+    <string name="forward_nothing_eligible">転送する項目はありません</string>
+    <string name="forward_confirm_title">保存済みメッセージに転送しますか？</string>
+    <string name="forward_confirm_files">転送するファイル: %1$d</string>
+    <string name="forward_confirm_message">キャプションは保持されます。分割ファイルは別々のパートとして送信されます。</string>
+    <string name="forward_count_forwarded">転送済み: %1$d</string>
+    <string name="forward_count_unconfirmed">状態不明（届く可能性あり）: %1$d</string>
+    <string name="forward_count_failed">未転送: %1$d</string>
+    <string name="forward_count_skipped_encrypted">暗号化（スキップ）: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">未アップロード（スキップ）: %1$d</string>
 </resources>

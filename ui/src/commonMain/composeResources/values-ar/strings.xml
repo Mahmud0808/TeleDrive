@@ -1290,4 +1290,17 @@
         <item>قوس قزح</item>
         <item>سلطة فواكه</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">تحويل إلى الرسائل المحفوظة</string>
+    <string name="forward_action">تحويل</string>
+    <string name="forward_in_progress">جارٍ التحويل إلى الرسائل المحفوظة…</string>
+    <string name="forward_nothing_eligible">لا يوجد ما يمكن تحويله</string>
+    <string name="forward_confirm_title">التحويل إلى الرسائل المحفوظة؟</string>
+    <string name="forward_confirm_files">الملفات المراد تحويلها: %1$d</string>
+    <string name="forward_confirm_message">يُحتفظ بالتسميات التوضيحية. تُرسل الملفات المقسّمة كأجزاء منفصلة.</string>
+    <string name="forward_count_forwarded">تم تحويل: %1$d</string>
+    <string name="forward_count_unconfirmed">الحالة غير معروفة (قد تصل لاحقًا): %1$d</string>
+    <string name="forward_count_failed">لم يُحوَّل: %1$d</string>
+    <string name="forward_count_skipped_encrypted">مشفّر (تم تخطيه): %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">غير مرفوع (تم تخطيه): %1$d</string>
 </resources>

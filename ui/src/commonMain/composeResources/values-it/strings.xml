@@ -1186,5 +1186,18 @@
         <item>Arcobaleno</item>
         <item>Macedonia</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">Inoltra a Messaggi salvati</string>
+    <string name="forward_action">Inoltra</string>
+    <string name="forward_in_progress">Inoltro a Messaggi salvati…</string>
+    <string name="forward_nothing_eligible">Niente da inoltrare</string>
+    <string name="forward_confirm_title">Inoltrare a Messaggi salvati?</string>
+    <string name="forward_confirm_files">File da inoltrare: %1$d</string>
+    <string name="forward_confirm_message">Le didascalie vengono mantenute. I file suddivisi vengono inviati come parti separate.</string>
+    <string name="forward_count_forwarded">Inoltrati: %1$d</string>
+    <string name="forward_count_unconfirmed">Stato sconosciuto (potrebbe arrivare): %1$d</string>
+    <string name="forward_count_failed">Non inoltrati: %1$d</string>
+    <string name="forward_count_skipped_encrypted">Crittografati, saltati: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">Non caricati, saltati: %1$d</string>
 </resources>
 	

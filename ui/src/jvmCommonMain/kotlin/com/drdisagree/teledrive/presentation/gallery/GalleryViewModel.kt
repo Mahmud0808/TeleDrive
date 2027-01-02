@@ -27,7 +27,9 @@ import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
 import com.drdisagree.teledrive.presentation.collection.CollectionGalleryRoute
 import com.drdisagree.teledrive.presentation.common.ListPosition
+import com.drdisagree.teledrive.presentation.common.SavedMessagesForwardController
 import com.drdisagree.teledrive.presentation.common.UiText
+import com.drdisagree.teledrive.presentation.common.UserNotices
 import com.drdisagree.teledrive.presentation.common.folderPathOf
 import com.drdisagree.teledrive.presentation.common.toUiText
 import com.drdisagree.teledrive.presentation.components.GridZoomLevel
@@ -81,11 +83,20 @@ class GalleryViewModel(
     private val settingsRepository: SettingsRepository,
     private val syncRepository: SyncRepository,
     private val makeAvailableOffline: MakeAvailableOfflineUseCase,
-    private val clipboard: FileClipboard
+    private val clipboard: FileClipboard,
+    private val notices: UserNotices
 ) : ViewModel() {
 
     private val _messages = MutableSharedFlow<UiText>(extraBufferCapacity = 8)
     val messages = _messages.asSharedFlow()
+
+    val forwarder = SavedMessagesForwardController(
+        scope = viewModelScope,
+        fileRepository = fileRepository,
+        notices = notices,
+        show = { _messages.tryEmit(it) },
+        onStarted = ::clearSelection
+    )
 
     private fun report(error: AppError) {
         _messages.tryEmit(error.toUiText())
@@ -437,6 +448,14 @@ class GalleryViewModel(
         viewModelScope.launch {
             downloadPrompt.request(ids) { results -> results.forEach { it.reportFailure() } }
         }
+    }
+
+    fun requestForwardSelected() {
+        forwarder.request(selection.value.toList())
+    }
+
+    fun requestForwardAlbum(folderId: String) {
+        forwarder.request(emptyList(), listOf(folderId))
     }
 
     fun uploadSelected() {

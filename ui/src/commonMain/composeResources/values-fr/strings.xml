@@ -1212,4 +1212,17 @@
         <item>Arc-en-ciel</item>
         <item>Salade de fruits</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">Transférer vers Messages enregistrés</string>
+    <string name="forward_action">Transférer</string>
+    <string name="forward_in_progress">Transfert vers Messages enregistrés…</string>
+    <string name="forward_nothing_eligible">Rien à transférer</string>
+    <string name="forward_confirm_title">Transférer vers Messages enregistrés ?</string>
+    <string name="forward_confirm_files">Fichiers à transférer : %1$d</string>
+    <string name="forward_confirm_message">Les légendes sont conservées. Les fichiers fractionnés sont envoyés en plusieurs parties.</string>
+    <string name="forward_count_forwarded">Transférés : %1$d</string>
+    <string name="forward_count_unconfirmed">Statut inconnu (peut encore arriver) : %1$d</string>
+    <string name="forward_count_failed">Non transférés : %1$d</string>
+    <string name="forward_count_skipped_encrypted">Chiffrés, ignorés : %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">Non téléversés, ignorés : %1$d</string>
 </resources>

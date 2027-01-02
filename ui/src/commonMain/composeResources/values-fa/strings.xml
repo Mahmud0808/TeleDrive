@@ -1186,4 +1186,17 @@
         <item>رنگین‌کمان</item>
         <item>سالاد میوه</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">هدایت به پیام‌های ذخیره‌شده</string>
+    <string name="forward_action">هدایت</string>
+    <string name="forward_in_progress">در حال هدایت به پیام‌های ذخیره‌شده…</string>
+    <string name="forward_nothing_eligible">موردی برای هدایت نیست</string>
+    <string name="forward_confirm_title">هدایت به پیام‌های ذخیره‌شده؟</string>
+    <string name="forward_confirm_files">فایل‌ها برای هدایت: %1$d</string>
+    <string name="forward_confirm_message">توضیحات حفظ می‌شوند. فایل‌های تقسیم‌شده به‌صورت بخش‌های جداگانه ارسال می‌شوند.</string>
+    <string name="forward_count_forwarded">هدایت‌شده: %1$d</string>
+    <string name="forward_count_unconfirmed">وضعیت نامشخص (ممکن است برسد): %1$d</string>
+    <string name="forward_count_failed">هدایت نشده: %1$d</string>
+    <string name="forward_count_skipped_encrypted">رمزگذاری‌شده، ردشده: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">آپلودنشده، ردشده: %1$d</string>
 </resources>

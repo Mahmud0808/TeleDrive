@@ -1160,4 +1160,17 @@
         <item>Cầu vồng</item>
         <item>Salad trái cây</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">Chuyển tiếp đến Tin nhắn đã lưu</string>
+    <string name="forward_action">Chuyển tiếp</string>
+    <string name="forward_in_progress">Đang chuyển tiếp đến Tin nhắn đã lưu…</string>
+    <string name="forward_nothing_eligible">Không có gì để chuyển tiếp</string>
+    <string name="forward_confirm_title">Chuyển tiếp đến Tin nhắn đã lưu?</string>
+    <string name="forward_confirm_files">Tệp cần chuyển tiếp: %1$d</string>
+    <string name="forward_confirm_message">Chú thích được giữ nguyên. Tệp chia nhỏ sẽ được gửi thành các phần riêng.</string>
+    <string name="forward_count_forwarded">Đã chuyển tiếp: %1$d</string>
+    <string name="forward_count_unconfirmed">Chưa rõ trạng thái (có thể vẫn đến): %1$d</string>
+    <string name="forward_count_failed">Chưa chuyển tiếp: %1$d</string>
+    <string name="forward_count_skipped_encrypted">Mã hóa, bỏ qua: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">Chưa tải lên, bỏ qua: %1$d</string>
 </resources>

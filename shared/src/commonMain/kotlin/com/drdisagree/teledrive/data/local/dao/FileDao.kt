@@ -12,6 +12,7 @@ import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.data.local.entity.AlbumSummary
 import com.drdisagree.teledrive.data.local.entity.DriveFileStates
 import com.drdisagree.teledrive.data.local.entity.FileEntity
+import com.drdisagree.teledrive.data.local.entity.FilePartEntity
 import com.drdisagree.teledrive.data.local.entity.FolderEntity
 import com.drdisagree.teledrive.data.local.entity.GalleryDayRow
 import com.drdisagree.teledrive.data.local.entity.GalleryRowEntity
@@ -135,6 +136,9 @@ interface FileDao {
 
     @Query("SELECT * FROM files WHERE id IN (:ids)")
     suspend fun byIds(ids: List<String>): List<FileEntity>
+
+    @Query("SELECT * FROM file_parts WHERE fileId IN (:fileIds)")
+    suspend fun partsOfAll(fileIds: List<String>): List<FilePartEntity>
 
     @Query("SELECT * FROM files WHERE id IN (:ids)")
     fun observeByIds(ids: List<String>): Flow<List<FileEntity>>

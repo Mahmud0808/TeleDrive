@@ -1186,4 +1186,17 @@
         <item>Regenbogen</item>
         <item>Obstsalat</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">An Gespeichertes weiterleiten</string>
+    <string name="forward_action">Weiterleiten</string>
+    <string name="forward_in_progress">Wird an Gespeichertes weitergeleitet…</string>
+    <string name="forward_nothing_eligible">Nichts zum Weiterleiten</string>
+    <string name="forward_confirm_title">An Gespeichertes weiterleiten?</string>
+    <string name="forward_confirm_files">Dateien zum Weiterleiten: %1$d</string>
+    <string name="forward_confirm_message">Beschriftungen bleiben erhalten. Geteilte Dateien werden als einzelne Teile gesendet.</string>
+    <string name="forward_count_forwarded">Weitergeleitet: %1$d</string>
+    <string name="forward_count_unconfirmed">Status unbekannt (kommt evtl. noch an): %1$d</string>
+    <string name="forward_count_failed">Nicht weitergeleitet: %1$d</string>
+    <string name="forward_count_skipped_encrypted">Verschlüsselt, übersprungen: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">Nicht hochgeladen, übersprungen: %1$d</string>
 </resources>

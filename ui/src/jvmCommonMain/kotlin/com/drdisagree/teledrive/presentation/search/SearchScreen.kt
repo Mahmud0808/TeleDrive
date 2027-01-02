@@ -39,6 +39,7 @@ import com.drdisagree.teledrive.presentation.common.AppBackHandler
 import com.drdisagree.teledrive.presentation.common.dateFor
 import com.drdisagree.teledrive.presentation.common.isInitialLoad
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
+import com.drdisagree.teledrive.presentation.components.ForwardConfirmDialog
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
@@ -473,6 +474,8 @@ fun SearchScreen(
             onDismiss = { confirmDeleteLocal = false }
         )
     }
+
+    ForwardConfirmDialog(viewModel.forwarder)
 
     val renameTarget by viewModel.renameTarget.collectAsStateWithLifecycle()
     renameTarget?.let { target ->

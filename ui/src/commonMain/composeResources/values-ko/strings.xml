@@ -1160,4 +1160,17 @@
         <item>무지개</item>
         <item>과일 샐러드</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">저장한 메시지로 전달</string>
+    <string name="forward_action">전달</string>
+    <string name="forward_in_progress">저장한 메시지로 전달 중…</string>
+    <string name="forward_nothing_eligible">전달할 항목이 없습니다</string>
+    <string name="forward_confirm_title">저장한 메시지로 전달할까요?</string>
+    <string name="forward_confirm_files">전달할 파일: %1$d</string>
+    <string name="forward_confirm_message">캡션은 유지됩니다. 분할 파일은 별도의 파트로 전송됩니다.</string>
+    <string name="forward_count_forwarded">전달됨: %1$d</string>
+    <string name="forward_count_unconfirmed">상태 알 수 없음(전송될 수 있음): %1$d</string>
+    <string name="forward_count_failed">전달되지 않음: %1$d</string>
+    <string name="forward_count_skipped_encrypted">암호화됨, 건너뜀: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">업로드되지 않음, 건너뜀: %1$d</string>
 </resources>

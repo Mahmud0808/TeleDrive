@@ -1186,4 +1186,17 @@
         <item>Gökkuşağı</item>
         <item>Meyve salatası</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">Kayıtlı Mesajlar'a ilet</string>
+    <string name="forward_action">İlet</string>
+    <string name="forward_in_progress">Kayıtlı Mesajlar'a iletiliyor…</string>
+    <string name="forward_nothing_eligible">İletilecek bir şey yok</string>
+    <string name="forward_confirm_title">Kayıtlı Mesajlar'a iletilsin mi?</string>
+    <string name="forward_confirm_files">İletilecek dosyalar: %1$d</string>
+    <string name="forward_confirm_message">Açıklamalar korunur. Bölünmüş dosyalar ayrı parçalar halinde gönderilir.</string>
+    <string name="forward_count_forwarded">İletilen: %1$d</string>
+    <string name="forward_count_unconfirmed">Durum bilinmiyor (ulaşabilir): %1$d</string>
+    <string name="forward_count_failed">İletilemeyen: %1$d</string>
+    <string name="forward_count_skipped_encrypted">Şifreli, atlanan: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">Yüklenmemiş, atlanan: %1$d</string>
 </resources>

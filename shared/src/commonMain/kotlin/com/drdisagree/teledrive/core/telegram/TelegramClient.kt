@@ -157,6 +157,14 @@ interface TelegramClient {
     suspend fun deleteMessages(chatId: Long, messageIds: List<Long>)
 
     /**
+     * Forwards one batch (at most 100 ascending ids) from [fromChatId] to Saved Messages.
+     */
+    suspend fun forwardToSavedMessages(
+        fromChatId: Long,
+        messageIds: List<Long>
+    ): ForwardBatchResult
+
+    /**
      * Leaves out this session's own sends, edits and deletions, unsent messages and cache-only
      * deletions.
      */

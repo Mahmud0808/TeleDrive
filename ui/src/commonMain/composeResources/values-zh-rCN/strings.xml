@@ -1160,4 +1160,17 @@
         <item>彩虹</item>
         <item>水果沙拉</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">转发到收藏夹</string>
+    <string name="forward_action">转发</string>
+    <string name="forward_in_progress">正在转发到收藏夹…</string>
+    <string name="forward_nothing_eligible">没有可转发的内容</string>
+    <string name="forward_confirm_title">转发到收藏夹？</string>
+    <string name="forward_confirm_files">待转发文件：%1$d</string>
+    <string name="forward_confirm_message">说明文字会保留。分片文件将作为多个部分单独发送。</string>
+    <string name="forward_count_forwarded">已转发：%1$d</string>
+    <string name="forward_count_unconfirmed">状态未知（可能仍会送达）：%1$d</string>
+    <string name="forward_count_failed">未转发：%1$d</string>
+    <string name="forward_count_skipped_encrypted">已加密，已跳过：%1$d</string>
+    <string name="forward_count_skipped_not_uploaded">未上传，已跳过：%1$d</string>
 </resources>

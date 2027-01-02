@@ -1238,4 +1238,17 @@
         <item>Tęcza</item>
         <item>Sałatka owocowa</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">Przekaż do Zapisanych wiadomości</string>
+    <string name="forward_action">Przekaż</string>
+    <string name="forward_in_progress">Przekazywanie do Zapisanych wiadomości…</string>
+    <string name="forward_nothing_eligible">Brak plików do przekazania</string>
+    <string name="forward_confirm_title">Przekazać do Zapisanych wiadomości?</string>
+    <string name="forward_confirm_files">Pliki do przekazania: %1$d</string>
+    <string name="forward_confirm_message">Podpisy zostaną zachowane. Podzielone pliki są wysyłane jako osobne części.</string>
+    <string name="forward_count_forwarded">Przekazano: %1$d</string>
+    <string name="forward_count_unconfirmed">Status nieznany (może jeszcze dotrzeć): %1$d</string>
+    <string name="forward_count_failed">Nieprzekazane: %1$d</string>
+    <string name="forward_count_skipped_encrypted">Zaszyfrowane, pominięte: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">Nieprzesłane, pominięte: %1$d</string>
 </resources>

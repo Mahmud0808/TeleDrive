@@ -1238,4 +1238,17 @@
         <item>Веселка</item>
         <item>Фруктовий салат</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">Переслати до Збереженого</string>
+    <string name="forward_action">Переслати</string>
+    <string name="forward_in_progress">Пересилання до Збереженого…</string>
+    <string name="forward_nothing_eligible">Нічого пересилати</string>
+    <string name="forward_confirm_title">Переслати до Збереженого?</string>
+    <string name="forward_confirm_files">Файлів для пересилання: %1$d</string>
+    <string name="forward_confirm_message">Підписи зберігаються. Розділені файли надсилаються окремими частинами.</string>
+    <string name="forward_count_forwarded">Переслано: %1$d</string>
+    <string name="forward_count_unconfirmed">Статус невідомий (може ще надійти): %1$d</string>
+    <string name="forward_count_failed">Не переслано: %1$d</string>
+    <string name="forward_count_skipped_encrypted">Зашифровані, пропущено: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">Не завантажені, пропущено: %1$d</string>
 </resources>

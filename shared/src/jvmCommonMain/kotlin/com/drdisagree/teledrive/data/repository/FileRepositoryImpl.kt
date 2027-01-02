@@ -43,6 +43,8 @@ import com.drdisagree.teledrive.domain.model.DriveFolder
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
+import com.drdisagree.teledrive.domain.model.ForwardSavedPlan
+import com.drdisagree.teledrive.domain.model.ForwardSavedResult
 import com.drdisagree.teledrive.domain.model.GalleryDay
 import com.drdisagree.teledrive.domain.model.GalleryEntry
 import com.drdisagree.teledrive.domain.model.LinkMetadata
@@ -85,6 +87,7 @@ class FileRepositoryImpl(
 ) : FileRepository {
 
     private val folderSizes = FolderSizes(fileDao, folderDao)
+    private val savedMessagesForwarder = SavedMessagesForwarder(fileDao, telegramClient)
 
     private val remainingCopies = RemainingCopyLinker(
         fileDao,
@@ -479,6 +482,12 @@ class FileRepositoryImpl(
             AppResult.Success(copied)
         }
     }
+
+    override suspend fun planForwardToSavedMessages(ids: List<String>): ForwardSavedPlan =
+        savedMessagesForwarder.plan(ids)
+
+    override suspend fun forwardToSavedMessages(ids: List<String>): AppResult<ForwardSavedResult> =
+        savedMessagesForwarder.forward(ids)
 
     private suspend fun copyRemote(
         copy: FileEntity,

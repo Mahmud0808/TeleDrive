@@ -21,6 +21,7 @@ import com.drdisagree.teledrive.domain.repository.PlaybackPositionRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
+import com.drdisagree.teledrive.presentation.common.SavedMessagesForwardController
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.UserNotices
 import com.drdisagree.teledrive.presentation.common.folderPathOf
@@ -94,6 +95,13 @@ class PreviewViewModel(
 
     private val _infoTarget = MutableStateFlow<FileInfoTarget?>(null)
     val infoTarget: StateFlow<FileInfoTarget?> = _infoTarget.asStateFlow()
+
+    val forwarder = SavedMessagesForwardController(
+        scope = viewModelScope,
+        fileRepository = fileRepository,
+        notices = notices,
+        show = { _messages.tryEmit(it) }
+    )
 
     private val contentCache = mutableMapOf<String, StateFlow<PreviewContent>>()
 
@@ -462,6 +470,12 @@ class PreviewViewModel(
 
     fun explainShareNeedsLocalCopy() {
         _messages.tryEmit(UiText.Resource(Res.string.files_share_needs_local))
+    }
+
+    fun forwardToSavedMessages(file: DriveFile) {
+        if (file.hasRemoteCopy && !file.isEncrypted && !file.isTrashed) {
+            forwarder.request(listOf(file.id))
+        }
     }
 
     fun moveToTrash(file: DriveFile) {

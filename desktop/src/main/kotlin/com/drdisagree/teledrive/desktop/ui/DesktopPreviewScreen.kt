@@ -61,6 +61,8 @@ import com.drdisagree.teledrive.desktop.ui.preview.PreviewPagerButton
 import com.drdisagree.teledrive.desktop.ui.preview.PreviewPane
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.presentation.common.load
+import com.drdisagree.teledrive.presentation.common.resolve
+import com.drdisagree.teledrive.presentation.components.BlockingProgressDialog
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.IconTooltip
@@ -188,6 +190,9 @@ fun DesktopPreviewScreen(
     LaunchedEffect(Unit) {
         viewModel.messages.collect { snackbarHostState.showSnackbar(it.load()) }
     }
+
+    val working by viewModel.forwarder.working.collectAsState()
+    working?.let { BlockingProgressDialog(message = it.resolve()) }
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) }

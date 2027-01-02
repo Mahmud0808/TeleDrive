@@ -18,6 +18,7 @@ import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
+import com.drdisagree.teledrive.presentation.common.SavedMessagesForwardController
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.UserNotices
 import com.drdisagree.teledrive.presentation.common.folderPathOf
@@ -71,6 +72,13 @@ class SearchViewModel(
     private val selection = MutableStateFlow<Set<String>>(emptySet())
     private val _clickSelection = MutableStateFlow(false)
     val clickSelection: StateFlow<Boolean> = _clickSelection.asStateFlow()
+
+    val forwarder = SavedMessagesForwardController(
+        scope = viewModelScope,
+        fileRepository = fileRepository,
+        notices = notices,
+        onStarted = ::clearSelection
+    )
 
     private val route = savedStateHandle.toRoute<Route.Search>()
     private val query = MutableStateFlow("")
@@ -330,6 +338,10 @@ class SearchViewModel(
 
         val mimeType = files.map { it.mimeType }.distinct().singleOrNull() ?: "*/*"
         _shareRequests.tryEmit(ShareRequest(paths, mimeType))
+    }
+
+    fun requestForwardSelected() {
+        forwarder.request(selection.value.toList())
     }
 
     fun requestRenameSelected() {

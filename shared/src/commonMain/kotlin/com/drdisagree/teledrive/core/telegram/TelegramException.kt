@@ -1,5 +1,7 @@
 package com.drdisagree.teledrive.core.telegram
 
+import com.drdisagree.teledrive.core.common.AppError
+
 /** [retryAfterSeconds] is set for FLOOD_WAIT (429) errors. */
 class TelegramException(
     val code: Int,
@@ -25,6 +27,13 @@ class TelegramException(
             "network",
             ignoreCase = true
         )
+
+    fun toAppError(): AppError = when {
+        isRateLimit -> AppError.RateLimited(retryAfterSeconds ?: 0)
+        isTimeout -> AppError.Timeout()
+        isNetworkFailure -> AppError.NetworkUnavailable
+        else -> AppError.TelegramError(code, message)
+    }
 
     companion object {
         const val TIMEOUT_CODE = 408

@@ -7,6 +7,8 @@ import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.DriveFolder
 import com.drdisagree.teledrive.domain.model.FileQuerySpec
 import com.drdisagree.teledrive.domain.model.FileSortField
+import com.drdisagree.teledrive.domain.model.ForwardSavedPlan
+import com.drdisagree.teledrive.domain.model.ForwardSavedResult
 import com.drdisagree.teledrive.domain.model.GalleryDay
 import com.drdisagree.teledrive.domain.model.GalleryEntry
 import com.drdisagree.teledrive.domain.model.LinkMetadata
@@ -99,6 +101,12 @@ interface FileRepository {
      * made.
      */
     suspend fun copyFiles(ids: List<String>, targetFolderId: String?): AppResult<Int>
+
+    /** Plans which files in [ids] can be forwarded to Saved Messages using the exact send rules. */
+    suspend fun planForwardToSavedMessages(ids: List<String>): ForwardSavedPlan
+
+    /** Forwards backed-up, unencrypted files to Saved Messages without downloading. */
+    suspend fun forwardToSavedMessages(ids: List<String>): AppResult<ForwardSavedResult>
 
     suspend fun moveFolder(id: String, targetParentId: String?): AppResult<Unit>
 

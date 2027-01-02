@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.core.telegram
 
+import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.common.runCatchingCancellable
 import com.drdisagree.teledrive.core.files.AppStoragePaths
@@ -1392,6 +1393,92 @@ class DesktopTelegramClient(
         }
     }
 
+    override suspend fun forwardToSavedMessages(
+        fromChatId: Long,
+        messageIds: List<Long>
+    ): ForwardBatchResult {
+        val batch = messageIds.distinct().sorted()
+        if (batch.isEmpty()) return ForwardBatchResult()
+        require(batch.size <= FORWARD_BATCH) { "Forward batch exceeds $FORWARD_BATCH messages" }
+
+        awaitAuthorized()
+        val me: TdApi.User = send(TdApi.GetMe())
+        val savedChat: TdApi.Chat = send(TdApi.CreatePrivateChat(me.id, false))
+        val tracker = PendingForwards(FORWARD_TIMEOUT_MS)
+        val subscribed = CompletableDeferred<Unit>()
+
+        return coroutineScope {
+            val collector = launch {
+                updates.onSubscription { subscribed.complete(Unit) }.collect { update ->
+                    when (update) {
+                        is TdApi.UpdateMessageSendSucceeded ->
+                            tracker.recordSuccess(update.oldMessageId)
+
+                        is TdApi.UpdateMessageSendFailed -> {
+                            val error = TelegramException.from(update.error.code, update.error.message)
+                            SafeLog.w(TAG, "Forward send failed: ${error.code}")
+                            tracker.recordFailure(update.oldMessageId, error.toAppError())
+                        }
+                    }
+                }
+            }
+
+            try {
+                subscribed.await()
+                val sent: TdApi.Messages = paced {
+                    send(
+                        TdApi.ForwardMessages(
+                            savedChat.id,
+                            null,
+                            fromChatId,
+                            batch.toLongArray(),
+                            ownSend(),
+                            false,
+                            false
+                        )
+                    )
+                }
+
+                classifyForwarded(batch, sent.messages, tracker)
+            } finally {
+                collector.cancel()
+            }
+        }
+    }
+
+    private suspend fun classifyForwarded(
+        batch: List<Long>,
+        messages: Array<TdApi.Message?>,
+        tracker: PendingForwards
+    ): ForwardBatchResult {
+        val confirmed = mutableSetOf<Long>()
+        val failed = mutableSetOf<Long>()
+        val pending = mutableMapOf<Long, Long>()
+        var error: AppError? = null
+
+        batch.forEachIndexed { index, sourceId ->
+            val message = messages.getOrNull(index)
+            when (val state = message?.sendingState) {
+                null -> if (message != null) confirmed += sourceId else failed += sourceId
+                is TdApi.MessageSendingStateFailed -> {
+                    failed += sourceId
+                    if (error == null) {
+                        error = TelegramException.from(state.error.code, state.error.message).toAppError()
+                    }
+                }
+                else -> pending[message.id] = sourceId
+            }
+        }
+
+        val awaited = tracker.await(pending)
+        return ForwardBatchResult(
+            confirmed = confirmed + awaited.confirmed,
+            failed = failed + awaited.failed,
+            unconfirmed = awaited.unconfirmed,
+            error = error ?: awaited.error
+        )
+    }
+
     override fun messageChanges(chatId: Long): Flow<MessageChange> = updates.mapNotNull { update ->
         when (update) {
             is TdApi.UpdateNewMessage -> update.message
@@ -1572,6 +1659,8 @@ class DesktopTelegramClient(
         private const val THUMBNAIL_PRIORITY = 24
         private const val THUMBNAIL_EDGE = 320
         private const val DELETE_BATCH = 100
+        private const val FORWARD_BATCH = 100
+        private const val FORWARD_TIMEOUT_MS = 60_000L
         private const val RATE_LIMIT_RETRIES = 5
         private const val RATE_LIMIT_FALLBACK_SECONDS = 5
         private const val STREAM_PRIORITY = 32

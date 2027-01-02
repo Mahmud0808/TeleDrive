@@ -1186,4 +1186,17 @@
         <item>קשת</item>
         <item>סלט פירות</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">העברה אל הודעות שמורות</string>
+    <string name="forward_action">העברה</string>
+    <string name="forward_in_progress">מעביר אל הודעות שמורות…</string>
+    <string name="forward_nothing_eligible">אין מה להעביר</string>
+    <string name="forward_confirm_title">להעביר אל הודעות שמורות?</string>
+    <string name="forward_confirm_files">קבצים להעברה: %1$d</string>
+    <string name="forward_confirm_message">הכיתובים נשמרים. קבצים מפוצלים נשלחים כחלקים נפרדים.</string>
+    <string name="forward_count_forwarded">הועברו: %1$d</string>
+    <string name="forward_count_unconfirmed">מצב לא ידוע (עשוי להגיע): %1$d</string>
+    <string name="forward_count_failed">לא הועברו: %1$d</string>
+    <string name="forward_count_skipped_encrypted">מוצפנים, דולגו: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">לא הועלו, דולגו: %1$d</string>
 </resources>

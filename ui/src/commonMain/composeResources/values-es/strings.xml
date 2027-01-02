@@ -1186,4 +1186,17 @@
         <item>Arcoíris</item>
         <item>Macedonia</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">Reenviar a Mensajes guardados</string>
+    <string name="forward_action">Reenviar</string>
+    <string name="forward_in_progress">Reenviando a Mensajes guardados…</string>
+    <string name="forward_nothing_eligible">Nada que reenviar</string>
+    <string name="forward_confirm_title">¿Reenviar a Mensajes guardados?</string>
+    <string name="forward_confirm_files">Archivos para reenviar: %1$d</string>
+    <string name="forward_confirm_message">Se conservan los pies de foto. Los archivos divididos se envían como partes separadas.</string>
+    <string name="forward_count_forwarded">Reenviados: %1$d</string>
+    <string name="forward_count_unconfirmed">Estado desconocido (puede llegar): %1$d</string>
+    <string name="forward_count_failed">Sin reenviar: %1$d</string>
+    <string name="forward_count_skipped_encrypted">Cifrados, omitidos: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">No subidos, omitidos: %1$d</string>
 </resources>

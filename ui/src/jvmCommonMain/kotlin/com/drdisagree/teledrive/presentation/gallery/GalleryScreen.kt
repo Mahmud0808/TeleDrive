@@ -91,7 +91,9 @@ import com.drdisagree.teledrive.presentation.components.FileGridItem
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderInfoSheet
+import com.drdisagree.teledrive.presentation.components.ForwardConfirmDialog
 import com.drdisagree.teledrive.presentation.components.GALLERY_SORT_FIELDS
+import com.drdisagree.teledrive.presentation.components.forwardSavedMenuAction
 import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
 import com.drdisagree.teledrive.presentation.components.LineModel
@@ -252,6 +254,8 @@ fun GalleryScreen(
         )
     }
 
+    ForwardConfirmDialog(viewModel.forwarder)
+
     renameTarget?.let { file ->
         RenameDialog(
             title = stringResource(Res.string.common_rename_file),
@@ -369,6 +373,10 @@ fun GalleryScreen(
         }
 
         val actions = buildList {
+            if (state.capabilities.canForwardToSaved) {
+                add(forwardSavedMenuAction(viewModel::requestForwardSelected))
+            }
+
             if (state.selection.size == 1) {
                 add(
                     MenuAction(
@@ -500,6 +508,7 @@ fun GalleryScreen(
         )
 
         listOf(
+            forwardSavedMenuAction { viewModel.requestForwardAlbum(folder.id) },
             MenuAction(
                 label = stringResource(Res.string.common_rename),
                 icon = Icons.Filled.DriveFileRenameOutline

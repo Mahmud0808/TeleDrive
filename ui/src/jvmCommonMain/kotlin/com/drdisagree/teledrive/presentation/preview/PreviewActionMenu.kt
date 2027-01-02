@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.presentation.components.ActionMenu
 import com.drdisagree.teledrive.presentation.components.MenuAction
+import com.drdisagree.teledrive.presentation.components.forwardSavedMenuAction
 import com.drdisagree.teledrive.presentation.platform.LocalFileRevealer
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
 import com.drdisagree.teledrive.resources.Res
@@ -66,6 +67,12 @@ fun PreviewActionMenu(
     val shareTitle = stringResource(Res.string.preview_share_chooser_title)
     val storage = storageActions(file, viewModel)
 
+    val forwardAction = if (file.hasRemoteCopy && !file.isEncrypted) {
+        listOf(forwardSavedMenuAction { viewModel.forwardToSavedMessages(file) })
+    } else {
+        emptyList()
+    }
+
     val actions = listOf(
         MenuAction(
             label = stringResource(Res.string.common_share),
@@ -78,7 +85,7 @@ fun PreviewActionMenu(
                 fileSharer.share(listOf(path), file.mimeType, shareTitle)
             }
         }
-    ) + openActions + listOf(
+    ) + forwardAction + openActions + listOf(
         MenuAction(
             label = stringResource(Res.string.common_rename),
             icon = Icons.Filled.DriveFileRenameOutline

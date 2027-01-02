@@ -1184,4 +1184,17 @@
         <item>Pelangi</item>
         <item>Salad buah</item>
     </string-array>
+    <!-- Forward to Saved Messages -->
+    <string name="common_forward_saved_messages">Teruskan ke Pesan Tersimpan</string>
+    <string name="forward_action">Teruskan</string>
+    <string name="forward_in_progress">Meneruskan ke Pesan Tersimpan…</string>
+    <string name="forward_nothing_eligible">Tidak ada yang bisa diteruskan</string>
+    <string name="forward_confirm_title">Teruskan ke Pesan Tersimpan?</string>
+    <string name="forward_confirm_files">File untuk diteruskan: %1$d</string>
+    <string name="forward_confirm_message">Keterangan tetap dipertahankan. File yang terpecah dikirim sebagai bagian terpisah.</string>
+    <string name="forward_count_forwarded">Diteruskan: %1$d</string>
+    <string name="forward_count_unconfirmed">Status tidak diketahui (mungkin masih terkirim): %1$d</string>
+    <string name="forward_count_failed">Tidak diteruskan: %1$d</string>
+    <string name="forward_count_skipped_encrypted">Terenkripsi, dilewati: %1$d</string>
+    <string name="forward_count_skipped_not_uploaded">Belum diunggah, dilewati: %1$d</string>
 </resources>

@@ -29,6 +29,7 @@ import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.repository.TrashRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
 import com.drdisagree.teledrive.presentation.common.ListPosition
+import com.drdisagree.teledrive.presentation.common.SavedMessagesForwardController
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.UserNotices
 import com.drdisagree.teledrive.presentation.common.folderPathOf
@@ -151,6 +152,14 @@ class FilesViewModel(
 
     private val _copying = MutableStateFlow(false)
     val copying: StateFlow<Boolean> = _copying.asStateFlow()
+
+    val forwarder = SavedMessagesForwardController(
+        scope = viewModelScope,
+        fileRepository = fileRepository,
+        notices = notices,
+        show = { _messages.tryEmit(it) },
+        onStarted = ::clearSelection
+    )
 
     private val _refreshing = MutableStateFlow(false)
     val refreshing: StateFlow<Boolean> = _refreshing.asStateFlow()
@@ -693,6 +702,10 @@ class FilesViewModel(
 
             _copying.update { false }
         }
+    }
+
+    fun requestForwardSelected() {
+        forwarder.request(selection.value.toList(), folderSelection.value.toList())
     }
 
     suspend fun childFolders(parentId: String?): List<DriveFolder> =

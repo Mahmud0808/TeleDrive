@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.data.repository
 
+import com.drdisagree.teledrive.core.telegram.ForwardBatchResult
 import com.drdisagree.teledrive.core.telegram.MessageChange
 import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.telegram.RemoteDocumentPage
@@ -21,6 +22,9 @@ internal class FakeTelegram : TelegramClient by unused() {
     val editedCaptions = mutableMapOf<Long, String>()
     val uploads = mutableListOf<Pair<String, String>>()
     val deletedMessages = mutableListOf<Long>()
+    val forwardedBatches = mutableListOf<Pair<Long, List<Long>>>()
+    var onForward: suspend (fromChatId: Long, messageIds: List<Long>) -> ForwardBatchResult =
+        { _, ids -> ForwardBatchResult(confirmed = ids.toSet()) }
     var failDownloads = false
     val changes = MutableSharedFlow<MessageChange>(extraBufferCapacity = 1_000)
     var openedChats = 0
@@ -160,6 +164,14 @@ internal class FakeTelegram : TelegramClient by unused() {
     override suspend fun deleteMessages(chatId: Long, messageIds: List<Long>) {
         deletedMessages += messageIds
         storedFiles.keys.removeAll { it.messageId in messageIds }
+    }
+
+    override suspend fun forwardToSavedMessages(
+        fromChatId: Long,
+        messageIds: List<Long>
+    ): ForwardBatchResult {
+        forwardedBatches += fromChatId to messageIds
+        return onForward(fromChatId, messageIds)
     }
 
     override suspend fun getDocument(chatId: Long, messageId: Long): RemoteDocument? =

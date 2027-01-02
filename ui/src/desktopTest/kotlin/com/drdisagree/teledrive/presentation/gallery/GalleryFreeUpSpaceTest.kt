@@ -27,6 +27,7 @@ import com.drdisagree.teledrive.domain.model.ViewMode
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
+import com.drdisagree.teledrive.presentation.common.UserNotices
 import com.drdisagree.teledrive.presentation.files.FileClipboard
 import com.drdisagree.teledrive.presentation.platform.DeleteConsentLauncher
 import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
@@ -201,7 +202,8 @@ class GalleryFreeUpSpaceTest {
             },
             syncRepository = unused(),
             makeAvailableOffline = MakeAvailableOfflineUseCase(files, unused()),
-            clipboard = FileClipboard()
+            clipboard = FileClipboard(),
+            notices = UserNotices()
         )
 
         rule.setContent {
