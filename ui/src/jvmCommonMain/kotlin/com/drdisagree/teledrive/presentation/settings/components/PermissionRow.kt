@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.core.permissions.AppPermission
 import com.drdisagree.teledrive.presentation.settings.RowIcon
+import com.drdisagree.teledrive.presentation.settings.settingsSearchTarget
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.permission_not_allowed
 import com.drdisagree.teledrive.resources.permissions_allowed
@@ -40,16 +41,19 @@ internal fun PermissionRow(
     granted: Boolean,
     onClick: () -> Unit
 ) {
+    val title = stringResource(permission.titleRes)
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .settingsSearchTarget(title)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         RowIcon(permission.icon())
         Column(modifier = Modifier.weight(1f)) {
-            Text(stringResource(permission.titleRes), style = MaterialTheme.typography.bodyLarge)
+            Text(title, style = MaterialTheme.typography.bodyLarge)
             Text(
                 text = if (granted) {
                     stringResource(Res.string.permissions_allowed)
@@ -86,7 +90,7 @@ internal fun PermissionRow(
     }
 }
 
-private fun AppPermission.icon(): ImageVector = when (this) {
+internal fun AppPermission.icon(): ImageVector = when (this) {
     AppPermission.MEDIA_IMAGES -> Icons.Filled.Photo
     AppPermission.MEDIA_VIDEO -> Icons.Filled.VideoLibrary
     AppPermission.NOTIFICATIONS -> Icons.Filled.Notifications

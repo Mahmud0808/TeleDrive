@@ -217,6 +217,10 @@ class SettingsViewModel(
     val currentDrive: StateFlow<DriveChannel?> = activeDrive
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    val driveLoaded: StateFlow<Boolean> = activeDrive
+        .map { true }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
     val backupFolders: StateFlow<Set<String>> = activeDrive
         .map { it?.backupFolders.orEmpty() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())

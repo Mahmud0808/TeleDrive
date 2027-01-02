@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.presentation.settings
 
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -16,7 +17,9 @@ fun SettingsSectionTitle(title: String) {
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier
-            .padding(start = 16.dp, top = 20.dp, bottom = 4.dp)
+            .padding(start = 8.dp, top = 16.dp)
+            .settingsSearchTarget(title, RoundedCornerShape(8.dp))
+            .padding(start = 8.dp, top = 4.dp, end = 8.dp, bottom = 4.dp)
             .semantics { heading() }
     )
 }

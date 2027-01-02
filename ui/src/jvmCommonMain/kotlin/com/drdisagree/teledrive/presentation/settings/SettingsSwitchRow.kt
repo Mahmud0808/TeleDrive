@@ -29,6 +29,7 @@ fun SettingsSwitchRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .settingsSearchTarget(title)
             .toggleable(
                 value = checked,
                 enabled = enabled,

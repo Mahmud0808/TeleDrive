@@ -19,6 +19,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -74,6 +75,7 @@ fun SettingsSectionScreen(
     onOpenExclusions: () -> Unit,
     onOpenProxy: () -> Unit,
     onLoggedOut: () -> Unit,
+    target: String? = null,
     viewModel: SettingsViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -139,52 +141,65 @@ fun SettingsSectionScreen(
             return@GlassScaffold
         }
 
+        val targetTitle = target?.let { name ->
+            SettingsSearchEntry.entries
+                .firstOrNull { it.name == name && it.section == section }
+                ?.let { stringResource(it.titleRes) }
+        }
+        val searchTarget = rememberSettingsSearchTargetState(
+            targetTitle = targetTitle,
+            topClearance = padding.calculateTopPadding() + 16.dp,
+            bottomClearance = padding.calculateBottomPadding() + 24.dp
+        )
+
         Box {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(scrollState)
-            ) {
-                Spacer(Modifier.height(padding.calculateTopPadding() + 8.dp))
+            CompositionLocalProvider(LocalSettingsSearchTarget provides searchTarget) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(scrollState)
+                ) {
+                    Spacer(Modifier.height(padding.calculateTopPadding() + 8.dp))
 
-                when (section) {
-                    SettingsSectionType.ACCOUNT -> AccountSection(
-                        onPickChannel = onOpenChannels,
-                        state = state,
-                        viewModel = viewModel,
-                        onLogout = { confirmLogout = true }
-                    )
+                    when (section) {
+                        SettingsSectionType.ACCOUNT -> AccountSection(
+                            onPickChannel = onOpenChannels,
+                            state = state,
+                            viewModel = viewModel,
+                            onLogout = { confirmLogout = true }
+                        )
 
-                    SettingsSectionType.BACKUP -> BackupSection(
-                        state = state,
-                        viewModel = viewModel,
-                        onOpenExclusions = onOpenExclusions
-                    )
+                        SettingsSectionType.BACKUP -> BackupSection(
+                            state = state,
+                            viewModel = viewModel,
+                            onOpenExclusions = onOpenExclusions
+                        )
 
-                    SettingsSectionType.STORAGE -> StorageSection(
-                        state = state,
-                        viewModel = viewModel,
-                        onClearCache = { confirmClearCache = true }
-                    )
+                        SettingsSectionType.STORAGE -> StorageSection(
+                            state = state,
+                            viewModel = viewModel,
+                            onClearCache = { confirmClearCache = true }
+                        )
 
-                    SettingsSectionType.PERMISSIONS ->
-                        PermissionsSection(viewModel.permissionChecker)
+                        SettingsSectionType.PERMISSIONS ->
+                            PermissionsSection(viewModel.permissionChecker)
 
-                    SettingsSectionType.SECURITY -> SecuritySection(state, viewModel)
-                    SettingsSectionType.APPEARANCE -> AppearanceSection(state, viewModel)
-                    SettingsSectionType.PLAYBACK -> PlaybackSection(state, viewModel)
-                    SettingsSectionType.NOTIFICATIONS -> NotificationsSection(state, viewModel)
+                        SettingsSectionType.SECURITY -> SecuritySection(state, viewModel)
+                        SettingsSectionType.APPEARANCE -> AppearanceSection(state, viewModel)
+                        SettingsSectionType.PLAYBACK -> PlaybackSection(state, viewModel)
+                        SettingsSectionType.NOTIFICATIONS -> NotificationsSection(state, viewModel)
 
-                    SettingsSectionType.ADVANCED -> AdvancedSection(
-                        state = state,
-                        viewModel = viewModel,
-                        onOpenProxy = onOpenProxy
-                    )
+                        SettingsSectionType.ADVANCED -> AdvancedSection(
+                            state = state,
+                            viewModel = viewModel,
+                            onOpenProxy = onOpenProxy
+                        )
 
-                    SettingsSectionType.ABOUT -> AboutSection(state, viewModel)
+                        SettingsSectionType.ABOUT -> AboutSection(state, viewModel)
+                    }
+
+                    Spacer(Modifier.height(24.dp + padding.calculateBottomPadding()))
                 }
-
-                Spacer(Modifier.height(24.dp + padding.calculateBottomPadding()))
             }
 
             VerticalScrollbar(

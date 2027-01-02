@@ -23,14 +23,17 @@ fun SettingsClickRow(
     title: String,
     onClick: (() -> Unit)?,
     subtitle: String? = null,
+    subtitleContent: (@Composable () -> Unit)? = null,
     titleColor: Color? = null,
     trailing: (@Composable () -> Unit)? = null,
     icon: ImageVector? = null,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    match: String = ""
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .settingsSearchTarget(title)
             .clickable(enabled = enabled && onClick != null, role = Role.Button) {
                 onClick?.invoke()
             }
@@ -41,17 +44,21 @@ fun SettingsClickRow(
         RowIcon(icon, titleColor)
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                title,
+                highlightMatch(title, match, MaterialTheme.colorScheme.primary),
                 style = MaterialTheme.typography.bodyLarge,
                 color = titleColor ?: MaterialTheme.colorScheme.onSurface
             )
 
-            subtitle?.let {
-                Text(
-                    it,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            if (subtitleContent != null) {
+                subtitleContent()
+            } else {
+                subtitle?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
 
