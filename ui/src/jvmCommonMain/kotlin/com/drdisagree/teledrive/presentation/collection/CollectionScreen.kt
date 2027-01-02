@@ -49,6 +49,7 @@ import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderRow
 import com.drdisagree.teledrive.presentation.components.IconTooltip
+import com.drdisagree.teledrive.presentation.components.LocalCanEdit
 import com.drdisagree.teledrive.presentation.components.SortMenu
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
@@ -118,6 +119,7 @@ private fun CollectionFiles(
     val sort by viewModel.sort.collectAsStateWithLifecycle()
     val previewSequence by viewModel.previewSequence.collectAsStateWithLifecycle()
     val offline = viewModel.type == CollectionType.AVAILABLE_OFFLINE
+    val canEdit = LocalCanEdit.current
     var confirmTrash by remember { mutableStateOf(false) }
 
     AppBackHandler(enabled = selectionMode) { viewModel.clearSelection() }
@@ -268,7 +270,7 @@ private fun CollectionFiles(
                                         }
                                     }
 
-                                    if (viewModel.type == CollectionType.HIDDEN) {
+                                    if (canEdit && viewModel.type == CollectionType.HIDDEN) {
                                         IconTooltip(label = stringResource(Res.string.files_unhide)) {
                                             IconButton(onClick = viewModel::removeFromCollection) {
                                                 Icon(
@@ -277,7 +279,7 @@ private fun CollectionFiles(
                                                 )
                                             }
                                         }
-                                    } else {
+                                    } else if (canEdit || offline) {
                                         val removeLabel = stringResource(
                                             Res.string.collection_remove_from,
                                             stringResource(viewModel.type.titleRes)
@@ -293,12 +295,14 @@ private fun CollectionFiles(
                                         }
                                     }
 
-                                    IconTooltip(label = stringResource(Res.string.common_move_trash)) {
-                                        IconButton(onClick = { confirmTrash = true }) {
-                                            Icon(
-                                                Icons.Filled.Delete,
-                                                contentDescription = stringResource(Res.string.common_move_trash)
-                                            )
+                                    if (canEdit) {
+                                        IconTooltip(label = stringResource(Res.string.common_move_trash)) {
+                                            IconButton(onClick = { confirmTrash = true }) {
+                                                Icon(
+                                                    Icons.Filled.Delete,
+                                                    contentDescription = stringResource(Res.string.common_move_trash)
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -377,7 +381,7 @@ private fun CollectionFiles(
             },
             onBack = onBack,
             onClear = if (selectionMode) viewModel::clearSelection else null
-        )
+        ).editableIf(canEdit)
 
         Box {
             LazyColumn(

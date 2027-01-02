@@ -84,6 +84,7 @@ import com.drdisagree.teledrive.presentation.components.FolderIconDialog
 import com.drdisagree.teledrive.presentation.components.FolderInfoSheet
 import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.ItemMenu
+import com.drdisagree.teledrive.presentation.components.LocalCanEdit
 import com.drdisagree.teledrive.presentation.components.MenuAction
 import com.drdisagree.teledrive.presentation.components.MenuToggle
 import com.drdisagree.teledrive.presentation.components.PointerMenu
@@ -196,6 +197,7 @@ fun FilesScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val renameTarget by viewModel.renameTarget.collectAsStateWithLifecycle()
     val files = viewModel.pagedFiles.collectAsLazyPagingItems()
+    val canEdit = LocalCanEdit.current
     val infoTarget by viewModel.infoTarget.collectAsStateWithLifecycle()
     val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
     val allSelected by viewModel.allSelected.collectAsStateWithLifecycle()
@@ -303,7 +305,7 @@ fun FilesScreen(
         icon = Icons.Filled.ContentCut
     ) { viewModel.cutSelected() }
 
-    val backgroundActions = listOfNotNull(
+    val backgroundActions = if (!canEdit) emptyList() else listOfNotNull(
         pasteAction.takeIf { canPaste },
         MenuAction(
             label = stringResource(Res.string.files_new_folder),
@@ -390,10 +392,10 @@ fun FilesScreen(
     val barLift by rememberUpdatedState(
         if (LocalBottomBarInset.current > 0.dp) FabBottomBarInset else 0.dp
     )
-    val selectionHidesFab by rememberUpdatedState(state.selectionMode && !plainClick)
+    val fabHidden by rememberUpdatedState(!canEdit || (state.selectionMode && !plainClick))
 
     LaunchedEffect(fabBinding) {
-        snapshotFlow { fabVisible && !selectionHidesFab }.collect { fabBinding.visible = it }
+        snapshotFlow { fabVisible && !fabHidden }.collect { fabBinding.visible = it }
     }
 
     LaunchedEffect(fabBinding) {
@@ -401,7 +403,7 @@ fun FilesScreen(
     }
 
     SideEffect {
-        fabBinding.visible = fabVisible && !selectionHidesFab
+        fabBinding.visible = fabVisible && !fabHidden
         fabBinding.lift = snackbarHeight + barLift
         fabBinding.onAddFiles = onPickUploads
         fabBinding.onAddFolder = onPickUploadFolder
@@ -415,7 +417,7 @@ fun FilesScreen(
 
     val scaffoldBackdrop = rememberScaffoldBackdrop()
 
-    FileDropArea(onDropped = { references -> viewModel.importAndUpload(references) }) {
+    FileDropArea(onDropped = viewModel::importAndUpload, enabled = canEdit) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -423,7 +425,7 @@ fun FilesScreen(
         ) {
             PointerMenu(
                 at = contextMenuAt?.minus(screenOrigin),
-                actions = listOf(cutAction) + selectionActions,
+                actions = listOfNotNull(cutAction.takeIf { canEdit }) + selectionActions,
                 onDismiss = { acted ->
                     contextMenuAt = null
                     if (!acted && contextCreatedSelection) viewModel.clearSelection()
@@ -500,12 +502,14 @@ fun FilesScreen(
                                                 }
                                             }
 
-                                            IconTooltip(label = stringResource(Res.string.files_move)) {
-                                                IconButton(onClick = { showMovePicker = true }) {
-                                                    Icon(
-                                                        Icons.AutoMirrored.Filled.DriveFileMove,
-                                                        contentDescription = stringResource(Res.string.files_move)
-                                                    )
+                                            if (canEdit) {
+                                                IconTooltip(label = stringResource(Res.string.files_move)) {
+                                                    IconButton(onClick = { showMovePicker = true }) {
+                                                        Icon(
+                                                            Icons.AutoMirrored.Filled.DriveFileMove,
+                                                            contentDescription = stringResource(Res.string.files_move)
+                                                        )
+                                                    }
                                                 }
                                             }
 
@@ -568,12 +572,16 @@ fun FilesScreen(
                                                 }
                                             }
 
-                                            IconTooltip(label = stringResource(Res.string.files_new_folder)) {
-                                                IconButton(onClick = { showCreateFolder = true }) {
-                                                    Icon(
-                                                        Icons.Filled.CreateNewFolder,
-                                                        contentDescription = stringResource(Res.string.files_new_folder)
-                                                    )
+                                            if (canEdit) {
+                                                val newFolderLabel = stringResource(Res.string.files_new_folder)
+
+                                                IconTooltip(label = newFolderLabel) {
+                                                    IconButton(onClick = { showCreateFolder = true }) {
+                                                        Icon(
+                                                            Icons.Filled.CreateNewFolder,
+                                                            contentDescription = newFolderLabel
+                                                        )
+                                                    }
                                                 }
                                             }
 
@@ -657,7 +665,7 @@ fun FilesScreen(
                                         contextMenuAt = at
                                         contextCreatedSelection = created
                                     },
-                                    onBackgroundMenu = { backgroundMenuAt = it },
+                                    onBackgroundMenu = { at -> if (canEdit) backgroundMenuAt = at },
                                     highlightedFileId = highlightedFileId,
                                     gridState = gridState,
                                     state = state,
@@ -678,13 +686,13 @@ fun FilesScreen(
                                     EmptyState(
                                         icon = Icons.Outlined.FolderOff,
                                         title = stringResource(Res.string.files_nothing_here_yet),
-                                        description = if (state.folderId == null) {
+                                        description = if (canEdit && state.folderId == null) {
                                             stringResource(Res.string.files_back_import_appear)
                                         } else {
                                             null
                                         },
                                         modifier = Modifier.padding(top = contentTop),
-                                        actionLabel = stringResource(Res.string.files_add_files),
+                                        actionLabel = stringResource(Res.string.files_add_files).takeIf { canEdit },
                                         onAction = onPickUploads
                                     )
                                 }
@@ -961,7 +969,11 @@ fun FilesScreen(
     }
 
     val sharedUris by viewModel.sharedUris.collectAsStateWithLifecycle()
-    if (sharedUris.isNotEmpty()) {
+    LaunchedEffect(sharedUris, canEdit) {
+        if (sharedUris.isNotEmpty() && !canEdit) viewModel.refuseShare()
+    }
+
+    if (sharedUris.isNotEmpty() && canEdit) {
         FolderPickerHost(
             title = stringResource(Res.string.files_share_destination_title),
             confirmLabel = stringResource(Res.string.files_share_destination_confirm),

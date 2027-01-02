@@ -59,7 +59,7 @@ class IndexSnapshot(
         documents: List<RemoteDocument>,
         snapshots: List<RemoteDocument>
     ) {
-        if (documents.size < MIN_ENTRIES) return
+        if (documents.size < MIN_ENTRIES || !folderStateSynchronizer.canPublish(chatId)) return
 
         val newest = snapshots.maxByOrNull { it.messageId }
         val ageSeconds = newest?.let { System.currentTimeMillis() / 1000 - it.dateSeconds }

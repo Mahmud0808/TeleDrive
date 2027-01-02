@@ -5,9 +5,11 @@ import com.drdisagree.teledrive.core.crypto.KeyBackupCodec
 import com.drdisagree.teledrive.core.crypto.PassphraseKdf
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.crypto.WrappedKeyRepository
+import com.drdisagree.teledrive.data.local.dao.DriveAccessRow
 import com.drdisagree.teledrive.data.local.dao.StorageChannelDao
 import com.drdisagree.teledrive.data.local.entity.StorageChannelEntity
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
+import com.drdisagree.teledrive.domain.model.DriveAccess
 import com.drdisagree.teledrive.domain.model.UserPreferences
 import com.drdisagree.teledrive.testing.unused
 import java.security.SecureRandom
@@ -31,9 +33,13 @@ internal class KeyBackupHarness : AutoCloseable {
     private val drives = mutableListOf(OLD, LEGACY, NEW)
     val own = mutableSetOf<Long>()
     val shared = mutableSetOf(OLD)
+    val guests = mutableMapOf<Long, DriveAccess>()
     private val channels = object : StorageChannelDao by unused() {
         override suspend fun all(): List<StorageChannelEntity> =
             drives.map { StorageChannelEntity(chatId = it, title = "$it", addedAt = 0, lastOpenedAt = 0) }
+
+        override suspend fun guestDrives(): List<DriveAccessRow> =
+            guests.map { (chatId, access) -> DriveAccessRow(chatId, access) }
 
         override suspend fun ownKeyChatIds(): List<Long> = own.toList()
         override suspend fun setOwnKey(chatId: Long, ownKey: Boolean) {

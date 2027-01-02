@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">Respaldado</string>
-    <string name="app_drive_recreated">Tu unidad se eliminó en Telegram, así que se creó una nueva vacía</string>
+    <string name="app_drive_recreated">No te quedaba ninguna unidad, así que se creó una nueva vacía</string>
     <string name="app_no_results">Sin resultados</string>
     <string name="app_not_backed_up">Sin respaldar</string>
     <string name="app_nothing_matches_search">Nada coincide con tu búsqueda.</string>
@@ -679,7 +679,10 @@
     <string name="channels_no_drives_yet">Aún no hay unidades</string>
     <string name="channels_open_drive">Abrir unidad</string>
     <string name="channels_opening_drive">Abriendo unidad</string>
-    <string name="channels_removed_missing">Se quitó %1$d unidad cuyo canal ya no existe</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="one">Se quitó %1$d unidad a la que ya no tienes acceso</item>
+        <item quantity="other">Se quitaron %1$d unidades a las que ya no tienes acceso</item>
+    </plurals>
     <string name="channels_rename_drive">Cambiar nombre de la unidad</string>
     <string name="channels_renames_channel_telegram_well">También cambia el nombre del canal en Telegram.</string>
     <string name="channels_renaming">Cambiando el nombre</string>
@@ -690,6 +693,31 @@
     <string name="channels_choose_from_device">Elegir del dispositivo</string>
     <string name="channels_remove_picture">Quitar imagen</string>
     <string name="channels_updating_picture">Actualizando imagen…</string>
+    <string name="channels_share_drive">Compartir unidad</string>
+    <string name="channels_leave_drive">Salir de la unidad</string>
+    <string name="channels_leave_title">¿Salir de %1$s?</string>
+    <string name="channels_leave_message">Pierdes el acceso a sus archivos. La unidad sigue siendo de su propietario.</string>
+    <string name="channels_leaving">Saliendo de la unidad</string>
+    <string name="channels_view_only">Solo ver</string>
+    <string name="channels_can_edit">Puede editar</string>
+    <string name="sharing_add_hint">Nombre de usuario o ID</string>
+    <string name="sharing_added">Añadido a la unidad</string>
+    <string name="sharing_not_found">No hay ningún usuario de Telegram con ese nombre o ID</string>
+    <string name="sharing_not_allowed">No se puede añadir directamente a esta persona. Envíale un enlace de invitación.</string>
+    <string name="sharing_already_added">Esta persona ya tiene acceso</string>
+    <string name="sharing_invite_link">Crear enlace de invitación</string>
+    <string name="sharing_invite_link_note">Sirve para una persona y caduca a los 7 días</string>
+    <string name="sharing_copy_link">Copiar enlace de invitación</string>
+    <string name="sharing_link_copied">Enlace de invitación copiado</string>
+    <string name="sharing_people">Personas con acceso</string>
+    <string name="sharing_nobody">Solo tú tienes acceso a esta unidad</string>
+    <string name="sharing_remove_access">Quitar acceso</string>
+    <string name="sharing_remove_title">¿Quitar a %1$s?</string>
+    <string name="sharing_remove_message">Esta persona pierde el acceso a esta unidad.</string>
+    <string name="sharing_edit_title">¿Permitir que %1$s edite?</string>
+    <string name="sharing_edit_message">Podrá añadir, cambiar y eliminar definitivamente archivos de esta unidad.</string>
+    <string name="sharing_allow_editing">Permitir edición</string>
+    <string name="sharing_note">Las personas que añadas ven todo lo que hay en esta unidad, incluidos los archivos ocultos, archivados y de la papelera. Necesitan tu frase de contraseña para abrir los archivos cifrados.</string>
 
     <!-- Settings home -->
     <string name="settings">Ajustes</string>
@@ -723,7 +751,7 @@
     <string name="settings_rebuild_index_telegram">Reconstruir el índice desde Telegram</string>
     <string name="settings_removes_session_stored_api">Quita la sesión y las credenciales de la API guardadas</string>
     <string name="settings_restores_file_list">Restaura la lista de archivos desde tu canal de almacenamiento</string>
-    <string name="settings_shown_channels_private_owned">Los canales mostrados son privados, tuyos y se llaman TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Los canales mostrados son privados, se llaman TeleDrive y son tuyos o se han compartido contigo.</string>
     <string name="settings_state_connected">Conectado</string>
     <string name="settings_state_connecting">Conectando</string>
     <string name="settings_state_syncing">Sincronizando</string>
@@ -1067,6 +1095,8 @@
     <string name="error_invalid_phone">Número de teléfono no válido</string>
     <string name="error_key_unreadable">Este dispositivo no puede leer su clave de cifrado. Restaura primero el respaldo de la clave con su frase de contraseña.</string>
     <string name="error_last_drive">Esta es tu única unidad. Crea otra antes de eliminarla.</string>
+    <string name="error_drive_not_owned">Solo el propietario de esta unidad puede hacer esto</string>
+    <string name="error_drive_not_editable">Solo puedes ver esta unidad</string>
     <string name="error_no_internet">Sin conexión a internet</string>
     <string name="error_no_local_copy">El archivo no tiene copia local</string>
     <string name="error_no_remote_copy">El archivo no tiene copia remota</string>

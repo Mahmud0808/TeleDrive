@@ -15,6 +15,9 @@ interface ThumbnailDao {
     @Query("SELECT * FROM thumbnails WHERE fileId = :fileId")
     suspend fun byFileId(fileId: String): ThumbnailEntity?
 
+    @Query("SELECT * FROM thumbnails WHERE fileId IN (:fileIds)")
+    suspend fun byFileIds(fileIds: List<String>): List<ThumbnailEntity>
+
     @Query("UPDATE thumbnails SET lastAccessAt = :accessedAt WHERE fileId = :fileId")
     suspend fun touch(fileId: String, accessedAt: Long)
 

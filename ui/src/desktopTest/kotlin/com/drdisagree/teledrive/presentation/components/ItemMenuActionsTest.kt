@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.presentation.components
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_add_favorites
@@ -113,9 +114,38 @@ class ItemMenuActionsTest {
         assertEquals(listOf(false), flipped)
     }
 
-    private fun actionsOf(menu: ItemMenu): List<MenuAction> {
+    @Test
+    fun `a view only drive keeps just the actions that change nothing`() {
+        val actions = actionsOf(full, canEdit = false)
+
+        assertEquals(
+            labels(Res.string.common_share) + "Open with" + labels(Res.string.search_open_folder) +
+                    "Open in Telegram" + labels(
+                Res.string.common_storage_actions,
+                Res.string.common_organize,
+                Res.string.info_details
+            ),
+            actions.map { it.label }
+        )
+        assertEquals(
+            labels(
+                Res.string.common_download,
+                Res.string.common_free_space,
+                Res.string.files_show_in_file_manager
+            ),
+            actions.childrenOf(Res.string.common_storage_actions).map { it.label }
+        )
+        assertEquals(
+            labels(Res.string.common_make_available_offline),
+            actions.childrenOf(Res.string.common_organize).map { it.label }
+        )
+    }
+
+    private fun actionsOf(menu: ItemMenu, canEdit: Boolean = true): List<MenuAction> {
         var actions = emptyList<MenuAction>()
-        rule.setContent { actions = itemMenuActions(menu) }
+        rule.setContent {
+            CompositionLocalProvider(LocalCanEdit provides canEdit) { actions = itemMenuActions(menu) }
+        }
         rule.waitUntil { actions.isNotEmpty() && actions.none { it.label.isEmpty() } }
 
         return actions

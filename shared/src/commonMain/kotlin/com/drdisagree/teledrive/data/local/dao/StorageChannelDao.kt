@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.drdisagree.teledrive.data.local.entity.StorageChannelEntity
+import com.drdisagree.teledrive.domain.model.DriveAccess
 import com.drdisagree.teledrive.domain.model.FileSortField
 import com.drdisagree.teledrive.domain.model.SortDirection
 import kotlinx.coroutines.flow.Flow
@@ -26,6 +27,12 @@ interface StorageChannelDao {
 
     @Query("UPDATE storage_channels SET title = :title WHERE chatId = :chatId")
     suspend fun setTitle(chatId: Long, title: String)
+
+    @Query("SELECT chatId, access FROM storage_channels WHERE access != 'OWNER'")
+    suspend fun guestDrives(): List<DriveAccessRow>
+
+    @Query("UPDATE storage_channels SET access = :access WHERE chatId = :chatId")
+    suspend fun setAccess(chatId: Long, access: DriveAccess)
 
     @Query("UPDATE storage_channels SET backupFolders = :folders WHERE chatId = :chatId")
     suspend fun setBackupFolders(chatId: Long, folders: String)
@@ -51,7 +58,10 @@ interface StorageChannelDao {
     @Query("UPDATE storage_channels SET sharedKey = 1 WHERE chatId = :chatId AND ownKey = 0")
     suspend fun setSharedKey(chatId: Long)
 
-    @Query("UPDATE storage_channels SET sharedKey = 1 WHERE ownKey = 0 AND encryptUploads IS NULL")
+    @Query(
+        """UPDATE storage_channels SET sharedKey = 1
+           WHERE ownKey = 0 AND encryptUploads IS NULL AND access = 'OWNER'"""
+    )
     suspend fun shareKeyWithUntouchedDrives()
 
     @Query("UPDATE storage_channels SET encryptUploads = :encrypt WHERE chatId = :chatId")
@@ -83,6 +93,12 @@ interface StorageChannelDao {
 
     @Query("DELETE FROM storage_channels WHERE chatId = :chatId")
     suspend fun delete(chatId: Long)
+
+    @Query("SELECT id FROM files WHERE chatId = :chatId")
+    suspend fun fileIds(chatId: Long): List<String>
+
+    @Query("SELECT localPath FROM files WHERE chatId = :chatId AND localPath IS NOT NULL")
+    suspend fun localPaths(chatId: Long): List<String>
 
     @Query("DELETE FROM files WHERE chatId = :chatId")
     suspend fun deleteFiles(chatId: Long)

@@ -13,6 +13,7 @@ import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.telegram.TelegramException
+import com.drdisagree.teledrive.core.telegram.resolveStorageChat
 import com.drdisagree.teledrive.core.transfer.FileParts
 import com.drdisagree.teledrive.data.local.dao.CaptionOverrideDao
 import com.drdisagree.teledrive.data.local.dao.FileDao
@@ -137,6 +138,11 @@ class SyncRepositoryImpl(
             }
         }
 
+    private suspend fun refreshAccess(chatId: Long) {
+        val current = telegramClient.driveAccess(chatId) ?: return
+        if (current != driveKeys.access.of(chatId)) driveKeys.access.set(chatId, current)
+    }
+
     private suspend fun forgetChat(chatId: Long) {
         val removed = fileDao.deleteRemoteOnlyInChat(chatId)
         val detached = fileDao.detachChat(chatId)
@@ -148,13 +154,15 @@ class SyncRepositoryImpl(
         quiet: Boolean
     ): AppResult<SyncStats> {
         val prefs = settingsRepository.preferences.first()
-        val chatId = telegramClient.ensureStorageChat(prefs.storageChatId)
-        channelOwnership.claimUnowned(chatId)
+        val chatId = telegramClient.resolveStorageChat(prefs.storageChatId, driveKeys.access)
+        if (!driveKeys.access.isGuest(chatId)) channelOwnership.claimUnowned(chatId)
 
         if (chatId != prefs.storageChatId) {
             prefs.storageChatId?.let { previous -> forgetChat(previous) }
             settingsRepository.update { it.copy(storageChatId = chatId) }
         }
+
+        refreshAccess(chatId)
 
         var fromSnapshot = 0
         if (!incremental) {

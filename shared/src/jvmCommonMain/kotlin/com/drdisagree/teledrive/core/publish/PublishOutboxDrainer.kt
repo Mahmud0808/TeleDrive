@@ -52,6 +52,8 @@ class PublishOutboxDrainer(
             while (index < batch.size) {
                 if (isStopped()) return false
                 val entity = fileDao.byId(batch[index++].id)?.takeIf { it.pendingPublish } ?: continue
+                if (dropIfReadOnly(entity)) continue
+
                 val manifest = manifestPublisher.manifestOf(entity)
                 when (val result = manifestPublisher.publish(entity, manifest)) {
                     is AppResult.Success -> {
@@ -79,6 +81,8 @@ class PublishOutboxDrainer(
             }
         }
 
+        if (!folderStateSynchronizer.canPublish()) return true
+
         repeat(MAX_FOLDER_PUSHES) {
             if (folderDao.pendingPublishCount() == 0 && !folderStateSynchronizer.hasPendingOverrides()) {
                 return true
@@ -99,6 +103,12 @@ class PublishOutboxDrainer(
         }
 
         return folderDao.pendingPublishCount() == 0 && !folderStateSynchronizer.hasPendingOverrides()
+    }
+
+    private suspend fun dropIfReadOnly(entity: FileEntity): Boolean {
+        val readOnly = entity.chatId?.takeUnless { folderStateSynchronizer.canPublish(it) } ?: return false
+        fileDao.clearPendingPublishIn(readOnly)
+        return true
     }
 
     private suspend fun waitOut(

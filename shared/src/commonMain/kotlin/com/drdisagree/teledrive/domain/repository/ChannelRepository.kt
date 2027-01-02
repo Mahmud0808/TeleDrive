@@ -18,6 +18,8 @@ interface ChannelRepository {
     /** True only when the active drive's channel is confirmed gone. */
     suspend fun activeDriveMissing(): Boolean
 
+    fun lostDrives(): Flow<Long>
+
     suspend fun pruneDeleted(): AppResult<Int>
 
     suspend fun create(label: String): AppResult<DriveChannel>

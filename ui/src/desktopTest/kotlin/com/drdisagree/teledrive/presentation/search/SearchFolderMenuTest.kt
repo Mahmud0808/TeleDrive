@@ -32,7 +32,6 @@ import com.drdisagree.teledrive.presentation.platform.FileSharer
 import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
-import com.drdisagree.teledrive.presentation.platform.PlatformCapabilities
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_actions
 import com.drdisagree.teledrive.resources.common_move_trash
@@ -42,6 +41,7 @@ import com.drdisagree.teledrive.resources.files_archive
 import com.drdisagree.teledrive.resources.preview_archived
 import com.drdisagree.teledrive.resources.preview_unarchive
 import com.drdisagree.teledrive.resources.search_open_folder
+import com.drdisagree.teledrive.testing.FakeCapabilities
 import com.drdisagree.teledrive.testing.unused
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.Dispatchers
@@ -260,19 +260,4 @@ class SearchFolderMenuTest {
     }
 
     private fun label(resource: StringResource) = runBlocking { getString(resource) }
-
-    private class FakeCapabilities(override val usesPointerSelection: Boolean) : PlatformCapabilities {
-        override val supportsAutoBackup = false
-        override val supportsBackupConditions = false
-        override val supportsNotificationSettings = false
-        override val detectsMeteredNetworks = false
-        override val supportsBackgroundPlayback = false
-        override val supportsStartWithComputer = false
-        override val requiresPermissions = false
-        override val supportsPullToRefresh = false
-        override val supportsAppLock = false
-        override val usesRemoteControl = false
-        override val supportsScreenCaptureBlocking = false
-        override val supportsDynamicColor = false
-    }
 }

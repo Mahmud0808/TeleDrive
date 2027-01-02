@@ -46,6 +46,7 @@ import com.drdisagree.teledrive.presentation.components.FileListItem
 import com.drdisagree.teledrive.presentation.components.FolderRow
 import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
+import com.drdisagree.teledrive.presentation.components.LocalCanEdit
 import com.drdisagree.teledrive.presentation.components.PointerMenu
 import com.drdisagree.teledrive.presentation.components.RenameDialog
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
@@ -279,7 +280,7 @@ fun SearchScreen(
         },
         onBack = onBack,
         onClear = if (state.selectionMode) viewModel::clearSelection else null
-    )
+    ).editableIf(LocalCanEdit.current)
 
     Box(
         modifier = Modifier

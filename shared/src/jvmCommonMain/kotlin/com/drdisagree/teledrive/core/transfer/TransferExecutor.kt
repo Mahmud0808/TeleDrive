@@ -22,6 +22,7 @@ import com.drdisagree.teledrive.core.telegram.RemoteDocument
 import com.drdisagree.teledrive.core.telegram.TelegramLimits
 import com.drdisagree.teledrive.core.telegram.TelegramPacer
 import com.drdisagree.teledrive.core.telegram.TelegramUploadEvent
+import com.drdisagree.teledrive.core.telegram.resolveStorageChat
 import com.drdisagree.teledrive.data.local.dao.BackupDao
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.FilePartDao
@@ -192,7 +193,7 @@ class TransferExecutor(
         val prefs = settingsRepository.preferences.first()
         val chatId = transfer.chatId
             ?: entity.chatId
-            ?: telegramClient.ensureStorageChat(prefs.storageChatId).also { resolved ->
+            ?: telegramClient.resolveStorageChat(prefs.storageChatId, driveKeys.access).also { resolved ->
                 if (resolved != prefs.storageChatId) {
                     settingsRepository.update { it.copy(storageChatId = resolved) }
                 }

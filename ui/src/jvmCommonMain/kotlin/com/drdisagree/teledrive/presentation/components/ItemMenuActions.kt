@@ -52,7 +52,11 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-internal fun itemMenuActions(menu: ItemMenu): List<MenuAction> = buildList {
+internal fun itemMenuActions(menu: ItemMenu): List<MenuAction> =
+    buildActions(if (LocalCanEdit.current) menu else menu.withoutEditing())
+
+@Composable
+private fun buildActions(menu: ItemMenu): List<MenuAction> = buildList {
     action(Res.string.common_share, Icons.Filled.Share, menu.share)?.let(::add)
     addAll(menu.openWith)
     action(Res.string.search_open_folder, Icons.Filled.FolderOpen, menu.openFolder)?.let(::add)

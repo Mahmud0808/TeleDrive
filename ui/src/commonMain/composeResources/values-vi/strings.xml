@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">Đã sao lưu</string>
-    <string name="app_drive_recreated">Ổ đĩa của bạn đã bị xóa trong Telegram, nên một ổ đĩa trống mới đã được tạo</string>
+    <string name="app_drive_recreated">Bạn không còn ổ đĩa nào, nên một ổ đĩa trống mới đã được tạo</string>
     <string name="app_no_results">Không có kết quả</string>
     <string name="app_not_backed_up">Chưa sao lưu</string>
     <string name="app_nothing_matches_search">Không có gì khớp với tìm kiếm.</string>
@@ -653,7 +653,9 @@
     <string name="channels_no_drives_yet">Chưa có ổ đĩa nào</string>
     <string name="channels_open_drive">Mở ổ đĩa</string>
     <string name="channels_opening_drive">Đang mở ổ đĩa</string>
-    <string name="channels_removed_missing">Đã xóa %1$d ổ đĩa có kênh không còn tồn tại</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="other">Đã xóa %1$d ổ đĩa mà bạn không còn quyền truy cập</item>
+    </plurals>
     <string name="channels_rename_drive">Đổi tên ổ đĩa</string>
     <string name="channels_renames_channel_telegram_well">Đồng thời đổi tên kênh trong Telegram.</string>
     <string name="channels_renaming">Đang đổi tên</string>
@@ -664,6 +666,31 @@
     <string name="channels_choose_from_device">Chọn từ thiết bị</string>
     <string name="channels_remove_picture">Xóa ảnh</string>
     <string name="channels_updating_picture">Đang cập nhật ảnh…</string>
+    <string name="channels_share_drive">Chia sẻ ổ đĩa</string>
+    <string name="channels_leave_drive">Rời ổ đĩa</string>
+    <string name="channels_leave_title">Rời %1$s?</string>
+    <string name="channels_leave_message">Bạn sẽ mất quyền truy cập vào các tệp. Ổ đĩa vẫn thuộc về chủ sở hữu.</string>
+    <string name="channels_leaving">Đang rời ổ đĩa</string>
+    <string name="channels_view_only">Chỉ xem</string>
+    <string name="channels_can_edit">Có thể chỉnh sửa</string>
+    <string name="sharing_add_hint">Tên người dùng hoặc ID</string>
+    <string name="sharing_added">Đã thêm vào ổ đĩa</string>
+    <string name="sharing_not_found">Không tìm thấy người dùng Telegram có tên hoặc ID đó</string>
+    <string name="sharing_not_allowed">Không thể thêm trực tiếp người này. Hãy gửi liên kết mời cho họ.</string>
+    <string name="sharing_already_added">Người này đã có quyền truy cập</string>
+    <string name="sharing_invite_link">Tạo liên kết mời</string>
+    <string name="sharing_invite_link_note">Dùng cho một người và hết hạn sau 7 ngày</string>
+    <string name="sharing_copy_link">Sao chép liên kết mời</string>
+    <string name="sharing_link_copied">Đã sao chép liên kết mời</string>
+    <string name="sharing_people">Người có quyền truy cập</string>
+    <string name="sharing_nobody">Chỉ bạn có quyền truy cập ổ đĩa này</string>
+    <string name="sharing_remove_access">Xóa quyền truy cập</string>
+    <string name="sharing_remove_title">Xóa %1$s?</string>
+    <string name="sharing_remove_message">Người này sẽ mất quyền truy cập ổ đĩa.</string>
+    <string name="sharing_edit_title">Cho phép %1$s chỉnh sửa?</string>
+    <string name="sharing_edit_message">Người này có thể thêm, thay đổi và xóa vĩnh viễn tệp trong ổ đĩa này.</string>
+    <string name="sharing_allow_editing">Cho phép chỉnh sửa</string>
+    <string name="sharing_note">Người bạn thêm có thể xem mọi thứ trong ổ đĩa này, kể cả tệp ẩn, đã lưu trữ và trong thùng rác. Họ cần cụm mật khẩu của bạn để mở tệp đã mã hóa.</string>
 
     <!-- Settings home -->
     <string name="settings">Cài đặt</string>
@@ -697,7 +724,7 @@
     <string name="settings_rebuild_index_telegram">Tạo lại chỉ mục từ Telegram</string>
     <string name="settings_removes_session_stored_api">Xóa phiên và thông tin API đã lưu</string>
     <string name="settings_restores_file_list">Khôi phục danh sách tệp từ kênh lưu trữ của bạn</string>
-    <string name="settings_shown_channels_private_owned">Các kênh hiển thị là kênh riêng tư, do bạn sở hữu và có tên TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Các kênh hiển thị là kênh riêng tư, có tên TeleDrive, do bạn sở hữu hoặc được chia sẻ với bạn.</string>
     <string name="settings_state_connected">Đã kết nối</string>
     <string name="settings_state_connecting">Đang kết nối</string>
     <string name="settings_state_syncing">Đang đồng bộ</string>
@@ -1041,6 +1068,8 @@
     <string name="error_invalid_phone">Số điện thoại không hợp lệ</string>
     <string name="error_key_unreadable">Thiết bị này không thể đọc khóa mã hóa. Hãy khôi phục bản sao lưu khóa bằng cụm mật khẩu trước.</string>
     <string name="error_last_drive">Đây là ổ đĩa duy nhất của bạn. Hãy tạo ổ đĩa khác trước khi xóa nó.</string>
+    <string name="error_drive_not_owned">Chỉ chủ sở hữu ổ đĩa mới làm được việc này</string>
+    <string name="error_drive_not_editable">Bạn chỉ có thể xem ổ đĩa này</string>
     <string name="error_no_internet">Không có kết nối internet</string>
     <string name="error_no_local_copy">Tệp không có trên thiết bị</string>
     <string name="error_no_remote_copy">Tệp không có trên Telegram</string>

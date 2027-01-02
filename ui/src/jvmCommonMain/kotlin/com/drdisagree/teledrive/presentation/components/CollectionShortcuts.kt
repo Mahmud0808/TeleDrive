@@ -11,4 +11,18 @@ class CollectionShortcuts(
     val onCollapse: ((Int) -> Unit)? = null,
     val onBack: (() -> Unit)? = null,
     val onClear: (() -> Unit)? = null
-)
+) {
+
+    fun editableIf(canEdit: Boolean): CollectionShortcuts = if (canEdit) {
+        this
+    } else {
+        CollectionShortcuts(
+            onToggleSelect = onToggleSelect,
+            onSelectAll = onSelectAll,
+            onExpand = onExpand,
+            onCollapse = onCollapse,
+            onBack = onBack,
+            onClear = onClear
+        )
+    }
+}

@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">Yedeklendi</string>
-    <string name="app_drive_recreated">Sürücünüz Telegram'da silinmiş, bu yüzden yeni ve boş bir sürücü oluşturuldu</string>
+    <string name="app_drive_recreated">Hiç sürücünüz kalmadığı için yeni ve boş bir sürücü oluşturuldu</string>
     <string name="app_no_results">Sonuç yok</string>
     <string name="app_not_backed_up">Yedeklenmedi</string>
     <string name="app_nothing_matches_search">Aramanızla eşleşen bir şey yok.</string>
@@ -679,7 +679,10 @@
     <string name="channels_no_drives_yet">Henüz sürücü yok</string>
     <string name="channels_open_drive">Sürücüyü aç</string>
     <string name="channels_opening_drive">Sürücü açılıyor</string>
-    <string name="channels_removed_missing">Kanalı artık olmayan %1$d sürücü kaldırıldı</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="one">Artık erişiminiz olmayan %1$d sürücü kaldırıldı</item>
+        <item quantity="other">Artık erişiminiz olmayan %1$d sürücü kaldırıldı</item>
+    </plurals>
     <string name="channels_rename_drive">Sürücüyü yeniden adlandır</string>
     <string name="channels_renames_channel_telegram_well">Kanalı Telegram'da da yeniden adlandırır.</string>
     <string name="channels_renaming">Yeniden adlandırılıyor</string>
@@ -690,6 +693,31 @@
     <string name="channels_choose_from_device">Cihazdan seç</string>
     <string name="channels_remove_picture">Resmi kaldır</string>
     <string name="channels_updating_picture">Resim güncelleniyor…</string>
+    <string name="channels_share_drive">Sürücüyü paylaş</string>
+    <string name="channels_leave_drive">Sürücüden ayrıl</string>
+    <string name="channels_leave_title">%1$s sürücüsünden ayrılınsın mı?</string>
+    <string name="channels_leave_message">Dosyalarına erişimini kaybedersin. Sürücü sahibinde kalır.</string>
+    <string name="channels_leaving">Sürücüden ayrılınıyor</string>
+    <string name="channels_view_only">Yalnızca görüntüleme</string>
+    <string name="channels_can_edit">Düzenleyebilir</string>
+    <string name="sharing_add_hint">Kullanıcı adı veya kimliği</string>
+    <string name="sharing_added">Sürücüye eklendi</string>
+    <string name="sharing_not_found">Bu kullanıcı adı veya kimlikle bir Telegram kullanıcısı bulunamadı</string>
+    <string name="sharing_not_allowed">Bu kişi doğrudan eklenemiyor. Bunun yerine davet bağlantısı gönder.</string>
+    <string name="sharing_already_added">Bu kişinin zaten erişimi var</string>
+    <string name="sharing_invite_link">Davet bağlantısı oluştur</string>
+    <string name="sharing_invite_link_note">Tek kişi içindir ve 7 gün sonra geçersiz olur</string>
+    <string name="sharing_copy_link">Davet bağlantısını kopyala</string>
+    <string name="sharing_link_copied">Davet bağlantısı kopyalandı</string>
+    <string name="sharing_people">Erişimi olan kişiler</string>
+    <string name="sharing_nobody">Bu sürücüye yalnızca sen erişebilirsin</string>
+    <string name="sharing_remove_access">Erişimi kaldır</string>
+    <string name="sharing_remove_title">%1$s kaldırılsın mı?</string>
+    <string name="sharing_remove_message">Bu kişi sürücüye erişimini kaybeder.</string>
+    <string name="sharing_edit_title">%1$s düzenleyebilsin mi?</string>
+    <string name="sharing_edit_message">Bu kişi sürücüdeki dosyaları ekleyebilir, değiştirebilir ve kalıcı olarak silebilir.</string>
+    <string name="sharing_allow_editing">Düzenlemeye izin ver</string>
+    <string name="sharing_note">Eklediğin kişiler gizli, arşivlenmiş ve çöpteki dosyalar dahil bu sürücüdeki her şeyi görebilir. Şifreli dosyaları açmak için parolana ihtiyaçları olur.</string>
 
     <!-- Settings home -->
     <string name="settings">Ayarlar</string>
@@ -723,7 +751,7 @@
     <string name="settings_rebuild_index_telegram">Dizini Telegram'dan yeniden oluştur</string>
     <string name="settings_removes_session_stored_api">Oturumu ve kayıtlı API kimlik bilgilerini kaldırır</string>
     <string name="settings_restores_file_list">Dosya listesini depolama kanalınızdan geri yükler</string>
-    <string name="settings_shown_channels_private_owned">Gösterilen kanallar özeldir, size aittir ve TeleDrive olarak adlandırılmıştır.</string>
+    <string name="settings_shown_channels_private_owned">Gösterilen kanallar özeldir, TeleDrive adını taşır ve sana aittir ya da seninle paylaşılmıştır.</string>
     <string name="settings_state_connected">Bağlandı</string>
     <string name="settings_state_connecting">Bağlanıyor</string>
     <string name="settings_state_syncing">Senkronize ediliyor</string>
@@ -1067,6 +1095,8 @@
     <string name="error_invalid_phone">Geçersiz telefon numarası</string>
     <string name="error_key_unreadable">Bu cihaz şifreleme anahtarını okuyamıyor. Önce anahtar yedeğinizi parolasıyla geri yükleyin.</string>
     <string name="error_last_drive">Bu sizin tek sürücünüz. Silmeden önce başka bir sürücü oluşturun.</string>
+    <string name="error_drive_not_owned">Bunu yalnızca sürücünün sahibi yapabilir</string>
+    <string name="error_drive_not_editable">Bu sürücüyü yalnızca görüntüleyebilirsin</string>
     <string name="error_no_internet">İnternet bağlantısı yok</string>
     <string name="error_no_local_copy">Dosyanın yerel kopyası yok</string>
     <string name="error_no_remote_copy">Dosyanın uzak kopyası yok</string>

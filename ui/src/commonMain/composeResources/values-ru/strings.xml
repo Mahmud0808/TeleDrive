@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">Загружено</string>
-    <string name="app_drive_recreated">Ваш диск был удален в Telegram, поэтому был создан новый пустой диск</string>
+    <string name="app_drive_recreated">У вас не осталось дисков, поэтому был создан новый пустой диск</string>
     <string name="app_no_results">Нет результатов</string>
     <string name="app_not_backed_up">Не загружено</string>
     <string name="app_nothing_matches_search">Ничего не найдено по вашему запросу.</string>
@@ -731,7 +731,12 @@
     <string name="channels_no_drives_yet">Дисков пока нет</string>
     <string name="channels_open_drive">Открыть диск</string>
     <string name="channels_opening_drive">Открытие диска</string>
-    <string name="channels_removed_missing">Удалены диски (%1$d), чьи каналы больше не существуют в Telegram</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="one">Удален %1$d диск, к которому у вас больше нет доступа</item>
+        <item quantity="few">Удалены %1$d диска, к которым у вас больше нет доступа</item>
+        <item quantity="many">Удалено %1$d дисков, к которым у вас больше нет доступа</item>
+        <item quantity="other">Удалено %1$d диска, к которым у вас больше нет доступа</item>
+    </plurals>
     <string name="channels_rename_drive">Переименовать диск</string>
     <string name="channels_renames_channel_telegram_well">Переименовывает канал также и в самом Telegram.</string>
     <string name="channels_renaming">Переименование</string>
@@ -742,6 +747,31 @@
     <string name="channels_choose_from_device">Выбрать на устройстве</string>
     <string name="channels_remove_picture">Удалить изображение</string>
     <string name="channels_updating_picture">Обновление изображения…</string>
+    <string name="channels_share_drive">Поделиться диском</string>
+    <string name="channels_leave_drive">Покинуть диск</string>
+    <string name="channels_leave_title">Покинуть %1$s?</string>
+    <string name="channels_leave_message">Вы потеряете доступ к файлам. Диск останется у владельца.</string>
+    <string name="channels_leaving">Выход из диска</string>
+    <string name="channels_view_only">Только просмотр</string>
+    <string name="channels_can_edit">Может изменять</string>
+    <string name="sharing_add_hint">Имя пользователя или ID</string>
+    <string name="sharing_added">Добавлен в диск</string>
+    <string name="sharing_not_found">Пользователь Telegram с таким именем или ID не найден</string>
+    <string name="sharing_not_allowed">Этого человека нельзя добавить напрямую. Отправьте ему ссылку-приглашение.</string>
+    <string name="sharing_already_added">У этого человека уже есть доступ</string>
+    <string name="sharing_invite_link">Создать ссылку-приглашение</string>
+    <string name="sharing_invite_link_note">Для одного человека, действует 7 дней</string>
+    <string name="sharing_copy_link">Копировать ссылку-приглашение</string>
+    <string name="sharing_link_copied">Ссылка-приглашение скопирована</string>
+    <string name="sharing_people">Люди с доступом</string>
+    <string name="sharing_nobody">Доступ к этому диску есть только у вас</string>
+    <string name="sharing_remove_access">Закрыть доступ</string>
+    <string name="sharing_remove_title">Закрыть доступ для %1$s?</string>
+    <string name="sharing_remove_message">Этот человек потеряет доступ к диску.</string>
+    <string name="sharing_edit_title">Разрешить %1$s изменять файлы?</string>
+    <string name="sharing_edit_message">Этот человек сможет добавлять, изменять и безвозвратно удалять файлы на диске.</string>
+    <string name="sharing_allow_editing">Разрешить изменения</string>
+    <string name="sharing_note">Добавленные люди видят всё на этом диске, включая скрытые, архивные и удалённые в корзину файлы. Для зашифрованных файлов им нужна ваша парольная фраза.</string>
 
     <!-- Settings home -->
     <string name="settings">Настройки</string>
@@ -775,7 +805,7 @@
     <string name="settings_rebuild_index_telegram">Переиндексировать диск из Telegram</string>
     <string name="settings_removes_session_stored_api">Удаляет сессию и сохраненные ключи API</string>
     <string name="settings_restores_file_list">Восстанавливает список файлов из вашего канала хранения</string>
-    <string name="settings_shown_channels_private_owned">Отображаются приватные каналы, созданные вами с именем TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Показаны закрытые каналы с названием TeleDrive, которые принадлежат вам или открыты для вас.</string>
     <string name="settings_state_connected">Подключено</string>
     <string name="settings_state_connecting">Подключение</string>
     <string name="settings_state_syncing">Синхронизация</string>
@@ -1119,6 +1149,8 @@
     <string name="error_invalid_phone">Недействительный номер телефона</string>
     <string name="error_key_unreadable">Устройство не может прочитать ключ шифрования. Сначала восстановите копию ключа кодовой фразой.</string>
     <string name="error_last_drive">Это ваш единственный диск. Создайте другой диск перед удалением этого.</string>
+    <string name="error_drive_not_owned">Это может сделать только владелец диска</string>
+    <string name="error_drive_not_editable">Этот диск доступен вам только для просмотра</string>
     <string name="error_no_internet">Нет подключения к Интернету</string>
     <string name="error_no_local_copy">У файла нет локальной копии</string>
     <string name="error_no_remote_copy">У файла нет копии в Telegram</string>

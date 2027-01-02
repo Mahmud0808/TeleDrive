@@ -79,6 +79,7 @@ import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.ItemMenu
 import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
 import com.drdisagree.teledrive.presentation.components.LineModel
+import com.drdisagree.teledrive.presentation.components.LocalCanEdit
 import com.drdisagree.teledrive.presentation.components.MenuToggle
 import com.drdisagree.teledrive.presentation.components.PointerMenu
 import com.drdisagree.teledrive.presentation.components.RefreshAction
@@ -751,7 +752,7 @@ fun GalleryScreen(
                     },
                     onBack = onBack,
                     onClear = if (state.selectionMode) viewModel::clearSelection else null
-                )
+                ).editableIf(LocalCanEdit.current)
 
                 RefreshableContent(
                     isRefreshing = refreshing,

@@ -9,6 +9,7 @@ import com.drdisagree.teledrive.BuildConfig
 import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.common.runCatchingCancellable
 import com.drdisagree.teledrive.domain.model.Country
+import com.drdisagree.teledrive.domain.model.DriveAccess
 import com.drdisagree.teledrive.domain.model.LinkMetadata
 import java.util.concurrent.ConcurrentHashMap
 import java.io.File
@@ -291,7 +292,7 @@ class TdLibTelegramClient(
      * TDLib answers a queued request only when it reconnects, which can be never, so every request
      * has a deadline.
      */
-    private suspend fun <T : TdApi.Object> send(function: TdApi.Function<T>): T {
+    internal suspend fun <T : TdApi.Object> send(function: TdApi.Function<T>): T {
         val activeClient = client ?: throw TelegramException(500, "Telegram client not started")
         return sendVia(activeClient, function)
     }
@@ -673,7 +674,7 @@ class TdLibTelegramClient(
         return downloadedPhoto(photo)
     }
 
-    private suspend fun downloadedPhoto(photo: TdApi.File): String? {
+    internal suspend fun downloadedPhoto(photo: TdApi.File): String? {
         photo.local?.path?.takeIf { it.isNotEmpty() && File(it).exists() }?.let { return it }
 
         val downloaded = send<TdApi.File>(
@@ -707,6 +708,25 @@ class TdLibTelegramClient(
         SafeLog.d(TAG, "Deleted a storage channel")
     }
 
+    override suspend fun leaveStorageChannel(chatId: Long) {
+        awaitAuthorized()
+        send<TdApi.Ok>(TdApi.LeaveChat(chatId))
+        SafeLog.d(TAG, "Left a shared storage channel")
+    }
+
+    override suspend fun driveAccess(chatId: Long): DriveAccess? = nullIfInaccessible {
+        awaitAuthorized()
+        val type = send<TdApi.Chat>(TdApi.GetChat(chatId)).type as? TdApi.ChatTypeSupergroup
+
+        type?.let { send<TdApi.Supergroup>(TdApi.GetSupergroup(it.supergroupId)).status.toDriveAccess() }
+    }
+
+    override fun driveAccessChanges(): Flow<DriveAccessChange> = updates.mapNotNull { update ->
+        (update as? TdApi.UpdateSupergroup)?.supergroup?.let { channel ->
+            DriveAccessChange(CHANNEL_ID_BASE - channel.id, channel.status.toDriveAccess())
+        }
+    }
+
     private fun driveTitle(label: String): String {
         val trimmed = label.trim()
             .removePrefix(STORAGE_CHAT_TITLE)
@@ -719,7 +739,7 @@ class TdLibTelegramClient(
     private fun isDriveTitle(title: String): Boolean =
         title == STORAGE_CHAT_TITLE || title.startsWith("$STORAGE_CHAT_TITLE ")
 
-    private suspend fun awaitAuthorized() {
+    internal suspend fun awaitAuthorized() {
         if (_authState.value == TelegramAuthState.Ready) return
 
         withTimeoutOrNull(AUTH_WAIT_MS.milliseconds) {
@@ -737,7 +757,7 @@ class TdLibTelegramClient(
     ): List<StorageChannel> {
         awaitAuthorized()
 
-        val known = validateCandidates(knownChatIds.toSet())
+        val known = validateCandidates(knownChatIds.toSet(), registered = true)
         val knownIds = known.map { it.chatId }.toSet()
 
         val candidates = everyChatId() - knownIds
@@ -771,7 +791,8 @@ class TdLibTelegramClient(
 
     private suspend fun validateCandidates(
         candidates: Set<Long>,
-        namedOnly: Boolean = false
+        namedOnly: Boolean = false,
+        registered: Boolean = false
     ): List<StorageChannel> =
         candidates.mapNotNull { chatId ->
             nullIfInaccessible {
@@ -783,9 +804,14 @@ class TdLibTelegramClient(
                 if (namedOnly && !isDriveTitle(chat.title)) return@nullIfInaccessible null
 
                 val supergroup = send(TdApi.GetSupergroup(type.supergroupId))
-                if (!supergroup.isOwnPrivate()) return@nullIfInaccessible null
+                val access = supergroup.status.toDriveAccess() ?: return@nullIfInaccessible null
+                if (!supergroup.isPrivate()) return@nullIfInaccessible null
 
-                if (!isDriveTitle(chat.title)) {
+                val owned = access == DriveAccess.OWNER
+                val named = isDriveTitle(chat.title)
+                if (!owned && !named && !registered) return@nullIfInaccessible null
+
+                if (!owned || !named) {
                     val fullInfo = send(TdApi.GetSupergroupFullInfo(type.supergroupId))
                     if (!fullInfo.description.contains(STORAGE_CHAT_MARKER)) {
                         return@nullIfInaccessible null
@@ -796,7 +822,8 @@ class TdLibTelegramClient(
                     chatId = chatId,
                     title = chat.title,
                     photoPath = chat.photo?.small?.local?.path?.takeIf { it.isNotEmpty() },
-                    documentCount = documentCount(chatId)
+                    documentCount = documentCount(chatId),
+                    access = access
                 )
             }
         }
@@ -842,7 +869,9 @@ class TdLibTelegramClient(
     }.getOrDefault(false)
 
     private fun TdApi.Supergroup.isOwnPrivate(): Boolean =
-        status is TdApi.ChatMemberStatusCreator && usernames?.activeUsernames.isNullOrEmpty()
+        status is TdApi.ChatMemberStatusCreator && isPrivate()
+
+    private fun TdApi.Supergroup.isPrivate(): Boolean = usernames?.activeUsernames.isNullOrEmpty()
 
     private suspend fun writeMarker(chatId: Long, description: String) {
         if (description.contains(STORAGE_CHAT_MARKER)) return
@@ -900,15 +929,13 @@ class TdLibTelegramClient(
                     chatId to type.supergroupId
                 }
             }.getOrNull()
-        }
+        }.filter { (_, supergroupId) -> isOwnPrivateChannel(supergroupId) }
 
         if (titled.isEmpty()) return null
         SafeLog.d(TAG, "Found ${titled.size} channels named like the drive")
 
         val marked = titled.filter { (_, supergroupId) -> hasStorageMarker(supergroupId) }
-        val usable = marked.ifEmpty {
-            titled.filter { (_, supergroupId) -> isOwnPrivateChannel(supergroupId) }
-        }
+        val usable = marked.ifEmpty { titled }
         val chosen = usable.minByOrNull { it.second } ?: return null
 
         if (marked.isEmpty()) {
@@ -1273,6 +1300,10 @@ class TdLibTelegramClient(
         send(TdApi.OptimizeStorage(0, 0, 0, 0, null, null, null, false, 0))
     }
 
+    override suspend fun clearDriveDownloads(chatId: Long) {
+        send(TdApi.OptimizeStorage(0, 0, 0, 0, null, longArrayOf(chatId), null, false, 0))
+    }
+
     override suspend fun trimDownloadedFiles(maxBytes: Long) {
         send(
             TdApi.OptimizeStorage(
@@ -1567,6 +1598,7 @@ class TdLibTelegramClient(
         private const val WRONG_DATABASE_KEY_CODE = 401
  const val CLIENT_WAIT_LIMIT_MS = 5_000
         private const val REQUEST_TIMEOUT_MS = 45_000L
+        private const val CHANNEL_ID_BASE = -1_000_000_000_000L
         private const val PROXY_TEST_DC = 2
         private const val PROXY_NEEDS_CLIENT_CODE = 401
         private const val PROXY_TEST_TIMEOUT_SECONDS = 20.0

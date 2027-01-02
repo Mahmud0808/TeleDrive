@@ -232,6 +232,12 @@ interface TransferDao {
     suspend fun cancelAll(now: Long, chatId: Long?): Int
 
     @Query(
+        """UPDATE transfers SET state = 'CANCELLED', updatedAt = :now
+           WHERE state IN ('QUEUED', 'RUNNING', 'PAUSED', 'FAILED') AND chatId = :chatId"""
+    )
+    suspend fun cancelDrive(chatId: Long, now: Long)
+
+    @Query(
         """SELECT COUNT(*) AS count, COALESCE(SUM(sizeBytes), 0) AS totalBytes,
                   COALESCE(SUM(MIN(transferredBytes, sizeBytes)), 0) AS doneBytes
              FROM transfers

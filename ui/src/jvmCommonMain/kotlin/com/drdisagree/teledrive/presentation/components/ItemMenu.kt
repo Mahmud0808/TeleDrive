@@ -20,4 +20,18 @@ internal data class ItemMenu(
     val editNote: (() -> Unit)? = null,
     val details: (() -> Unit)? = null,
     val trash: (() -> Unit)? = null
-)
+) {
+
+    fun withoutEditing(): ItemMenu = copy(
+        rename = null,
+        changeIcon = null,
+        move = null,
+        copy = null,
+        upload = null,
+        favorite = null,
+        hidden = null,
+        archived = null,
+        editNote = null,
+        trash = null
+    )
+}

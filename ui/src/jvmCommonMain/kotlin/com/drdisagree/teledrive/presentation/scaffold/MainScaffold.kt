@@ -106,7 +106,10 @@ internal fun MainScaffold(
                 true
             } == true
 
-            if (graphReady) navController.navigate(Route.Channels)
+            if (graphReady) {
+                navController.popBackStack(Route.Home, inclusive = false)
+                navController.navigate(Route.Channels)
+            }
         }
     }
 
@@ -309,6 +312,7 @@ private fun NavDestination?.belongsTo(destination: TopLevelDestination, rail: Bo
         TopLevelDestination.SETTINGS -> rail && (
                 hasRoute(Route.SettingsSection::class) ||
                         hasRoute(Route.Channels::class) ||
+                        hasRoute(Route.DriveSharing::class) ||
                         hasRoute(Route.Exclusions::class) ||
                         hasRoute(Route.Proxy::class)
                 )

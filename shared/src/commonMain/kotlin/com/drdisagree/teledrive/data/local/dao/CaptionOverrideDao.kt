@@ -50,4 +50,7 @@ interface CaptionOverrideDao {
                 "AND pendingPublish = 0 AND clock < :threshold"
     )
     suspend fun deleteRemovalsOlderThan(chatId: Long, threshold: Long)
+
+    @Query("DELETE FROM caption_overrides WHERE chatId = :chatId")
+    suspend fun clearDrive(chatId: Long)
 }

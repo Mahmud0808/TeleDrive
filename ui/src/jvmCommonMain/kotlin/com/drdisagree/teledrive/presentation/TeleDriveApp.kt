@@ -51,6 +51,7 @@ import com.drdisagree.teledrive.presentation.common.platformConfiguration
 import com.drdisagree.teledrive.presentation.scaffold.MainScaffold
 import com.drdisagree.teledrive.core.common.NotificationTarget
 import com.drdisagree.teledrive.presentation.components.BlockingProgressDialog
+import com.drdisagree.teledrive.presentation.components.LocalCanEdit
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.channels_opening_drive
 import org.jetbrains.compose.resources.stringResource
@@ -99,6 +100,7 @@ fun TeleDriveApp(
     val sessionBroken by viewModel.sessionBroken.collectAsStateWithLifecycle()
     val sessionRevoked by viewModel.sessionRevoked.collectAsStateWithLifecycle()
     val damagedUploadNames by viewModel.damagedUploadNames.collectAsStateWithLifecycle()
+    val canEdit by viewModel.canEdit.collectAsStateWithLifecycle()
     val switchingDrive by viewModel.switchingDrive.collectAsStateWithLifecycle()
     val urlOpener = LocalUrlOpener.current
 
@@ -151,6 +153,7 @@ fun TeleDriveApp(
             LocalFolderSizeBelowCount provides state.folderSizeBelowCount,
             LocalLiquidGlass provides liquidGlass,
             LocalHiddenLock provides hiddenLock,
+            LocalCanEdit provides canEdit,
             LocalGlassDialogBackdrop provides dialogBackdrop
         ) {
             Box(

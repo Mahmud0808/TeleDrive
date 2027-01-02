@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">已备份</string>
-    <string name="app_drive_recreated">你的云端硬盘在 Telegram 中已被删除，因此创建了一个新的空硬盘</string>
+    <string name="app_drive_recreated">你已没有任何云端硬盘，因此创建了一个新的空硬盘</string>
     <string name="app_no_results">无结果</string>
     <string name="app_not_backed_up">未备份</string>
     <string name="app_nothing_matches_search">没有符合你搜索条件的内容。</string>
@@ -653,7 +653,9 @@
     <string name="channels_no_drives_yet">还没有云端硬盘</string>
     <string name="channels_open_drive">打开云端硬盘</string>
     <string name="channels_opening_drive">正在打开云端硬盘</string>
-    <string name="channels_removed_missing">已移除 %1$d 个频道不存在的云端硬盘</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="other">已移除 %1$d 个你不再有权访问的云端硬盘</item>
+    </plurals>
     <string name="channels_rename_drive">重命名云端硬盘</string>
     <string name="channels_renames_channel_telegram_well">同时会在 Telegram 中重命名该频道。</string>
     <string name="channels_renaming">正在重命名</string>
@@ -664,6 +666,31 @@
     <string name="channels_choose_from_device">从设备中选择</string>
     <string name="channels_remove_picture">移除图片</string>
     <string name="channels_updating_picture">正在更新图片…</string>
+    <string name="channels_share_drive">共享云盘</string>
+    <string name="channels_leave_drive">退出云盘</string>
+    <string name="channels_leave_title">退出 %1$s？</string>
+    <string name="channels_leave_message">你将无法再访问其中的文件。云盘仍归所有者所有。</string>
+    <string name="channels_leaving">正在退出云盘</string>
+    <string name="channels_view_only">仅查看</string>
+    <string name="channels_can_edit">可编辑</string>
+    <string name="sharing_add_hint">用户名或用户 ID</string>
+    <string name="sharing_added">已添加到云盘</string>
+    <string name="sharing_not_found">未找到使用该用户名或 ID 的 Telegram 用户</string>
+    <string name="sharing_not_allowed">无法直接添加此人，请改为发送邀请链接。</string>
+    <string name="sharing_already_added">此人已有访问权限</string>
+    <string name="sharing_invite_link">创建邀请链接</string>
+    <string name="sharing_invite_link_note">仅限一人使用，7 天后失效</string>
+    <string name="sharing_copy_link">复制邀请链接</string>
+    <string name="sharing_link_copied">已复制邀请链接</string>
+    <string name="sharing_people">有访问权限的人</string>
+    <string name="sharing_nobody">只有你能访问此云盘</string>
+    <string name="sharing_remove_access">移除访问权限</string>
+    <string name="sharing_remove_title">移除 %1$s？</string>
+    <string name="sharing_remove_message">对方将无法再访问此云盘。</string>
+    <string name="sharing_edit_title">允许 %1$s 编辑？</string>
+    <string name="sharing_edit_message">对方可以添加、更改和永久删除此云盘中的文件。</string>
+    <string name="sharing_allow_editing">允许编辑</string>
+    <string name="sharing_note">你添加的人可以看到此云盘中的所有内容，包括已隐藏、已归档和回收站中的文件。打开加密文件需要你的密码短语。</string>
 
     <!-- Settings home -->
     <string name="settings">设置</string>
@@ -697,7 +724,7 @@
     <string name="settings_rebuild_index_telegram">从 Telegram 重建索引</string>
     <string name="settings_removes_session_stored_api">移除会话和已保存的 API 凭据</string>
     <string name="settings_restores_file_list">从你的存储频道恢复文件列表</string>
-    <string name="settings_shown_channels_private_owned">显示的频道都是私密频道，由你创建，且名为 TeleDrive。</string>
+    <string name="settings_shown_channels_private_owned">显示的是名为 TeleDrive 的私有频道，由你拥有或已与你共享。</string>
     <string name="settings_state_connected">已连接</string>
     <string name="settings_state_connecting">正在连接</string>
     <string name="settings_state_syncing">正在同步</string>
@@ -1041,6 +1068,8 @@
     <string name="error_invalid_phone">手机号无效</string>
     <string name="error_key_unreadable">此设备无法读取其加密密钥，请先使用密钥备份的口令恢复密钥。</string>
     <string name="error_last_drive">这是你唯一的云端硬盘，请先创建另一个再删除它。</string>
+    <string name="error_drive_not_owned">只有此云盘的所有者才能执行此操作</string>
+    <string name="error_drive_not_editable">你只能查看此云盘</string>
     <string name="error_no_internet">无网络连接</string>
     <string name="error_no_local_copy">文件没有本地副本</string>
     <string name="error_no_remote_copy">文件没有远程副本</string>

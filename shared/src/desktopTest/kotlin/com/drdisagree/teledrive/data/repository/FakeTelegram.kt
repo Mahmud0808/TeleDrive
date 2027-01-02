@@ -8,6 +8,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.core.telegram.TelegramUploadEvent
 import com.drdisagree.teledrive.data.remote.telegram.IndexSnapshotFile
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFolderState
+import com.drdisagree.teledrive.domain.model.DriveAccess
 import com.drdisagree.teledrive.testing.unused
 import java.io.File
 import kotlinx.coroutines.flow.Flow
@@ -22,6 +23,7 @@ internal class FakeTelegram : TelegramClient by unused() {
     val uploads = mutableListOf<Pair<String, String>>()
     val deletedMessages = mutableListOf<Long>()
     var failDownloads = false
+    var access: DriveAccess? = DriveAccess.OWNER
     val changes = MutableSharedFlow<MessageChange>(extraBufferCapacity = 1_000)
     var openedChats = 0
     var closedChats = 0
@@ -35,6 +37,8 @@ internal class FakeTelegram : TelegramClient by unused() {
     private var folderStateDocument: RemoteDocument? = null
     private var folderStateFile: File? = null
     private val storedFiles = mutableMapOf<RemoteDocument, File>()
+
+    override suspend fun driveAccess(chatId: Long): DriveAccess? = access
 
     fun publishFolderState(state: RemoteFolderState, messageId: Long = 1_000_000) {
         val file = File.createTempFile("folders", ".json").also { stateFiles += it }

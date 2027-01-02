@@ -60,6 +60,9 @@ sealed interface Route {
     data object Channels : Route
 
     @Serializable
+    data class DriveSharing(val chatId: Long) : Route
+
+    @Serializable
     data class NoteEditor(
         val fileId: String? = null,
         val folderId: String? = null,

@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
+import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.files.DeleteConsentRequest
 import com.drdisagree.teledrive.core.files.FileImporter
@@ -752,6 +753,11 @@ class FilesViewModel(
     }
 
     fun dismissShare() = pendingShare.clear()
+
+    fun refuseShare() {
+        pendingShare.clear()
+        notices.post(AppError.DriveNotEditable.toUiText())
+    }
 
     /**
      * Imports run outside viewModelScope: preparing a large pick can take

@@ -2,7 +2,7 @@
     <!-- App-wide -->
     <string name="app_name">TeleDrive</string>
     <string name="app_backed_up">Kopia zapasowa utworzona</string>
-    <string name="app_drive_recreated">Twój dysk został usunięty w Telegramie, więc utworzono nowy, pusty</string>
+    <string name="app_drive_recreated">Nie masz już żadnego dysku, więc utworzono nowy, pusty</string>
     <string name="app_no_results">Brak wyników</string>
     <string name="app_not_backed_up">Brak kopii zapasowej</string>
     <string name="app_nothing_matches_search">Nic nie pasuje do wyszukiwania.</string>
@@ -731,7 +731,12 @@
     <string name="channels_no_drives_yet">Brak dysków</string>
     <string name="channels_open_drive">Otwórz dysk</string>
     <string name="channels_opening_drive">Otwieranie dysku</string>
-    <string name="channels_removed_missing">Usunięto dyski, których kanał już nie istnieje: %1$d</string>
+    <plurals name="channels_removed_missing">
+        <item quantity="one">Usunięto %1$d dysk, do którego nie masz już dostępu</item>
+        <item quantity="few">Usunięto %1$d dyski, do których nie masz już dostępu</item>
+        <item quantity="many">Usunięto %1$d dysków, do których nie masz już dostępu</item>
+        <item quantity="other">Usunięto %1$d dysku, do których nie masz już dostępu</item>
+    </plurals>
     <string name="channels_rename_drive">Zmień nazwę dysku</string>
     <string name="channels_renames_channel_telegram_well">Zmienia też nazwę kanału w Telegramie.</string>
     <string name="channels_renaming">Zmiana nazwy</string>
@@ -742,6 +747,31 @@
     <string name="channels_choose_from_device">Wybierz z urządzenia</string>
     <string name="channels_remove_picture">Usuń zdjęcie</string>
     <string name="channels_updating_picture">Aktualizowanie zdjęcia…</string>
+    <string name="channels_share_drive">Udostępnij dysk</string>
+    <string name="channels_leave_drive">Opuść dysk</string>
+    <string name="channels_leave_title">Opuścić %1$s?</string>
+    <string name="channels_leave_message">Stracisz dostęp do plików. Dysk pozostanie u właściciela.</string>
+    <string name="channels_leaving">Opuszczanie dysku</string>
+    <string name="channels_view_only">Tylko podgląd</string>
+    <string name="channels_can_edit">Może edytować</string>
+    <string name="sharing_add_hint">Nazwa użytkownika lub ID</string>
+    <string name="sharing_added">Dodano do dysku</string>
+    <string name="sharing_not_found">Nie znaleziono użytkownika Telegrama o tej nazwie lub ID</string>
+    <string name="sharing_not_allowed">Tej osoby nie można dodać bezpośrednio. Wyślij jej link z zaproszeniem.</string>
+    <string name="sharing_already_added">Ta osoba ma już dostęp</string>
+    <string name="sharing_invite_link">Utwórz link z zaproszeniem</string>
+    <string name="sharing_invite_link_note">Dla jednej osoby, wygasa po 7 dniach</string>
+    <string name="sharing_copy_link">Kopiuj link z zaproszeniem</string>
+    <string name="sharing_link_copied">Skopiowano link z zaproszeniem</string>
+    <string name="sharing_people">Osoby z dostępem</string>
+    <string name="sharing_nobody">Tylko Ty masz dostęp do tego dysku</string>
+    <string name="sharing_remove_access">Odbierz dostęp</string>
+    <string name="sharing_remove_title">Usunąć %1$s?</string>
+    <string name="sharing_remove_message">Ta osoba straci dostęp do dysku.</string>
+    <string name="sharing_edit_title">Pozwolić %1$s edytować?</string>
+    <string name="sharing_edit_message">Ta osoba będzie mogła dodawać, zmieniać i trwale usuwać pliki na tym dysku.</string>
+    <string name="sharing_allow_editing">Zezwól na edycję</string>
+    <string name="sharing_note">Dodane osoby widzą wszystko na tym dysku, także pliki ukryte, zarchiwizowane i w koszu. Do otwarcia zaszyfrowanych plików potrzebują Twojego hasła.</string>
 
     <!-- Settings home -->
     <string name="settings">Ustawienia</string>
@@ -775,7 +805,7 @@
     <string name="settings_rebuild_index_telegram">Odbuduj indeks z Telegrama</string>
     <string name="settings_removes_session_stored_api">Usuwa sesję i zapisane dane API</string>
     <string name="settings_restores_file_list">Przywraca listę plików z kanału przechowywania</string>
-    <string name="settings_shown_channels_private_owned">Pokazane kanały są prywatne, należą do Ciebie i mają nazwę TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Widoczne są prywatne kanały o nazwie TeleDrive, które należą do Ciebie lub zostały Ci udostępnione.</string>
     <string name="settings_state_connected">Połączono</string>
     <string name="settings_state_connecting">Łączenie</string>
     <string name="settings_state_syncing">Synchronizacja</string>
@@ -1119,6 +1149,8 @@
     <string name="error_invalid_phone">Nieprawidłowy numer telefonu</string>
     <string name="error_key_unreadable">To urządzenie nie może odczytać klucza szyfrowania. Najpierw przywróć kopię zapasową klucza za pomocą hasła.</string>
     <string name="error_last_drive">To Twój jedyny dysk. Utwórz inny, zanim go usuniesz.</string>
+    <string name="error_drive_not_owned">Może to zrobić tylko właściciel dysku</string>
+    <string name="error_drive_not_editable">Możesz tylko przeglądać ten dysk</string>
     <string name="error_no_internet">Brak połączenia z internetem</string>
     <string name="error_no_local_copy">Plik nie ma kopii lokalnej</string>
     <string name="error_no_remote_copy">Plik nie ma kopii zdalnej</string>

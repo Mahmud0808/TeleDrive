@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.presentation.components.IconTooltip
+import com.drdisagree.teledrive.presentation.components.LocalCanEdit
 import com.drdisagree.teledrive.presentation.components.VerticalScrollbar
 import com.drdisagree.teledrive.presentation.components.glass.GlassScaffold
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
@@ -77,8 +78,9 @@ fun SettingsScreen(
                 Spacer(Modifier.height(padding.calculateTopPadding() + 8.dp))
 
                 val capabilities = LocalPlatformCapabilities.current
+                val canEdit = LocalCanEdit.current
                 val hiddenSections = buildSet {
-                    if (!capabilities.supportsAutoBackup) add(SettingsSectionType.BACKUP)
+                    if (!capabilities.supportsAutoBackup || !canEdit) add(SettingsSectionType.BACKUP)
                     if (!capabilities.requiresPermissions) add(SettingsSectionType.PERMISSIONS)
                     if (!capabilities.supportsNotificationSettings) add(SettingsSectionType.NOTIFICATIONS)
                 }

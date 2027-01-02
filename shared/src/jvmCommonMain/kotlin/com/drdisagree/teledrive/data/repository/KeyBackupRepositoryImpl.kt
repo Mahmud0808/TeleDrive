@@ -36,6 +36,10 @@ class KeyBackupRepositoryImpl(
         passphrase: CharArray,
         hint: String?
     ): AppResult<Unit> = runTelegram {
+        if (driveKeys.access.isGuest(chatId)) {
+            return@runTelegram AppResult.Failure(AppError.DriveNotOwned)
+        }
+
         if (driveKeys.usesSharedKey(chatId)) {
             return@runTelegram backUpSharedKey(chatId, passphrase, hint)
         }
@@ -101,9 +105,11 @@ class KeyBackupRepositoryImpl(
             val key = keyBackupCodec.decode(blob, passphrase)
                 ?: return@runTelegram AppResult.Success(false)
 
-            if (keyBackupCodec.readInfo(blob)?.ownKey == true) {
+            val ownKey = keyBackupCodec.readInfo(blob)?.ownKey == true
+
+            if (ownKey || driveKeys.access.isGuest(chatId)) {
                 driveKeys.store(driveKeys.ownAlias(chatId), key)
-                driveKeys.markOwnKey(chatId)
+                if (ownKey) driveKeys.markOwnKey(chatId) else driveKeys.markSharedKey(chatId)
             } else {
                 driveKeys.store(CryptoKeys.CONTENT, key)
                 settingsRepository.update { it.copy(keyBackupCreated = true) }
@@ -111,6 +117,19 @@ class KeyBackupRepositoryImpl(
 
             AppResult.Success(true)
         }
+
+    override suspend fun copyIntoDrive(chatId: Long): AppResult<Unit> = runTelegram {
+        if (driveKeys.usesSharedKey(chatId) && keyBackupFinder.inDrive(chatId, ownKey = false) == null) {
+            val blob = keyBackupFinder.sharedElsewhere(chatId)?.let { download(it) }
+            if (blob != null && !upload(chatId, blob, ownKey = false)) {
+                return@runTelegram AppResult.Failure(
+                    AppError.UnsupportedOperation("Key backup upload did not complete")
+                )
+            }
+        }
+
+        AppResult.Success(Unit)
+    }
 
     override suspend fun backupHint(chatId: Long): AppResult<String?> = runTelegram {
         val blob = keyBackupFinder.find(chatId)?.let { download(it) }
@@ -156,7 +175,7 @@ class KeyBackupRepositoryImpl(
 
     private suspend fun keepForOtherDrives(chatId: Long, previous: RemoteDocument) {
         val others = channelDao.all().map { it.chatId }
-            .filter { it != chatId && driveKeys.usesSharedKey(it) }
+            .filter { it != chatId && driveKeys.usesSharedKey(it) && !driveKeys.access.isGuest(it) }
             .filter { keyBackupFinder.inDrive(it, ownKey = false) == null }
         if (others.isEmpty()) return
 
