@@ -4,6 +4,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Downloading
 import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.runtime.Composable
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.settings.SettingsGroup
@@ -11,6 +12,8 @@ import com.drdisagree.teledrive.presentation.settings.SettingsSwitchRow
 import com.drdisagree.teledrive.presentation.settings.SettingsUiState
 import com.drdisagree.teledrive.presentation.settings.SettingsViewModel
 import com.drdisagree.teledrive.resources.Res
+import com.drdisagree.teledrive.resources.settings_autoplay
+import com.drdisagree.teledrive.resources.settings_autoplay_summary
 import com.drdisagree.teledrive.resources.settings_background_playback
 import com.drdisagree.teledrive.resources.settings_play_videos_load_instead
 import com.drdisagree.teledrive.resources.settings_resume_playback
@@ -55,6 +58,18 @@ internal fun PlaybackSection(state: SettingsUiState, viewModel: SettingsViewMode
                 checked = prefs.resumePlayback,
                 onChange = { value ->
                     viewModel.update { it.copy(resumePlayback = value) }
+                }
+            )
+        }
+
+        add {
+            SettingsSwitchRow(
+                icon = Icons.Filled.SkipNext,
+                title = stringResource(Res.string.settings_autoplay),
+                subtitle = stringResource(Res.string.settings_autoplay_summary),
+                checked = prefs.autoplayMedia,
+                onChange = { value ->
+                    viewModel.update { it.copy(autoplayMedia = value) }
                 }
             )
         }

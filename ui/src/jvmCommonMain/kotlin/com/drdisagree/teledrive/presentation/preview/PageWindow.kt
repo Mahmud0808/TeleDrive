@@ -11,6 +11,11 @@ internal class PageWindow(private val ids: List<String>, position: Int, private 
 
     val hasBefore: Boolean get() = start > 0
 
+    fun recenteredAt(id: String, radius: Int = step): PageWindow? {
+        val position = ids.indexOf(id)
+        return if (position < 0) null else PageWindow(ids, position, radius)
+    }
+
     fun after(): List<String> {
         val next = (end + step).coerceAtMost(ids.size)
         return ids.subList(end, next).also { end = next }

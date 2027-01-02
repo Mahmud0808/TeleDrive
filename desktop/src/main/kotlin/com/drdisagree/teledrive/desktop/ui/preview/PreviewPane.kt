@@ -88,6 +88,12 @@ internal fun PreviewPane(
     viewModel: PreviewViewModel,
     file: DriveFile,
     snackbarHostState: SnackbarHostState,
+    autoplay: Boolean = false,
+    showMediaNavigation: Boolean = false,
+    hasPreviousMedia: Boolean = false,
+    hasNextMedia: Boolean = false,
+    onPreviousMedia: () -> Unit = {},
+    onNextMedia: () -> Unit = {},
     onPlayerControlsVisibilityChange: (Boolean) -> Unit,
     onImageClick: () -> Unit
 ) {
@@ -223,6 +229,12 @@ internal fun PreviewPane(
                 DesktopMediaPlayer(
                     mrl = current.path,
                     isAudio = current.isAudio,
+                    autoplay = autoplay,
+                    showMediaNavigation = showMediaNavigation,
+                    hasPrevious = hasPreviousMedia,
+                    hasNext = hasNextMedia,
+                    onPrevious = onPreviousMedia,
+                    onNext = onNextMedia,
                     preferredAudioLanguage = preferredAudioLanguage,
                     preferredSubtitleLanguage = preferredSubtitleLanguage,
                     onPreferredAudioLanguage = viewModel::setPreferredAudioLanguage,
@@ -272,6 +284,12 @@ internal fun PreviewPane(
                 InlineStreamPlayer(
                     file = file,
                     content = current,
+                    autoplay = autoplay,
+                    showMediaNavigation = showMediaNavigation,
+                    hasPrevious = hasPreviousMedia,
+                    hasNext = hasNextMedia,
+                    onPrevious = onPreviousMedia,
+                    onNext = onNextMedia,
                     preferredAudioLanguage = preferredAudioLanguage,
                     preferredSubtitleLanguage = preferredSubtitleLanguage,
                     onPreferredAudioLanguage = viewModel::setPreferredAudioLanguage,

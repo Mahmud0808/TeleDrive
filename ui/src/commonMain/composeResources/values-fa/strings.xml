@@ -587,6 +587,8 @@
     <string name="player_skip_back">۱۰ ثانیه عقب</string>
     <string name="player_skip_forward">۱۰ ثانیه جلو</string>
     <string name="player_show_subtitles">نمایش زیرنویس</string>
+    <string name="player_next">فایل رسانه‌ای بعدی</string>
+    <string name="player_previous">فایل رسانه‌ای قبلی</string>
     <string name="player_unmute">صدادار کردن</string>
 
     <!-- Collections -->
@@ -876,6 +878,8 @@
     <string name="settings_resume_playback_summary">ادامه ویدیو و صدا از جایی که متوقف کردید</string>
     <string name="settings_play_videos_load_instead">پخش ویدیوها حین بارگیری، بدون صبر برای بارگیری کامل</string>
     <string name="settings_stream_downloading">پخش آنلاین پیش از بارگیری</string>
+    <string name="settings_autoplay">پخش خودکار</string>
+    <string name="settings_autoplay_summary">فایل ویدیویی یا صوتی بعدی به‌صورت خودکار پخش شود</string>
 
     <!-- Settings: notifications -->
     <string name="settings_backup_results">نتایج پشتیبان‌گیری</string>

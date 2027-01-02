@@ -46,6 +46,7 @@ import com.drdisagree.teledrive.resources.preview_unarchived
 import com.drdisagree.teledrive.resources.preview_unhidden
 import java.io.File
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -136,6 +137,14 @@ class PreviewViewModel(
             )
 
             val ids = fileRepository.fileIds(spec)
+            allowedMediaIds = ids.toHashSet()
+            val mediaCategories = if (categories.isEmpty()) {
+                MEDIA_CATEGORIES
+            } else {
+                categories.filter { it in MEDIA_CATEGORIES }
+            }
+            mediaSpec = if (mediaCategories.isEmpty()) null else spec.copy(categories = mediaCategories)
+
             val position = ids.indexOf(target.id)
             val files = if (position < 0) {
                 listOf(target)
@@ -158,6 +167,14 @@ class PreviewViewModel(
 
     private var window: PageWindow? = null
     private var extending = false
+    private var pageJob: Job? = null
+    private var prepareGeneration = 0
+    private var mediaSpec: FileQuerySpec? = null
+    private var allowedMediaIds: Set<String> = emptySet()
+    private var mediaQueueRequested = false
+
+    private val _mediaQueue = MutableStateFlow(PreviewMediaQueue())
+    val mediaQueue: StateFlow<PreviewMediaQueue> = _mediaQueue.asStateFlow()
 
     private suspend fun filesFor(ids: List<String>): List<DriveFile> {
         val byId = fileRepository.getFiles(ids).associateBy { it.id }
@@ -169,43 +186,102 @@ class PreviewViewModel(
         val index = files.indexOfFirst { it.id == fileId }
         if (index < 0) return
 
+        val shownCategory = files[index].category
+        if (shownCategory == FileCategory.VIDEO || shownCategory == FileCategory.AUDIO) {
+            ensureMediaQueue()
+        }
+
         val nearby = files.subList(
             (index - CONTENT_KEPT).coerceAtLeast(0),
             (index + CONTENT_KEPT + 1).coerceAtMost(files.size)
         ).mapTo(HashSet()) { it.id }
         contentCache.keys.retainAll(nearby)
 
-        val window = window ?: return
-        if (extending) return
+        val activeWindow = window
+        if (activeWindow != null && !extending) extendWindow(activeWindow, fileId)
+    }
 
-        if (window.keepAround(fileId, PAGE_WINDOW * 2)) {
-            _uiState.update { state -> state.copy(files = state.files.filter { window.covers(it.id) }) }
+    private fun extendWindow(activeWindow: PageWindow, fileId: String) {
+        if (activeWindow.keepAround(fileId, PAGE_WINDOW * 2)) {
+            _uiState.update { state -> state.copy(files = state.files.filter { activeWindow.covers(it.id) }) }
         }
 
         val kept = _uiState.value.files
         val position = kept.indexOfFirst { it.id == fileId }
-        val forward = position >= kept.size - PAGE_MARGIN && window.hasAfter
-        val backward = position < PAGE_MARGIN && window.hasBefore
+        val forward = position >= kept.size - PAGE_MARGIN && activeWindow.hasAfter
+        val backward = position < PAGE_MARGIN && activeWindow.hasBefore
         if (!forward && !backward) return
 
         extending = true
-        viewModelScope.launch {
-            if (forward) {
-                val more = filesFor(window.after())
-                _uiState.update { state -> state.copy(files = state.files + more) }
+        pageJob = viewModelScope.launch {
+            try {
+                if (forward) appendWindowPage(activeWindow, after = true)
+                if (backward) appendWindowPage(activeWindow, after = false)
+            } finally {
+                if (this@PreviewViewModel.window === activeWindow) extending = false
             }
-
-            if (backward) {
-                val more = filesFor(window.before())
-                _uiState.update { state -> state.copy(files = more + state.files) }
-            }
-
-            extending = false
         }
+    }
+
+    private suspend fun appendWindowPage(activeWindow: PageWindow, after: Boolean) {
+        if (window !== activeWindow) return
+        val more = filesFor(if (after) activeWindow.after() else activeWindow.before())
+        if (window !== activeWindow) return
+        _uiState.update { state ->
+            val merged = if (after) state.files + more else more + state.files
+            state.copy(files = merged.distinctBy { it.id })
+        }
+    }
+
+    private fun ensureMediaQueue() {
+        val spec = mediaSpec
+        if (spec != null && !mediaQueueRequested) {
+            mediaQueueRequested = true
+            viewModelScope.launch {
+                val matching = fileRepository.fileIds(spec)
+                val filtered = matching.filter { it in allowedMediaIds && it !in removedHere }
+                _mediaQueue.value = PreviewMediaQueue(filtered)
+            }
+        }
+    }
+
+    suspend fun preparePage(fileId: String): Int? {
+        val existing = _uiState.value.files.indexOfFirst { it.id == fileId }
+        val recentered = window?.recenteredAt(fileId)
+        var result: Int? = null
+
+        if (existing >= 0) {
+            prepareGeneration++
+            result = existing
+        } else if (recentered != null) {
+            val token = ++prepareGeneration
+            val loaded = filesFor(recentered.initial)
+            val targetIndex = loaded.indexOfFirst { it.id == fileId }
+            if (token == prepareGeneration && targetIndex >= 0) {
+                pageJob?.cancel()
+                pageJob = null
+                extending = false
+                window = recentered
+                _uiState.update { state ->
+                    state.copy(
+                        files = loaded,
+                        initialIndex = targetIndex,
+                        windowGeneration = state.windowGeneration + 1
+                    )
+                }
+                result = targetIndex
+            }
+        }
+
+        return result
     }
 
     val backgroundPlayback: StateFlow<Boolean> = settingsRepository.preferences
         .map { it.backgroundPlayback }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    val autoplayMedia: StateFlow<Boolean> = settingsRepository.preferences
+        .map { it.autoplayMedia }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     val preferredAudioLanguage: StateFlow<String> = settingsRepository.preferences
@@ -295,6 +371,7 @@ class PreviewViewModel(
         if (files.none { it.id == fileId }) return
 
         removedHere += fileId
+        _mediaQueue.update { it.without(fileId) }
         notices.post(UiText.Resource(Res.string.message_file_deleted))
 
         val remaining = files.filterNot { it.id == fileId }
@@ -468,6 +545,7 @@ class PreviewViewModel(
 
     fun moveToTrash(file: DriveFile) {
         removedHere += file.id
+        _mediaQueue.update { it.without(file.id) }
 
         viewModelScope.launch {
             trashRepository.moveFilesToTrash(listOf(file.id))
@@ -512,5 +590,6 @@ class PreviewViewModel(
         private const val PAGE_WINDOW = 100
         private const val PAGE_MARGIN = 20
         private const val CONTENT_KEPT = 5
+        private val MEDIA_CATEGORIES = listOf(FileCategory.VIDEO, FileCategory.AUDIO)
     }
 }

@@ -579,6 +579,8 @@
     <string name="player_skip_back">Mundur 10 detik</string>
     <string name="player_skip_forward">Maju 10 detik</string>
     <string name="player_show_subtitles">Tampilkan subtitel</string>
+    <string name="player_next">File media berikutnya</string>
+    <string name="player_previous">File media sebelumnya</string>
     <string name="player_unmute">Bunyikan</string>
 
     <!-- Collections -->
@@ -874,6 +876,8 @@
     <string name="settings_resume_playback_summary">Lanjutkan video dan audio dari posisi terakhir</string>
     <string name="settings_play_videos_load_instead">Mainkan video sambil memuat (streaming) alih-alih mengunduhnya penuh terlebih dahulu</string>
     <string name="settings_stream_downloading">Streaming sebelum mengunduh penuh</string>
+    <string name="settings_autoplay">Putar otomatis</string>
+    <string name="settings_autoplay_summary">Putar file video atau audio berikutnya secara otomatis</string>
 
     <!-- Settings: notifications -->
     <string name="settings_backup_results">Hasil pencadangan</string>

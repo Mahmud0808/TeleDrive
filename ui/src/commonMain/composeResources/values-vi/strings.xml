@@ -561,6 +561,8 @@
     <string name="player_skip_back">Lùi 10 giây</string>
     <string name="player_skip_forward">Tiến 10 giây</string>
     <string name="player_show_subtitles">Hiện phụ đề</string>
+    <string name="player_next">Tệp đa phương tiện tiếp theo</string>
+    <string name="player_previous">Tệp đa phương tiện trước</string>
     <string name="player_unmute">Bật tiếng</string>
 
     <!-- Collections -->
@@ -850,6 +852,8 @@
     <string name="settings_resume_playback_summary">Tiếp tục video và âm thanh từ chỗ bạn đã dừng</string>
     <string name="settings_play_videos_load_instead">Phát video trong khi tải thay vì tải xuống trước</string>
     <string name="settings_stream_downloading">Phát trực tuyến trước khi tải xuống</string>
+    <string name="settings_autoplay">Tự động phát</string>
+    <string name="settings_autoplay_summary">Tự động phát tệp video hoặc âm thanh tiếp theo</string>
 
     <!-- Settings: notifications -->
     <string name="settings_backup_results">Kết quả sao lưu</string>

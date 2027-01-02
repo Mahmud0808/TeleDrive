@@ -111,6 +111,11 @@ fun PlayerControls(
     onPreferredAudioLanguage: (String) -> Unit = {},
     onPreferredSubtitleLanguage: (String) -> Unit = {},
     playFocusRequester: FocusRequester? = null,
+    showMediaNavigation: Boolean = false,
+    hasPrevious: Boolean = false,
+    hasNext: Boolean = false,
+    onPrevious: () -> Unit = {},
+    onNext: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var playing by remember(player) { mutableStateOf(player.isPlaying) }
@@ -398,7 +403,14 @@ fun PlayerControls(
                     waiting = waitingForData,
                     onInteraction = onInteraction,
                     playFocusRequester = playFocusRequester,
-                    modifier = Modifier.align(Alignment.Center)
+                    showMediaNavigation = showMediaNavigation,
+                    hasPrevious = hasPrevious,
+                    hasNext = hasNext,
+                    onPrevious = onPrevious,
+                    onNext = onNext,
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .padding(horizontal = 8.dp)
                 )
             }
 
@@ -425,6 +437,11 @@ fun PlayerControls(
                         waiting = waitingForData,
                         onInteraction = onInteraction,
                         playFocusRequester = playFocusRequester,
+                        showMediaNavigation = showMediaNavigation,
+                        hasPrevious = hasPrevious,
+                        hasNext = hasNext,
+                        onPrevious = onPrevious,
+                        onNext = onNext,
                         modifier = Modifier
                             .align(Alignment.CenterHorizontally)
                             .padding(bottom = 8.dp)

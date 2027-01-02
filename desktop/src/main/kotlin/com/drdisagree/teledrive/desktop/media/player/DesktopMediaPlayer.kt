@@ -57,6 +57,7 @@ import java.awt.Toolkit
 import java.awt.image.BufferedImage
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
@@ -71,6 +72,12 @@ fun DesktopMediaPlayer(
     mrl: String,
     isAudio: Boolean,
     modifier: Modifier = Modifier,
+    autoplay: Boolean = false,
+    showMediaNavigation: Boolean = false,
+    hasPrevious: Boolean = false,
+    hasNext: Boolean = false,
+    onPrevious: () -> Unit = {},
+    onNext: () -> Unit = {},
     preferredAudioLanguage: String = "",
     preferredSubtitleLanguage: String = "",
     onPreferredAudioLanguage: (String) -> Unit = {},
@@ -96,6 +103,11 @@ fun DesktopMediaPlayer(
     var scaling by remember { mutableStateOf(VideoScaling.FIT) }
     var controlsVisible by remember { mutableStateOf(true) }
     var interactionTick by remember { mutableIntStateOf(0) }
+    var autoAdvanced by remember(mrl) { mutableStateOf(false) }
+    var playedSinceStart by remember(mrl) { mutableStateOf(false) }
+    var endedNaturally by remember(mrl) { mutableStateOf(false) }
+    var pendingFinish by remember(mrl) { mutableStateOf(false) }
+    val events = remember(mrl) { Channel<VlcPlayerEvent>(Channel.UNLIMITED) }
 
     val player = remember(mrl) {
         factory.mediaPlayers().newEmbeddedMediaPlayer().apply {
@@ -103,10 +115,7 @@ fun DesktopMediaPlayer(
 
             events().addMediaPlayerEventListener(object : MediaPlayerEventAdapter() {
                 override fun playing(mediaPlayer: MediaPlayer) {
-                    playing = true
-                    finished = false
-                    buffering = false
-                    trackTick++
+                    events.trySend(VlcPlayerEvent.PLAYING)
                 }
 
                 override fun elementaryStreamAdded(
@@ -114,17 +123,15 @@ fun DesktopMediaPlayer(
                     type: TrackType,
                     id: Int
                 ) {
-                    trackTick++
+                    events.trySend(VlcPlayerEvent.TRACK_ADDED)
                 }
 
                 override fun paused(mediaPlayer: MediaPlayer) {
-                    playing = false
-                    savePosition(timeMs, durationMs)
+                    events.trySend(VlcPlayerEvent.PAUSED)
                 }
 
                 override fun finished(mediaPlayer: MediaPlayer) {
-                    playing = false
-                    finished = true
+                    events.trySend(VlcPlayerEvent.FINISHED)
                 }
 
                 override fun buffering(mediaPlayer: MediaPlayer, newCache: Float) {
@@ -141,18 +148,83 @@ fun DesktopMediaPlayer(
 
                 override fun error(mediaPlayer: MediaPlayer) {
                     SafeLog.w(TAG, "VLC playback error")
-                    playing = false
-                    finished = true
-                    buffering = false
-                    failed = true
+                    events.trySend(VlcPlayerEvent.ERROR)
                 }
             })
         }
     }
 
-    DisposableEffect(playing, isAudio) {
-        ScreenAwake.keepAwake(playing && !isAudio)
-        onDispose { ScreenAwake.keepAwake(false) }
+    val currentAutoplay by rememberUpdatedState(autoplay)
+    val currentHasNext by rememberUpdatedState(hasNext)
+    val currentOnNext by rememberUpdatedState(onNext)
+    val currentRepeatOne by rememberUpdatedState(repeatOne)
+
+    // VLC delivers callbacks on a native thread, so lifecycle decisions run here on the UI thread.
+    LaunchedEffect(mrl, events) {
+        for (event in events) {
+            when (event) {
+                VlcPlayerEvent.PLAYING -> {
+                    playing = true
+                    finished = false
+                    buffering = false
+                    playedSinceStart = true
+                    endedNaturally = false
+                    pendingFinish = false
+                    trackTick++
+                }
+
+                VlcPlayerEvent.TRACK_ADDED -> trackTick++
+
+                VlcPlayerEvent.PAUSED -> {
+                    playing = false
+                    playedSinceStart = false
+                    pendingFinish = false
+                    savePosition(timeMs, durationMs)
+                }
+
+                VlcPlayerEvent.FINISHED -> {
+                    playing = false
+                    finished = true
+                    if (!failed && playedSinceStart) {
+                        endedNaturally = true
+                        pendingFinish = true
+                    }
+                }
+
+                VlcPlayerEvent.ERROR -> {
+                    playing = false
+                    finished = true
+                    buffering = false
+                    failed = true
+                    playedSinceStart = false
+                    endedNaturally = false
+                    pendingFinish = false
+                }
+            }
+        }
+    }
+
+    // Let a trailing VLC error cancel the finish before clearing resume position or advancing.
+    LaunchedEffect(pendingFinish) {
+        if (!pendingFinish) return@LaunchedEffect
+        delay(FINISH_SETTLE_MS.milliseconds)
+        if (failed || !endedNaturally) return@LaunchedEffect
+
+        pendingFinish = false
+        if (durationMs > 0) savePosition(durationMs, durationMs)
+
+        val autoEnabled = currentAutoplay && currentHasNext && !currentRepeatOne
+        if (autoEnabled && !autoAdvanced) {
+            autoAdvanced = true
+            currentOnNext()
+        }
+    }
+
+    val awakeOwner = remember(mrl) { Any() }
+
+    DisposableEffect(playing, isAudio, awakeOwner) {
+        ScreenAwake.keepAwake(awakeOwner, playing && !isAudio)
+        onDispose { ScreenAwake.keepAwake(awakeOwner, false) }
     }
 
     val fullscreenController = LocalFullscreenController.current
@@ -178,15 +250,17 @@ fun DesktopMediaPlayer(
         SafeLog.w(TAG, "Playback stalled")
         buffering = false
         failed = true
+        playedSinceStart = false
+        endedNaturally = false
+        pendingFinish = false
     }
 
     DisposableEffect(mrl) {
         onDispose {
-            savePosition(timeMs, durationMs)
+            val saveAt = if (endedNaturally && durationMs > 0) durationMs else timeMs
+            savePosition(saveAt, durationMs)
+            events.close()
             VlcPlayback.releaseInBackground(player)
-            fullscreenController?.let { controller ->
-                if (controller.isFullscreen()) controller.toggle()
-            }
         }
     }
 
@@ -233,12 +307,27 @@ fun DesktopMediaPlayer(
         when {
             finished -> {
                 finished = false
+                endedNaturally = false
+                pendingFinish = false
+                autoAdvanced = false
                 player.controls().play()
             }
 
             playing -> player.controls().pause()
             else -> player.controls().play()
         }
+    }
+
+    val seekTo: (Long) -> Unit = { target ->
+        val limit = durationMs.coerceAtLeast(0L)
+        val clamped = target.coerceIn(0L, limit)
+        if (clamped < durationMs) {
+            finished = false
+            endedNaturally = false
+            pendingFinish = false
+            autoAdvanced = false
+        }
+        player.controls().setTime(clamped)
     }
 
     val toggleMute = {
@@ -248,7 +337,7 @@ fun DesktopMediaPlayer(
 
     val playerKeys = LocalPlayerKeys.current
     val currentTimeMs by rememberUpdatedState(timeMs)
-    val currentDurationMs by rememberUpdatedState(durationMs)
+    val currentSeekTo by rememberUpdatedState(seekTo)
     val currentPlayPause by rememberUpdatedState(playPause)
     val currentToggleMute by rememberUpdatedState(toggleMute)
 
@@ -266,8 +355,7 @@ fun DesktopMediaPlayer(
 
                 Key.DirectionLeft, Key.DirectionRight -> {
                     val step = if (event.key == Key.DirectionLeft) -SKIP_MS else SKIP_MS
-                    val limit = currentDurationMs.coerceAtLeast(0L)
-                    player.controls().setTime((currentTimeMs + step).coerceIn(0L, limit))
+                    currentSeekTo(currentTimeMs + step)
                     true
                 }
 
@@ -396,6 +484,10 @@ fun DesktopMediaPlayer(
                 Button(onClick = {
                     failed = false
                     finished = false
+                    playedSinceStart = false
+                    endedNaturally = false
+                    pendingFinish = false
+                    autoAdvanced = false
                     buffering = true
                     player.media().play(mrl, ":start-time=${timeMs / 1000.0}", *demuxOptions)
                 }) {
@@ -434,7 +526,12 @@ fun DesktopMediaPlayer(
                 },
                 onInteraction = { interactionTick++ },
                 onPlayPause = playPause,
-                onSeekTo = { millis -> player.controls().setTime(millis) },
+                showMediaNavigation = showMediaNavigation,
+                hasPrevious = hasPrevious,
+                hasNext = hasNext,
+                onPrevious = onPrevious,
+                onNext = onNext,
+                onSeekTo = seekTo,
                 onToggleMute = toggleMute,
                 onRate = { value ->
                     rate = value
@@ -454,5 +551,6 @@ private const val TAG = "DesktopMediaPlayer"
 private const val VOLUME_STEP = 10
 private const val MAX_VOLUME = 200
 private const val CONTROLS_HIDE_DELAY_MS = 3_000L
+private const val FINISH_SETTLE_MS = 100L
 private const val STALL_TIMEOUT_MS = 60_000L
 private const val MOVE_THRESHOLD_PX = 4f

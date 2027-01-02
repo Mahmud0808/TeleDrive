@@ -111,6 +111,16 @@ fun MediaPlayer(
     controlsVisible: Boolean = true,
     controlsHeld: Boolean = false,
     allowBackgroundPlayback: Boolean = false,
+    autoplay: Boolean = false,
+    startRequested: Boolean = false,
+    onStartHandled: () -> Unit = {},
+    showMediaNavigation: Boolean = false,
+    hasPrevious: Boolean = false,
+    hasNext: Boolean = false,
+    onPrevious: () -> Unit = {},
+    onNext: () -> Unit = {},
+    onAutoNext: () -> Unit = {},
+    onAutoAdvanceSettled: () -> Unit = {},
     preferredAudioLanguage: String = "",
     preferredSubtitleLanguage: String = "",
     onPreferredAudioLanguage: (String) -> Unit = {},
@@ -127,11 +137,23 @@ fun MediaPlayer(
     val audioLanguage by rememberUpdatedState(preferredAudioLanguage)
     val subtitleLanguage by rememberUpdatedState(preferredSubtitleLanguage)
     val savePosition by rememberUpdatedState(onSavePosition)
+    val currentAutoplay by rememberUpdatedState(autoplay)
+    val currentHasNext by rememberUpdatedState(hasNext)
+    val currentOnAutoNext by rememberUpdatedState(onAutoNext)
+    val currentOnAutoAdvanceSettled by rememberUpdatedState(onAutoAdvanceSettled)
+    val currentOnStartHandled by rememberUpdatedState(onStartHandled)
+    var autoAdvanced by remember(content) { mutableStateOf(false) }
+    var endedNaturally by remember(content) { mutableStateOf(false) }
 
     val rememberPosition: (Player) -> Unit = { current ->
         val duration = current.duration
         if (duration != C.TIME_UNSET && duration > 0) {
-            savePosition(current.currentPosition, duration)
+            val position = if (endedNaturally || current.playbackState == Player.STATE_ENDED) {
+                duration
+            } else {
+                current.currentPosition
+            }
+            savePosition(position, duration)
         }
     }
 
@@ -259,7 +281,43 @@ fun MediaPlayer(
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 playing = isPlaying
-                if (!isPlaying) rememberPosition(player)
+                if (isPlaying) {
+                    endedNaturally = false
+                    currentOnAutoAdvanceSettled()
+                } else {
+                    rememberPosition(player)
+                }
+            }
+
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_READY && endedNaturally) {
+                    endedNaturally = false
+                }
+                if (playbackState != Player.STATE_ENDED) return
+
+                val cleanFinish = player.playWhenReady && !decoderFailed && !playbackFailed
+                if (cleanFinish) {
+                    endedNaturally = true
+                    rememberPosition(player)
+                }
+
+                val canAutoplay = currentAutoplay && currentHasNext && activePage
+                val playerReady = player.repeatMode != Player.REPEAT_MODE_ONE && !autoAdvanced
+                if (cleanFinish && canAutoplay && playerReady) {
+                    autoAdvanced = true
+                    currentOnAutoNext()
+                }
+            }
+
+            override fun onPositionDiscontinuity(
+                oldPosition: Player.PositionInfo,
+                newPosition: Player.PositionInfo,
+                reason: Int
+            ) {
+                if (reason == Player.DISCONTINUITY_REASON_SEEK && newPosition.positionMs < player.duration) {
+                    endedNaturally = false
+                    autoAdvanced = false
+                }
             }
 
             override fun onVideoSizeChanged(videoSize: VideoSize) {
@@ -278,6 +336,7 @@ fun MediaPlayer(
 
             override fun onPlayerError(error: PlaybackException) {
                 SafeLog.w(TAG, "Playback error ${error.errorCodeName}", error)
+                currentOnAutoAdvanceSettled()
                 when (error.errorCode) {
                     PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED -> {
                         decoderFailed = true
@@ -302,6 +361,14 @@ fun MediaPlayer(
 
         player.addListener(listener)
         onDispose { player.removeListener(listener) }
+    }
+
+    // Must run after the listener above is attached so seeking out of STATE_ENDED resets flags.
+    LaunchedEffect(player, isActivePage, startRequested) {
+        if (player == null || !isActivePage || !startRequested) return@LaunchedEffect
+        if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
+        player.play()
+        currentOnStartHandled()
     }
 
     LaunchedEffect(controlsVisible, controlsHeld, playing, interactionTick, activePage, audioOnly) {
@@ -544,7 +611,12 @@ fun MediaPlayer(
                 },
                 onPreferredAudioLanguage = onPreferredAudioLanguage,
                 onPreferredSubtitleLanguage = onPreferredSubtitleLanguage,
-                playFocusRequester = playFocus
+                playFocusRequester = playFocus,
+                showMediaNavigation = showMediaNavigation,
+                hasPrevious = hasPrevious,
+                hasNext = hasNext,
+                onPrevious = onPrevious,
+                onNext = onNext
             )
         }
 
