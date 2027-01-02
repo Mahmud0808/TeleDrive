@@ -157,6 +157,7 @@ import com.drdisagree.teledrive.resources.files_delete_local
 import com.drdisagree.teledrive.resources.files_delete_local_copies
 import com.drdisagree.teledrive.resources.files_hide
 import com.drdisagree.teledrive.resources.files_move_here
+import com.drdisagree.teledrive.resources.files_move
 import com.drdisagree.teledrive.resources.files_move_to
 import com.drdisagree.teledrive.resources.files_only_files_verified_telegram
 import com.drdisagree.teledrive.resources.files_rename_folder
@@ -386,6 +387,23 @@ fun GalleryScreen(
         }
 
         val actions = buildList {
+            val containingFolder = state.capabilities.soleFolderId
+            val selectedId = state.selection.singleOrNull()
+
+            if (onOpenFolder != null && containingFolder != null && selectedId != null) {
+                add(
+                    MenuAction(
+                        label = stringResource(Res.string.search_open_folder),
+                        icon = Icons.Filled.FolderOpen
+                    ) {
+                        viewModel.clearSelection()
+                        onOpenFolder(containingFolder, selectedId)
+                    }
+                )
+            }
+
+            openInTelegramAction(state.capabilities.soleTelegramLink, viewModel::clearSelection)?.let(::add)
+
             if (state.selection.size == 1) {
                 add(
                     MenuAction(
@@ -398,7 +416,7 @@ fun GalleryScreen(
             if (!viewModel.inCollection) {
                 add(
                     MenuAction(
-                        label = stringResource(Res.string.files_move_to),
+                        label = stringResource(Res.string.files_move),
                         icon = Icons.AutoMirrored.Filled.DriveFileMove
                     ) { showMovePicker = true }
                 )
@@ -428,23 +446,6 @@ fun GalleryScreen(
                     children = organize
                 )
             )
-
-            val containingFolder = state.capabilities.soleFolderId
-            val selectedId = state.selection.singleOrNull()
-
-            if (onOpenFolder != null && containingFolder != null && selectedId != null) {
-                add(
-                    MenuAction(
-                        label = stringResource(Res.string.search_open_folder),
-                        icon = Icons.Filled.FolderOpen
-                    ) {
-                        viewModel.clearSelection()
-                        onOpenFolder(containingFolder, selectedId)
-                    }
-                )
-            }
-
-            openInTelegramAction(state.capabilities.soleTelegramLink, viewModel::clearSelection)?.let(::add)
 
             if (state.selection.size == 1) {
                 add(

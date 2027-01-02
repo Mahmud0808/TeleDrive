@@ -387,6 +387,10 @@ fun FilesScreen(
                 )
             }
 
+            if (filesOnly) {
+                openInTelegramAction(state.capabilities.soleTelegramLink, viewModel::clearSelection)?.let(::add)
+            }
+
             if (state.selectionCount == 1) {
                 add(
                     MenuAction(
@@ -442,10 +446,6 @@ fun FilesScreen(
                         icon = Icons.Filled.EditNote
                     ) { viewModel.editSelectedNote() }
                 )
-            }
-
-            if (filesOnly) {
-                openInTelegramAction(state.capabilities.soleTelegramLink, viewModel::clearSelection)?.let(::add)
             }
 
             if (state.selectionCount == 1) {

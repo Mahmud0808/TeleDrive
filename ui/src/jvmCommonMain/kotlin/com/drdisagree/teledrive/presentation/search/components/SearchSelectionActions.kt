@@ -112,6 +112,13 @@ internal fun searchSelectionActions(
     )
 
     return buildList {
+        add(
+            MenuAction(
+                label = stringResource(Res.string.common_share),
+                icon = Icons.Filled.Share
+            ) { viewModel.shareSelected() }
+        )
+
         if (folderId != null && !selectedFile.isArchived) {
             add(
                 MenuAction(
@@ -124,12 +131,7 @@ internal fun searchSelectionActions(
             )
         }
 
-        add(
-            MenuAction(
-                label = stringResource(Res.string.common_share),
-                icon = Icons.Filled.Share
-            ) { viewModel.shareSelected() }
-        )
+        openInTelegramAction(state.capabilities.soleTelegramLink, viewModel::clearSelection)?.let(::add)
 
         if (selectedFile != null) {
             add(
@@ -175,8 +177,6 @@ internal fun searchSelectionActions(
                 children = organize
             )
         )
-
-        openInTelegramAction(state.capabilities.soleTelegramLink, viewModel::clearSelection)?.let(::add)
 
         if (selectedFile != null) {
             add(
