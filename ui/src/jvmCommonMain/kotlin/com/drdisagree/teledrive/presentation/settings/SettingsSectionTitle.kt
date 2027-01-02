@@ -16,6 +16,7 @@ fun SettingsSectionTitle(title: String) {
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier
+            .settingsSearchTarget(title)
             .padding(start = 16.dp, top = 20.dp, bottom = 4.dp)
             .semantics { heading() }
     )

@@ -23,6 +23,7 @@ fun SettingsClickRow(
     title: String,
     onClick: (() -> Unit)?,
     subtitle: String? = null,
+    subtitleContent: (@Composable () -> Unit)? = null,
     titleColor: Color? = null,
     trailing: (@Composable () -> Unit)? = null,
     icon: ImageVector? = null,
@@ -31,6 +32,7 @@ fun SettingsClickRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .settingsSearchTarget(title)
             .clickable(enabled = enabled && onClick != null, role = Role.Button) {
                 onClick?.invoke()
             }
@@ -46,12 +48,16 @@ fun SettingsClickRow(
                 color = titleColor ?: MaterialTheme.colorScheme.onSurface
             )
 
-            subtitle?.let {
-                Text(
-                    it,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            if (subtitleContent != null) {
+                subtitleContent()
+            } else {
+                subtitle?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
 

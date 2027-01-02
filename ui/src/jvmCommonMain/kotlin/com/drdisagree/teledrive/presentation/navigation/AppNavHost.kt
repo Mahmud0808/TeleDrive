@@ -294,8 +294,8 @@ fun AppNavHost(
             UnderBottomBar {
                 SettingsScreen(
                     onBack = null,
-                    onOpenSection = { section ->
-                        navController.navigateOnce(Route.SettingsSection(section.name))
+                    onOpenSection = { section, target ->
+                        navController.navigateOnce(Route.SettingsSection(section.name, target))
                     }
                 )
             }
@@ -309,6 +309,7 @@ fun AppNavHost(
 
             SettingsSectionScreen(
                 section = section,
+                target = route.target,
                 onOpenChannels = { navController.navigateOnce(Route.Channels) },
                 onBack = { navController.popBackStackOnce() },
                 onOpenExclusions = { navController.navigateOnce(Route.Exclusions) },

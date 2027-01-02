@@ -33,6 +33,7 @@ fun SettingsSliderRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .settingsSearchTarget(title)
             .padding(
                 start = SettingsRowHorizontalPadding,
                 end = SettingsRowHorizontalPadding,

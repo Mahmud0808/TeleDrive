@@ -76,7 +76,10 @@ sealed interface Route {
     data object Settings : Route
 
     @Serializable
-    data class SettingsSection(val section: String) : Route
+    data class SettingsSection(
+        val section: String,
+        val target: String? = null
+    ) : Route
 
     @Serializable
     data object Exclusions : Route
