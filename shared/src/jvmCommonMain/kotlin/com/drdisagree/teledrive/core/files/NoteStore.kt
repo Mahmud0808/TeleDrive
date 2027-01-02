@@ -8,18 +8,24 @@ class NoteStore(
 
     fun write(name: String, body: String, existingPath: String?): File {
         val directory = directory().apply { mkdirs() }
-        val target = existingPath?.let(::File)?.takeIf { it.parentFile == directory }
-            ?: File(directory, name)
+        val current = existingPath?.let(::File)?.takeIf { it.parentFile == directory }
+        val target = freeFile(directory, name, current)
 
-        if (target.name != name) {
-            val renamed = File(directory, name)
-            target.renameTo(renamed)
-            renamed.writeText(body)
-            return renamed
-        }
-
+        if (current != null && current.name != target.name) current.renameTo(target)
         target.writeText(body)
+
         return target
+    }
+
+    private fun freeFile(directory: File, name: String, current: File?): File {
+        val isTaken = { candidate: String ->
+            val file = File(directory, candidate)
+            file != current && file.exists()
+        }
+        if (!isTaken(name)) return File(directory, name)
+
+        val numbered = FileNameUtils.fitBytes(name, MAX_NUMBERED_BYTES)
+        return File(directory, FileNameUtils.uniqueName(numbered, isTaken))
     }
 
     fun read(path: String): String? = File(path).takeIf { it.isFile }?.readText()
@@ -40,6 +46,7 @@ class NoteStore(
     private fun directory() = File(storagePaths.filesDir, NOTE_DIR)
 
     private companion object {
+        const val MAX_NUMBERED_BYTES = 240
         const val NOTE_DIR = "notes"
         const val EXTENSION = ".md"
         const val UNTITLED = "Note"
