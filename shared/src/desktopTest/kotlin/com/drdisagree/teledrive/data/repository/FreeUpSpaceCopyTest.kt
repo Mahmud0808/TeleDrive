@@ -136,6 +136,7 @@ class FreeUpSpaceCopyTest {
                 sizeBytes: Long,
                 contentHash: String
             ) = FileCopyFinder.find(downloads, fileName, sizeBytes, contentHash)
-        }
+        },
+        transferRepository = unused()
     )
 }

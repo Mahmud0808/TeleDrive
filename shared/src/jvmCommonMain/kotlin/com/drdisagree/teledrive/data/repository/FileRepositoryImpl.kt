@@ -51,6 +51,7 @@ import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.model.StorageSlice
 import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
+import com.drdisagree.teledrive.domain.repository.TransferRepository
 import com.drdisagree.teledrive.domain.usecase.FolderCycleCheck
 import java.io.File
 import java.net.URI
@@ -81,7 +82,8 @@ class FileRepositoryImpl(
     private val settingsRepository: SettingsRepository,
     private val fileImporter: FileImporter,
     private val mediaMetadataExtractor: MediaMetadataExtractor,
-    downloadWriter: DownloadWriter
+    downloadWriter: DownloadWriter,
+    transferRepository: TransferRepository
 ) : FileRepository {
 
     private val folderSizes = FolderSizes(fileDao, folderDao)
@@ -92,6 +94,8 @@ class FileRepositoryImpl(
         folderPathResolver,
         settingsRepository
     )
+
+    private val offlineFolders = OfflineFolderDownloads(folderDao, transferRepository)
 
     override suspend fun resolveImportFolder(relativePath: String, parentId: String?): String? =
         if (relativePath.isBlank()) {
@@ -416,6 +420,7 @@ class FileRepositoryImpl(
         val now = System.currentTimeMillis()
         ids.chunked(SQL_BATCH).forEach { fileDao.move(it, targetFolderId, now) }
         markFilesDirty(ids)
+        offlineFolders.start(targetFolderId) { rowsByIds(ids) }
 
         return AppResult.Success(Unit)
     }
@@ -429,7 +434,7 @@ class FileRepositoryImpl(
         }
 
         val existingNames = fileDao.namesInFolder(targetFolderId).toMutableList()
-        var copied = 0
+        val copies = mutableListOf<FileEntity>()
         var lastError: AppError? = null
 
         for (source in rowsByIds(ids)) {
@@ -461,7 +466,7 @@ class FileRepositoryImpl(
                     is AppResult.Success -> {
                         fileDao.upsert(result.value)
                         existingNames.add(name)
-                        copied++
+                        copies += result.value
                     }
 
                     is AppResult.Failure -> lastError = result.error
@@ -469,14 +474,16 @@ class FileRepositoryImpl(
             } else {
                 fileDao.upsert(copy)
                 existingNames.add(name)
-                copied++
+                copies += copy
             }
         }
 
-        return if (copied == 0 && lastError != null) {
+        offlineFolders.start(targetFolderId) { copies }
+
+        return if (copies.isEmpty() && lastError != null) {
             AppResult.Failure(lastError)
         } else {
-            AppResult.Success(copied)
+            AppResult.Success(copies.size)
         }
     }
 
@@ -545,6 +552,7 @@ class FileRepositoryImpl(
         folderDao.move(id, targetParentId, System.currentTimeMillis())
         markFolderStateDirty()
         markFolderContentsDirty(id)
+        offlineFolders.start(targetParentId) { rowsByIds(fileIdsInTree(id)) }
 
         return AppResult.Success(Unit)
     }

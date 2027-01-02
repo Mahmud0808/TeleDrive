@@ -133,7 +133,8 @@ class FolderSizesTest {
         settingsRepository = harness.settings,
         fileImporter = unused(),
         mediaMetadataExtractor = unused(),
-        downloadWriter = unused()
+        downloadWriter = unused(),
+        transferRepository = unused()
     )
 
     private companion object {
