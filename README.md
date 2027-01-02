@@ -53,6 +53,7 @@ transfers and the entire UI layer, and all of them browse the same drive.
 - **Streaming**: video and audio play straight from Telegram with seeking, encrypted files included
 - **Previews**: images, text and ZIP contents open inline, and PDFs too on Android
 - **Multiple drives**: separate channels for personal, work or photos on one account, each backing up its own folders
+- **Shared drives**: give other people access to a drive by username, user ID or invite link, to view only or to edit
 - **Sharing**: files arrive from the Android share sheet, and identical bytes are never uploaded twice
 - **Transfers**: parallel queue with pause and resume that survives reboots
 - **Recovery**: reinstall, sign in, enter your passphrase, and the whole drive is back
@@ -284,6 +285,11 @@ set a hint when you create it and keep the passphrase out of the hint.
 
 ## Good to know
 
+- Rename a drive in TeleDrive, not in Telegram. The app finds your drives by a
+  channel name that starts with `TeleDrive` and the `#teledrive-storage` tag in
+  the description, so keep both.
+- People you share a drive with see everything in it, including hidden, archived
+  and trashed files. They need your passphrase to open encrypted ones.
 - A file past Telegram's per-file cap is stored as several messages, so opening
   it in the Telegram app shows the parts rather than the whole file. Only
   TeleDrive puts it back together.

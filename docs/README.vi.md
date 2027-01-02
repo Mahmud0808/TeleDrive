@@ -54,6 +54,7 @@ hóa, truyền tải và toàn bộ lớp giao diện, và tất cả đều duy
 - **Phát trực tuyến**: video và âm thanh phát thẳng từ Telegram, có tua, kể cả tệp được mã hóa
 - **Xem trước**: ảnh, văn bản và nội dung ZIP mở ngay trong ứng dụng, cả PDF trên Android
 - **Nhiều ổ đĩa**: các kênh riêng cho cá nhân, công việc hay ảnh trên một tài khoản, mỗi kênh sao lưu thư mục riêng
+- **Ổ đĩa chia sẻ**: cho người khác truy cập một ổ đĩa bằng tên người dùng, ID hoặc liên kết mời, chỉ xem hoặc được chỉnh sửa
 - **Chia sẻ**: nhận tệp từ bảng chia sẻ của Android, và dữ liệu giống hệt nhau không bao giờ bị tải lên hai lần
 - **Truyền tải**: hàng chờ song song có tạm dừng và tiếp tục, giữ nguyên sau khi khởi động lại
 - **Khôi phục**: cài lại, đăng nhập, nhập cụm mật khẩu, và toàn bộ ổ đĩa trở lại
@@ -285,6 +286,11 @@ hãy đặt gợi ý khi tạo và đừng ghi cụm mật khẩu vào gợi ý.
 
 ## Điều cần biết
 
+- Hãy đổi tên ổ đĩa trong TeleDrive, không phải trong Telegram. Ứng dụng tìm ổ
+  đĩa của bạn qua tên kênh bắt đầu bằng `TeleDrive` và thẻ `#teledrive-storage`
+  trong phần mô tả, nên hãy giữ cả hai.
+- Người được bạn chia sẻ ổ đĩa sẽ thấy mọi thứ trong đó, kể cả tệp ẩn, đã lưu
+  trữ và trong thùng rác. Họ cần cụm mật khẩu của bạn để mở tệp được mã hóa.
 - Tệp vượt giới hạn mỗi tệp của Telegram được lưu thành nhiều tin nhắn, nên mở nó
   trong ứng dụng Telegram sẽ thấy các phần thay vì toàn bộ tệp. Chỉ TeleDrive ghép
   chúng lại.

@@ -55,6 +55,7 @@ drive yang sama.
 - **Streaming**: video dan audio diputar langsung dari Telegram dengan seek, termasuk file terenkripsi
 - **Pratinjau**: gambar, teks dan isi ZIP terbuka langsung di dalam aplikasi, begitu juga PDF di Android
 - **Banyak drive**: channel terpisah untuk pribadi, kerja atau foto dalam satu akun
+- **Drive bersama**: beri orang lain akses ke sebuah drive lewat nama pengguna, ID atau tautan undangan, hanya untuk melihat atau juga mengedit
 - **Berbagi**: file masuk dari menu bagikan Android, dan byte yang identik tidak pernah diunggah dua kali
 - **Transfer**: antrean paralel dengan jeda dan lanjutkan yang tetap bertahan setelah perangkat dimulai ulang
 - **Pemulihan**: instal ulang, masuk, isi frasa sandi, dan seluruh drive kembali
@@ -294,6 +295,12 @@ petunjuk.
 
 ## Perlu diketahui
 
+- Ganti nama drive di TeleDrive, bukan di Telegram. Aplikasi menemukan drive
+  Anda dari nama channel yang diawali `TeleDrive` dan tag `#teledrive-storage`
+  di deskripsinya, jadi pertahankan keduanya.
+- Orang yang Anda beri akses ke sebuah drive melihat semua isinya, termasuk file
+  tersembunyi, diarsipkan, dan di tempat sampah. Mereka memerlukan frasa sandi
+  Anda untuk membuka file terenkripsi.
 - File yang melewati batas per file Telegram disimpan sebagai beberapa pesan,
   jadi membukanya di aplikasi Telegram menampilkan bagian-bagiannya, bukan file
   utuh. Hanya TeleDrive yang menyatukannya kembali.

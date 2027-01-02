@@ -53,6 +53,7 @@ x86_64 ve macOS masaüstü uygulamalarını oluşturur. Hepsi depolama motorunu,
 - **Akış**: video ve ses, şifreli dosyalar dahil, ileri sarma desteğiyle doğrudan Telegram'dan oynatılır
 - **Önizlemeler**: görseller, metinler ve ZIP içerikleri uygulama içinde açılır, Android'de PDF'ler de
 - **Birden fazla sürücü**: tek hesapta kişisel, iş veya fotoğraflar için ayrı kanallar; her biri kendi klasörlerini yedekler
+- **Paylaşılan sürücüler**: kullanıcı adı, kullanıcı kimliği veya davet bağlantısıyla başkalarına bir sürücüye erişim verin; yalnızca görüntüleme ya da düzenleme izniyle
 - **Paylaşım**: dosyalar Android paylaşım menüsünden gelir ve aynı içerik asla iki kez yüklenmez
 - **Aktarımlar**: duraklatma ve sürdürme destekli, yeniden başlatmalardan etkilenmeyen paralel sıra
 - **Kurtarma**: yeniden yükleyin, giriş yapın, parolanızı girin ve tüm sürücünüz geri gelsin
@@ -289,6 +290,12 @@ yüzden oluştururken bir ipucu belirleyin ve parolayı ipucuna yazmayın.
 
 ## Bilmekte fayda var
 
+- Bir sürücüyü Telegram'da değil TeleDrive'da yeniden adlandırın. Uygulama
+  sürücülerinizi `TeleDrive` ile başlayan kanal adından ve açıklamadaki
+  `#teledrive-storage` etiketinden bulur, bu yüzden ikisini de koruyun.
+- Bir sürücüyü paylaştığınız kişiler gizli, arşivlenmiş ve çöpteki dosyalar
+  dahil içindeki her şeyi görür. Şifreli dosyaları açmak için parolanıza
+  ihtiyaçları olur.
 - Telegram'ın dosya başına sınırını aşan bir dosya birden fazla mesaj olarak
   saklanır, bu yüzden Telegram uygulamasında açıldığında dosyanın tamamı yerine
   parçalar görünür. Onu yalnızca TeleDrive yeniden birleştirir.
