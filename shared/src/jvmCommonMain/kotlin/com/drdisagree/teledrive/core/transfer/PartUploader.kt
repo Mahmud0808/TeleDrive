@@ -10,6 +10,7 @@ import com.drdisagree.teledrive.core.files.SafePaths
 import com.drdisagree.teledrive.core.media.ThumbnailStore
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.telegram.TelegramClient
+import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.telegram.TelegramUploadEvent
 import com.drdisagree.teledrive.data.local.dao.FilePartDao
 import com.drdisagree.teledrive.data.local.dao.PendingDeleteDao
@@ -19,10 +20,15 @@ import com.drdisagree.teledrive.data.local.entity.PendingDeleteEntity
 import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.data.remote.telegram.RemoteFileManifest
 import java.io.File
+import java.security.DigestInputStream
+import java.security.MessageDigest
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onCompletion
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
 
 /**
@@ -41,6 +47,8 @@ class PartUploader(
     private val pendingDeleteDao: PendingDeleteDao,
     private val publishScheduler: PublishScheduler
 ) {
+
+    private val uploading = ConcurrentHashMap.newKeySet<String>()
 
     fun upload(
         entity: FileEntity,
@@ -66,21 +74,32 @@ class PartUploader(
         var uploadedBefore = done.values.sumOf { it.plainSize }
         emit(PartUploadEvent.Progress(uploadedBefore))
 
-        val hasher = if (done.isEmpty()) HashAccumulator() else null
+        var hasher = if (done.isEmpty()) HashAccumulator() else null
 
         for (index in 0 until partCount) {
             if (done.containsKey(index)) continue
 
             val plainOffset = FileParts.offsetOf(index)
             val plainSize = FileParts.sizeOf(index, totalSize)
-            val scratch = SafePaths.child(scratchDir(), "${entity.id}.${index}.part")
+            val scratch = SafePaths.child(scratchDir(), "${entity.id}.${index}$PART_EXT")
+            val sidecar = SafePaths.child(scratchDir(), "${entity.id}.${index}$SIDECAR_EXT")
+            var keepScratchForRetry = false
 
             try {
-                if (encrypt) emit(PartUploadEvent.Sealing(index))
-                withContext(dispatchers.io) {
-                    writePart(source, plainOffset, plainSize, scratch, encrypt, chatId, hasher)
+                val rehashed = hasher?.copy()
+                val reuse = !encrypt && withContext(dispatchers.io) {
+                    canReuseScratch(source, plainOffset, plainSize, scratch, sidecar, rehashed)
                 }
-                if (encrypt) emit(PartUploadEvent.PartDone(index, partCount))
+
+                if (reuse) {
+                    hasher = rehashed
+                } else {
+                    if (encrypt) emit(PartUploadEvent.Sealing(index))
+                    withContext(dispatchers.io) {
+                        writePart(source, plainOffset, plainSize, scratch, sidecar, encrypt, chatId, hasher)
+                    }
+                    if (encrypt) emit(PartUploadEvent.PartDone(index, partCount))
+                }
 
                 val partManifest = manifest.copy(
                     version = RemoteFileManifest.PART_VERSION,
@@ -137,15 +156,28 @@ class PartUploader(
                 uploadedBefore += plainSize
                 emit(PartUploadEvent.Progress(uploadedBefore))
                 emit(PartUploadEvent.PartDone(index, partCount))
+            } catch (e: TelegramException) {
+                if (e.isRateLimit && !encrypt) {
+                    keepScratchForRetry = true
+                }
+                throw e
             } finally {
-                withContext(NonCancellable + dispatchers.io) { scratch.delete() }
+                if (!keepScratchForRetry) {
+                    withContext(NonCancellable + dispatchers.io) {
+                        scratch.delete()
+                        sidecar.delete()
+                    }
+                }
             }
         }
 
         emit(PartUploadEvent.Completed(done.values.sortedBy { it.partIndex }, hasher?.result()))
     }
+        .onStart { uploading += entity.id }
+        .onCompletion { uploading -= entity.id }
 
     suspend fun discardParts(fileId: String) {
+        deleteScratchParts(fileId)
         val sent = filePartDao.partsOf(fileId).mapNotNull { part ->
             val chatId = part.chatId ?: return@mapNotNull null
             val messageId = part.messageId ?: return@mapNotNull null
@@ -169,18 +201,73 @@ class PartUploader(
         }
     }
 
+    suspend fun deleteScratchParts(fileId: String) = withContext(NonCancellable + dispatchers.io) {
+        val prefix = "$fileId."
+        scratchDir().listFiles()
+            ?.filter { file ->
+                file.name.startsWith(prefix) &&
+                    (file.name.endsWith(PART_EXT) || file.name.endsWith(SIDECAR_EXT))
+            }
+            ?.forEach { it.delete() }
+    }
+
+    suspend fun idleScratchFileIds(): Set<String> = withContext(dispatchers.io) {
+        scratchDir().list().orEmpty()
+            .map { name -> name.removeSuffix(SIDECAR_EXT).removeSuffix(PART_EXT).substringBeforeLast('.') }
+            .filterNot { it in uploading }
+            .toSet()
+    }
+
+    private fun canReuseScratch(
+        source: File,
+        plainOffset: Long,
+        plainSize: Long,
+        scratch: File,
+        sidecar: File,
+        hasher: HashAccumulator?
+    ): Boolean {
+        if (!scratch.isFile || scratch.length() != plainSize || !sidecar.isFile) return false
+        val expectedPrefix = "$plainOffset:$plainSize:"
+        val text = sidecar.readText().trim()
+        return text.startsWith(expectedPrefix) &&
+            digestRange(source, plainOffset, plainSize, hasher) == text.removePrefix(expectedPrefix)
+    }
+
+    private fun digestRange(
+        source: File,
+        plainOffset: Long,
+        plainSize: Long,
+        hasher: HashAccumulator?
+    ): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        source.readRange(plainOffset, plainSize) { ranged ->
+            val hashed = hasher?.wrap(ranged) ?: ranged
+            val buffer = ByteArray(DIGEST_BUFFER_BYTES)
+            while (true) {
+                val read = hashed.read(buffer)
+                if (read <= 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
+    }
+
     private fun writePart(
         source: File,
         plainOffset: Long,
         plainSize: Long,
         target: File,
+        sidecar: File,
         encrypt: Boolean,
         chatId: Long,
         hasher: HashAccumulator?
     ) {
         target.parentFile?.mkdirs()
+        sidecar.delete()
+        val partDigest = if (encrypt) null else MessageDigest.getInstance("SHA-256")
         source.readRange(plainOffset, plainSize) { ranged ->
-            val hashed = hasher?.wrap(ranged) ?: ranged
+            val digested = partDigest?.let { DigestInputStream(ranged, it) } ?: ranged
+            val hashed = hasher?.wrap(digested) ?: digested
             target.outputStream().buffered().use { output ->
                 if (encrypt) {
                     val key = driveKeys.forEncryption(chatId)
@@ -190,6 +277,10 @@ class PartUploader(
                 }
             }
         }
+        partDigest?.let { digest ->
+            val hex = digest.digest().joinToString("") { "%02x".format(it) }
+            sidecar.writeText("$plainOffset:$plainSize:$hex")
+        }
     }
 
     private fun scratchDir(): File = File(storagePaths.cacheDir, SCRATCH_DIR).apply { mkdirs() }
@@ -197,6 +288,9 @@ class PartUploader(
     private companion object {
         const val TAG = "PartUploader"
         const val SCRATCH_DIR = "parts"
+        const val PART_EXT = ".part"
+        const val SIDECAR_EXT = ".part.sha256"
+        const val DIGEST_BUFFER_BYTES = 64 * 1024
         const val OCTET_STREAM = "application/octet-stream"
     }
 }

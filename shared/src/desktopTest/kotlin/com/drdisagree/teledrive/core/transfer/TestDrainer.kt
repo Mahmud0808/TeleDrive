@@ -2,6 +2,8 @@ package com.drdisagree.teledrive.core.transfer
 
 import com.drdisagree.teledrive.core.crypto.SecureFileDeleter
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
+import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
+import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.FileImporter
 import com.drdisagree.teledrive.core.network.NetworkStatus
 import com.drdisagree.teledrive.core.telegram.TelegramClient
@@ -23,13 +25,15 @@ internal fun testDrainer(
     network: NetworkStatus = NetworkStatus.UNMETERED,
     resume: BackupResumeScheduler = RecordingBackupResumeScheduler(),
     telegram: TelegramClient = unused(),
-    waits: RateLimitWaits = RateLimitWaits()
+    waits: RateLimitWaits = RateLimitWaits(),
+    storagePaths: AppStoragePaths = unused(),
+    dispatchers: DispatcherProvider = unused()
 ): TransferQueueDrainer {
     val transfers = database.transferDao()
     val settings = FakeSettings(prefs.copy(transferRetryCount = 0))
     val codec = ManifestCodec(StreamCrypto(), testDriveKeys())
 
-    val partUploader = testPartUploader(database, codec)
+    val partUploader = testPartUploader(database, codec, storagePaths, dispatchers)
 
     val executor = TransferExecutor(
         messages = namedErrorMessages(),
@@ -91,16 +95,21 @@ private fun unstagedImporter(): FileImporter = object : FileImporter by unused()
     override fun isStaged(path: String) = false
 }
 
-internal fun testPartUploader(database: TeleDriveDatabase, codec: ManifestCodec): PartUploader =
+internal fun testPartUploader(
+    database: TeleDriveDatabase,
+    codec: ManifestCodec,
+    storagePaths: AppStoragePaths = unused(),
+    dispatchers: DispatcherProvider = unused()
+): PartUploader =
     PartUploader(
-        storagePaths = unused(),
+        storagePaths = storagePaths,
         telegramClient = unused(),
         filePartDao = database.filePartDao(),
         manifestCodec = codec,
         streamCrypto = StreamCrypto(),
         driveKeys = testDriveKeys(),
         thumbnailStore = unused(),
-        dispatchers = unused(),
+        dispatchers = dispatchers,
         pendingDeleteDao = database.pendingDeleteDao(),
         publishScheduler = unused()
     )
