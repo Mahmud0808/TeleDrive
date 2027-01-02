@@ -49,6 +49,7 @@ import com.drdisagree.teledrive.resources.files_kept_offline_copies
 import com.drdisagree.teledrive.resources.files_queued_for_download
 import com.drdisagree.teledrive.resources.files_removed_local_copies
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -68,6 +69,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class GalleryViewModel(
@@ -462,7 +464,7 @@ class GalleryViewModel(
         if (ids.isEmpty()) return
 
         viewModelScope.launch {
-            when (val result = fileRepository.deleteLocalCopy(ids)) {
+            when (val result = withContext(Dispatchers.IO) { fileRepository.deleteLocalCopy(ids) }) {
                 is AppResult.Success -> {
                     val consent = result.value.consentRequest
                     if (consent != null) {

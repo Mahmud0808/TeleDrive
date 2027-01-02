@@ -38,6 +38,7 @@ import com.drdisagree.teledrive.resources.common_free_space
 import com.drdisagree.teledrive.resources.common_storage_actions
 import com.drdisagree.teledrive.resources.files_delete_local
 import com.drdisagree.teledrive.testing.unused
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf
@@ -48,6 +49,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getString
 import org.junit.AfterClass
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.BeforeClass
 import org.junit.Rule
@@ -97,9 +99,13 @@ class GalleryFreeUpSpaceTest {
         addedAt = 1
     )
 
-    private val removals = mutableListOf<List<String>>()
+    private val removals = CopyOnWriteArrayList<List<String>>()
+    private val removalThreads = CopyOnWriteArrayList<Thread>()
     private var consentNeeded = false
     private var consentGranted = true
+
+    @Volatile
+    private var consentAsked = false
 
     @Test
     fun `a backed up photo on the device can be freed after confirming`() {
@@ -137,9 +143,21 @@ class GalleryFreeUpSpaceTest {
         openStorageMenu()
         click(Res.string.common_free_space)
         click(Res.string.files_delete_local)
+        rule.waitUntil(TIMEOUT_MS) { consentAsked }
         rule.waitForIdle()
 
         assertEquals(listOf(listOf(photo.id)), removals)
+    }
+
+    @Test
+    fun `the removal does not block the screen`() {
+        show(photo)
+        openStorageMenu()
+        click(Res.string.common_free_space)
+        click(Res.string.files_delete_local)
+        rule.waitUntil(TIMEOUT_MS) { removals.isNotEmpty() }
+
+        assertNotEquals(rule.runOnUiThread { Thread.currentThread() }, removalThreads.single())
     }
 
     @Test
@@ -160,6 +178,7 @@ class GalleryFreeUpSpaceTest {
                 flowOf(PagingData.from<GalleryEntry>(listOf(GalleryEntry.Item(file))))
             override suspend fun getFiles(ids: List<String>) = listOf(file).filter { it.id in ids }
             override suspend fun deleteLocalCopy(ids: List<String>): AppResult<LocalCleanup> {
+                removalThreads += Thread.currentThread()
                 removals += ids
 
                 return AppResult.Success(
@@ -190,6 +209,7 @@ class GalleryFreeUpSpaceTest {
                 LocalPlatformCapabilities provides FakeCapabilities,
                 LocalDeleteConsentLauncher provides DeleteConsentLauncher { _, onResult ->
                     onResult(consentGranted)
+                    consentAsked = true
                 }
             ) {
                 GalleryScreen(onOpenFile = { _, _ -> }, onOpenFolder = null, viewModel = model)
