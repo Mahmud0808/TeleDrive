@@ -1112,6 +1112,15 @@
     <string name="about_update_later">Пізніше</string>
     <string name="about_update_ready">Версія %1$s готова до завантаження</string>
     <string name="about_update_title">Оновити до %1$s</string>
+    <string name="about_update_releases_page">Сторінка релізів</string>
+    <string name="about_update_downloading">Завантаження: %1$s / %2$s</string>
+    <string name="about_update_install">Встановити</string>
+    <string name="about_update_ready_install">Готово до встановлення %1$s</string>
+    <string name="about_update_transfers_note">Активні передачі буде призупинено, і вони продовжаться під час наступного відкриття застосунку.</string>
+    <string name="about_update_quits_note">TeleDrive закриється для встановлення цього оновлення.</string>
+    <string name="about_update_error_verify">Не вдалося перевірити завантажений файл, його було видалено.</string>
+    <string name="about_update_error_failed">Не вдалося завантажити оновлення</string>
+    <string name="about_update_error_install">Не вдалося відкрити інсталятор</string>
     <string name="about_version">Версія %1$s</string>
 
     <!-- Snackbar messages -->

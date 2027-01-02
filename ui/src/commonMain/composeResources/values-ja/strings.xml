@@ -1031,6 +1031,15 @@
     <string name="about_update_later">後で</string>
     <string name="about_update_ready">バージョン %1$s をダウンロードできます</string>
     <string name="about_update_title">%1$s にアップデート</string>
+    <string name="about_update_releases_page">リリースページ</string>
+    <string name="about_update_downloading">ダウンロード中: %1$s / %2$s</string>
+    <string name="about_update_install">インストール</string>
+    <string name="about_update_ready_install">%1$s をインストールする準備ができました</string>
+    <string name="about_update_transfers_note">進行中の転送は一時停止され、次回アプリを開いたときに再開されます。</string>
+    <string name="about_update_quits_note">このアップデートをインストールするため TeleDrive を終了します。</string>
+    <string name="about_update_error_verify">ダウンロードしたファイルを検証できなかったため削除しました。</string>
+    <string name="about_update_error_failed">アップデートをダウンロードできませんでした</string>
+    <string name="about_update_error_install">インストーラーを開けませんでした</string>
     <string name="about_version">バージョン %1$s</string>
 
     <!-- Snackbar messages -->

@@ -1058,6 +1058,15 @@
     <string name="about_update_later">بعداً</string>
     <string name="about_update_ready">نسخه %1$s آماده بارگیری است</string>
     <string name="about_update_title">به‌روزرسانی به %1$s</string>
+    <string name="about_update_releases_page">صفحه نسخه‌ها</string>
+    <string name="about_update_downloading">در حال بارگیری: %1$s / %2$s</string>
+    <string name="about_update_install">نصب</string>
+    <string name="about_update_ready_install">آماده نصب %1$s</string>
+    <string name="about_update_transfers_note">انتقال‌های فعال متوقف می‌شوند و در باز کردن بعدی برنامه ادامه می‌یابند.</string>
+    <string name="about_update_quits_note">برای نصب این به‌روزرسانی، TeleDrive بسته می‌شود.</string>
+    <string name="about_update_error_verify">فایل بارگیری‌شده تأیید نشد و حذف گردید.</string>
+    <string name="about_update_error_failed">بارگیری به‌روزرسانی انجام نشد</string>
+    <string name="about_update_error_install">باز کردن نصب‌کننده انجام نشد</string>
     <string name="about_version">نسخه %1$s</string>
 
     <!-- Snackbar messages -->

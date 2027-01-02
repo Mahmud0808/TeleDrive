@@ -1112,6 +1112,15 @@
     <string name="about_update_later">Później</string>
     <string name="about_update_ready">Wersja %1$s jest gotowa do pobrania</string>
     <string name="about_update_title">Aktualizuj do %1$s</string>
+    <string name="about_update_releases_page">Strona wydań</string>
+    <string name="about_update_downloading">Pobieranie: %1$s / %2$s</string>
+    <string name="about_update_install">Zainstaluj</string>
+    <string name="about_update_ready_install">Gotowe do instalacji: %1$s</string>
+    <string name="about_update_transfers_note">Aktywne transfery zostaną wstrzymane i wznowione przy następnym otwarciu aplikacji.</string>
+    <string name="about_update_quits_note">TeleDrive zostanie zamknięty, aby zainstalować tę aktualizację.</string>
+    <string name="about_update_error_verify">Nie udało się zweryfikować pobranego pliku i został on usunięty.</string>
+    <string name="about_update_error_failed">Nie udało się pobrać aktualizacji</string>
+    <string name="about_update_error_install">Nie udało się otworzyć instalatora</string>
     <string name="about_version">Wersja %1$s</string>
 
     <!-- Snackbar messages -->

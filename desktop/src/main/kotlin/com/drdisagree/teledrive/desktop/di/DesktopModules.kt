@@ -49,7 +49,11 @@ import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
 import com.drdisagree.teledrive.core.transfer.TransferErrorMessages
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
 import com.drdisagree.teledrive.core.transfer.transferEngineModule
+import com.drdisagree.teledrive.core.update.AppUpdater
+import com.drdisagree.teledrive.core.update.ReleaseAssetDownloader
+import com.drdisagree.teledrive.core.update.ReleaseAssetSelector
 import com.drdisagree.teledrive.core.update.UpdateChecker
+import com.drdisagree.teledrive.core.update.UpdateInstaller
 import com.drdisagree.teledrive.core.update.UpdateNotices
 import com.drdisagree.teledrive.data.local.database.MIGRATION_10_11
 import com.drdisagree.teledrive.data.local.database.MIGRATION_11_12
@@ -120,6 +124,9 @@ import com.drdisagree.teledrive.desktop.transfer.DesktopMaintenanceScheduler
 import com.drdisagree.teledrive.desktop.transfer.DesktopTransferErrorMessages
 import com.drdisagree.teledrive.desktop.transfer.DesktopTransferScheduler
 import com.drdisagree.teledrive.desktop.tray.DesktopBackgroundPolicy
+import com.drdisagree.teledrive.desktop.update.DesktopInstallDetector
+import com.drdisagree.teledrive.desktop.update.DesktopUpdateInstaller
+import com.drdisagree.teledrive.desktop.update.UpdateQuitSignal
 import com.drdisagree.teledrive.domain.usecase.useCaseModule
 import com.drdisagree.teledrive.presentation.di.sharedUiModule
 import com.drdisagree.teledrive.presentation.platform.PlatformCapabilities
@@ -162,6 +169,12 @@ val desktopModule = module {
     singleOf(::AppLockManager)
     single { UpdateChecker(BuildInfo.VERSION) }
     singleOf(::UpdateNotices)
+    singleOf(::UpdateQuitSignal)
+    singleOf(::ReleaseAssetSelector)
+    single { ReleaseAssetDownloader(get()) }
+    single { DesktopInstallDetector() }
+    singleOf(::DesktopUpdateInstaller) bind UpdateInstaller::class
+    singleOf(::AppUpdater)
     singleOf(::DesktopPermissionChecker) bind PermissionChecker::class
     singleOf(::DesktopStandardFolderPaths) bind StandardFolderPaths::class
     singleOf(::DesktopPlatformCapabilities) bind PlatformCapabilities::class

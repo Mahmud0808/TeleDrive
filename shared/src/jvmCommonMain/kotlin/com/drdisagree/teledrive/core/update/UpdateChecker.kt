@@ -27,13 +27,21 @@ class UpdateChecker(
 
         if (release.draft || release.preRelease) return@withContext Result.success(null)
         val latest = release.tag.removePrefix("v").trim()
-        if (!isNewer(latest, currentVersion)) return@withContext Result.success(null)
+        if (!isNewer(latest)) return@withContext Result.success(null)
 
         Result.success(
             AppRelease(
                 version = latest,
                 notes = release.body.orEmpty().trim(),
-                pageUrl = release.pageUrl
+                pageUrl = UpdateValidation.safePageUrl(release.pageUrl),
+                assets = release.assets.map { asset ->
+                    ReleaseAsset(
+                        name = asset.name,
+                        downloadUrl = asset.downloadUrl,
+                        sizeBytes = asset.size,
+                        sha256 = UpdateValidation.parseSha256(asset.digest)
+                    )
+                }
             )
         )
     }
@@ -56,6 +64,8 @@ class UpdateChecker(
             connection.disconnect()
         }
     }
+
+    internal fun isNewer(version: String): Boolean = isNewer(version, currentVersion)
 
     /** Compares dotted numbers so 1.10 counts as newer than 1.9. */
     private fun isNewer(candidate: String, current: String): Boolean {

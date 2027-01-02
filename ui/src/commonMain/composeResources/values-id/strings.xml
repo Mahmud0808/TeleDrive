@@ -1056,6 +1056,15 @@
     <string name="about_update_later">Nanti saja</string>
     <string name="about_update_ready">Versi %1$s siap diunduh</string>
     <string name="about_update_title">Perbarui ke %1$s</string>
+    <string name="about_update_releases_page">Halaman rilis</string>
+    <string name="about_update_downloading">Mengunduh: %1$s / %2$s</string>
+    <string name="about_update_install">Pasang</string>
+    <string name="about_update_ready_install">Siap memasang %1$s</string>
+    <string name="about_update_transfers_note">Transfer yang aktif akan dijeda dan dilanjutkan saat aplikasi dibuka kembali.</string>
+    <string name="about_update_quits_note">TeleDrive akan ditutup untuk memasang pembaruan ini.</string>
+    <string name="about_update_error_verify">Berkas yang diunduh tidak dapat diverifikasi dan telah dihapus.</string>
+    <string name="about_update_error_failed">Tidak dapat mengunduh pembaruan</string>
+    <string name="about_update_error_install">Tidak dapat membuka pemasang</string>
     <string name="about_version">Versi %1$s</string>
 
     <!-- Snackbar messages -->

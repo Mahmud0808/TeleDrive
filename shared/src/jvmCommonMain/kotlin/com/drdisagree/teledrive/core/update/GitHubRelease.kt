@@ -9,5 +9,6 @@ internal data class GitHubRelease(
     @SerialName("html_url") val pageUrl: String,
     val body: String? = null,
     val draft: Boolean = false,
-    @SerialName("prerelease") val preRelease: Boolean = false
+    @SerialName("prerelease") val preRelease: Boolean = false,
+    val assets: List<GitHubAsset> = emptyList()
 )

@@ -1085,6 +1085,15 @@
     <string name="about_update_later">Plus tard</string>
     <string name="about_update_ready">La version %1$s est prête à être téléchargée</string>
     <string name="about_update_title">Mettre à jour vers %1$s</string>
+    <string name="about_update_releases_page">Page des versions</string>
+    <string name="about_update_downloading">Téléchargement : %1$s / %2$s</string>
+    <string name="about_update_install">Installer</string>
+    <string name="about_update_ready_install">Prêt à installer %1$s</string>
+    <string name="about_update_transfers_note">Les transferts en cours seront mis en pause et reprendront à la prochaine ouverture de l’application.</string>
+    <string name="about_update_quits_note">TeleDrive va se fermer pour installer cette mise à jour.</string>
+    <string name="about_update_error_verify">Le fichier téléchargé n’a pas pu être vérifié et a été supprimé.</string>
+    <string name="about_update_error_failed">Impossible de télécharger la mise à jour</string>
+    <string name="about_update_error_install">Impossible d’ouvrir l’installateur</string>
     <string name="about_version">Version %1$s</string>
 
     <!-- Snackbar messages -->

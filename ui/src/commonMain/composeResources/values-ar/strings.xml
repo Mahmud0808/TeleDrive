@@ -1166,6 +1166,15 @@
     <string name="about_update_later">لاحقًا</string>
     <string name="about_update_ready">الإصدار %1$s جاهز للتنزيل</string>
     <string name="about_update_title">التحديث إلى %1$s</string>
+    <string name="about_update_releases_page">صفحة الإصدارات</string>
+    <string name="about_update_downloading">جارٍ التنزيل: %1$s / %2$s</string>
+    <string name="about_update_install">تثبيت</string>
+    <string name="about_update_ready_install">جاهز لتثبيت %1$s</string>
+    <string name="about_update_transfers_note">ستتوقف عمليات النقل النشطة مؤقتاً وتستأنف في المرة القادمة التي تفتح فيها التطبيق.</string>
+    <string name="about_update_quits_note">سيُغلق TeleDrive لتثبيت هذا التحديث.</string>
+    <string name="about_update_error_verify">تعذر التحقق من الملف الذي تم تنزيله وتم حذفه.</string>
+    <string name="about_update_error_failed">تعذر تنزيل التحديث</string>
+    <string name="about_update_error_install">تعذر فتح المثبّت</string>
     <string name="about_version">الإصدار %1$s</string>
 
     <!-- Snackbar messages -->
