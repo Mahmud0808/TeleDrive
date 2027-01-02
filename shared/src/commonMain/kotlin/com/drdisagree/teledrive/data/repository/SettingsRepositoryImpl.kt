@@ -140,6 +140,9 @@ class SettingsRepositoryImpl(
                 this[PreferenceKeys.LAYOUT_DENSITY],
                 defaults.layoutDensity
             ),
+            showFullNames = this[PreferenceKeys.SHOW_FULL_NAMES] ?: defaults.showFullNames,
+            folderSizeBelowCount = this[PreferenceKeys.FOLDER_SIZE_BELOW_COUNT]
+                ?: defaults.folderSizeBelowCount,
             showHiddenFiles = this[PreferenceKeys.SHOW_HIDDEN_FILES] ?: defaults.showHiddenFiles,
             showArchivedFiles = this[PreferenceKeys.SHOW_ARCHIVED_FILES]
                 ?: defaults.showArchivedFiles,
@@ -261,6 +264,8 @@ class SettingsRepositoryImpl(
         this[PreferenceKeys.GRID_SIZE] = prefs.gridSize
         this[PreferenceKeys.ALBUM_GRID_SIZE] = prefs.albumGridSize
         this[PreferenceKeys.LAYOUT_DENSITY] = prefs.layoutDensity.name
+        this[PreferenceKeys.SHOW_FULL_NAMES] = prefs.showFullNames
+        this[PreferenceKeys.FOLDER_SIZE_BELOW_COUNT] = prefs.folderSizeBelowCount
         this[PreferenceKeys.SHOW_HIDDEN_FILES] = prefs.showHiddenFiles
         this[PreferenceKeys.SHOW_ARCHIVED_FILES] = prefs.showArchivedFiles
         this[PreferenceKeys.SHOW_RECENT_FILES] = prefs.showRecentFiles

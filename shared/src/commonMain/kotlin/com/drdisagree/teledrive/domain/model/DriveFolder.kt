@@ -13,7 +13,8 @@ data class DriveFolder(
     val createdAt: Long,
     val modifiedAt: Long,
     val fileCount: Int = 0,
-    val folderCount: Int = 0
+    val folderCount: Int = 0,
+    val sizeBytes: Long = 0
 ) {
     val isTrashed: Boolean get() = trashedAt != null
 }

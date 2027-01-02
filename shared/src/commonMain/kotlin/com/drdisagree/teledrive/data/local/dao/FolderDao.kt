@@ -137,6 +137,18 @@ interface FolderDao {
         underId: String? = null
     ): Flow<List<FolderWithCount>>
 
+    @Query(
+        """SELECT id, parentId FROM folders
+           WHERE chatId IS :chatId AND trashedAt IS NULL
+             AND (:showHidden = 1 OR isHidden = 0)
+             AND (:showArchived = 1 OR isArchived = 0)"""
+    )
+    fun observeLinks(
+        chatId: Long?,
+        showHidden: Boolean,
+        showArchived: Boolean
+    ): Flow<List<FolderLink>>
+
     @Query("UPDATE folders SET chatId = :chatId WHERE chatId IS NULL")
     suspend fun claimUnownedRows(chatId: Long)
 

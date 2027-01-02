@@ -26,6 +26,8 @@ import com.drdisagree.teledrive.domain.model.AppLanguage
 import com.drdisagree.teledrive.domain.model.AppTheme
 import com.drdisagree.teledrive.presentation.applock.LockScreen
 import com.drdisagree.teledrive.presentation.components.LocalCompactLayout
+import com.drdisagree.teledrive.presentation.components.LocalFolderSizeBelowCount
+import com.drdisagree.teledrive.presentation.components.LocalFullNames
 import com.drdisagree.teledrive.presentation.components.glass.LocalGlassDialogBackdrop
 import com.drdisagree.teledrive.presentation.components.glass.LocalGlassDialogBackdropSlot
 import com.drdisagree.teledrive.presentation.components.glass.LocalLiquidGlass
@@ -129,6 +131,8 @@ fun TeleDriveApp(
             (LocalLocaleList as ProvidableCompositionLocal<LocaleList>) provides targetLocaleList,
             LocalLayoutDirection provides layoutDirection,
             LocalCompactLayout provides state.compactLayout,
+            LocalFullNames provides state.showFullNames,
+            LocalFolderSizeBelowCount provides state.folderSizeBelowCount,
             LocalLiquidGlass provides liquidGlass,
             LocalGlassDialogBackdrop provides dialogBackdrop
         ) {

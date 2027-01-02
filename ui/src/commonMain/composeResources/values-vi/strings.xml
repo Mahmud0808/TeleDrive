@@ -806,6 +806,10 @@
     <string name="settings_archived_shortcut">Lối tắt Đã lưu trữ</string>
     <string name="settings_compact_layout">Bố cục gọn</string>
     <string name="settings_tighter_list_rows_without">Hàng danh sách gọn hơn, không có dòng kích thước và ngày</string>
+    <string name="settings_full_names">Hiện tên đầy đủ</string>
+    <string name="settings_full_names_subtitle">Xuống dòng tên tệp và thư mục dài thay vì cắt bớt</string>
+    <string name="settings_folder_size_below">Kích thước thư mục ở dòng riêng</string>
+    <string name="settings_folder_size_below_subtitle">Hiện kích thước bên dưới số lượng tệp thay vì bên cạnh</string>
     <string name="settings_liquid_glass">Kính lỏng</string>
     <string name="settings_liquid_glass_summary">Hiệu ứng kính trên thanh điều hướng và thanh công cụ.</string>
     <string name="settings_liquid_glass_battery_saver">Tắt khi tiết kiệm pin</string>

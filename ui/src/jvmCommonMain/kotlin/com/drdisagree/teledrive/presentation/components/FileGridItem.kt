@@ -117,7 +117,7 @@ fun FileGridItem(
                     Text(
                         text = file.name,
                         style = MaterialTheme.typography.bodyMedium,
-                        maxLines = 1,
+                        maxLines = nameMaxLines(),
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
                     )

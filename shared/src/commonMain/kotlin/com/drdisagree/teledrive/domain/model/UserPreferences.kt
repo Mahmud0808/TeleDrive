@@ -43,6 +43,8 @@ data class UserPreferences(
     val galleryGridSize: Int = 3,
     val albumGridSize: Int = 3,
     val layoutDensity: LayoutDensity = LayoutDensity.COMFORTABLE,
+    val showFullNames: Boolean = false,
+    val folderSizeBelowCount: Boolean = false,
     val showHiddenFiles: Boolean = true,
     val showArchivedFiles: Boolean = true,
     val showRecentFiles: Boolean = true,

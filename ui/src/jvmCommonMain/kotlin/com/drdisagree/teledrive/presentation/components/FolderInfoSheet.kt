@@ -20,6 +20,7 @@ import com.drdisagree.teledrive.resources.info_contents
 import com.drdisagree.teledrive.resources.info_created
 import com.drdisagree.teledrive.resources.info_favorite
 import com.drdisagree.teledrive.resources.info_modified
+import com.drdisagree.teledrive.resources.info_size
 import com.drdisagree.teledrive.resources.info_no
 import com.drdisagree.teledrive.resources.info_yes
 import com.drdisagree.teledrive.domain.model.DriveFolder
@@ -41,6 +42,10 @@ fun FolderInfoSheet(folder: DriveFolder, onDismiss: () -> Unit) {
                 FolderInfoRow(
                     label = stringResource(Res.string.info_contents),
                     value = folder.contentsLabel()
+                )
+                FolderInfoRow(
+                    label = stringResource(Res.string.info_size),
+                    value = Formatters.bytes(folder.sizeBytes)
                 )
 
                 HorizontalDivider(Modifier.padding(vertical = 12.dp))

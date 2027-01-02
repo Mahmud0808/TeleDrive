@@ -588,7 +588,9 @@ class GalleryViewModel(
     }
 
     fun showAlbumInfo(folder: DriveFolder) {
-        _albumInfo.value = folder
+        viewModelScope.launch {
+            _albumInfo.value = folder.copy(sizeBytes = fileRepository.folderSize(folder.id))
+        }
     }
 
     fun dismissAlbumInfo() {

@@ -884,6 +884,10 @@
     <string name="settings_archived_shortcut">Skrót do zarchiwizowanych</string>
     <string name="settings_compact_layout">Układ kompaktowy</string>
     <string name="settings_tighter_list_rows_without">Węższe wiersze listy bez rozmiaru i daty</string>
+    <string name="settings_full_names">Pokazuj pełne nazwy</string>
+    <string name="settings_full_names_subtitle">Zawijaj długie nazwy plików i folderów zamiast je ucinać</string>
+    <string name="settings_folder_size_below">Rozmiar folderu w osobnym wierszu</string>
+    <string name="settings_folder_size_below_subtitle">Pokazuj rozmiar pod liczbą plików zamiast obok niej</string>
     <string name="settings_liquid_glass">Płynne szkło</string>
     <string name="settings_liquid_glass_summary">Efekt szkła na pasku nawigacji i paskach narzędzi.</string>
     <string name="settings_liquid_glass_battery_saver">Wyłącz w trybie oszczędzania baterii</string>

@@ -59,6 +59,19 @@ interface FileDao {
     fun observeUsageByCategory(chatId: Long?): Flow<List<CategoryUsage>>
 
     @Query(
+        """SELECT folderId, SUM(sizeBytes) AS sizeBytes FROM files
+           WHERE folderId IS NOT NULL AND chatId IS :chatId AND trashedAt IS NULL
+             AND (:showHidden = 1 OR isHidden = 0)
+             AND (:showArchived = 1 OR isArchived = 0)
+           GROUP BY folderId"""
+    )
+    fun observeFolderSizes(
+        chatId: Long?,
+        showHidden: Boolean,
+        showArchived: Boolean
+    ): Flow<List<FolderSize>>
+
+    @Query(
         """WITH RECURSIVE $HIDDEN_TREE, $ARCHIVED_TREE,
            drive_files AS (
                SELECT messageId IS NOT NULL AS uploaded,

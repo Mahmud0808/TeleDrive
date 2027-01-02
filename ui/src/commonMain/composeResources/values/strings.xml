@@ -832,6 +832,10 @@
     <string name="settings_archived_shortcut">Archived shortcut</string>
     <string name="settings_compact_layout">Compact layout</string>
     <string name="settings_tighter_list_rows_without">Tighter list rows without the size and date line</string>
+    <string name="settings_full_names">Show full names</string>
+    <string name="settings_full_names_subtitle">Wrap long file and folder names instead of cutting them off</string>
+    <string name="settings_folder_size_below">Folder size on its own line</string>
+    <string name="settings_folder_size_below_subtitle">Show the size below the file count instead of beside it</string>
     <string name="settings_liquid_glass">Liquid glass</string>
     <string name="settings_liquid_glass_summary">Glass effect on the navigation bar and toolbars.</string>
     <string name="settings_liquid_glass_battery_saver">Turn off in battery saver</string>

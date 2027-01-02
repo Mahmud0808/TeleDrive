@@ -832,6 +832,10 @@
     <string name="settings_archived_shortcut">आर्काइव शॉर्टकट</string>
     <string name="settings_compact_layout">कॉम्पैक्ट लेआउट</string>
     <string name="settings_tighter_list_rows_without">साइज़ और तारीख वाली लाइन के बिना छोटी लिस्ट पंक्तियां</string>
+    <string name="settings_full_names">पूरे नाम दिखाएं</string>
+    <string name="settings_full_names_subtitle">फ़ाइल और फ़ोल्डर के लंबे नाम काटने के बजाय अगली लाइन में दिखाएं</string>
+    <string name="settings_folder_size_below">फ़ोल्डर का साइज़ अलग लाइन में</string>
+    <string name="settings_folder_size_below_subtitle">साइज़ को फ़ाइलों की संख्या के बगल के बजाय नीचे दिखाएं</string>
     <string name="settings_liquid_glass">लिक्विड ग्लास</string>
     <string name="settings_liquid_glass_summary">नेविगेशन बार और टूलबार पर ग्लास इफ़ेक्ट।</string>
     <string name="settings_liquid_glass_battery_saver">बैटरी सेवर में बंद करें</string>

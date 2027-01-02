@@ -69,6 +69,8 @@ interface FileRepository {
 
     suspend fun getFolder(id: String): DriveFolder?
 
+    suspend fun folderSize(id: String): Long
+
     fun observeFavoriteFolders(): Flow<List<DriveFolder>>
 
     fun observeAvailableOfflineFolders(): Flow<List<DriveFolder>>

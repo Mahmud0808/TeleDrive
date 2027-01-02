@@ -85,7 +85,7 @@ fun FolderGridItem(
                 Text(
                     text = folder.name,
                     style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 1,
+                    maxLines = nameMaxLines(),
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
                 )
@@ -113,13 +113,7 @@ fun FolderGridItem(
                 }
             }
 
-            Text(
-                text = folder.contentsLabel(),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            FolderDetails(folder)
         }
     }
 }

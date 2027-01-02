@@ -806,6 +806,10 @@
     <string name="settings_archived_shortcut">アーカイブのショートカット</string>
     <string name="settings_compact_layout">コンパクト表示</string>
     <string name="settings_tighter_list_rows_without">サイズと日付を表示せず、一覧をコンパクトに表示します</string>
+    <string name="settings_full_names">名前をすべて表示</string>
+    <string name="settings_full_names_subtitle">長いファイル名やフォルダ名を省略せずに折り返す</string>
+    <string name="settings_folder_size_below">フォルダサイズを別の行に表示</string>
+    <string name="settings_folder_size_below_subtitle">サイズをファイル数の横ではなく下に表示する</string>
     <string name="settings_liquid_glass">リキッドグラス</string>
     <string name="settings_liquid_glass_summary">ナビゲーションバーとツールバーにガラス効果を適用します。</string>
     <string name="settings_liquid_glass_battery_saver">バッテリーセーバー中はオフ</string>

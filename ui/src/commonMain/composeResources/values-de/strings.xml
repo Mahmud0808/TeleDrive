@@ -832,6 +832,10 @@
     <string name="settings_archived_shortcut">Verknüpfung „Archiviert“</string>
     <string name="settings_compact_layout">Kompaktes Layout</string>
     <string name="settings_tighter_list_rows_without">Engere Listenzeilen ohne Größen- und Datumszeile</string>
+    <string name="settings_full_names">Vollständige Namen anzeigen</string>
+    <string name="settings_full_names_subtitle">Lange Datei- und Ordnernamen umbrechen statt abschneiden</string>
+    <string name="settings_folder_size_below">Ordnergröße in eigener Zeile</string>
+    <string name="settings_folder_size_below_subtitle">Größe unter statt neben der Dateianzahl anzeigen</string>
     <string name="settings_liquid_glass">Liquid Glass</string>
     <string name="settings_liquid_glass_summary">Glaseffekt auf der Navigationsleiste und den Symbolleisten.</string>
     <string name="settings_liquid_glass_battery_saver">Im Energiesparmodus ausschalten</string>

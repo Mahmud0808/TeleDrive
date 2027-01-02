@@ -832,6 +832,10 @@
     <string name="settings_archived_shortcut">Collegamento ad "Archiviati"</string>
     <string name="settings_compact_layout">Layout compatto</string>
     <string name="settings_tighter_list_rows_without">Righe dell'elenco più ravvicinate, senza l'indicazione di dimensioni e data</string>
+    <string name="settings_full_names">Mostra nomi completi</string>
+    <string name="settings_full_names_subtitle">Manda a capo i nomi lunghi di file e cartelle invece di troncarli</string>
+    <string name="settings_folder_size_below">Dimensioni della cartella su una riga separata</string>
+    <string name="settings_folder_size_below_subtitle">Mostra le dimensioni sotto il numero di file invece che accanto</string>
     <string name="settings_liquid_glass">Vetro liquido</string>
     <string name="settings_liquid_glass_summary">Effetto vetro sulla barra di navigazione e sulle barre superiori.</string>
     <string name="settings_liquid_glass_battery_saver">Disattiva con risparmio energetico</string>

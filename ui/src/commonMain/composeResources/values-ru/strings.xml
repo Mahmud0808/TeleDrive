@@ -884,6 +884,10 @@
     <string name="settings_archived_shortcut">Ярлык архива</string>
     <string name="settings_compact_layout">Компактный вид</string>
     <string name="settings_tighter_list_rows_without">Компактные строки без размера и даты</string>
+    <string name="settings_full_names">Показывать имена полностью</string>
+    <string name="settings_full_names_subtitle">Переносить длинные имена файлов и папок, а не обрезать их</string>
+    <string name="settings_folder_size_below">Размер папки отдельной строкой</string>
+    <string name="settings_folder_size_below_subtitle">Показывать размер под числом файлов, а не рядом с ним</string>
     <string name="settings_liquid_glass">Жидкое стекло</string>
     <string name="settings_liquid_glass_summary">Эффект стекла на панели навигации и верхних панелях.</string>
     <string name="settings_liquid_glass_battery_saver">Отключать при энергосбережении</string>

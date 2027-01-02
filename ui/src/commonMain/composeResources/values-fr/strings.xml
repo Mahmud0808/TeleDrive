@@ -858,6 +858,10 @@
     <string name="settings_archived_shortcut">Raccourci Archivés</string>
     <string name="settings_compact_layout">Disposition compacte</string>
     <string name="settings_tighter_list_rows_without">Lignes de liste plus serrées, sans la ligne taille et date</string>
+    <string name="settings_full_names">Afficher les noms complets</string>
+    <string name="settings_full_names_subtitle">Afficher les noms longs de fichiers et de dossiers sur plusieurs lignes au lieu de les couper</string>
+    <string name="settings_folder_size_below">Taille du dossier sur sa propre ligne</string>
+    <string name="settings_folder_size_below_subtitle">Afficher la taille sous le nombre de fichiers plutôt qu'à côté</string>
     <string name="settings_liquid_glass">Verre liquide</string>
     <string name="settings_liquid_glass_summary">Effet de verre sur la barre de navigation et les barres d'outils.</string>
     <string name="settings_liquid_glass_battery_saver">Désactiver en mode économie d'énergie</string>
