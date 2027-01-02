@@ -696,7 +696,7 @@
     <string name="channels_share_drive">Laufwerk teilen</string>
     <string name="channels_leave_drive">Laufwerk verlassen</string>
     <string name="channels_leave_title">%1$s verlassen?</string>
-    <string name="channels_leave_message">Du verlierst den Zugriff auf die Dateien. Das Laufwerk bleibt beim Besitzer.</string>
+    <string name="channels_leave_message">Sie verlieren den Zugriff auf die Dateien. Das Laufwerk bleibt beim Besitzer.</string>
     <string name="channels_leaving">Laufwerk wird verlassen</string>
     <string name="channels_view_only">Nur ansehen</string>
     <string name="channels_can_edit">Kann bearbeiten</string>
@@ -710,14 +710,14 @@
     <string name="sharing_copy_link">Einladungslink kopieren</string>
     <string name="sharing_link_copied">Einladungslink kopiert</string>
     <string name="sharing_people">Personen mit Zugriff</string>
-    <string name="sharing_nobody">Nur du hast Zugriff auf dieses Laufwerk</string>
+    <string name="sharing_nobody">Nur Sie haben Zugriff auf dieses Laufwerk</string>
     <string name="sharing_remove_access">Zugriff entfernen</string>
     <string name="sharing_remove_title">%1$s entfernen?</string>
     <string name="sharing_remove_message">Diese Person verliert den Zugriff auf dieses Laufwerk.</string>
     <string name="sharing_edit_title">%1$s bearbeiten lassen?</string>
     <string name="sharing_edit_message">Diese Person kann Dateien in diesem Laufwerk hinzufügen, ändern und endgültig löschen.</string>
     <string name="sharing_allow_editing">Bearbeiten erlauben</string>
-    <string name="sharing_note">Hinzugefügte Personen sehen alles in diesem Laufwerk, auch ausgeblendete, archivierte und gelöschte Dateien im Papierkorb. Für verschlüsselte Dateien brauchen sie deine Passphrase.</string>
+    <string name="sharing_note">Hinzugefügte Personen sehen alles in diesem Laufwerk, auch ausgeblendete, archivierte und gelöschte Dateien im Papierkorb. Für verschlüsselte Dateien brauchen sie Ihre Passphrase.</string>
 
     <!-- Settings home -->
     <string name="settings">Einstellungen</string>
@@ -751,7 +751,7 @@
     <string name="settings_rebuild_index_telegram">Index aus Telegram neu erstellen</string>
     <string name="settings_removes_session_stored_api">Entfernt die Sitzung und die gespeicherten API-Zugangsdaten</string>
     <string name="settings_restores_file_list">Stellt die Dateiliste aus Ihrem Speicherkanal wieder her</string>
-    <string name="settings_shown_channels_private_owned">Angezeigte Kanäle sind privat, heißen TeleDrive und gehören dir oder wurden mit dir geteilt.</string>
+    <string name="settings_shown_channels_private_owned">Angezeigte Kanäle sind privat, heißen TeleDrive und gehören Ihnen oder wurden mit Ihnen geteilt.</string>
     <string name="settings_state_connected">Verbunden</string>
     <string name="settings_state_connecting">Verbindung wird hergestellt</string>
     <string name="settings_state_syncing">Wird synchronisiert</string>
@@ -1097,7 +1097,7 @@
     <string name="error_key_unreadable">Dieses Gerät kann seinen Verschlüsselungsschlüssel nicht lesen. Stellen Sie zuerst Ihre Schlüsselsicherung mit ihrer Passphrase wieder her.</string>
     <string name="error_last_drive">Dies ist Ihr einziges Laufwerk. Erstellen Sie ein weiteres, bevor Sie es löschen.</string>
     <string name="error_drive_not_owned">Das kann nur der Besitzer dieses Laufwerks</string>
-    <string name="error_drive_not_editable">Du kannst dieses Laufwerk nur ansehen</string>
+    <string name="error_drive_not_editable">Sie können dieses Laufwerk nur ansehen</string>
     <string name="error_no_internet">Keine Internetverbindung</string>
     <string name="error_no_local_copy">Datei hat keine lokale Kopie</string>
     <string name="error_no_remote_copy">Datei hat keine entfernte Kopie</string>

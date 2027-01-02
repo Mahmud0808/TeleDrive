@@ -703,7 +703,7 @@
     <string name="sharing_add_hint">Kullanıcı adı veya kimliği</string>
     <string name="sharing_added">Sürücüye eklendi</string>
     <string name="sharing_not_found">Bu kullanıcı adı veya kimlikle bir Telegram kullanıcısı bulunamadı</string>
-    <string name="sharing_not_allowed">Bu kişi doğrudan eklenemiyor. Bunun yerine davet bağlantısı gönder.</string>
+    <string name="sharing_not_allowed">Bu kişi doğrudan eklenemiyor. Bunun yerine davet bağlantısı gönderin.</string>
     <string name="sharing_already_added">Bu kişinin zaten erişimi var</string>
     <string name="sharing_invite_link">Davet bağlantısı oluştur</string>
     <string name="sharing_invite_link_note">Tek kişi içindir ve 7 gün sonra geçersiz olur</string>
@@ -717,7 +717,7 @@
     <string name="sharing_edit_title">%1$s düzenleyebilsin mi?</string>
     <string name="sharing_edit_message">Bu kişi sürücüdeki dosyaları ekleyebilir, değiştirebilir ve kalıcı olarak silebilir.</string>
     <string name="sharing_allow_editing">Düzenlemeye izin ver</string>
-    <string name="sharing_note">Eklediğin kişiler gizli, arşivlenmiş ve çöpteki dosyalar dahil bu sürücüdeki her şeyi görebilir. Şifreli dosyaları açmak için parolana ihtiyaçları olur.</string>
+    <string name="sharing_note">Eklediğiniz kişiler gizli, arşivlenmiş ve çöpteki dosyalar dahil bu sürücüdeki her şeyi görebilir. Şifreli dosyaları açmak için parolanıza ihtiyaçları olur.</string>
 
     <!-- Settings home -->
     <string name="settings">Ayarlar</string>
