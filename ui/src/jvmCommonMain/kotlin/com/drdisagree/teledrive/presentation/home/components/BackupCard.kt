@@ -49,6 +49,7 @@ import com.drdisagree.teledrive.domain.model.BackupHold
 import com.drdisagree.teledrive.domain.model.BackupSessionStatus
 import com.drdisagree.teledrive.presentation.common.AgeBucket
 import com.drdisagree.teledrive.presentation.common.Formatters
+import com.drdisagree.teledrive.presentation.components.LoopingProgressBar
 import com.drdisagree.teledrive.presentation.home.HomeUiState
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.app_backed_up
@@ -314,7 +315,7 @@ internal fun BackupCard(
             ) {
                 Column {
                     Spacer(Modifier.height(12.dp))
-                    LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
+                    LoopingProgressBar(modifier = Modifier.fillMaxWidth())
                 }
             }
 
