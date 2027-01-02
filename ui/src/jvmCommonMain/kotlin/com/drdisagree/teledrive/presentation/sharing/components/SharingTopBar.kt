@@ -16,6 +16,7 @@ import com.drdisagree.teledrive.presentation.components.RefreshAction
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
+import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.channels_share_drive
 import com.drdisagree.teledrive.resources.common_back
@@ -62,8 +63,10 @@ internal fun SharingTopBar(
             }
         },
         actions = {
-            GlassToolbarItem {
-                RefreshAction(refreshing = refreshing, onRefresh = onRefresh)
+            if (!LocalPlatformCapabilities.current.supportsPullToRefresh) {
+                GlassToolbarItem {
+                    RefreshAction(refreshing = refreshing, onRefresh = onRefresh)
+                }
             }
         }
     )
