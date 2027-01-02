@@ -39,6 +39,7 @@ import com.drdisagree.teledrive.presentation.common.AppBackHandler
 import com.drdisagree.teledrive.presentation.common.dateFor
 import com.drdisagree.teledrive.presentation.common.isInitialLoad
 import com.drdisagree.teledrive.presentation.components.CollectionShortcuts
+import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FileListItem
@@ -62,6 +63,7 @@ import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.components.skeleton.CollectionSkeleton
 import com.drdisagree.teledrive.presentation.downloads.DownloadConflictDialog
 import com.drdisagree.teledrive.presentation.files.FolderPickerHost
+import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
@@ -80,8 +82,11 @@ import com.drdisagree.teledrive.resources.common_clear
 import com.drdisagree.teledrive.resources.common_rename
 import com.drdisagree.teledrive.resources.files_copy_here
 import com.drdisagree.teledrive.resources.files_copy_to
+import com.drdisagree.teledrive.resources.files_delete_local
+import com.drdisagree.teledrive.resources.files_delete_local_copies
 import com.drdisagree.teledrive.resources.files_move_here
 import com.drdisagree.teledrive.resources.files_move_to
+import com.drdisagree.teledrive.resources.files_only_files_verified_telegram
 import com.drdisagree.teledrive.resources.files_rename_file
 import com.drdisagree.teledrive.resources.preview_share_chooser_title
 import com.drdisagree.teledrive.resources.search_section_files
@@ -105,6 +110,7 @@ fun SearchScreen(
     var showSelectionMenu by remember { mutableStateOf(false) }
     var showMovePicker by remember { mutableStateOf(false) }
     var showCopyPicker by remember { mutableStateOf(false) }
+    var confirmDeleteLocal by remember { mutableStateOf(false) }
 
     AppBackHandler(enabled = state.selectionMode) { viewModel.clearSelection() }
 
@@ -131,6 +137,7 @@ fun SearchScreen(
             onOpenFolder = onOpenFolder,
             onMove = { showMovePicker = true },
             onCopy = { showCopyPicker = true },
+            onFreeUpSpace = { confirmDeleteLocal = true },
             includeMove = true
         )
     } else {
@@ -144,6 +151,7 @@ fun SearchScreen(
             onOpenFolder = onOpenFolder,
             onMove = { showMovePicker = true },
             onCopy = { showCopyPicker = true },
+            onFreeUpSpace = { confirmDeleteLocal = true },
             includeMove = false
         )
     } else {
@@ -452,6 +460,20 @@ fun SearchScreen(
 
     DownloadConflictDialog(viewModel.downloadPrompt)
 
+    if (confirmDeleteLocal) {
+        ConfirmDialog(
+            title = stringResource(Res.string.files_delete_local_copies),
+            message = stringResource(Res.string.files_only_files_verified_telegram),
+            confirmLabel = stringResource(Res.string.files_delete_local),
+            destructive = true,
+            onConfirm = {
+                confirmDeleteLocal = false
+                viewModel.deleteLocalCopies()
+            },
+            onDismiss = { confirmDeleteLocal = false }
+        )
+    }
+
     val renameTarget by viewModel.renameTarget.collectAsStateWithLifecycle()
     renameTarget?.let { target ->
         RenameDialog(
@@ -481,6 +503,16 @@ fun SearchScreen(
     LaunchedEffect(Unit) {
         viewModel.shareRequests.collect { request ->
             fileSharer.share(request.paths, request.mimeType, shareChooserTitle)
+        }
+    }
+
+    val deleteConsentLauncher = LocalDeleteConsentLauncher.current
+
+    LaunchedEffect(Unit) {
+        viewModel.deleteConsentRequests.collect { request ->
+            deleteConsentLauncher.launch(request) { granted ->
+                if (granted) viewModel.retryLocalCopyRemoval()
+            }
         }
     }
 }

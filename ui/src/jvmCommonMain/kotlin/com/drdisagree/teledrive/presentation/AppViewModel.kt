@@ -101,6 +101,8 @@ class AppViewModel(
             pureBlack = prefs.pureBlack,
             liquidGlass = prefs.liquidGlass && !paused,
             compactLayout = prefs.layoutDensity == LayoutDensity.COMPACT,
+            showFullNames = prefs.showFullNames,
+            folderSizeBelowCount = prefs.folderSizeBelowCount,
             locked = locked
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, AppUiState())

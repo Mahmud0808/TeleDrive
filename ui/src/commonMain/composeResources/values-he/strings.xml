@@ -345,6 +345,7 @@
     </plurals>
     <string name="home_status_connected">מחובר</string>
     <string name="home_status_connecting">מתחבר…</string>
+    <string name="home_status_failed">לא ניתן להפעיל את Telegram. יש להפעיל מחדש את TeleDrive.</string>
     <string name="home_status_offline">לא מחובר</string>
     <string name="home_status_rebuilding">בונה אינדקס מחדש…</string>
     <string name="home_status_syncing">מסנכרן…</string>
@@ -832,6 +833,10 @@
     <string name="settings_archived_shortcut">קיצור דרך לארכיון</string>
     <string name="settings_compact_layout">פריסה קומפקטית</string>
     <string name="settings_tighter_list_rows_without">שורות רשימה צפופות יותר בלי שורת הגודל והתאריך</string>
+    <string name="settings_full_names">הצגת שמות מלאים</string>
+    <string name="settings_full_names_subtitle">גלישת שמות ארוכים של קבצים ותיקיות לשורה הבאה במקום לחתוך אותם</string>
+    <string name="settings_folder_size_below">גודל התיקייה בשורה נפרדת</string>
+    <string name="settings_folder_size_below_subtitle">הצגת הגודל מתחת למספר הקבצים במקום לצידו</string>
     <string name="settings_liquid_glass">זכוכית נוזלית</string>
     <string name="settings_liquid_glass_summary">אפקט זכוכית על סרגל הניווט וסרגלי הכלים.</string>
     <string name="settings_liquid_glass_battery_saver">כיבוי בחיסכון בסוללה</string>

@@ -31,6 +31,14 @@ class MissingSourceCleaner(
         return missing.size
     }
 
+    suspend fun sweepParts() {
+        val fileIds = partUploader.idleScratchFileIds()
+        if (fileIds.isEmpty()) return
+
+        val unfinished = transferDao.unfinishedFileIds(fileIds.toList()).toSet()
+        (fileIds - unfinished).forEach { partUploader.deleteScratchParts(it) }
+    }
+
     suspend fun sweepDrive(chatId: Long?): Int {
         val lost = chatId?.let { fileDao.fileIdsWithoutCopy(it) }.orEmpty() + inDeletedFolders()
 

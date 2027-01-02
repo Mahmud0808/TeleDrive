@@ -1,5 +1,6 @@
 package com.drdisagree.teledrive.presentation.components
 
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 
@@ -16,6 +17,8 @@ sealed interface ScrollerTarget {
     fun lines(): List<ScrollLine>
 
     suspend fun scrollToItem(index: Int, offset: Int)
+
+    suspend fun scrollBy(pixels: Float)
 
     class Grid(private val state: LazyGridState) : ScrollerTarget {
         override val canScrollForward get() = state.canScrollForward
@@ -44,6 +47,10 @@ sealed interface ScrollerTarget {
         override suspend fun scrollToItem(index: Int, offset: Int) {
             state.scrollToItem(index, offset)
         }
+
+        override suspend fun scrollBy(pixels: Float) {
+            state.scrollBy(pixels)
+        }
     }
 
     class Linear(private val state: LazyListState) : ScrollerTarget {
@@ -68,6 +75,10 @@ sealed interface ScrollerTarget {
 
         override suspend fun scrollToItem(index: Int, offset: Int) {
             state.scrollToItem(index, offset)
+        }
+
+        override suspend fun scrollBy(pixels: Float) {
+            state.scrollBy(pixels)
         }
     }
 }

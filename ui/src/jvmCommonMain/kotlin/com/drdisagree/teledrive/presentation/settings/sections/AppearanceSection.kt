@@ -1,6 +1,7 @@
 package com.drdisagree.teledrive.presentation.settings.sections
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.WrapText
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.BatterySaver
 import androidx.compose.material.icons.filled.BlurOn
@@ -11,6 +12,7 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.SdStorage
 import androidx.compose.material.icons.filled.UnfoldLess
 import androidx.compose.material.icons.filled.ViewColumn
 import androidx.compose.material.icons.filled.ViewComfy
@@ -48,6 +50,10 @@ import com.drdisagree.teledrive.resources.settings_archived_shortcut
 import com.drdisagree.teledrive.resources.settings_color_style
 import com.drdisagree.teledrive.resources.settings_color_style_system
 import com.drdisagree.teledrive.resources.settings_compact_layout
+import com.drdisagree.teledrive.resources.settings_folder_size_below
+import com.drdisagree.teledrive.resources.settings_folder_size_below_subtitle
+import com.drdisagree.teledrive.resources.settings_full_names
+import com.drdisagree.teledrive.resources.settings_full_names_subtitle
 import com.drdisagree.teledrive.resources.settings_gallery_grid_columns
 import com.drdisagree.teledrive.resources.settings_gallery_grid_view
 import com.drdisagree.teledrive.resources.settings_grid_columns
@@ -309,6 +315,26 @@ internal fun AppearanceSection(state: SettingsUiState, viewModel: SettingsViewMo
                         )
                     }
                 }
+            )
+        }
+
+        add {
+            SettingsSwitchRow(
+                icon = Icons.AutoMirrored.Filled.WrapText,
+                title = stringResource(Res.string.settings_full_names),
+                subtitle = stringResource(Res.string.settings_full_names_subtitle),
+                checked = prefs.showFullNames,
+                onChange = { value -> viewModel.update { it.copy(showFullNames = value) } }
+            )
+        }
+
+        add {
+            SettingsSwitchRow(
+                icon = Icons.Filled.SdStorage,
+                title = stringResource(Res.string.settings_folder_size_below),
+                subtitle = stringResource(Res.string.settings_folder_size_below_subtitle),
+                checked = prefs.folderSizeBelowCount,
+                onChange = { value -> viewModel.update { it.copy(folderSizeBelowCount = value) } }
             )
         }
     }

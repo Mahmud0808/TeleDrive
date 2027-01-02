@@ -101,7 +101,7 @@ fun FileListItem(
                 Text(
                     text = file.name,
                     style = MaterialTheme.typography.bodyLarge,
-                    maxLines = 1,
+                    maxLines = nameMaxLines(),
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
                 )

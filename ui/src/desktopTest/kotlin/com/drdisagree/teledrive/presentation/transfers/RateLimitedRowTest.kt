@@ -52,6 +52,21 @@ class RateLimitedRowTest {
         expect(NOTICE, 0)
     }
 
+    @Test
+    fun `a transfer stopped by the limit says how many seconds to wait`() {
+        show(TransferState.FAILED, null, error = "Too Many Requests: retry after 12")
+
+        expect("Try again in 12s", 1)
+        expect("retry after", 0)
+    }
+
+    @Test
+    fun `any other error is shown as it is`() {
+        show(TransferState.FAILED, null, error = "No local copy")
+
+        expect("No local copy", 1)
+    }
+
     private fun waitEnd(): ComparableTimeMark = TimeSource.Monotonic.markNow() + WAIT_MINUTES.minutes
 
     private fun expect(text: String, count: Int) {
@@ -59,15 +74,19 @@ class RateLimitedRowTest {
             .assertCountEquals(count)
     }
 
-    private fun show(state: TransferState, resumesAt: ComparableTimeMark?) {
+    private fun show(
+        state: TransferState,
+        resumesAt: ComparableTimeMark?,
+        error: String? = null
+    ) {
         rule.mainClock.autoAdvance = false
 
-        rule.setContent { TransferRow(transfer = transfer(state), resumesAt = resumesAt) }
+        rule.setContent { TransferRow(transfer = transfer(state, error), resumesAt = resumesAt) }
 
         rule.mainClock.advanceTimeByFrame()
     }
 
-    private fun transfer(state: TransferState) = TransferTask(
+    private fun transfer(state: TransferState, error: String?) = TransferTask(
         id = "id",
         type = TransferType.UPLOAD,
         fileId = null,
@@ -76,7 +95,7 @@ class RateLimitedRowTest {
         transferredBytes = SIZE / 2,
         state = state,
         priority = 0,
-        errorMessage = null,
+        errorMessage = error,
         speedBytesPerSecond = SPEED,
         createdAt = 1,
         updatedAt = 1,

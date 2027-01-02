@@ -397,6 +397,7 @@
     </plurals>
     <string name="home_status_connected">Підключено</string>
     <string name="home_status_connecting">Підключення…</string>
+    <string name="home_status_failed">Не вдалося запустити Telegram. Перезапустіть TeleDrive.</string>
     <string name="home_status_offline">Офлайн</string>
     <string name="home_status_rebuilding">Перебудова індексу…</string>
     <string name="home_status_syncing">Синхронізація…</string>
@@ -884,6 +885,10 @@
     <string name="settings_archived_shortcut">Ярлик «Архів»</string>
     <string name="settings_compact_layout">Компактний макет</string>
     <string name="settings_tighter_list_rows_without">Щільніші рядки списку без рядка з розміром і датою</string>
+    <string name="settings_full_names">Показувати повні назви</string>
+    <string name="settings_full_names_subtitle">Переносити довгі назви файлів і папок, а не обрізати їх</string>
+    <string name="settings_folder_size_below">Розмір папки окремим рядком</string>
+    <string name="settings_folder_size_below_subtitle">Показувати розмір під кількістю файлів, а не поруч</string>
     <string name="settings_liquid_glass">Рідке скло</string>
     <string name="settings_liquid_glass_summary">Ефект скла на панелі навігації та панелях інструментів.</string>
     <string name="settings_liquid_glass_battery_saver">Вимикати в режимі енергозбереження</string>

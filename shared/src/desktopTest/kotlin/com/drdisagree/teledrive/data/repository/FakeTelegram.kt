@@ -29,6 +29,8 @@ internal class FakeTelegram : TelegramClient by unused() {
     var uploadDateSeconds = 100
     var onFetch: suspend (fromMessageId: Long) -> Unit = {}
     var onUpload: suspend () -> Unit = {}
+    var searchFindsTags = true
+    var onSearch: () -> Unit = {}
     private val stateFiles = mutableListOf<File>()
     private var folderStateDocument: RemoteDocument? = null
     private var folderStateFile: File? = null
@@ -94,6 +96,20 @@ internal class FakeTelegram : TelegramClient by unused() {
             documents = newestFirst,
             nextFromMessageId = newestFirst.lastOrNull()?.messageId ?: 0L
         )
+    }
+
+    override suspend fun searchDocuments(
+        chatId: Long,
+        query: String,
+        limit: Int
+    ): List<RemoteDocument> {
+        onSearch()
+        if (!searchFindsTags) return emptyList()
+
+        return (documents + listOfNotNull(folderStateDocument) + storedFiles.keys)
+            .filter { query in it.caption || query in it.fileName }
+            .sortedByDescending { it.messageId }
+            .take(limit)
     }
 
     fun uploadedFolderState(): RemoteFolderState = Json { ignoreUnknownKeys = true }

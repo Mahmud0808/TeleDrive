@@ -18,7 +18,10 @@ interface TelegramClient {
     suspend fun start(credentials: TelegramCredentials)
 
     /** Scanning every chat is skipped once a name search finds all of [knownChatIds]. */
-    suspend fun listStorageChannels(knownChatIds: List<Long> = emptyList()): List<StorageChannel>
+    suspend fun listStorageChannels(
+        knownChatIds: List<Long> = emptyList(),
+        namedFirst: Boolean = false
+    ): List<StorageChannel>
 
     suspend fun createStorageChannel(label: String): StorageChannel
 
@@ -144,6 +147,8 @@ interface TelegramClient {
     fun fileUpdates(fileId: Int): Flow<TelegramFileInfo>
 
     suspend fun fetchDocuments(chatId: Long, fromMessageId: Long, limit: Int): RemoteDocumentPage
+
+    suspend fun searchDocuments(chatId: Long, query: String, limit: Int): List<RemoteDocument>
 
     suspend fun getDocument(chatId: Long, messageId: Long): RemoteDocument?
 

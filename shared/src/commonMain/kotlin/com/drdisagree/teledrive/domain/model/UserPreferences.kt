@@ -43,6 +43,8 @@ data class UserPreferences(
     val galleryGridSize: Int = 3,
     val albumGridSize: Int = 3,
     val layoutDensity: LayoutDensity = LayoutDensity.COMFORTABLE,
+    val showFullNames: Boolean = false,
+    val folderSizeBelowCount: Boolean = false,
     val showHiddenFiles: Boolean = true,
     val showArchivedFiles: Boolean = true,
     val showRecentFiles: Boolean = true,
@@ -51,6 +53,8 @@ data class UserPreferences(
 
     val sortField: FileSortField = FileSortField.NAME,
     val sortDirection: SortDirection = SortDirection.ASCENDING,
+    val folderSortField: FileSortField = FileSortField.NAME,
+    val folderSortDirection: SortDirection = SortDirection.ASCENDING,
     val gallerySortField: FileSortField = FileSortField.DATE_TAKEN,
     val gallerySortDirection: SortDirection = SortDirection.DESCENDING,
     val albumSortField: FileSortField = FileSortField.DATE_TAKEN,

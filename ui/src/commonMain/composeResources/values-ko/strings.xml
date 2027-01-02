@@ -319,6 +319,7 @@
     </plurals>
     <string name="home_status_connected">연결됨</string>
     <string name="home_status_connecting">연결 중…</string>
+    <string name="home_status_failed">Telegram을 시작할 수 없습니다. TeleDrive를 다시 시작하세요.</string>
     <string name="home_status_offline">오프라인</string>
     <string name="home_status_rebuilding">색인 다시 만드는 중…</string>
     <string name="home_status_syncing">동기화 중…</string>
@@ -806,6 +807,10 @@
     <string name="settings_archived_shortcut">보관됨 바로가기</string>
     <string name="settings_compact_layout">간결한 레이아웃</string>
     <string name="settings_tighter_list_rows_without">크기와 날짜 없이 목록을 더 촘촘하게 표시</string>
+    <string name="settings_full_names">전체 이름 표시</string>
+    <string name="settings_full_names_subtitle">긴 파일 및 폴더 이름을 자르지 않고 줄바꿈</string>
+    <string name="settings_folder_size_below">폴더 크기를 별도 줄에 표시</string>
+    <string name="settings_folder_size_below_subtitle">크기를 파일 수 옆이 아닌 아래에 표시</string>
     <string name="settings_liquid_glass">리퀴드 글래스</string>
     <string name="settings_liquid_glass_summary">탐색 표시줄과 도구 모음에 유리 효과를 적용합니다.</string>
     <string name="settings_liquid_glass_battery_saver">절전 모드에서 끄기</string>

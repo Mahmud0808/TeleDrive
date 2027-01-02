@@ -6,6 +6,7 @@ import com.drdisagree.teledrive.core.common.SafeLog
 import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.KeyBackupCodec
 import com.drdisagree.teledrive.core.files.MimeTypes
+import com.drdisagree.teledrive.core.files.TypeScriptNames
 import com.drdisagree.teledrive.core.files.NoteStore
 import com.drdisagree.teledrive.core.media.CaptureTime
 import com.drdisagree.teledrive.core.publish.PublishScheduler
@@ -645,7 +646,10 @@ class SyncRepositoryImpl(
         val name = local?.name?.takeIf { choice.keepsLocal { it.name } }
             ?: manifest?.name ?: existing?.name
             ?: document.fileName.ifBlank { "file-${document.messageId}" }
-        val mime = MimeTypes.effective(manifest?.mimeType ?: document.mimeType, name)
+        val mime = TypeScriptNames.keepingText(
+            known = existing?.mimeType,
+            incoming = MimeTypes.effective(manifest?.mimeType ?: document.mimeType, name)
+        )
 
         val staleNote = existing?.localPath?.takeIf { path ->
             !laterPart && manifest?.contentHash != null &&

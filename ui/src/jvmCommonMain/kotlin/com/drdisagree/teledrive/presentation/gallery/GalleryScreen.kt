@@ -23,6 +23,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.DriveFileMove
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Archive
+import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Deselect
@@ -123,6 +124,7 @@ import com.drdisagree.teledrive.presentation.gallery.components.DayHeaderRow
 import com.drdisagree.teledrive.presentation.gallery.components.GalleryTabSelector
 import com.drdisagree.teledrive.presentation.navigation.LocalBottomBarInset
 import com.drdisagree.teledrive.presentation.navigation.TopLevelDestination
+import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
 import com.drdisagree.teledrive.resources.Res
@@ -133,6 +135,7 @@ import com.drdisagree.teledrive.resources.common_clear_selection
 import com.drdisagree.teledrive.resources.common_confirm_trash_count_title
 import com.drdisagree.teledrive.resources.common_deselect_all
 import com.drdisagree.teledrive.resources.common_download
+import com.drdisagree.teledrive.resources.common_free_space
 import com.drdisagree.teledrive.resources.common_make_available_offline
 import com.drdisagree.teledrive.resources.common_move_trash
 import com.drdisagree.teledrive.resources.common_organize
@@ -145,9 +148,12 @@ import com.drdisagree.teledrive.resources.common_selection_count
 import com.drdisagree.teledrive.resources.common_storage_actions
 import com.drdisagree.teledrive.resources.common_upload
 import com.drdisagree.teledrive.resources.files_archive
+import com.drdisagree.teledrive.resources.files_delete_local
+import com.drdisagree.teledrive.resources.files_delete_local_copies
 import com.drdisagree.teledrive.resources.files_hide
 import com.drdisagree.teledrive.resources.files_move_here
 import com.drdisagree.teledrive.resources.files_move_to
+import com.drdisagree.teledrive.resources.files_only_files_verified_telegram
 import com.drdisagree.teledrive.resources.files_rename_folder
 import com.drdisagree.teledrive.resources.files_sort
 import com.drdisagree.teledrive.resources.gallery_no_media
@@ -183,12 +189,23 @@ fun GalleryScreen(
     val media = viewModel.pagedMedia.collectAsLazyPagingItems()
     val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
     var confirmTrash by remember { mutableStateOf(false) }
+    var confirmDeleteLocal by remember { mutableStateOf(false) }
     var showSelectionOverflow by remember { mutableStateOf(false) }
     var showMovePicker by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val renameTarget by viewModel.renameTarget.collectAsStateWithLifecycle()
 
+    val deleteConsentLauncher = LocalDeleteConsentLauncher.current
+
     CollectSnackbarMessages(viewModel.messages, snackbarHostState)
+
+    LaunchedEffect(Unit) {
+        viewModel.deleteConsentRequests.collect { request ->
+            deleteConsentLauncher.launch(request) { granted ->
+                if (granted) viewModel.retryLocalCopyRemoval()
+            }
+        }
+    }
 
     if (showMovePicker) {
         FolderPickerHost(
@@ -218,6 +235,20 @@ fun GalleryScreen(
                 viewModel.trashSelected()
             },
             onDismiss = { confirmTrash = false }
+        )
+    }
+
+    if (confirmDeleteLocal) {
+        ConfirmDialog(
+            title = stringResource(Res.string.files_delete_local_copies),
+            message = stringResource(Res.string.files_only_files_verified_telegram),
+            confirmLabel = stringResource(Res.string.files_delete_local),
+            destructive = true,
+            onConfirm = {
+                confirmDeleteLocal = false
+                viewModel.deleteLocalCopies()
+            },
+            onDismiss = { confirmDeleteLocal = false }
         )
     }
 
@@ -269,6 +300,15 @@ fun GalleryScreen(
                         label = stringResource(Res.string.common_upload),
                         icon = Icons.Filled.Upload
                     ) { viewModel.uploadSelected() }
+                )
+            }
+
+            if (state.capabilities.canFreeUpSpace) {
+                add(
+                    MenuAction(
+                        label = stringResource(Res.string.common_free_space),
+                        icon = Icons.Filled.CleaningServices
+                    ) { confirmDeleteLocal = true }
                 )
             }
         }

@@ -277,7 +277,12 @@ class DesktopThumbnailStore(
         }
 
     private fun decodeImageThumbnail(file: File): BufferedImage? =
-        runCatching { ImageIO.read(file) }.getOrNull()?.let(::scaleDown)
+        runCatching { ImageIO.read(file) }.getOrNull()
+            ?.let(::scaleDown)
+            ?.let { ExifOrientation.apply(it, ExifOrientation.of(file)) }
+
+    private fun decodeImageBytes(bytes: ByteArray): BufferedImage? =
+        decodeBytesThumbnail(bytes)?.let { ExifOrientation.apply(it, ExifOrientation.of(bytes)) }
 
     private fun scaleDown(
         original: BufferedImage,
@@ -362,7 +367,7 @@ class DesktopThumbnailStore(
         val image = streamedFrameSource.grab(entity) { source ->
             withContext(Dispatchers.IO) {
                 if (isImage) {
-                    source.readFully()?.let(::decodeBytesThumbnail)
+                    source.readFully()?.let(::decodeImageBytes)
                 } else {
                     try {
                         val url = streamServer.serve(entity.name, entity.mimeType) { source }

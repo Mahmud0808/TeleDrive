@@ -31,6 +31,8 @@ import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
 import com.drdisagree.teledrive.presentation.files.FileClipboard
 import com.drdisagree.teledrive.presentation.gallery.GalleryViewModel
 import com.drdisagree.teledrive.presentation.navigation.Route
+import com.drdisagree.teledrive.presentation.platform.DeleteConsentLauncher
+import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
 import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.PlatformCapabilities
 import com.drdisagree.teledrive.resources.Res
@@ -147,6 +149,7 @@ class CollectionSectionsTest {
         rule.setContent {
             CompositionLocalProvider(
                 LocalPlatformCapabilities provides FakeCapabilities,
+                LocalDeleteConsentLauncher provides DeleteConsentLauncher { _, _ -> },
                 LocalViewModelStoreOwner provides owner
             ) {
                 CollectionSections(false, {}, { id, sequence -> preview = sequence.routeFor(id) }) { onShowGallery ->

@@ -27,6 +27,7 @@ val repositoryModule = module {
     singleOf(::ActiveChannel)
     singleOf(::ChannelOwnership)
     singleOf(::FolderOwnershipRepair)
+    singleOf(::FileTypeRepair)
     singleOf(::FileManifestPublisher)
     singleOf(::FolderPathResolver)
     singleOf(::EmptyBackupFolders)
@@ -46,6 +47,7 @@ val repositoryModule = module {
     singleOf(::SyncRepositoryImpl) bind SyncRepository::class
     singleOf(::ChannelRepositoryImpl) bind ChannelRepository::class
     singleOf(::CacheRepositoryImpl) bind CacheRepository::class
+    singleOf(::KeyBackupFinder)
     singleOf(::KeyBackupRepositoryImpl) bind KeyBackupRepository::class
     singleOf(::PlaybackPositionRepositoryImpl) bind PlaybackPositionRepository::class
 }

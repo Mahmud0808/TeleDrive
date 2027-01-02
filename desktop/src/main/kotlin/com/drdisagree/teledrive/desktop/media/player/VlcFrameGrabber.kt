@@ -5,6 +5,8 @@ import java.io.File
 import java.nio.ByteBuffer
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import uk.co.caprica.vlcj.player.base.MediaPlayer
 import uk.co.caprica.vlcj.player.base.MediaPlayerEventAdapter
 import uk.co.caprica.vlcj.player.embedded.videosurface.CallbackVideoSurface
@@ -16,23 +18,32 @@ import uk.co.caprica.vlcj.player.embedded.videosurface.callback.format.RV32Buffe
 
 internal object VlcFrameGrabber {
 
-    fun grab(file: File): BufferedImage? {
+    private val oneAtATime = Mutex()
+
+    suspend fun grab(file: File): BufferedImage? {
         if (!VlcPlayback.available) return null
 
-        for (seconds in FRAME_SECONDS) {
+        return FRAME_SECONDS.firstNotNullOfOrNull { seconds ->
             grabAt(file.absolutePath, mediaOptions(seconds), LOCAL_TIMEOUT_SECONDS)
-                ?.let { return it }
         }
-
-        return null
     }
 
-    fun grabStream(url: String): BufferedImage? {
+    suspend fun grabStream(url: String): BufferedImage? {
         if (!VlcPlayback.available) return null
         return grabAt(url, mediaOptions(0.0) + STREAM_OPTIONS, STREAM_TIMEOUT_SECONDS)
     }
 
-    private fun grabAt(mrl: String, options: Array<String>, timeoutSeconds: Long): BufferedImage? {
+    private suspend fun grabAt(
+        mrl: String,
+        options: Array<String>,
+        timeoutSeconds: Long
+    ): BufferedImage? = oneAtATime.withLock { playUntilFrame(mrl, options, timeoutSeconds) }
+
+    private fun playUntilFrame(
+        mrl: String,
+        options: Array<String>,
+        timeoutSeconds: Long
+    ): BufferedImage? {
         val factory = VlcPlayback.factory ?: return null
         val result = CompletableFuture<BufferedImage?>()
         val player = factory.mediaPlayers().newEmbeddedMediaPlayer()
@@ -50,8 +61,11 @@ internal object VlcFrameGrabber {
                 }
             })
 
-            if (!player.media().play(mrl, *options)) return null
-            runCatching { result.get(timeoutSeconds, TimeUnit.SECONDS) }.getOrNull()
+            if (player.media().play(mrl, *options)) {
+                runCatching { result.get(timeoutSeconds, TimeUnit.SECONDS) }.getOrNull()
+            } else {
+                null
+            }
         } finally {
             runCatching { player.controls().stop() }
             runCatching { player.release() }
@@ -147,7 +161,7 @@ internal object VlcFrameGrabber {
         }
     }
 
-    private val FRAME_SECONDS = doubleArrayOf(1.0, 0.0)
+    private val FRAME_SECONDS = listOf(1.0, 0.0)
     private val STREAM_OPTIONS = arrayOf(
         ":prefetch-buffer-size=16",
         ":prefetch-read-size=16384",

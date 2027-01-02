@@ -34,6 +34,16 @@ class LineHeights {
 
     fun total(model: LineModel): Float = before(model, model.lineCount)
 
+    fun edgeAt(model: LineModel, lines: List<ScrollLine>, y: Int): ScrollEdge {
+        val line = lines.lastOrNull { it.top <= y } ?: lines.first()
+        val index = model.lineOf(line.firstIndex)
+        val size = heightOf(model, index).coerceAtLeast(1f)
+        val height = line.height.coerceAtLeast(1).toFloat()
+        val passed = ((y - line.top) / height).coerceIn(0f, 1f)
+
+        return ScrollEdge(before(model, index) + passed * size, height / size)
+    }
+
     fun lineAt(model: LineModel, pixels: Float): Pair<Int, Float> {
         var sum = 0f
         for (i in 0 until model.lineCount) {

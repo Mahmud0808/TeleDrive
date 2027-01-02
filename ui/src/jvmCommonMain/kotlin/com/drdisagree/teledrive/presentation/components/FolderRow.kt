@@ -90,16 +90,10 @@ fun FolderRow(
             Text(
                 text = folder.name,
                 style = MaterialTheme.typography.bodyLarge,
-                maxLines = 1,
+                maxLines = nameMaxLines(),
                 overflow = TextOverflow.Ellipsis
             )
-            Text(
-                text = folder.contentsLabel(),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            FolderDetails(folder)
         }
 
         if (folder.isFavorite && showFavorite) {

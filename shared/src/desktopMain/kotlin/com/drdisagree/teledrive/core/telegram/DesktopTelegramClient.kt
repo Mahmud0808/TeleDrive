@@ -111,6 +111,7 @@ class DesktopTelegramClient(
                 }
 
                 _authState.value = TelegramAuthState.Initializing
+                _connectionState.value = TelegramConnectionState.CONNECTING
                 parametersReady = false
                 client = createClient()
             }
@@ -245,6 +246,11 @@ class DesktopTelegramClient(
         }
     }
 
+    private fun failStart(message: String) {
+        _authState.value = TelegramAuthState.Failed(message)
+        _connectionState.value = TelegramConnectionState.FAILED
+    }
+
     private suspend fun sendTdlibParameters() {
         val creds = credentials ?: return
         var activeClient = client
@@ -257,7 +263,7 @@ class DesktopTelegramClient(
         }
 
         if (activeClient == null) {
-            _authState.value = TelegramAuthState.Failed("Telegram client did not start")
+            failStart("Telegram client did not start")
             return
         }
 
@@ -281,14 +287,16 @@ class DesktopTelegramClient(
 
         activeClient.send(parameters) { result ->
             if (result is TdApi.Error) {
-                SafeLog.e(TAG, "SetTdlibParameters failed: ${result.code}")
+                val inUse = result.message.contains(SESSION_IN_USE, ignoreCase = true)
+                SafeLog.e(TAG, "SetTdlibParameters failed: ${result.code}, session in use: $inUse")
+
                 if (result.code == WRONG_DATABASE_KEY_CODE && !databaseDropped) {
                     databaseDropped = true
                     SafeLog.w(TAG, "Dropping a session database this device cannot open")
                     base.deleteRecursively()
                     scope.launch { sendTdlibParameters() }
                 } else {
-                    _authState.value = TelegramAuthState.Failed(result.message)
+                    failStart(result.message)
                 }
             } else {
                 parametersReady = true
@@ -720,16 +728,20 @@ class DesktopTelegramClient(
      * Also adopts an own private channel with the drive title whose description never took, and
      * writes the marker back.
      */
-    override suspend fun listStorageChannels(knownChatIds: List<Long>): List<StorageChannel> {
+    override suspend fun listStorageChannels(
+        knownChatIds: List<Long>,
+        namedFirst: Boolean
+    ): List<StorageChannel> {
         awaitAuthorized()
 
         val known = validateCandidates(knownChatIds.toSet())
         val knownIds = known.map { it.chatId }.toSet()
 
-        val candidates = everyChatId()
-        val discovered = validateCandidates(
-            candidates.filterNot { it in knownIds }.toSet()
-        )
+        val candidates = everyChatId() - knownIds
+        val discovered = discoverDrives(
+            namedFirst = namedFirst,
+            hasNamedDrive = known.any { isDriveTitle(it.title) }
+        ) { namedOnly -> validateCandidates(candidates, namedOnly) }
 
         return (known + discovered)
             .sortedByDescending { it.documentCount }
@@ -754,7 +766,10 @@ class DesktopTelegramClient(
         searched.await()?.chatIds?.toSet().orEmpty() + listed
     }
 
-    private suspend fun validateCandidates(candidates: Set<Long>): List<StorageChannel> =
+    private suspend fun validateCandidates(
+        candidates: Set<Long>,
+        namedOnly: Boolean = false
+    ): List<StorageChannel> =
         candidates.mapNotNull { chatId ->
             nullIfInaccessible {
                 val chat = send<TdApi.Chat>(TdApi.GetChat(chatId))
@@ -762,6 +777,7 @@ class DesktopTelegramClient(
                     ?: return@nullIfInaccessible null
 
                 if (!type.isChannel) return@nullIfInaccessible null
+                if (namedOnly && !isDriveTitle(chat.title)) return@nullIfInaccessible null
 
                 val supergroup = send(TdApi.GetSupergroup(type.supergroupId))
                 if (!supergroup.isOwnPrivate()) return@nullIfInaccessible null
@@ -1312,20 +1328,39 @@ class DesktopTelegramClient(
         )
     }
 
+    override suspend fun searchDocuments(
+        chatId: Long,
+        query: String,
+        limit: Int
+    ): List<RemoteDocument> {
+        val found = searchMessages(
+            chatId = chatId,
+            fromMessageId = 0L,
+            limit = limit,
+            query = query,
+            filter = TdApi.SearchMessagesFilterDocument()
+        )
+        SafeLog.d(TAG, "Document search found ${found.messages.size}")
+
+        return found.messages.mapNotNull { it.toRemoteDocument() }
+    }
+
     private suspend fun searchMessages(
         chatId: Long,
         fromMessageId: Long,
-        limit: Int
+        limit: Int,
+        query: String = "",
+        filter: TdApi.SearchMessagesFilter? = null
     ): TdApi.FoundChatMessages = send(
         TdApi.SearchChatMessages(
             chatId,
             null,
-            "",
+            query,
             null,
             fromMessageId,
             0,
             limit,
-            null
+            filter
         )
     )
 
@@ -1563,6 +1598,7 @@ class DesktopTelegramClient(
         private const val MAX_LABEL_LENGTH = 48
         private const val STORAGE_CHAT_TITLE = "TeleDrive"
         private const val WRONG_DATABASE_KEY_CODE = 401
+        private const val SESSION_IN_USE = "already in use"
         private const val CLOSE_WAIT_LIMIT_MS = 5_000L
         private const val PREVIEW_PRIORITY = 1
         const val STORAGE_CHAT_MARKER = "#teledrive-storage"

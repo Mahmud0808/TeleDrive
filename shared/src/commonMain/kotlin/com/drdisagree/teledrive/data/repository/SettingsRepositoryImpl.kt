@@ -70,6 +70,8 @@ class SettingsRepositoryImpl(
 
     private fun Preferences.toUserPreferences(): UserPreferences {
         val defaults = UserPreferences()
+        val sortField = enumOrDefault(this[PreferenceKeys.SORT_FIELD], defaults.sortField)
+        val sortDirection = enumOrDefault(this[PreferenceKeys.SORT_DIRECTION], defaults.sortDirection)
 
         return UserPreferences(
             onboardingComplete = this[PreferenceKeys.ONBOARDING_COMPLETE]
@@ -138,6 +140,9 @@ class SettingsRepositoryImpl(
                 this[PreferenceKeys.LAYOUT_DENSITY],
                 defaults.layoutDensity
             ),
+            showFullNames = this[PreferenceKeys.SHOW_FULL_NAMES] ?: defaults.showFullNames,
+            folderSizeBelowCount = this[PreferenceKeys.FOLDER_SIZE_BELOW_COUNT]
+                ?: defaults.folderSizeBelowCount,
             showHiddenFiles = this[PreferenceKeys.SHOW_HIDDEN_FILES] ?: defaults.showHiddenFiles,
             showArchivedFiles = this[PreferenceKeys.SHOW_ARCHIVED_FILES]
                 ?: defaults.showArchivedFiles,
@@ -155,10 +160,13 @@ class SettingsRepositoryImpl(
             activeProxyId = this[PreferenceKeys.ACTIVE_PROXY_ID] ?: defaults.activeProxyId,
             textPreviewScale = this[PreferenceKeys.TEXT_PREVIEW_SCALE]
                 ?: defaults.textPreviewScale,
-            sortField = enumOrDefault(this[PreferenceKeys.SORT_FIELD], defaults.sortField),
-            sortDirection = enumOrDefault(
-                this[PreferenceKeys.SORT_DIRECTION],
-                defaults.sortDirection
+            sortField = sortField,
+            sortDirection = sortDirection,
+            // Folders followed the file sort before they had their own.
+            folderSortField = enumOrDefault(this[PreferenceKeys.FOLDER_SORT_FIELD], sortField),
+            folderSortDirection = enumOrDefault(
+                this[PreferenceKeys.FOLDER_SORT_DIRECTION],
+                sortDirection
             ),
             gallerySortField = enumOrDefault(
                 this[PreferenceKeys.GALLERY_SORT_FIELD],
@@ -256,6 +264,8 @@ class SettingsRepositoryImpl(
         this[PreferenceKeys.GRID_SIZE] = prefs.gridSize
         this[PreferenceKeys.ALBUM_GRID_SIZE] = prefs.albumGridSize
         this[PreferenceKeys.LAYOUT_DENSITY] = prefs.layoutDensity.name
+        this[PreferenceKeys.SHOW_FULL_NAMES] = prefs.showFullNames
+        this[PreferenceKeys.FOLDER_SIZE_BELOW_COUNT] = prefs.folderSizeBelowCount
         this[PreferenceKeys.SHOW_HIDDEN_FILES] = prefs.showHiddenFiles
         this[PreferenceKeys.SHOW_ARCHIVED_FILES] = prefs.showArchivedFiles
         this[PreferenceKeys.SHOW_RECENT_FILES] = prefs.showRecentFiles
@@ -269,6 +279,8 @@ class SettingsRepositoryImpl(
         this[PreferenceKeys.TEXT_PREVIEW_SCALE] = prefs.textPreviewScale
         this[PreferenceKeys.SORT_FIELD] = prefs.sortField.name
         this[PreferenceKeys.SORT_DIRECTION] = prefs.sortDirection.name
+        this[PreferenceKeys.FOLDER_SORT_FIELD] = prefs.folderSortField.name
+        this[PreferenceKeys.FOLDER_SORT_DIRECTION] = prefs.folderSortDirection.name
         this[PreferenceKeys.GALLERY_SORT_FIELD] = prefs.gallerySortField.name
         this[PreferenceKeys.GALLERY_SORT_DIRECTION] = prefs.gallerySortDirection.name
         this[PreferenceKeys.ALBUM_SORT_FIELD] = prefs.albumSortField.name

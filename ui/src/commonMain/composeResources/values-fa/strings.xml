@@ -345,6 +345,7 @@
     </plurals>
     <string name="home_status_connected">متصل</string>
     <string name="home_status_connecting">در حال اتصال…</string>
+    <string name="home_status_failed">Telegram اجرا نشد. TeleDrive را دوباره باز کنید.</string>
     <string name="home_status_offline">آفلاین</string>
     <string name="home_status_rebuilding">در حال بازسازی فهرست…</string>
     <string name="home_status_syncing">در حال همگام‌سازی…</string>
@@ -832,6 +833,10 @@
     <string name="settings_archived_shortcut">میانبر بایگانی‌شده</string>
     <string name="settings_compact_layout">چیدمان فشرده</string>
     <string name="settings_tighter_list_rows_without">ردیف‌های فشرده‌تر بدون خط اندازه و تاریخ</string>
+    <string name="settings_full_names">نمایش کامل نام‌ها</string>
+    <string name="settings_full_names_subtitle">شکستن نام‌های طولانی فایل‌ها و پوشه‌ها در چند خط به‌جای بریدن آن‌ها</string>
+    <string name="settings_folder_size_below">اندازه پوشه در خط جداگانه</string>
+    <string name="settings_folder_size_below_subtitle">نمایش اندازه زیر تعداد فایل‌ها به‌جای کنار آن</string>
     <string name="settings_liquid_glass">شیشه مایع</string>
     <string name="settings_liquid_glass_summary">جلوه شیشه‌ای روی نوار پیمایش و نوار ابزارها.</string>
     <string name="settings_liquid_glass_battery_saver">خاموش در حالت صرفه‌جویی باتری</string>

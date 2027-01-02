@@ -37,7 +37,7 @@ class DesktopChannelPhotoPreparer : ChannelPhotoPreparer {
         )
         graphics.dispose()
 
-        writeJpeg(output, target)
+        writeJpeg(ExifOrientation.apply(output, ExifOrientation.of(source)), target)
     }.getOrDefault(false)
 
     override fun encode(pixels: IntArray, width: Int, height: Int, target: File): Boolean =

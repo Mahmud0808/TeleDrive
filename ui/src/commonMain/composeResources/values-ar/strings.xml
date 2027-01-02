@@ -449,6 +449,7 @@
     </plurals>
     <string name="home_status_connected">متصل</string>
     <string name="home_status_connecting">جارٍ الاتصال…</string>
+    <string name="home_status_failed">تعذّر بدء Telegram. أعد تشغيل TeleDrive.</string>
     <string name="home_status_offline">غير متصل</string>
     <string name="home_status_rebuilding">جارٍ إعادة بناء الفهرس…</string>
     <string name="home_status_syncing">جارٍ المزامنة…</string>
@@ -936,6 +937,10 @@
     <string name="settings_archived_shortcut">اختصار المؤرشفة</string>
     <string name="settings_compact_layout">تخطيط مضغوط</string>
     <string name="settings_tighter_list_rows_without">صفوف قائمة أضيق دون سطر الحجم والتاريخ</string>
+    <string name="settings_full_names">عرض الأسماء كاملة</string>
+    <string name="settings_full_names_subtitle">التفاف أسماء الملفات والمجلدات الطويلة بدلاً من اقتطاعها</string>
+    <string name="settings_folder_size_below">حجم المجلد في سطر مستقل</string>
+    <string name="settings_folder_size_below_subtitle">عرض الحجم أسفل عدد الملفات بدلاً من جانبه</string>
     <string name="settings_liquid_glass">الزجاج السائل</string>
     <string name="settings_liquid_glass_summary">تأثير زجاجي على شريط التنقل وأشرطة الأدوات.</string>
     <string name="settings_liquid_glass_battery_saver">إيقاف في وضع توفير البطارية</string>

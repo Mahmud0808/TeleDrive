@@ -91,16 +91,14 @@ private fun FastScroller(
     val geometry by remember(target) {
         derivedStateOf {
             val lines = target.lines()
-            val first = lines.firstOrNull() ?: return@derivedStateOf null
+            if (lines.isEmpty()) return@derivedStateOf null
+
             val columns = lines.maxOf { it.itemCount }.coerceAtLeast(1)
             val layout = currentModel ?: LineModel.uniform(target.totalItems, columns)
             heights.record(layout, lines)
 
-            val content = heights.total(layout) - target.spacing + target.padding
-            val maxScroll = (content - target.viewport).coerceAtLeast(1f)
-            val scrolled = heights.before(layout, layout.lineOf(first.firstIndex)) - first.top
-
-            ScrollGeometry(layout, scrolled, maxScroll)
+            val bottom = target.viewport - target.padding + target.spacing
+            ScrollGeometry.of(layout, heights, lines, bottom)
         }
     }
 
@@ -113,7 +111,7 @@ private fun FastScroller(
             when {
                 !target.canScrollBackward -> 0f
                 !target.canScrollForward -> 1f
-                else -> geometry?.let { (it.scrolled / it.maxScroll).coerceIn(0f, 1f) } ?: 0f
+                else -> geometry?.progress ?: 0f
             }
         }
     }
@@ -134,10 +132,11 @@ private fun FastScroller(
     val moveTo by rememberUpdatedState { y: Float ->
         val fraction = ((y - thumbPx / 2) / travel).coerceIn(0f, 1f)
         dragFraction = fraction
-        geometry?.let { current ->
-            val (line, offset) = heights.lineAt(current.model, fraction * current.maxScroll)
-            val index = current.model.startOf(line)
-            scope.launch { target.scrollToItem(index, offset.roundToInt()) }
+        scope.launch {
+            val start = geometry ?: return@launch
+            val (line, offset) = heights.lineAt(start.model, start.positionAt(fraction))
+            target.scrollToItem(start.model.startOf(line), offset.roundToInt())
+            settleAt(fraction, { geometry }, target::scrollBy)
         }
 
         Unit
@@ -147,8 +146,7 @@ private fun FastScroller(
     val position = if (dragging) dragFraction else progress
     val bubble = if (dragging && label != null) {
         geometry?.let { current ->
-            val pixel = dragFraction * (current.maxScroll + target.viewport - target.padding)
-            val (line, _) = heights.lineAt(current.model, pixel)
+            val (line, _) = heights.lineAt(current.model, dragFraction * current.total)
             label(current.model.startOf(line))
         }
     } else {

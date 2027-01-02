@@ -53,6 +53,7 @@ import com.drdisagree.teledrive.presentation.common.soleUrlOf
 import com.drdisagree.teledrive.presentation.components.EmptyState
 import com.drdisagree.teledrive.presentation.components.ErrorState
 import com.drdisagree.teledrive.presentation.components.LoadingState
+import com.drdisagree.teledrive.presentation.components.LoopingProgressBar
 import com.drdisagree.teledrive.presentation.components.iconFor
 import com.drdisagree.teledrive.presentation.preview.MediaPlayer
 import com.drdisagree.teledrive.presentation.preview.PlayerSession
@@ -161,7 +162,7 @@ internal fun PreviewPage(
                     modifier = Modifier.fillMaxWidth()
                 )
             } else {
-                LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
+                LoopingProgressBar(modifier = Modifier.fillMaxWidth())
             }
 
             Text(

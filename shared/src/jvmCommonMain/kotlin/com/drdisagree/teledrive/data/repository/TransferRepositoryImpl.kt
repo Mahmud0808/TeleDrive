@@ -477,7 +477,10 @@ class TransferRepositoryImpl(
         fileDao.clearStaleFailedStates()
         fileDao.deleteCancelledBackupEntries()
         missingSourceCleaner.sweep()
+        missingSourceCleaner.sweepParts()
     }
+
+    override suspend fun discardLeftoverParts() = missingSourceCleaner.sweepParts()
 
     override suspend fun requeueRunningBackups() {
         transferDao.requeueRunningBackups()

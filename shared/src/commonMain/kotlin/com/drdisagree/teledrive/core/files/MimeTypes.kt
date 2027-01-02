@@ -3,12 +3,14 @@ package com.drdisagree.teledrive.core.files
 object MimeTypes {
 
     const val GENERIC = "application/octet-stream"
+    const val PLAIN_TEXT = "text/plain"
+    const val TRANSPORT_STREAM = "video/mp2t"
 
     val byExtension: Map<String, String> = mapOf(
-        "ts" to "video/mp2t",
-        "m2ts" to "video/mp2t",
-        "mts" to "video/mp2t",
-        "m2t" to "video/mp2t",
+        "ts" to TRANSPORT_STREAM,
+        "m2ts" to TRANSPORT_STREAM,
+        "mts" to TRANSPORT_STREAM,
+        "m2t" to TRANSPORT_STREAM,
         "avi" to "video/x-msvideo",
         "wmv" to "video/x-ms-wmv",
         "flv" to "video/x-flv",
@@ -30,6 +32,11 @@ object MimeTypes {
         "opus" to "audio/opus",
         "7z" to "application/x-7z-compressed",
         "rar" to "application/vnd.rar",
+        "gl" to PLAIN_TEXT,
+        "dl" to PLAIN_TEXT,
+        "csd" to PLAIN_TEXT,
+        "orc" to PLAIN_TEXT,
+        "sco" to PLAIN_TEXT,
         "md" to "text/markdown",
         "json" to "application/json",
         "yml" to "application/yaml",
@@ -45,8 +52,12 @@ object MimeTypes {
         return byExtension[extension] ?: platformMimeTypeFromExtension(extension) ?: GENERIC
     }
 
-    fun effective(mimeType: String?, fileName: String): String =
-        mimeType?.takeIf { it.isNotBlank() && it != GENERIC } ?: fromFileName(fileName)
+    fun effective(mimeType: String?, fileName: String): String {
+        val extension = fileName.substringAfterLast('.', "").lowercase()
+        if (byExtension[extension] == PLAIN_TEXT) return PLAIN_TEXT
+
+        return mimeType?.takeIf { it.isNotBlank() && it != GENERIC } ?: fromFileName(fileName)
+    }
 
     fun isImage(mimeType: String): Boolean = mimeType.startsWith("image/")
 

@@ -1,8 +1,7 @@
 package com.drdisagree.teledrive.presentation.files
 
 import com.drdisagree.teledrive.domain.model.DriveFolder
-import com.drdisagree.teledrive.domain.model.FileSortField
-import com.drdisagree.teledrive.domain.model.SortDirection
+import com.drdisagree.teledrive.domain.model.DriveSort
 import com.drdisagree.teledrive.domain.model.ViewMode
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.components.SelectionCapabilities
@@ -17,8 +16,7 @@ data class FilesUiState(
     val folderSelection: Set<String> = emptySet(),
     val viewMode: ViewMode = ViewMode.GRID,
     val gridSize: Int = 3,
-    val sortField: FileSortField = FileSortField.NAME,
-    val sortDirection: SortDirection = SortDirection.ASCENDING,
+    val sort: DriveSort = DriveSort(),
     val showHidden: Boolean = false,
     val showArchived: Boolean = false,
     val loaded: Boolean = false,
@@ -31,8 +29,8 @@ data class FilesUiState(
             filterByFolder = true,
             showHidden = showHidden,
             showArchived = showArchived,
-            sortField = sortField,
-            sortDirection = sortDirection
+            sortField = sort.fileField,
+            sortDirection = sort.fileDirection
         )
 
     val selectionMode: Boolean get() = selection.isNotEmpty() || folderSelection.isNotEmpty()

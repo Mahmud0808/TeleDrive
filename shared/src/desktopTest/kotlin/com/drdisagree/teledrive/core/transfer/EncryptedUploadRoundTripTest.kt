@@ -368,7 +368,8 @@ class EncryptedUploadRoundTripTest {
             localCopyDeleter = unused(),
             uploadVerifier = UploadVerifier(telegram, StreamCrypto(), driveKeys),
             publishScheduler = scheduler,
-            pacer = TelegramPacer()
+            pacer = TelegramPacer(),
+            uploadedCopy = UploadedCopy(telegram, codec, database.filePartDao())
         )
     }
 }

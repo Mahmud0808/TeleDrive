@@ -271,7 +271,8 @@ class LargeDownloadTest {
             localCopyDeleter = unused(),
             uploadVerifier = UploadVerifier(telegram, StreamCrypto(), testDriveKeys()),
             publishScheduler = CountingScheduler(),
-            pacer = TelegramPacer()
+            pacer = TelegramPacer(),
+            uploadedCopy = UploadedCopy(telegram, codec, database.filePartDao())
         )
     }
 }

@@ -345,6 +345,7 @@
     </plurals>
     <string name="home_status_connected">Bağlandı</string>
     <string name="home_status_connecting">Bağlanıyor…</string>
+    <string name="home_status_failed">Telegram başlatılamadı. TeleDrive'ı yeniden başlatın.</string>
     <string name="home_status_offline">Çevrimdışı</string>
     <string name="home_status_rebuilding">Dizin yeniden oluşturuluyor…</string>
     <string name="home_status_syncing">Senkronize ediliyor…</string>
@@ -832,6 +833,10 @@
     <string name="settings_archived_shortcut">Arşivlenenler kısayolu</string>
     <string name="settings_compact_layout">Kompakt düzen</string>
     <string name="settings_tighter_list_rows_without">Boyut ve tarih satırı olmadan daha sıkışık liste satırları</string>
+    <string name="settings_full_names">Adların tamamını göster</string>
+    <string name="settings_full_names_subtitle">Uzun dosya ve klasör adlarını kesmek yerine alt satıra geçir</string>
+    <string name="settings_folder_size_below">Klasör boyutu ayrı satırda</string>
+    <string name="settings_folder_size_below_subtitle">Boyutu dosya sayısının yanında değil, altında göster</string>
     <string name="settings_liquid_glass">Liquid Glass</string>
     <string name="settings_liquid_glass_summary">Gezinme çubuğunda ve araç çubuklarında cam efekti.</string>
     <string name="settings_liquid_glass_battery_saver">Pil tasarrufunda kapat</string>

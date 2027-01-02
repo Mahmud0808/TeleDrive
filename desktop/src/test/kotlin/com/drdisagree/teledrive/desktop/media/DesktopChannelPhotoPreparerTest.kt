@@ -42,6 +42,20 @@ class DesktopChannelPhotoPreparerTest {
     }
 
     @Test
+    fun photoTakenUprightStaysUpright() {
+        val quarters = listOf(Color.RED, Color.GREEN, Color.BLUE, Color.WHITE)
+        val source = dir.resolve("photo.jpg").apply {
+            writeBytes(ExifJpeg.of(quarters, 1000, 800, orientation = 6))
+        }
+
+        val target = dir.resolve("upright.jpg")
+        assertTrue(preparer.prepare(source, target))
+
+        val corner = Color(ImageIO.read(target).getRGB(20, 20))
+        assertTrue(corner.blue > 200 && corner.red < 60)
+    }
+
+    @Test
     fun smallImageIsNotEnlarged() {
         val source = dir.resolve("small.png")
         ImageIO.write(BufferedImage(300, 200, BufferedImage.TYPE_INT_RGB), "png", source)

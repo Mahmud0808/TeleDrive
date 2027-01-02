@@ -319,6 +319,7 @@
     </plurals>
     <string name="home_status_connected">已连接</string>
     <string name="home_status_connecting">正在连接…</string>
+    <string name="home_status_failed">Telegram 无法启动。请重启 TeleDrive。</string>
     <string name="home_status_offline">离线</string>
     <string name="home_status_rebuilding">正在重建索引…</string>
     <string name="home_status_syncing">正在同步…</string>
@@ -806,6 +807,10 @@
     <string name="settings_archived_shortcut">已归档快捷入口</string>
     <string name="settings_compact_layout">紧凑布局</string>
     <string name="settings_tighter_list_rows_without">更紧凑的列表行，不显示大小和日期</string>
+    <string name="settings_full_names">显示完整名称</string>
+    <string name="settings_full_names_subtitle">将较长的文件和文件夹名称换行显示，而不是截断</string>
+    <string name="settings_folder_size_below">文件夹大小单独一行</string>
+    <string name="settings_folder_size_below_subtitle">在文件数量下方而不是旁边显示大小</string>
     <string name="settings_liquid_glass">液态玻璃</string>
     <string name="settings_liquid_glass_summary">导航栏和顶部栏使用玻璃效果。</string>
     <string name="settings_liquid_glass_battery_saver">省电模式下关闭</string>

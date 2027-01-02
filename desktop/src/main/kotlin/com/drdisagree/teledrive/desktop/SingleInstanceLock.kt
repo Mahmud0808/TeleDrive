@@ -3,14 +3,13 @@ package com.drdisagree.teledrive.desktop
 import java.io.File
 import java.nio.channels.FileChannel
 import java.nio.file.StandardOpenOption
+import java.util.concurrent.CopyOnWriteArrayList
 
 /**
  * Two instances sharing the database and TDLib session deadlock; the lock releases with the
  * process, even after a crash.
  */
 class SingleInstanceLock(private val directory: File) {
-
-    private var channel: FileChannel? = null
 
     fun acquire(): Boolean = runCatching {
         directory.mkdirs()
@@ -26,12 +25,13 @@ class SingleInstanceLock(private val directory: File) {
             opened.close()
             false
         } else {
-            channel = opened
+            held += opened
             true
         }
     }.getOrDefault(true)
 
     private companion object {
         const val LOCK_FILE = "app.lock"
+        val held = CopyOnWriteArrayList<FileChannel>()
     }
 }

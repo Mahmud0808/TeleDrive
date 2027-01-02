@@ -227,6 +227,7 @@ class TransferQueueDrainer(
                     rateLimitWaits.during(transferId, waitSeconds) {
                         awaitRetry(transferId, waitSeconds)
                     }
+                    cleanIfCanceled(current)
                 }
 
                 is TransferOutcome.Failed -> {
@@ -274,6 +275,16 @@ class TransferQueueDrainer(
         }
 
         refreshSession(transfer.backupSessionId)
+    }
+
+    private suspend fun cleanIfCanceled(transfer: TransferEntity) {
+        if (transfer.type.isIncoming) return
+        val afterWait = transferDao.byId(transfer.id)
+        if (afterWait == null || afterWait.state == TransferState.CANCELLED) {
+            transfer.fileId?.let { fileId ->
+                withContext(NonCancellable) { transferExecutor.discardScratch(fileId) }
+            }
+        }
     }
 
     private suspend fun awaitRetry(transferId: String, seconds: Int) {

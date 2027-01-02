@@ -15,5 +15,7 @@ data class AppUiState(
     val pureBlack: Boolean = false,
     val liquidGlass: Boolean = false,
     val compactLayout: Boolean = false,
+    val showFullNames: Boolean = false,
+    val folderSizeBelowCount: Boolean = false,
     val locked: Boolean = false
 )

@@ -15,7 +15,6 @@ import com.drdisagree.teledrive.core.telegram.TelegramDownloadEvent
 import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.core.telegram.TelegramUploadEvent
 import com.drdisagree.teledrive.data.local.dao.StorageChannelDao
-import com.drdisagree.teledrive.data.remote.telegram.ManifestCodec
 import com.drdisagree.teledrive.domain.repository.KeyBackupRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
 import java.io.File
@@ -29,7 +28,7 @@ class KeyBackupRepositoryImpl(
     private val driveKeys: DriveKeys,
     private val channelDao: StorageChannelDao,
     private val settingsRepository: SettingsRepository,
-    private val manifestCodec: ManifestCodec
+    private val keyBackupFinder: KeyBackupFinder
 ) : KeyBackupRepository {
 
     override suspend fun createBackup(
@@ -41,7 +40,7 @@ class KeyBackupRepositoryImpl(
             return@runTelegram backUpSharedKey(chatId, passphrase, hint)
         }
 
-        val previous = existingBackup(chatId, ownKey = true)
+        val previous = keyBackupFinder.inDrive(chatId, ownKey = true)
         val key = driveKeys.ownKey(chatId)
             ?: if (previous != null || driveKeys.usesOwnKey(chatId)) {
                 return@runTelegram AppResult.Failure(restoreFirst())
@@ -65,9 +64,9 @@ class KeyBackupRepositoryImpl(
         passphrase: CharArray,
         hint: String?
     ): AppResult<Unit> {
-        val previous = existingBackup(chatId, ownKey = false)
+        val previous = keyBackupFinder.inDrive(chatId, ownKey = false)
         if (!driveKeys.hasSharedKey() &&
-            (previous != null || sharedBackupElsewhere(chatId) != null)
+            (previous != null || keyBackupFinder.sharedElsewhere(chatId) != null)
         ) {
             return AppResult.Failure(restoreFirst())
         }
@@ -97,7 +96,7 @@ class KeyBackupRepositoryImpl(
 
     override suspend fun restore(chatId: Long, passphrase: CharArray): AppResult<Boolean> =
         runTelegram {
-            val blob = backupFor(chatId)?.let { download(it) }
+            val blob = keyBackupFinder.lastFoundOrFind(chatId)?.let { download(it) }
                 ?: return@runTelegram AppResult.Failure(AppError.NotFound)
             val key = keyBackupCodec.decode(blob, passphrase)
                 ?: return@runTelegram AppResult.Success(false)
@@ -114,7 +113,7 @@ class KeyBackupRepositoryImpl(
         }
 
     override suspend fun backupHint(chatId: Long): AppResult<String?> = runTelegram {
-        val blob = backupFor(chatId)?.let { download(it) }
+        val blob = keyBackupFinder.find(chatId)?.let { download(it) }
             ?: return@runTelegram AppResult.Failure(AppError.NotFound)
         AppResult.Success(keyBackupCodec.readInfo(blob)?.hint)
     }
@@ -158,59 +157,11 @@ class KeyBackupRepositoryImpl(
     private suspend fun keepForOtherDrives(chatId: Long, previous: RemoteDocument) {
         val others = channelDao.all().map { it.chatId }
             .filter { it != chatId && driveKeys.usesSharedKey(it) }
-            .filter { existingBackup(it, ownKey = false) == null }
+            .filter { keyBackupFinder.inDrive(it, ownKey = false) == null }
         if (others.isEmpty()) return
 
         val blob = download(previous) ?: return
         others.forEach { other -> runCatching { upload(other, blob, ownKey = false) } }
-    }
-
-    private suspend fun backupFor(chatId: Long): RemoteDocument? = when {
-        driveKeys.usesOwnKey(chatId) -> existingBackup(chatId, ownKey = true)
-        driveKeys.usesSharedKey(chatId) ->
-            existingBackup(chatId, ownKey = false) ?: sharedBackupElsewhere(chatId)
-
-        else -> backupForUnmarkedDrive(chatId)
-    }
-
-    private suspend fun backupForUnmarkedDrive(chatId: Long): RemoteDocument? {
-        var sharedBackup: RemoteDocument? = null
-        var holdsSharedKeyFiles = false
-        var fromMessageId = 0L
-        var pages = 0
-
-        while (pages++ < MAX_PAGES) {
-            val page = telegramClient.fetchDocuments(chatId, fromMessageId, PAGE_SIZE)
-            page.documents.firstOrNull { isOwnKeyBackup(it) }?.let { return it }
-
-            if (sharedBackup == null) {
-                sharedBackup = page.documents.firstOrNull { isBackup(it) }
-            }
-
-            if (!holdsSharedKeyFiles) {
-                holdsSharedKeyFiles = page.documents.any { manifestCodec.usesSharedKey(it.caption) }
-            }
-
-            if (page.nextFromMessageId == 0L) {
-                return sharedBackup
-                    ?: if (holdsSharedKeyFiles) sharedBackupElsewhere(chatId) else null
-            }
-
-            fromMessageId = page.nextFromMessageId
-        }
-
-        return sharedBackup ?: sharedBackupElsewhere(chatId)
-    }
-
-    private suspend fun sharedBackupElsewhere(chatId: Long): RemoteDocument? {
-        val others = channelDao.all().map { it.chatId }
-            .filter { it != chatId && !driveKeys.usesOwnKey(it) }
-
-        for (other in others) {
-            existingBackup(other, ownKey = false)?.let { return it }
-        }
-
-        return null
     }
 
     private suspend fun download(document: RemoteDocument): ByteArray? {
@@ -223,22 +174,6 @@ class KeyBackupRepositoryImpl(
         runCatching { telegramClient.deleteLocalCopy(document.remoteFileId) }
 
         return bytes
-    }
-
-    private suspend fun existingBackup(chatId: Long, ownKey: Boolean): RemoteDocument? {
-        var fromMessageId = 0L
-        var pages = 0
-
-        while (pages++ < MAX_PAGES) {
-            val page = telegramClient.fetchDocuments(chatId, fromMessageId, PAGE_SIZE)
-            page.documents.firstOrNull { isBackup(it) && isOwnKeyBackup(it) == ownKey }
-                ?.let { return it }
-
-            if (page.nextFromMessageId == 0L) return null
-            fromMessageId = page.nextFromMessageId
-        }
-
-        return null
     }
 
     private suspend fun <T> runTelegram(block: suspend () -> AppResult<T>): AppResult<T> = try {
@@ -261,8 +196,6 @@ class KeyBackupRepositoryImpl(
         private const val TAG = "KeyBackupRepository"
         const val BACKUP_MARKER = "#teledrive-keybackup"
         const val OWN_KEY_MARKER = "#drivekey"
-        private const val PAGE_SIZE = 100
-        private const val MAX_PAGES = 200
 
         fun isBackup(document: RemoteDocument): Boolean =
             document.fileName == KeyBackupCodec.BACKUP_FILE_NAME ||

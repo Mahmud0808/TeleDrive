@@ -7,12 +7,13 @@ import com.drdisagree.teledrive.core.dispatchers.DispatcherProvider
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.DownloadWriter
 import com.drdisagree.teledrive.core.files.DriveFolderMapper
+import com.drdisagree.teledrive.core.files.FileMimeTypes
 import com.drdisagree.teledrive.core.files.Hashing
-import com.drdisagree.teledrive.core.files.MimeTypes
 import com.drdisagree.teledrive.core.media.CaptureTime
 import com.drdisagree.teledrive.core.media.MediaMetadataExtractor
 import com.drdisagree.teledrive.core.transfer.BackupIssueNotifier
 import com.drdisagree.teledrive.core.transfer.BackupSessionTracker
+import com.drdisagree.teledrive.core.transfer.UploadedCopy
 import com.drdisagree.teledrive.data.local.dao.BackupDao
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.TransferDao
@@ -66,7 +67,8 @@ class BackupRepositoryImpl(
     private val dispatchers: DispatcherProvider,
     private val emptyBackupFolders: EmptyBackupFolders,
     private val downloadWriter: DownloadWriter,
-    private val issueNotifier: BackupIssueNotifier
+    private val issueNotifier: BackupIssueNotifier,
+    private val uploadedCopy: UploadedCopy
 ) : BackupRepository {
 
     private val scanLock = Mutex()
@@ -163,7 +165,7 @@ class BackupRepositoryImpl(
             val record = backupDao.recordByPath(candidate.absolutePath, chatId)
             val knownHash = record?.contentHash ?: record?.fileId?.let { fileDao.byId(it)?.contentHash }
             var currentHash: String? = null
-            val mime = MimeTypes.fromFileName(candidate.name)
+            val mime = FileMimeTypes.of(candidate)
 
             val decision = decideBackupAction(
                 candidate = ExclusionCandidate(
@@ -322,14 +324,23 @@ class BackupRepositoryImpl(
      * it instead.
      */
     private suspend fun adoptLinkedUpload(candidate: File, chatId: Long?): Boolean {
-        val existing = fileDao.byLocalPath(candidate.absolutePath, chatId) ?: return false
-        if (existing.messageId == null || existing.backupState != BackupState.BACKED_UP) {
-            return false
+        val existing = fileDao.byLocalPath(candidate.absolutePath, chatId)
+            ?.takeIf { isStored(it, candidate) }
+            ?: return false
+
+        if (existing.backupState != BackupState.BACKED_UP) {
+            fileDao.setBackupState(existing.id, BackupState.BACKED_UP)
         }
 
         recordBackedUp(candidate, existing.id, existing.contentHash, chatId)
         SafeLog.d(TAG, "Claimed a manual upload already stored at this path")
         return true
+    }
+
+    private suspend fun isStored(existing: FileEntity, candidate: File): Boolean = when {
+        !uploadedCopy.isWhole(existing) -> false
+        existing.backupState == BackupState.BACKED_UP -> true
+        else -> uploadedCopy.matches(existing, candidate)
     }
 
     /** A file trashed in the app but still on disk is restored instead of uploaded again. */
@@ -418,15 +429,16 @@ class BackupRepositoryImpl(
         chatId: Long?
     ): String {
         val linked = fileDao.byLocalPath(source.absolutePath, chatId)
-        if (linked?.messageId != null) fileDao.setLocalPath(linked.id, null)
+        val reusable = linked?.takeIf { it.messageId == null || canResume(it, source) }
+        if (linked != null && reusable == null) fileDao.setLocalPath(linked.id, null)
 
-        linked?.takeIf { it.messageId == null }?.let { existing ->
+        reusable?.let { existing ->
             val changed = existing.sizeBytes != source.length() ||
                     existing.modifiedAt != source.lastModified()
 
             if (changed) {
                 val media = mediaMetadataExtractor.extract(
-                    source, MimeTypes.fromFileName(source.name)
+                    source, FileMimeTypes.of(source)
                 )
                 fileDao.upsert(
                     existing.copy(
@@ -444,7 +456,7 @@ class BackupRepositoryImpl(
             return existing.id
         }
 
-        val mime = MimeTypes.fromFileName(source.name)
+        val mime = FileMimeTypes.of(source)
         val media = mediaMetadataExtractor.extract(source, mime)
         val now = System.currentTimeMillis()
         val entity = FileEntity(
@@ -472,6 +484,12 @@ class BackupRepositoryImpl(
         fileDao.upsert(entity)
         return entity.id
     }
+
+    private suspend fun canResume(linked: FileEntity, source: File): Boolean =
+        !uploadedCopy.isWhole(linked) &&
+                linked.trashedAt == null &&
+                linked.sizeBytes == source.length() &&
+                linked.modifiedAt == source.lastModified()
 
     override suspend fun pauseBackup(sessionId: String) = queueLock.withLock {
         pauseTransfers(sessionId)
@@ -548,6 +566,7 @@ class BackupRepositoryImpl(
     private suspend fun dropCancelledEntries(sessionStartedAt: Long?) {
         val folderIds = fileDao.cancelledBackupFolderIds()
         fileDao.deleteCancelledBackupEntries()
+        transferRepository.discardLeftoverParts()
         if (sessionStartedAt != null) emptyBackupFolders.remove(folderIds, createdSince = sessionStartedAt)
     }
 

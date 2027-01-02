@@ -67,6 +67,8 @@ interface TransferRepository {
 
     suspend fun recoverOrphanedTransfers()
 
+    suspend fun discardLeftoverParts()
+
     suspend fun requeueRunningBackups()
 
     suspend fun cancelWaitingBackups(chatId: Long, matches: (path: String, sizeBytes: Long) -> Boolean)

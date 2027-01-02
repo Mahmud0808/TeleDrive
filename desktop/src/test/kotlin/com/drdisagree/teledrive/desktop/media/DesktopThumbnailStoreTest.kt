@@ -79,6 +79,23 @@ class DesktopThumbnailStoreTest {
     }
 
     @Test
+    fun photoTakenUprightHasAnUprightThumbnail() = runBlocking {
+        val quarters = listOf(Color.RED, Color.GREEN, Color.BLUE, Color.WHITE)
+        val photo = dir.resolve("photo.jpg").apply {
+            writeBytes(ExifJpeg.of(quarters, 1024, 768, orientation = 6))
+        }
+        val store = store(entity(photo, "image/jpeg"))
+        val image = read(store.thumbnailBytes(FILE_ID)!!)
+        val sent = ImageIO.read(store.telegramThumbnailFile(FILE_ID)!!)
+
+        assertEquals(384 to 512, image.width to image.height)
+        assertEquals(240 to 320, sent.width to sent.height)
+
+        val corner = Color(image.getRGB(20, 20))
+        assertTrue(corner.blue > 200 && corner.red < 60)
+    }
+
+    @Test
     fun thumbnailsStayInTheCacheWhateverTheIdSays() = runBlocking {
         val outside = dir.resolve("outside").apply { mkdirs() }
         val id = "../outside/evil"

@@ -11,6 +11,7 @@ import com.drdisagree.teledrive.presentation.components.ConnectionIndicator
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.home_status_connected
 import com.drdisagree.teledrive.resources.home_status_connecting
+import com.drdisagree.teledrive.resources.home_status_failed
 import com.drdisagree.teledrive.resources.home_status_offline
 import com.drdisagree.teledrive.resources.home_status_syncing
 import kotlin.time.Duration.Companion.milliseconds
@@ -26,6 +27,12 @@ internal fun rememberConnectionStatus(
 ): ConnectionStatus? {
     val problem = when {
         !known -> null
+
+        connection == TelegramConnectionState.FAILED -> ConnectionStatus(
+            ConnectionIndicator.OFFLINE,
+            Res.string.home_status_failed
+        )
+
         offline -> ConnectionStatus(
             ConnectionIndicator.OFFLINE,
             Res.string.home_status_offline
