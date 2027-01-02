@@ -8,6 +8,7 @@ data class SearchUiState(
     val query: String = "",
     val filters: SearchFilters = SearchFilters(),
     val folders: List<DriveFolder> = emptyList(),
+    val archivedFolderIds: Set<String> = emptySet(),
     val searched: Boolean = false,
     val selection: Set<String> = emptySet(),
     val selectedFiles: List<DriveFile> = emptyList(),
@@ -20,4 +21,6 @@ data class SearchUiState(
     val soleFolderId: String? get() = selectedFiles.singleOrNull()?.folderId
     val allSelectedFavorite: Boolean get() = selectionMode && selectedFiles.all { it.isFavorite }
     val allSelectedArchived: Boolean get() = selectionMode && selectedFiles.all { it.isArchived }
+
+    fun isArchived(file: DriveFile): Boolean = file.isArchived || file.folderId in archivedFolderIds
 }

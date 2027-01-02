@@ -153,6 +153,13 @@ interface FolderDao {
     suspend fun claimUnownedRows(chatId: Long)
 
     @Query(
+        """WITH RECURSIVE $ARCHIVED_TREE
+           SELECT id FROM folders
+            WHERE chatId IS :chatId AND id IN (SELECT id FROM archived_folders)"""
+    )
+    fun observeArchivedTreeIds(chatId: Long?): Flow<List<String>>
+
+    @Query(
         """SELECT * FROM folders
            WHERE parentId IS :parentId AND chatId IS :chatId AND trashedAt IS NULL"""
     )

@@ -91,7 +91,6 @@ import com.drdisagree.teledrive.presentation.components.FastScrollerGutter
 import com.drdisagree.teledrive.presentation.components.FileGridItem
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
 import com.drdisagree.teledrive.presentation.components.FileListItem
-import com.drdisagree.teledrive.presentation.components.FolderInfoSheet
 import com.drdisagree.teledrive.presentation.components.GALLERY_SORT_FIELDS
 import com.drdisagree.teledrive.presentation.components.IconTooltip
 import com.drdisagree.teledrive.presentation.components.LazyIndexLocator
@@ -120,7 +119,11 @@ import com.drdisagree.teledrive.presentation.components.skeleton.GridItemSkeleto
 import com.drdisagree.teledrive.presentation.components.skeleton.ListItemSkeleton
 import com.drdisagree.teledrive.presentation.components.skeleton.rememberShimmerBrush
 import com.drdisagree.teledrive.presentation.downloads.DownloadConflictDialog
+import com.drdisagree.teledrive.presentation.files.FolderDialogTarget
+import com.drdisagree.teledrive.presentation.files.FolderMenuBar
+import com.drdisagree.teledrive.presentation.files.FolderMenuDialogs
 import com.drdisagree.teledrive.presentation.files.FolderPickerHost
+import com.drdisagree.teledrive.presentation.files.folderMenuActions
 import com.drdisagree.teledrive.presentation.gallery.components.AlbumGrid
 import com.drdisagree.teledrive.presentation.gallery.components.DayHeaderRow
 import com.drdisagree.teledrive.presentation.gallery.components.GalleryTabSelector
@@ -160,7 +163,6 @@ import com.drdisagree.teledrive.resources.files_move_here
 import com.drdisagree.teledrive.resources.files_move
 import com.drdisagree.teledrive.resources.files_move_to
 import com.drdisagree.teledrive.resources.files_only_files_verified_telegram
-import com.drdisagree.teledrive.resources.files_rename_folder
 import com.drdisagree.teledrive.resources.files_sort
 import com.drdisagree.teledrive.resources.gallery_no_media
 import com.drdisagree.teledrive.resources.gallery_photos_videos_appear_here
@@ -172,14 +174,6 @@ import com.drdisagree.teledrive.resources.preview_unarchive
 import com.drdisagree.teledrive.resources.search_open_folder
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-
-private fun MenuAction.thenRun(after: () -> Unit): MenuAction = copy(
-    children = children.map { it.thenRun(after) },
-    onClick = {
-        onClick()
-        after()
-    }
-)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -477,106 +471,31 @@ fun GalleryScreen(
     var screenOrigin by remember { mutableStateOf(Offset.Zero) }
     var contextCreatedSelection by remember { mutableStateOf(false) }
     var albumMenuAt by remember { mutableStateOf<Offset?>(null) }
-    var albumTrashId by remember { mutableStateOf<String?>(null) }
+    var albumDialog by remember { mutableStateOf<FolderDialogTarget?>(null) }
 
-    val albumFolder by viewModel.albumFolder.collectAsStateWithLifecycle()
-    val albumRename by viewModel.albumRename.collectAsStateWithLifecycle()
-    val albumInfo by viewModel.albumInfo.collectAsStateWithLifecycle()
+    val albumFolder by viewModel.folderMenu.folder.collectAsStateWithLifecycle()
     val selectedAlbum = albumFolder?.takeIf { albumMenuAt == null }
-    var showAlbumOverflow by remember { mutableStateOf(false) }
 
-    AppBackHandler(enabled = selectedAlbum != null) { viewModel.dismissAlbumMenu() }
+    AppBackHandler(enabled = selectedAlbum != null) { viewModel.folderMenu.dismiss() }
 
     val albumActions = albumFolder?.let { folder ->
-        val storage = listOf(
-            MenuAction(
-                label = stringResource(Res.string.common_download),
-                icon = Icons.Filled.Download
-            ) { viewModel.downloadAlbum(folder.id) }
-        )
-
-        val organize = listOf(
-            MenuAction(
-                label = stringResource(
-                    if (folder.isFavorite) {
-                        Res.string.preview_remove_favorites
-                    } else {
-                        Res.string.common_add_favorites
-                    }
-                ),
-                icon = if (folder.isFavorite) Icons.Filled.Star else Icons.Filled.StarOutline
-            ) { viewModel.setAlbumFavorite(folder.id, !folder.isFavorite) },
-            MenuAction(
-                label = stringResource(
-                    if (folder.isAvailableOffline) {
-                        Res.string.common_remove_from_offline
-                    } else {
-                        Res.string.common_make_available_offline
-                    }
-                ),
-                icon = Icons.Filled.OfflinePin
-            ) { viewModel.setAlbumAvailableOffline(folder.id, !folder.isAvailableOffline) },
-            MenuAction(
-                label = stringResource(Res.string.files_hide),
-                icon = Icons.Filled.VisibilityOff
-            ) { viewModel.setAlbumHidden(folder.id, true) },
-            MenuAction(
-                label = stringResource(Res.string.files_archive),
-                icon = Icons.Filled.Archive
-            ) { viewModel.setAlbumArchived(folder.id, true) }
-        )
-
-        listOf(
-            MenuAction(
-                label = stringResource(Res.string.common_rename),
-                icon = Icons.Filled.DriveFileRenameOutline
-            ) { viewModel.requestAlbumRename(folder) },
-            MenuAction(
-                label = stringResource(Res.string.common_storage_actions),
-                icon = Icons.Filled.Storage,
-                children = storage
-            ),
-            MenuAction(
-                label = stringResource(Res.string.common_organize),
-                icon = Icons.Filled.Tune,
-                children = organize
-            ),
-            MenuAction(
-                label = stringResource(Res.string.info_details),
-                icon = Icons.Outlined.Info
-            ) { viewModel.showAlbumInfo(folder) },
-            MenuAction(
-                label = stringResource(Res.string.common_move_trash),
-                icon = Icons.Filled.DeleteOutline
-            ) { albumTrashId = folder.id }
+        folderMenuActions(
+            folder = folder,
+            menu = viewModel.folderMenu,
+            onDialog = { kind -> albumDialog = FolderDialogTarget(kind, folder) }
         )
     }.orEmpty()
 
     DownloadConflictDialog(viewModel.downloadPrompt)
 
-    albumRename?.let { folder ->
-        RenameDialog(
-            title = stringResource(Res.string.files_rename_folder),
-            initialValue = folder.name,
-            confirmLabel = stringResource(Res.string.common_rename),
-            onConfirm = viewModel::confirmAlbumRename,
-            onDismiss = viewModel::dismissAlbumRename
-        )
-    }
-
-    albumTrashId?.let { id ->
-        ConfirmDialog(
-            title = stringResource(Res.string.common_confirm_trash_count_title, 1),
-            message = stringResource(Res.string.common_restore_trash_emptied),
-            confirmLabel = stringResource(Res.string.common_move_trash),
-            destructive = true,
-            onConfirm = {
-                albumTrashId = null
-                viewModel.trashAlbum(id)
-            },
-            onDismiss = { albumTrashId = null }
-        )
-    }
+    FolderMenuDialogs(
+        target = albumDialog,
+        menu = viewModel.folderMenu,
+        loadChildren = viewModel::childFolders,
+        searchFolders = viewModel::findFolders,
+        createFolder = viewModel::createFolderIn,
+        onDismiss = { albumDialog = null }
+    )
 
     val fileInfo by viewModel.fileInfo.collectAsStateWithLifecycle()
     fileInfo?.let { info ->
@@ -590,10 +509,6 @@ fun GalleryScreen(
         )
     }
 
-    albumInfo?.let { folder ->
-        FolderInfoSheet(folder = folder, onDismiss = viewModel::dismissAlbumInfo)
-    }
-
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -604,7 +519,7 @@ fun GalleryScreen(
             actions = albumActions,
             onDismiss = {
                 albumMenuAt = null
-                viewModel.dismissAlbumMenu()
+                viewModel.folderMenu.dismiss()
             }
         )
 
@@ -654,51 +569,11 @@ fun GalleryScreen(
             topBar = {
                     Column {
                     if (selectedAlbum != null) {
-                        TopAppBar(
-                            colors = liftedTopAppBarColors(lifted),
-                            title = {
-                                GlassToolbarTitle {
-                                    Text(
-                                        text = selectedAlbum.name,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            },
-                            navigationIcon = {
-                                GlassToolbarItem {
-                                    IconTooltip(label = stringResource(Res.string.common_clear_selection)) {
-                                        IconButton(onClick = viewModel::dismissAlbumMenu) {
-                                            Icon(
-                                                Icons.Filled.Close,
-                                                contentDescription = stringResource(Res.string.common_clear_selection)
-                                            )
-                                        }
-                                    }
-                                }
-                            },
-                            actions = {
-                                GlassToolbarItem {
-                                    Box {
-                                        IconTooltip(label = stringResource(Res.string.common_actions)) {
-                                            IconButton(onClick = { showAlbumOverflow = true }) {
-                                                Icon(
-                                                    Icons.Filled.MoreVert,
-                                                    contentDescription = stringResource(Res.string.common_actions)
-                                                )
-                                            }
-                                        }
-
-                                        ActionMenu(
-                                            expanded = showAlbumOverflow,
-                                            onDismissRequest = { showAlbumOverflow = false },
-                                            actions = albumActions.map { action ->
-                                                action.thenRun(viewModel::dismissAlbumMenu)
-                                            }
-                                        )
-                                    }
-                                }
-                            }
+                        FolderMenuBar(
+                            name = selectedAlbum.name,
+                            lifted = lifted,
+                            actions = albumActions,
+                            onDismiss = viewModel.folderMenu::dismiss
                         )
                     } else if (state.selectionMode && !plainClick) {
                         TopAppBar(
@@ -907,15 +782,15 @@ fun GalleryScreen(
                         onOpenAlbum = onOpenAlbum,
                         onAlbumMenu = { album, at ->
                             album.folderId?.takeUnless { viewModel.inCollection }?.let { id ->
-                                viewModel.openAlbumMenu(id)
+                                viewModel.folderMenu.open(id)
                                 albumMenuAt = at
                             }
                         },
                         selectedAlbumId = selectedAlbum?.id,
                         onAlbumLongPress = { album ->
-                            album.folderId?.takeUnless { viewModel.inCollection }?.let(viewModel::openAlbumMenu)
+                            album.folderId?.takeUnless { viewModel.inCollection }?.let(viewModel.folderMenu::open)
                         },
-                        onAlbumDeselect = viewModel::dismissAlbumMenu,
+                        onAlbumDeselect = viewModel.folderMenu::dismiss,
                         onZoomIn = viewModel::zoomAlbumsIn,
                         onZoomOut = viewModel::zoomAlbumsOut
                     )

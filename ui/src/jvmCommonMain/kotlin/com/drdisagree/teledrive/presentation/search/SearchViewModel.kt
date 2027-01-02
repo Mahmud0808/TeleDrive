@@ -24,6 +24,7 @@ import com.drdisagree.teledrive.presentation.common.folderPathOf
 import com.drdisagree.teledrive.presentation.common.toUiText
 import com.drdisagree.teledrive.presentation.components.FileInfoTarget
 import com.drdisagree.teledrive.presentation.downloads.DownloadPrompt
+import com.drdisagree.teledrive.presentation.files.FolderMenu
 import com.drdisagree.teledrive.presentation.files.RenameTarget
 import com.drdisagree.teledrive.presentation.files.ShareRequest
 import com.drdisagree.teledrive.presentation.files.findFolders
@@ -152,12 +153,14 @@ class SearchViewModel(
     private val base: Flow<SearchUiState> = combine(
         query,
         filters,
-        folderResults
-    ) { text, filterValues, folderList ->
+        folderResults,
+        fileRepository.observeArchivedTreeIds()
+    ) { text, filterValues, folderList, archivedFolderIds ->
         SearchUiState(
             query = text,
             filters = filterValues,
             folders = folderList,
+            archivedFolderIds = archivedFolderIds,
             searched = text.isNotBlank() || filterValues != SearchFilters()
         )
     }
@@ -181,7 +184,10 @@ class SearchViewModel(
         selection.update { current -> if (id in current) current - id else current + id }
     }
 
-    fun clearSelection() = selection.update { emptySet() }
+    fun clearSelection() {
+        selection.update { emptySet() }
+        folderMenu.dismiss()
+    }
 
     fun selectOnly(id: String, byClick: Boolean) {
         _clickSelection.update { byClick }
@@ -202,6 +208,15 @@ class SearchViewModel(
     }
 
     val downloadPrompt = DownloadPrompt(viewModelScope, fileRepository, transferRepository)
+
+    val folderMenu = FolderMenu(
+        scope = viewModelScope,
+        fileRepository = fileRepository,
+        trashRepository = trashRepository,
+        makeAvailableOffline = makeAvailableOffline,
+        downloadPrompt = downloadPrompt,
+        notify = notices::post
+    )
 
     fun downloadSelected() {
         val ids = selection.value.toList()

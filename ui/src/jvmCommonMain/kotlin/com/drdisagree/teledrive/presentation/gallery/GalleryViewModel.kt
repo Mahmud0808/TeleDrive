@@ -42,6 +42,7 @@ import com.drdisagree.teledrive.presentation.components.zoomedOut
 import com.drdisagree.teledrive.presentation.downloads.DownloadPrompt
 import com.drdisagree.teledrive.presentation.files.CutItems
 import com.drdisagree.teledrive.presentation.files.FileClipboard
+import com.drdisagree.teledrive.presentation.files.FolderMenu
 import com.drdisagree.teledrive.presentation.files.findFolders
 import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.presentation.preview.PreviewSequence
@@ -456,6 +457,15 @@ class GalleryViewModel(
 
     val downloadPrompt = DownloadPrompt(viewModelScope, fileRepository, transferRepository)
 
+    val folderMenu = FolderMenu(
+        scope = viewModelScope,
+        fileRepository = fileRepository,
+        trashRepository = trashRepository,
+        makeAvailableOffline = makeAvailableOffline,
+        downloadPrompt = downloadPrompt,
+        notify = { _messages.tryEmit(it) }
+    )
+
     fun downloadSelected() {
         val ids = selection.value.toList()
         clearSelection()
@@ -545,86 +555,6 @@ class GalleryViewModel(
 
     fun dismissFileInfo() {
         _fileInfo.value = null
-    }
-
-    private val _albumFolder = MutableStateFlow<DriveFolder?>(null)
-    val albumFolder: StateFlow<DriveFolder?> = _albumFolder.asStateFlow()
-
-    private val _albumRename = MutableStateFlow<DriveFolder?>(null)
-    val albumRename: StateFlow<DriveFolder?> = _albumRename.asStateFlow()
-
-    private val _albumInfo = MutableStateFlow<DriveFolder?>(null)
-    val albumInfo: StateFlow<DriveFolder?> = _albumInfo.asStateFlow()
-
-    fun openAlbumMenu(folderId: String) {
-        if (inCollection) return
-        viewModelScope.launch { _albumFolder.value = fileRepository.getFolder(folderId) }
-    }
-
-    fun dismissAlbumMenu() {
-        _albumFolder.value = null
-    }
-
-    fun downloadAlbum(folderId: String) {
-        viewModelScope.launch {
-            val ids = fileRepository.fileIdsInTree(folderId)
-            downloadPrompt.request(ids) { results ->
-                results.forEach { it.reportFailure() }
-
-                if (results.isNotEmpty()) {
-                    _messages.tryEmit(UiText.Resource(Res.string.files_queued_for_download, results.size))
-                }
-            }
-        }
-    }
-
-    fun setAlbumFavorite(folderId: String, favorite: Boolean) {
-        viewModelScope.launch { fileRepository.setFolderFavorite(folderId, favorite) }
-    }
-
-    fun setAlbumAvailableOffline(folderId: String, available: Boolean) {
-        viewModelScope.launch {
-            val queued = makeAvailableOffline(emptyList(), listOf(folderId), available)
-            if (queued > 0) {
-                _messages.tryEmit(UiText.Resource(Res.string.files_queued_for_download, queued))
-            }
-        }
-    }
-
-    fun setAlbumHidden(folderId: String, hidden: Boolean) {
-        viewModelScope.launch { fileRepository.setFolderHidden(folderId, hidden) }
-    }
-
-    fun setAlbumArchived(folderId: String, archived: Boolean) {
-        viewModelScope.launch { fileRepository.setFolderArchived(folderId, archived) }
-    }
-
-    fun requestAlbumRename(folder: DriveFolder) {
-        _albumRename.value = folder
-    }
-
-    fun dismissAlbumRename() {
-        _albumRename.value = null
-    }
-
-    fun confirmAlbumRename(newName: String) {
-        val folder = _albumRename.value ?: return
-        _albumRename.value = null
-        viewModelScope.launch { fileRepository.renameFolder(folder.id, newName).reportFailure() }
-    }
-
-    fun trashAlbum(folderId: String) {
-        viewModelScope.launch { trashRepository.moveFolderToTrash(folderId).reportFailure() }
-    }
-
-    fun showAlbumInfo(folder: DriveFolder) {
-        viewModelScope.launch {
-            _albumInfo.value = folder.copy(sizeBytes = fileRepository.folderSize(folder.id))
-        }
-    }
-
-    fun dismissAlbumInfo() {
-        _albumInfo.value = null
     }
 
     fun dismissRename() {
