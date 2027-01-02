@@ -104,6 +104,7 @@ class TdLibTelegramClient(
                 }
 
                 _authState.value = TelegramAuthState.Initializing
+                _connectionState.value = TelegramConnectionState.CONNECTING
                 parametersReady = false
                 client = createClient()
             }
@@ -229,6 +230,11 @@ class TdLibTelegramClient(
         }
     }
 
+    private fun failStart(message: String) {
+        _authState.value = TelegramAuthState.Failed(message)
+        _connectionState.value = TelegramConnectionState.FAILED
+    }
+
     private suspend fun sendTdlibParameters() {
         val creds = credentials ?: return
 
@@ -241,7 +247,7 @@ class TdLibTelegramClient(
         }
 
         if (activeClient == null) {
-            _authState.value = TelegramAuthState.Failed("Telegram client did not start")
+            failStart("Telegram client did not start")
             return
         }
 
@@ -272,7 +278,7 @@ class TdLibTelegramClient(
                     base.deleteRecursively()
                     scope.launch { sendTdlibParameters() }
                 } else {
-                    _authState.value = TelegramAuthState.Failed(result.message)
+                    failStart(result.message)
                 }
             } else {
                 parametersReady = true

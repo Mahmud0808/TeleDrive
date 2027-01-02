@@ -111,6 +111,7 @@ class DesktopTelegramClient(
                 }
 
                 _authState.value = TelegramAuthState.Initializing
+                _connectionState.value = TelegramConnectionState.CONNECTING
                 parametersReady = false
                 client = createClient()
             }
@@ -245,6 +246,11 @@ class DesktopTelegramClient(
         }
     }
 
+    private fun failStart(message: String) {
+        _authState.value = TelegramAuthState.Failed(message)
+        _connectionState.value = TelegramConnectionState.FAILED
+    }
+
     private suspend fun sendTdlibParameters() {
         val creds = credentials ?: return
         var activeClient = client
@@ -257,7 +263,7 @@ class DesktopTelegramClient(
         }
 
         if (activeClient == null) {
-            _authState.value = TelegramAuthState.Failed("Telegram client did not start")
+            failStart("Telegram client did not start")
             return
         }
 
@@ -281,14 +287,16 @@ class DesktopTelegramClient(
 
         activeClient.send(parameters) { result ->
             if (result is TdApi.Error) {
-                SafeLog.e(TAG, "SetTdlibParameters failed: ${result.code}")
+                val inUse = result.message.contains(SESSION_IN_USE, ignoreCase = true)
+                SafeLog.e(TAG, "SetTdlibParameters failed: ${result.code}, session in use: $inUse")
+
                 if (result.code == WRONG_DATABASE_KEY_CODE && !databaseDropped) {
                     databaseDropped = true
                     SafeLog.w(TAG, "Dropping a session database this device cannot open")
                     base.deleteRecursively()
                     scope.launch { sendTdlibParameters() }
                 } else {
-                    _authState.value = TelegramAuthState.Failed(result.message)
+                    failStart(result.message)
                 }
             } else {
                 parametersReady = true
@@ -1563,6 +1571,7 @@ class DesktopTelegramClient(
         private const val MAX_LABEL_LENGTH = 48
         private const val STORAGE_CHAT_TITLE = "TeleDrive"
         private const val WRONG_DATABASE_KEY_CODE = 401
+        private const val SESSION_IN_USE = "already in use"
         private const val CLOSE_WAIT_LIMIT_MS = 5_000L
         private const val PREVIEW_PRIORITY = 1
         const val STORAGE_CHAT_MARKER = "#teledrive-storage"

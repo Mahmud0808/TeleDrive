@@ -345,6 +345,7 @@
     </plurals>
     <string name="home_status_connected">Connesso</string>
     <string name="home_status_connecting">Connessione in corso…</string>
+    <string name="home_status_failed">Impossibile avviare Telegram. Riavvia TeleDrive.</string>
     <string name="home_status_offline">Offline</string>
     <string name="home_status_rebuilding">Ricostruzione dell'indice in corso…</string>
     <string name="home_status_syncing">Sincronizzazione in corso…</string>

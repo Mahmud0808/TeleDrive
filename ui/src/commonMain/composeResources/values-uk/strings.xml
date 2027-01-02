@@ -397,6 +397,7 @@
     </plurals>
     <string name="home_status_connected">Підключено</string>
     <string name="home_status_connecting">Підключення…</string>
+    <string name="home_status_failed">Не вдалося запустити Telegram. Перезапустіть TeleDrive.</string>
     <string name="home_status_offline">Офлайн</string>
     <string name="home_status_rebuilding">Перебудова індексу…</string>
     <string name="home_status_syncing">Синхронізація…</string>

@@ -319,6 +319,7 @@
     </plurals>
     <string name="home_status_connected">연결됨</string>
     <string name="home_status_connecting">연결 중…</string>
+    <string name="home_status_failed">Telegram을 시작할 수 없습니다. TeleDrive를 다시 시작하세요.</string>
     <string name="home_status_offline">오프라인</string>
     <string name="home_status_rebuilding">색인 다시 만드는 중…</string>
     <string name="home_status_syncing">동기화 중…</string>

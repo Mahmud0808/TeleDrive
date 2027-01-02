@@ -345,6 +345,7 @@
     </plurals>
     <string name="home_status_connected">Bağlandı</string>
     <string name="home_status_connecting">Bağlanıyor…</string>
+    <string name="home_status_failed">Telegram başlatılamadı. TeleDrive'ı yeniden başlatın.</string>
     <string name="home_status_offline">Çevrimdışı</string>
     <string name="home_status_rebuilding">Dizin yeniden oluşturuluyor…</string>
     <string name="home_status_syncing">Senkronize ediliyor…</string>

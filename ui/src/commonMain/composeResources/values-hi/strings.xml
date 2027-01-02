@@ -345,6 +345,7 @@
     </plurals>
     <string name="home_status_connected">कनेक्ट है</string>
     <string name="home_status_connecting">कनेक्ट हो रहा है…</string>
+    <string name="home_status_failed">Telegram शुरू नहीं हो सका। TeleDrive को फिर से शुरू करें।</string>
     <string name="home_status_offline">ऑफ़लाइन</string>
     <string name="home_status_rebuilding">इंडेक्स फिर से बन रहा है…</string>
     <string name="home_status_syncing">सिंक हो रहा है…</string>

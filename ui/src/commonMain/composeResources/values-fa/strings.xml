@@ -345,6 +345,7 @@
     </plurals>
     <string name="home_status_connected">متصل</string>
     <string name="home_status_connecting">در حال اتصال…</string>
+    <string name="home_status_failed">Telegram اجرا نشد. TeleDrive را دوباره باز کنید.</string>
     <string name="home_status_offline">آفلاین</string>
     <string name="home_status_rebuilding">در حال بازسازی فهرست…</string>
     <string name="home_status_syncing">در حال همگام‌سازی…</string>
