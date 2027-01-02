@@ -176,6 +176,7 @@ fun FileSystemFolderPickerDialog(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
+                                    .horizontalFadingEdges(chipsScroll)
                                     .horizontalScroll(chipsScroll)
                                     .padding(bottom = 8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
