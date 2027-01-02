@@ -31,6 +31,7 @@ import com.drdisagree.teledrive.core.media.ThumbnailStore
 import com.drdisagree.teledrive.core.media.thumbnailCacheKey
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
+import com.drdisagree.teledrive.core.update.AppUpdater
 import com.drdisagree.teledrive.core.update.UpdateNotices
 import com.drdisagree.teledrive.data.repository.FolderOwnershipRepair
 import com.drdisagree.teledrive.data.repository.FileTypeRepair
@@ -52,6 +53,7 @@ import com.drdisagree.teledrive.desktop.ui.FullscreenController
 import com.drdisagree.teledrive.desktop.ui.LocalFullscreenController
 import com.drdisagree.teledrive.desktop.ui.ProvideDesktopPlatformActions
 import com.drdisagree.teledrive.desktop.ui.drawable
+import com.drdisagree.teledrive.desktop.update.UpdateQuitSignal
 import com.drdisagree.teledrive.desktop.window.WindowsFullscreen
 import com.drdisagree.teledrive.desktop.window.WindowsTitleBar
 import com.drdisagree.teledrive.domain.model.AppTheme
@@ -119,6 +121,7 @@ fun main(args: Array<String>) {
     )
 
     backgroundScope.launch {
+        getKoin().get<AppUpdater>().cleanupOnStart()
         runCatching { getKoin().get<FileTypeRepair>().run() }
         runCatching { getKoin().get<TransferRepository>().recoverOrphanedTransfers() }
         runCatching { getKoin().get<FileRepository>().sweepImportOrphans() }
@@ -164,6 +167,10 @@ fun main(args: Array<String>) {
 
         LaunchedEffect(Unit) {
             instanceSignal.showRequests().collect { showWindow() }
+        }
+
+        LaunchedEffect(Unit) {
+            getKoin().get<UpdateQuitSignal>().requests.collect { exitApplication() }
         }
 
         LaunchedEffect(Unit) {

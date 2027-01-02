@@ -1058,6 +1058,15 @@
     <string name="about_update_later">Sonra</string>
     <string name="about_update_ready">%1$s sürümü indirilmeye hazır</string>
     <string name="about_update_title">%1$s sürümüne güncelle</string>
+    <string name="about_update_releases_page">Sürümler sayfası</string>
+    <string name="about_update_downloading">İndiriliyor: %1$s / %2$s</string>
+    <string name="about_update_install">Yükle</string>
+    <string name="about_update_ready_install">%1$s yüklemeye hazır</string>
+    <string name="about_update_transfers_note">Etkin aktarımlar duraklatılacak ve uygulamayı bir sonraki açışınızda devam edecek.</string>
+    <string name="about_update_quits_note">Bu güncellemeyi yüklemek için TeleDrive kapatılacak.</string>
+    <string name="about_update_error_verify">İndirilen dosya doğrulanamadı ve silindi.</string>
+    <string name="about_update_error_failed">Güncelleme indirilemedi</string>
+    <string name="about_update_error_install">Yükleyici açılamadı</string>
     <string name="about_version">Sürüm %1$s</string>
 
     <!-- Snackbar messages -->

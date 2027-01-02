@@ -1031,6 +1031,15 @@
     <string name="about_update_later">Để sau</string>
     <string name="about_update_ready">Phiên bản %1$s đã sẵn sàng để tải xuống</string>
     <string name="about_update_title">Cập nhật lên %1$s</string>
+    <string name="about_update_releases_page">Trang phát hành</string>
+    <string name="about_update_downloading">Đang tải xuống: %1$s / %2$s</string>
+    <string name="about_update_install">Cài đặt</string>
+    <string name="about_update_ready_install">Sẵn sàng cài đặt %1$s</string>
+    <string name="about_update_transfers_note">Các quá trình truyền đang hoạt động sẽ tạm dừng và tiếp tục vào lần mở ứng dụng tiếp theo.</string>
+    <string name="about_update_quits_note">TeleDrive sẽ đóng để cài đặt bản cập nhật này.</string>
+    <string name="about_update_error_verify">Không thể xác minh tệp đã tải xuống và tệp đã bị xóa.</string>
+    <string name="about_update_error_failed">Không thể tải xuống bản cập nhật</string>
+    <string name="about_update_error_install">Không thể mở trình cài đặt</string>
     <string name="about_version">Phiên bản %1$s</string>
 
     <!-- Snackbar messages -->

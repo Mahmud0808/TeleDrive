@@ -1058,6 +1058,15 @@
     <string name="about_update_later">אחר כך</string>
     <string name="about_update_ready">גרסה %1$s מוכנה להורדה</string>
     <string name="about_update_title">עדכון ל-%1$s</string>
+    <string name="about_update_releases_page">עמוד הגרסאות</string>
+    <string name="about_update_downloading">מוריד: %1$s / %2$s</string>
+    <string name="about_update_install">התקנה</string>
+    <string name="about_update_ready_install">מוכן להתקנת %1$s</string>
+    <string name="about_update_transfers_note">העברות פעילות יושהו וימשיכו בפעם הבאה שתפתח את האפליקציה.</string>
+    <string name="about_update_quits_note">TeleDrive ייסגר כדי להתקין את העדכון הזה.</string>
+    <string name="about_update_error_verify">לא ניתן לאמת את הקובץ שהורד והוא נמחק.</string>
+    <string name="about_update_error_failed">לא ניתן להוריד את העדכון</string>
+    <string name="about_update_error_install">לא ניתן לפתוח את המתקין</string>
     <string name="about_version">גרסה %1$s</string>
 
     <!-- Snackbar messages -->

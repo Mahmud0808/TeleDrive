@@ -13,6 +13,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramClient
 import com.drdisagree.teledrive.core.publish.PublishScheduler
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
 import com.drdisagree.teledrive.core.transfer.MediaStoreWatcher
+import com.drdisagree.teledrive.core.update.AppUpdater
 import com.drdisagree.teledrive.di.appModules
 import com.drdisagree.teledrive.data.repository.FolderOwnershipRepair
 import com.drdisagree.teledrive.data.repository.FileTypeRepair
@@ -59,6 +60,8 @@ class TeleDriveApplication : Application(), SingletonImageLoader.Factory {
 
     private val telegramClient: TelegramClient by inject()
 
+    private val appUpdater: AppUpdater by inject()
+
     private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     override fun newImageLoader(context: PlatformContext): ImageLoader = imageLoader
@@ -86,6 +89,7 @@ class TeleDriveApplication : Application(), SingletonImageLoader.Factory {
         debugLogController.start(applicationScope, alwaysVerbose = BuildConfig.DEBUG)
 
         applicationScope.launch {
+            appUpdater.cleanupOnStart()
             runCatching { fileTypeRepair.run() }
             transferRepository.recoverOrphanedTransfers()
             fileRepository.sweepImportOrphans()

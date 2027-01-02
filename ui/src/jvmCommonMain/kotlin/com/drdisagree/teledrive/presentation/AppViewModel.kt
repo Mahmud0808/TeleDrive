@@ -6,9 +6,10 @@ import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.security.AppLockManager
 import com.drdisagree.teledrive.core.telegram.TelegramAuthState
 import com.drdisagree.teledrive.core.transfer.DamagedUploads
-import com.drdisagree.teledrive.core.update.AppRelease
+import com.drdisagree.teledrive.core.update.AppUpdater
 import com.drdisagree.teledrive.core.update.UpdateChecker
 import com.drdisagree.teledrive.core.update.UpdateNotices
+import com.drdisagree.teledrive.core.update.UpdateSession
 import com.drdisagree.teledrive.data.repository.LocalDataWiper
 import com.drdisagree.teledrive.domain.model.BackupTrigger
 import com.drdisagree.teledrive.domain.model.LayoutDensity
@@ -57,6 +58,7 @@ class AppViewModel(
     private val appLockManager: AppLockManager,
     private val localDataWiper: LocalDataWiper,
     private val updateChecker: UpdateChecker,
+    private val appUpdater: AppUpdater,
     private val damagedUploads: DamagedUploads,
     private val powerSaveMonitor: PowerSaveMonitor,
     private val updateNotices: UpdateNotices,
@@ -74,8 +76,7 @@ class AppViewModel(
     private val _driveMissing = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val driveMissing = _driveMissing.asSharedFlow()
 
-    private val _pendingUpdate = MutableStateFlow<AppRelease?>(null)
-    val pendingUpdate: StateFlow<AppRelease?> = _pendingUpdate.asStateFlow()
+    val updateSession: StateFlow<UpdateSession?> = appUpdater.session
 
     private val _switchingDrive = MutableStateFlow(false)
     val switchingDrive: StateFlow<Boolean> = _switchingDrive.asStateFlow()
@@ -142,7 +143,7 @@ class AppViewModel(
         checkForUpdate()
 
         updateNotices.found
-            .onEach { release -> _pendingUpdate.value = release }
+            .onEach { release -> appUpdater.offer(release) }
             .launchIn(viewModelScope)
 
         telegramAuthRepository.sessionRevoked
@@ -234,8 +235,12 @@ class AppViewModel(
 
             val release = updateChecker.newerRelease().getOrElse { return@launch }
             settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }
-            if (!force && release?.version == prefs.skippedUpdateVersion) return@launch
-            _pendingUpdate.value = release
+            if (release == null) {
+                appUpdater.cleanupAll()
+                return@launch
+            }
+            if (!force && release.version == prefs.skippedUpdateVersion) return@launch
+            appUpdater.offer(release)
         }
     }
 
@@ -280,9 +285,7 @@ class AppViewModel(
         }
     }
 
-    fun dismissUpdate() {
-        _pendingUpdate.value = null
-    }
+    fun dismissUpdate() = appUpdater.hideDialog()
 
     fun dismissDamagedUploads() = damagedUploads.dismiss()
 

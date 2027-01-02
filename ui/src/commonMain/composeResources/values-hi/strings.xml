@@ -1058,6 +1058,15 @@
     <string name="about_update_later">बाद में</string>
     <string name="about_update_ready">वर्शन %1$s डाउनलोड के लिए तैयार है</string>
     <string name="about_update_title">%1$s पर अपडेट करें</string>
+    <string name="about_update_releases_page">रिलीज़ पेज</string>
+    <string name="about_update_downloading">डाउनलोड हो रहा है: %1$s / %2$s</string>
+    <string name="about_update_install">इंस्टॉल करें</string>
+    <string name="about_update_ready_install">%1$s इंस्टॉल करने के लिए तैयार है</string>
+    <string name="about_update_transfers_note">चल रहे ट्रांसफ़र रुक जाएंगे और अगली बार ऐप खोलने पर जारी रहेंगे।</string>
+    <string name="about_update_quits_note">यह अपडेट इंस्टॉल करने के लिए TeleDrive बंद हो जाएगा।</string>
+    <string name="about_update_error_verify">डाउनलोड की गई फ़ाइल सत्यापित नहीं हो सकी और हटा दी गई।</string>
+    <string name="about_update_error_failed">अपडेट डाउनलोड नहीं हो सका</string>
+    <string name="about_update_error_install">इंस्टॉलर नहीं खुल सका</string>
     <string name="about_version">वर्शन %1$s</string>
 
     <!-- Snackbar messages -->

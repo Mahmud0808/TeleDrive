@@ -1031,6 +1031,15 @@
     <string name="about_update_later">稍后</string>
     <string name="about_update_ready">版本 %1$s 可供下载</string>
     <string name="about_update_title">更新到 %1$s</string>
+    <string name="about_update_releases_page">发布页面</string>
+    <string name="about_update_downloading">正在下载：%1$s / %2$s</string>
+    <string name="about_update_install">安装</string>
+    <string name="about_update_ready_install">已准备好安装 %1$s</string>
+    <string name="about_update_transfers_note">正在进行的传输将暂停，并在下次打开应用时继续。</string>
+    <string name="about_update_quits_note">TeleDrive 将关闭以安装此更新。</string>
+    <string name="about_update_error_verify">无法验证下载的文件，已将其删除。</string>
+    <string name="about_update_error_failed">无法下载更新</string>
+    <string name="about_update_error_install">无法打开安装程序</string>
     <string name="about_version">版本 %1$s</string>
 
     <!-- Snackbar messages -->

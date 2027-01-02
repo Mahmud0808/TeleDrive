@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Autorenew
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Coffee
 import androidx.compose.material.icons.filled.Update
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
@@ -41,21 +42,26 @@ import com.drdisagree.teledrive.resources.about_source_code_summary
 import com.drdisagree.teledrive.resources.about_tagline
 import com.drdisagree.teledrive.resources.about_telegram
 import com.drdisagree.teledrive.resources.about_telegram_summary
+import com.drdisagree.teledrive.resources.about_update_downloading
 import com.drdisagree.teledrive.resources.about_update_ready
+import com.drdisagree.teledrive.resources.about_update_ready_install
 import com.drdisagree.teledrive.resources.about_version
 import com.drdisagree.teledrive.resources.app_name
 import com.drdisagree.teledrive.core.update.AppLinks
+import com.drdisagree.teledrive.core.update.UpdateSession
+import com.drdisagree.teledrive.core.update.UpdateState as AppUpdateState
+import com.drdisagree.teledrive.presentation.common.Formatters
+import com.drdisagree.teledrive.presentation.components.updateFailureText
 import com.drdisagree.teledrive.presentation.platform.LocalAppIcon
 import com.drdisagree.teledrive.presentation.platform.LocalAppVersion
 import com.drdisagree.teledrive.presentation.platform.LocalUrlOpener
-import com.drdisagree.teledrive.presentation.components.UpdateDialog
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
     val urlOpener = LocalUrlOpener.current
-    val updateState by viewModel.updateState.collectAsStateWithLifecycle()
-    val checking = updateState is UpdateState.Checking
+    val checking by viewModel.checkingForUpdate.collectAsStateWithLifecycle()
+    val updateSession by viewModel.updateSession.collectAsStateWithLifecycle()
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -94,22 +100,44 @@ fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
     SettingsSectionTitle(stringResource(Res.string.about_section_updates))
     SettingsGroup {
         add {
+            val session = updateSession
+            val downloading = session?.state as? AppUpdateState.Downloading
             SettingsClickRow(
                 title = stringResource(Res.string.about_check_updates),
                 icon = Icons.Filled.Update,
-                subtitle = when (val current = updateState) {
-                    is UpdateState.Available -> stringResource(
-                        Res.string.about_update_ready,
-                        current.release.version
-                    )
-
-                    UpdateState.Checking -> stringResource(Res.string.about_checking)
-                    UpdateState.Idle -> stringResource(Res.string.about_check_updates_summary)
+                subtitle = updateRowSubtitle(checking, session),
+                onClick = {
+                    val state = session?.state
+                    if (state is AppUpdateState.Downloading ||
+                        state is AppUpdateState.Ready ||
+                        state is AppUpdateState.Failed
+                    ) {
+                        viewModel.openUpdateDialog()
+                    } else if (!checking) {
+                        viewModel.checkForUpdates()
+                    }
                 },
-                onClick = { if (!checking) viewModel.checkForUpdates() },
-                trailing = if (checking) {
-                    { LoadingIndicator(modifier = Modifier.size(24.dp)) }
-                } else null
+                trailing = when {
+                    checking -> {
+                        { LoadingIndicator(modifier = Modifier.size(24.dp)) }
+                    }
+                    downloading != null -> {
+                        {
+                            val progress = if (downloading.totalBytes > 0L) {
+                                (downloading.downloadedBytes.toFloat() / downloading.totalBytes.toFloat())
+                                    .coerceIn(0f, 1f)
+                            } else {
+                                0f
+                            }
+                            CircularProgressIndicator(
+                                progress = { progress },
+                                modifier = Modifier.size(24.dp),
+                                strokeWidth = 2.5.dp
+                            )
+                        }
+                    }
+                    else -> null
+                }
             )
         }
 
@@ -155,17 +183,26 @@ fun AboutSection(state: SettingsUiState, viewModel: SettingsViewModel) {
             )
         }
     }
+}
 
-    (updateState as? UpdateState.Available)?.let { available ->
-        UpdateDialog(
-            currentVersion = LocalAppVersion.current,
-            onOpenUrl = urlOpener::open,
-            release = available.release,
-            onDownload = {
-                viewModel.dismissUpdate()
-                urlOpener.open(available.release.pageUrl)
-            },
-            onDismiss = viewModel::dismissUpdate
+@Composable
+private fun updateRowSubtitle(checking: Boolean, session: UpdateSession?): String = when {
+    checking -> stringResource(Res.string.about_checking)
+    session == null -> stringResource(Res.string.about_check_updates_summary)
+    else -> when (val current = session.state) {
+        is AppUpdateState.Downloading -> stringResource(
+            Res.string.about_update_downloading,
+            Formatters.bytes(current.downloadedBytes),
+            Formatters.bytes(current.totalBytes)
+        )
+        is AppUpdateState.Ready -> stringResource(
+            Res.string.about_update_ready_install,
+            session.release.version
+        )
+        is AppUpdateState.Failed -> updateFailureText(current.reason)
+        AppUpdateState.Available -> stringResource(
+            Res.string.about_update_ready,
+            session.release.version
         )
     }
 }

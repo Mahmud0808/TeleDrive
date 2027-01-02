@@ -24,6 +24,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drdisagree.teledrive.core.files.PendingShare
 import com.drdisagree.teledrive.core.security.AppLockManager
+import com.drdisagree.teledrive.core.update.AppUpdater
 import com.drdisagree.teledrive.domain.model.AppLanguage
 import com.drdisagree.teledrive.domain.model.AppTheme
 import com.drdisagree.teledrive.presentation.applock.HiddenLock
@@ -67,6 +68,7 @@ fun TeleDriveApp(
     val latestState by viewModel.uiState.collectAsState()
     val hiddenLocked = state.hiddenLocked || latestState.hiddenLocked
     val appLockManager = koinInject<AppLockManager>()
+    val appUpdater = koinInject<AppUpdater>()
     val hiddenLock = remember(hiddenLocked, appLockManager) {
         HiddenLock(
             locked = hiddenLocked,
@@ -96,7 +98,7 @@ fun TeleDriveApp(
         AppTheme.SYSTEM -> systemDarkTheme()
     }
 
-    val pendingUpdate by viewModel.pendingUpdate.collectAsStateWithLifecycle()
+    val updateSession by viewModel.updateSession.collectAsStateWithLifecycle()
     val sessionBroken by viewModel.sessionBroken.collectAsStateWithLifecycle()
     val sessionRevoked by viewModel.sessionRevoked.collectAsStateWithLifecycle()
     val damagedUploadNames by viewModel.damagedUploadNames.collectAsStateWithLifecycle()
@@ -200,15 +202,15 @@ fun TeleDriveApp(
                 )
             }
 
-            pendingUpdate?.takeIf { !state.loading && !state.locked }?.let { release ->
+            updateSession?.takeIf { !state.loading && !state.locked && it.dialogVisible }?.let { session ->
                 UpdateDialog(
+                    session = session,
                     currentVersion = LocalAppVersion.current,
                     onOpenUrl = urlOpener::open,
-                    release = release,
-                    onDownload = {
-                        viewModel.dismissUpdate()
-                        urlOpener.open(release.pageUrl)
-                    },
+                    onDownload = appUpdater::startDownload,
+                    onCancel = appUpdater::cancelDownload,
+                    onRetry = appUpdater::startDownload,
+                    onInstall = appUpdater::install,
                     onDismiss = viewModel::dismissUpdate
                 )
             }

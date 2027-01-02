@@ -15,7 +15,9 @@ import com.drdisagree.teledrive.core.telegram.TelegramUser
 import com.drdisagree.teledrive.core.transfer.BackupGate
 import com.drdisagree.teledrive.core.transfer.MaintenanceScheduler
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
+import com.drdisagree.teledrive.core.update.AppUpdater
 import com.drdisagree.teledrive.core.update.UpdateChecker
+import com.drdisagree.teledrive.core.update.UpdateSession
 import com.drdisagree.teledrive.data.repository.LocalDataWiper
 import com.drdisagree.teledrive.domain.model.BackupTrigger
 import com.drdisagree.teledrive.domain.model.DriveChannel
@@ -82,6 +84,7 @@ class SettingsViewModel(
     private val transferScheduler: TransferScheduler,
     val permissionChecker: PermissionChecker,
     private val updateChecker: UpdateChecker,
+    private val appUpdater: AppUpdater,
     private val debugLogRecorder: DebugLogRecorder,
     private val spaceCleanupScheduler: SpaceCleanupScheduler,
     private val transferRepository: TransferRepository,
@@ -91,8 +94,10 @@ class SettingsViewModel(
 
     private val user = MutableStateFlow<TelegramUser?>(null)
 
-    private val _updateState = MutableStateFlow<UpdateState>(UpdateState.Idle)
-    val updateState: StateFlow<UpdateState> = _updateState.asStateFlow()
+    private val _checkingForUpdate = MutableStateFlow(false)
+    val checkingForUpdate: StateFlow<Boolean> = _checkingForUpdate.asStateFlow()
+
+    val updateSession: StateFlow<UpdateSession?> = appUpdater.session
 
     private val _messages = MutableSharedFlow<UiText>(extraBufferCapacity = 8)
     val messages = _messages.asSharedFlow()
@@ -425,32 +430,31 @@ class SettingsViewModel(
     }
 
     fun checkForUpdates() {
-        if (_updateState.value is UpdateState.Checking) return
+        if (_checkingForUpdate.value) return
 
         viewModelScope.launch {
-            _updateState.value = UpdateState.Checking
+            _checkingForUpdate.value = true
 
             val release = updateChecker.newerRelease().getOrElse {
                 _messages.tryEmit(UiText.Resource(Res.string.about_update_check_failed))
-                _updateState.value = UpdateState.Idle
+                _checkingForUpdate.value = false
                 return@launch
             }
 
             settingsRepository.update { it.copy(notifiedUpdateVersion = release?.version ?: "") }
             settingsRepository.update { it.copy(lastUpdateCheckAt = System.currentTimeMillis()) }
 
-            _updateState.value = if (release == null) {
+            if (release == null) {
+                appUpdater.cleanupAll()
                 _messages.tryEmit(UiText.Resource(Res.string.about_no_update))
-                UpdateState.Idle
             } else {
-                UpdateState.Available(release)
+                appUpdater.offer(release)
             }
+            _checkingForUpdate.value = false
         }
     }
 
-    fun dismissUpdate() {
-        _updateState.value = UpdateState.Idle
-    }
+    fun openUpdateDialog() = appUpdater.showDialog()
 
     fun shareDebugLog() {
         viewModelScope.launch {

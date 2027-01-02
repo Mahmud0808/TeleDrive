@@ -1058,6 +1058,15 @@
     <string name="about_update_later">Later</string>
     <string name="about_update_ready">Version %1$s is ready to download</string>
     <string name="about_update_title">Update to %1$s</string>
+    <string name="about_update_releases_page">Releases page</string>
+    <string name="about_update_downloading">Downloading: %1$s / %2$s</string>
+    <string name="about_update_install">Install</string>
+    <string name="about_update_ready_install">Ready to install %1$s</string>
+    <string name="about_update_transfers_note">Active transfers will pause and continue next time you open the app.</string>
+    <string name="about_update_quits_note">TeleDrive will close to install this update.</string>
+    <string name="about_update_error_verify">The downloaded file couldn't be verified and was deleted.</string>
+    <string name="about_update_error_failed">Couldn't download the update</string>
+    <string name="about_update_error_install">Couldn't open the installer</string>
     <string name="about_version">Version %1$s</string>
 
     <!-- Snackbar messages -->
