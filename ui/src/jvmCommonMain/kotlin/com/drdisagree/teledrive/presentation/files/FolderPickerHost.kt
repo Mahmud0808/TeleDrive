@@ -69,7 +69,10 @@ internal fun FolderPickerHost(
             }
 
             paths.map { path ->
-                FolderMatch(path.last(), path.dropLast(1).joinToString(" / ") { it.name })
+                FolderMatch(
+                    folder = path.last().copy(isArchived = path.any { it.isArchived }),
+                    location = path.dropLast(1).joinToString(" / ") { it.name }
+                )
             }
         },
         onCreateFolder = { parentId, name ->

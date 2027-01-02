@@ -28,7 +28,7 @@ class FolderPickerHostTest {
     private val photos = folder("photos", null)
     private val trips = folder("trips", "photos")
     private val italy = folder("italy", "trips")
-    private val folders = listOf(photos, trips, italy)
+    private val folders = mutableListOf(photos, trips, italy)
     private val confirmed = mutableListOf<String?>()
 
     private fun show(excluded: Set<String> = emptySet()) = rule.setContent {
@@ -112,6 +112,22 @@ class FolderPickerHostTest {
         rule.onNodeWithText("Move here").performClick()
 
         assertEquals(listOf<String?>("photos"), confirmed)
+    }
+
+    @Test
+    fun `hidden and archived folders are marked in the list and in search`() {
+        folders[0] = photos.copy(isArchived = true)
+        folders += folder("private", null).copy(isHidden = true)
+        show()
+
+        waitFor("photos")
+        rule.onNodeWithContentDescription("Archived").assertExists()
+        rule.onNodeWithContentDescription("Hidden").assertExists()
+
+        search("ital")
+        waitFor("photos / trips")
+
+        rule.onNodeWithContentDescription("Archived").assertExists()
     }
 
     private fun pathOf(folder: DriveFolder): List<DriveFolder> =
