@@ -282,7 +282,7 @@ class OnboardingViewModel(
     }
 
     private suspend fun loadOrCreateDrive() {
-        val refreshed = channelRepository.refresh()
+        val refreshed = channelRepository.refresh(namedFirst = true)
         refreshed.errorOrNull()?.let { error ->
             showDriveFailure(error)
             return
@@ -298,7 +298,7 @@ class OnboardingViewModel(
                 is AppResult.Failure -> failure = result.error.toUiText()
             }
 
-            val afterCreate = channelRepository.refresh()
+            val afterCreate = channelRepository.refresh(namedFirst = true)
             afterCreate.errorOrNull()?.let { error ->
                 showDriveFailure(error)
                 return
@@ -405,7 +405,7 @@ class OnboardingViewModel(
             )
 
             syncRepository.fullResync()
-            channelRepository.refresh()
+            channelRepository.refresh(namedFirst = true)
             settingsRepository.preferences.first().storageChatId?.let { chatId ->
                 channelRepository.setBackupFolders(chatId, folders)
             }

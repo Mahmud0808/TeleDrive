@@ -20,6 +20,7 @@ import kotlinx.coroutines.test.setMain
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -75,7 +76,11 @@ class OnboardingViewModelTest {
     ) : ChannelRepository by unused() {
         var createCalls = 0
 
-        override suspend fun refresh(): AppResult<List<DriveChannel>> = refreshResult
+        override suspend fun refresh(namedFirst: Boolean): AppResult<List<DriveChannel>> {
+            assertTrue(namedFirst)
+
+            return refreshResult
+        }
 
         override suspend fun create(label: String): AppResult<DriveChannel> {
             createCalls++

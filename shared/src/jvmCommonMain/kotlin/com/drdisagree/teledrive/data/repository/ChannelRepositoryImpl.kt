@@ -52,8 +52,8 @@ class ChannelRepositoryImpl(
         channels.map { channel -> channel.toDomain(activeId, locked[channel.chatId] ?: 0) }
     }
 
-    override suspend fun refresh(): AppResult<List<DriveChannel>> = runTelegram {
-        val remote = discoverChannels()
+    override suspend fun refresh(namedFirst: Boolean): AppResult<List<DriveChannel>> = runTelegram {
+        val remote = discoverChannels(namedFirst)
             ?: return@runTelegram AppResult.Failure(
                 AppError.TelegramError(TelegramException.TIMEOUT_CODE, "Telegram did not respond")
             )
@@ -107,10 +107,10 @@ class ChannelRepositoryImpl(
      * Right after sign in TDLib has not loaded the chat list, so discovery retries until every
      * known drive is found.
      */
-    private suspend fun discoverChannels(): List<StorageChannel>? {
+    private suspend fun discoverChannels(namedFirst: Boolean): List<StorageChannel>? {
         val knownIds = channelDao.all().map { it.chatId }
         val found = try {
-            scanForChannels(knownIds)
+            scanForChannels(knownIds, namedFirst)
         } catch (e: TelegramException) {
             if (!e.isTimeout) throw e
             SafeLog.w(TAG, "Telegram stopped answering during drive discovery")
@@ -121,14 +121,17 @@ class ChannelRepositoryImpl(
         return found
     }
 
-    private suspend fun scanForChannels(knownIds: List<Long>): List<StorageChannel> {
-        var pass = telegramClient.listStorageChannels(knownIds)
+    private suspend fun scanForChannels(
+        knownIds: List<Long>,
+        namedFirst: Boolean
+    ): List<StorageChannel> {
+        var pass = telegramClient.listStorageChannels(knownIds, namedFirst)
 
         repeat(DISCOVERY_RETRIES) {
             if (pass.isEmpty() || pass.map { it.chatId }.containsAll(knownIds)) return pass
 
             delay(DISCOVERY_RETRY_MS.milliseconds)
-            pass = telegramClient.listStorageChannels(knownIds)
+            pass = telegramClient.listStorageChannels(knownIds, namedFirst)
         }
 
         return pass

@@ -728,16 +728,20 @@ class DesktopTelegramClient(
      * Also adopts an own private channel with the drive title whose description never took, and
      * writes the marker back.
      */
-    override suspend fun listStorageChannels(knownChatIds: List<Long>): List<StorageChannel> {
+    override suspend fun listStorageChannels(
+        knownChatIds: List<Long>,
+        namedFirst: Boolean
+    ): List<StorageChannel> {
         awaitAuthorized()
 
         val known = validateCandidates(knownChatIds.toSet())
         val knownIds = known.map { it.chatId }.toSet()
 
-        val candidates = everyChatId()
-        val discovered = validateCandidates(
-            candidates.filterNot { it in knownIds }.toSet()
-        )
+        val candidates = everyChatId() - knownIds
+        val discovered = discoverDrives(
+            namedFirst = namedFirst,
+            hasNamedDrive = known.any { isDriveTitle(it.title) }
+        ) { namedOnly -> validateCandidates(candidates, namedOnly) }
 
         return (known + discovered)
             .sortedByDescending { it.documentCount }
@@ -762,7 +766,10 @@ class DesktopTelegramClient(
         searched.await()?.chatIds?.toSet().orEmpty() + listed
     }
 
-    private suspend fun validateCandidates(candidates: Set<Long>): List<StorageChannel> =
+    private suspend fun validateCandidates(
+        candidates: Set<Long>,
+        namedOnly: Boolean = false
+    ): List<StorageChannel> =
         candidates.mapNotNull { chatId ->
             nullIfInaccessible {
                 val chat = send<TdApi.Chat>(TdApi.GetChat(chatId))
@@ -770,6 +777,7 @@ class DesktopTelegramClient(
                     ?: return@nullIfInaccessible null
 
                 if (!type.isChannel) return@nullIfInaccessible null
+                if (namedOnly && !isDriveTitle(chat.title)) return@nullIfInaccessible null
 
                 val supergroup = send(TdApi.GetSupergroup(type.supergroupId))
                 if (!supergroup.isOwnPrivate()) return@nullIfInaccessible null

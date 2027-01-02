@@ -11,7 +11,7 @@ interface ChannelRepository {
 
     fun observeChannels(): Flow<List<DriveChannel>>
 
-    suspend fun refresh(): AppResult<List<DriveChannel>>
+    suspend fun refresh(namedFirst: Boolean = false): AppResult<List<DriveChannel>>
 
     suspend fun refreshKnown(): AppResult<Unit>
 
