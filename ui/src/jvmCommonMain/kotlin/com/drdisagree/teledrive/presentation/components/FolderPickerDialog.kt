@@ -98,7 +98,7 @@ fun FolderPickerDialog(
     }
 
     GlassAlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = if (searchOpen) closeSearch else onDismiss,
         modifier = Modifier
             .heightIn(max = pickerDialogMaxHeight())
             .backspaceUp(currentId?.takeUnless { typing }?.let { id -> { currentId = parentOf(id) } }),

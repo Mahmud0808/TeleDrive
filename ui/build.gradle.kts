@@ -51,6 +51,7 @@ kotlin {
             dependencies {
                 implementation(compose.desktop.currentOs)
                 implementation(libs.cmp.ui.test.junit4)
+                implementation(libs.jb.navigationevent.compose)
                 implementation(libs.junit)
                 implementation(libs.kotlinx.coroutines.test)
             }
