@@ -10,8 +10,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.presentation.components.FolderPickerDialog
+import com.drdisagree.teledrive.presentation.components.FolderSearchHit
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.koin.compose.koinInject
 
 @Composable
 internal fun FolderPickerHost(
@@ -23,12 +27,15 @@ internal fun FolderPickerHost(
     onDismiss: () -> Unit,
     excludedFolderIds: Set<String> = emptySet()
 ) {
+    val fileRepository = koinInject<FileRepository>()
+    val folderSearch = remember(fileRepository) { FolderPickerSearch(fileRepository) }
     val childrenCache = remember { mutableStateMapOf<String, List<DriveFolder>>() }
     val namesCache = remember { mutableStateMapOf<String, String>() }
     val parentsCache = remember { mutableStateMapOf<String, String?>() }
     var requestedLevel by remember { mutableStateOf<String?>(ROOT_KEY) }
     var reloadToken by remember { mutableIntStateOf(0) }
     val scope = rememberCoroutineScope()
+    val searchState = rememberFolderPickerSearchState(folderSearch, excludedFolderIds)
 
     LaunchedEffect(requestedLevel, reloadToken) {
         val level = requestedLevel ?: return@LaunchedEffect
@@ -65,8 +72,54 @@ internal fun FolderPickerHost(
             }
         },
         onConfirm = onConfirm,
-        onDismiss = onDismiss
+        onDismiss = onDismiss,
+        searchQuery = searchState.query,
+        searching = searchState.searching,
+        onSearchQueryChange = searchState::onQueryChange,
+        onSearchingChange = searchState::onSearchingChange,
+        searchResults = searchState.results,
+        searchLoading = searchState.loading,
+        onSelectSearchHit = { hit ->
+            cachePath(hit, namesCache, parentsCache)
+            searchState.clear()
+        }
     )
 }
 
+@Composable
+private fun rememberFolderPickerSearchState(
+    folderSearch: FolderPickerSearch,
+    excludedFolderIds: Set<String>
+): FolderPickerSearchState {
+    val state = remember(folderSearch) { FolderPickerSearchState() }
+    val trimmed = state.trimmedQuery
+
+    LaunchedEffect(state.searching, trimmed, excludedFolderIds) {
+        if (!state.searching || trimmed.isEmpty()) {
+            state.results = emptyList()
+            state.loading = false
+        } else {
+            state.results = emptyList()
+            state.loading = true
+            delay(SEARCH_DEBOUNCE_MS)
+            state.results = folderSearch.search(trimmed, excludedFolderIds)
+            state.loading = false
+        }
+    }
+
+    return state
+}
+
+internal fun cachePath(
+    hit: FolderSearchHit,
+    namesCache: MutableMap<String, String>,
+    parentsCache: MutableMap<String, String?>
+) {
+    hit.path.forEachIndexed { index, node ->
+        namesCache[node.id] = node.name
+        parentsCache[node.id] = hit.path.getOrNull(index - 1)?.id
+    }
+}
+
 private const val ROOT_KEY = "__root__"
+private const val SEARCH_DEBOUNCE_MS = 250L
