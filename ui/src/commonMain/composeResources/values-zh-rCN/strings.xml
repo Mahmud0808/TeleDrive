@@ -389,6 +389,7 @@
     <string name="files_share_destination_title">将分享的文件保存到</string>
     <string name="files_share_needs_local">请先下载这些文件再分享</string>
     <string name="files_show_in_file_manager">在文件管理器中显示</string>
+    <string name="files_open_in_telegram">在 Telegram 中打开</string>
     <string name="files_sort">排序</string>
     <string name="files_sort_ascending">升序</string>
     <string name="files_sort_backup_status">备份状态</string>

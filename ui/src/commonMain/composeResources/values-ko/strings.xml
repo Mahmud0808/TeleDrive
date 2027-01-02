@@ -389,6 +389,7 @@
     <string name="files_share_destination_title">공유된 파일 저장 위치</string>
     <string name="files_share_needs_local">공유하기 전에 이 파일을 다운로드하세요</string>
     <string name="files_show_in_file_manager">파일 관리자에서 보기</string>
+    <string name="files_open_in_telegram">Telegram에서 열기</string>
     <string name="files_sort">정렬</string>
     <string name="files_sort_ascending">오름차순</string>
     <string name="files_sort_backup_status">백업 상태</string>

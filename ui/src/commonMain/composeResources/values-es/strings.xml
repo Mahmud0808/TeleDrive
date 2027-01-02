@@ -415,6 +415,7 @@
     <string name="files_share_destination_title">Guardar archivos compartidos en</string>
     <string name="files_share_needs_local">Descarga estos archivos antes de compartirlos</string>
     <string name="files_show_in_file_manager">Mostrar en el administrador de archivos</string>
+    <string name="files_open_in_telegram">Abrir en Telegram</string>
     <string name="files_sort">Ordenar</string>
     <string name="files_sort_ascending">Ascendente</string>
     <string name="files_sort_backup_status">Estado del respaldo</string>

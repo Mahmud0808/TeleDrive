@@ -415,6 +415,7 @@
     <string name="files_share_destination_title">שמירת קבצים משותפים ב</string>
     <string name="files_share_needs_local">הורד את הקבצים האלה לפני השיתוף</string>
     <string name="files_show_in_file_manager">הצגה במנהל הקבצים</string>
+    <string name="files_open_in_telegram">פתיחה ב־Telegram</string>
     <string name="files_sort">מיון</string>
     <string name="files_sort_ascending">עולה</string>
     <string name="files_sort_backup_status">מצב גיבוי</string>

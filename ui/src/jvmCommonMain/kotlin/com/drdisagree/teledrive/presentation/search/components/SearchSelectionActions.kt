@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.runtime.Composable
 import com.drdisagree.teledrive.presentation.components.MenuAction
+import com.drdisagree.teledrive.presentation.components.openInTelegramAction
 import com.drdisagree.teledrive.presentation.search.SearchUiState
 import com.drdisagree.teledrive.presentation.search.SearchViewModel
 import com.drdisagree.teledrive.resources.Res
@@ -174,6 +175,8 @@ internal fun searchSelectionActions(
                 children = organize
             )
         )
+
+        openInTelegramAction(state.capabilities.soleTelegramLink, viewModel::clearSelection)?.let(::add)
 
         if (selectedFile != null) {
             add(

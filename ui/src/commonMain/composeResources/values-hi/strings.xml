@@ -415,6 +415,7 @@
     <string name="files_share_destination_title">शेयर की गई फ़ाइलें यहां सेव करें</string>
     <string name="files_share_needs_local">शेयर करने से पहले ये फ़ाइलें डाउनलोड करें</string>
     <string name="files_show_in_file_manager">फ़ाइल मैनेजर में दिखाएं</string>
+    <string name="files_open_in_telegram">Telegram में खोलें</string>
     <string name="files_sort">क्रम से लगाएं</string>
     <string name="files_sort_ascending">बढ़ते क्रम में</string>
     <string name="files_sort_backup_status">बैकअप स्थिति</string>

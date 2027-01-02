@@ -108,6 +108,7 @@ import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
 import com.drdisagree.teledrive.presentation.components.keyboardCollection
 import com.drdisagree.teledrive.presentation.components.keyboardCollectionItem
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
+import com.drdisagree.teledrive.presentation.components.openInTelegramAction
 import com.drdisagree.teledrive.presentation.components.pinchZoom
 import com.drdisagree.teledrive.presentation.components.pointerBackground
 import com.drdisagree.teledrive.presentation.components.rememberDragSelect
@@ -442,6 +443,8 @@ fun GalleryScreen(
                     }
                 )
             }
+
+            openInTelegramAction(state.capabilities.soleTelegramLink, viewModel::clearSelection)?.let(::add)
 
             if (state.selection.size == 1) {
                 add(

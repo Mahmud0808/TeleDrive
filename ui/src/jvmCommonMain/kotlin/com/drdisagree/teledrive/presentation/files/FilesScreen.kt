@@ -111,6 +111,7 @@ import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarItem
 import com.drdisagree.teledrive.presentation.components.glass.GlassToolbarTitle
 import com.drdisagree.teledrive.presentation.components.glass.rememberScaffoldBackdrop
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
+import com.drdisagree.teledrive.presentation.components.openInTelegramAction
 import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.components.skeleton.CollectionSkeleton
 import com.drdisagree.teledrive.presentation.downloads.DownloadConflictDialog
@@ -441,6 +442,10 @@ fun FilesScreen(
                         icon = Icons.Filled.EditNote
                     ) { viewModel.editSelectedNote() }
                 )
+            }
+
+            if (filesOnly) {
+                openInTelegramAction(state.capabilities.soleTelegramLink, viewModel::clearSelection)?.let(::add)
             }
 
             if (state.selectionCount == 1) {

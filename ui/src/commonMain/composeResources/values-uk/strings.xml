@@ -467,6 +467,7 @@
     <string name="files_share_destination_title">Зберегти отримані файли в</string>
     <string name="files_share_needs_local">Завантажте ці файли, перш ніж ділитися ними</string>
     <string name="files_show_in_file_manager">Показати у файловому менеджері</string>
+    <string name="files_open_in_telegram">Відкрити в Telegram</string>
     <string name="files_sort">Сортування</string>
     <string name="files_sort_ascending">За зростанням</string>
     <string name="files_sort_backup_status">Стан резервної копії</string>

@@ -415,6 +415,7 @@
     <string name="files_share_destination_title">Paylaşılan dosyaları şuraya kaydet</string>
     <string name="files_share_needs_local">Paylaşmadan önce bu dosyaları indirin</string>
     <string name="files_show_in_file_manager">Dosya yöneticisinde göster</string>
+    <string name="files_open_in_telegram">Telegram'da aç</string>
     <string name="files_sort">Sırala</string>
     <string name="files_sort_ascending">Artan</string>
     <string name="files_sort_backup_status">Yedekleme durumu</string>

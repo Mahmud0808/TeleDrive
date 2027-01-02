@@ -467,6 +467,7 @@
     <string name="files_share_destination_title">Zapisz udostępnione pliki w</string>
     <string name="files_share_needs_local">Pobierz te pliki przed udostępnieniem</string>
     <string name="files_show_in_file_manager">Pokaż w menedżerze plików</string>
+    <string name="files_open_in_telegram">Otwórz w Telegramie</string>
     <string name="files_sort">Sortuj</string>
     <string name="files_sort_ascending">Rosnąco</string>
     <string name="files_sort_backup_status">Stan kopii zapasowej</string>

@@ -415,6 +415,7 @@
     <string name="files_share_destination_title">Save shared files to</string>
     <string name="files_share_needs_local">Download these files before sharing them</string>
     <string name="files_show_in_file_manager">Show in file manager</string>
+    <string name="files_open_in_telegram">Open in Telegram</string>
     <string name="files_sort">Sort</string>
     <string name="files_sort_ascending">Ascending</string>
     <string name="files_sort_backup_status">Backup status</string>

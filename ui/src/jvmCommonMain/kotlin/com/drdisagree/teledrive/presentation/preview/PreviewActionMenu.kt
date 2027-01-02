@@ -22,8 +22,10 @@ import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import com.drdisagree.teledrive.domain.model.DriveFile
+import com.drdisagree.teledrive.presentation.common.TelegramMessageLink
 import com.drdisagree.teledrive.presentation.components.ActionMenu
 import com.drdisagree.teledrive.presentation.components.MenuAction
+import com.drdisagree.teledrive.presentation.components.openInTelegramAction
 import com.drdisagree.teledrive.presentation.platform.LocalFileRevealer
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
 import com.drdisagree.teledrive.resources.Res
@@ -65,6 +67,7 @@ fun PreviewActionMenu(
     val fileSharer = LocalFileSharer.current
     val shareTitle = stringResource(Res.string.preview_share_chooser_title)
     val storage = storageActions(file, viewModel)
+    val openInTelegram = openInTelegramAction(TelegramMessageLink.of(file))
 
     val actions = listOf(
         MenuAction(
@@ -78,7 +81,8 @@ fun PreviewActionMenu(
                 fileSharer.share(listOf(path), file.mimeType, shareTitle)
             }
         }
-    ) + openActions + listOf(
+    ) + openActions + listOfNotNull(
+        openInTelegram,
         MenuAction(
             label = stringResource(Res.string.common_rename),
             icon = Icons.Filled.DriveFileRenameOutline
