@@ -38,6 +38,7 @@ import com.drdisagree.teledrive.presentation.components.GridZoomLevel
 import com.drdisagree.teledrive.presentation.components.SelectionCapabilities
 import com.drdisagree.teledrive.presentation.components.zoomedIn
 import com.drdisagree.teledrive.presentation.components.zoomedOut
+import com.drdisagree.teledrive.presentation.downloads.DownloadPrompt
 import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.files_copied_all
@@ -535,6 +536,8 @@ class FilesViewModel(
         }
     }
 
+    val downloadPrompt = DownloadPrompt(viewModelScope, fileRepository, transferRepository)
+
     fun downloadSelected() {
         val fileIds = selection.value.toList()
         val folderIds = folderSelection.value.toList()
@@ -549,18 +552,17 @@ class FilesViewModel(
                 return@launch
             }
 
-            var failures = 0
-            ids.forEach { id ->
-                if (transferRepository.enqueueDownload(id) is AppResult.Failure) failures++
-            }
+            downloadPrompt.request(ids) { results ->
+                val failures = results.count { it is AppResult.Failure }
 
-            _messages.tryEmit(
-                if (failures == 0) {
-                    UiText.Resource(Res.string.files_queued_for_download, ids.size)
-                } else {
-                    UiText.Resource(Res.string.files_queued_partial, ids.size - failures, failures)
-                }
-            )
+                _messages.tryEmit(
+                    if (failures == 0) {
+                        UiText.Resource(Res.string.files_queued_for_download, results.size)
+                    } else {
+                        UiText.Resource(Res.string.files_queued_partial, results.size - failures, failures)
+                    }
+                )
+            }
         }
     }
 

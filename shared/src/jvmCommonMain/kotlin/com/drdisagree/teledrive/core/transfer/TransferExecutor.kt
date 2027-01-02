@@ -6,6 +6,7 @@ import com.drdisagree.teledrive.core.crypto.KeyUnavailableException
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
 import com.drdisagree.teledrive.core.files.AppStoragePaths
 import com.drdisagree.teledrive.core.files.DownloadWriter
+import com.drdisagree.teledrive.core.files.FileCopyReplacer
 import com.drdisagree.teledrive.core.files.FileImporter
 import com.drdisagree.teledrive.core.files.Hashing
 import com.drdisagree.teledrive.core.files.LocalCopyDeleter
@@ -93,7 +94,9 @@ class TransferExecutor(
         val outcome = try {
             when (transfer.type) {
                 TransferType.UPLOAD, TransferType.BACKUP -> executeUpload(transfer)
-                TransferType.DOWNLOAD, TransferType.RESTORE -> executeDownload(transfer)
+                TransferType.DOWNLOAD,
+                TransferType.RESTORE,
+                TransferType.REPLACE -> executeDownload(transfer)
             }
         } catch (_: KeyUnavailableException) {
             TransferOutcome.Failed(messages.keyMissing)
@@ -565,11 +568,14 @@ class TransferExecutor(
         val entity = fileDao.byId(fileId)
             ?: return TransferOutcome.Failed(messages.fileRecordMissing)
 
-        if (transfer.localPath == null) {
+        val onDevice = entity.localPath?.let { File(it).isFile } == true
+        if (transfer.localPath == null && !onDevice) {
             reuseExistingCopy(transfer, entity)?.let { return it }
         }
 
-        if (filePartDao.countOf(entity.id) > 1) return downloadInParts(transfer, entity)
+        val earlierCopy = earlierDownloadCopy(transfer, entity)
+
+        if (filePartDao.countOf(entity.id) > 1) return downloadInParts(transfer, entity, earlierCopy)
 
         val remoteFileId = entity.remoteFileId
             ?: return TransferOutcome.Failed(messages.noRemoteCopy)
@@ -596,7 +602,9 @@ class TransferExecutor(
                         }
 
                         is TelegramDownloadEvent.Completed -> {
-                            outcome = finalizeDownload(transfer, entity.id, event.localPath)
+                            outcome = finalizeDownload(
+                                transfer, entity.id, event.localPath, earlierCopy
+                            )
                             if (outcome == TransferOutcome.Completed) {
                                 runCatching { telegramClient.deleteLocalCopy(remoteFileId) }
                             }
@@ -614,7 +622,8 @@ class TransferExecutor(
 
     private suspend fun downloadInParts(
         transfer: TransferEntity,
-        entity: FileEntity
+        entity: FileEntity,
+        earlierCopy: String?
     ): TransferOutcome {
         val folderPath = downloadFolderOf(entity)
         val target = downloadWriter.openPartial(
@@ -666,7 +675,7 @@ class TransferExecutor(
                         }
 
                         is PartDownloadEvent.Completed -> {
-                            outcome = finishParts(transfer, entity, target)
+                            outcome = finishParts(transfer, entity, target, earlierCopy)
                         }
                     }
                 }
@@ -705,10 +714,60 @@ class TransferExecutor(
         return TransferOutcome.Completed
     }
 
+    private suspend fun earlierDownloadCopy(
+        transfer: TransferEntity,
+        entity: FileEntity
+    ): String? {
+        val previousPath = entity.localPath
+        val contentHash = entity.contentHash
+        val root = if (transfer.type == TransferType.REPLACE) {
+            downloadWriter.downloadRoot()
+        } else {
+            null
+        }
+        return when {
+            root == null || previousPath == null -> null
+            contentHash == null || FileCopyReplacer.isInside(root, previousPath) -> null
+            else -> {
+                val folderPath = downloadFolderOf(entity)
+                withContext(Dispatchers.IO) {
+                    downloadWriter.findCopy(entity.name, folderPath, entity.sizeBytes, contentHash)
+                }
+            }
+        }
+    }
+
+    private suspend fun resolveLinkedPath(
+        transfer: TransferEntity,
+        entity: FileEntity,
+        savedPath: String,
+        earlierCopy: String?
+    ): String {
+        val previousPath = entity.localPath
+        val root = downloadWriter.downloadRoot()
+        if (previousPath == null || root == null) return savedPath
+
+        return withContext(Dispatchers.IO) {
+            val isInside = FileCopyReplacer.isInside(root, previousPath)
+            when {
+                isInside && transfer.type == TransferType.REPLACE ->
+                    FileCopyReplacer.replace(root, previousPath, savedPath, entity.name)
+                isInside -> savedPath
+                else -> {
+                    val destination = earlierCopy?.let {
+                        FileCopyReplacer.replace(root, it, savedPath, entity.name)
+                    } ?: savedPath
+                    previousPath.takeIf { File(it).isFile } ?: destination
+                }
+            }
+        }
+    }
+
     private suspend fun finishParts(
         transfer: TransferEntity,
         entity: FileEntity,
-        target: PartialDownload
+        target: PartialDownload,
+        earlierCopy: String?
     ): TransferOutcome {
         transferDao.setStage(transfer.id, TransferStage.VERIFYING, System.currentTimeMillis())
         val intact = withContext(Dispatchers.IO) {
@@ -727,7 +786,10 @@ class TransferExecutor(
 
         val savedPath = target.finish() ?: return TransferOutcome.Failed(messages.saveFailed)
         transferDao.setLocalPath(transfer.id, null)
-        fileDao.setLocalPath(entity.id, savedPath)
+        fileDao.setLocalPath(
+            entity.id,
+            resolveLinkedPath(transfer, entity, savedPath, earlierCopy)
+        )
         transferDao.setCompleted(transfer.id, System.currentTimeMillis())
         return TransferOutcome.Completed
     }
@@ -736,6 +798,7 @@ class TransferExecutor(
         transfer: TransferEntity,
         fileId: String,
         tdlibPath: String,
+        earlierCopy: String?,
         alreadyPlain: Boolean = false
     ): TransferOutcome {
         val entity = fileDao.byId(fileId)
@@ -802,7 +865,10 @@ class TransferExecutor(
             }
         )
 
-        fileDao.setLocalPath(fileId, savedPath)
+        fileDao.setLocalPath(
+            fileId,
+            resolveLinkedPath(transfer, entity, savedPath, earlierCopy)
+        )
         transferDao.setCompleted(transfer.id, System.currentTimeMillis())
         return TransferOutcome.Completed
     }

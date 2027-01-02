@@ -23,6 +23,7 @@ import com.drdisagree.teledrive.presentation.common.UserNotices
 import com.drdisagree.teledrive.presentation.common.folderPathOf
 import com.drdisagree.teledrive.presentation.common.toUiText
 import com.drdisagree.teledrive.presentation.components.FileInfoTarget
+import com.drdisagree.teledrive.presentation.downloads.DownloadPrompt
 import com.drdisagree.teledrive.presentation.files.RenameTarget
 import com.drdisagree.teledrive.presentation.files.ShareRequest
 import com.drdisagree.teledrive.presentation.navigation.Route
@@ -199,10 +200,12 @@ class SearchViewModel(
         }
     }
 
+    val downloadPrompt = DownloadPrompt(viewModelScope, fileRepository, transferRepository)
+
     fun downloadSelected() {
         val ids = selection.value.toList()
         clearSelection()
-        viewModelScope.launch { ids.forEach { transferRepository.enqueueDownload(it) } }
+        viewModelScope.launch { downloadPrompt.request(ids) }
     }
 
     private val _deleteConsentRequests =

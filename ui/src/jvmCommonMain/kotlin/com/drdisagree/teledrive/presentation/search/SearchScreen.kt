@@ -61,6 +61,7 @@ import com.drdisagree.teledrive.presentation.components.rememberKeyboardCollecti
 import com.drdisagree.teledrive.presentation.components.rememberPointerItems
 import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.components.skeleton.CollectionSkeleton
+import com.drdisagree.teledrive.presentation.downloads.DownloadConflictDialog
 import com.drdisagree.teledrive.presentation.files.FolderPickerHost
 import com.drdisagree.teledrive.presentation.platform.LocalDeleteConsentLauncher
 import com.drdisagree.teledrive.presentation.platform.LocalFileSharer
@@ -456,6 +457,8 @@ fun SearchScreen(
             }
         )
     }
+
+    DownloadConflictDialog(viewModel.downloadPrompt)
 
     if (confirmDeleteLocal) {
         ConfirmDialog(

@@ -543,6 +543,9 @@ interface FileDao {
     @Query("SELECT localPath FROM files WHERE localPath IS NOT NULL")
     suspend fun allLocalPaths(): List<String>
 
+    @Query("SELECT EXISTS(SELECT 1 FROM files WHERE localPath = :path)")
+    suspend fun isLocalPathLinked(path: String): Boolean
+
     @Query(
         """WITH RECURSIVE offline_folders(id) AS (
                SELECT id FROM folders WHERE isAvailableOffline = 1

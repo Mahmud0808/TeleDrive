@@ -113,6 +113,7 @@ import com.drdisagree.teledrive.presentation.components.glass.rememberScaffoldBa
 import com.drdisagree.teledrive.presentation.components.liftedTopAppBarColors
 import com.drdisagree.teledrive.presentation.components.rememberToolbarLift
 import com.drdisagree.teledrive.presentation.components.skeleton.CollectionSkeleton
+import com.drdisagree.teledrive.presentation.downloads.DownloadConflictDialog
 import com.drdisagree.teledrive.presentation.files.components.Breadcrumbs
 import com.drdisagree.teledrive.presentation.files.components.FilesContent
 import com.drdisagree.teledrive.presentation.files.components.FilesSortMenu
@@ -898,6 +899,7 @@ fun FilesScreen(
                 FolderConflictChoice.SKIP to stringResource(Res.string.files_file_skip)
             ),
             initial = FolderConflictChoice.MERGE,
+            confirmLabel = stringResource(Res.string.common_upload),
             onConfirm = viewModel::resolveFolderConflicts,
             onDismiss = viewModel::cancelFolderImport
         )
@@ -968,6 +970,7 @@ fun FilesScreen(
                 FileConflictChoice.SKIP to stringResource(Res.string.files_file_skip)
             ),
             initial = FileConflictChoice.KEEP_BOTH,
+            confirmLabel = stringResource(Res.string.common_upload),
             onConfirm = viewModel::resolveFileConflicts,
             onDismiss = viewModel::cancelFileImport
         )
@@ -1024,6 +1027,8 @@ fun FilesScreen(
             }
         )
     }
+
+    DownloadConflictDialog(viewModel.downloadPrompt)
 
     if (showMovePicker || showCopyPicker) {
         val moving = showMovePicker

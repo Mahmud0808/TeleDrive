@@ -9,6 +9,7 @@ import com.drdisagree.teledrive.core.common.AppError
 import com.drdisagree.teledrive.core.common.AppResult
 import com.drdisagree.teledrive.core.crypto.DriveKeys
 import com.drdisagree.teledrive.core.crypto.StreamCrypto
+import com.drdisagree.teledrive.core.files.DownloadWriter
 import com.drdisagree.teledrive.core.files.FileImporter
 import com.drdisagree.teledrive.core.files.FileNameUtils
 import com.drdisagree.teledrive.core.files.FileMimeTypes
@@ -79,10 +80,18 @@ class FileRepositoryImpl(
     private val driveKeys: DriveKeys,
     private val settingsRepository: SettingsRepository,
     private val fileImporter: FileImporter,
-    private val mediaMetadataExtractor: MediaMetadataExtractor
+    private val mediaMetadataExtractor: MediaMetadataExtractor,
+    downloadWriter: DownloadWriter
 ) : FileRepository {
 
     private val folderSizes = FolderSizes(fileDao, folderDao)
+
+    private val remainingCopies = RemainingCopyLinker(
+        fileDao,
+        downloadWriter,
+        folderPathResolver,
+        settingsRepository
+    )
 
     override suspend fun resolveImportFolder(relativePath: String, parentId: String?): String? =
         if (relativePath.isBlank()) {
@@ -875,6 +884,7 @@ class FileRepositoryImpl(
             entity.localPath?.let(localCopyDeleter::isGone) == true
         }
         gone.chunked(SQL_BATCH).forEach { batch -> fileDao.clearLocalPaths(batch.map { it.id }) }
+        remainingCopies.link(gone)
 
         return AppResult.Success(LocalCleanup(gone.size, keptOffline = kept.size))
     }

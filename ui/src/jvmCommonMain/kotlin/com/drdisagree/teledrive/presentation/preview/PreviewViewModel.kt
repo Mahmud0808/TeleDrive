@@ -26,6 +26,7 @@ import com.drdisagree.teledrive.presentation.common.UserNotices
 import com.drdisagree.teledrive.presentation.common.folderPathOf
 import com.drdisagree.teledrive.presentation.common.toUiText
 import com.drdisagree.teledrive.presentation.components.FileInfoTarget
+import com.drdisagree.teledrive.presentation.downloads.DownloadPrompt
 import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.files_kept_offline_copies
@@ -300,11 +301,15 @@ class PreviewViewModel(
         _uiState.update { it.copy(files = remaining, closed = remaining.isEmpty()) }
     }
 
+    val downloadPrompt = DownloadPrompt(viewModelScope, fileRepository, transferRepository)
+
     fun download(file: DriveFile) {
         viewModelScope.launch {
-            when (val result = transferRepository.enqueueDownload(file.id)) {
-                is AppResult.Success -> _messages.tryEmit(UiText.Resource(Res.string.message_download_queued))
-                is AppResult.Failure -> _messages.tryEmit(result.error.toUiText())
+            downloadPrompt.request(listOf(file.id)) { results ->
+                when (val result = results.single()) {
+                    is AppResult.Success -> _messages.tryEmit(UiText.Resource(Res.string.message_download_queued))
+                    is AppResult.Failure -> _messages.tryEmit(result.error.toUiText())
+                }
             }
         }
     }

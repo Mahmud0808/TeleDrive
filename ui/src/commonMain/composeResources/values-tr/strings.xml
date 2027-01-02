@@ -390,6 +390,8 @@
     <string name="files_file_replace">Değiştir</string>
     <string name="files_file_keep_both">İkisini de tut</string>
     <string name="files_file_skip">Atla</string>
+    <string name="files_conflict_apply_all">Tümüne uygula</string>
+    <string name="files_download_exists_message">Değiştir, yeni indirmeyi TeleDrive'ın daha önce kaydettiği kopyanın yerine koyar. İkisini de tut, başka bir kopya kaydeder. TeleDrive'ın indirme klasörü dışındaki özgün dosyalar her zaman kalır.</string>
     <string name="files_import_preparing">Dosyalar yüklemeye hazırlanıyor…</string>
     <string name="files_import_restored">Çöp kutusundan %1$d öğe geri yüklendi</string>
     <string name="files_import_uploading">%1$d öğe yükleniyor</string>

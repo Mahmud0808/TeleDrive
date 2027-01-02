@@ -494,6 +494,8 @@
     <string name="files_file_replace">استبدال</string>
     <string name="files_file_keep_both">الاحتفاظ بالاثنين</string>
     <string name="files_file_skip">تخطي</string>
+    <string name="files_conflict_apply_all">تطبيق على الكل</string>
+    <string name="files_download_exists_message">الاستبدال يضع التنزيل الجديد مكان النسخة التي حفظها TeleDrive سابقًا. الاحتفاظ بالاثنين يحفظ نسخة أخرى. الملفات الأصلية خارج مجلد تنزيلات TeleDrive تبقى دائمًا.</string>
     <string name="files_import_preparing">جارٍ تجهيز الملفات للرفع…</string>
     <string name="files_import_restored">تمت استعادة %1$d من سلة المهملات</string>
     <string name="files_import_uploading">جارٍ رفع %1$d</string>

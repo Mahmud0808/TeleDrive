@@ -14,6 +14,7 @@ import com.drdisagree.teledrive.core.transfer.MissingSourceCleaner
 import com.drdisagree.teledrive.core.transfer.TransferScheduler
 import com.drdisagree.teledrive.data.local.dao.FileDao
 import com.drdisagree.teledrive.data.local.dao.TransferDao
+import com.drdisagree.teledrive.data.local.entity.FileEntity
 import com.drdisagree.teledrive.data.local.entity.TransferEntity
 import com.drdisagree.teledrive.data.mapper.toDomain
 import com.drdisagree.teledrive.domain.model.BackupState
@@ -175,32 +176,43 @@ class TransferRepositoryImpl(
         missingSourceCleaner.sweepDrive(chatId)
     }
 
-    override suspend fun enqueueDownload(fileId: String, priority: Int): AppResult<String> {
+    override suspend fun enqueueDownload(fileId: String, priority: Int): AppResult<String> =
+        enqueueIncoming(fileId, TransferType.DOWNLOAD, priority)
+
+    override suspend fun enqueueReplacement(fileId: String): AppResult<String> =
+        enqueueIncoming(fileId, TransferType.REPLACE)
+
+    private suspend fun enqueueIncoming(
+        fileId: String,
+        type: TransferType,
+        priority: Int = 0
+    ): AppResult<String> {
         val entity = fileDao.byId(fileId) ?: return AppResult.Failure(AppError.NotFound)
-        if (entity.remoteFileId == null) {
-            return AppResult.Failure(AppError.NoRemoteCopy)
-        }
+        val rejection = downloadRejection(entity)
 
-        val available = storageInspector.availableBytes()
-        if (available < entity.sizeBytes + STORAGE_MARGIN) {
-            return AppResult.Failure(
-                AppError.InsufficientStorage(entity.sizeBytes + STORAGE_MARGIN, available)
-            )
-        }
-
-        return enqueueLock.withLock {
+        return if (rejection != null) AppResult.Failure(rejection) else enqueueLock.withLock {
             transferDao.unfinishedIdsForFiles(listOf(fileId)).firstOrNull()
-                ?.let { return@withLock AppResult.Success(it) }
+                ?.let { AppResult.Success(it) }
+                ?: insertTransfer(
+                    entity.id,
+                    entity.name,
+                    entity.sizeBytes,
+                    entity.chatId,
+                    type,
+                    priority,
+                    null
+                )
+        }
+    }
 
-            insertTransfer(
-                entity.id,
-                entity.name,
-                entity.sizeBytes,
-                entity.chatId,
-                TransferType.DOWNLOAD,
-                priority,
-                null
-            )
+    private fun downloadRejection(entity: FileEntity): AppError? {
+        val available = storageInspector.availableBytes()
+        val required = entity.sizeBytes + STORAGE_MARGIN
+
+        return when {
+            entity.remoteFileId == null -> AppError.NoRemoteCopy
+            available < required -> AppError.InsufficientStorage(required, available)
+            else -> null
         }
     }
 

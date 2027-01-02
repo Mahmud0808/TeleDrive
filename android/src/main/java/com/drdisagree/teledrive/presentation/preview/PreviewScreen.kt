@@ -79,6 +79,7 @@ import com.drdisagree.teledrive.core.media.TelegramDataSourceFactory
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.presentation.common.CollectSnackbarMessages
+import com.drdisagree.teledrive.presentation.downloads.DownloadConflictDialog
 import com.drdisagree.teledrive.presentation.preview.document.DocumentFormat
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
@@ -428,6 +429,8 @@ fun PreviewScreen(
             }
         }
     }
+
+    DownloadConflictDialog(viewModel.downloadPrompt)
 
     renameTarget?.let { file ->
         RenameDialog(

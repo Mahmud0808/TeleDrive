@@ -442,6 +442,8 @@
     <string name="files_file_replace">Zastąp</string>
     <string name="files_file_keep_both">Zachowaj oba</string>
     <string name="files_file_skip">Pomiń</string>
+    <string name="files_conflict_apply_all">Zastosuj do wszystkich</string>
+    <string name="files_download_exists_message">Zastąp umieszcza nowo pobrany plik w miejscu kopii zapisanej wcześniej przez TeleDrive. Zachowaj oba zapisuje kolejną kopię. Oryginały poza folderem pobierania TeleDrive zawsze pozostają.</string>
     <string name="files_import_preparing">Przygotowywanie plików do przesłania…</string>
     <string name="files_import_restored">Przywrócono z kosza: %1$d</string>
     <string name="files_import_uploading">Przesyłanie: %1$d</string>

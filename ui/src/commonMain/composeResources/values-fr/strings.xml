@@ -416,6 +416,8 @@
     <string name="files_file_replace">Remplacer</string>
     <string name="files_file_keep_both">Conserver les deux</string>
     <string name="files_file_skip">Ignorer</string>
+    <string name="files_conflict_apply_all">Appliquer à tous</string>
+    <string name="files_download_exists_message">Remplacer met le nouveau téléchargement à la place de celui que TeleDrive avait enregistré. Conserver les deux enregistre une autre copie. Les originaux situés hors du dossier de téléchargement de TeleDrive sont toujours conservés.</string>
     <string name="files_import_preparing">Préparation des fichiers pour l'importation…</string>
     <string name="files_import_restored">%1$d restauré(s) depuis la corbeille</string>
     <string name="files_import_uploading">Importation de %1$d</string>

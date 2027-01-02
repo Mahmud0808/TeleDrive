@@ -151,7 +151,8 @@ class TransferQueueWorker(
             TransferType.BACKUP -> R.string.notification_upload_failed
 
             TransferType.DOWNLOAD,
-            TransferType.RESTORE -> R.string.notification_download_failed
+            TransferType.RESTORE,
+            TransferType.REPLACE -> R.string.notification_download_failed
         }
     )
 

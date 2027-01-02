@@ -16,7 +16,7 @@ data class SelectionCapabilities(
     companion object {
         fun of(files: List<DriveFile>): SelectionCapabilities = SelectionCapabilities(
             canUpload = files.any { !it.hasRemoteCopy },
-            canDownload = files.any { it.hasRemoteCopy && !it.hasLocalCopy },
+            canDownload = files.any { it.hasRemoteCopy },
             canFreeUpSpace = files.any { it.hasRemoteCopy && it.hasLocalCopy },
             anyNotAvailableOffline = files.any { !it.isAvailableOffline },
             anyUnfavorited = files.any { !it.isFavorite },

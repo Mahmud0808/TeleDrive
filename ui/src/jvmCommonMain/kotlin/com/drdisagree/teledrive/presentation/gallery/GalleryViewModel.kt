@@ -39,6 +39,7 @@ import com.drdisagree.teledrive.presentation.components.GALLERY_SORT_FIELDS
 import com.drdisagree.teledrive.presentation.components.SelectionCapabilities
 import com.drdisagree.teledrive.presentation.components.zoomedIn
 import com.drdisagree.teledrive.presentation.components.zoomedOut
+import com.drdisagree.teledrive.presentation.downloads.DownloadPrompt
 import com.drdisagree.teledrive.presentation.files.CutItems
 import com.drdisagree.teledrive.presentation.files.FileClipboard
 import com.drdisagree.teledrive.presentation.navigation.Route
@@ -428,11 +429,13 @@ class GalleryViewModel(
         viewModelScope.launch { trashRepository.moveFilesToTrash(ids).reportFailure() }
     }
 
+    val downloadPrompt = DownloadPrompt(viewModelScope, fileRepository, transferRepository)
+
     fun downloadSelected() {
         val ids = selection.value.toList()
         clearSelection()
         viewModelScope.launch {
-            ids.forEach { transferRepository.enqueueDownload(it).reportFailure() }
+            downloadPrompt.request(ids) { results -> results.forEach { it.reportFailure() } }
         }
     }
 
@@ -540,10 +543,12 @@ class GalleryViewModel(
     fun downloadAlbum(folderId: String) {
         viewModelScope.launch {
             val ids = fileRepository.fileIdsInTree(folderId)
-            ids.forEach { transferRepository.enqueueDownload(it).reportFailure() }
+            downloadPrompt.request(ids) { results ->
+                results.forEach { it.reportFailure() }
 
-            if (ids.isNotEmpty()) {
-                _messages.tryEmit(UiText.Resource(Res.string.files_queued_for_download, ids.size))
+                if (results.isNotEmpty()) {
+                    _messages.tryEmit(UiText.Resource(Res.string.files_queued_for_download, results.size))
+                }
             }
         }
     }
