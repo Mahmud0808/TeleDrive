@@ -32,10 +32,13 @@ internal fun SortMenu(
     direction: SortDirection,
     onDismiss: () -> Unit,
     onSelect: (FileSortField, SortDirection) -> Unit,
-    fields: List<FileSortField> = FILE_SORT_FIELDS
+    fields: List<FileSortField> = FILE_SORT_FIELDS,
+    header: @Composable () -> Unit = {}
 ) {
     GlassDropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
         FocusRingHost {
+            header()
+
             fields.forEach { field ->
                 val selected = field == current
                 val ascending = direction == SortDirection.ASCENDING
@@ -92,6 +95,13 @@ internal fun SortMenu(
 }
 
 internal val FILE_SORT_FIELDS = FileSortField.entries - FileSortField.DATE_TAKEN
+
+internal val FOLDER_SORT_FIELDS = listOf(
+    FileSortField.NAME,
+    FileSortField.SIZE,
+    FileSortField.DATE_MODIFIED,
+    FileSortField.DATE_ADDED
+)
 
 private val LARGEST_FIRST = setOf(
     FileSortField.DATE_MODIFIED,

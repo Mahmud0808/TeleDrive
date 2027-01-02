@@ -12,6 +12,9 @@ import com.drdisagree.teledrive.core.telegram.TelegramException
 import com.drdisagree.teledrive.data.local.dao.StorageChannelDao
 import com.drdisagree.teledrive.data.local.entity.StorageChannelEntity
 import com.drdisagree.teledrive.domain.model.DriveChannel
+import com.drdisagree.teledrive.domain.model.DriveSort
+import com.drdisagree.teledrive.domain.model.FileSortField
+import com.drdisagree.teledrive.domain.model.SortDirection
 import com.drdisagree.teledrive.domain.repository.ChannelRepository
 import com.drdisagree.teledrive.domain.repository.ExclusionRepository
 import com.drdisagree.teledrive.domain.repository.SettingsRepository
@@ -22,6 +25,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
@@ -319,6 +323,34 @@ class ChannelRepositoryImpl(
 
     override suspend fun setEncryptUploads(chatId: Long, encrypt: Boolean) {
         channelDao.setEncryptUploads(chatId, encrypt)
+    }
+
+    override fun observeActiveSort(): Flow<DriveSort> = combine(
+        channelDao.observeAll(),
+        settingsRepository.preferences
+    ) { channels, prefs ->
+        val active = channels.firstOrNull { it.chatId == prefs.storageChatId }
+
+        DriveSort(
+            fileField = active?.fileSortField ?: prefs.sortField,
+            fileDirection = active?.fileSortDirection ?: prefs.sortDirection,
+            folderField = active?.folderSortField ?: prefs.folderSortField,
+            folderDirection = active?.folderSortDirection ?: prefs.folderSortDirection
+        )
+    }.distinctUntilChanged()
+
+    override suspend fun setActiveFileSort(field: FileSortField, direction: SortDirection) {
+        val activeId = settingsRepository.preferences.first().storageChatId
+        if (activeId != null && channelDao.setFileSort(activeId, field, direction) > 0) return
+
+        settingsRepository.update { it.copy(sortField = field, sortDirection = direction) }
+    }
+
+    override suspend fun setActiveFolderSort(field: FileSortField, direction: SortDirection) {
+        val activeId = settingsRepository.preferences.first().storageChatId
+        if (activeId != null && channelDao.setFolderSort(activeId, field, direction) > 0) return
+
+        settingsRepository.update { it.copy(folderSortField = field, folderSortDirection = direction) }
     }
 
     private suspend fun pausedBackupFolders(chatId: Long): Set<String> =
