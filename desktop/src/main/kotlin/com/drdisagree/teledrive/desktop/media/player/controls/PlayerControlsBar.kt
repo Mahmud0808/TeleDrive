@@ -23,6 +23,8 @@ import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.RepeatOne
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Replay10
+import androidx.compose.material.icons.filled.SkipNext
+import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.Subtitles
 import androidx.compose.material.icons.filled.SubtitlesOff
 import androidx.compose.material.icons.filled.ZoomOutMap
@@ -43,6 +45,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -55,8 +59,10 @@ import com.drdisagree.teledrive.resources.player_exit_full_screen
 import com.drdisagree.teledrive.resources.player_full_screen
 import com.drdisagree.teledrive.resources.player_hide_subtitles
 import com.drdisagree.teledrive.resources.player_mute
+import com.drdisagree.teledrive.resources.player_next
 import com.drdisagree.teledrive.resources.player_pause
 import com.drdisagree.teledrive.resources.player_play
+import com.drdisagree.teledrive.resources.player_previous
 import com.drdisagree.teledrive.resources.player_repeat_off
 import com.drdisagree.teledrive.resources.player_repeat_one
 import com.drdisagree.teledrive.resources.player_replay
@@ -96,7 +102,12 @@ internal fun PlayerControlsBar(
     onToggleRepeat: () -> Unit,
     onSelectAudioTrack: (VlcTrack) -> Unit,
     onSelectTextTrack: (VlcTrack?) -> Unit,
-    onScaling: (VideoScaling) -> Unit
+    onScaling: (VideoScaling) -> Unit,
+    showMediaNavigation: Boolean = false,
+    hasPrevious: Boolean = false,
+    hasNext: Boolean = false,
+    onPrevious: () -> Unit = {},
+    onNext: () -> Unit = {}
 ) {
     var showRateMenu by remember { mutableStateOf(false) }
     var showAudioMenu by remember { mutableStateOf(false) }
@@ -104,6 +115,9 @@ internal fun PlayerControlsBar(
     var scrubTarget by remember { mutableStateOf<Float?>(null) }
 
     val fullscreen = LocalFullscreenController.current
+    val density = LocalDensity.current
+    var barWidth by remember { mutableStateOf(SKIP_BUTTONS_MIN_WIDTH) }
+    val showSkipButtons = barWidth >= SKIP_BUTTONS_MIN_WIDTH
     val trackWord = stringResource(Res.string.player_track)
     val audioTracks = remember(player, trackTick) { player.audioTracks(trackWord) }
     val textTracks = remember(player, trackTick) { player.textTracks(trackWord) }
@@ -144,19 +158,47 @@ internal fun PlayerControlsBar(
             )
 
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .onSizeChanged { size ->
+                        barWidth = with(density) { size.width.toDp() }
+                    },
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconTooltip(label = stringResource(Res.string.player_skip_back)) {
-                    IconButton(onClick = {
-                        onInteraction()
-                        onSeekTo((timeMs - SKIP_MS).coerceAtLeast(0))
-                    }) {
-                        Icon(
-                            Icons.Filled.Replay10,
-                            contentDescription = stringResource(Res.string.player_skip_back),
-                            tint = Color.White
-                        )
+                if (showMediaNavigation) {
+                    IconTooltip(label = stringResource(Res.string.player_previous)) {
+                        IconButton(
+                            onClick = {
+                                onInteraction()
+                                onPrevious()
+                            },
+                            enabled = hasPrevious
+                        ) {
+                            Icon(
+                                Icons.Filled.SkipPrevious,
+                                contentDescription = stringResource(Res.string.player_previous),
+                                tint = if (hasPrevious) {
+                                    Color.White
+                                } else {
+                                    Color.White.copy(alpha = DISABLED_ICON_ALPHA)
+                                }
+                            )
+                        }
+                    }
+                }
+
+                if (showSkipButtons) {
+                    IconTooltip(label = stringResource(Res.string.player_skip_back)) {
+                        IconButton(onClick = {
+                            onInteraction()
+                            onSeekTo((timeMs - SKIP_MS).coerceAtLeast(0))
+                        }) {
+                            Icon(
+                                Icons.Filled.Replay10,
+                                contentDescription = stringResource(Res.string.player_skip_back),
+                                tint = Color.White
+                            )
+                        }
                     }
                 }
 
@@ -184,16 +226,40 @@ internal fun PlayerControlsBar(
                     }
                 }
 
-                IconTooltip(label = stringResource(Res.string.player_skip_forward)) {
-                    IconButton(onClick = {
-                        onInteraction()
-                        onSeekTo((timeMs + SKIP_MS).coerceAtMost(durationMs))
-                    }) {
-                        Icon(
-                            Icons.Filled.Forward10,
-                            contentDescription = stringResource(Res.string.player_skip_forward),
-                            tint = Color.White
-                        )
+                if (showSkipButtons) {
+                    IconTooltip(label = stringResource(Res.string.player_skip_forward)) {
+                        IconButton(onClick = {
+                            onInteraction()
+                            onSeekTo((timeMs + SKIP_MS).coerceAtMost(durationMs))
+                        }) {
+                            Icon(
+                                Icons.Filled.Forward10,
+                                contentDescription = stringResource(Res.string.player_skip_forward),
+                                tint = Color.White
+                            )
+                        }
+                    }
+                }
+
+                if (showMediaNavigation) {
+                    IconTooltip(label = stringResource(Res.string.player_next)) {
+                        IconButton(
+                            onClick = {
+                                onInteraction()
+                                onNext()
+                            },
+                            enabled = hasNext
+                        ) {
+                            Icon(
+                                Icons.Filled.SkipNext,
+                                contentDescription = stringResource(Res.string.player_next),
+                                tint = if (hasNext) {
+                                    Color.White
+                                } else {
+                                    Color.White.copy(alpha = DISABLED_ICON_ALPHA)
+                                }
+                            )
+                        }
                     }
                 }
 
@@ -416,5 +482,7 @@ internal fun PlayerControlsBar(
     }
 }
 
+private const val DISABLED_ICON_ALPHA = 0.4f
+private val SKIP_BUTTONS_MIN_WIDTH = 600.dp
 private val THUMB_WIDTH = 5.dp
 private val THUMB_HEIGHT = 26.dp

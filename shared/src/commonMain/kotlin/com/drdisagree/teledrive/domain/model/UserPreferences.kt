@@ -63,6 +63,7 @@ data class UserPreferences(
     val collectionSortDirection: SortDirection = SortDirection.DESCENDING,
 
     val backgroundPlayback: Boolean = false,
+    val autoplayMedia: Boolean = false,
     val resumePlayback: Boolean = true,
     val streamBeforeDownload: Boolean = true,
     val preferredAudioLanguage: String = "",

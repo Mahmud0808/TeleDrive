@@ -585,6 +585,8 @@
     <string name="player_skip_back">Back 10 seconds</string>
     <string name="player_skip_forward">Forward 10 seconds</string>
     <string name="player_show_subtitles">Show subtitles</string>
+    <string name="player_next">Next media file</string>
+    <string name="player_previous">Previous media file</string>
     <string name="player_unmute">Unmute</string>
 
     <!-- Collections -->
@@ -872,6 +874,8 @@
     <string name="settings_resume_playback_summary">Continue videos and audio where you left off</string>
     <string name="settings_play_videos_load_instead">Play videos while they load instead of downloading first</string>
     <string name="settings_stream_downloading">Stream before downloading</string>
+    <string name="settings_autoplay">Autoplay</string>
+    <string name="settings_autoplay_summary">Play the next video or audio file automatically</string>
 
     <!-- Settings: notifications -->
     <string name="settings_backup_results">Backup results</string>

@@ -585,6 +585,8 @@
     <string name="player_skip_back">10 saniye geri</string>
     <string name="player_skip_forward">10 saniye ileri</string>
     <string name="player_show_subtitles">Altyazıları göster</string>
+    <string name="player_next">Sonraki medya dosyası</string>
+    <string name="player_previous">Önceki medya dosyası</string>
     <string name="player_unmute">Sesi aç</string>
 
     <!-- Collections -->
@@ -872,6 +874,8 @@
     <string name="settings_resume_playback_summary">Video ve sesleri kaldığınız yerden sürdürün</string>
     <string name="settings_play_videos_load_instead">Videoları önce indirmek yerine yüklenirken oynat</string>
     <string name="settings_stream_downloading">İndirmeden önce akışla oynat</string>
+    <string name="settings_autoplay">Otomatik oynatma</string>
+    <string name="settings_autoplay_summary">Sonraki video veya ses dosyasını otomatik oynat</string>
 
     <!-- Settings: notifications -->
     <string name="settings_backup_results">Yedekleme sonuçları</string>

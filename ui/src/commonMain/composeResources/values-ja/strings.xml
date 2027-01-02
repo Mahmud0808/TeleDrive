@@ -559,6 +559,8 @@
     <string name="player_skip_back">10 秒戻る</string>
     <string name="player_skip_forward">10 秒進む</string>
     <string name="player_show_subtitles">字幕を表示</string>
+    <string name="player_next">次のメディアファイル</string>
+    <string name="player_previous">前のメディアファイル</string>
     <string name="player_unmute">ミュート解除</string>
 
     <!-- Collections -->
@@ -846,6 +848,8 @@
     <string name="settings_resume_playback_summary">動画や音声を前回の位置から再生します</string>
     <string name="settings_play_videos_load_instead">先にダウンロードせず、読み込みながら動画を再生します</string>
     <string name="settings_stream_downloading">ダウンロード前にストリーミング</string>
+    <string name="settings_autoplay">自動再生</string>
+    <string name="settings_autoplay_summary">次の動画または音声ファイルを自動で再生します</string>
 
     <!-- Settings: notifications -->
     <string name="settings_backup_results">バックアップ結果</string>

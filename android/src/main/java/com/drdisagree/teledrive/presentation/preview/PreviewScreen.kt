@@ -51,9 +51,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -71,6 +73,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
 import com.drdisagree.teledrive.core.files.MimeTypes
@@ -97,6 +101,9 @@ import com.drdisagree.teledrive.resources.note_edit_action
 import com.drdisagree.teledrive.resources.preview_confirm_trash_file_message
 import com.drdisagree.teledrive.resources.preview_file_info
 import com.drdisagree.teledrive.resources.preview_move_to_trash
+import kotlin.math.abs
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -113,8 +120,10 @@ fun PreviewScreen(
     viewModel: PreviewViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val mediaQueue by viewModel.mediaQueue.collectAsStateWithLifecycle()
     val infoTarget by viewModel.infoTarget.collectAsStateWithLifecycle()
     val backgroundPlayback by viewModel.backgroundPlayback.collectAsStateWithLifecycle()
+    val autoplayMedia by viewModel.autoplayMedia.collectAsStateWithLifecycle()
     val preferredAudioLanguage by viewModel.preferredAudioLanguage.collectAsStateWithLifecycle()
     val preferredSubtitleLanguage by
     viewModel.preferredSubtitleLanguage.collectAsStateWithLifecycle()
@@ -157,10 +166,12 @@ fun PreviewScreen(
         return
     }
 
-    val pagerState = rememberPagerState(
-        initialPage = state.initialIndex.coerceAtMost(state.files.lastIndex),
-        pageCount = { state.files.size }
-    )
+    val pagerState = key(state.windowGeneration) {
+        rememberPagerState(
+            initialPage = state.initialIndex.coerceIn(0, state.files.lastIndex),
+            pageCount = { state.files.size }
+        )
+    }
     val pagedFile = state.files[pagerState.currentPage.coerceAtMost(state.files.lastIndex)]
 
     LaunchedEffect(pagedFile.id) { viewModel.onPageShown(pagedFile.id) }
@@ -177,12 +188,30 @@ fun PreviewScreen(
             DocumentFormat.of(currentFile.name) == DocumentFormat.EPUB
 
     var chromeVisible by remember { mutableStateOf(true) }
+    var autoAdvanceInFlight by remember { mutableStateOf(false) }
+    var pendingStartId by remember { mutableStateOf<String?>(null) }
     val playerSession = remember { PlayerSession() }
     val inPipMode by koinInject<PipController>().inPipMode.collectAsStateWithLifecycle()
     val chromeShown = (chromeVisible || !immersive) && !inPipMode
 
     val view = LocalView.current
     val activity = LocalActivity.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val currentFiles by rememberUpdatedState(state.files)
+
+    // Hold the screen awake across the brief player teardown/prepare gap during video autoplay.
+    DisposableEffect(autoAdvanceInFlight, view) {
+        if (autoAdvanceInFlight) view.keepScreenOn = true
+        onDispose {
+            if (autoAdvanceInFlight) view.keepScreenOn = false
+        }
+    }
+
+    LaunchedEffect(autoAdvanceInFlight) {
+        if (!autoAdvanceInFlight) return@LaunchedEffect
+        delay(AUTO_ADVANCE_WAKE_TIMEOUT_MS.milliseconds)
+        autoAdvanceInFlight = false
+    }
 
     LaunchedEffect(chromeShown, activity) {
         val window = activity?.window ?: return@LaunchedEffect
@@ -230,6 +259,36 @@ fun PreviewScreen(
         focusTopBarOnShow = false
         withFrameNanos { }
         runCatching { backFocus.requestFocus() }
+    }
+
+    val navigateToMedia: (String, Boolean) -> Unit = { targetId, fromAutoplay ->
+        val keepAwakeForVideo = fromAutoplay && currentFile.category == FileCategory.VIDEO
+        autoAdvanceInFlight = keepAwakeForVideo
+        pendingStartId = targetId
+        pageScope.launch {
+            val existingIndex = currentFiles.indexOfFirst { it.id == targetId }
+            if (existingIndex < 0) {
+                if (viewModel.preparePage(targetId) == null) {
+                    autoAdvanceInFlight = false
+                    if (pendingStartId == targetId) pendingStartId = null
+                }
+                return@launch
+            }
+
+            val started = lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+            val canAnimate = !fromAutoplay && started && abs(existingIndex - pagerState.currentPage) <= 1
+            try {
+                if (canAnimate) {
+                    pagerState.animateScrollToPage(existingIndex)
+                } else {
+                    pagerState.scrollToPage(existingIndex)
+                }
+            } finally {
+                if (pagerState.currentPage != existingIndex && pendingStartId == targetId) {
+                    pendingStartId = null
+                }
+            }
+        }
     }
 
     val previewBackdrop = if (LocalLiquidGlass.current) rememberGlassBackdrop() else null
@@ -288,6 +347,8 @@ fun PreviewScreen(
             ) { page ->
                 val file = state.files[page]
                 val content by viewModel.contentFor(file).collectAsStateWithLifecycle()
+                val pagePrevId = mediaQueue.previousId(file.id)
+                val pageNextId = mediaQueue.nextId(file.id)
 
                 PreviewPage(
                     loadLinkMetadata = { url -> if (file.isEncrypted) null else viewModel.linkPreview(url) },
@@ -301,6 +362,16 @@ fun PreviewScreen(
                     chromeVisible = chromeVisible,
                     chromeHeld = showOverflow,
                     allowBackgroundPlayback = backgroundPlayback,
+                    autoplay = autoplayMedia,
+                    startRequested = pendingStartId == file.id,
+                    onStartHandled = { if (pendingStartId == file.id) pendingStartId = null },
+                    showMediaNavigation = mediaQueue.hasMultiple,
+                    hasPreviousMedia = pagePrevId != null,
+                    hasNextMedia = pageNextId != null,
+                    onPreviousMedia = { pagePrevId?.let { navigateToMedia(it, false) } },
+                    onNextMedia = { pageNextId?.let { navigateToMedia(it, false) } },
+                    onAutoNextMedia = { pageNextId?.let { navigateToMedia(it, true) } },
+                    onAutoAdvanceSettled = { autoAdvanceInFlight = false },
                     preferredAudioLanguage = preferredAudioLanguage,
                     preferredSubtitleLanguage = preferredSubtitleLanguage,
                     onPreferredAudioLanguage = viewModel::setPreferredAudioLanguage,
@@ -485,3 +556,5 @@ fun PreviewScreen(
         )
     }
 }
+
+private const val AUTO_ADVANCE_WAKE_TIMEOUT_MS = 15_000L

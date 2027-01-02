@@ -29,6 +29,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
@@ -60,6 +61,7 @@ import com.drdisagree.teledrive.desktop.ui.preview.PreviewOverflowMenu
 import com.drdisagree.teledrive.desktop.ui.preview.PreviewPagerButton
 import com.drdisagree.teledrive.desktop.ui.preview.PreviewPane
 import com.drdisagree.teledrive.domain.model.DriveFile
+import com.drdisagree.teledrive.domain.model.FileCategory
 import com.drdisagree.teledrive.presentation.common.load
 import com.drdisagree.teledrive.presentation.components.ConfirmDialog
 import com.drdisagree.teledrive.presentation.components.FileInfoSheet
@@ -104,10 +106,16 @@ fun DesktopPreviewScreen(
     viewModel: PreviewViewModel = koinViewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
+    val mediaQueue by viewModel.mediaQueue.collectAsState()
+    val autoplayMedia by viewModel.autoplayMedia.collectAsState()
     LaunchedEffect(state.closed) { if (state.closed) onBack() }
 
-    var currentId by remember(state.ready) { mutableStateOf(state.files.getOrNull(state.initialIndex)?.id) }
-    var lastIndex by remember(state.ready) { mutableIntStateOf(state.initialIndex) }
+    var currentId by remember(state.ready, state.windowGeneration) {
+        mutableStateOf(state.files.getOrNull(state.initialIndex)?.id)
+    }
+    var lastIndex by remember(state.ready, state.windowGeneration) {
+        mutableIntStateOf(state.initialIndex)
+    }
     val index = state.files.indexOfFirst { it.id == currentId }
         .takeIf { it >= 0 }
         ?: lastIndex.coerceIn(0, (state.files.size - 1).coerceAtLeast(0))
@@ -129,6 +137,21 @@ fun DesktopPreviewScreen(
     }.collectAsState(initial = pagedFile)
     val file = liveFile?.takeIf { it.id == pagedFile?.id } ?: pagedFile
 
+    val fullscreenController = LocalFullscreenController.current
+    val isVideo = file?.category == FileCategory.VIDEO
+
+    LaunchedEffect(isVideo, state.ready, fullscreenController) {
+        if (state.ready && !isVideo && fullscreenController?.isFullscreen() == true) {
+            fullscreenController.toggle()
+        }
+    }
+
+    DisposableEffect(fullscreenController) {
+        onDispose {
+            if (fullscreenController?.isFullscreen() == true) fullscreenController.toggle()
+        }
+    }
+
     val infoTarget by viewModel.infoTarget.collectAsState()
     var showOverflow by remember { mutableStateOf(false) }
     var renameTarget by remember { mutableStateOf<DriveFile?>(null) }
@@ -143,6 +166,12 @@ fun DesktopPreviewScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val playScope = rememberCoroutineScope()
     val imageClipboard = LocalImageClipboard.current
+
+    fun showFileById(targetId: String) {
+        playScope.launch {
+            if (viewModel.preparePage(targetId) != null) currentId = targetId
+        }
+    }
 
     val copyImage: (String, String) -> Unit = { path, mimeType ->
         playScope.launch {
@@ -310,11 +339,20 @@ fun DesktopPreviewScreen(
                     },
                     contentKey = { it.second.id }
                 ) { (_, pageFile) ->
+                    val pagePrevId = mediaQueue.previousId(pageFile.id)
+                    val pageNextId = mediaQueue.nextId(pageFile.id)
+
                     CompositionLocalProvider(LocalPlayerKeys provides playerKeys) {
                         PreviewPane(
                             viewModel = viewModel,
                             file = pageFile,
                             snackbarHostState = snackbarHostState,
+                            autoplay = autoplayMedia,
+                            showMediaNavigation = mediaQueue.hasMultiple,
+                            hasPreviousMedia = pagePrevId != null,
+                            hasNextMedia = pageNextId != null,
+                            onPreviousMedia = { pagePrevId?.let(::showFileById) },
+                            onNextMedia = { pageNextId?.let(::showFileById) },
                             onPlayerControlsVisibilityChange = { playerChromeVisible = it },
                             onImageClick = { playerChromeVisible = !playerChromeVisible }
                         )

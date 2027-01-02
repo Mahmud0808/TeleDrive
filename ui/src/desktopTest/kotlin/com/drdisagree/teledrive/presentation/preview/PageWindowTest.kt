@@ -2,6 +2,7 @@ package com.drdisagree.teledrive.presentation.preview
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -44,5 +45,16 @@ class PageWindowTest {
         assertEquals(listOf("f0", "f1", "f2", "f3"), window.initial)
         assertFalse(window.hasBefore)
         assertTrue(window.hasAfter)
+    }
+
+    @Test
+    fun `recenters around a distant target and returns null when missing`() {
+        val window = PageWindow(ids, position = 0, step = 1)
+        val recentered = window.recenteredAt("f8")!!
+
+        assertEquals(listOf("f7", "f8", "f9"), recentered.initial)
+        assertTrue(recentered.hasBefore)
+        assertFalse(recentered.hasAfter)
+        assertNull(window.recenteredAt("missing"))
     }
 }

@@ -9,6 +9,8 @@ import com.sun.jna.Platform
  */
 object ScreenAwake {
 
+    private val defaultOwner = Any()
+    private val owners = mutableSetOf<Any>()
     private var inhibitor: Process? = null
     private var active = false
 
@@ -17,11 +19,16 @@ object ScreenAwake {
     }
 
     @Synchronized
-    fun keepAwake(enabled: Boolean) {
-        if (enabled == active) return
-        active = enabled
+    fun keepAwake(enabled: Boolean) = keepAwake(defaultOwner, enabled)
 
-        runCatching { if (enabled) acquire() else release() }
+    @Synchronized
+    fun keepAwake(owner: Any, enabled: Boolean) {
+        val changed = if (enabled) owners.add(owner) else owners.remove(owner)
+        val shouldBeActive = owners.isNotEmpty()
+        if (!changed || shouldBeActive == active) return
+
+        active = shouldBeActive
+        runCatching { if (shouldBeActive) acquire() else release() }
             .onFailure { SafeLog.w(TAG, "Could not hold the screen awake: ${it.message}") }
     }
 

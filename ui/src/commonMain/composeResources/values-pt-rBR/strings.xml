@@ -585,6 +585,8 @@
     <string name="player_skip_back">Voltar 10 segundos</string>
     <string name="player_skip_forward">Avançar 10 segundos</string>
     <string name="player_show_subtitles">Exibir legendas</string>
+    <string name="player_next">Próximo arquivo de mídia</string>
+    <string name="player_previous">Arquivo de mídia anterior</string>
     <string name="player_unmute">Ativar som</string>
 
     <!-- Collections -->
@@ -872,6 +874,8 @@
     <string name="settings_resume_playback_summary">Continua vídeos e áudios de onde você parou</string>
     <string name="settings_play_videos_load_instead">Reproduzir vídeos enquanto carregam em vez de baixar primeiro</string>
     <string name="settings_stream_downloading">Transmitir antes de baixar</string>
+    <string name="settings_autoplay">Reprodução automática</string>
+    <string name="settings_autoplay_summary">Reproduzir automaticamente o próximo arquivo de vídeo ou áudio</string>
 
     <!-- Settings: notifications -->
     <string name="settings_backup_results">Resultados do backup</string>
