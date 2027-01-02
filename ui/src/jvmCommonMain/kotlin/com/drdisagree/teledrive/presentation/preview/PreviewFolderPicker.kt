@@ -23,6 +23,7 @@ fun PreviewFolderPicker(
             if (moving) Res.string.files_move_here else Res.string.files_copy_here
         ),
         loadChildren = viewModel::childFolders,
+        searchFolders = viewModel::findFolders,
         createFolder = viewModel::createFolderIn,
         onConfirm = { target ->
             onDismiss()

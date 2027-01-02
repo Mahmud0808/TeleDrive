@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.presentation.components.FolderMatch
 import com.drdisagree.teledrive.presentation.components.FolderPickerDialog
 import kotlinx.coroutines.launch
 
@@ -18,6 +19,7 @@ internal fun FolderPickerHost(
     title: String,
     confirmLabel: String,
     loadChildren: suspend (String?) -> List<DriveFolder>,
+    searchFolders: suspend (String) -> List<List<DriveFolder>>,
     createFolder: suspend (String?, String) -> Boolean,
     onConfirm: (String?) -> Unit,
     onDismiss: () -> Unit,
@@ -49,12 +51,27 @@ internal fun FolderPickerHost(
             val key = parentId ?: ROOT_KEY
             childrenCache[key] ?: run {
                 requestedLevel = key
-                emptyList()
+                null
             }
         },
         nameOf = { namesCache[it].orEmpty() },
         parentOf = { parentsCache[it] },
         excludedFolderIds = excludedFolderIds,
+        searchFolders = { query ->
+            val paths = searchFolders(query)
+                .filter { path -> path.none { it.id in excludedFolderIds } }
+
+            paths.forEach { path ->
+                path.forEachIndexed { depth, folder ->
+                    namesCache[folder.id] = folder.name
+                    parentsCache[folder.id] = path.getOrNull(depth - 1)?.id
+                }
+            }
+
+            paths.map { path ->
+                FolderMatch(path.last(), path.dropLast(1).joinToString(" / ") { it.name })
+            }
+        },
         onCreateFolder = { parentId, name ->
             scope.launch {
                 if (createFolder(parentId, name)) {

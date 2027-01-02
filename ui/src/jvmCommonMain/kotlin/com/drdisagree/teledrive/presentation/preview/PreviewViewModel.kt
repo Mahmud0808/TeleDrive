@@ -453,6 +453,8 @@ class PreviewViewModel(
 
     suspend fun childFolders(parentId: String?): List<DriveFolder> = fileActions.childFolders(parentId)
 
+    suspend fun findFolders(query: String): List<List<DriveFolder>> = fileActions.findFolders(query)
+
     suspend fun createFolderIn(parentId: String?, name: String): Boolean {
         val failure = fileActions.createFolder(parentId, name)
         failure?.let { _messages.tryEmit(it) }

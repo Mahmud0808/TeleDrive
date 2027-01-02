@@ -124,9 +124,14 @@ fun FileSystemFolderPickerDialog(
         candidates.filter { it.isHome || File(it.path).exists() }
     }
 
+    val maxHeight = pickerDialogMaxHeight()
+    val roomy = maxHeight >= ROOMY_PICKER_HEIGHT
+
     GlassAlertDialog(
         onDismissRequest = onDismiss,
-        modifier = Modifier.backspaceUp(parentPath?.let { path -> { currentPath = path } }),
+        modifier = Modifier
+            .heightIn(max = maxHeight)
+            .backspaceUp(parentPath?.let { path -> { currentPath = path } }),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         titleContentColor = MaterialTheme.colorScheme.onSurface,
         textContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -213,98 +218,107 @@ fun FileSystemFolderPickerDialog(
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
 
-                    when (val res = resultState) {
-                        is FolderListResult.Unreadable -> {
-                            Column(modifier = Modifier.padding(vertical = 12.dp)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Icon(
-                                        Icons.Filled.Lock,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.error,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                    Spacer(Modifier.width(12.dp))
-                                    Text(
-                                        text = stringResource(Res.string.picker_folder_unreadable),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.error
-                                    )
-                                }
-
-                                Spacer(Modifier.height(6.dp))
-                                Text(
-                                    text = stringResource(Res.string.picker_folder_unreadable_hint),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-
-                        is FolderListResult.Success -> {
-                            val subfolders = res.items
-
-                            if (subfolders.isEmpty() && !loading) {
-                                Text(
-                                    text = stringResource(Res.string.common_no_subfolders),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(vertical = 16.dp)
-                                )
-                            } else {
-                                val listState = remember(currentPath) { LazyListState() }
-                                val keyboard = rememberKeyboardCollection(listState)
-
-                                Box(modifier = Modifier.heightIn(max = 260.dp)) {
-                                    LazyColumn(
-                                        state = listState,
-                                        modifier = Modifier.keyboardCollection(keyboard, subfolders.size)
-                                    ) {
-                                        itemsIndexed(subfolders, key = { _, it -> it.path }) { index, item ->
-                                            Row(
-                                                modifier = Modifier
-                                                    .keyboardCollectionItem(keyboard, index)
-                                                    .fillMaxWidth()
-                                                    .clickable(role = Role.Button) {
-                                                        currentPath = item.path
-                                                    }
-                                                    .padding(vertical = 10.dp),
-                                                verticalAlignment = Alignment.CenterVertically
-                                            ) {
-                                                Icon(
-                                                    imageVector = Icons.Filled.Folder,
-                                                    contentDescription = null,
-                                                    tint = MaterialTheme.colorScheme.primary
-                                                )
-                                                Spacer(Modifier.width(12.dp))
-                                                Text(
-                                                    text = item.name,
-                                                    style = MaterialTheme.typography.bodyLarge,
-                                                    maxLines = 1,
-                                                    overflow = TextOverflow.Ellipsis
-                                                )
-                                            }
-                                        }
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false)
+                            .heightIn(min = MIN_PICKER_LIST_HEIGHT)
+                    ) {
+                        when (val res = resultState) {
+                            is FolderListResult.Unreadable -> {
+                                Column(modifier = Modifier.padding(vertical = 12.dp)) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(
+                                            Icons.Filled.Lock,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.error,
+                                            modifier = Modifier.size(24.dp)
+                                        )
+                                        Spacer(Modifier.width(12.dp))
+                                        Text(
+                                            text = stringResource(Res.string.picker_folder_unreadable),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.error
+                                        )
                                     }
 
-                                    VerticalScrollbar(listState)
-
-                                    ScrollEdgeFade(
-                                        visible = listState.canScrollBackward,
-                                        top = true,
-                                        modifier = Modifier.align(Alignment.TopCenter)
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(
+                                        text = stringResource(Res.string.picker_folder_unreadable_hint),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
+                                }
+                            }
 
-                                    ScrollEdgeFade(
-                                        visible = listState.canScrollForward,
-                                        top = false,
-                                        modifier = Modifier.align(Alignment.BottomCenter)
+                            is FolderListResult.Success -> {
+                                val subfolders = res.items
+
+                                if (subfolders.isEmpty() && !loading) {
+                                    Text(
+                                        text = stringResource(Res.string.common_no_subfolders),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        modifier = Modifier.padding(vertical = 16.dp)
                                     )
+                                } else {
+                                    val listState = remember(currentPath) { LazyListState() }
+                                    val keyboard = rememberKeyboardCollection(listState)
+
+                                    Box {
+                                        LazyColumn(
+                                            state = listState,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .keyboardCollection(keyboard, subfolders.size)
+                                        ) {
+                                            itemsIndexed(subfolders, key = { _, it -> it.path }) { index, item ->
+                                                Row(
+                                                    modifier = Modifier
+                                                        .keyboardCollectionItem(keyboard, index)
+                                                        .fillMaxWidth()
+                                                        .clickable(role = Role.Button) {
+                                                            currentPath = item.path
+                                                        }
+                                                        .padding(vertical = 10.dp),
+                                                    verticalAlignment = Alignment.CenterVertically
+                                                ) {
+                                                    Icon(
+                                                        imageVector = Icons.Filled.Folder,
+                                                        contentDescription = null,
+                                                        tint = MaterialTheme.colorScheme.primary
+                                                    )
+                                                    Spacer(Modifier.width(12.dp))
+                                                    Text(
+                                                        text = item.name,
+                                                        style = MaterialTheme.typography.bodyLarge,
+                                                        maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis
+                                                    )
+                                                }
+                                            }
+                                        }
+
+                                        VerticalScrollbar(listState)
+
+                                        ScrollEdgeFade(
+                                            visible = listState.canScrollBackward,
+                                            top = true,
+                                            modifier = Modifier.align(Alignment.TopCenter)
+                                        )
+
+                                        ScrollEdgeFade(
+                                            visible = listState.canScrollForward,
+                                            top = false,
+                                            modifier = Modifier.align(Alignment.BottomCenter)
+                                        )
+                                    }
                                 }
                             }
                         }
                     }
 
-                    if (onUseSaf != null) {
+                    if (onUseSaf != null && (roomy || resultState is FolderListResult.Unreadable)) {
                         Spacer(Modifier.height(8.dp))
                         TextButton(
                             onClick = onUseSaf,

@@ -6,6 +6,7 @@ import com.drdisagree.teledrive.domain.repository.FileRepository
 import com.drdisagree.teledrive.domain.usecase.MakeAvailableOfflineUseCase
 import com.drdisagree.teledrive.presentation.common.UiText
 import com.drdisagree.teledrive.presentation.common.toUiText
+import com.drdisagree.teledrive.presentation.files.findFolders
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_content_description_available_offline
 import com.drdisagree.teledrive.resources.files_copied_all
@@ -44,6 +45,8 @@ class PreviewFileActions(
 
     suspend fun childFolders(parentId: String?): List<DriveFolder> =
         fileRepository.observeFolders(parentId, showHidden = true, showArchived = true).first()
+
+    suspend fun findFolders(query: String): List<List<DriveFolder>> = fileRepository.findFolders(query)
 
     suspend fun createFolder(parentId: String?, name: String): UiText? =
         when (val result = fileRepository.createFolder(parentId, name)) {

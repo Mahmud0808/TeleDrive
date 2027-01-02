@@ -212,6 +212,7 @@ fun GalleryScreen(
             title = stringResource(Res.string.files_move_to),
             confirmLabel = stringResource(Res.string.files_move_here),
             loadChildren = viewModel::childFolders,
+            searchFolders = viewModel::findFolders,
             createFolder = viewModel::createFolderIn,
             onConfirm = { target ->
                 showMovePicker = false

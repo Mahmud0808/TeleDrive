@@ -1041,6 +1041,7 @@ fun FilesScreen(
                 if (moving) Res.string.files_move_here else Res.string.files_copy_here
             ),
             loadChildren = viewModel::childFolders,
+            searchFolders = viewModel::findFolders,
             createFolder = viewModel::createFolderIn,
             excludedFolderIds = state.folderSelection,
             onConfirm = { target ->
@@ -1142,6 +1143,7 @@ fun FilesScreen(
             title = stringResource(Res.string.files_share_destination_title),
             confirmLabel = stringResource(Res.string.files_share_destination_confirm),
             loadChildren = viewModel::childFolders,
+            searchFolders = viewModel::findFolders,
             createFolder = viewModel::createFolderIn,
             onConfirm = { target -> viewModel.acceptShare(sharedUris, target) },
             onDismiss = viewModel::dismissShare

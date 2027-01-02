@@ -698,6 +698,8 @@ class FilesViewModel(
     suspend fun childFolders(parentId: String?): List<DriveFolder> =
         fileRepository.observeFolders(parentId, showHidden = true, showArchived = true).first()
 
+    suspend fun findFolders(query: String): List<List<DriveFolder>> = fileRepository.findFolders(query)
+
     suspend fun folderName(id: String): String =
         fileRepository.getFolder(id)?.name.orEmpty()
 
